@@ -19,9 +19,7 @@
 		{
 			"path": "pages/home/home",
 			"style": {
-				"navigationBarTitleText": "Admin.NET 开发框架",
-				"navigationBarBackgroundColor": "#eeeeee",
-				"navigationBarTextStyle": "black"
+				"navigationBarTitleText": "Admin.NET 开发框架"
 			}
 		},
 		{
@@ -54,24 +52,18 @@
 	"globalStyle": {
 		"navigationBarTextStyle": "white",
 		"navigationBarTitleText": "Admin.NET",
-		"navigationBarBackgroundColor": "#11559c"
+		"navigationBarBackgroundColor": "#11559c",
+		"app-plus": {
+			"bounce": "none"
+		}
 	},
 	"tabBar": {
-		// "custom": true,
-		"color": "#B6C3D2",
-		"selectedColor": "#2B2E3D",
-		"borderStyle": "black",
+		"custom": true,
 		"list": [{
-				"pagePath": "pages/home/home",
-				"iconPath": "static/tabIcon/home.png",
-				"selectedIconPath": "static/tabIcon/home.png",
-				"text": "首页"
+				"pagePath": "pages/home/home"
 			},
 			{
-				"pagePath": "pages/mine/mine",
-				"iconPath": "static/tabIcon/user.png",
-				"selectedIconPath": "static/tabIcon/user.png",
-				"text": "我的"
+				"pagePath": "pages/mine/mine"
 			}
 		]
 	}

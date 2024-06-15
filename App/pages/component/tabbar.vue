@@ -25,13 +25,13 @@
 			id: 0,
 			path: "/pages/home/home",
 			icon: 'home',
-			text: "é¦–é¡µ",
+			text: "Ê×Ò³",
 			centerItem: false
 		}, {
 			id: 1,
 			path: "/pages/mine/mine",
 			icon: 'account',
-			text: "æˆ‘çš„",
+			text: "ÎÒµÄ",
 			centerItem: false
 		}]
 	})
@@ -47,12 +47,6 @@
 </script>
 
 <style lang="scss" scoped>
-	view {
-		padding: 0;
-		margin: 0;
-		box-sizing: border-box;
-	}
-
 	.tabbar-container {
 		position: fixed;
 		bottom: 0;
@@ -77,6 +71,7 @@
 		justify-content: center;
 		align-items: center;
 		text-align: center;
+		background-color: #fff;
 	}
 
 	.item-active {

@@ -12,6 +12,8 @@
 				</up-grid-item>
 			</up-grid>
 		</view>
+
+		<SysLogOp />
 	</view>
 
 	<TabBar :current-page="0" />
@@ -20,6 +22,7 @@
 <script lang="ts" setup>
 	import { onMounted, reactive } from 'vue';
 	import TabBar from '@/pages/component/tabbar.vue'
+	import SysLogOp from '@/pages/component/sysLogOp.vue'
 
 	const state = reactive({
 		swiperList: [
@@ -80,7 +83,6 @@
 	.grid {
 		padding-top: 20rpx;
 		background: #fff;
-		border-radius: 15rpx;
 		box-sizing: border-box;
 	}
 
