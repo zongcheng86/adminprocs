@@ -21,15 +21,12 @@
 </script>
 
 <style lang="scss" scoped>
-	page {
-		background-color: #23212F;
-	}
-
 	.content {
 		display: flex;
 		flex-direction: column;
 		align-items: center;
-		justify-content: center;
+		height: 100vh;
+		background-color: #23212F;
 	}
 
 	.logo {
