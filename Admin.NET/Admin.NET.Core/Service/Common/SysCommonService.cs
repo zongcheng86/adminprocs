@@ -1,0 +1,112 @@
+﻿// Admin.NET 项目的版权、商标、专利和其他相关权利均受相应法律法规的保护。使用本项目应遵守相关法律法规和许可证的要求。
+//
+// 本项目主要遵循 MIT 许可证和 Apache 许可证（版本 2.0）进行分发和使用。许可证位于源代码树根目录中的 LICENSE-MIT 和 LICENSE-APACHE 文件。
+//
+// 不得利用本项目从事危害国家安全、扰乱社会秩序、侵犯他人合法权益等法律法规禁止的活动！任何基于本项目二次开发而产生的一切法律纠纷和责任，我们不承担任何责任！
+
+using Microsoft.AspNetCore.Mvc.ApiExplorer;
+using Microsoft.AspNetCore.Mvc.Controllers;
+using Org.BouncyCastle.Crypto.Parameters;
+using Org.BouncyCastle.Utilities.Encoders;
+
+namespace Admin.NET.Core.Service;
+
+/// <summary>
+/// 系统通用服务 🧩
+/// </summary>
+[ApiDescriptionSettings(Order = 101)]
+[AllowAnonymous]
+public class SysCommonService : IDynamicApiController, ITransient
+{
+    private readonly IApiDescriptionGroupCollectionProvider _apiProvider;
+
+    public SysCommonService(IApiDescriptionGroupCollectionProvider apiProvider)
+    {
+        _apiProvider = apiProvider;
+    }
+
+    /// <summary>
+    /// 获取国密公钥私钥对 🏆
+    /// </summary>
+    /// <returns></returns>
+    [DisplayName("获取国密公钥私钥对")]
+    public SmKeyPairOutput GetSmKeyPair()
+    {
+        var kp = GM.GenerateKeyPair();
+        var privateKey = Hex.ToHexString(((ECPrivateKeyParameters)kp.Private).D.ToByteArray()).ToUpper();
+        var publicKey = Hex.ToHexString(((ECPublicKeyParameters)kp.Public).Q.GetEncoded()).ToUpper();
+
+        return new SmKeyPairOutput
+        {
+            PrivateKey = privateKey,
+            PublicKey = publicKey,
+        };
+    }
+
+    /// <summary>
+    /// 获取MD5加密字符串 🏆
+    /// </summary>
+    /// <param name="text"></param>
+    /// <param name="uppercase"></param>
+    /// <returns></returns>
+    [DisplayName("获取MD5加密字符串")]
+    public string GetMD5Encrypt(string text, bool uppercase = false)
+    {
+        return MD5Encryption.Encrypt(text, uppercase, is16: false);
+    }
+
+    /// <summary>
+    /// 获取所有接口/动态API 🔖
+    /// </summary>
+    /// <param name="groupName"></param>
+    /// <returns></returns>
+    [DisplayName("获取所有接口/动态API")]
+    public List<ApiOutput> GetApiList([FromQuery] string groupName = "")
+    {
+        var apiList = new List<ApiOutput>();
+
+        //// 路由前缀
+        //var defaultRoutePrefix = App.GetOptions<DynamicApiControllerSettingsOptions>().DefaultRoutePrefix;
+
+        // 获取所有接口分组
+        var apiDescriptionGroups = _apiProvider.ApiDescriptionGroups.Items;
+        foreach (ApiDescriptionGroup group in apiDescriptionGroups)
+        {
+            if (!string.IsNullOrWhiteSpace(groupName) && group.GroupName != groupName)
+                continue;
+
+            var apiOuput = new ApiOutput
+            {
+                GroupName = string.IsNullOrWhiteSpace(group.GroupName) ? "系统接口" : group.GroupName
+            };
+            // 获取接口分组的所有方法/接口
+            var actions = group.Items;
+            foreach (ApiDescription action in actions)
+            {
+                // 路由名称（去掉参数）
+                var routeName = action.RelativePath.Contains('{') ? action.RelativePath[..action.RelativePath.IndexOf('{')] : action.RelativePath;
+                // 去掉路由前缀
+                routeName = routeName[(routeName.IndexOf('/') + 1)..];
+
+                var controllerActionDescriptor = action.ActionDescriptor as ControllerActionDescriptor;
+                var displayName = controllerActionDescriptor.MethodInfo.GetCustomAttribute<DisplayNameAttribute>(true)?.DisplayName;
+
+                apiOuput.Apis.Add(new ApiInfo
+                {
+                    DisplayName = displayName,
+                    Route = routeName,
+                    HttpMethod = action.HttpMethod,
+                    ControllerName = controllerActionDescriptor.ControllerName,
+                    ActionName = controllerActionDescriptor.ActionName,
+                    //GroupName = string.IsNullOrWhiteSpace(action.GroupName) ? "Default" : action.GroupName,
+                });
+
+                // 按照控制器名称进行排序
+                apiOuput.Apis = apiOuput.Apis.OrderBy(u => u.ControllerName).ToList();
+            }
+
+            apiList.Add(apiOuput);
+        }
+        return apiList;
+    }
+}
