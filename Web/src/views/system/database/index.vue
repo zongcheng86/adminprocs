@@ -15,7 +15,7 @@
 				<el-form-item>
 					<el-button-group>
 						<el-button icon="ele-Plus" type="primary" @click="openAddTable"> 增加表 </el-button>
-						<el-button icon="ele-Edit" @click="openEditTable" disabled> 编辑表 </el-button>
+						<el-button icon="ele-Edit" @click="openEditTable"> 编辑表 </el-button>
 						<el-button icon="ele-Delete" type="danger" @click="delTable" disabled> 删除表 </el-button>
 						<el-button icon="ele-View" @click="visualTable"> 可视化 </el-button>
 					</el-button-group>
