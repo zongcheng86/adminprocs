@@ -44,7 +44,7 @@
       //    "EnableUnderLine": false // 启用驼峰转下划线
       //  },
       //  "TableSettings": {
-      //    "EnableInitTable": false, // 启用表初始化
+      //    "EnableInitTable": true, // 启用表初始化
       //    "EnableIncreTable": false // 启用表增量更新-特性[IncreTable]
       //  },
       //  "SeedSettings": {
