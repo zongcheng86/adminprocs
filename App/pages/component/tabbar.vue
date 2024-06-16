@@ -25,13 +25,13 @@
 			id: 0,
 			path: "/pages/home/home",
 			icon: 'home',
-			text: "Ê×Ò³",
+			text: "é¦–é¡µ",
 			centerItem: false
 		}, {
 			id: 1,
 			path: "/pages/mine/mine",
 			icon: 'account',
-			text: "ÎÒµÄ",
+			text: "æˆ‘çš„",
 			centerItem: false
 		}]
 	})
