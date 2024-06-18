@@ -4,6 +4,9 @@
 //
 // 不得利用本项目从事危害国家安全、扰乱社会秩序、侵犯他人合法权益等法律法规禁止的活动！任何基于本项目二次开发而产生的一切法律纠纷和责任，我们不承担任何责任！
 
+using System.Text.Json;
+using Admin.NET.Plugin.ApprovalFlow.Const;
+using Admin.NET.Plugin.ApprovalFlow.Entity;
 using Microsoft.AspNetCore.Http;
 
 namespace Admin.NET.Plugin.ApprovalFlow.Service;
@@ -122,27 +125,32 @@ public class ApprovalFlowService : IDynamicApiController, ITransient
         return prefix + DateTime.Now.ToString("yyMMdd") + string.Format("{0:d2}", count + 1);
     }
 
-    /// <summary>
-    /// 匹配审批流程
-    /// </summary>
-    /// <param name="context"></param>
-    /// <returns></returns>
-    [NonAction]
-    public async Task MatchApproval(HttpContext context)
+    [HttpGet]
+    [ApiDescriptionSettings(Name = "FlowList")]
+    [DisplayName("获取审批流结构")]
+    public async Task<dynamic> FlowList([FromQuery] string code) 
     {
-        var request = context.Request;
-        var response = context.Response;
-
-        var path = request.Path.ToString().Split("/");
-
-        var method = request.Method;
-        var qs = request.QueryString;
-        var h = request.Headers;
-        var b = request.Body;
-
-        var requestHeaders = request.Headers;
-        var responseHeaders = response.Headers;
-
-        await Task.CompletedTask;
+        var result =  await _approvalFlowRep.AsQueryable().Where(u => u.Code == code).Select<ApprovalFlowOutput>().FirstAsync();
+        var FlowJson = result.FlowJson != null ? JsonSerializer.Deserialize<ApprovalFlowItem>(result.FlowJson) : new ApprovalFlowItem();
+        var FormJson = result.FormJson != null ? JsonSerializer.Deserialize<ApprovalFormItem>(result.FormJson) : new ApprovalFormItem();
+        return new {
+            FlowJson,
+            FormJson
+        };
+    }
+    
+    [HttpGet]
+    [ApiDescriptionSettings(Name = "FormRoutes")]
+    [DisplayName("获取审批流规则")]
+    public async Task<List<string>> FormRoutes()
+    {
+        var results =  await _approvalFlowRep.AsQueryable().Select<ApprovalFlowOutput>().ToListAsync();
+        var list = new List<string>();
+        foreach (var item in results)
+        {
+            var FormJson = item.FormJson != null ? JsonSerializer.Deserialize<ApprovalFormItem>(item.FormJson) : new ApprovalFormItem();
+            if (item.FormJson != null) list.Add(FormJson.Route);
+        }
+        return list;
     }
 }

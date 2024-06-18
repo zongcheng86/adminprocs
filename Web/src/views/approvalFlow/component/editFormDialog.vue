@@ -18,7 +18,7 @@
 					</el-col>
 					<el-col :xs="24" :sm="12" :md="12" :lg="12" :xl="12" class="mb20">
 						<el-form-item label="表定位器" prop="tableName" :rules="[{ required: true, message: '表定位器不能为空', trigger: 'blur' }]">
-							<el-select v-model="state.ruleForm.tableName" value-key="value" filterable clearable class="w100">
+							<el-select v-model="state.ruleForm.tableName" @change="tableChanged" value-key="value" filterable clearable class="w100">
 								<el-option v-for="item in state.tableData" :key="item.name" :label="item.name + ' [ ' + item.description + ' ]'" :value="item.name" />
 							</el-select>
 						</el-form-item>
@@ -50,7 +50,7 @@ import { getAPI } from '/@/utils/axios-utils';
 import { ApprovalFlowApi } from '/@/api-services/_approvalFlow/api';
 import { ApprovalFlowOutput, UpdateApprovalFlowInput } from '/@/api-services/_approvalFlow/models';
 import { SysDatabaseApi, SysCodeGenApi } from '/@/api-services/api';
-import { DbTableInfo } from '/@/api-services/models';
+import { DatabaseOutput, TableOutput } from '/@/api-services/models';
 
 var props = defineProps({
 	title: {
@@ -67,8 +67,9 @@ const state = reactive({
 	isShowDialog: false,
 	ruleSource: {} as UpdateApprovalFlowInput,
 	ruleForm: {} as any,
-	dbData: [] as any,
-	tableData: [] as Array<DbTableInfo>,
+	dbData: [] as Array<DatabaseOutput>,
+	tableData: [] as Array<TableOutput>,
+	tableName: "",
 	typeData: [
 		{
 			name: 'Add',
@@ -131,9 +132,14 @@ const submit = async () => {
 // db改变
 const dbChanged = async () => {
 	if (state.ruleForm.configId === '') return;
-
 	var res = await getAPI(SysDatabaseApi).apiSysDatabaseTableListConfigIdGet(state.ruleForm.configId);
 	state.tableData = res.data.result ?? [];
+};
+
+// table改变
+const tableChanged = (tableName: any) => {
+	var table = state.tableData.find((x) => x.tableName === tableName);
+	state.ruleForm.entityName = table?.entityName ?? '';
 };
 
 defineExpose({ openDialog });
