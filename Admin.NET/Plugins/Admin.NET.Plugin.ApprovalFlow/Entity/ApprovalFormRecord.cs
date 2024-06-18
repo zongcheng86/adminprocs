@@ -4,8 +4,6 @@
 //
 // 不得利用本项目从事危害国家安全、扰乱社会秩序、侵犯他人合法权益等法律法规禁止的活动！任何基于本项目二次开发而产生的一切法律纠纷和责任，我们不承担任何责任！
 
-using Admin.NET.Core;
-
 namespace Admin.NET.Plugin.ApprovalFlow;
 
 /// <summary>
@@ -19,41 +17,40 @@ public class ApprovalFormRecord : EntityBaseData
     /// </summary>
     [SugarColumn(ColumnName = "FlowId", ColumnDescription = "流程Id")]
     public long? FlowId { get; set; }
-    
+
     /// <summary>
     /// 表单名称
     /// </summary>
     [SugarColumn(ColumnName = "FormName", ColumnDescription = "表单名称", Length = 32)]
     public string? FormName { get; set; }
-    
+
     /// <summary>
     /// 表单类型
     /// </summary>
     [SugarColumn(ColumnName = "FormType", ColumnDescription = "表单类型", Length = 32)]
     public string? FormType { get; set; }
-    
+
     /// <summary>
     /// 表单状态
     /// </summary>
     [SugarColumn(ColumnName = "FormStatus", ColumnDescription = "表单状态", Length = 11)]
     public string? FormStatus { get; set; }
-    
+
     /// <summary>
     /// 修改前
     /// </summary>
     [SugarColumn(ColumnName = "FormBefore", ColumnDescription = "修改前", ColumnDataType = StaticConfig.CodeFirst_BigString)]
     public string? FormBefore { get; set; }
-    
+
     /// <summary>
     /// 修改后
     /// </summary>
     [SugarColumn(ColumnName = "FormAfter", ColumnDescription = "修改后", ColumnDataType = StaticConfig.CodeFirst_BigString)]
     public string? FormAfter { get; set; }
-    
+
     /// <summary>
     /// 表单结果
     /// </summary>
     [SugarColumn(ColumnName = "FormResult", ColumnDescription = "表单结果", ColumnDataType = StaticConfig.CodeFirst_BigString)]
     public string? FormResult { get; set; }
-    
 }

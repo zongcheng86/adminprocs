@@ -72,7 +72,6 @@ public class ApprovalFlowEdgeItem
 
 public class FlowProperties
 {
-
 }
 
 public class FlowTextItem
@@ -80,7 +79,7 @@ public class FlowTextItem
     [JsonPropertyName("x")]
     public float X { get; set; }
 
-    [JsonPropertyName("y")]    
+    [JsonPropertyName("y")]
     public float Y { get; set; }
 
     [JsonPropertyName("value")]

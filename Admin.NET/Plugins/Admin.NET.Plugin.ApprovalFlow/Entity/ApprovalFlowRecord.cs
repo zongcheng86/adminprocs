@@ -4,8 +4,6 @@
 //
 // 不得利用本项目从事危害国家安全、扰乱社会秩序、侵犯他人合法权益等法律法规禁止的活动！任何基于本项目二次开发而产生的一切法律纠纷和责任，我们不承担任何责任！
 
-using Admin.NET.Core;
-
 namespace Admin.NET.Plugin.ApprovalFlow;
 
 /// <summary>
@@ -19,35 +17,34 @@ public class ApprovalFlowRecord : EntityBaseData
     /// </summary>
     [SugarColumn(ColumnName = "FormName", ColumnDescription = "表单名称", Length = 255)]
     public string? FormName { get; set; }
-    
+
     /// <summary>
     /// 表单状态
     /// </summary>
     [SugarColumn(ColumnName = "FormStatus", ColumnDescription = "表单状态", Length = 32)]
     public string? FormStatus { get; set; }
-    
+
     /// <summary>
     /// 表单触发
     /// </summary>
     [SugarColumn(ColumnName = "FormJson", ColumnDescription = "表单触发", ColumnDataType = StaticConfig.CodeFirst_BigString)]
     public string? FormJson { get; set; }
-    
+
     /// <summary>
     /// 表单结果
     /// </summary>
     [SugarColumn(ColumnName = "FormResult", ColumnDescription = "表单结果", ColumnDataType = StaticConfig.CodeFirst_BigString)]
     public string? FormResult { get; set; }
-    
+
     /// <summary>
     /// 流程结构
     /// </summary>
     [SugarColumn(ColumnName = "FlowJson", ColumnDescription = "流程结构", ColumnDataType = StaticConfig.CodeFirst_BigString)]
     public string? FlowJson { get; set; }
-    
+
     /// <summary>
     /// 流程结果
     /// </summary>
     [SugarColumn(ColumnName = "FlowResult", ColumnDescription = "流程结果", ColumnDataType = StaticConfig.CodeFirst_BigString)]
     public string? FlowResult { get; set; }
-    
 }

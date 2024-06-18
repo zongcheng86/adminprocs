@@ -163,7 +163,11 @@ public class SysDatabaseService : IDynamicApiController, ITransient
     public void DeleteColumn(DeleteDbColumnInput input)
     {
         var db = _db.AsTenant().GetConnectionScope(input.ConfigId);
-        db.DbMaintenance.DropColumn(input.TableName, input.DbColumnName);
+        // 当只有1列时，直接删除表
+        if (db.DbMaintenance.GetColumnInfosByTableName(input.TableName, false).Count == 1)
+            db.DbMaintenance.DropTable(input.TableName);
+        else
+            db.DbMaintenance.DropColumn(input.TableName, input.DbColumnName);
     }
 
     /// <summary>
