@@ -32,7 +32,7 @@
   "CorsAccessorSettings": {
     //"PolicyName": "App.Cors.Policy",
     //"WithOrigins": [ "http://localhost:5005", "https://gitee.com" ],
-    "WithExposedHeaders": [ "Content-Disposition", "X-Pagination", "access-token", "x-access-token" ], // 如果前端不代理且是axios请求
+    "WithExposedHeaders": [ "Content-Disposition", "X-Pagination", "access-token", "x-access-token", "Access-Control-Expose-Headersx-access-token" ], // 如果前端不代理且是axios请求
     "SignalRSupport": true // 启用 SignalR 跨域支持
   },
   "SnowId": {
