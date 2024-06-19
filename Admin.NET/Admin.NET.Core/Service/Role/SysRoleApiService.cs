@@ -13,9 +13,9 @@ public class SysRoleApiService : ITransient
 {
     private readonly SqlSugarRepository<SysRoleApi> _sysRoleApiRep;
 
-    public SysRoleApiService(SqlSugarRepository<SysRoleApi> sysRoleApi)
+    public SysRoleApiService(SqlSugarRepository<SysRoleApi> sysRoleApiRep)
     {
-        _sysRoleApiRep = sysRoleApi;
+        _sysRoleApiRep = sysRoleApiRep;
     }
 
     /// <summary>

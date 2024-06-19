@@ -85,8 +85,17 @@ namespace Admin.NET.Web.Core
 
             // 接口路由权限
             var path = httpContext.Request.Path.ToString();
-            var apis = await App.GetRequiredService<SysRoleService>().GetUserApiList();
-            return apis.Exists(u => path.Contains(u, StringComparison.CurrentCulture));
+
+            var sysRoleService = App.GetRequiredService<SysRoleService>();
+
+            // 若当前路由在基础接口资源集合里面则放行
+            var baseApis = await sysRoleService.GetBaseApiList();
+            if (baseApis.Exists(u => path.Contains(u, StringComparison.CurrentCulture)))
+                return true;
+
+            // 判断当前路由是否在角色已有接口资源里面
+            var roleApis = await sysRoleService.GetUserApiList();
+            return roleApis.Exists(u => path.Contains(u, StringComparison.CurrentCulture));
         }
     }
 }

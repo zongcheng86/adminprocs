@@ -17,6 +17,9 @@
 				<el-form-item>
 					<el-button type="primary" icon="ele-Plus" @click="openAddRole" v-auth="'sysRole:add'"> 新增 </el-button>
 				</el-form-item>
+				<el-form-item>
+					<el-button type="primary" icon="ele-Link" @click="openBaseApi" plain> 设置基础接口资源 </el-button>
+				</el-form-item>
 			</el-form>
 		</el-card>
 
@@ -72,6 +75,7 @@
 		<EditRole ref="editRoleRef" :title="state.editRoleTitle" @handleQuery="handleQuery" />
 		<GrantData ref="grantDataRef" @handleQuery="handleQuery" />
 		<GrantApi ref="grantApiRef" @handleQuery="handleQuery" />
+		<BaseApi ref="baseApiRef" />
 	</div>
 </template>
 
@@ -82,6 +86,7 @@ import { auth } from '/@/utils/authFunction';
 import EditRole from '/@/views/system/role/component/editRole.vue';
 import GrantData from '/@/views/system/role/component/grantData.vue';
 import GrantApi from '/@/views/system/role/component/grantApi.vue';
+import BaseApi from '/@/views/system/role/component/baseApi.vue';
 import ModifyRecord from '/@/components/table/modifyRecord.vue';
 
 import { getAPI } from '/@/utils/axios-utils';
@@ -91,6 +96,7 @@ import { PageRoleOutput } from '/@/api-services/models';
 const editRoleRef = ref<InstanceType<typeof EditRole>>();
 const grantDataRef = ref<InstanceType<typeof GrantData>>();
 const grantApiRef = ref<InstanceType<typeof GrantApi>>();
+const baseApiRef = ref<InstanceType<typeof BaseApi>>();
 const state = reactive({
 	loading: false,
 	roleData: [] as Array<PageRoleOutput>,
@@ -147,6 +153,11 @@ const openGrantData = (row: any) => {
 // 打开授权接口资源页面
 const openGrantApi = (row: any) => {
 	grantApiRef.value?.openDrawer(row);
+};
+
+// 打开基础接口资源页面
+const openBaseApi = () => {
+	baseApiRef.value?.openDrawer();
 };
 
 // 删除

@@ -17,6 +17,7 @@ public class SysRoleService : IDynamicApiController, ITransient
     private readonly SysRoleOrgService _sysRoleOrgService;
     private readonly SysRoleMenuService _sysRoleMenuService;
     private readonly SysRoleApiService _sysRoleApiService;
+    private readonly SysBaseApiService _sysBaseApiService;
     private readonly SysOrgService _sysOrgService;
     private readonly SysUserRoleService _sysUserRoleService;
     private readonly SysCacheService _sysCacheService;
@@ -26,6 +27,7 @@ public class SysRoleService : IDynamicApiController, ITransient
         SysRoleOrgService sysRoleOrgService,
         SysRoleMenuService sysRoleMenuService,
         SysRoleApiService sysRoleApiService,
+        SysBaseApiService sysBaseApiService,
         SysOrgService sysOrgService,
         SysUserRoleService sysUserRoleService,
         SysCacheService sysCacheService)
@@ -35,6 +37,7 @@ public class SysRoleService : IDynamicApiController, ITransient
         _sysRoleOrgService = sysRoleOrgService;
         _sysRoleMenuService = sysRoleMenuService;
         _sysRoleApiService = sysRoleApiService;
+        _sysBaseApiService = sysBaseApiService;
         _sysOrgService = sysOrgService;
         _sysUserRoleService = sysUserRoleService;
         _sysCacheService = sysCacheService;
@@ -94,9 +97,6 @@ public class SysRoleService : IDynamicApiController, ITransient
         var newRole = await _sysRoleRep.AsInsertable(input.Adapt<SysRole>()).ExecuteReturnEntityAsync();
         input.Id = newRole.Id;
         await UpdateRoleMenu(input);
-
-        // 增加基础接口资源
-        await _sysRoleApiService.GrantRoleApi(new RoleApiInput { Id = newRole.Id, ApiList = CommonConst.SysBaseRoutes });
     }
 
     /// <summary>
@@ -319,6 +319,35 @@ public class SysRoleService : IDynamicApiController, ITransient
 
             apiList = await _sysRoleApiService.GetRoleApiList(roleIds);
             _sysCacheService.Set(CacheConst.KeyUserApi + userId, apiList, TimeSpan.FromDays(7));
+        }
+        return apiList;
+    }
+
+    /// <summary>
+    /// 设置基础接口资源
+    /// </summary>
+    /// <param name="input"></param>
+    /// <returns></returns>
+    [DisplayName("设置基础接口资源")]
+    public async Task SetBaseApi(BaseApiInput input)
+    {
+        _sysCacheService.Remove(CacheConst.KeyBaseApi);
+
+        await _sysBaseApiService.SetBaseApi(input);
+    }
+
+    /// <summary>
+    /// 获取基础接口资源集合
+    /// </summary>
+    /// <returns></returns>
+    [DisplayName("获取基础接口资源集合")]
+    public async Task<List<string>> GetBaseApiList()
+    {
+        var apiList = _sysCacheService.Get<List<string>>(CacheConst.KeyBaseApi);
+        if (apiList == null)
+        {
+            apiList = await _sysBaseApiService.GetBaseApiList();
+            _sysCacheService.Set(CacheConst.KeyBaseApi, apiList);
         }
         return apiList;
     }

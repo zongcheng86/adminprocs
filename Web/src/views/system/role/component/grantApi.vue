@@ -30,7 +30,7 @@
 			<template #footer>
 				<div style="margin-bottom: 20px; margin-right: 20px">
 					<el-button @click="cancel">取 消</el-button>
-					<el-button type="primary" @click="submit">确认授权接口资源</el-button>
+					<el-button type="primary" @click="submit">确 定</el-button>
 				</div>
 			</template>
 		</el-drawer>
