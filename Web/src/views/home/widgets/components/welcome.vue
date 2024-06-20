@@ -46,7 +46,7 @@ export default {
 
 <script setup lang="ts" name="welcome">
 const godoc = () => {
-	window.open('https://gitee.com/zuohuaijun/Admin.NET.git');
+	window.open('http://101.43.53.74:5050/');
 };
 </script>
 

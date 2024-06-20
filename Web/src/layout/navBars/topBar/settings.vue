@@ -468,7 +468,7 @@ import Watermark from '/@/utils/watermark';
 import commonFunction from '/@/utils/commonFunction';
 import other from '/@/utils/other';
 import mittBus from '/@/utils/mitt';
-import chineseColorArr from '/public/colors';
+import chineseColorArr from './colors.json';
 
 // 定义变量内容
 const { locale } = useI18n();
