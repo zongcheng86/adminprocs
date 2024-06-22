@@ -163,11 +163,7 @@ public class SysDatabaseService : IDynamicApiController, ITransient
     public void DeleteColumn(DeleteDbColumnInput input)
     {
         var db = _db.AsTenant().GetConnectionScope(input.ConfigId);
-        // 当只有1列时，直接删除表
-        if (db.DbMaintenance.GetColumnInfosByTableName(input.TableName, false).Count == 1)
-            db.DbMaintenance.DropTable(input.TableName);
-        else
-            db.DbMaintenance.DropColumn(input.TableName, input.DbColumnName);
+        db.DbMaintenance.DropColumn(input.TableName, input.DbColumnName);
     }
 
     /// <summary>
@@ -258,7 +254,8 @@ public class SysDatabaseService : IDynamicApiController, ITransient
         {
             if (db.DbMaintenance.IsAnyTableRemark(input.TableName))
                 db.DbMaintenance.DeleteTableRemark(input.TableName);
-            else
+
+            if (!string.IsNullOrWhiteSpace(input.Description))
                 db.DbMaintenance.AddTableRemark(input.TableName, input.Description);
         }
         catch (NotSupportedException ex)

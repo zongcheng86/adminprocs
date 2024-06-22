@@ -16,7 +16,7 @@
 					<el-button-group>
 						<el-button icon="ele-Plus" type="primary" @click="openAddTable"> 增加表 </el-button>
 						<el-button icon="ele-Edit" @click="openEditTable"> 编辑表 </el-button>
-						<el-button icon="ele-Delete" type="danger" @click="delTable"> 删除表 </el-button>
+						<el-button icon="ele-Delete" type="danger" @click="delTable" disabled> 删除表 </el-button>
 						<el-button icon="ele-View" @click="visualTable"> 可视化 </el-button>
 					</el-button-group>
 					<el-button-group style="padding-left: 10px">
@@ -136,7 +136,7 @@ const handleQueryTable = async () => {
 	var res = await getAPI(SysDatabaseApi).apiSysDatabaseTableListConfigIdGet(state.configId);
 	let tableData = res.data.result ?? [];
 	tableData.forEach((element: any) => {
-		// 排除 zero_ 开头的表
+		//排除zero_开头的表
 		if (!element.name.startsWith('zero_')) {
 			state.tableData.push(element);
 		}
@@ -147,9 +147,10 @@ const handleQueryTable = async () => {
 // 列查询操作
 const handleQueryColumn = async () => {
 	state.columnData = [];
-	if (state.tableName == '') return;
+	if (state.tableName == '' || typeof state.tableName == 'undefined') return;
 
 	state.loading1 = true;
+	state.tableData = [];
 	var res = await getAPI(SysDatabaseApi).apiSysDatabaseColumnListTableNameConfigIdGet(state.tableName, state.configId);
 	state.columnData = res.data.result ?? [];
 	state.loading1 = false;
