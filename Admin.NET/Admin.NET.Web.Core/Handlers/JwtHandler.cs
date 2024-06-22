@@ -86,7 +86,8 @@ namespace Admin.NET.Web.Core
             // 接口路由权限
             var path = httpContext.Request.Path.ToString();
 
-            var sysRoleService = App.GetRequiredService<SysRoleService>();
+            var serviceScope = httpContext.RequestServices.CreateScope();
+            var sysRoleService = serviceScope.ServiceProvider.GetRequiredService<SysRoleService>();
 
             // 若当前路由在基础接口资源集合里面则放行
             var baseApis = await sysRoleService.GetBaseApiList();
