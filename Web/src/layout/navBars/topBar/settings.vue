@@ -447,7 +447,7 @@
 						<div class="traditionalColors" :style="'background:' + i.hex">
 							<el-icon class="traditionalColors-circleCheck" v-if="getThemeConfig.primary == i.hex" size="20" color="#fff"><ele-CircleCheck /></el-icon>
 						</div>
-						<div class="mt5 traditionalColors-chines">{{ i.name }}</div>
+						<div class="traditionalColors-chines mt10" style="cursor: grab;">{{ i.name }}</div>
 					</el-col>
 				</el-row>
 			</div>
@@ -483,6 +483,7 @@ const state = reactive({
 
 // 更换主题色
 const cliChineseColor = (e) => {
+	navigator.clipboard.writeText(e)
 	getThemeConfig.value.primary = e;
 	onColorPickerChange();
 };
@@ -888,5 +889,18 @@ defineExpose({
 			margin: 10px 0 0;
 		}
 	}
+}
+
+.traditionalColors{
+	height: 50px;
+	position: relative;
+}
+.traditionalColors-chines{
+	text-align: center;
+}
+.traditionalColors-circleCheck{
+	position: absolute;
+	left: calc(50% - 10px);
+	top: calc(50% - 10px);
 }
 </style>
