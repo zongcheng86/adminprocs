@@ -68,7 +68,7 @@ public partial class SysOAuthUser : EntityBase
     /// </summary>
     [SugarColumn(ColumnDescription = "昵称", Length = 64)]
     [Required, MaxLength(64)]
-    public string NickName { get; set; }
+    public string? NickName { get; set; }
 
     /// <summary>
     /// 头像
