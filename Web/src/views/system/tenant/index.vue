@@ -17,6 +17,9 @@
 				<el-form-item>
 					<el-button type="primary" icon="ele-Plus" @click="openAddTenant" v-auth="'sysTenant:add'"> 新增 </el-button>
 				</el-form-item>
+				<el-form-item>
+					<el-button type="danger" icon="ele-Refresh" @click="syncTenantDb" plain> 同步所有租户数据库 </el-button>
+				</el-form-item>
 			</el-form>
 		</el-card>
 
@@ -239,7 +242,7 @@ const createTenant = (row: any) => {
 		type: 'warning',
 	})
 		.then(async () => {
-			await getAPI(SysTenantApi).apiSysTenantCreateDbPost({ id: row.id });
+			await getAPI(SysTenantApi).apiSysTenantInitTenantDbPost({ id: row.id });
 			ElMessage.success('创建/更新租户数据库成功');
 		})
 		.catch(() => {});
@@ -255,5 +258,21 @@ const changeStatus = (row: any) => {
 		.catch(() => {
 			row.status = row.status == 1 ? 2 : 1;
 		});
+};
+
+// 同步所有租户数据库
+const syncTenantDb = (row: any) => {
+	ElMessageBox.confirm(`确定同步所有租户数据库?`, '提示', {
+		confirmButtonText: '确定',
+		cancelButtonText: '取消',
+		type: 'warning',
+	})
+		.then(async () => {
+			state.loading = true;
+			await getAPI(SysTenantApi).apiSysTenantSyncTenantDbPost();
+			ElMessage.success('同步成功');
+			state.loading = false;
+		})
+		.catch(() => {});
 };
 </script>
