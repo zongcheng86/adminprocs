@@ -35,14 +35,17 @@ public class RoleApiJob : IJob
         var sysRoleApis = new List<SysRoleApi>();
         foreach (var baseApi in apiList)
         {
-            foreach (var api in baseApi.Apis)
+            foreach (var controller in baseApi.Children)
             {
                 // 排除租户管理接口
-                if (api.ControllerName == "sysTenant") continue;
+                if (controller.Name == "sysTenant") continue;
 
-                // 为系统管理员分配接口
-                sysRoleApis.Add(new SysRoleApi { Id = 1400000000101 + index, RoleId = 1300000000101, Route = api.Route });
-                index++;
+                foreach (var api in controller.Children)
+                {
+                    // 为系统管理员分配接口
+                    sysRoleApis.Add(new SysRoleApi { Id = 1400000000101 + index, RoleId = 1300000000101, Route = api.Route });
+                    index++;
+                }
             }
         }
         var db = serviceScope.ServiceProvider.GetRequiredService<ISqlSugarClient>();

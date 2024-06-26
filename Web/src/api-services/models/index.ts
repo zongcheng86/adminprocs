@@ -98,7 +98,6 @@ export * from './admin-result-visual-db-table';
 export * from './admin-result-wechat-pay-output';
 export * from './admin-result-wx-open-id-output';
 export * from './admin-result-wx-phone-output';
-export * from './api-info';
 export * from './api-output';
 export * from './assembly';
 export * from './base-api-input';

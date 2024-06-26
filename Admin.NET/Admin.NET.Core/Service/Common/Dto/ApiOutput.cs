@@ -7,30 +7,14 @@
 namespace Admin.NET.Core.Service;
 
 /// <summary>
-/// 接口/动态API输出
+/// 接口/动态API 树形列表
 /// </summary>
 public class ApiOutput
 {
     /// <summary>
-    /// 组名称
+    /// 名称（组名、路由名）
     /// </summary>
-    public string GroupName { get; set; }
-
-    /// <summary>
-    /// 接口列表
-    /// </summary>
-    public List<ApiInfo> Apis { get; set; } = new List<ApiInfo>();
-}
-
-/// <summary>
-/// 接口/动态API信息
-/// </summary>
-public class ApiInfo
-{
-    /// <summary>
-    /// 接口名称
-    /// </summary>
-    public string DisplayName { get; set; }
+    public string Name { get; set; }
 
     /// <summary>
     /// 路由
@@ -43,17 +27,12 @@ public class ApiInfo
     public string HttpMethod { get; set; }
 
     /// <summary>
-    /// 控制器名称
+    /// 排序
     /// </summary>
-    public string ControllerName { get; set; }
+    public int Order { get; set; }
 
     /// <summary>
-    /// 方法名称
+    /// 接口列表
     /// </summary>
-    public string ActionName { get; set; }
-
-    ///// <summary>
-    ///// 组名称
-    ///// </summary>
-    //public string GroupName { get; set; }
+    public List<ApiOutput> Children { get; set; } = new List<ApiOutput>();
 }
