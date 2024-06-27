@@ -188,12 +188,12 @@ public static class SqlSugarSetup
                     dynamic entityValue = entityInfo.EntityValue;
                     if (entityInfo.PropertyName == nameof(EntityTenantId.TenantId))
                     {
-                        if (entityValue.TenantId == 0)
+                        if (entityValue.TenantId == null || entityValue.TenantId == 0)
                             entityInfo.SetValue(App.User.FindFirst(ClaimConst.TenantId)?.Value);
                     }
                     else if (entityInfo.PropertyName == nameof(EntityBase.CreateUserId))
                     {
-                        if (entityValue.CreateUserId == 0)
+                        if (entityValue.CreateUserId == null || entityValue.CreateUserId == 0)
                             entityInfo.SetValue(App.User.FindFirst(ClaimConst.UserId)?.Value);
                     }
                     else if (entityInfo.PropertyName == nameof(EntityBase.CreateUserName))
@@ -203,7 +203,7 @@ public static class SqlSugarSetup
                     }
                     else if (entityInfo.PropertyName == nameof(EntityBaseData.CreateOrgId))
                     {
-                        if (entityValue.CreateOrgId == 0)
+                        if (entityValue.CreateOrgId == null || entityValue.CreateOrgId == 0)
                             entityInfo.SetValue(App.User.FindFirst(ClaimConst.OrgId)?.Value);
                     }
                     else if (entityInfo.PropertyName == nameof(EntityBaseData.CreateOrgName))
