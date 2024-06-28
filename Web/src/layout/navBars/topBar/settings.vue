@@ -447,7 +447,8 @@
 						<div class="traditionalColors" :style="'background:' + i.hex">
 							<el-icon class="traditionalColors-circleCheck" v-if="getThemeConfig.primary == i.hex" size="20" color="#fff"><ele-CircleCheck /></el-icon>
 						</div>
-						<div class="traditionalColors-chines mt10" style="cursor: grab;">{{ i.name }}</div>
+						<div class="traditionalColors-chines mt10" style="cursor: grab">{{ i.name }}</div>
+						<div class="traditionalColors-chines" style="cursor: grab; color: gray">{{ i.hex }}</div>
 					</el-col>
 				</el-row>
 			</div>
@@ -482,10 +483,12 @@ const state = reactive({
 });
 
 // 更换主题色
-const cliChineseColor = (e) => {
-	navigator.clipboard.writeText(e)
+const cliChineseColor = (e: any) => {
+	navigator.clipboard.writeText(e);
 	getThemeConfig.value.primary = e;
 	onColorPickerChange();
+
+	ElMessage.info(`主题色已复制：【${e}】`);
 };
 
 // 获取布局配置信息
@@ -891,14 +894,14 @@ defineExpose({
 	}
 }
 
-.traditionalColors{
+.traditionalColors {
 	height: 50px;
 	position: relative;
 }
-.traditionalColors-chines{
+.traditionalColors-chines {
 	text-align: center;
 }
-.traditionalColors-circleCheck{
+.traditionalColors-circleCheck {
 	position: absolute;
 	left: calc(50% - 10px);
 	top: calc(50% - 10px);
