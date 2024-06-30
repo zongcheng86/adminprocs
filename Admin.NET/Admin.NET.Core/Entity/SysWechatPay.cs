@@ -154,7 +154,7 @@ public partial class SysWechatPay : EntityBase
     /// <summary>
     /// 子商户AppId
     /// </summary>
-    [SugarColumn(ColumnDescription = "回调通知地址")]
+    [SugarColumn(ColumnDescription = "子商户AppId")]
     public string? SubAppId { get; set; }
 
     /// <summary>
