@@ -32,6 +32,7 @@
 		"echarts-gl": "^2.0.9",
 		"echarts-wordcloud": "^2.1.0",
 		"element-plus": "^2.7.6",
+		"exceljs": "^4.4.0",
 		"ezuikit": "^1.0.0",
 		"ezuikit-js": "^8.0.5",
 		"gcoord": "^1.0.6",
@@ -67,6 +68,11 @@
 		"vue-signature-pad": "^3.0.2",
 		"vue3-tree-org": "^4.2.2",
 		"vuedraggable": "4.0.3",
+		"vxe-pc-ui": "^4.0.42",
+		"vxe-table": "^4.7.39",
+		"vxe-table-plugin-element": "^4.0.4",
+		"vxe-table-plugin-export-xlsx": "^4.0.4",
+		"xe-utils": "^3.5.27",
 		"xlsx-js-style": "^1.2.0"
 	},
 	"devDependencies": {
@@ -81,7 +87,7 @@
 		"@vitejs/plugin-vue-jsx": "^4.0.0",
 		"@vue/compiler-sfc": "^3.4.31",
 		"code-inspector-plugin": "^0.14.2",
-		"eslint": "^9.5.0",
+		"eslint": "^9.6.0",
 		"eslint-plugin-vue": "^9.26.0",
 		"less": "^4.2.0",
 		"prettier": "^3.3.2",

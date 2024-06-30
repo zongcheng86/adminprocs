@@ -69,7 +69,7 @@ const onThemeConfigChange = () => {
 	cursor: pointer;
 	animation: logoAnimation 0.3s ease-in-out;
 	&-img {
-		width: 20px;
+		width: 35px;
 		margin: auto;
 	}
 	&:hover {

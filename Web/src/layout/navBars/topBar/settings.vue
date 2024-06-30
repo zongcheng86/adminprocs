@@ -437,7 +437,7 @@
 		<el-dialog v-model="state.onColorSet">
 			<template #header>
 				<div style="color: #fff">
-					<el-icon size="16" style="margin-right: 3px; display: inline; vertical-align: middle"> <ele-Edit /> </el-icon>
+					<el-icon size="16" style="margin-right: 3px; display: inline; vertical-align: middle"> <ele-MagicStick /> </el-icon>
 					<span> 中国传统颜色 </span>
 				</div>
 			</template>
@@ -510,9 +510,11 @@ const onColorPickerChange = () => {
 	// 颜色加深
 	document.documentElement.style.setProperty('--el-color-primary-dark-2', `${getDarkColor(getThemeConfig.value.primary, 0.1)}`);
 	document.documentElement.style.setProperty('--el-color-primary', getThemeConfig.value.primary);
+	document.documentElement.style.setProperty('--vxe-ui-font-primary-color', getThemeConfig.value.primary);
 	// 颜色变浅
 	for (let i = 1; i <= 9; i++) {
 		document.documentElement.style.setProperty(`--el-color-primary-light-${i}`, `${getLightColor(getThemeConfig.value.primary, i / 10)}`);
+		if (i == 3) document.documentElement.style.setProperty('--vxe-ui-font-primary-lighten-color', `${getLightColor(getThemeConfig.value.primary, i / 10)}`);
 	}
 	setDispatchThemeConfig();
 };
@@ -625,8 +627,13 @@ const onAddFilterChange = (attr: string) => {
 // 4、界面显示 --> 深色模式
 const onAddDarkChange = () => {
 	const body = document.documentElement as HTMLElement;
-	if (getThemeConfig.value.isIsDark) body.setAttribute('data-theme', 'dark');
-	else body.setAttribute('data-theme', '');
+	if (getThemeConfig.value.isIsDark) {
+		body.setAttribute('data-theme', 'dark');
+		body.setAttribute('data-vxe-ui-theme', 'dark');
+	} else {
+		body.setAttribute('data-theme', '');
+		body.setAttribute('data-vxe-ui-theme', 'light');
+	}
 };
 // 4、界面显示 --> 开启水印
 const onWatermarkChange = () => {
@@ -905,5 +912,10 @@ defineExpose({
 	position: absolute;
 	left: calc(50% - 10px);
 	top: calc(50% - 10px);
+}
+:deep(#color-box) {
+	.el-dialog__body {
+		padding: 0 !important;
+	}
 }
 </style>
