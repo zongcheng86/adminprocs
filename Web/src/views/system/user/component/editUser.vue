@@ -263,6 +263,7 @@
 import { onMounted, reactive, ref } from 'vue';
 import { storeToRefs } from 'pinia';
 import { useUserInfo } from '/@/stores/userInfo';
+
 import { getAPI } from '/@/utils/axios-utils';
 import { SysPosApi, SysRoleApi, SysUserApi } from '/@/api-services/api';
 import { RoleOutput, SysOrg, PagePosOutput, UpdateUserInput } from '/@/api-services/models';
@@ -284,6 +285,7 @@ const state = reactive({
 	roleData: [] as Array<RoleOutput>, // 角色数据
 });
 
+// 页面初始化
 onMounted(async () => {
 	state.loading = true;
 	const { data } = await getAPI(SysPosApi).apiSysPosPagePost({ page: 1, pageSize: 9999 });

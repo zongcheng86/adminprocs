@@ -8,7 +8,7 @@
 				</div>
 			</template>
 			<el-form :model="state.ruleForm" ref="ruleFormRef" label-width="auto">
-				<el-row :gutter="35">
+				<el-row :gutter="10">
 					<el-col :xs="24" :sm="24" :md="24" :lg="24" :xl="24" class="mb20">
 						<el-form-item label="角色名称" prop="name" :rules="[{ required: true, message: '角色名称不能为空', trigger: 'blur' }]">
 							<el-input v-model="state.ruleForm.name" placeholder="角色名称" clearable />
@@ -48,7 +48,7 @@
 								icon="ele-Menu"
 								highlight-current
 								default-expand-all
-								style="height: 600px; overflow-y: auto; width: 100%"
+								style="height: 500px; overflow-y: auto; width: 100%"
 							/>
 						</el-form-item>
 					</el-col>
@@ -85,6 +85,7 @@ const state = reactive({
 	menuData: [] as Array<SysMenu>, // 菜单数据
 });
 
+// 页面初始化
 onMounted(async () => {
 	state.loading = true;
 	var res = await getAPI(SysMenuApi).apiSysMenuListGet();

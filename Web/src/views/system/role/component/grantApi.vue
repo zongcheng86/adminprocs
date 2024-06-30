@@ -56,6 +56,7 @@
 import { reactive, onMounted, ref, watch } from 'vue';
 import type { ElTree } from 'element-plus';
 import { Search, MoreFilled } from '@element-plus/icons-vue';
+
 import { getAPI } from '/@/utils/axios-utils';
 import { SysCommonApi, SysRoleApi } from '/@/api-services/api';
 
@@ -73,14 +74,17 @@ const state = reactive({
 	selectedTabName: 0,
 });
 
+// 页面初始化
 onMounted(() => {
 	initTreeData();
 });
 
+// 节点过滤
 watch(filterText, (val) => {
 	treeRef.value!.filter(val);
 });
 
+// 初始化树
 const initTreeData = async () => {
 	state.loading = true;
 	var res = await getAPI(SysCommonApi).apiSysCommonApiListGet();
@@ -111,6 +115,7 @@ const openDrawer = async (row: any) => {
 	state.loading = false;
 };
 
+// 节点过滤
 const filterNode = (value: string, data: any) => {
 	if (!value) return true;
 	return data.route.includes(value);

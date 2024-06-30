@@ -171,6 +171,7 @@ import CropperDialog from '/@/components/cropper/index.vue';
 import VueGridLayout from 'vue-grid-layout';
 import { sm2 } from 'sm-crypto-v2';
 import { clearAccessTokens, getAPI } from '/@/utils/axios-utils';
+
 import { SysFileApi, SysUserApi } from '/@/api-services/api';
 import { ChangePwdInput, SysUser, SysFile } from '/@/api-services/models';
 
@@ -200,6 +201,7 @@ const state = reactive({
 	cropperTitle: '',
 });
 
+// 页面初始化
 onMounted(async () => {
 	state.loading = true;
 	var res = await getAPI(SysUserApi).apiSysUserBaseInfoGet();
@@ -207,6 +209,7 @@ onMounted(async () => {
 	state.loading = false;
 });
 
+// 签名监听
 watch(state.signOptions, () => {
 	signaturePadRef.value.signaturePad.penColor = state.signOptions.penColor;
 	signaturePadRef.value.signaturePad.minWidth = state.signOptions.minWidth;
