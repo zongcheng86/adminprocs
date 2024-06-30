@@ -99,6 +99,7 @@ const state = reactive({
 	visible: false,
 	title: '',
 });
+
 //表格参数配置
 const options = useVxeTable<PosOutput>({
 	id: 'sysPos',
@@ -106,10 +107,10 @@ const options = useVxeTable<PosOutput>({
 	columns: [
 		// { type: 'checkbox', width: 40, fixed: 'left' },
 		{ type: 'seq', title: '序号', width: 60, fixed: 'left' },
-		{ field: 'name', title: '职位名称', minWidth: 200, showOverflow: 'tooltip', sortable: true },
-		{ field: 'code', title: '职位编码', minWidth: 200, showOverflow: 'tooltip', sortable: true },
-		{ field: 'orderNo', title: '排序', width: 80, showOverflow: 'tooltip', sortable: true },
-		{ field: 'status', title: '状态', width: 80, showOverflow: 'tooltip', sortable: true, slots: { default: 'row_status' } },
+		{ field: 'name', title: '职位名称', minWidth: 200, showOverflow: 'tooltip' },
+		{ field: 'code', title: '职位编码', minWidth: 200, showOverflow: 'tooltip' },
+		{ field: 'orderNo', title: '排序', width: 80, showOverflow: 'tooltip' },
+		{ field: 'status', title: '状态', width: 80, showOverflow: 'tooltip', slots: { default: 'row_status' } },
 		{ field: '', title: '修改记录', width: 100, showOverflow: 'tooltip', slots: { default: 'row_record' } },
 		{ title: '操作', fixed: 'right', width: 100, showOverflow: true, slots: { default: 'row_buttons' } },
 	],

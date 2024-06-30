@@ -1,10 +1,10 @@
 <template>
-	<el-card class="box-card" shadow="hover" style="height: 100%" body-style="height:100%; overflow:auto">
+	<el-card class="box-card" shadow="hover" body-style="height:100%;overflow:auto;padding:5px;width:100%;">
 		<template #header>
 			<div class="card-header">
 				<div class="tree-h-flex">
 					<div class="tree-h-left">
-						<el-input :prefix-icon="Search" v-model="filterText" placeholder="机构名称" />
+						<el-input :prefix-icon="Search" v-model.lazy="filterText" clearable placeholder="机构名称" />
 					</div>
 					<div class="tree-h-right">
 						<el-dropdown @command="handleCommand">
@@ -23,30 +23,33 @@
 							</template>
 						</el-dropdown>
 					</div>
+					<el-checkbox v-if="!props.checkStrictly && state.isShowCheckbox" v-model="state.strictly" label="联动" style="margin-left: 8px" border />
 				</div>
 			</div>
 		</template>
 		<div style="margin-bottom: 45px" v-loading="state.loading">
-			<el-tree
-				ref="treeRef"
-				class="filter-tree"
-				:data="state.orgData"
-				node-key="id"
-				:props="{ children: 'children', label: 'name' }"
-				:filter-node-method="filterNode"
-				@node-click="nodeClick"
-				:show-checkbox="state.isShowCheckbox"
-				:default-checked-keys="state.ownOrgData"
-				highlight-current
-				check-strictly
-			>
-				<template #default="{ node }">
-					<el-icon v-if="node.level == 1" size="16" style="margin-right: 3px; display: inline; vertical-align: middle"><ele-School /></el-icon>
-					<el-icon v-else-if="node.level == 2" size="16" style="margin-right: 3px; display: inline; vertical-align: middle"><ele-PriceTag /></el-icon>
-					<el-icon v-else size="16" style="margin-right: 3px; display: inline; vertical-align: middle"><ele-CollectionTag /></el-icon>
-					{{ node.label }}
-				</template>
-			</el-tree>
+			<el-scrollbar>
+				<el-tree
+					ref="treeRef"
+					class="filter-tree"
+					:data="state.orgData"
+					node-key="id"
+					:props="{ children: 'children', label: 'name' }"
+					:filter-node-method="filterNode"
+					@node-click="nodeClick"
+					:show-checkbox="state.isShowCheckbox"
+					:default-checked-keys="state.ownOrgData"
+					highlight-current
+					:check-strictly="!state.strictly"
+				>
+					<template #default="{ node }">
+						<el-icon v-if="node.level == 1" size="16" style="margin-right: 3px; display: inline; vertical-align: middle"><ele-School /></el-icon>
+						<el-icon v-else-if="node.level == 2" size="16" style="margin-right: 3px; display: inline; vertical-align: middle"><ele-PriceTag /></el-icon>
+						<el-icon v-else size="16" style="margin-right: 3px; display: inline; vertical-align: middle"><ele-CollectionTag /></el-icon>
+						{{ node.label }}
+					</template>
+				</el-tree>
+			</el-scrollbar>
 		</div>
 	</el-card>
 </template>
@@ -59,6 +62,11 @@ import { Search, MoreFilled } from '@element-plus/icons-vue';
 import { getAPI } from '/@/utils/axios-utils';
 import { SysOrgApi } from '/@/api-services/api';
 import { SysOrg } from '/@/api-services/models';
+import { TreeKey } from 'element-plus/es/components/tree/src/tree.type';
+
+const props = defineProps({
+	checkStrictly: { type: Boolean, defaul: true },
+});
 
 const filterText = ref('');
 const treeRef = ref<InstanceType<typeof ElTree>>();
@@ -67,21 +75,26 @@ const state = reactive({
 	orgData: [] as Array<SysOrg>,
 	isShowCheckbox: false,
 	ownOrgData: [],
+	strictly: false,
 });
 
-onMounted(() => {
-	initTreeData();
+// 页面初始化
+onMounted(async () => {
+	await fetchTreeData();
 });
 
+// 查询监听
 watch(filterText, (val) => {
 	treeRef.value!.filter(val);
 });
 
-const initTreeData = async () => {
-	state.loading = true;
+// 获取树数据
+const fetchTreeData = async (showLoading: boolean = true) => {
+	if (showLoading) state.loading = true;
 	var res = await getAPI(SysOrgApi).apiSysOrgListGet(0);
 	state.orgData = res.data.result ?? [];
-	state.loading = false;
+	if (showLoading) state.loading = false;
+	return res.data.result ?? [];
 };
 
 // 设置默认选择
@@ -96,11 +109,13 @@ const getCheckedKeys = () => {
 	return treeRef.value!.getCheckedKeys();
 };
 
+// 节点过滤
 const filterNode = (value: string, data: any) => {
 	if (!value) return true;
 	return data.name.includes(value);
 };
 
+// 节点操作
 const handleCommand = async (command: string | number | object) => {
 	if ('expandAll' == command) {
 		for (let i = 0; i < treeRef.value!.store._getAllNodes().length; i++) {
@@ -111,8 +126,9 @@ const handleCommand = async (command: string | number | object) => {
 			treeRef.value!.store._getAllNodes()[i].expanded = false;
 		}
 	} else if ('refresh' == command) {
-		initTreeData();
+		fetchTreeData();
 	} else if ('rootNode' == command) {
+		treeRef.value?.setCurrentKey();
 		emits('node-click', { id: 0, name: '' });
 	}
 };
@@ -123,11 +139,22 @@ const nodeClick = (node: any) => {
 	emits('node-click', { id: node.id, name: node.name });
 };
 
+//设置当前选中节点
+const setCurrentKey = (key?: TreeKey | undefined, shouldAutoExpandParent?: boolean | undefined) => {
+	treeRef.value?.setCurrentKey(key, shouldAutoExpandParent);
+};
+
 // 导出对象
-defineExpose({ initTreeData, setCheckedKeys, getCheckedKeys });
+defineExpose({ fetchTreeData, setCheckedKeys, getCheckedKeys, setCurrentKey });
 </script>
 
 <style lang="scss" scoped>
+.box-card {
+	flex: 1;
+	> :deep(.el-card__header) {
+		padding: 5px;
+	}
+}
 .tree-h-flex {
 	display: flex;
 }
