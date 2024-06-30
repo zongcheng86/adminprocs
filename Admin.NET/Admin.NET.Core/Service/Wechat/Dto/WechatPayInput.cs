@@ -32,6 +32,16 @@ public class WechatPayTransactionInput
     /// 优惠标记
     /// </summary>
     public string GoodsTag { get; set; }
+
+    /// <summary>
+    /// 关联的商户订单号
+    /// </summary>
+    public long OrderId { get; set; }
+
+    /// <summary>
+    /// 关联的商户订单付款状态(或者为第几次支付，有些订单涉及多次支付，比如先付预付款，后补尾款)
+    /// </summary>
+    public int OrderStatus { get; set; } = 0;
 }
 
 public class WechatPayParaInput
@@ -40,4 +50,95 @@ public class WechatPayParaInput
     /// 订单Id
     /// </summary>
     public string PrepayId { get; set; }
+}
+
+
+public class RefundRequestInput // : WechatTenpayRequest
+{
+    /// <summary>
+    /// 商户订单号(原支付交易对应的付款单号)
+    /// </summary>
+    public string OutTradeNumber { get; set; }
+    ///// <summary>
+    ///// 退款单号
+    ///// </summary>
+    //public string OutRefundNumber { get; set; }
+    /// <summary>
+    /// 原订单金额(分)
+    /// </summary>
+    public int Total { get; set; }
+    /// <summary>
+    /// 退款金额(分)
+    /// </summary>
+    public int Refund { get; set; }
+    /// <summary>
+    /// 退款原因
+    /// </summary>
+    public string Reason { get; set; }
+    /// <summary>
+    /// 关联的商户订单号
+    /// </summary>
+    public long OrderId { get; set; }
+    /// <summary>
+    /// 关联的商户订单状态(或者为第几次支付，有些订单涉及多次支付，比如先付预付款，后补尾款)
+    /// </summary>
+    public int OrderStatus { get; set; }
+    /// <summary>
+    /// 关联的商户商品编码
+    /// </summary>
+    public string MerchantGoodsId { get; set; }
+    /// <summary>
+    /// 关联的商户商品名称
+    /// </summary>
+    public string GoodsName { get; set; }
+    /// <summary>
+    /// 关联的商户商品单价
+    /// </summary>
+    public int UnitPrice { get; set; } = 0;
+    /// <summary>
+    /// 关联的商户商品退款金额
+    /// </summary>
+    public int RefundAmount { get; set; } = 0;
+    /// <summary>
+    /// 关联的商户商品退货数量
+    /// </summary>
+    public int RefundQuantity { get; set; } = 1;
+    /// <summary>
+    /// 附加数据
+    /// </summary>
+    public string Attachment { get; set; }
+    /// <summary>
+    /// 备注
+    /// </summary>
+    public string Remark { get; set; }
+}
+
+public class PageSysWechatPayInput : BasePageInput
+{
+    /// <summary>
+    /// order_id
+    /// </summary>
+    /// <example></example>
+    public long? OrderId { get; set; } = -1;
+    /// <summary>
+    /// order_status
+    /// </summary>
+    /// <example></example>
+    public long? OrderStatus { get; set; } = -1;
+
+    /// <summary>
+    /// out_trade_number
+    /// </summary>
+    /// <example></example>
+    public string OutTradeNumber { get; set; }
+    /// <summary>
+    /// success_time范围
+    /// </summary>
+    /// <example></example>
+    public List<DateTime?> SuccessTimeRange { get; set; }
+    /// <summary>
+    /// expire_time范围
+    /// </summary>
+    /// <example></example>
+    public List<DateTime?> ExpireTimeRange { get; set; }
 }

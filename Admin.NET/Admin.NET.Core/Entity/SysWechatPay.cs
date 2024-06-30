@@ -15,6 +15,12 @@ namespace Admin.NET.Core;
 public partial class SysWechatPay : EntityBase
 {
     /// <summary>
+    /// 关联的商户订单号
+    /// </summary>
+    [SugarColumn(ColumnDescription = "OrderId")]
+    public virtual long OrderId { get; set; }
+
+    /// <summary>
     /// 关联的商户订单状态(或者为第几次支付，有些订单涉及多次支付，比如先付预付款，后补尾款)
     /// </summary>
     [SugarColumn(ColumnDescription = "OrderStatus")]

@@ -28,3 +28,9 @@ public class WechatPayOutput
     /// </summary>
     public string GoodsTag { get; set; }
 }
+
+public class CreatePayTransactionOutput
+{
+    public string PrepayId { get; set; }
+    public string OutTradeNumber { get; set; }
+}
