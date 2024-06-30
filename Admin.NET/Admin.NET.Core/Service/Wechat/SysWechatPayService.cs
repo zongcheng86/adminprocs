@@ -12,18 +12,20 @@ namespace Admin.NET.Core.Service;
 [ApiDescriptionSettings(Order = 210)]
 public class SysWechatPayService : IDynamicApiController, ITransient
 {
-    private readonly SqlSugarRepository<SysWechatPay> _sysWechatPayUserRep;
-
+    private readonly SqlSugarRepository<SysWechatPay> _sysWechatPayRep;
+    private readonly SqlSugarRepository<SysWechatRefund> _sysWechatRefundRep;
     private readonly WechatPayOptions _wechatPayOptions;
     private readonly PayCallBackOptions _payCallBackOptions;
 
     private readonly WechatTenpayClient _wechatTenpayClient;
 
-    public SysWechatPayService(SqlSugarRepository<SysWechatPay> sysWechatPayUserRep,
-        IOptions<WechatPayOptions> wechatPayOptions,
-        IOptions<PayCallBackOptions> payCallBackOptions)
+    public SysWechatPayService(SqlSugarRepository<SysWechatPay> sysWechatPayRep
+        , SqlSugarRepository<SysWechatRefund> sysWechatRefundRep
+        , IOptions<WechatPayOptions> wechatPayOptions
+        , IOptions<PayCallBackOptions> payCallBackOptions)
     {
-        _sysWechatPayUserRep = sysWechatPayUserRep;
+        _sysWechatPayRep = sysWechatPayRep;
+        this._sysWechatRefundRep = sysWechatRefundRep;
         _wechatPayOptions = wechatPayOptions.Value;
         _payCallBackOptions = payCallBackOptions.Value;
 
@@ -64,11 +66,20 @@ public class SysWechatPayService : IDynamicApiController, ITransient
     /// 微信支付统一下单获取Id(商户直连) 🔖
     /// </summary>
     [DisplayName("微信支付统一下单获取Id(商户直连)")]
-    public async Task<dynamic> CreatePayTransaction([FromBody] WechatPayTransactionInput input)
+    public async Task<CreatePayTransactionOutput> CreatePayTransaction([FromBody] WechatPayTransactionInput input)
     {
+        string outTradeNumber = DateTimeOffset.Now.ToString("yyyyMMddHHmmssfff") + (new Random()).Next(100, 1000); // 微信需要的订单号(唯一)
+
+        //检查订单信息是否已存在(使用“商户交易单号+状态”唯一性判断)
+        var wechatPay = await _sysWechatPayRep.GetFirstAsync(u => u.OrderId == input.OrderId && u.OrderStatus == input.OrderStatus);
+        if (wechatPay != null)
+        {
+            outTradeNumber = wechatPay.OutTradeNumber;
+        }
+
         var request = new CreatePayTransactionJsapiRequest()
         {
-            OutTradeNumber = DateTimeOffset.Now.ToString("yyyyMMddHHmmssfff") + (new Random()).Next(100, 1000), // 订单号
+            OutTradeNumber = outTradeNumber,
             AppId = _wechatPayOptions.AppId,
             Description = input.Description,
             Attachment = input.Attachment,
@@ -80,27 +91,32 @@ public class SysWechatPayService : IDynamicApiController, ITransient
         };
         var response = await _wechatTenpayClient.ExecuteCreatePayTransactionJsapiAsync(request);
         if (!response.IsSuccessful())
-            throw Oops.Oh(response.ErrorMessage);
+            throw Oops.Oh<Exception>(response.ErrorMessage);
 
-        // 保存订单信息
-        var wechatPay = new SysWechatPay()
+        if (wechatPay == null)
         {
-            AppId = _wechatPayOptions.AppId,
-            MerchantId = _wechatPayOptions.MerchantId,
-            OutTradeNumber = request.OutTradeNumber,
-            Description = input.Description,
-            Attachment = input.Attachment,
-            GoodsTag = input.GoodsTag,
-            Total = input.Total,
-            OpenId = input.OpenId,
-            TransactionId = ""
-        };
-        await _sysWechatPayUserRep.InsertAsync(wechatPay);
+            // 保存订单信息
+            wechatPay = new SysWechatPay()
+            {
+                AppId = _wechatPayOptions.AppId,
+                MerchantId = _wechatPayOptions.MerchantId,
+                OutTradeNumber = request.OutTradeNumber,
+                Description = input.Description,
+                Attachment = input.Attachment,
+                GoodsTag = input.GoodsTag,
+                Total = input.Total,
+                OpenId = input.OpenId,
+                TransactionId = "",
+                OrderId = input.OrderId,
+                OrderStatus = input.OrderStatus
+            };
+            await _sysWechatPayRep.InsertAsync(wechatPay);
+        }
 
-        return new
+        return new CreatePayTransactionOutput
         {
-            response.PrepayId,
-            request.OutTradeNumber
+            PrepayId = response.PrepayId,
+            OutTradeNumber = request.OutTradeNumber
         };
     }
 
@@ -108,11 +124,20 @@ public class SysWechatPayService : IDynamicApiController, ITransient
     /// 微信支付统一下单获取Id(服务商模式) 🔖
     /// </summary>
     [DisplayName("微信支付统一下单获取Id(服务商模式)")]
-    public async Task<dynamic> CreatePayPartnerTransaction([FromBody] WechatPayTransactionInput input)
+    public async Task<CreatePayTransactionOutput> CreatePayPartnerTransaction([FromBody] WechatPayTransactionInput input)
     {
+        string outTradeNumber = DateTimeOffset.Now.ToString("yyyyMMddHHmmssfff") + (new Random()).Next(100, 1000); // 微信需要的订单号(唯一)
+
+        //检查订单信息是否已存在(使用“商户交易单号+状态”唯一性判断)
+        var wechatPay = await _sysWechatPayRep.GetFirstAsync(u => u.OrderId == input.OrderId && u.OrderStatus == input.OrderStatus);
+        if (wechatPay != null)
+        {
+            outTradeNumber = wechatPay.OutTradeNumber;
+        }
+
         var request = new CreatePayPartnerTransactionJsapiRequest()
         {
-            OutTradeNumber = DateTimeOffset.Now.ToString("yyyyMMddHHmmssfff") + (new Random()).Next(100, 1000), // 订单号
+            OutTradeNumber = outTradeNumber,
             AppId = _wechatPayOptions.AppId,
             MerchantId = _wechatPayOptions.MerchantId,
             SubAppId = _wechatPayOptions.AppId,
@@ -127,29 +152,31 @@ public class SysWechatPayService : IDynamicApiController, ITransient
         };
         var response = await _wechatTenpayClient.ExecuteCreatePayPartnerTransactionJsapiAsync(request);
         if (!response.IsSuccessful())
-            throw Oops.Oh(response.ErrorMessage);
-
-        // 保存订单信息
-        var wechatPay = new SysWechatPay()
+            throw Oops.Oh<Exception>($"JSAPI 下单失败（状态码：{response.GetRawStatus()}，错误代码：{response.ErrorCode}，错误描述：{response.ErrorMessage}）");
+        if (wechatPay == null)
         {
-            AppId = _wechatPayOptions.AppId,
-            MerchantId = _wechatPayOptions.MerchantId,
-            SubAppId = _wechatPayOptions.AppId,
-            SubMerchantId = _wechatPayOptions.MerchantId,
-            OutTradeNumber = request.OutTradeNumber,
-            Description = input.Description,
-            Attachment = input.Attachment,
-            GoodsTag = input.GoodsTag,
-            Total = input.Total,
-            OpenId = input.OpenId,
-            TransactionId = ""
-        };
-        await _sysWechatPayUserRep.InsertAsync(wechatPay);
+            // 保存订单信息
+            wechatPay = new SysWechatPay()
+            {
+                AppId = _wechatPayOptions.AppId,
+                MerchantId = _wechatPayOptions.MerchantId,
+                SubAppId = _wechatPayOptions.AppId,
+                SubMerchantId = _wechatPayOptions.MerchantId,
+                OutTradeNumber = request.OutTradeNumber,
+                Description = input.Description,
+                Attachment = input.Attachment,
+                GoodsTag = input.GoodsTag,
+                Total = input.Total,
+                OpenId = input.OpenId,
+                TransactionId = ""
+            };
+            await _sysWechatPayRep.InsertAsync(wechatPay);
+        }
 
-        return new
+        return new CreatePayTransactionOutput
         {
-            response.PrepayId,
-            request.OutTradeNumber
+            PrepayId = response.PrepayId,
+            OutTradeNumber = request.OutTradeNumber
         };
     }
 
@@ -161,7 +188,7 @@ public class SysWechatPayService : IDynamicApiController, ITransient
     [DisplayName("获取支付订单详情")]
     public async Task<SysWechatPay> GetPayInfo(string tradeId)
     {
-        return await _sysWechatPayUserRep.GetFirstAsync(u => u.OutTradeNumber == tradeId);
+        return await _sysWechatPayRep.GetFirstAsync(u => u.OutTradeNumber == tradeId);
     }
 
     /// <summary>
@@ -183,7 +210,7 @@ public class SysWechatPayService : IDynamicApiController, ITransient
             var callbackResource = _wechatTenpayClient.DecryptEventResource<TransactionResource>(callbackModel);
 
             // 修改订单支付状态
-            var wechatPay = await _sysWechatPayUserRep.GetFirstAsync(u => u.OutTradeNumber == callbackResource.OutTradeNumber
+            var wechatPay = await _sysWechatPayRep.GetFirstAsync(u => u.OutTradeNumber == callbackResource.OutTradeNumber
                 && u.MerchantId == callbackResource.MerchantId);
             if (wechatPay == null) return null;
             //wechatPay.OpenId = callbackResource.Payer.OpenId; // 支付者标识
@@ -198,7 +225,7 @@ public class SysWechatPayService : IDynamicApiController, ITransient
             wechatPay.PayerTotal = callbackResource.Amount.PayerTotal; // 用户支付金额
             wechatPay.SuccessTime = callbackResource.SuccessTime; // 支付完成时间
 
-            await _sysWechatPayUserRep.AsUpdateable(wechatPay).IgnoreColumns(true).ExecuteCommandAsync();
+            await _sysWechatPayRep.AsUpdateable(wechatPay).IgnoreColumns(true).ExecuteCommandAsync();
 
             return new WechatPayOutput()
             {
@@ -230,7 +257,7 @@ public class SysWechatPayService : IDynamicApiController, ITransient
             var callbackResource = _wechatTenpayClient.DecryptEventResource<PartnerTransactionResource>(callbackModel);
 
             // 修改订单支付状态
-            var wechatPay = await _sysWechatPayUserRep.GetFirstAsync(u => u.OutTradeNumber == callbackResource.OutTradeNumber
+            var wechatPay = await _sysWechatPayRep.GetFirstAsync(u => u.OutTradeNumber == callbackResource.OutTradeNumber
                 && u.MerchantId == callbackResource.MerchantId);
             if (wechatPay == null) return;
             //wechatPay.OpenId = callbackResource.Payer.OpenId; // 支付者标识
@@ -245,7 +272,187 @@ public class SysWechatPayService : IDynamicApiController, ITransient
             wechatPay.PayerTotal = callbackResource.Amount.PayerTotal; // 用户支付金额
             wechatPay.SuccessTime = callbackResource.SuccessTime; // 支付完成时间
 
-            await _sysWechatPayUserRep.AsUpdateable(wechatPay).IgnoreColumns(true).ExecuteCommandAsync();
+            await _sysWechatPayRep.AsUpdateable(wechatPay).IgnoreColumns(true).ExecuteCommandAsync();
         }
+    }
+
+    /// <summary>
+    /// 退款申请
+    /// https://pay.weixin.qq.com/docs/merchant/apis/mini-program-payment/create.html
+    /// </summary>
+    /// <param name="input"></param>
+    /// <returns></returns>
+    [DisplayName("微信退款申请)")]
+    public async Task Refund(RefundRequestInput input)
+    {
+        var request = new CreateRefundDomesticRefundRequest()
+        {
+            OutTradeNumber = input.OutTradeNumber,
+            OutRefundNumber = "REFUND_" + DateTimeOffset.Now.ToString("yyyyMMddHHmmssfff"),
+            Amount = new CreateRefundDomesticRefundRequest.Types.Amount()
+            {
+                Total = input.Total,
+                Refund = input.Refund
+            },
+            Reason = input.Reason,
+        };
+        var response = await _wechatTenpayClient.ExecuteCreateRefundDomesticRefundAsync(request);
+
+        if (!response.IsSuccessful())
+            throw Oops.Oh<Exception>($"JSAPI 退款申请失败（状态码：{response.GetRawStatus()}，错误代码：{response.ErrorCode}，错误描述：{response.ErrorMessage}）");
+
+        var wechatRefund = await _sysWechatRefundRep.GetFirstAsync(u => u.OutTradeNumber == input.OutTradeNumber);
+        if (wechatRefund == null)
+        {
+            // 保存退款申请信息
+            wechatRefund = new SysWechatRefund()
+            {
+                TransactionId = input.OutTradeNumber,
+                OutTradeNumber = request.OutTradeNumber,
+                OutRefundNo = request.OutTradeNumber, //每笔付款只退一次，所以这里直接用付款单号
+                Reason = request.Reason,
+                Refund = input.Refund,
+                Total = input.Total,
+                //NotifyUrl = "",
+                OrderId = input.OrderId,
+                OrderStatus = input.OrderStatus,
+                MerchantGoodsId = input.MerchantGoodsId,
+                GoodsName = input.GoodsName,
+                UnitPrice = input.UnitPrice,
+                RefundAmount = input.RefundAmount,
+                RefundQuantity = input.RefundQuantity,
+                Attachment = input.Attachment,
+                Remark = input.Remark
+            };
+            await _sysWechatRefundRep.InsertAsync(wechatRefund);
+        }
+    }
+
+    /// <summary>
+    /// 查询单笔退款（通过商户退款单号）
+    /// https://pay.weixin.qq.com/docs/merchant/apis/mini-program-payment/query-by-out-refund-no.html
+    /// </summary>
+    /// <param name="outRefundNumber"></param>
+    /// <returns></returns>
+    [DisplayName("微信查询单笔退款)")]
+    public async Task<GetRefundDomesticRefundByOutRefundNumberResponse> GetRefundByOutRefundNumber(string outRefundNumber)
+    {
+        var request = new GetRefundDomesticRefundByOutRefundNumberRequest()
+        {
+            OutRefundNumber = outRefundNumber
+        };
+        return await _wechatTenpayClient.ExecuteGetRefundDomesticRefundByOutRefundNumberAsync(request);
+    }
+
+    /// <summary>
+    /// 微信支付订单号查询(校正)
+    /// https://api.mch.weixin.qq.com/v3/pay/transactions/id/{transaction_id}
+    /// </summary>
+    /// <param name="transactionId"></param>
+    /// <returns></returns>
+    [DisplayName("微信支付订单号查询(校正)")]
+    public async Task<WechatPayOutput> GetPayTransactionByIdAsync(string transactionId)
+    {
+        var request = new GetPayTransactionByIdRequest()
+        {
+            MerchantId = _wechatPayOptions.MerchantId,
+            TransactionId = transactionId,
+            WechatpayCertificateSerialNumber = _wechatPayOptions.MerchantCertificateSerialNumber
+        };
+        var response = await _wechatTenpayClient.ExecuteGetPayTransactionByIdAsync(request);
+        if (response.TradeState == "SUCCESS")
+        {
+            // 修正订单支付状态
+            var wechatPay = await _sysWechatPayRep.GetFirstAsync(u => u.TransactionId == transactionId && u.MerchantId == request.MerchantId);
+            if (wechatPay != null && string.IsNullOrEmpty(wechatPay.TradeState))
+            {
+                wechatPay.TransactionId = response.TransactionId; // 支付订单号
+                wechatPay.TradeType = response.TradeType; // 交易类型
+                wechatPay.TradeState = response.TradeState; // 交易状态
+                wechatPay.TradeStateDescription = response.TradeStateDescription; // 交易状态描述
+                wechatPay.BankType = response.BankType; // 付款银行类型
+                wechatPay.Total = response.Amount.Total; // 订单总金额
+                wechatPay.PayerTotal = response.Amount.PayerTotal; // 用户支付金额
+                wechatPay.SuccessTime = response.SuccessTime; // 支付完成时间
+
+                await _sysWechatPayRep.AsUpdateable(wechatPay).IgnoreColumns(true).ExecuteCommandAsync();
+                return wechatPay.Adapt<WechatPayOutput>();
+            }
+        }
+        return response.Adapt<WechatPayOutput>();
+    }
+
+    /// <summary>
+    /// 商户订单号查询(校正)
+    ///  https://api.mch.weixin.qq.com/v3/pay/transactions/out-trade-no/{out_trade_no}
+    /// </summary>
+    /// <param name="outTradeNumber"></param>
+    /// <returns></returns>
+    [DisplayName("微信商户订单号查询(校正)")]
+    public async Task<WechatPayOutput> GetPayTransactionByOutTradeNumberAsync(string outTradeNumber)
+    {
+        var request = new GetPayTransactionByOutTradeNumberRequest()
+        {
+            MerchantId = _wechatPayOptions.MerchantId,
+            OutTradeNumber = outTradeNumber,
+            WechatpayCertificateSerialNumber = _wechatPayOptions.MerchantCertificateSerialNumber
+        };
+        var response = await _wechatTenpayClient.ExecuteGetPayTransactionByOutTradeNumberAsync(request);
+        if (response.TradeState == "SUCCESS")
+        {
+            // 修正订单支付状态
+            var wechatPay = await _sysWechatPayRep.GetFirstAsync(u => u.OutTradeNumber == outTradeNumber && u.MerchantId == request.MerchantId);
+            if (wechatPay != null && string.IsNullOrEmpty(wechatPay.TradeState))
+            {
+                wechatPay.TransactionId = response.TransactionId; // 支付订单号
+                wechatPay.TradeType = response.TradeType; // 交易类型
+                wechatPay.TradeState = response.TradeState; // 交易状态
+                wechatPay.TradeStateDescription = response.TradeStateDescription; // 交易状态描述
+                wechatPay.BankType = response.BankType; // 付款银行类型
+                wechatPay.Total = response.Amount.Total; // 订单总金额
+                wechatPay.PayerTotal = response.Amount.PayerTotal; // 用户支付金额
+                wechatPay.SuccessTime = response.SuccessTime; // 支付完成时间               
+                await _sysWechatPayRep.AsUpdateable(wechatPay).IgnoreColumns(true).ExecuteCommandAsync();
+                return wechatPay.Adapt<WechatPayOutput>();
+            }
+        }
+        return response.Adapt<WechatPayOutput>();
+    }
+
+    /// <summary>
+    /// 获取支付记录列表(分页)
+    /// </summary>
+    /// <param name="input">PageSysWechatPayInput</param>
+    /// <returns></returns>
+    [DisplayName("获取支付记录列表(分页)")]
+    public async Task<SqlSugarPagedList<SysWechatPay>> PageAsync(PageSysWechatPayInput input)
+    {
+        var query = _sysWechatPayRep.AsQueryable()
+            .WhereIF(input.OrderId > 0, u => u.OrderId == input.OrderId)
+            .WhereIF(input.OrderStatus > 0, u => u.OrderStatus == input.OrderStatus)
+            .WhereIF(!string.IsNullOrWhiteSpace(input.OutTradeNumber), u => u.OutTradeNumber.Contains(input.OutTradeNumber.Trim()));
+
+        if (input.SuccessTimeRange != null && input.SuccessTimeRange.Count > 0)
+        {
+            DateTime? start = input.SuccessTimeRange[0];
+            query = query.WhereIF(start.HasValue, u => u.SuccessTime > start);
+            if (input.SuccessTimeRange.Count > 1 && input.SuccessTimeRange[1].HasValue)
+            {
+                var end = input.SuccessTimeRange[1].Value.AddDays(1);
+                query = query.Where(u => u.SuccessTime < end);
+            }
+        }
+        if (input.ExpireTimeRange != null && input.ExpireTimeRange.Count > 0)
+        {
+            DateTime? start = input.ExpireTimeRange[0];
+            query = query.WhereIF(start.HasValue, u => u.ExpireTime > start);
+            if (input.ExpireTimeRange.Count > 1 && input.ExpireTimeRange[1].HasValue)
+            {
+                var end = input.ExpireTimeRange[1].Value.AddDays(1);
+                query = query.Where(u => u.ExpireTime < end);
+            }
+        }
+        query = query.OrderByDescending(u => u.CreateTime);
+        return await query.ToPagedListAsync(input.Page, input.PageSize);
     }
 }
