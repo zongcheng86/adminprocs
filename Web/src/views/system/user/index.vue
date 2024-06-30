@@ -184,7 +184,7 @@ const handleQuery = async (reset = false) => {
 	options.loading = false;
 };
 
-// 获取表数据
+// 获取数据
 const fetchData = async (tableParams: any) => {
 	let params = Object.assign(state.queryParams, state.tableParams, tableParams);
 	return getAPI(SysUserApi).apiSysUserPagePost(params);

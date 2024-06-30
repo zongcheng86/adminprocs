@@ -135,7 +135,7 @@ const options = useVxeTable<SysLdap>({
 	name: '系统域登录信息配置',
 	columns: [
 		// { type: 'checkbox', width: 40, fixed: 'left' },
-		{ type: 'seq', title: '序号', width: 50, fixed: 'left' },
+		{ type: 'seq', title: '序号', width: 60, fixed: 'left' },
 		{ field: 'host', title: '主机', minWidth: 120, showOverflow: 'tooltip' },
 		{ field: 'port', title: '端口', minWidth: 90, showOverflow: 'tooltip' },
 		{ field: 'baseDn', title: '用户搜索基准', minWidth: 140, showOverflow: 'tooltip' },
@@ -251,11 +251,5 @@ const handlePrint = async (row: any) => {
 :deep(.el-select),
 :deep(.el-input-number) {
 	width: 100%;
-}
-:deep(.xGrid-style .vxe-body--row.warning-row) {
-	background-color: var(--el-color-warning-light-9);
-}
-:deep(.xGrid-style .vxe-body--row.success-row) {
-	background-color: var(--el-color-success-light-9);
 }
 </style>
