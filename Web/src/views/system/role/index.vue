@@ -119,10 +119,11 @@ const state = reactive({
 	visible: false,
 	title: '',
 });
-//表格参数配置
+
+// 表格参数配置
 const options = useVxeTable<PageRoleOutput>({
 	id: 'sysRole',
-	// name: '角色',
+	name: '角色',
 	columns: [
 		// { type: 'checkbox', width: 40, fixed: 'left' },
 		{ type: 'seq', title: '序号', width: 60, fixed: 'left' },
