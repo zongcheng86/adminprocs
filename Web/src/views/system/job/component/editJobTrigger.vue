@@ -8,7 +8,7 @@
 				</div>
 			</template>
 			<el-form :model="state.ruleForm" ref="ruleFormRef" label-width="auto">
-				<el-row :gutter="35">
+				<el-row :gutter="10">
 					<el-col :xs="24" :sm="12" :md="12" :lg="12" :xl="12" class="mb20">
 						<el-form-item label="触发器编号" prop="triggerId" :rules="[{ required: true, message: '触发器编号不能为空', trigger: 'blur' }]">
 							<el-input v-model="state.ruleForm.triggerId" placeholder="触发器编号" clearable />
@@ -144,7 +144,6 @@
 import { reactive, ref, computed } from 'vue';
 import type { WritableComputedRef } from 'vue';
 import { ElMessage } from 'element-plus';
-
 import vcrontab from 'vcrontab-3';
 
 import { getAPI } from '/@/utils/axios-utils';
@@ -186,10 +185,8 @@ const periodValue: WritableComputedRef<number | undefined> = computed({
 		// 触发器周期不是周期，返回默认值
 		if (state.ruleForm.triggerType != 'Furion.Schedule.PeriodTrigger') return defaultValue;
 		if (!state.ruleForm.args) return defaultValue;
-
 		const value: number | undefined = Number(state.ruleForm.args);
 		if (Number.isNaN(value)) return defaultValue;
-
 		return value;
 	},
 	set(value: number | undefined) {
@@ -290,7 +287,7 @@ defineExpose({ openDialog });
 <style lang="scss" scoped>
 #vcrontab {
 	:deep(.el-select) {
-		min-width: 300px;
+		min-width: 270px;
 	}
 }
 </style>
