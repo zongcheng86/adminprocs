@@ -20,10 +20,12 @@ connection.serverTimeoutInMilliseconds = 30 * 60 * 1000; // 超时时间30m
 connection.start().then(() => {
 	console.log('启动连接');
 });
+
 // 断开连接
 connection.onclose(async () => {
 	console.log('断开连接');
 });
+
 // 重连中
 connection.onreconnecting(() => {
 	ElNotification({
@@ -33,6 +35,7 @@ connection.onreconnecting(() => {
 		position: 'bottom-right',
 	});
 });
+
 // 重连成功
 connection.onreconnected(() => {
 	console.log('重连成功');
@@ -41,7 +44,7 @@ connection.onreconnected(() => {
 connection.on('OnlineUserList', () => {});
 
 // 接收消息
-connection.on("ReceiveMessage", (message: any)=>{
+connection.on('ReceiveMessage', (message: any) => {
 	var tmpMsg = `${message.message}<br/>`;
 	tmpMsg += `<p style="color:#808080; font-size:12px">发送人员：${message.sendUserName}<p>`;
 	tmpMsg += `<p style="color:#808080; font-size:12px">发送时间：${message.sendTime}<p>`;
@@ -52,7 +55,7 @@ connection.on("ReceiveMessage", (message: any)=>{
 		type: 'info',
 		position: 'top-right',
 		dangerouslyUseHTMLString: true,
-		duration: 0
+		duration: 0,
 	});
 });
 
