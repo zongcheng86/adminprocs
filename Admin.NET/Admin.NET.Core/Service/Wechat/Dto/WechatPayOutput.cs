@@ -12,19 +12,51 @@ public class WechatPayOutput
     /// OpenId
     /// </summary>
     public string OpenId { get; set; }
-
+    /// <summary>
+    /// 商户(支付交易)单号,微信唯一
+    /// </summary>
+    public string OutTradeNumber { get; set; }
+    /// <summary>
+    /// 关联的商户(商品交易)订单号
+    /// </summary>
+    public long OrderId { get; set; }
+    /// <summary>
+    /// 关联的商户订单状态(或者为第几次支付，有些订单涉及多次支付，比如先付预付款，后补尾款)
+    /// </summary>
+    public int OrderStatus { get; set; }
     /// <summary>
     /// 订单金额
     /// </summary>
     public int Total { get; set; }
-
     /// <summary>
     /// 附加数据
     /// </summary>
     public string Attachment { get; set; }
-
     /// <summary>
     /// 优惠标记
     /// </summary>
     public string GoodsTag { get; set; }
+    /// <summary>
+    /// 支付发起时间
+    /// </summary>
+    public DateTimeOffset CreateTime { get; set; }
+    /// <summary>
+    /// 支付完成时间
+    /// </summary>
+    public DateTimeOffset SuccessTime { get; set; }
+    /// <summary>
+    /// 交易状态(支付成功后，微信返回)
+    /// </summary>
+    public string? TradeState { get; set; }
+
+    /// <summary>
+    /// 交易状态描述(支付成功后，微信返回)
+    /// </summary>
+    public string? TradeStateDescription { get; set; }
+}
+
+public class CreatePayTransactionOutput
+{
+    public string PrepayId { get; set; }
+    public string OutTradeNumber { get; set; }
 }
