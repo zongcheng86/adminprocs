@@ -1,6 +1,12 @@
 <template>
 	<div class="sys-grantApi-container">
-		<el-drawer v-model="state.isVisible" :title="state.drawerTitle" size="30%">
+		<el-drawer v-model="state.isVisible" size="30%">
+			<template #header>
+				<div style="color: #fff">
+					<el-icon size="16" style="margin-right: 3px; display: inline; vertical-align: middle"> <ele-Link /> </el-icon>
+					<span>{{ state.drawerTitle }}</span>
+				</div>
+			</template>
 			<el-card class="tree-card" shadow="hover" style="height: calc(100vh - 110px)" body-style="height:100%; overflow:auto">
 				<template #header>
 					<div class="card-header">
