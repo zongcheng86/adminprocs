@@ -25,7 +25,7 @@
 			<el-row>
 				<el-col>
 					<el-button-group>
-						<el-button type="primary" icon="ele-Search" @click="handleQuery" v-auth="'sysMenu:page'" :loading="options.loading"> 查询 </el-button>
+						<el-button type="primary" icon="ele-Search" @click="handleQuery" v-auth="'sysMenu:list'" :loading="options.loading"> 查询 </el-button>
 						<el-button icon="ele-Refresh" @click="resetQuery" :loading="options.loading"> 重置 </el-button>
 					</el-button-group>
 				</el-col>
@@ -58,6 +58,9 @@
 					<el-tag v-if="row.status === 1" type="success">启用</el-tag>
 					<el-tag v-else type="danger">禁用</el-tag>
 				</template>
+				<template #row_record="{ row }">
+					<ModifyRecord :data="row" />
+				</template>
 				<template #row_buttons="{ row }">
 					<el-tooltip content="编辑" placement="top">
 						<el-button icon="ele-Edit" text type="primary" v-auth="'sysMenu:update'" @click="handleEdit(row)"> </el-button>
@@ -82,6 +85,7 @@ import { useVxeTable } from '/@/hooks/vxeTableOptionsHook';
 import SvgIcon from '/@/components/svgIcon/index.vue';
 
 import EditMenu from '/@/views/system/menu/component/editMenu.vue';
+import ModifyRecord from '/@/components/table/modifyRecord.vue';
 
 import { getAPI } from '/@/utils/axios-utils';
 import { SysMenuApi } from '/@/api-services/api';
@@ -111,9 +115,9 @@ const options = useVxeTable<SysMenu>(
 			{ field: 'path', title: '路由路径', minWidth: 150, showOverflow: 'tooltip' },
 			{ field: 'component', title: '组件路径', minWidth: 150, showOverflow: 'tooltip' },
 			{ field: 'permission', title: '权限标识', minWidth: 160, showOverflow: 'tooltip' },
-			{ field: 'orderNo', title: '排序', minWidth: 80, showOverflow: 'tooltip' },
-			{ field: 'status', title: '状态', minWidth: 100, showOverflow: 'tooltip', slots: { default: 'row_status' } },
-			{ field: 'createTime', title: '修改时间', minWidth: 150, showOverflow: 'tooltip' },
+			{ field: 'orderNo', title: '排序', width: 80, showOverflow: 'tooltip' },
+			{ field: 'status', title: '状态', width: 100, showOverflow: 'tooltip', slots: { default: 'row_status' } },
+			{ field: '', title: '修改记录', width: 100, showOverflow: 'tooltip', slots: { default: 'row_record' } },
 			{ title: '操作', fixed: 'right', width: 100, showOverflow: true, slots: { default: 'row_buttons' } },
 		],
 		enableExport: auth('sysMenu:export'),
