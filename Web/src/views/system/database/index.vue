@@ -178,6 +178,7 @@ const handleQueryTable = async () => {
 	options.loading = true;
 	var res = await getAPI(SysDatabaseApi).apiSysDatabaseTableListConfigIdGet(state.configId);
 	let tableData = res.data.result ?? [];
+	state.tableData = [];
 	tableData.forEach((element: any) => {
 		// 排除zero_开头的表
 		if (!element.name.startsWith('zero_')) {
