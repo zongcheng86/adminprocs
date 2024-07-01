@@ -55,7 +55,7 @@
 					<el-tabs>
 						<el-tab-pane label="基础信息" v-loading="state.loading">
 							<el-form :model="state.ruleFormBase" ref="ruleFormBaseRef" label-width="auto">
-								<el-row :gutter="35">
+								<el-row :gutter="10">
 									<el-col :xs="24" :sm="12" :md="12" :lg="12" :xl="12" class="mb20">
 										<el-form-item label="真实姓名" prop="realName" :rules="[{ required: true, message: '真实姓名不能为空', trigger: 'blur' }]">
 											<el-input v-model="state.ruleFormBase.realName" placeholder="真实姓名" clearable />
@@ -132,7 +132,7 @@
 			</el-col>
 		</el-row>
 
-		<el-dialog v-model="state.signDialogVisible" draggable width="600px">
+		<el-dialog v-model="state.signDialogVisible" draggable :close-on-click-modal="false" width="600px">
 			<template #header>
 				<div style="color: #fff">
 					<el-icon size="16" style="margin-right: 3px; display: inline; vertical-align: middle"> <ele-EditPen /> </el-icon>
@@ -171,6 +171,7 @@ import CropperDialog from '/@/components/cropper/index.vue';
 import VueGridLayout from 'vue-grid-layout';
 import { sm2 } from 'sm-crypto-v2';
 import { clearAccessTokens, getAPI } from '/@/utils/axios-utils';
+
 import { SysFileApi, SysUserApi } from '/@/api-services/api';
 import { ChangePwdInput, SysUser, SysFile } from '/@/api-services/models';
 
@@ -200,6 +201,7 @@ const state = reactive({
 	cropperTitle: '',
 });
 
+// 页面初始化
 onMounted(async () => {
 	state.loading = true;
 	var res = await getAPI(SysUserApi).apiSysUserBaseInfoGet();
@@ -207,6 +209,7 @@ onMounted(async () => {
 	state.loading = false;
 });
 
+// 签名监听
 watch(state.signOptions, () => {
 	signaturePadRef.value.signaturePad.penColor = state.signOptions.penColor;
 	signaturePadRef.value.signaturePad.minWidth = state.signOptions.minWidth;

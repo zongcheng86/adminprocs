@@ -283,7 +283,7 @@ watch(
 			width: var(--el-columnsMenuRoundWidth);
 			transform: translateX(-50%);
 			z-index: 0;
-			transition: 0.3s ease-in-out;
+			transition: 0.5s ease-in-out;
 			border-radius: 5px;
 		}
 		.columns-card {

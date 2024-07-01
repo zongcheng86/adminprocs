@@ -12,9 +12,9 @@
  * Do not edit the class manually.
  */
 
-import { ApiInfo } from './api-info';
+import { ApiOutput } from './api-output';
  /**
- * 接口/动态API输出
+ * 接口/动态API 树形列表
  *
  * @export
  * @interface ApiOutput
@@ -22,18 +22,42 @@ import { ApiInfo } from './api-info';
 export interface ApiOutput {
 
     /**
-     * 组名称
+     * 名称（组名、路由名）
      *
      * @type {string}
      * @memberof ApiOutput
      */
-    groupName?: string | null;
+    name?: string | null;
+
+    /**
+     * 路由
+     *
+     * @type {string}
+     * @memberof ApiOutput
+     */
+    route?: string | null;
+
+    /**
+     * 请求方式
+     *
+     * @type {string}
+     * @memberof ApiOutput
+     */
+    httpMethod?: string | null;
+
+    /**
+     * 排序
+     *
+     * @type {number}
+     * @memberof ApiOutput
+     */
+    order?: number;
 
     /**
      * 接口列表
      *
-     * @type {Array<ApiInfo>}
+     * @type {Array<ApiOutput>}
      * @memberof ApiOutput
      */
-    apis?: Array<ApiInfo> | null;
+    children?: Array<ApiOutput> | null;
 }

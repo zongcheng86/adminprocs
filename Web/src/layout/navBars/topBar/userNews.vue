@@ -29,7 +29,13 @@
 				</div>
 			</el-tab-pane>
 		</el-tabs>
-		<el-dialog v-model="state.dialogVisible" title="消息详情" draggable width="769px">
+		<el-dialog v-model="state.dialogVisible" draggable overflow width="769px">
+			<template #header>
+				<div style="color: #fff">
+					<el-icon size="16" style="margin-right: 10px; display: inline; vertical-align: middle"> <ele-Bell /> </el-icon>
+					<span>消息详情</span>
+				</div>
+			</template>
 			<p v-html="state.content"></p>
 			<template #footer>
 				<span class="dialog-footer">
@@ -115,5 +121,8 @@ const viewNoticeDetail = async (notice: any) => {
 		align-items: center;
 		justify-content: center;
 	}
+}
+:deep(.el-dialog__body) {
+	min-height: 700px !important;
 }
 </style>

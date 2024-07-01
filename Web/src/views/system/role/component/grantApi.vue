@@ -1,32 +1,47 @@
 <template>
 	<div class="sys-grantApi-container">
-		<el-drawer v-model="state.isVisible" :title="state.drawerTitle" size="50%">
-			<el-tabs v-loading="state.loading" v-model="state.selectedTabName" style="margin: 10px">
-				<el-tab-pane v-for="(item, i) in state.allApiData" :label="item.groupName" :name="i">
-					<template #label>
-						<el-icon style="margin-right: 3px; display: inline; vertical-align: middle"><ele-Promotion /></el-icon>
-						<span>{{ item.groupName }}</span>
-					</template>
-					<el-table ref="tableRef" :data="item.apis" style="width: 100%" v-loading="state.loading" border @selection-change="handleSelectionChange" height="calc(100vh - 180px)">
-						<el-table-column type="selection" width="55" align="center" />
-						<el-table-column type="index" label="序号" width="55" align="center" />
-						<el-table-column prop="displayName" label="接口名称" min-width="170" header-align="center" show-overflow-tooltip />
-						<el-table-column prop="route" label="路由" min-width="300" header-align="center" show-overflow-tooltip />
-						<el-table-column prop="httpMethod" label="请求方式" min-width="80" align="center" show-overflow-tooltip>
-							<template #default="scope">
-								<el-tag type="primary" v-if="scope.row.httpMethod === 'GET'">GET</el-tag>
-								<el-tag type="success" v-else-if="scope.row.httpMethod === 'POST'">POST</el-tag>
-								<el-tag type="warning" v-else-if="scope.row.httpMethod === 'PUT'">PUT</el-tag>
-								<el-tag type="danger" v-else-if="scope.row.httpMethod === 'DELETE'">DELETE</el-tag>
-								<el-tag type="info" v-else>{{ scope.row.httpMethod }}</el-tag>
-							</template>
-						</el-table-column>
-						<el-table-column prop="controllerName" label="控制器" min-width="150" header-align="center" show-overflow-tooltip />
-						<!-- <el-table-column prop="actionName" label="方法名" header-align="center" show-overflow-tooltip /> -->
-						<!-- <el-table-column prop="groupName" label="分组" min-width="150" header-align="center" show-overflow-tooltip /> -->
-					</el-table>
-				</el-tab-pane>
-			</el-tabs>
+		<el-drawer v-model="state.isVisible" :title="state.drawerTitle" size="30%">
+			<el-card class="tree-card" shadow="hover" style="height: calc(100vh - 110px)" body-style="height:100%; overflow:auto">
+				<template #header>
+					<div class="card-header">
+						<div class="tree-h-flex">
+							<div class="tree-h-left">
+								<el-input :prefix-icon="Search" v-model="filterText" placeholder="API路由" />
+							</div>
+						</div>
+					</div>
+				</template>
+				<el-form-item v-loading="state.loading" style="margin-bottom: 45px">
+					<el-row :gutter="24">
+						<el-col :span="24" class="mb8">
+							<el-tree
+								ref="treeRef"
+								class="filter-tree"
+								:data="state.allApiData"
+								:filter-node-method="filterNode"
+								node-key="route"
+								:props="{ children: 'children', label: 'name' }"
+								show-checkbox
+								icon="ele-Menu"
+								highlight-current
+							>
+								<template #default="{ node, data }">
+									<span v-if="node.level == 1 || node.level == 2">{{ node.label }}</span>
+									<span v-if="node.level == 3">
+										<el-icon style="margin-right: 3px; display: inline; vertical-align: middle"><ele-Link /></el-icon>
+										{{ node.label }} 【{{ node.key }}】
+										<el-tag type="primary" v-if="data.httpMethod === 'GET'">GET</el-tag>
+										<el-tag type="success" v-else-if="data.httpMethod === 'POST'">POST</el-tag>
+										<el-tag type="warning" v-else-if="data.httpMethod === 'PUT'">PUT</el-tag>
+										<el-tag type="danger" v-else-if="data.httpMethod === 'DELETE'">DELETE</el-tag>
+										<el-tag type="info" v-else>{{ data.httpMethod }}</el-tag>
+									</span>
+								</template>
+							</el-tree>
+						</el-col>
+					</el-row>
+				</el-form-item>
+			</el-card>
 			<template #footer>
 				<div style="margin-bottom: 20px; margin-right: 20px">
 					<el-button @click="cancel">取 消</el-button>
@@ -38,13 +53,15 @@
 </template>
 
 <script lang="ts" setup>
-import { reactive, ref } from 'vue';
-import { ElTable } from 'element-plus';
+import { reactive, onMounted, ref, watch } from 'vue';
+import type { ElTree } from 'element-plus';
+import { Search, MoreFilled } from '@element-plus/icons-vue';
 
 import { getAPI } from '/@/utils/axios-utils';
 import { SysCommonApi, SysRoleApi } from '/@/api-services/api';
 
-const tableRef = ref<InstanceType<typeof ElTable>>() as any;
+const filterText = ref('');
+const treeRef = ref<InstanceType<typeof ElTree>>();
 
 const state = reactive({
 	loading: false,
@@ -57,48 +74,51 @@ const state = reactive({
 	selectedTabName: 0,
 });
 
-// 打开页面
-const openDrawer = (row: any) => {
-	state.selectedTabName = 0;
-	state.roleId = row.id;
-	state.drawerTitle = '授权接口资源【' + row.name + '】';
-	state.isVisible = true;
-	handleQuery();
-};
+// 页面初始化
+onMounted(() => {
+	initTreeData();
+});
 
-// 查询操作
-const handleQuery = async () => {
-	// 获取所有接口资源
+// 节点过滤
+watch(filterText, (val) => {
+	treeRef.value!.filter(val);
+});
+
+// 初始化树
+const initTreeData = async () => {
 	state.loading = true;
 	var res = await getAPI(SysCommonApi).apiSysCommonApiListGet();
-	state.allApiData = res.data.result ?? [];
+	var tData = res.data.result ?? [];
+
+	treeRef.value?.setCheckedKeys([]); // 清空选中值
+
+	state.allApiData = tData;
+	state.loading = false;
+};
+
+// 打开页面
+const openDrawer = async (row: any) => {
+	state.selectedTabName = 0;
+	state.roleId = row.id;
+	state.drawerTitle = '授权角色接口资源【' + row.name + '】';
+	state.isVisible = true;
 	state.loading = false;
 
 	// 获取已有接口资源
-	state.loading = true;
 	var res1 = await getAPI(SysRoleApi).apiSysRoleOwnApiListGet(state.roleId);
 	state.ownApiList = res1.data.result ?? [];
-	state.loading = false;
 
-	// 初始化多选回显
-	if (state.ownApiList.length > 0) {
-		for (let index = 0; index < state.ownApiList.length; index++) {
-			for (let i = 0; i < state.allApiData.length; i++) {
-				var row = state.allApiData[i].apis.find((api: any) => api.route === state.ownApiList[index]);
-				if (row != null) {
-					if (tableRef && tableRef.value != undefined && tableRef.value[i]) {
-						tableRef.value[i]!.toggleRowSelection(row, true);
-					}
-					break;
-				}
-			}
-		}
-	}
+	setTimeout(() => {
+		treeRef.value?.setCheckedKeys(state.ownApiList ?? []);
+	}, 200);
+
+	state.loading = false;
 };
 
-// 选择变化
-const handleSelectionChange = (val: any) => {
-	state.selectRow = val;
+// 节点过滤
+const filterNode = (value: string, data: any) => {
+	if (!value) return true;
+	return data.route.includes(value);
 };
 
 // 取消
@@ -108,15 +128,7 @@ const cancel = () => {
 
 // 授权角色接口资源
 const submit = async () => {
-	state.ownApiList = [];
-	for (let i = 0; i < state.allApiData.length; i++) {
-		if (tableRef.value != undefined && tableRef.value[i] && tableRef.value[i]!.getSelectionRows().length > 0) {
-			tableRef.value[i]!.getSelectionRows().forEach(function (item: any) {
-				state.ownApiList.push(item.route);
-			});
-		}
-	}
-
+	state.ownApiList = treeRef.value?.getCheckedKeys() as Array<string>;
 	await getAPI(SysRoleApi).apiSysRoleGrantApiPost({ id: state.roleId, apiList: state.ownApiList });
 	cancel();
 };

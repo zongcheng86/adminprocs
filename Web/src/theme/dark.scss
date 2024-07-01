@@ -61,6 +61,18 @@
 	--el-mask-color: rgb(42 42 42 / 80%);
 	--el-fill-color-lighter: var(--next-color-hover-rgba) !important;
 
+	// vxe
+	--vxe-pager-background-color: var(--next-color-disabled) !important;
+	--vxe-toolbar-background-color: var(--next-color-disabled) !important;
+	--vxe-input-background-color: var(--el-button-bg-color) !important;
+	--vxe-primary-lighten-color: var(--el-color-primary) !important;
+	--vxe-primary-darken-color: var(--el-color-primary) !important;
+	--vxe-font-color: var(--el-button-text-color) !important;
+	--vxe-input-border-color: var(--el-color-primary-light-5) !important;
+	--vxe-pager-perfect-button-background-color: var(--el-color-info) !important;
+	// --vxe-table-header-background-color: var(--el-bg-color) !important;
+	// --vxe-table-body-background-color: var(--el-fill-color-lighter) !important;
+
 	// button
 	.el-button {
 		&:hover {

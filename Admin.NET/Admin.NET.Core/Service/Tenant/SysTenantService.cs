@@ -382,6 +382,20 @@ public class SysTenantService : IDynamicApiController, ITransient
     }
 
     /// <summary>
+    /// 同步所有租户数据库 🔖
+    /// </summary>
+    /// <returns></returns>
+    [DisplayName("同步所有租户数据库")]
+    public async Task SyncTenantDb()
+    {
+        var tenantList = await _sysTenantRep.GetListAsync();
+        foreach (var tenant in tenantList)
+        {
+            await InitTenantDb(new TenantInput { Id = tenant.Id });
+        }
+    }
+
+    /// <summary>
     /// 缓存所有租户
     /// </summary>
     /// <param name="tenantId"></param>
@@ -408,9 +422,8 @@ public class SysTenantService : IDynamicApiController, ITransient
     /// </summary>
     /// <param name="input"></param>
     /// <returns></returns>
-    [ApiDescriptionSettings(Name = "CreateDb"), HttpPost]
     [DisplayName("创建租户数据库")]
-    public async Task CreateDb(TenantInput input)
+    public async Task InitTenantDb(TenantInput input)
     {
         var tenant = await _sysTenantRep.GetSingleAsync(u => u.Id == input.Id);
         if (tenant == null) return;

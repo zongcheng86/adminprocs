@@ -1,6 +1,6 @@
 <template>
 	<div class="sys-grantData-container">
-		<el-dialog v-model="state.isShowDialog" draggable :close-on-click-modal="false" width="450px">
+		<el-dialog v-model="state.isShowDialog" draggable :close-on-click-modal="false" width="500px">
 			<template #header>
 				<div style="color: #fff">
 					<el-icon size="16" style="margin-right: 3px; display: inline; vertical-align: middle"> <ele-Edit /> </el-icon>
@@ -8,8 +8,8 @@
 				</div>
 			</template>
 			<el-form :model="state.ruleForm" label-position="top">
-				<el-row :gutter="35">
-					<el-col :xs="24" :sm="24" :md="24" :lg="24" :xl1="24" class="mb20">
+				<el-row :gutter="10">
+					<el-col :xs="24" :sm="24" :md="24" :lg="24" :xl1="24" class="mb10">
 						<el-form-item label="数据范围：">
 							<el-select v-model="state.ruleForm.dataScope" placeholder="数据范围" style="width: 100%">
 								<el-option v-for="d in state.dataScopeType" :key="d.value" :label="d.label" :value="d.value" />
@@ -17,8 +17,10 @@
 						</el-form-item>
 					</el-col>
 					<el-col :xs="24" :sm="24" :md="24" :lg="24" :xl1="24" v-show="state.ruleForm.dataScope === 5">
-						<el-form-item label="机构列表：">
-							<OrgTree ref="orgTreeRef" class="w100" />
+						<el-form-item label="机构列表：" class="tree-box">
+							<div style="display: flex; height: 100%; width: 100%">
+								<OrgTree ref="orgTreeRef" :check-strictly="false" class="w100" />
+							</div>
 						</el-form-item>
 					</el-col>
 				</el-row>
@@ -86,3 +88,14 @@ const submit = async () => {
 // 导出对象
 defineExpose({ openDialog });
 </script>
+
+<!-- <style lang="scss" scoped>
+:deep(.el-dialog__body) {
+	min-height: 615px;
+}
+.tree-box {
+	:deep(.el-form-item__content) {
+		height: 500px;
+	}
+}
+</style> -->

@@ -13,3 +13,14 @@ public class PosOutput : SysPos
     /// </summary>
     public string TenantName { get; set; }
 }
+
+/// <summary>
+/// 职位分页列表输出参数
+/// </summary>
+public class PagePosOutput : SysPos
+{
+    /// <summary>
+    /// 租户名称
+    /// </summary>
+    public string TenantName { get; set; }
+}

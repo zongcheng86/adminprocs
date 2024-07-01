@@ -1,6 +1,6 @@
 <template>
-	<div class="editOAuthUser-container">
-		<el-dialog v-model="state.isShowDialog" draggable :close-on-click-modal="false" width="700px">
+	<div class="sysEditOAuthUser-container">
+		<el-dialog v-model="state.isShowDialog" draggable overflow destroy-on-close width="700px">
 			<template #header>
 				<div style="color: #fff">
 					<el-icon size="16" style="margin-right: 3px; display: inline; vertical-align: middle"> <ele-Edit /> </el-icon>
@@ -8,20 +8,10 @@
 				</div>
 			</template>
 			<el-form :model="state.ruleForm" ref="ruleFormRef" label-width="auto">
-				<el-row :gutter="35">
-					<el-col :xs="24" :sm="24" :md="24" :lg="24" :xl="24" class="mb20">
-						<el-form-item label="账号" prop="account" :rules="[{ required: true, message: '账号不能为空', trigger: 'blur' }]">
-							<el-input v-model="state.ruleForm.account" placeholder="账号" clearable />
-						</el-form-item>
-					</el-col>
+				<el-row :gutter="10">
 					<el-col :xs="24" :sm="24" :md="24" :lg="24" :xl="24" class="mb20">
 						<el-form-item label="昵称" prop="nickName" :rules="[{ required: true, message: '昵称不能为空', trigger: 'blur' }]">
 							<el-input v-model="state.ruleForm.nickName" placeholder="昵称" clearable />
-						</el-form-item>
-					</el-col>
-					<el-col :xs="24" :sm="24" :md="24" :lg="24" :xl="24" class="mb20">
-						<el-form-item label="手机号码" prop="mobile" :rules="[{ required: true, message: '手机号码不能为空', trigger: 'blur' }]">
-							<el-input v-model="state.ruleForm.mobile" placeholder="手机号码" clearable />
 						</el-form-item>
 					</el-col>
 				</el-row>
@@ -36,7 +26,7 @@
 	</div>
 </template>
 
-<script lang="ts" setup name="editOAuthUser">
+<script lang="ts" setup name="sysEditOAuthUser">
 import { reactive, ref } from 'vue';
 
 import { getAPI } from '/@/utils/axios-utils';

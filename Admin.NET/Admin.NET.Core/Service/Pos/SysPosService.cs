@@ -26,6 +26,27 @@ public class SysPosService : IDynamicApiController, ITransient
     }
 
     /// <summary>
+    /// 获取职位分页列表 🔖
+    /// </summary>
+    /// <param name="input"></param>
+    /// <returns></returns>
+    [DisplayName("获取职位分页列表")]
+    public async Task<SqlSugarPagedList<PagePosOutput>> Page(PagePosInput input)
+    {
+        return await _sysPosRep.AsQueryable()
+            .LeftJoin<SysTenant>((u, a) => u.TenantId == a.Id)
+            .LeftJoin<SysOrg>((u, a, b) => a.OrgId == b.Id)
+            .WhereIF(!string.IsNullOrWhiteSpace(input.Name), u => u.Name.Contains(input.Name))
+            .WhereIF(!string.IsNullOrWhiteSpace(input.Code), u => u.Code.Contains(input.Code))
+            .Select((u, a, b) => new PagePosOutput
+            {
+                TenantName = b.Name
+            }, true)
+            .OrderBy(u => u.OrderNo)
+            .ToPagedListAsync(input.Page, input.PageSize);
+    }
+
+    /// <summary>
     /// 获取职位列表 🔖
     /// </summary>
     /// <param name="input"></param>

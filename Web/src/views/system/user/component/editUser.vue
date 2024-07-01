@@ -10,7 +10,7 @@
 			<el-tabs v-loading="state.loading" v-model="state.selectedTabName">
 				<el-tab-pane label="基础信息" style="height: 550px">
 					<el-form :model="state.ruleForm" ref="ruleFormRef" label-width="auto">
-						<el-row :gutter="35">
+						<el-row :gutter="10">
 							<el-col :xs="24" :sm="12" :md="12" :lg="12" :xl="12" class="mb20">
 								<el-form-item label="账号名称" prop="account" :rules="[{ required: true, message: '账号名称不能为空', trigger: 'blur' }]">
 									<el-input v-model="state.ruleForm.account" placeholder="账号名称" clearable />
@@ -102,13 +102,13 @@
 							<el-divider border-style="dashed" content-position="center">
 								<div style="color: #b1b3b8">附属机构</div>
 							</el-divider>
-							<el-col :xs="24" :sm="24" :md="24" :lg="24" :xl="24" class="mb20">
+							<el-col :xs="24" :sm="24" :md="24" :lg="24" :xl="24" class="mb10">
 								<el-button icon="ele-Plus" type="primary" plain @click="addExtOrgRow"> 增加附属机构 </el-button>
 								<span style="font-size: 12px; color: gray; padding-left: 5px"> 具有相应组织机构的数据权限 </span>
 							</el-col>
 							<el-col :xs="24" :sm="24" :md="24" :lg="24" :xl="24" class="mb20">
 								<template v-if="state.ruleForm.extOrgIdList != undefined && state.ruleForm.extOrgIdList.length > 0">
-									<el-row :gutter="35" v-for="(v, k) in state.ruleForm.extOrgIdList" :key="k">
+									<el-row :gutter="10" v-for="(v, k) in state.ruleForm.extOrgIdList" :key="k">
 										<el-col :xs="24" :sm="12" :md="12" :lg="12" :xl="12" class="mb20">
 											<el-form-item label="机构" :prop="`extOrgIdList[${k}].orgId`" :rules="[{ required: true, message: `机构不能为空`, trigger: 'blur' }]">
 												<template #label>
@@ -139,14 +139,14 @@
 										</el-col>
 									</el-row>
 								</template>
-								<el-empty :image-size="50" description="空数据" v-else></el-empty>
+								<el-empty :image-size="70" description="空数据" v-else></el-empty>
 							</el-col>
 						</el-row>
 					</el-form>
 				</el-tab-pane>
 				<el-tab-pane label="档案信息" style="height: 550px">
 					<el-form :model="state.ruleForm" label-width="auto">
-						<el-row :gutter="35">
+						<el-row :gutter="10">
 							<el-col :xs="24" :sm="12" :md="12" :lg="12" :xl="12" class="mb20">
 								<el-form-item label="证件类型" prop="cardType">
 									<el-select v-model="state.ruleForm.cardType" placeholder="证件类型" class="w100">
@@ -266,7 +266,7 @@ import { useUserInfo } from '/@/stores/userInfo';
 
 import { getAPI } from '/@/utils/axios-utils';
 import { SysPosApi, SysRoleApi, SysUserApi } from '/@/api-services/api';
-import { RoleOutput, SysOrg, SysPos, UpdateUserInput } from '/@/api-services/models';
+import { RoleOutput, SysOrg, PagePosOutput, UpdateUserInput } from '/@/api-services/models';
 
 const props = defineProps({
 	title: String,
@@ -281,16 +281,17 @@ const state = reactive({
 	isShowDialog: false,
 	selectedTabName: '0', // 选中的 tab 页
 	ruleForm: {} as UpdateUserInput,
-	posData: [] as Array<SysPos>, // 职位数据
+	posData: [] as Array<PagePosOutput>, // 职位数据
 	roleData: [] as Array<RoleOutput>, // 角色数据
 });
 
+// 页面初始化
 onMounted(async () => {
 	state.loading = true;
-	var res = await getAPI(SysPosApi).apiSysPosListGet();
-	state.posData = res.data.result ?? [];
-	var res1 = await getAPI(SysRoleApi).apiSysRoleListGet();
-	state.roleData = res1.data.result ?? [];
+	const { data } = await getAPI(SysPosApi).apiSysPosPagePost({ page: 1, pageSize: 9999 });
+	state.posData = data.result?.items ?? [];
+	const { data: res } = await getAPI(SysRoleApi).apiSysRoleListGet();
+	state.roleData = res.result ?? [];
 	state.loading = false;
 });
 

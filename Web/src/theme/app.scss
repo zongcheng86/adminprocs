@@ -26,6 +26,10 @@
 	//--el-text-color-primary: rgba(0, 0, 0, .75) !important;
 	--el-text-color-regular: rgba(0, 0, 0, 0.99) !important;
 	//--el-text-color-secondary: var(--el-text-color-regular) !important;
+
+	// vxe
+	--vxe-primary-lighten-color: var(--el-color-primary) !important;
+	--vxe-primary-darken-color: var(--el-color-primary) !important;
 }
 
 html,
@@ -58,7 +62,7 @@ body,
 	width: 100%;
 	height: 100%;
 	.layout-pd {
-		padding: 15px !important;
+		padding: 5px !important;
 	}
 	.layout-flex {
 		display: flex;
@@ -243,6 +247,20 @@ body,
 			height: 100%;
 		}
 	}
+}
+
+.flex-between {
+	display: flex;
+	flex: 1;
+	flex-wrap: nowrap;
+	justify-content: space-between;
+	align-items: center;
+}
+
+.flex-end {
+	@extend .flex;
+	flex-wrap: nowrap;
+	justify-content: end;
 }
 
 /* cursor 鼠标形状

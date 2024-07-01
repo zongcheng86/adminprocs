@@ -55,6 +55,7 @@ const state = reactive({
 	},
 });
 
+// 页面初始化
 onMounted(async () => {
 	state.loading = true;
 	var res = await getAPI(SysOrgApi).apiSysOrgListGet(0);

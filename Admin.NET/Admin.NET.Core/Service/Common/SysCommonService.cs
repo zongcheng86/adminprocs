@@ -77,32 +77,44 @@ public class SysCommonService : IDynamicApiController, ITransient
 
             var apiOuput = new ApiOutput
             {
-                GroupName = string.IsNullOrWhiteSpace(group.GroupName) ? "系统接口" : group.GroupName
+                Name = string.IsNullOrWhiteSpace(group.GroupName) ? "系统接口" : group.GroupName,
+                Route = "",
             };
-            // 获取接口分组的所有方法/接口
+            // 获取分组的所有接口
             var actions = group.Items;
             foreach (ApiDescription action in actions)
             {
-                // 路由名称（去掉参数）
-                var routeName = action.RelativePath.Contains('{') ? action.RelativePath[..action.RelativePath.IndexOf('{')] : action.RelativePath;
-                // 去掉路由前缀
-                routeName = routeName[(routeName.IndexOf('/') + 1)..];
+                // 路由
+                var route = action.RelativePath.Contains('{') ? action.RelativePath[..action.RelativePath.IndexOf('{')] : action.RelativePath; // 去掉路由参数
+                route = route[(route.IndexOf('/') + 1)..]; // 去掉路由前缀
 
+                // 接口分组/控制器信息
                 var controllerActionDescriptor = action.ActionDescriptor as ControllerActionDescriptor;
-                var displayName = controllerActionDescriptor.MethodInfo.GetCustomAttribute<DisplayNameAttribute>(true)?.DisplayName;
-
-                apiOuput.Apis.Add(new ApiInfo
+                var apiDescription = controllerActionDescriptor.ControllerTypeInfo.GetCustomAttribute<ApiDescriptionSettingsAttribute>(true);
+                var controllerName = controllerActionDescriptor.ControllerName;
+                if (!apiOuput.Children.Exists(u => u.Name == controllerName))
                 {
-                    DisplayName = displayName,
-                    Route = routeName,
+                    apiOuput.Children.Add(new ApiOutput
+                    {
+                        Name = controllerName,
+                        Route = "",
+                        Order = apiDescription?.Order ?? 0,
+                    });
+                }
+
+                // 接口信息
+                var apiController = apiOuput.Children.FirstOrDefault(u => u.Name.Equals(controllerName));
+                var displayName = controllerActionDescriptor.MethodInfo.GetCustomAttribute<DisplayNameAttribute>(true)?.DisplayName;                
+                apiController.Children.Add(new ApiOutput
+                {
+                    Name = displayName,
+                    Route = route,
                     HttpMethod = action.HttpMethod,
-                    ControllerName = controllerActionDescriptor.ControllerName,
-                    ActionName = controllerActionDescriptor.ActionName,
-                    //GroupName = string.IsNullOrWhiteSpace(action.GroupName) ? "Default" : action.GroupName,
+                    Order = apiDescription?.Order ?? 0,
                 });
 
-                // 按照控制器名称进行排序
-                apiOuput.Apis = apiOuput.Apis.OrderBy(u => u.ControllerName).ToList();
+                // 接口分组/控制器排序
+                apiOuput.Children = apiOuput.Children.OrderByDescending(u => u.Order).ToList();
             }
 
             apiList.Add(apiOuput);

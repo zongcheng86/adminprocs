@@ -9,7 +9,9 @@
 						<div v-if="v.meta.title">{{ $t(v.meta.title) }}</div>
 						<div v-else>{{ v.meta.tagsViewName }}</div>
 					</span>
-					<a v-else @click.prevent="onBreadcrumbClick(v)"> <SvgIcon :name="v.meta.icon" class="layout-navbars-breadcrumb-iconfont" v-if="themeConfig.isBreadcrumbIcon" />{{ $t(v.meta.title) }} </a>
+					<a v-else @click.prevent="onBreadcrumbClick(v)" style="display: flex">
+						<SvgIcon :name="v.meta.icon" class="layout-navbars-breadcrumb-iconfont" v-if="themeConfig.isBreadcrumbIcon" />{{ $t(v.meta.title) }}
+					</a>
 				</el-breadcrumb-item>
 			</transition-group>
 		</el-breadcrumb>
@@ -122,7 +124,7 @@ onBeforeRouteUpdate((to) => {
 		color: var(--next-bg-topBarColor);
 	}
 	.layout-navbars-breadcrumb-iconfont {
-		font-size: 14px;
+		font-size: 16px;
 		margin-right: 5px;
 	}
 	:deep(.el-breadcrumb__separator) {

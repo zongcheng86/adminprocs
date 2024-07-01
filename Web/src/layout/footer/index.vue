@@ -1,8 +1,7 @@
 <template>
-	<div class="layout-footer pb15">
+	<div class="layout-footer mb5">
 		<div class="layout-footer-warp">
-			<!-- <div>{{ themeConfig.globalTitle }}</div> -->
-			<div class="mt5">{{ themeConfig.copyright }} {{ themeConfig.globalTitle }}</div>
+			<div>{{ themeConfig.globalTitle }} {{ themeConfig.copyright }}</div>
 		</div>
 	</div>
 </template>

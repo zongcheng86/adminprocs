@@ -12,51 +12,58 @@
  * Do not edit the class manually.
  */
 
+import { SysLogEx } from './sys-log-ex';
  /**
- * 接口/动态API信息
+ * 全局返回结果
  *
  * @export
- * @interface ApiInfo
+ * @interface AdminResultSysLogEx
  */
-export interface ApiInfo {
+export interface AdminResultSysLogEx {
 
     /**
-     * 接口名称
+     * 状态码
      *
-     * @type {string}
-     * @memberof ApiInfo
+     * @type {number}
+     * @memberof AdminResultSysLogEx
      */
-    displayName?: string | null;
+    code?: number;
 
     /**
-     * 路由
+     * 类型success、warning、error
      *
      * @type {string}
-     * @memberof ApiInfo
+     * @memberof AdminResultSysLogEx
      */
-    route?: string | null;
+    type?: string | null;
 
     /**
-     * 请求方式
+     * 错误信息
      *
      * @type {string}
-     * @memberof ApiInfo
+     * @memberof AdminResultSysLogEx
      */
-    httpMethod?: string | null;
+    message?: string | null;
 
     /**
-     * 控制器名称
-     *
-     * @type {string}
-     * @memberof ApiInfo
+     * @type {SysLogEx}
+     * @memberof AdminResultSysLogEx
      */
-    controllerName?: string | null;
+    result?: SysLogEx;
 
     /**
-     * 方法名称
+     * 附加数据
      *
-     * @type {string}
-     * @memberof ApiInfo
+     * @type {any}
+     * @memberof AdminResultSysLogEx
      */
-    actionName?: string | null;
+    extras?: any | null;
+
+    /**
+     * 时间
+     *
+     * @type {Date}
+     * @memberof AdminResultSysLogEx
+     */
+    time?: Date;
 }

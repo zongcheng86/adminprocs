@@ -1,5 +1,5 @@
 <template>
-	<transition name="el-zoom-in-center">
+	<transition name="el-collapse-transition">
 		<div
 			aria-hidden="true"
 			class="el-dropdown__popper el-popper is-light is-pure custom-contextmenu"

@@ -205,7 +205,6 @@ const onLockScreenSubmit = async () => {
 			const password = sm2.doEncrypt(state.lockScreenPassword, publicKey, 1);
 			const [err, res] = await feature(getAPI(SysAuthApi).apiSysAuthUnLockScreenPost(password));
 			if (err) {
-				console.log(err);
 				state.message = err.message;
 				state.showMessage = true;
 				state.lockScreenPassword = '';
@@ -245,7 +244,7 @@ onMounted(() => {
 					state.moveDifference = state.moveDifference - 10;
 					onMove();
 					//超过600像素则结束
-					if (state.moveDifference < -600) clearInterval(moveInterval);
+					if (state.moveDifference < -410 && moveInterval) clearInterval(moveInterval);
 				}, 5);
 			}
 			//当显示消息时，按ENTER切到密码输入

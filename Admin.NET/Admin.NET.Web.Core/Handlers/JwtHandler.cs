@@ -91,12 +91,12 @@ namespace Admin.NET.Web.Core
 
             // 若当前路由在基础接口资源集合里面则放行
             var baseApis = await sysRoleService.GetBaseApiList();
-            if (baseApis.Exists(u => path.Contains(u, StringComparison.CurrentCulture)))
+            if (baseApis.Exists(u => path.Contains(u, StringComparison.CurrentCultureIgnoreCase)))
                 return true;
 
             // 判断当前路由是否在角色已有接口资源里面
             var roleApis = await sysRoleService.GetUserApiList();
-            return roleApis.Exists(u => path.Contains(u, StringComparison.CurrentCulture));
+            return roleApis.Exists(u => path.Contains(u, StringComparison.CurrentCultureIgnoreCase));
         }
     }
 }
