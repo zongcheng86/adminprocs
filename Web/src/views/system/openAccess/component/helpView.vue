@@ -78,6 +78,7 @@ const openDialog = () => {
 // 导出对象
 defineExpose({ openDialog });
 </script>
+
 <style scoped lang="scss">
 .text-content {
 	h1 {
