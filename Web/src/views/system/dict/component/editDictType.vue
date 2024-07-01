@@ -1,14 +1,14 @@
 <template>
 	<div class="sys-dictType-container">
-		<el-dialog v-model="state.isShowDialog" draggable :close-on-click-modal="false" width="700px">
+		<el-dialog v-model="state.visible" draggable overflow destroy-on-close width="700px">
 			<template #header>
 				<div style="color: #fff">
 					<el-icon size="16" style="margin-right: 3px; display: inline; vertical-align: middle"> <ele-Edit /> </el-icon>
 					<span> {{ props.title }} </span>
 				</div>
 			</template>
-			<el-form :model="state.ruleForm" ref="ruleFormRef" label-width="auto">
-				<el-row :gutter="35">
+			<el-form :model="state.ruleForm" ref="formRef" label-width="auto">
+				<el-row :gutter="10">
 					<el-col :xs="24" :sm="24" :md="24" :lg="24" :xl="24" class="mb20">
 						<el-form-item label="字典名称" prop="name" :rules="[{ required: true, message: '字典名称不能为空', trigger: 'blur' }]">
 							<el-input v-model="state.ruleForm.name" placeholder="字典名称" clearable />
@@ -60,33 +60,33 @@ const props = defineProps({
 	title: String,
 });
 const emits = defineEmits(['handleQuery', 'handleUpdate']);
-const ruleFormRef = ref();
+const formRef = ref();
 const state = reactive({
-	isShowDialog: false,
+	visible: false,
 	ruleForm: {} as UpdateDictTypeInput,
 });
 
 // 打开弹窗
 const openDialog = (row: any) => {
 	state.ruleForm = JSON.parse(JSON.stringify(row));
-	state.isShowDialog = true;
-	ruleFormRef.value?.resetFields();
+	state.visible = true;
+	formRef.value?.resetFields();
 };
 
 // 关闭弹窗
 const closeDialog = () => {
 	emits('handleQuery');
-	state.isShowDialog = false;
+	state.visible = false;
 };
 
 // 取消
 const cancel = () => {
-	state.isShowDialog = false;
+	state.visible = false;
 };
 
 // 提交
 const submit = () => {
-	ruleFormRef.value.validate(async (valid: boolean) => {
+	formRef.value.validate(async (valid: boolean) => {
 		if (!valid) return;
 		if (state.ruleForm.id != undefined && state.ruleForm.id > 0) {
 			await getAPI(SysDictTypeApi).apiSysDictTypeUpdatePost(state.ruleForm);
