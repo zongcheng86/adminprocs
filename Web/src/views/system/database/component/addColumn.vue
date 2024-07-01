@@ -8,7 +8,7 @@
 				</div>
 			</template>
 			<el-form :model="state.ruleForm" ref="ruleFormRef" label-width="auto">
-				<el-row :gutter="35">
+				<el-row :gutter="10">
 					<el-col :xs="24" :sm="24" :md="24" :lg="24" :xl="24" class="mb20">
 						<el-form-item label="列名" prop="dbColumnName" :rules="[{ required: true, message: '名称不能为空', trigger: 'blur' }]">
 							<el-input v-model="state.ruleForm.dbColumnName" placeholder="列名称" clearable />
@@ -72,10 +72,11 @@
 <script lang="ts" setup name="sysAddColumn">
 import { reactive, ref } from 'vue';
 
+import { dataTypeList, yesNoSelect } from '../database';
+
 import { getAPI } from '/@/utils/axios-utils';
 import { SysDatabaseApi } from '/@/api-services/api';
 import { DbColumnInput } from '/@/api-services/models';
-import { dataTypeList, yesNoSelect } from '../database';
 
 const emits = defineEmits(['handleQueryColumn']);
 const ruleFormRef = ref();

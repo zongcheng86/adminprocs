@@ -1,74 +1,73 @@
 <template>
-	<div class="sys-database-container">
-		<el-card shadow="hover" :body-style="{ paddingBottom: '0' }">
-			<el-form :model="state.queryParams" ref="queryForm" :inline="true" v-loading="state.loading">
-				<el-form-item label="库名">
-					<el-select v-model="state.configId" placeholder="库名" filterable @change="handleQueryTable">
-						<el-option v-for="item in state.dbData" :key="item" :label="item" :value="item" />
-					</el-select>
-				</el-form-item>
-				<el-form-item label="表名">
-					<el-select v-model="state.tableName" placeholder="表名" filterable clearable @change="handleQueryColumn">
-						<el-option v-for="item in state.tableData" :key="item.name" :label="item.name + '[' + item.description + ']'" :value="item.name" />
-					</el-select>
-				</el-form-item>
-				<el-form-item>
-					<el-button-group>
-						<el-button icon="ele-Plus" type="primary" @click="openAddTable"> 增加表 </el-button>
-						<el-button icon="ele-Edit" @click="openEditTable"> 编辑表 </el-button>
-						<el-button icon="ele-Delete" type="danger" @click="delTable" disabled> 删除表 </el-button>
-						<el-button icon="ele-View" @click="visualTable"> 可视化 </el-button>
-					</el-button-group>
-					<el-button-group style="padding-left: 10px">
-						<el-button icon="ele-Plus" @click="openAddColumn"> 增加列 </el-button>
-						<el-button icon="ele-Plus" @click="openGenDialog"> 生成实体 </el-button>
-						<el-button icon="ele-Plus" @click="openGenSeedDataDialog"> 生成种子 </el-button>
-					</el-button-group>
-				</el-form-item>
+	<div class="sys-database-container" v-loading="options.loading">
+		<el-card shadow="hover" :body-style="{ padding: '5px 5px 0 5px', display: 'flex', width: '100%', height: '100%', alignItems: 'start' }">
+			<el-form :model="state.queryParams" ref="queryForm" :show-message="false" :inlineMessage="true" :label-width="'60px'" style="flex: 1 1 0%">
+				<el-row :gutter="10">
+					<el-col class="mb5" :xs="24" :sm="12" :md="8" :lg="6" :xl="6">
+						<el-form-item label="库名" prop="configId">
+							<el-select v-model="state.configId" placeholder="库名" filterable @change="handleQueryTable">
+								<el-option v-for="item in state.dbData" :key="item" :label="item" :value="item" />
+							</el-select>
+						</el-form-item>
+					</el-col>
+					<el-col class="mb5" :xs="24" :sm="12" :md="8" :lg="6" :xl="6">
+						<el-form-item label="表名" prop="tableName">
+							<el-select v-model="state.tableName" placeholder="表名" filterable clearable @change="handleQueryColumn">
+								<el-option v-for="item in state.tableData" :key="item.name" :label="`${item.name}${item.description ? '[' + item.description + ']' : ''}`" :value="item.name" />
+							</el-select>
+						</el-form-item>
+					</el-col>
+				</el-row>
 			</el-form>
 		</el-card>
 
 		<el-card class="full-table" shadow="hover" style="margin-top: 5px">
-			<el-table :data="state.columnData" style="width: 100%" v-loading="state.loading1" border>
-				<el-table-column type="index" label="序号" width="55" align="center" />
-				<el-table-column prop="dbColumnName" label="字段名" align="center" show-overflow-tooltip />
-				<el-table-column prop="dataType" label="数据类型" align="center" show-overflow-tooltip />
-				<el-table-column prop="isPrimarykey" label="主键" width="70" align="center" show-overflow-tooltip>
-					<template #default="scope">
-						<el-tag type="success" v-if="scope.row.isPrimarykey === true">是</el-tag>
-						<el-tag type="info" v-else>否</el-tag>
-					</template>
-				</el-table-column>
-				<el-table-column prop="isIdentity" label="自增" width="70" align="center" show-overflow-tooltip>
-					<template #default="scope">
-						<el-tag type="success" v-if="scope.row.isIdentity === true">是</el-tag>
-						<el-tag type="info" v-else>否</el-tag>
-					</template>
-				</el-table-column>
-				<el-table-column prop="isNullable" label="可空" width="70" align="center" show-overflow-tooltip>
-					<template #default="scope">
-						<el-tag v-if="scope.row.isNullable === true">是</el-tag>
-						<el-tag type="info" v-else>否</el-tag>
-					</template>
-				</el-table-column>
-				<el-table-column prop="length" label="长度" width="70" align="center" show-overflow-tooltip />
-				<el-table-column prop="decimalDigits" label="精度" width="70" align="center" show-overflow-tooltip />
-				<el-table-column prop="defaultValue" label="默认值" align="center" show-overflow-tooltip />
-				<el-table-column prop="columnDescription" label="描述" header-align="center" show-overflow-tooltip />
-				<el-table-column label="操作" width="145" fixed="right" align="center" show-overflow-tooltip>
-					<template #default="scope">
-						<el-button icon="ele-Edit" size="small" text type="primary" @click="openEditColumn(scope.row)"> 编辑 </el-button>
-						<el-button icon="ele-Delete" size="small" text type="danger" @click="delColumn(scope.row)"> 删除 </el-button>
-					</template>
-				</el-table-column>
-			</el-table>
+			<vxe-grid ref="xGrid" class="xGrid-style" v-bind="options">
+				<template #toolbar_buttons>
+					<el-button-group>
+						<el-button icon="ele-Plus" type="primary" @click="handleAddTable"> 增加表 </el-button>
+						<el-button icon="ele-Edit" type="primary" @click="showEditTable"> 编辑表 </el-button>
+						<el-button icon="ele-Delete" type="danger" @click="handleDeleteTable"> 删除表 </el-button>
+					</el-button-group>
+					<el-button-group style="padding-left: 12px; padding-right: 12px">
+						<el-button icon="ele-Plus" @click="showAddColumn"> 增加列 </el-button>
+						<el-button icon="ele-Plus" @click="showGenDialog"> 生成实体 </el-button>
+						<el-button icon="ele-Plus" @click="showGenSeedDataDialog"> 生成种子 </el-button>
+					</el-button-group>
+					<el-button icon="ele-View" type="primary" @click="visualTable" plain> 可视化 </el-button>
+				</template>
+				<template #toolbar_tools> </template>
+				<template #empty>
+					<el-empty :image-size="200" />
+				</template>
+				<template #row_isPrimarykey="{ row }">
+					<el-tag type="success" v-if="row.isPrimarykey === true">是</el-tag>
+					<el-tag type="info" v-else>否</el-tag>
+				</template>
+				<template #row_isIdentity="{ row }">
+					<el-tag type="success" v-if="row.isIdentity === true">是</el-tag>
+					<el-tag type="info" v-else>否</el-tag>
+				</template>
+				<template #row_isNullable="{ row }">
+					<el-tag v-if="row.isNullable === true">是</el-tag>
+					<el-tag type="info" v-else>否</el-tag>
+				</template>
+				<template #row_buttons="{ row }">
+					<el-tooltip content="编辑" placement="top">
+						<el-button icon="ele-Edit" text type="primary" @click="showEditColumn(row)"> </el-button>
+					</el-tooltip>
+					<el-tooltip content="删除" placement="top">
+						<el-button icon="ele-Delete" text type="danger" @click="handleDeleteColumn(row)"> </el-button>
+					</el-tooltip>
+				</template>
+			</vxe-grid>
 		</el-card>
 
 		<EditTable ref="editTableRef" @handleQueryTable="handleQueryTable" />
 		<EditColumn ref="editColumnRef" @handleQueryColumn="handleQueryColumn" />
 		<AddTable ref="addTableRef" @addTableSubmitted="addTableSubmitted" />
 		<AddColumn ref="addColumnRef" @handleQueryColumn="handleQueryColumn" />
-		<GenEntity ref="genEntityRef" @handleQueryColumn="handleQueryColumn" :application-namespaces="state.appNamespaces" />
+		<GenEntity ref="genEntityRef" @handleQueryColumn="handleQueryColumn" />
 		<GenSeedData ref="genSeedDataRef" :application-namespaces="state.appNamespaces" />
 	</div>
 </template>
@@ -77,6 +76,9 @@
 import { onMounted, reactive, ref } from 'vue';
 import { ElMessageBox, ElMessage } from 'element-plus';
 import { useRouter } from 'vue-router';
+import { VxeGridInstance } from 'vxe-table';
+import { useVxeTable } from '/@/hooks/vxeTableOptionsHook';
+
 import EditTable from '/@/views/system/database/component/editTable.vue';
 import EditColumn from '/@/views/system/database/component/editColumn.vue';
 import AddTable from '/@/views/system/database/component/addTable.vue';
@@ -88,6 +90,7 @@ import { getAPI } from '/@/utils/axios-utils';
 import { SysDatabaseApi, SysCodeGenApi } from '/@/api-services/api';
 import { DbColumnOutput, DbTableInfo, DbColumnInput, DeleteDbTableInput, DeleteDbColumnInput } from '/@/api-services/models';
 
+const xGrid = ref<VxeGridInstance>();
 const editTableRef = ref<InstanceType<typeof EditTable>>();
 const editColumnRef = ref<InstanceType<typeof EditColumn>>();
 const addTableRef = ref<InstanceType<typeof AddTable>>();
@@ -97,72 +100,97 @@ const genSeedDataRef = ref<InstanceType<typeof GenSeedData>>();
 const router = useRouter();
 const state = reactive({
 	loading: false,
-	loading1: false,
 	dbData: [] as any,
 	configId: '',
 	tableData: [] as Array<DbTableInfo>,
 	tableName: '',
-	columnData: [] as Array<DbColumnOutput>,
 	queryParams: {
 		name: undefined,
 		code: undefined,
 	},
+	visible: false,
+	title: '',
 	appNamespaces: [] as Array<String>, // 存储位置
 });
 
+// 表格参数配置
+const options = useVxeTable<DbColumnOutput>({
+	id: 'sysDatabase',
+	name: '库表信息',
+	columns: [
+		// { type: 'checkbox', width: 40, fixed: 'left' },
+		{ type: 'seq', title: '序号', width: 50, fixed: 'left' },
+		{ field: 'dbColumnName', title: '字段名', minWidth: 200, showOverflow: 'tooltip' },
+		{ field: 'dataType', title: '数据类型', minWidth: 120, showOverflow: 'tooltip' },
+		{ field: 'isPrimarykey', title: '主键', minWidth: 70, slots: { default: 'row_isPrimarykey' } },
+		{ field: 'isIdentity', title: '自增', minWidth: 70, slots: { default: 'row_isIdentity' } },
+		{ field: 'isNullable', title: '可空', minWidth: 70, slots: { default: 'row_isNullable' } },
+		{ field: 'length', title: '长度', minWidth: 80, showOverflow: 'tooltip' },
+		{ field: 'decimalDigits', title: '精度', minWidth: 80, showOverflow: 'tooltip' },
+		{ field: 'defaultValue', title: '默认值', minWidth: 80, showOverflow: 'tooltip' },
+		{ field: 'columnDescription', title: '描述', minWidth: 200, showOverflow: 'tooltip' },
+		{ title: '操作', fixed: 'right', width: 100, showOverflow: true, slots: { default: 'row_buttons' } },
+	],
+	enableExport: true,
+	searchCallback: () => handleQueryColumn(),
+	queryAllCallback: () => fetchData({ pageSize: 99999 }),
+});
+
+// 页面初始化
 onMounted(async () => {
-	state.loading = true;
+	options.loading = true;
 	var res = await getAPI(SysDatabaseApi).apiSysDatabaseListGet();
 	state.dbData = res.data.result;
-	state.loading = false;
-
+	options.loading = false;
 	let appNamesRes = await getAPI(SysCodeGenApi).apiSysCodeGenApplicationNamespacesGet();
 	state.appNamespaces = appNamesRes.data.result as Array<string>;
 });
 
+// 查询操作
+const handleQueryColumn = async () => {
+	if (state.tableName == '' || typeof state.tableName == 'undefined') {
+		await xGrid.value?.loadData([]);
+		options.loading = false;
+		return;
+	}
+	options.loading = true;
+	var res = await fetchData();
+	await xGrid.value?.loadData(res.data.result ?? []);
+	options.loading = false;
+};
+
+// 获取数据
+const fetchData = async (tableParams?: any) => {
+	return getAPI(SysDatabaseApi).apiSysDatabaseColumnListTableNameConfigIdGet(state.tableName, state.configId);
+};
+
 // 增加表
-const addTableSubmitted = (e: any) => {
-	handleQueryTable();
+const addTableSubmitted = async (e: any) => {
+	await handleQueryTable();
 	state.tableName = e;
-	handleQueryColumn();
+	await handleQueryColumn();
 };
 
 // 表查询操作
 const handleQueryTable = async () => {
 	state.tableName = '';
-	state.columnData = [];
-	state.loading = true;
-
+	xGrid.value?.loadData([]);
+	options.loading = true;
 	var res = await getAPI(SysDatabaseApi).apiSysDatabaseTableListConfigIdGet(state.configId);
 	let tableData = res.data.result ?? [];
-	state.tableData = [];
 	tableData.forEach((element: any) => {
-		//排除zero_开头的表
+		// 排除zero_开头的表
 		if (!element.name.startsWith('zero_')) {
 			state.tableData.push(element);
 		}
 	});
-	state.loading = false;
-};
-
-// 列查询操作
-const handleQueryColumn = async () => {
-	state.columnData = [];
-	if (state.tableName == '' || typeof state.tableName == 'undefined') return;
-
-	state.loading1 = true;
-	var res = await getAPI(SysDatabaseApi).apiSysDatabaseColumnListTableNameConfigIdGet(state.tableName, state.configId);
-	state.columnData = res.data.result ?? [];
-	state.loading1 = false;
+	options.loading = false;
 };
 
 // 打开表编辑页面
-const openEditTable = () => {
+const showEditTable = () => {
 	if (state.configId == '' || state.tableName == '') {
-		ElMessage({
-			type: 'error',
-			message: `请选择库名和表名!`,
-		});
+		ElMessage({ type: 'error', message: `请选择库名和表名!` });
 		return;
 	}
 	var res = state.tableData.filter((u: any) => u.name == state.tableName);
@@ -176,12 +204,9 @@ const openEditTable = () => {
 };
 
 // 打开实体生成页面
-const openGenDialog = () => {
+const showGenDialog = () => {
 	if (state.configId == '' || state.tableName == '') {
-		ElMessage({
-			type: 'error',
-			message: `请选择库名和表名!`,
-		});
+		ElMessage({ type: 'error', message: `请选择库名和表名!` });
 		return;
 	}
 	// var res = state.tableData.filter((u: any) => u.name == state.tableName);
@@ -194,12 +219,9 @@ const openGenDialog = () => {
 };
 
 // 生成种子数据页面
-const openGenSeedDataDialog = () => {
+const showGenSeedDataDialog = () => {
 	if (state.configId == '' || state.tableName == '') {
-		ElMessage({
-			type: 'error',
-			message: `请选择库名和表名!`,
-		});
+		ElMessage({ type: 'error', message: `请选择库名和表名!` });
 		return;
 	}
 	var table: any = {
@@ -211,12 +233,9 @@ const openGenSeedDataDialog = () => {
 };
 
 // 打开表增加页面
-const openAddTable = () => {
+const handleAddTable = () => {
 	if (state.configId == '') {
-		ElMessage({
-			type: 'error',
-			message: `请选择库名!`,
-		});
+		ElMessage({ type: 'error', message: `请选择库名!` });
 		return;
 	}
 	var table: any = {
@@ -229,7 +248,7 @@ const openAddTable = () => {
 };
 
 // 打开列编辑页面
-const openEditColumn = (row: any) => {
+const showEditColumn = (row: any) => {
 	var column: any = {
 		configId: state.configId,
 		tableName: row.tableName,
@@ -241,12 +260,9 @@ const openEditColumn = (row: any) => {
 };
 
 // 打开列增加页面
-const openAddColumn = () => {
+const showAddColumn = () => {
 	if (state.configId == '' || state.tableName == '') {
-		ElMessage({
-			type: 'error',
-			message: `请选择库名和表名!`,
-		});
+		ElMessage({ type: 'error', message: `请选择库名和表名!` });
 		return;
 	}
 	const addRow: DbColumnInput = {
@@ -268,12 +284,9 @@ const openAddColumn = () => {
 };
 
 // 删除表
-const delTable = () => {
+const handleDeleteTable = () => {
 	if (state.tableName == '') {
-		ElMessage({
-			type: 'error',
-			message: `请选择表名!`,
-		});
+		ElMessage({ type: 'error', message: `请选择表名!` });
 		return;
 	}
 	ElMessageBox.confirm(`确定删除表：【${state.tableName}】?`, '提示', {
@@ -287,14 +300,14 @@ const delTable = () => {
 				tableName: state.tableName,
 			};
 			await getAPI(SysDatabaseApi).apiSysDatabaseDeleteTablePost(deleteDbTableInput);
-			handleQueryTable();
+			await handleQueryTable();
 			ElMessage.success('表删除成功');
 		})
 		.catch(() => {});
 };
 
 // 删除列
-const delColumn = (row: any) => {
+const handleDeleteColumn = (row: any) => {
 	ElMessageBox.confirm(`确定删除列：【${row.dbColumnName}】?`, '提示', {
 		confirmButtonText: '确定',
 		cancelButtonText: '取消',
@@ -307,7 +320,7 @@ const delColumn = (row: any) => {
 				dbColumnName: row.dbColumnName,
 			};
 			await getAPI(SysDatabaseApi).apiSysDatabaseDeleteColumnPost(eleteDbColumnInput);
-			handleQueryTable();
+			await handleQueryTable();
 			ElMessage.success('列删除成功');
 		})
 		.catch(() => {});
@@ -316,10 +329,7 @@ const delColumn = (row: any) => {
 // 可视化表
 const visualTable = () => {
 	if (state.configId == '') {
-		ElMessage({
-			type: 'error',
-			message: `请选择库名!`,
-		});
+		ElMessage({ type: 'error', message: `请选择库名!` });
 		return;
 	}
 	router.push(`/develop/database/visual?configId=${state.configId}`);
