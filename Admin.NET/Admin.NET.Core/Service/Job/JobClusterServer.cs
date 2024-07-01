@@ -51,7 +51,7 @@ public class JobClusterServer : IJobClusterServer
 
             try
             {
-                ICache _cache = App.GetRequiredService<ICache>();
+                ICache _cache = App.GetRequiredService<ICacheProvider>().Cache;
                 // 使用分布式锁
                 using (_cache.AcquireLock("lock:JobClusterServer:WaitingForAsync", 1000))
                 {
