@@ -1,6 +1,6 @@
 <template>
 	<div class="sys-grantMenu-container">
-		<el-dialog v-model="state.isShowDialog" draggable :close-on-click-modal="false">
+		<el-dialog v-model="state.isShowDialog" draggable overflow destroy-on-close>
 			<template #header>
 				<div style="color: #fff">
 					<el-icon size="16" style="margin-right: 3px; display: inline; vertical-align: middle"> <ele-Edit /> </el-icon>
@@ -8,7 +8,7 @@
 				</div>
 			</template>
 			<el-form :model="state.ruleForm" v-loading="state.loading">
-				<el-row :gutter="35">
+				<el-row :gutter="10">
 					<el-col :xs="24" :sm="24" :md="24" :lg="24" :xl1="24">
 						<el-form-item prop="orgIdList" label="">
 							<el-tree
@@ -54,6 +54,7 @@ const state = reactive({
 	menuData: [] as any, // 菜单数据
 });
 
+// 页面初始化
 onMounted(async () => {
 	state.loading = true;
 	var res = await getAPI(SysMenuApi).apiSysMenuListGet();
