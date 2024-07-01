@@ -149,7 +149,7 @@ const options = useVxeTable<SysLogOp>({
 	name: '操作日志',
 	columns: [
 		// { type: 'checkbox', width: 40 },
-		{ type: 'seq', title: '序号', width: 60 },
+		{ type: 'seq', title: '序号', width: 60, fixed: 'left' },
 		{ field: 'controllerName', title: '模块名称', minWidth: 120, showOverflow: 'tooltip' },
 		{ field: 'displayTitle', title: '显示名称', minWidth: 150, showOverflow: 'tooltip' },
 		{ field: 'actionName', title: '方法名称', minWidth: 150, showOverflow: 'tooltip' },

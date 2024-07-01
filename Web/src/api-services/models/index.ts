@@ -92,6 +92,7 @@ export * from './admin-result-sys-dict-data';
 export * from './admin-result-sys-dict-type';
 export * from './admin-result-sys-file';
 export * from './admin-result-sys-ldap';
+export * from './admin-result-sys-log-ex';
 export * from './admin-result-sys-log-op';
 export * from './admin-result-sys-print';
 export * from './admin-result-sys-user';
