@@ -60,6 +60,7 @@ const onThemeConfigChange = () => {
 	&-medium-img {
 		width: 15%;
 		margin-right: 5px;
+		padding: 3px;
 	}
 }
 .layout-logo-size {
