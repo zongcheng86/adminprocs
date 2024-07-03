@@ -62,11 +62,11 @@ const openDialog = (row: any) => {
 
 	var receiveUser = JSON.parse(JSON.stringify(row));
 	state.ruleForm.receiveUserId = receiveUser.userId;
-    state.ruleForm.receiveUserName = receiveUser.realName;
+	state.ruleForm.receiveUserName = receiveUser.realName;
 	state.ruleForm.connectionId = receiveUser.connectionId;
-	
+
 	state.ruleForm.sendUserId = userInfos.value.id;
-    state.ruleForm.sendUserName = userInfos.value.realName;
+	state.ruleForm.sendUserName = userInfos.value.realName;
 	state.ruleForm.sendTime = formatDate(new Date(), 'YYYY-mm-dd HH:MM:SS');
 	state.isShowDialog = true;
 };

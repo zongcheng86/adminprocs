@@ -1,6 +1,6 @@
 <template>
 	<div class="sys-codeGenPreview-container">
-		<el-dialog v-model="state.isShowDialog" draggable :close-on-click-modal="false" width="70%">
+		<el-dialog v-model="state.isShowDialog" draggable :close-on-click-modal="false" width="80vw">
 			<template #header>
 				<div style="color: #fff">
 					<el-icon size="16" style="margin-right: 3px; display: inline; vertical-align: middle"> <ele-Edit /> </el-icon>
@@ -17,7 +17,7 @@
 					</template>
 				</el-segmented>
 			</div>
-			<div ref="monacoEditorRef" style="width: 100%; height: 700px;"></div>
+			<div ref="monacoEditorRef" style="width: 100%; height: 700px; margin-top: 6px"></div>
 			<template #footer>
 				<span class="dialog-footer">
 					<el-button icon="ele-Close" @click="cancel">关 闭</el-button>
@@ -123,11 +123,14 @@ defineExpose({ openDialog });
 <style scoped>
 .cs-style .el-segmented {
 	--el-segmented-item-selected-bg-color: #5c2d91;
+	--el-border-radius-base: 6px;
 }
 .vue-style .el-segmented {
 	--el-segmented-item-selected-bg-color: #42b883;
+	--el-border-radius-base: 6px;
 }
 .js-style .el-segmented {
 	--el-segmented-item-selected-bg-color: #e44d26;
+	--el-border-radius-base: 6px;
 }
 </style>

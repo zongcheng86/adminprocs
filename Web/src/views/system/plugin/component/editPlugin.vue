@@ -1,6 +1,6 @@
 <template>
 	<div class="sys-plugin-container">
-		<el-dialog v-model="state.isShowDialog" draggable :close-on-click-modal="false" width="900px">
+		<el-dialog v-model="state.isShowDialog" draggable overflow destroy-on-close width="900px">
 			<template #header>
 				<div style="color: #fff">
 					<el-icon size="16" style="margin-right: 3px; display: inline; vertical-align: middle"> <ele-Edit /> </el-icon>
@@ -10,7 +10,7 @@
 			<el-tabs v-model="state.selectedTabName">
 				<el-tab-pane label="插件信息">
 					<el-form :model="state.ruleForm" ref="ruleFormRef" label-width="auto" style="height: 500px">
-						<el-row :gutter="35">
+						<el-row :gutter="10">
 							<el-col :xs="24" :sm="24" :md="24" :lg="24" :xl="24" class="mb20">
 								<el-form-item label="功能名称" prop="name" :rules="[{ required: true, message: '功能名称不能为空', trigger: 'blur' }]">
 									<el-input v-model="state.ruleForm.name" placeholder="功能名称" clearable />
@@ -112,7 +112,7 @@ const openDialog = (row: any) => {
 	state.isShowDialog = true;
 	ruleFormRef.value?.resetFields();
 
-	// 延迟拿值防止取不到
+	// 延迟取值防止取不到
 	setTimeout(() => {
 		if (monacoEditor == null) initMonacoEditor();
 	}, 1);
