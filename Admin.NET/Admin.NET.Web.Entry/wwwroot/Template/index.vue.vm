@@ -114,8 +114,8 @@ import { newValue } from '/@@/utils/desensitization';
 @if(@Model.PrintType != "off"){
 @:// 推荐设置操作 width 为 200
 @:import { hiprint } from 'vue-plugin-hiprint';
-@:import { SysPrintApi } from '/@@/api-services/_system/api';
-@:import { SysPrint } from '/@@/api-services/_system/models';
+@:import { SysPrintApi } from '/@@/api-services/api';
+@:import { SysPrint } from '/@@/api-services/models';
 }
 // 子窗口
 import PrintDialog from '/@@/views/system/print/component/hiprint/preview.vue';
