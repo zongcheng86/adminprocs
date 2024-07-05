@@ -101,7 +101,26 @@
                     if(@column.WhetherTable == "Y") {
 						if(@column.EffectType == "Upload") {
 				@:<template #row_@(@column.LowerPropertyName)="{ row }">
-					@:<el-image style="width: 60px; height: 60px" :src="fetchFileUrl(row)" alt="无法预览" lazy hide-on-click-modal :preview-src-list="[fetchFileUrl(row)]" :initial-index="0" fit="scale-down" preview-teleported></el-image>
+					@:<el-popover
+						@:v-if="row.@column.LowerPropertyName"
+						@:placement="bottom"
+						@::width="60"
+						@::height="60"
+						@:trigger="hover">
+						@:<template #reference>
+							@:<el-tag>查看文件</el-tag>
+						@:</template>
+						@:<template #default>
+							@:<el-image
+								@::src="row.@column.LowerPropertyName"
+								@::hide-on-click-modal="true"
+								@::preview-src-list="[row.@column.LowerPropertyName]"
+								@::initial-index="0"
+								@:fit="scale-down"
+								@:preview-teleported=""/>
+						@:</template>
+					@:</el-popover>
+					@:<el-tag v-else type="info">暂无文件</el-tag>
 				@:</template>
 						} else if(@column.EffectType == "fk") {
 				@:<template #row_@(@column.LowerPropertyName)="{ row }">
@@ -186,12 +205,6 @@ import { useVxeTable } from '/@@/hooks/vxeTableOptionsHook';
 }
 @if(@Model.TableField.Any(x=>x.EffectType == "DatePicker")){
 @:import { formatDate } from '/@@/utils/formatTime';
-}
-
-@foreach (var column in Model.TableField) {
-	@if(@column.WhetherTable == "Y") {
-@:import { SysFile } from '/@@/api-services/models';
-	}
 }
 
 import { newValue } from '/@@/utils/desensitization';
