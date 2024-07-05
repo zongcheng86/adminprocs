@@ -130,6 +130,7 @@ const options = useVxeTable<PageRoleOutput>({
 		{ field: 'name', title: '角色名称', minWidth: 150, showOverflow: 'tooltip' },
 		{ field: 'code', title: '角色编码', minWidth: 150, showOverflow: 'tooltip' },
 		{ field: 'dataScope', title: '数据范围', minWidth: 150, showOverflow: 'tooltip', slots: { default: 'row_dataScope' } },
+		{ field: 'tenantName', title: '租户名称', minWidth: 180, showOverflow: 'tooltip' },
 		{ field: 'orderNo', title: '排序', width: 80, showOverflow: 'tooltip' },
 		{ field: 'status', title: '状态', width: 80, showOverflow: 'tooltip', slots: { default: 'row_status' } },
 		{ field: '', title: '修改记录', width: 100, showOverflow: 'tooltip', slots: { default: 'row_record' } },
