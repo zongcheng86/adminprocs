@@ -1,6 +1,22 @@
 @import 'vxe-table/styles/all.scss';
 @import 'vxe-pc-ui/styles/all.scss';
 
+:root {
+	--vxe-ui-font-family: var(--el-font-family);
+	// --vxe-ui-font-color: var(--el-text-color-primary); // 原：#606266;
+	// --vxe-ui-primary-color: var(--el-color-primary); // 原：#409eff;
+	// --vxe-ui-primary-lighten-color: var(--el-color-primary);
+	// --vxe-ui-table-row-height-small: 36px; // 原：40px
+	// --vxe-ui-table-row-height-mini: 32px; // 原：36px
+	// --vxe-ui-table-row-line-height: 18px; // 原：22px
+	// // --vxe-ui-table-header-font-weight: 500; // 原 700
+	// --vxe-ui-table-font-color: var(--el-text-color-primary);
+	// --vxe-ui-table-header-font-color: var(--el-text-color-primary);
+	// --vxe-ui-table-footer-font-color: var(--el-text-color-primary);
+	// --vxe-ui-table-cell-padding-left: 8px; // 原：10px
+	// --vxe-ui-table-cell-padding-right: 8px; // 原：10px
+}
+
 .vxe-toolbar {
 	padding: 0 0 6px 0;
 }
@@ -61,9 +77,9 @@
 	color: unset !important;
 }
 
-:deep(.xGrid-style .vxe-body--row.warning-row) {
-	background-color: var(--el-color-warning-light-9);
-}
-:deep(.xGrid-style .vxe-body--row.success-row) {
-	background-color: var(--el-color-success-light-9);
-}
+// :deep(.xGrid-style .vxe-body--row.warning-row) {
+// 	background-color: var(--el-color-warning-light-9);
+// }
+// :deep(.xGrid-style .vxe-body--row.success-row) {
+// 	background-color: var(--el-color-success-light-9);
+// }
