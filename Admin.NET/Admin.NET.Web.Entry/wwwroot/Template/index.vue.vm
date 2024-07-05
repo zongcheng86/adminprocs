@@ -124,7 +124,11 @@
 				@:<template #row_@(@column.LowerPropertyName)="{ row }">
                     @:<el-tag :type="dv('@(@column.DictTypeCode)', row.@(@column.LowerPropertyName))?.tagType"> {{dv('@(@column.DictTypeCode)', row.@column.LowerPropertyName)?.name}}</el-tag>
 				@:</template>
-                        }
+                        } else if(@column.EffectType == "DatePicker") {
+				@:<template #row_@(@column.LowerPropertyName)="{ row }">
+					@:<span>{{ formatDate(new Date(row.@(@column.LowerPropertyName)), 'YYYY-mm-dd') }}</span>
+				@:</template>
+						}
                     }
                 }
 				<template #row_record="{ row }">
