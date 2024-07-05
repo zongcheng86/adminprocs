@@ -32,7 +32,11 @@
 					<el-button-group style="padding-left: 12px; padding-right: 12px">
 						<el-button icon="ele-Plus" @click="showAddColumn"> 增加列 </el-button>
 						<el-button icon="ele-Plus" @click="showGenDialog"> 生成实体 </el-button>
-						<el-button icon="ele-Plus" @click="showGenSeedDataDialog"> 生成种子 </el-button>
+						<el-popover placement="bottom" title="温馨提示" :width="200" trigger="hover" content="如果是刚刚生成的实体，请重启服务后再生成种子">
+							<template #reference>
+								<el-button icon="ele-Plus" @click="showGenSeedDataDialog"> 生成种子 </el-button>
+							</template>
+						</el-popover>
 					</el-button-group>
 					<el-button icon="ele-View" type="primary" @click="visualTable" plain> 可视化 </el-button>
 				</template>
