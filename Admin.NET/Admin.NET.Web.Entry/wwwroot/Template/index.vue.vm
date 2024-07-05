@@ -188,10 +188,8 @@ import { useVxeTable } from '/@@/hooks/vxeTableOptionsHook';
 @:import { formatDate } from '/@@/utils/formatTime';
 }
 
-@foreach (var column in Model.TableField) {
-	@if(@column.WhetherTable == "Y") {
+@if(@Model.TableField.Any(x=>x.EffectType == "Upload")){
 @:import { SysFile } from '/@@/api-services/models';
-	}
 }
 
 import { newValue } from '/@@/utils/desensitization';
