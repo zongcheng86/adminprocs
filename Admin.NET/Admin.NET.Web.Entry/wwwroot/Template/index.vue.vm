@@ -396,21 +396,6 @@ const handleDelete = (row: any) => {
 @:get@(@column.FkEntityName)@(@column.PropertyName)DropdownList();
 	}
 }
-
-@foreach (var column in Model.TableField) {
-	@if(@column.WhetherTable == "Y") {
-		@if(@column.EffectType == "Upload") {
-@:// 获取文件地址
-@:const fetchFileUrl = (row: SysFile): string => {
-	@:if (row.bucketName == 'Local') {
-		@:return `/${row.filePath}/${row.id}${row.suffix}`;
-	@:} else {
-		@:return row.url!;
-	@:}
-@:};
-		}
-	}
-}
 </script>
 
 <style lang="scss" scoped>
