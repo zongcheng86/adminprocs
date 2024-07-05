@@ -63,17 +63,19 @@
 			</vxe-grid>
 		</el-card>
 
-		<el-dialog v-model="state.visible" draggable overflow destroy-on-close width="769px">
+		<el-dialog v-model="state.isShowDialog" draggable width="769px">
 			<template #header>
 				<div style="color: #fff">
 					<el-icon size="16" style="margin-right: 3px; display: inline; vertical-align: middle"> <ele-Bell /> </el-icon>
-					<span>消息详情</span>
+					<span> 消息详情 </span>
 				</div>
 			</template>
-			<p v-html="state.content"></p>
+			<div class="w-e-text-container">
+				<div v-html="state.content" data-slate-editor></div>
+			</div>
 			<template #footer>
 				<span class="dialog-footer">
-					<el-button type="primary" @click="state.visible = false">确认</el-button>
+					<el-button type="primary" @click="state.isShowDialog = false">确认</el-button>
 				</span>
 			</template>
 		</el-dialog>
@@ -83,6 +85,7 @@
 <script setup lang="ts" name="notice">
 import { onMounted, reactive, ref } from 'vue';
 import commonFunction from '/@/utils/commonFunction';
+import '@wangeditor/editor/dist/css/style.css';
 import { VxeGridInstance, VxePagerEvents, VxePagerDefines } from 'vxe-table';
 import { useVxeTable } from '/@/hooks/vxeTableOptionsHook';
 
@@ -105,7 +108,7 @@ const state = reactive({
 		descStr: 'desc', // 降序排序的关键字符
 		total: 0 as any,
 	},
-	visible: false,
+	isShowDialog: false,
 	title: '',
 	content: '',
 });
@@ -175,7 +178,7 @@ const sortChange = (options: any) => {
 // 查看详情
 const handleView = async (row: any) => {
 	state.content = row.sysNotice.content;
-	state.visible = true;
+	state.isShowDialog = true;
 	row.readStatus = 1;
 	// mittBus.emit('noticeRead', row.sysNotice.id);
 	await getAPI(SysNoticeApi).apiSysNoticeSetReadPost({ id: row.sysNotice.id });
