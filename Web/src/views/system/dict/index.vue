@@ -3,7 +3,7 @@
 		<el-row :gutter="8" style="width: 100%; height: 100%; flex: 1">
 			<el-col :span="12" :xs="24" class="full-height">
 				<el-card shadow="hover" :body-style="{ padding: '5px 5px 0 5px', display: 'flex', width: '100%', height: '100%', alignItems: 'start' }">
-					<el-form :model="state.queryParams" :show-message="false" :inlineMessage="true" :label-width="'60px'" style="flex: 1 1 0%">
+					<el-form :model="state.queryParams" :show-message="false" :inlineMessage="true" label-width="auto" style="flex: 1 1 0%">
 						<el-row :gutter="10">
 							<el-col class="mb5" :xs="24" :sm="24" :md="24" :lg="12" :xl="12">
 								<el-form-item label="字典名称" prop="name">
@@ -68,7 +68,7 @@
 
 			<el-col :span="12" :xs="24" class="full-height">
 				<el-card shadow="hover" :body-style="{ padding: '5px 5px 0 5px', display: 'flex', width: '100%', height: '100%', alignItems: 'start' }">
-					<el-form :model="state.queryDictParams" :show-message="false" :inlineMessage="true" :label-width="'60px'" style="flex: 1 1 0%">
+					<el-form :model="state.queryDictParams" :show-message="false" :inlineMessage="true" label-width="auto" style="flex: 1 1 0%">
 						<el-row :gutter="10">
 							<el-col class="mb5" :xs="24" :sm="24" :md="24" :lg="12" :xl="12">
 								<el-form-item label="字典值" prop="value">

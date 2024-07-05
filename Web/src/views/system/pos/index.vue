@@ -1,7 +1,7 @@
 <template>
 	<div class="sys-pos-container" v-loading="options.loading">
 		<el-card shadow="hover" :body-style="{ padding: '5px 5px 0 5px', display: 'flex', width: '100%', height: '100%', alignItems: 'start' }">
-			<el-form :model="state.queryParams" ref="queryForm" :show-message="false" :inlineMessage="true" :label-width="'60px'" style="flex: 1 1 0%">
+			<el-form :model="state.queryParams" ref="queryForm" :show-message="false" :inlineMessage="true" label-width="auto" style="flex: 1 1 0%">
 				<el-row :gutter="10">
 					<el-col class="mb5" :xs="24" :sm="12" :md="8" :lg="6" :xl="6">
 						<el-form-item label="职位名称" prop="name">
@@ -100,7 +100,7 @@ const state = reactive({
 	title: '',
 });
 
-//表格参数配置
+// 表格参数配置
 const options = useVxeTable<PosOutput>({
 	id: 'sysPos',
 	name: '职位',

@@ -66,9 +66,12 @@ export const useVxeTable = <T>(opt: iVxeOption, extras?: VxeGridProps<RowVO> = n
 		},
 		printConfig: { sheetName: '' },
 		proxyConfig: {
+			enabled: true,
+			autoLoad: false,
+			sort: true,
 			props: {
-				list: 'data.result.items', // 不分页时
-				// result: 'data.result.items', // 分页时
+				list: 'data.result', // 不分页时
+				result: 'data.result.items', // 分页时
 				total: 'data.result.total',
 				message: 'data.message',
 			},
