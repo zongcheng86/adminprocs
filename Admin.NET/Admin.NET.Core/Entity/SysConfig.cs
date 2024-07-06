@@ -34,7 +34,7 @@ public partial class SysConfig : EntityBase
     /// </summary>
     [SugarColumn(ColumnDescription = "属性值", Length = 64)]
     [MaxLength(64)]
-    [IgnoreUpdateSeedColumn]
+    //[IgnoreUpdateSeedColumn]
     public string? Value { get; set; }
 
     /// <summary>
