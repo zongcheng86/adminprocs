@@ -46,7 +46,7 @@
 </template>
 
 <script setup lang="ts" name="sysInfoSetting">
-import { nextTick, reactive } from 'vue';
+import { nextTick, onMounted, reactive } from 'vue';
 import { getAPI } from '/@/utils/axios-utils';
 import { SysConfigApi } from '/@/api-services';
 import { ElMessage } from 'element-plus';
@@ -67,6 +67,37 @@ const state = reactive({
 		sysIcpUrl: '',
 	},
 });
+
+// 页面初始化
+onMounted(async () => {
+	loadData();
+});
+
+// 加载数据
+const loadData = async () => {
+	try {
+		state.isLoading = true;
+		const res = await getAPI(SysConfigApi).apiSysConfigSysInfoGet();
+		if (res.data!.type !== 'success') return;
+
+		const result = res.data.result;
+		state.formData = {
+			sysLogoBlob: undefined,
+			sysLogo: result.sysLogo,
+			sysTitle: result.sysTitle,
+			sysViceTitle: result.sysViceTitle,
+			sysViceDesc: result.sysViceDesc,
+			sysWatermark: result.sysWatermark,
+			sysCopyright: result.sysCopyright,
+			sysIcp: result.sysIcp,
+			sysIcpUrl: result.sysIcpUrl,
+		};
+	} finally {
+		nextTick(() => {
+			state.isLoading = false;
+		});
+	}
+};
 
 // 通过onChange方法获得文件列表
 const handleUploadChange = (file: any) => {
@@ -101,40 +132,15 @@ const onSave = async () => {
 		state.file = undefined;
 		await loadData();
 		ElMessage.success('保存成功');
+
+		// 重新加载
+		window.location.reload();
 	} finally {
 		nextTick(() => {
 			state.isLoading = false;
 		});
 	}
 };
-
-// 加载数据
-const loadData = async () => {
-	try {
-		state.isLoading = true;
-		const res = await getAPI(SysConfigApi).apiSysConfigSysInfoGet();
-		if (res.data!.type !== 'success') return;
-
-		const result = res.data.result;
-		state.formData = {
-			sysLogoBlob: undefined,
-			sysLogo: result.sysLogo,
-			sysTitle: result.sysTitle,
-			sysViceTitle: result.sysViceTitle,
-			sysViceDesc: result.sysViceDesc,
-			sysWatermark: result.sysWatermark,
-			sysCopyright: result.sysCopyright,
-			sysIcp: result.sysIcp,
-			sysIcpUrl: result.sysIcpUrl,
-		};
-	} finally {
-		nextTick(() => {
-			state.isLoading = false;
-		});
-	}
-};
-
-loadData();
 </script>
 
 <style lang="scss" scoped>

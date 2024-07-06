@@ -6,17 +6,19 @@ import VXETablePluginExportXLSX from 'vxe-table-plugin-export-xlsx';
 // import 'vxe-table/lib/style.css'; // 已在theme/vxe.scss引入
 import 'vxe-table-plugin-element/dist/style.css';
 // Vxe UI 组件库
-import VxeUI from 'vxe-pc-ui';
+import VxeUI, { VxeComponentSizeType } from 'vxe-pc-ui';
 import ExcelJS from 'exceljs';
+import { Local } from '../utils/storage';
 
 export const setupVXETable = (app: App) => {
+	let vxeSize = getVxeTableSize();
 	// 加载插件
 	VxeUITable.use(VXETablePluginElement);
 	VxeUITable.use(VXETablePluginExportXLSX, { ExcelJS: ExcelJS });
 	// VXETable全局配置https://vxetable.cn/v4.7/#/table/start/global
 	VxeUITable.setConfig({
 		theme: 'light', // 主题颜色
-		size: 'mini', // 全局尺寸
+		size: vxeSize, // 全局尺寸mini、small、medium/default
 		// i18n: (key, args) => i18n.global.t(key, args),
 		// zIndex: 999, // 全局 zIndex 起始值，如果项目的的 z-index 样式值过大时就需要跟随设置更大，避免被遮挡
 		// version: 0, // 版本号，对于某些带数据缓存的功能有用到，上升版本号可以用于重置数据
@@ -26,7 +28,7 @@ export const setupVXETable = (app: App) => {
 			stripe: true, // 是否带有斑马纹
 			// keepSource: false,// 保持原始值的状态，被某些功能所依赖，比如编辑状态、还原数据等（开启后影响性能，具体取决于数据量）
 			showOverflow: true, // 设置所有内容过长时显示为省略号（如果是固定列建议设置该值，提升渲染速度）
-			size: 'mini', // 表格的尺寸[medium, small, mini]
+			size: vxeSize, // 表格的尺寸[medium, small, mini]
 			autoResize: true, // 自动监听父元素的变化去重新计算表格（对于父元素可能存在动态变化、显示隐藏的容器中、列宽异常等场景中的可能会用到）
 			round: false, // 是否为圆角边框
 			emptyText: '暂无数据', //
@@ -80,15 +82,15 @@ export const setupVXETable = (app: App) => {
 			},
 		},
 		grid: {
-			size: 'mini',
+			size: vxeSize,
 			toolbarConfig: {
-				size: 'mini', // 尺寸 medium, small, mini
+				size: vxeSize, // 尺寸 medium, small, mini
 				perfect: false, // 配套的样式
 			},
 			zoomConfig: { escRestore: true }, // 是否允许通过按下 ESC 键还原
 		},
 		pager: {
-			size: 'mini',
+			size: vxeSize,
 			background: true, // 带背景颜色
 			perfect: false, // 配套的样式
 			autoHidden: false, // 当只有一页时自动隐藏
@@ -107,3 +109,17 @@ export const setupVXETable = (app: App) => {
 	// app.config.globalProperties.$XSaveFile = VxeUI.saveFile
 	// app.config.globalProperties.$XReadFile = VxeUI.readFile
 };
+
+// 从全局主题里面获取组件大小模式
+function getVxeTableSize() {
+	let themeConfig = Local.get('themeConfig');
+	let size = themeConfig.globalComponentSize;
+
+	// 匹配vxetable大小模式
+	let vxeSize: VxeComponentSizeType = 'mini';
+	if (size == 'large') vxeSize = 'medium';
+	else if (size == 'default') vxeSize = 'small';
+	else if (size == 'small') vxeSize = 'mini';
+
+	return vxeSize;
+}

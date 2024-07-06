@@ -1,6 +1,7 @@
 @import 'vxe-table/styles/all.scss';
 @import 'vxe-pc-ui/styles/all.scss';
 
+// 全局变量参考地址 https://github.com/x-extends/vxe-table/blob/master/styles/theme/base.scss
 :root {
 	--vxe-ui-font-family: var(--el-font-family);
 	// --vxe-ui-font-color: var(--el-text-color-primary); // 原：#606266;

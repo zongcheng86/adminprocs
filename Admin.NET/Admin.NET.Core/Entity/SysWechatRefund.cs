@@ -35,7 +35,7 @@ public class SysWechatRefund : EntityBase
     [Required]
     public string OutRefundNo { get; set; }
 
-    /// <summary> 
+    /// <summary>
     /// 退款原因，示例：商品已售完
     /// </summary>
     [SugarColumn(ColumnDescription = "退款原因", Length = 80)]
@@ -62,7 +62,7 @@ public class SysWechatRefund : EntityBase
     /// <summary>
     /// 退款资金来源, 可不传，默认使用未结算资金退款（仅对老资金流商户适用）
     /// </summary>
-    [SugarColumn(ColumnDescription = "退款资金来源", Length = 32)]    
+    [SugarColumn(ColumnDescription = "退款资金来源", Length = 32)]
     public string FundsAccount { get; set; }
 
     /// <summary>
@@ -111,11 +111,11 @@ public class SysWechatRefund : EntityBase
     /// 附加数据
     /// </summary>
     [SugarColumn(ColumnDescription = "附加数据")]
-    public string? Attachment { get; set; }   
+    public string? Attachment { get; set; }
 
     /// <summary>
     /// 备注
     /// </summary>
     [SugarColumn(ColumnDescription = "备注")]
-    public string? Remark { get; set; }  
+    public string? Remark { get; set; }
 }

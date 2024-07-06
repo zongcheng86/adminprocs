@@ -104,7 +104,7 @@ public class SysCommonService : IDynamicApiController, ITransient
 
                 // 接口信息
                 var apiController = apiOuput.Children.FirstOrDefault(u => u.Name.Equals(controllerName));
-                var displayName = controllerActionDescriptor.MethodInfo.GetCustomAttribute<DisplayNameAttribute>(true)?.DisplayName;                
+                var displayName = controllerActionDescriptor.MethodInfo.GetCustomAttribute<DisplayNameAttribute>(true)?.DisplayName;
                 apiController.Children.Add(new ApiOutput
                 {
                     Name = displayName,

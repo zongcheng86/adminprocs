@@ -411,7 +411,7 @@ public class SysWechatPayService : IDynamicApiController, ITransient
                 wechatPay.BankType = response.BankType; // 付款银行类型
                 wechatPay.Total = response.Amount.Total; // 订单总金额
                 wechatPay.PayerTotal = response.Amount.PayerTotal; // 用户支付金额
-                wechatPay.SuccessTime = response.SuccessTime; // 支付完成时间               
+                wechatPay.SuccessTime = response.SuccessTime; // 支付完成时间
                 await _sysWechatPayRep.AsUpdateable(wechatPay).IgnoreColumns(true).ExecuteCommandAsync();
                 return wechatPay.Adapt<WechatPayOutput>();
             }
