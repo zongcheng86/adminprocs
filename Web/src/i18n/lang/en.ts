@@ -93,7 +93,7 @@ export default {
 		dropdownSmall: 'small',
 		dropdown1: 'home page',
 		dropdown2: 'Personal Center',
-		dropdown3: '404',
+		dropdown3: 'Clear cache',
 		dropdown4: '401',
 		dropdown5: 'Log out',
 		dropdown6: 'Code warehouse',
