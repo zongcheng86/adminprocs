@@ -149,7 +149,7 @@
 				@:</template>
                         } else if(@column.EffectType == "DatePicker") {
 				@:<template #row_@(@column.LowerPropertyName)="{ row }">
-					@:<span>{{ formatDate(new Date(row.@(@column.LowerPropertyName)), 'YYYY-mm-dd') }}</span>
+					@:<span>{{ formatDate(new Date(row.@(@column.LowerPropertyName)), 'YYYY-mm-dd HH:MM:SS') }}</span>
 				@:</template>
 						}
                     }
