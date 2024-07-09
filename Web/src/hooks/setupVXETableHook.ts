@@ -8,10 +8,11 @@ import 'vxe-table-plugin-element/dist/style.css';
 // Vxe UI 组件库
 import VxeUI, { VxeComponentSizeType } from 'vxe-pc-ui';
 import ExcelJS from 'exceljs';
-import { Local } from '../utils/storage';
+import { useThemeConfig } from '/@/stores/themeConfig';
+const vxeSize:VxeComponentSizeType = useThemeConfig().themeConfig.globalComponentSize == 'small' ? 'mini' 
+		: useThemeConfig().themeConfig.globalComponentSize == 'default' ? 'small' : 'medium';
 
 export const setupVXETable = (app: App) => {
-	let vxeSize = getVxeTableSize();
 	// 加载插件
 	VxeUITable.use(VXETablePluginElement);
 	VxeUITable.use(VXETablePluginExportXLSX, { ExcelJS: ExcelJS });
@@ -109,18 +110,3 @@ export const setupVXETable = (app: App) => {
 	// app.config.globalProperties.$XSaveFile = VxeUI.saveFile
 	// app.config.globalProperties.$XReadFile = VxeUI.readFile
 };
-
-// 从全局主题里面获取组件大小模式
-function getVxeTableSize() {
-	let vxeSize: VxeComponentSizeType = 'mini';
-
-	let themeConfig = Local.get('themeConfig');
-	if (themeConfig == null || themeConfig == undefined) return vxeSize;
-
-	let size = themeConfig.globalComponentSize;
-	if (size == 'large') vxeSize = 'medium';
-	else if (size == 'default') vxeSize = 'small';
-	else if (size == 'small') vxeSize = 'mini';
-
-	return vxeSize;
-}
