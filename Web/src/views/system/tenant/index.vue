@@ -184,7 +184,6 @@ const handleQueryApi = async (page: VxeGridPropTypes.ProxyAjaxQueryPageParams, s
 
 // 查询操作
 const handleQuery = async () => {
-	// 调用vxe-grid的commitProxy(query)方法，触发表格重新加载数据
 	await xGrid.value?.commitProxy('query');
 };
 
