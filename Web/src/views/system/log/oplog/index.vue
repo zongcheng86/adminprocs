@@ -15,12 +15,12 @@
 					</el-col>
 					<el-col class="mb5" :xs="24" :sm="12" :md="8" :lg="6" :xl="6">
 						<el-form-item label="显示名称" prop="displayTitle">
-							<el-input v-model="state.queryParams.displayTitle" clearable placeholder="显示名称" @keyup.enter.native="handleQuery(true)" />
+							<el-input v-model="state.queryParams.displayTitle" clearable placeholder="显示名称" @keyup.enter.native="handleQuery" />
 						</el-form-item>
 					</el-col>
 					<el-col class="mb5" :xs="24" :sm="12" :md="8" :lg="6" :xl="6">
 						<el-form-item label="操作人" prop="realName">
-							<el-input v-model="state.queryParams.realName" clearable placeholder="操作人" @keyup.enter.native="handleQuery(true)" />
+							<el-input v-model="state.queryParams.realName" clearable placeholder="操作人" @keyup.enter.native="handleQuery" />
 						</el-form-item>
 					</el-col>
 				</el-row>
@@ -31,7 +31,7 @@
 			<el-row>
 				<el-col>
 					<el-button-group>
-						<el-button type="primary" icon="ele-Search" @click="handleQuery(true)" v-auth="'sysOplog:page'" :loading="options.loading"> 查询 </el-button>
+						<el-button type="primary" icon="ele-Search" @click="handleQuery" v-auth="'sysOplog:page'" :loading="options.loading"> 查询 </el-button>
 						<el-button icon="ele-Refresh" @click="resetQuery" :loading="options.loading"> 重置 </el-button>
 					</el-button-group>
 				</el-col>
@@ -39,7 +39,7 @@
 		</el-card>
 
 		<el-card class="full-table" shadow="hover" style="margin-top: 5px">
-			<vxe-grid ref="xGrid" class="xGrid-style" v-bind="options" @cell-dblclick="handleView" @sort-change="sortChange">
+			<vxe-grid ref="xGrid" class="xGrid-style" v-bind="options" v-on="gridEvents" @cell-dblclick="handleView">
 				<template #toolbar_buttons>
 					<el-button icon="ele-DeleteFilled" type="danger" @click="handleClear" v-auth="'sysOplog:clear'"> 清空 </el-button>
 				</template>
@@ -60,15 +60,6 @@
 				</template>
 				<template #row_buttons="{ row }">
 					<el-button icon="ele-InfoFilled" text type="primary" @click="handleView({ row })">详情</el-button>
-				</template>
-				<template #pager>
-					<vxe-pager
-						:loading="options.loading"
-						v-model:current-page="state.tableParams.page"
-						v-model:page-size="state.tableParams.pageSize"
-						:total="state.tableParams.total"
-						@page-change="pageChange"
-					/>
 				</template>
 			</vxe-grid>
 		</el-card>
@@ -106,15 +97,16 @@ import { onMounted, reactive, ref } from 'vue';
 import { ElMessage } from 'element-plus';
 import { useDateTimeShortCust } from '/@/hooks/dateTimeShortCust';
 import { auth } from '/@/utils/authFunction';
-import { VxeGridInstance, VxePagerEvents, VxePagerDefines } from 'vxe-table';
-import { useVxeTable } from '/@/hooks/vxeTableOptionsHook';
+import { VxeGridInstance, VxeGridListeners, VxeGridPropTypes } from 'vxe-table';
+import { useVxeTable } from '/@/hooks/useVxeTableOptionsHook';
+import { Local } from '/@/utils/storage';
 import VueJsonPretty from 'vue-json-pretty';
 import 'vue-json-pretty/lib/styles.css';
 import { StringToObj } from '/@/utils/json-utils';
 
 import { getAPI } from '/@/utils/axios-utils';
 import { SysLogOpApi } from '/@/api-services/api';
-import { SysLogOp } from '/@/api-services/models';
+import { SysLogOp, PageLogInput } from '/@/api-services/models';
 
 const shortcuts = useDateTimeShortCust();
 const xGrid = ref<VxeGridInstance>();
@@ -125,13 +117,9 @@ const state = reactive({
 		displayTitle: '',
 		realName: '',
 	},
-	tableParams: {
-		page: 1,
-		pageSize: 50,
-		field: 'id', // 默认的排序字段
-		order: 'desc', // 排序方向
-		descStr: 'desc', // 降序排序的关键字符
-		total: 0 as any,
+	localPageParam: {
+		pageSize: 50 as number,
+		defaultSort: { field: 'orderNo', order: 'asc', descStr: 'desc' },
 	},
 	visible: false,
 	detail: {
@@ -143,72 +131,92 @@ const state = reactive({
 	activeTab: 'message',
 });
 
+// 本地存储参数
+const localPageParamKey = 'localPageParam:sysOpLog';
 // 表格参数配置
-const options = useVxeTable<SysLogOp>({
-	id: 'sysOpLog',
-	name: '操作日志',
-	columns: [
-		// { type: 'checkbox', width: 40 },
-		{ type: 'seq', title: '序号', width: 60, fixed: 'left' },
-		{ field: 'controllerName', title: '模块名称', minWidth: 120, showOverflow: 'tooltip' },
-		{ field: 'displayTitle', title: '显示名称', minWidth: 150, showOverflow: 'tooltip' },
-		{ field: 'actionName', title: '方法名称', minWidth: 150, showOverflow: 'tooltip' },
-		{ field: 'httpMethod', title: '请求方式', minWidth: 90, showOverflow: 'tooltip' },
-		// { field: 'returnResult', title: '返回结果', minWidth: 150, showOverflow: 'tooltip' },
-		{ field: 'logLevel', title: '级别', minWidth: 70, showOverflow: 'tooltip', slots: { default: 'row_logLevel' } },
-		{ field: 'eventId', title: '事件Id', minWidth: 80, showOverflow: 'tooltip' },
-		{ field: 'threadId', title: '线程Id', minWidth: 90, showOverflow: 'tooltip' },
-		{ field: 'traceId', title: '请求跟踪Id', minWidth: 150, showOverflow: 'tooltip' },
-		{ field: 'account', title: '账号名称', minWidth: 100, showOverflow: 'tooltip' },
-		{ field: 'realName', title: '真实姓名', minWidth: 100, showOverflow: 'tooltip' },
-		{ field: 'remoteIp', title: 'IP地址', minWidth: 100, showOverflow: 'tooltip' },
-		{ field: 'location', title: '登录地点', minWidth: 100, showOverflow: 'tooltip' },
-		{ field: 'longitude', title: '经度', minWidth: 100, showOverflow: 'tooltip' },
-		{ field: 'latitude', title: '纬度', minWidth: 100, showOverflow: 'tooltip' },
-		{ field: 'browser', title: '浏览器', minWidth: 100, showOverflow: 'tooltip' },
-		{ field: 'os', title: '操作系统', minWidth: 100, showOverflow: 'tooltip' },
-		{ field: 'status', title: '状态', minWidth: 70, showOverflow: 'tooltip', slots: { default: 'row_status' } },
-		{ field: 'elapsed', title: '耗时(ms)', minWidth: 100, showOverflow: 'tooltip' },
-		// { field: 'exception', title: '异常对象', minWidth: 150, showOverflow: 'tooltip' },
-		// { field: 'message', title: '日志消息', minWidth: 160, showOverflow: 'tooltip' },
-		{ field: 'logDateTime', title: '日志时间', minWidth: 160, showOverflow: 'tooltip' },
-		{ title: '操作', fixed: 'right', width: 100, showOverflow: true, slots: { default: 'row_buttons' } },
-	],
-	enableExport: auth('sysOplog:export'),
-	searchCallback: () => handleQuery(),
-	queryAllCallback: () => fetchData({ pageSize: 99999 }),
-});
+const options = useVxeTable<SysLogOp>(
+	{
+		id: 'sysOpLog',
+		name: '操作日志',
+		columns: [
+			// { type: 'checkbox', width: 40 },
+			{ type: 'seq', title: '序号', width: 60, fixed: 'left' },
+			{ field: 'controllerName', title: '模块名称', minWidth: 120, showOverflow: 'tooltip' },
+			{ field: 'displayTitle', title: '显示名称', minWidth: 150, showOverflow: 'tooltip' },
+			{ field: 'actionName', title: '方法名称', minWidth: 150, showOverflow: 'tooltip' },
+			{ field: 'httpMethod', title: '请求方式', minWidth: 90, showOverflow: 'tooltip' },
+			// { field: 'returnResult', title: '返回结果', minWidth: 150, showOverflow: 'tooltip' },
+			{ field: 'logLevel', title: '级别', minWidth: 70, showOverflow: 'tooltip', slots: { default: 'row_logLevel' } },
+			{ field: 'eventId', title: '事件Id', minWidth: 80, showOverflow: 'tooltip' },
+			{ field: 'threadId', title: '线程Id', minWidth: 90, showOverflow: 'tooltip' },
+			{ field: 'traceId', title: '请求跟踪Id', minWidth: 150, showOverflow: 'tooltip' },
+			{ field: 'account', title: '账号名称', minWidth: 100, showOverflow: 'tooltip' },
+			{ field: 'realName', title: '真实姓名', minWidth: 100, showOverflow: 'tooltip' },
+			{ field: 'remoteIp', title: 'IP地址', minWidth: 100, showOverflow: 'tooltip' },
+			{ field: 'location', title: '登录地点', minWidth: 100, showOverflow: 'tooltip' },
+			{ field: 'longitude', title: '经度', minWidth: 100, showOverflow: 'tooltip' },
+			{ field: 'latitude', title: '纬度', minWidth: 100, showOverflow: 'tooltip' },
+			{ field: 'browser', title: '浏览器', minWidth: 100, showOverflow: 'tooltip' },
+			{ field: 'os', title: '操作系统', minWidth: 100, showOverflow: 'tooltip' },
+			{ field: 'status', title: '状态', minWidth: 70, showOverflow: 'tooltip', slots: { default: 'row_status' } },
+			{ field: 'elapsed', title: '耗时(ms)', minWidth: 100, showOverflow: 'tooltip' },
+			// { field: 'exception', title: '异常对象', minWidth: 150, showOverflow: 'tooltip' },
+			// { field: 'message', title: '日志消息', minWidth: 160, showOverflow: 'tooltip' },
+			{ field: 'logDateTime', title: '日志时间', minWidth: 160, showOverflow: 'tooltip' },
+			{ title: '操作', fixed: 'right', width: 100, showOverflow: true, slots: { default: 'row_buttons' } },
+		],
+	},
+	// vxeGrid配置参数(此处可覆写任何参数)，参考vxe-table官方文档
+	{
+		// 代理配置
+		proxyConfig: { autoLoad: true, ajax: { query: ({ page, sort }) => handleQueryApi(page, sort) } },
+		// 排序配置
+		sortConfig: { defaultSort: Local.get(localPageParamKey)?.defaultSort || state.localPageParam.defaultSort },
+		// 分页配置
+		pagerConfig: { pageSize: Local.get(localPageParamKey)?.pageSize || state.localPageParam.pageSize },
+		// 工具栏配置
+		toolbarConfig: { export: false },
+	}
+);
 
 // 页面初始化
 onMounted(async () => {
+	state.localPageParam = Local.get(localPageParamKey) || state.localPageParam;
 	await handleQuery();
 });
 
-// 查询操作
-const handleQuery = async (reset = false) => {
-	options.loading = true;
-	if (reset) state.tableParams.page = 1;
-	var res = await fetchData(null);
-	xGrid.value?.loadData(res.data.result?.items ?? []);
-	state.tableParams.total = res.data.result?.total;
-	options.loading = false;
-};
-
-// 获取数据
-const fetchData = async (tableParams: any) => {
-	if (state.queryParams.startTime == null) state.queryParams.startTime = undefined;
-	if (state.queryParams.endTime == null) state.queryParams.endTime = undefined;
-	let params = Object.assign(state.queryParams, state.tableParams, tableParams);
+// 查询api
+const handleQueryApi = async (page: VxeGridPropTypes.ProxyAjaxQueryPageParams, sort: VxeGridPropTypes.ProxyAjaxQuerySortCheckedParams) => {
+	const params = Object.assign(state.queryParams, { page: page.currentPage, pageSize: page.pageSize, field: sort.field, order: sort.order, descStr: 'desc' }) as PageLogInput;
 	return getAPI(SysLogOpApi).apiSysLogOpPagePost(params);
 };
 
+// 查询操作
+const handleQuery = async () => {
+	await xGrid.value?.commitProxy('query');
+};
+
 // 重置操作
-const resetQuery = () => {
+const resetQuery = async () => {
 	state.queryParams.startTime = undefined;
 	state.queryParams.endTime = undefined;
 	state.queryParams.displayTitle = '';
 	state.queryParams.realName = '';
-	handleQuery(true);
+	await xGrid.value?.commitProxy('reload');
+};
+
+// 表格事件
+const gridEvents: VxeGridListeners<SysLogOp> = {
+	// 只对 pager-config 配置时有效，分页发生改变时会触发该事件
+	async pageChange({ pageSize }) {
+		state.localPageParam.pageSize = pageSize;
+		Local.set(localPageParamKey, state.localPageParam);
+	},
+	// 当排序条件发生变化时会触发该事件
+	async sortChange({ field, order }) {
+		state.localPageParam.defaultSort = { field: field, order: order!, descStr: 'desc' };
+		Local.set(localPageParamKey, state.localPageParam);
+	},
 };
 
 // 清空日志
@@ -217,7 +225,7 @@ const handleClear = async () => {
 	await getAPI(SysLogOpApi).apiSysLogOpClearPost();
 	options.loading = false;
 	ElMessage.success('清空成功');
-	handleQuery(true);
+	await handleQuery();
 };
 
 // 查看详情
@@ -229,20 +237,6 @@ const handleView = async ({ row }: any) => {
 	state.detail.requestParam = StringToObj(data?.result?.requestParam);
 	state.detail.returnResult = StringToObj(data?.result?.returnResult);
 	state.visible = true;
-};
-
-// 改变页码序号或页面容量
-const pageChange: VxePagerEvents.PageChange = ({ currentPage, pageSize }: VxePagerDefines.PageChangeEventParams) => {
-	state.tableParams.page = currentPage;
-	state.tableParams.pageSize = pageSize;
-	handleQuery();
-};
-
-// 列排序
-const sortChange = (options: any) => {
-	state.tableParams.field = options.field;
-	state.tableParams.order = options.order;
-	handleQuery();
 };
 </script>
 
