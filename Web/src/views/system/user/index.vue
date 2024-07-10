@@ -165,6 +165,7 @@ const options = useVxeTable<UserOutput>(
 
 // 页面初始化
 onMounted(async () => {
+	state.localPageParam = Local.get(localPageParamKey) || state.localPageParam;
 	fetchOrgData();
 	await handleQuery();
 });
