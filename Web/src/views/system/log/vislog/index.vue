@@ -86,7 +86,7 @@ const state = reactive({
 	},
 	localPageParam: {
 		pageSize: 50 as number,
-		defaultSort: { field: 'logDateTime', order: 'asc', descStr: 'desc' },
+		defaultSort: { field: 'id', order: 'desc', descStr: 'desc' },
 	},
 	title: '',
 });
