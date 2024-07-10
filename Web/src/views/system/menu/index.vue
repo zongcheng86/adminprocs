@@ -79,7 +79,7 @@
 <script lang="ts" setup name="sysMenu">
 import { reactive, ref } from 'vue';
 import { ElMessageBox, ElMessage } from 'element-plus';
-import { VxeGridInstance,VxeGridListeners } from 'vxe-table';
+import { VxeGridInstance, VxeGridListeners } from 'vxe-table';
 import { useVxeTable } from '/@/hooks/useVxeTableOptionsHook';
 import SvgIcon from '/@/components/svgIcon/index.vue';
 
@@ -130,7 +130,7 @@ const options = useVxeTable<SysMenu>(
 		pagerConfig: { enabled: false },
 		// 工具栏配置
 		toolbarConfig: { export: false },
-		treeConfig: { expandAll: false},
+		treeConfig: { expandAll: false },
 	}
 );
 
@@ -143,7 +143,7 @@ const handleQueryApi = async () => {
 // 查询操作
 const handleQuery = async () => {
 	// 调用vxe-grid的commitProxy(query)方法，触发表格重新加载数据
-	await xGrid.value?.commitProxy('query')
+	await xGrid.value?.commitProxy('query');
 };
 
 // 重置操作
@@ -151,14 +151,14 @@ const resetQuery = async () => {
 	state.queryParams.title = undefined;
 	state.queryParams.type = undefined;
 	// 调用vxe-grid的commitProxy(reload)方法，触发表格重新加载数据
-	await xGrid.value?.commitProxy('reload')
+	await xGrid.value?.commitProxy('reload');
 };
 
 // 表格事件
 const gridEvents: VxeGridListeners<SysMenu> = {
 	// 只对 proxy-config.ajax.query 配置时有效，当手动点击查询时会触发该事件
 	async proxyQuery() {
-		state.menuData = xGrid.value?.getTableData().tableData?? []
+		state.menuData = xGrid.value?.getTableData().tableData ?? [];
 	},
 };
 

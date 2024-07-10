@@ -1,11 +1,10 @@
 import { dayjs } from 'element-plus';
 import { reactive } from 'vue';
-import { VxeGridProps, VxeGridPropTypes,VxeComponentSizeType } from 'vxe-table';
+import { VxeGridProps, VxeGridPropTypes, VxeComponentSizeType } from 'vxe-table';
 import { useThemeConfig } from '/@/stores/themeConfig';
 import { merge } from 'lodash-es';
 
-const vxeSize:VxeComponentSizeType = useThemeConfig().themeConfig.globalComponentSize == 'small' ? 'mini' 
-: useThemeConfig().themeConfig.globalComponentSize == 'default' ? 'small' : 'medium';
+const vxeSize: VxeComponentSizeType = useThemeConfig().themeConfig.globalComponentSize == 'small' ? 'mini' : useThemeConfig().themeConfig.globalComponentSize == 'default' ? 'small' : 'medium';
 
 /**
  * @param {String} id 表格唯一标识，为空时自动随机产生;
