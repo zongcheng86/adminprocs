@@ -215,7 +215,7 @@ const handleDelete = (row: any) => {
 	})
 		.then(async () => {
 			await getAPI(SysTenantApi).apiSysTenantDeletePost({ id: row.id });
-			handleQuery();
+			await handleQuery();
 			ElMessage.success('删除成功');
 		})
 		.catch(() => {});

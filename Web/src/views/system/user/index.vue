@@ -222,7 +222,7 @@ const handleDelete = (row: any) => {
 	})
 		.then(async () => {
 			await getAPI(SysUserApi).apiSysUserDeletePost({ id: row.id });
-			handleQuery();
+			await handleQuery();
 			ElMessage.success('删除成功');
 		})
 		.catch(() => {});
@@ -280,7 +280,7 @@ const handleNodeChange = async (node: any) => {
 	state.queryParams.account = undefined;
 	state.queryParams.realName = undefined;
 	state.queryParams.phone = undefined;
-	await xGrid.value?.commitProxy('query');
+	await handleQuery();
 };
 
 // 表格事件
