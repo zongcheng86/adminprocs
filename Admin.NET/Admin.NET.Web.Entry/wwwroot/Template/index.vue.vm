@@ -225,6 +225,7 @@ import PrintDialog from '/@@/views/system/print/component/hiprint/preview.vue';
 import EditDialog from '/@@/views/@(@Model.PagePath)/@(@Model.LowerClassName)/component/editDialog.vue';
 import ModifyRecord from '/@@/components/table/modifyRecord.vue';
 
+@if (@Model.IsApiService) {
 // 接口函数
 import { getAPI } from '/@@/utils/axios-utils';
 
@@ -233,6 +234,15 @@ import { @(@Model.ClassName)Api } from '/@@/api-services/api';
 
 // 模型
 import { @(@Model.ClassName), @(@Model.ClassName)Input, @(@Model.ClassName)Output } from '/@@/api-services/models';
+
+} else {  
+@:import { page@(@Model.EntityName), delete@(@Model.EntityName) } from '/@@/api/@(@Model.PagePath)/@(@Model.LowerEntityName)';
+foreach (var column in Model.QueryWhetherList){
+  if(@column.EffectType == "fk"){
+  @:import { get@(@column.FkEntityName)@(@column.PropertyName)Dropdown } from '/@@/api/@(@Model.PagePath)/@(@Model.LowerEntityName)';
+  }
+}
+}
 
 // 子窗口对象
 const xGrid = ref<VxeGridInstance>();
@@ -325,7 +335,11 @@ const handleQuery = async (reset = false) => {
 // 获取数据
 const fetchData = async (tableParams: any) => {
 	let params = Object.assign(state.queryParams, state.tableParams, tableParams);
-	return getAPI(@(@Model.ClassName)Api).api@(@Model.ClassName)PagePost(params);
+	@if (@Model.IsApiService) {
+	@:return getAPI(@(@Model.ClassName)Api).api@(@Model.ClassName)PagePost(params);
+	} else {
+	@:return page@(@Model.ClassName)(params);
+	}
 };
 
 // 重置操作
@@ -369,7 +383,11 @@ const handleEdit = (row: any) => {
 const handlePrint = async (row: any) => {
     state.title = '打印@(@Model.BusName)';
     @if(@Model.PrintType == "custom"){
+	if (@Model.IsApiService) {
     @:var res = await getAPI(SysPrintApi).apiSysPrintPrintNameGet('@Model.PrintName');
+	} else {
+	@:var res = await getPrint@(@Model.ClassName)(row);
+	}
     @:var printTemplate = res.data.result as SysPrint;
     @:var template = JSON.parse(printTemplate.template);
     @:var width = template.panels[0].width;
@@ -390,7 +408,11 @@ const handleDelete = (row: any) => {
 		cancelButtonText: '取消',
 		type: 'warning',
 	}).then(async () => {
-        await getAPI(@(@Model.ClassName)Api).api@(@Model.ClassName)DeletePost({ id: row.id });
+		@if (@Model.IsApiService) {
+        @:await getAPI(@(@Model.ClassName)Api).api@(@Model.ClassName)DeletePost({ id: row.id });
+		} else {
+		@:await delete@(@Model.ClassName)(row);
+		}
         handleQuery();
         ElMessage.success('删除成功');
     })

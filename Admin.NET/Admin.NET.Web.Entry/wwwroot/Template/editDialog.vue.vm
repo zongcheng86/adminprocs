@@ -169,16 +169,24 @@
     import { ref,onMounted, reactive } from "vue";
 	import { ElMessage } from "element-plus";
 	import type { FormRules } from "element-plus";
-	
+@if (@Model.IsApiService) {
     // 接口函数
-    import { getAPI } from '/@@/utils/axios-utils';
+    @:import { getAPI } from '/@@/utils/axios-utils';
 
     // 接口
-    import { @(@Model.ClassName)Api } from '/@@/api-services/api';
+    @:import { @(@Model.ClassName)Api } from '/@@/api-services/api';
 
     // 模型
-    import { Update@(@Model.ClassName)Input } from '/@@/api-services/models';
+    @:import { Update@(@Model.ClassName)Input } from '/@@/api-services/models';
+} else {
+	@:import { add@(@Model.ClassName), update@(@Model.ClassName), detail@(@Model.ClassName) } from "/@@/api/@(@Model.PagePath)/@(@Model.LowerClassName)";
 
+	if(@Model.TableField.Any(x=>x.EffectType == "Upload")){
+    @:import { Plus } from "@@element-plus/icons-vue";
+    @:import { UploadRequestOptions } from "element-plus";
+    @:import {@string.Join(",",Model.TableField.Where(x=>x.EffectType == "Upload").Select(x=>"upload"+x.PropertyName).ToList())} from '/@@/api/@(@Model.PagePath)/@(@Model.LowerClassName)';
+	}
+}
 
 @if(@Model.TableField.Any(x=>x.EffectType == "ConstSelector")){
 	@:import { getConstType } from "/@@/utils/constHelper";
@@ -244,8 +252,11 @@
 		// 改用detail获取最新数据来编辑
 		let rowData = JSON.parse(JSON.stringify(row));
 		if (rowData.id)
-			//state.ruleForm = (await detail@(@Model.ClassName)(rowData.id)).data.result;
-            state.ruleForm = (await getAPI(@(@Model.ClassName)Api).api@(@Model.ClassName)DetailGet(rowData.id)).data.result;
+			@if (@Model.IsApiService) {
+            @:state.ruleForm = (await getAPI(@(@Model.ClassName)Api).api@(@Model.ClassName)DetailGet(rowData.id)).data.result;
+			} else {
+			@:state.ruleForm = (await detail@(@Model.ClassName)(rowData.id)).data.result;
+			}
 		else
 			state.ruleForm = rowData;
 		state.isShowDialog = true;
@@ -268,11 +279,17 @@
 			if (isValid) {
 				let values = state.ruleForm;
 				if (state.ruleForm.@(@pkFieldName) == undefined || state.ruleForm.@(@pkFieldName) == null || state.ruleForm.@(@pkFieldName) == "" || state.ruleForm.@(@pkFieldName) == 0) {
-					//await add@(@Model.ClassName)(values);
-                    await getAPI(@(@Model.ClassName)Api).api@(@Model.ClassName)AddPost(state.ruleForm);
+					@if (@Model.IsApiService) {
+                    @:await getAPI(@(@Model.ClassName)Api).api@(@Model.ClassName)AddPost(state.ruleForm);
+					} else {
+					@:await add@(@Model.ClassName)(values);
+					}
 				} else {
-					//await update@(@Model.ClassName)(values);
-                    await getAPI(@(@Model.ClassName)Api).api@(@Model.ClassName)UpdatePost(state.ruleForm);
+					@if (@Model.IsApiService) {
+                    @:await getAPI(@(@Model.ClassName)Api).api@(@Model.ClassName)UpdatePost(state.ruleForm);
+					} else {
+					@:await update@(@Model.ClassName)(values);
+					}
 				}
 				closeDialog();
 			} else {
@@ -324,7 +341,11 @@
 	if(column.WhetherAddUpdate=="N") continue;
 	if(@column.EffectType == "Upload"){
 	@:const upload@(@column.PropertyName)Handle = async (options: UploadRequestOptions) => {
+		@if (@Model.IsApiService) {
         @:let list = await getAPI(@(@Model.ClassName)Api).api@(@Model.ClassName)Upload@(@column.FkEntityName)PostForm(options);
+		} else {
+		@:let list = await upload@(@column.PropertyName)(options);	
+		}
 		@:state.ruleForm.@(column.LowerPropertyName) = res.data.result?.url;
 	@:};
 		}

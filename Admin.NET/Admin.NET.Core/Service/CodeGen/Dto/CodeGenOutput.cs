@@ -80,4 +80,9 @@ public class CodeGenOutput
     /// 打印模版名称
     /// </summary>
     public string PrintName { get; set; }
+
+    /// <summary>
+    /// 是否使用 Api Service
+    /// </summary>
+    public bool IsApiService { get; set; }
 }
