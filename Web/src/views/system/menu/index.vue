@@ -154,14 +154,6 @@ const resetQuery = async () => {
 	await xGrid.value?.commitProxy('reload');
 };
 
-// 表格事件
-const gridEvents: VxeGridListeners<SysMenu> = {
-	// 只对 proxy-config.ajax.query 配置时有效，当手动点击查询时会触发该事件
-	async proxyQuery() {
-		state.menuData = xGrid.value?.getTableData().tableData ?? [];
-	},
-};
-
 // 打开新增页面
 const handleAdd = () => {
 	state.title = '添加菜单';
@@ -187,6 +179,14 @@ const handleDelete = (row: any) => {
 			await handleQuery();
 		})
 		.catch(() => {});
+};
+
+// 表格事件
+const gridEvents: VxeGridListeners<SysMenu> = {
+	// 只对 proxy-config.ajax.query 配置时有效，当手动点击查询时会触发该事件
+	async proxyQuery() {
+		state.menuData = xGrid.value?.getTableData().tableData ?? [];
+	},
 };
 
 // 全部展开

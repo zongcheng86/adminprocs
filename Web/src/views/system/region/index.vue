@@ -191,6 +191,20 @@ const handleDelete = (row: any) => {
 		.catch(() => {});
 };
 
+// 表格事件
+const gridEvents: VxeGridListeners<SysRegion> = {
+	// 只对 pager-config 配置时有效，分页发生改变时会触发该事件
+	async pageChange({ pageSize }) {
+		state.localPageParam.pageSize = pageSize;
+		Local.set(localPageParamKey, state.localPageParam);
+	},
+	// 当排序条件发生变化时会触发该事件
+	async sortChange({ field, order }) {
+		state.localPageParam.defaultSort = { field: field, order: order!, descStr: 'desc' };
+		Local.set(localPageParamKey, state.localPageParam);
+	},
+};
+
 // 树组件点击
 const handleNodeChange = async (node: any) => {
 	state.queryParams.pid = node.id;
@@ -226,19 +240,5 @@ const handleExpand = () => {
 // 全部折叠
 const handleFold = () => {
 	xGrid.value?.clearTreeExpand();
-};
-
-// 表格事件
-const gridEvents: VxeGridListeners<SysRegion> = {
-	// 只对 pager-config 配置时有效，分页发生改变时会触发该事件
-	async pageChange({ pageSize }) {
-		state.localPageParam.pageSize = pageSize;
-		Local.set(localPageParamKey, state.localPageParam);
-	},
-	// 当排序条件发生变化时会触发该事件
-	async sortChange({ field, order }) {
-		state.localPageParam.defaultSort = { field: field, order: order!, descStr: 'desc' };
-		Local.set(localPageParamKey, state.localPageParam);
-	},
 };
 </script>
