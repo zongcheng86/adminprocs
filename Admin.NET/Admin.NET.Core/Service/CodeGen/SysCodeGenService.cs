@@ -347,6 +347,7 @@ public class SysCodeGenService : IDynamicApiController, ITransient
             IsUpload = joinTableList.Where(u => u.EffectType == "Upload").Any(),
             PrintType = input.PrintType,
             PrintName = input.PrintName,
+            IsApiService = input.IsApiService
         };
         // 模板目录
         var templatePathList = GetTemplatePathList(input);
@@ -412,6 +413,7 @@ public class SysCodeGenService : IDynamicApiController, ITransient
             IsUpload = joinTableList.Where(u => u.EffectType == "Upload").Any(),
             PrintType = input.PrintType,
             PrintName = input.PrintName,
+            IsApiService = input.IsApiService
         };
 
         // 获取模板文件并替换

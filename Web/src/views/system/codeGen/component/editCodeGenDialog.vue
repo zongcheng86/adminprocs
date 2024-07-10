@@ -122,6 +122,14 @@
 						</el-form-item>
 					</el-col>
 					<el-col :xs="24" :sm="12" :md="12" :lg="12" :xl="12" class="mb20">
+						<el-form-item label="接口模式" prop="isApiService">
+							<el-radio-group v-model="state.ruleForm.isApiService">
+								<el-radio :value="true">使用API Service</el-radio>
+								<el-radio :value="false">不使用</el-radio>
+							</el-radio-group>
+						</el-form-item>
+					</el-col>
+					<el-col :xs="24" :sm="12" :md="12" :lg="12" :xl="12" class="mb20">
 						<el-form-item label="支持打印" prop="printType">
 							<el-select v-model="state.ruleForm.printType" filterable class="w100" @change="printTypeChanged">
 								<el-option v-for="item in state.printTypeList" :key="item.value" :label="item.value" :value="item.code" />
