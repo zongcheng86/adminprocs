@@ -173,7 +173,7 @@ const resetQuery = async () => {
 
 // 打开新增页面
 const handleAdd = () => {
-	state.title = '增加';
+	state.title = '增加代码生成';
 	EditCodeGenRef.value?.openDialog({
 		authorName: 'Admin.NET',
 		generateType: '200',
@@ -187,7 +187,7 @@ const handleAdd = () => {
 
 // 打开编辑页面
 const handleEdit = (row: any) => {
-	state.title = '编辑';
+	state.title = '编辑代码生成';
 	EditCodeGenRef.value?.openDialog(row);
 };
 
