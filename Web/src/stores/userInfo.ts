@@ -132,8 +132,7 @@ export const useUserInfo = defineStore('userInfo', {
 
 		// 根据字典类型和代码取字典项
 		getDictItemByCode(typePCode: string, val: string) {
-			if(val!=undefined)
-			{
+			if (val != undefined) {
 				val = val.toString();
 				if (val) {
 					const _val = val.toString();
