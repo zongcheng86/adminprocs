@@ -205,6 +205,14 @@ export interface UpdateCodeGenInput {
     printName?: string | null;
 
     /**
+     * 是否使用 Api Service
+     *
+     * @type {boolean}
+     * @memberof UpdateCodeGenInput
+     */
+    isApiService?: boolean;
+
+    /**
      * 代码生成器Id
      *
      * @type {number}

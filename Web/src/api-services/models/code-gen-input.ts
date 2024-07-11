@@ -203,4 +203,12 @@ export interface CodeGenInput {
      * @memberof CodeGenInput
      */
     printName?: string | null;
+
+    /**
+     * 是否使用 Api Service
+     *
+     * @type {boolean}
+     * @memberof CodeGenInput
+     */
+    isApiService?: boolean;
 }
