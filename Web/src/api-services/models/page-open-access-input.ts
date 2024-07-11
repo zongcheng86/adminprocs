@@ -16,15 +16,15 @@
  * 开放接口身份输入参数
  *
  * @export
- * @interface OpenAccessInput
+ * @interface PageOpenAccessInput
  */
-export interface OpenAccessInput {
+export interface PageOpenAccessInput {
 
     /**
      * 当前页码
      *
      * @type {number}
-     * @memberof OpenAccessInput
+     * @memberof PageOpenAccessInput
      */
     page?: number;
 
@@ -32,7 +32,7 @@ export interface OpenAccessInput {
      * 页码容量
      *
      * @type {number}
-     * @memberof OpenAccessInput
+     * @memberof PageOpenAccessInput
      */
     pageSize?: number;
 
@@ -40,7 +40,7 @@ export interface OpenAccessInput {
      * 排序字段
      *
      * @type {string}
-     * @memberof OpenAccessInput
+     * @memberof PageOpenAccessInput
      */
     field?: string | null;
 
@@ -48,7 +48,7 @@ export interface OpenAccessInput {
      * 排序方向
      *
      * @type {string}
-     * @memberof OpenAccessInput
+     * @memberof PageOpenAccessInput
      */
     order?: string | null;
 
@@ -56,7 +56,7 @@ export interface OpenAccessInput {
      * 降序排序
      *
      * @type {string}
-     * @memberof OpenAccessInput
+     * @memberof PageOpenAccessInput
      */
     descStr?: string | null;
 
@@ -64,7 +64,7 @@ export interface OpenAccessInput {
      * 身份标识
      *
      * @type {string}
-     * @memberof OpenAccessInput
+     * @memberof PageOpenAccessInput
      */
     accessKey?: string | null;
 }

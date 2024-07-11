@@ -9,7 +9,7 @@ namespace Admin.NET.Core.Service;
 /// <summary>
 /// 开放接口身份输入参数
 /// </summary>
-public class OpenAccessInput : BasePageInput
+public class PageOpenAccessInput : BasePageInput
 {
     /// <summary>
     /// 身份标识
