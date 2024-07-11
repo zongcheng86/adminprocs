@@ -5,12 +5,12 @@
 				<el-row :gutter="10">
 					<el-col class="mb5" :xs="24" :sm="12" :md="8" :lg="6" :xl="6">
 						<el-form-item label="配置名称" prop="name">
-							<el-input v-model="state.queryParams.name" placeholder="配置名称" clearable @keyup.enter.native="handleQuery(true)" />
+							<el-input v-model="state.queryParams.name" placeholder="配置名称" clearable @keyup.enter.native="handleQuery" />
 						</el-form-item>
 					</el-col>
 					<el-col class="mb5" :xs="24" :sm="12" :md="8" :lg="6" :xl="6">
 						<el-form-item label="配置编码" prop="code">
-							<el-input v-model="state.queryParams.code" placeholder="配置编码" clearable @keyup.enter.native="handleQuery(true)" />
+							<el-input v-model="state.queryParams.code" placeholder="配置编码" clearable @keyup.enter.native="handleQuery" />
 						</el-form-item>
 					</el-col>
 					<el-col class="mb5" :xs="24" :sm="12" :md="8" :lg="6" :xl="6">
@@ -28,7 +28,7 @@
 			<el-row>
 				<el-col>
 					<el-button-group>
-						<el-button type="primary" icon="ele-Search" @click="handleQuery(true)" v-auth="'sysConfig:page'" :loading="options.loading"> 查询 </el-button>
+						<el-button type="primary" icon="ele-Search" @click="handleQuery" v-auth="'sysConfig:page'" :loading="options.loading"> 查询 </el-button>
 						<el-button icon="ele-Refresh" @click="resetQuery" :loading="options.loading"> 重置 </el-button>
 					</el-button-group>
 				</el-col>
@@ -36,7 +36,7 @@
 		</el-card>
 
 		<el-card class="full-table" shadow="hover" style="margin-top: 5px">
-			<vxe-grid ref="xGrid" class="xGrid-style" v-bind="options" @sort-change="sortChange" @checkbox-all="handleSelectChange" @checkbox-change="handleSelectChange">
+			<vxe-grid ref="xGrid" class="xGrid-style" v-bind="options" v-on="gridEvents">
 				<template #toolbar_buttons>
 					<el-button type="primary" icon="ele-Plus" @click="handleAdd" v-auth="'sysConfig:add'"> 新增 </el-button>
 					<!-- <el-button v-if="state.selectList.length > 0" type="danger" icon="ele-Delete" @click="handleBacthDelete" > 批量删除 </el-button> -->
@@ -60,15 +60,6 @@
 						<el-button icon="ele-Delete" text type="danger" v-auth="'sysConfig:delete'" :disabled="row.sysFlag === 1" @click="handleDelete(row)"> </el-button>
 					</el-tooltip>
 				</template>
-				<template #pager>
-					<vxe-pager
-						:loading="options.loading"
-						v-model:current-page="state.tableParams.page"
-						v-model:page-size="state.tableParams.pageSize"
-						:total="state.tableParams.total"
-						@page-change="pageChange"
-					/>
-				</template>
 			</vxe-grid>
 		</el-card>
 
@@ -79,16 +70,16 @@
 <script lang="ts" setup name="sysConfig">
 import { onMounted, reactive, ref } from 'vue';
 import { ElMessageBox, ElMessage } from 'element-plus';
-import { auth } from '/@/utils/authFunction';
-import { VxeGridInstance, VxePagerEvents, VxePagerDefines } from 'vxe-table';
-import { useVxeTable } from '/@/hooks/vxeTableOptionsHook';
+import { VxeGridInstance, VxeGridListeners, VxeGridPropTypes } from 'vxe-table';
+import { useVxeTable } from '/@/hooks/useVxeTableOptionsHook';
+import { Local } from '/@/utils/storage';
 
 import EditConfig from '/@/views/system/config/component/editConfig.vue';
 import ModifyRecord from '/@/components/table/modifyRecord.vue';
 
 import { getAPI } from '/@/utils/axios-utils';
 import { SysConfigApi } from '/@/api-services/api';
-import { SysConfig } from '/@/api-services/models';
+import { SysConfig, PageConfigInput } from '/@/api-services/models';
 
 const xGrid = ref<VxeGridInstance>();
 const editConfigRef = ref<InstanceType<typeof EditConfig>>();
@@ -98,13 +89,9 @@ const state = reactive({
 		code: undefined,
 		groupCode: undefined,
 	},
-	tableParams: {
-		page: 1,
-		pageSize: 50,
-		field: 'orderNo', // 默认的排序字段
-		order: 'aes', // 排序方向
-		descStr: 'desc', // 降序排序的关键字符
-		total: 0 as any,
+	localPageParam: {
+		pageSize: 50 as number,
+		defaultSort: { field: 'orderNo', order: 'asc', descStr: 'desc' },
 	},
 	visible: false,
 	title: '',
@@ -112,76 +99,65 @@ const state = reactive({
 	selectList: [] as SysConfig[],
 });
 
+// 本地存储参数
+const localPageParamKey = 'localPageParam:sysConfig';
 // 表格参数配置
-const options = useVxeTable<SysConfig>({
-	id: 'sysConfig',
-	name: '参数配置',
-	columns: [
-		// { type: 'checkbox', width: 40, fixed: 'left' },
-		{ type: 'seq', title: '序号', width: 60, fixed: 'left' },
-		{ field: 'name', title: '配置名称', minWidth: 200, showOverflow: 'tooltip', sortable: true },
-		{ field: 'code', title: '配置编码', minWidth: 200, showOverflow: 'tooltip', sortable: true },
-		{ field: 'value', title: '属性值', minWidth: 150, showOverflow: 'tooltip', sortable: true },
-		{ field: 'sysFlag', title: '内置参数', width: 80, showOverflow: 'tooltip', sortable: true, slots: { default: 'row_sysFlag' } },
-		{ field: 'groupCode', title: '分组编码', minWidth: 120, showOverflow: 'tooltip', sortable: true },
-		{ field: 'orderNo', title: '排序', width: 80, showOverflow: 'tooltip', sortable: true },
-		{ field: 'remark', title: '备注', minWidth: 300, showOverflow: 'tooltip', sortable: true },
-		{ field: '', title: '修改记录', width: 100, showOverflow: 'tooltip', slots: { default: 'row_record' } },
-		{ title: '操作', fixed: 'right', width: 100, showOverflow: true, slots: { default: 'row_buttons' } },
-	],
-	enableExport: auth('sysConfig:export'),
-	searchCallback: () => handleQuery(),
-	queryAllCallback: () => fetchData({ pageSize: 99999 }),
-});
+const options = useVxeTable<SysConfig>(
+	{
+		id: 'sysConfig',
+		name: '参数配置',
+		columns: [
+			// { type: 'checkbox', width: 40, fixed: 'left' },
+			{ type: 'seq', title: '序号', width: 60, fixed: 'left' },
+			{ field: 'name', title: '配置名称', minWidth: 200, showOverflow: 'tooltip', sortable: true },
+			{ field: 'code', title: '配置编码', minWidth: 200, showOverflow: 'tooltip', sortable: true },
+			{ field: 'value', title: '属性值', minWidth: 150, showOverflow: 'tooltip', sortable: true },
+			{ field: 'sysFlag', title: '内置参数', width: 80, showOverflow: 'tooltip', sortable: true, slots: { default: 'row_sysFlag' } },
+			{ field: 'groupCode', title: '分组编码', minWidth: 120, showOverflow: 'tooltip', sortable: true },
+			{ field: 'orderNo', title: '排序', width: 80, showOverflow: 'tooltip', sortable: true },
+			{ field: 'remark', title: '备注', minWidth: 300, showOverflow: 'tooltip', sortable: true },
+			{ field: '', title: '修改记录', width: 100, showOverflow: 'tooltip', slots: { default: 'row_record' } },
+			{ title: '操作', fixed: 'right', width: 100, showOverflow: true, slots: { default: 'row_buttons' } },
+		],
+	},
+	// vxeGrid配置参数(此处可覆写任何参数)，参考vxe-table官方文档
+	{
+		// 代理配置
+		proxyConfig: { autoLoad: true, ajax: { query: ({ page, sort }) => handleQueryApi(page, sort) } },
+		// 排序配置
+		sortConfig: { defaultSort: Local.get(localPageParamKey)?.defaultSort || state.localPageParam.defaultSort },
+		// 分页配置
+		pagerConfig: { pageSize: Local.get(localPageParamKey)?.pageSize || state.localPageParam.pageSize },
+		// 工具栏配置
+		toolbarConfig: { export: false },
+	}
+);
 
 // 页面初始化
 onMounted(async () => {
-	await handleQuery();
-	fetchGroupData();
+	state.localPageParam = Local.get(localPageParamKey) || state.localPageParam;
+	await fetchGroupData();
 });
 
-// 查询操作
-const handleQuery = async (reset = false) => {
-	options.loading = true;
-	if (reset) state.tableParams.page = 1;
-	var res = await fetchData(null);
-	xGrid.value?.loadData(res.data.result?.items ?? []);
-	state.tableParams.total = res.data.result?.total;
-	state.selectList = [];
-	options.loading = false;
-};
-
-// 获取数据
-const fetchData = async (tableParams: any) => {
-	let params = Object.assign(state.queryParams, state.tableParams, tableParams);
+// 查询api
+const handleQueryApi = async (page: VxeGridPropTypes.ProxyAjaxQueryPageParams, sort: VxeGridPropTypes.ProxyAjaxQuerySortCheckedParams) => {
+	const params = Object.assign(state.queryParams, { page: page.currentPage, pageSize: page.pageSize, field: sort.field, order: sort.order, descStr: 'desc' }) as PageConfigInput;
 	return getAPI(SysConfigApi).apiSysConfigPagePost(params);
 };
 
-const fetchGroupData = async () => {
-	const res = await getAPI(SysConfigApi).apiSysConfigGroupListGet();
-	state.groupList = res.data.result ?? [];
+// 查询操作
+const handleQuery = async () => {
+	// 调用vxe-grid的commitProxy(query)方法，触发表格重新加载数据
+	await xGrid.value?.commitProxy('query');
 };
 
 // 重置操作
-const resetQuery = () => {
+const resetQuery = async () => {
 	state.queryParams.code = undefined;
 	state.queryParams.name = undefined;
 	state.queryParams.groupCode = undefined;
-	handleQuery(true);
-};
-
-// 改变页码序号或页面容量
-const pageChange: VxePagerEvents.PageChange = ({ currentPage, pageSize }: VxePagerDefines.PageChangeEventParams) => {
-	state.tableParams.page = currentPage;
-	state.tableParams.pageSize = pageSize;
-	handleQuery();
-};
-
-// 列排序
-const sortChange = (options: any) => {
-	state.tableParams.field = options.field;
-	state.tableParams.order = options.order;
-	handleQuery();
+	// 调用vxe-grid的commitProxy(reload)方法，触发表格重新加载数据
+	await xGrid.value?.commitProxy('reload');
 };
 
 // 打开新增页面
@@ -194,12 +170,6 @@ const handleAdd = () => {
 const handleEdit = (row: any) => {
 	state.title = '编辑配置';
 	editConfigRef.value?.openDialog(row);
-};
-
-// 更新数据
-const updateData = async () => {
-	await handleQuery();
-	fetchGroupData();
 };
 
 // 删除
@@ -217,24 +187,46 @@ const handleDelete = (row: any) => {
 		.catch(() => {});
 };
 
-const handleSelectChange = () => {
-	state.selectList = xGrid.value?.getCheckboxRecords() ?? [];
+// 表格事件
+const gridEvents: VxeGridListeners<SysConfig> = {
+	// 只对 pager-config 配置时有效，分页发生改变时会触发该事件
+	async pageChange({ pageSize }) {
+		state.localPageParam.pageSize = pageSize;
+		Local.set(localPageParamKey, state.localPageParam);
+	},
+	// 当排序条件发生变化时会触发该事件
+	async sortChange({ field, order }) {
+		state.localPageParam.defaultSort = { field: field, order: order!, descStr: 'desc' };
+		Local.set(localPageParamKey, state.localPageParam);
+	},
 };
 
-// 批量删除
-const handleBacthDelete = () => {
-	if (state.selectList.length == 0) return false;
-	ElMessageBox.confirm(`确定批量删除【${state.selectList[0].name}】等${state.selectList.length}个配置?`, '提示', {
-		confirmButtonText: '确定',
-		cancelButtonText: '取消',
-		type: 'warning',
-	})
-		.then(async () => {
-			const ids = state.selectList.map((item: any) => item.id);
-			var res = await getAPI(SysConfigApi).apiSysConfigBatchDeletePost(ids);
-			handleQuery();
-			ElMessage.success('删除成功');
-		})
-		.catch(() => {});
+// 获取分组
+const fetchGroupData = async () => {
+	const res = await getAPI(SysConfigApi).apiSysConfigGroupListGet();
+	state.groupList = res.data.result ?? [];
 };
+
+// 更新数据
+const updateData = async () => {
+	await handleQuery();
+	fetchGroupData();
+};
+
+// // 批量删除
+// const handleBacthDelete = () => {
+// 	if (state.selectList.length == 0) return false;
+// 	ElMessageBox.confirm(`确定批量删除【${state.selectList[0].name}】等${state.selectList.length}个配置?`, '提示', {
+// 		confirmButtonText: '确定',
+// 		cancelButtonText: '取消',
+// 		type: 'warning',
+// 	})
+// 		.then(async () => {
+// 			const ids = state.selectList.map((item: any) => item.id);
+// 			var res = await getAPI(SysConfigApi).apiSysConfigBatchDeletePost(ids);
+// 			handleQuery();
+// 			ElMessage.success('删除成功');
+// 		})
+// 		.catch(() => {});
+// };
 </script>
