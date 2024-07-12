@@ -62,7 +62,7 @@
 								<div>
 									生成表
 									<el-tooltip raw-content content="如果是在前端生成的实体/表（在生成表选择项里面找不到），请重启后台服务后再进行代码生成。" placement="top">
-										<SvgIcon name="fa fa-question-circle-o" :size="16" style="vertical-align: middle" />
+										<SvgIcon name="fa fa-question-circle-o" :size="16" />
 									</el-tooltip>
 								</div>
 							</template>
