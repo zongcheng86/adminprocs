@@ -7,6 +7,10 @@
 					<span> {{ props.title }} </span>
 				</div>
 			</template>
+			<div style="color: red; padding: 15px 15px; background: #faecd8; margin-bottom: 10px">
+				<el-icon style="transform: translateY(2px)"><ele-Bell /></el-icon>
+				<span> 如果是在前端生成的实体/表（在生成表选择项里面找不到），请重启后台服务后再进行代码生成。 </span>
+			</div>
 			<el-form :model="state.ruleForm" ref="ruleFormRef" label-width="auto">
 				<el-row :gutter="10">
 					<el-col :xs="24" :sm="12" :md="12" :lg="12" :xl="12" class="mb20">
@@ -57,7 +61,7 @@
 							<template v-slot:label>
 								<div>
 									生成表
-									<el-tooltip raw-content content="如果是刚刚在前端生成的实体，请重启后台服务后再进行代码生成。" placement="top">
+									<el-tooltip raw-content content="如果是在前端生成的实体/表（在生成表选择项里面找不到），请重启后台服务后再进行代码生成。" placement="top">
 										<SvgIcon name="fa fa-question-circle-o" :size="16" style="vertical-align: middle" />
 									</el-tooltip>
 								</div>
