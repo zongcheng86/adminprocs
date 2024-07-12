@@ -203,4 +203,12 @@ export interface AddCodeGenInput {
      * @memberof AddCodeGenInput
      */
     generateMenu: boolean;
+
+    /**
+     * 是否使用 Api Service
+     *
+     * @type {boolean}
+     * @memberof AddCodeGenInput
+     */
+    isApiService?: boolean;
 }

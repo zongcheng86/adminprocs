@@ -13,58 +13,22 @@
  */
 
  /**
- * 开放接口身份输入参数
+ * 
  *
  * @export
- * @interface OpenAccessInput
+ * @interface CreatePayTransactionOutput
  */
-export interface OpenAccessInput {
+export interface CreatePayTransactionOutput {
 
     /**
-     * 当前页码
-     *
-     * @type {number}
-     * @memberof OpenAccessInput
-     */
-    page?: number;
-
-    /**
-     * 页码容量
-     *
-     * @type {number}
-     * @memberof OpenAccessInput
-     */
-    pageSize?: number;
-
-    /**
-     * 排序字段
-     *
      * @type {string}
-     * @memberof OpenAccessInput
+     * @memberof CreatePayTransactionOutput
      */
-    field?: string | null;
+    prepayId?: string | null;
 
     /**
-     * 排序方向
-     *
      * @type {string}
-     * @memberof OpenAccessInput
+     * @memberof CreatePayTransactionOutput
      */
-    order?: string | null;
-
-    /**
-     * 降序排序
-     *
-     * @type {string}
-     * @memberof OpenAccessInput
-     */
-    descStr?: string | null;
-
-    /**
-     * 身份标识
-     *
-     * @type {string}
-     * @memberof OpenAccessInput
-     */
-    accessKey?: string | null;
+    outTradeNumber?: string | null;
 }

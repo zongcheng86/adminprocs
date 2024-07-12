@@ -37,11 +37,12 @@ public class SysCodeGenService : IDynamicApiController, ITransient
     /// <param name="input"></param>
     /// <returns></returns>
     [DisplayName("获取代码生成分页列表")]
-    public async Task<SqlSugarPagedList<SysCodeGen>> Page(CodeGenInput input)
+    public async Task<SqlSugarPagedList<SysCodeGen>> Page(PageCodeGenInput input)
     {
         return await _db.Queryable<SysCodeGen>()
             .WhereIF(!string.IsNullOrWhiteSpace(input.TableName), u => u.TableName.Contains(input.TableName.Trim()))
             .WhereIF(!string.IsNullOrWhiteSpace(input.BusName), u => u.BusName.Contains(input.BusName.Trim()))
+            .OrderBy(u => u.Id, OrderByType.Desc)
             .ToPagedListAsync(input.Page, input.PageSize);
     }
 
@@ -347,6 +348,7 @@ public class SysCodeGenService : IDynamicApiController, ITransient
             IsUpload = joinTableList.Where(u => u.EffectType == "Upload").Any(),
             PrintType = input.PrintType,
             PrintName = input.PrintName,
+            IsApiService = input.IsApiService
         };
         // 模板目录
         var templatePathList = GetTemplatePathList(input);
@@ -412,6 +414,7 @@ public class SysCodeGenService : IDynamicApiController, ITransient
             IsUpload = joinTableList.Where(u => u.EffectType == "Upload").Any(),
             PrintType = input.PrintType,
             PrintName = input.PrintName,
+            IsApiService = input.IsApiService
         };
 
         // 获取模板文件并替换

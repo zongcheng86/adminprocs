@@ -42,7 +42,7 @@
 				</el-card>
 
 				<el-card class="full-table" shadow="hover" style="margin-top: 5px; flex: 1">
-					<vxe-grid ref="xGrid" class="xGrid-style" v-bind="options" :tree-config="{}">
+					<vxe-grid ref="xGrid" class="xGrid-style" v-bind="options" v-on="gridEvents">
 						<template #toolbar_buttons>
 							<el-button type="primary" icon="ele-Plus" @click="handleAdd" v-auth="'sysOrg:add'"> 新增 </el-button>
 							<el-button-group style="padding-left: 12px">
@@ -82,8 +82,8 @@
 import { onMounted, reactive, ref, nextTick } from 'vue';
 import { ElMessageBox, ElMessage } from 'element-plus';
 import { auth } from '/@/utils/authFunction';
-import { VxeGridInstance } from 'vxe-table';
-import { useVxeTable } from '/@/hooks/vxeTableOptionsHook';
+import { VxeGridInstance, VxeGridListeners } from 'vxe-table';
+import { useVxeTable } from '/@/hooks/useVxeTableOptionsHook';
 
 import OrgTree from '/@/views/system/org/component/orgTree.vue';
 import EditOrg from '/@/views/system/org/component/editOrg.vue';
@@ -125,11 +125,19 @@ const options = useVxeTable<SysOrg>(
 			{ field: '', title: '修改记录', width: 100, showOverflow: 'tooltip', slots: { default: 'row_record' } },
 			{ title: '操作', fixed: 'right', width: 100, showOverflow: true, slots: { default: 'row_buttons' } },
 		],
-		enableExport: auth('sysOrg:export'),
-		searchCallback: () => handleQuery(),
-		queryAllCallback: () => fetchData({ pageSize: 99999 }),
 	},
-	{ stripe: false, checkboxConfig: { range: false } }
+	// vxeGrid配置参数(此处可覆写任何参数)，参考vxe-table官方文档
+	{
+		stripe: false,
+		checkboxConfig: { range: false },
+		// 代理配置
+		proxyConfig: { autoLoad: true, ajax: { query: () => handleQueryApi() } },
+		// 分页配置
+		pagerConfig: { enabled: false },
+		// 工具栏配置
+		toolbarConfig: { export: false },
+		treeConfig: { expandAll: false },
+	}
 );
 
 // 页面初始化
@@ -143,10 +151,16 @@ onMounted(async () => {
 	});
 });
 
+// 查询api
+const handleQueryApi = async () => {
+	const params = Object.assign(state.queryParams);
+	return getAPI(SysOrgApi).apiSysOrgListGet(params.id, params.name, params.code, params.type);
+};
+
 // 查询操作
 const handleQuery = async (updateTree: boolean = false) => {
 	options.loading = true;
-	var res = await fetchData(null);
+	var res = await handleQueryApi();
 	xGrid.value?.loadData(res.data.result ?? []);
 	options.loading = false;
 	// 是否更新左侧机构列表树
@@ -159,19 +173,13 @@ const handleQuery = async (updateTree: boolean = false) => {
 		state.treeData = res.data.result ?? [];
 };
 
-// 获取数据
-const fetchData = async (tableParams: any) => {
-	let params = Object.assign(state.queryParams, tableParams);
-	return getAPI(SysOrgApi).apiSysOrgListGet(params.id, params.name, params.code, params.type);
-};
-
 // 重置操作
 const resetQuery = async () => {
 	state.queryParams.id = 0;
 	state.queryParams.name = undefined;
 	state.queryParams.code = undefined;
 	state.queryParams.type = undefined;
-	await handleQuery();
+	await xGrid.value?.commitProxy('reload');
 };
 
 // 打开新增页面
@@ -199,6 +207,14 @@ const handleDelete = (row: any) => {
 			await handleQuery(true);
 		})
 		.catch(() => {});
+};
+
+// 表格事件
+const gridEvents: VxeGridListeners<SysOrg> = {
+	// 只对 proxy-config.ajax.query 配置时有效，当手动点击查询时会触发该事件
+	async proxyQuery() {
+		state.treeData = xGrid.value?.getTableData().tableData ?? [];
+	},
 };
 
 // 树组件点击

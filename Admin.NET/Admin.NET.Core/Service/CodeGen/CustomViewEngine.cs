@@ -52,6 +52,8 @@ public class CustomViewEngine : ViewEngineModel
 
     public string PrintName { get; set; }
 
+    public bool IsApiService { get; set; }
+
     public List<CodeGenConfig> QueryWhetherList { get; set; }
 
     public List<CodeGenConfig> TableField { get; set; }
