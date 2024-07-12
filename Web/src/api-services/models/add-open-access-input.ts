@@ -12,6 +12,7 @@
  * Do not edit the class manually.
  */
 
+import { SysUser } from './sys-user';
  /**
  * 
  *
@@ -91,6 +92,12 @@ export interface AddOpenAccessInput {
      * @memberof AddOpenAccessInput
      */
     bindTenantId?: number;
+
+    /**
+     * @type {SysUser}
+     * @memberof AddOpenAccessInput
+     */
+    bindUser?: SysUser;
 
     /**
      * 身份标识

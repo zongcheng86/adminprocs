@@ -130,6 +130,7 @@ const options = useVxeTable<SysMenu>(
 		pagerConfig: { enabled: false },
 		// 工具栏配置
 		toolbarConfig: { export: false },
+		// 树形配置
 		treeConfig: { expandAll: false },
 	}
 );

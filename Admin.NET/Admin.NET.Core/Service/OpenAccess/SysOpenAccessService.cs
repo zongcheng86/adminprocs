@@ -54,7 +54,7 @@ public class SysOpenAccessService : IDynamicApiController, ITransient
     /// <param name="input"></param>
     /// <returns></returns>
     [DisplayName("获取开放接口身份分页列表")]
-    public async Task<SqlSugarPagedList<OpenAccessOutput>> Page(OpenAccessInput input)
+    public async Task<SqlSugarPagedList<OpenAccessOutput>> Page(PageOpenAccessInput input)
     {
         return await _sysOpenAccessRep.AsQueryable()
             .LeftJoin<SysUser>((u, a) => u.BindUserId == a.Id)

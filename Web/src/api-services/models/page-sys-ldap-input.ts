@@ -16,15 +16,15 @@
  * 系统域登录信息配置输入参数
  *
  * @export
- * @interface SysLdapInput
+ * @interface PageSysLdapInput
  */
-export interface SysLdapInput {
+export interface PageSysLdapInput {
 
     /**
      * 当前页码
      *
      * @type {number}
-     * @memberof SysLdapInput
+     * @memberof PageSysLdapInput
      */
     page?: number;
 
@@ -32,7 +32,7 @@ export interface SysLdapInput {
      * 页码容量
      *
      * @type {number}
-     * @memberof SysLdapInput
+     * @memberof PageSysLdapInput
      */
     pageSize?: number;
 
@@ -40,7 +40,7 @@ export interface SysLdapInput {
      * 排序字段
      *
      * @type {string}
-     * @memberof SysLdapInput
+     * @memberof PageSysLdapInput
      */
     field?: string | null;
 
@@ -48,7 +48,7 @@ export interface SysLdapInput {
      * 排序方向
      *
      * @type {string}
-     * @memberof SysLdapInput
+     * @memberof PageSysLdapInput
      */
     order?: string | null;
 
@@ -56,7 +56,7 @@ export interface SysLdapInput {
      * 降序排序
      *
      * @type {string}
-     * @memberof SysLdapInput
+     * @memberof PageSysLdapInput
      */
     descStr?: string | null;
 
@@ -64,7 +64,7 @@ export interface SysLdapInput {
      * 关键字查询
      *
      * @type {string}
-     * @memberof SysLdapInput
+     * @memberof PageSysLdapInput
      */
     searchKey?: string | null;
 
@@ -72,7 +72,7 @@ export interface SysLdapInput {
      * 主机
      *
      * @type {string}
-     * @memberof SysLdapInput
+     * @memberof PageSysLdapInput
      */
     host?: string | null;
 }

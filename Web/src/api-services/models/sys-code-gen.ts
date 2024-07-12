@@ -211,4 +211,12 @@ export interface SysCodeGen {
      * @memberof SysCodeGen
      */
     printName?: string | null;
+
+    /**
+     * 是否使用 Api Service
+     *
+     * @type {boolean}
+     * @memberof SysCodeGen
+     */
+    isApiService?: boolean;
 }

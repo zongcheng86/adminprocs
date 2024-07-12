@@ -109,6 +109,7 @@ const state = reactive({
 	allEnumSelector: [] as any,
 });
 
+// 页面初始化
 onMounted(async () => {
 	var res = await getAPI(SysDictDataApi).apiSysDictDataDataListCodeGet('code_gen_effect_type');
 	state.effectTypeList = res.data.result;
@@ -140,6 +141,7 @@ onUnmounted(() => {
 	mittBus.off('submitRefresh', () => {});
 	mittBus.off('submitRefreshFk', () => {});
 });
+
 // 控件类型改变
 const effectTypeChange = (data: any, index: number) => {
 	let value = data.effectType;
@@ -190,8 +192,8 @@ function effectTypeEnable(data: any) {
 }
 
 // 打开弹窗
-const openDialog = (addRow: any) => {
-	handleQuery(addRow);
+const openDialog = async (addRow: any) => {
+	await handleQuery(addRow);
 	state.isShowDialog = true;
 };
 
