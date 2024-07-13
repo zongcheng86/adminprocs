@@ -54,7 +54,8 @@
 						<template #row_sex="{ row }">
 							<el-tag v-if="row.sex === 1" type="success">男</el-tag>
 							<el-tag v-else-if="row.sex === 2" type="danger">女</el-tag>
-							<el-tag v-else type="info">其他</el-tag>
+							<el-tag v-else-if="row.sex === 0" type="info">未知的性别</el-tag>
+							<el-tag v-else-if="row.sex === 9" type="info">未说明的性别</el-tag>
 						</template>
 						<template #row_accountType="{ row }">
 							<el-tag v-if="row.accountType === 888">系统管理员</el-tag>
