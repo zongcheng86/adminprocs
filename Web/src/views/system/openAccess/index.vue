@@ -71,7 +71,7 @@ import ModifyRecord from '/@/components/table/modifyRecord.vue';
 
 import { getAPI } from '/@/utils/axios-utils';
 import { SysOpenAccessApi } from '/@/api-services/api';
-import { OpenAccessInput, OpenAccessOutput } from '/@/api-services/models';
+import { PageOpenAccessInput, OpenAccessOutput } from '/@/api-services/models';
 
 const xGrid = ref<VxeGridInstance>();
 const editRef = ref<InstanceType<typeof EditOpenAccess>>();
@@ -128,7 +128,7 @@ onMounted(async () => {
 
 // 查询api
 const handleQueryApi = async (page: VxeGridPropTypes.ProxyAjaxQueryPageParams, sort: VxeGridPropTypes.ProxyAjaxQuerySortCheckedParams) => {
-	const params = Object.assign(state.queryParams, { page: page.currentPage, pageSize: page.pageSize, field: sort.field, order: sort.order, descStr: 'desc' }) as OpenAccessInput;
+	const params = Object.assign(state.queryParams, { page: page.currentPage, pageSize: page.pageSize, field: sort.field, order: sort.order, descStr: 'desc' }) as PageOpenAccessInput;
 	return getAPI(SysOpenAccessApi).apiSysOpenAccessPagePost(params);
 };
 
