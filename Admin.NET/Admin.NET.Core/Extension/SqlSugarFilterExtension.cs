@@ -31,21 +31,27 @@ public static class SqlSugarFilterExtension
     /// <param name="type"></param>
     /// <param name="owners"></param>
     /// <returns></returns>
-    public static LambdaExpression GetConditionExpression<T>(this Type type, List<long> owners)
-        where T : Attribute
+    public static LambdaExpression GetConditionExpression<T>(this Type type, List<long> owners) where T : Attribute
     {
         var fieldNames = type.GetPropertyNames<T>();
 
         ParameterExpression parameter = Expression.Parameter(type, "c");
         Expression right = Expression.Constant(false);
-        fieldNames.ForEach(filedName =>
+        fieldNames.ForEach(fieldName =>
         {
             owners.ForEach(owner =>
             {
-                Expression left = Expression.Equal(
-                     Expression.Property(parameter, type.GetProperty(filedName)),
-                     Expression.Constant(owner)
-                );
+                var property = type.GetProperty(fieldName);
+                Expression temp = Expression.Property(parameter, property);
+
+                // 如果属性是可为空的类型，则转换为其基础类型
+                var propertyType = property.PropertyType;
+                if (Nullable.GetUnderlyingType(propertyType) != null)
+                {
+                    temp = Expression.Convert(temp, Nullable.GetUnderlyingType(propertyType));
+                }
+
+                Expression left = Expression.Equal(temp, Expression.Constant(owner));
                 right = Expression.Or(left, right);
             });
         });

@@ -13,7 +13,7 @@
 					<div v-if="nowCompsList.length <= 0" class="no-widgets">
 						<el-empty description="没有部件啦" :image-size="300"></el-empty>
 					</div>
-					<el-row :gutter="15">
+					<el-row :gutter="8">
 						<el-col v-for="(item, index) in grid.layout" :key="index" :md="item" :xs="24">
 							<draggable
 								v-model="grid.copmsList[index]"
@@ -27,12 +27,12 @@
 								class="draggable-box"
 							>
 								<template #item="{ element }">
-									<div class="widgets-item mb15">
+									<div class="widgets-item mb8">
 										<component :is="allComps[element]"></component>
 										<div v-if="customizing" class="customize-overlay">
 											<el-button class="close" type="danger" plain icon="ele-Close" @click="remove(element)"></el-button>
 											<label>
-												<el-icon><component :is="allComps[element].icon" /></el-icon>{{ allComps[element].title }}
+												<el-icon> <component :is="allComps[element].icon" /> </el-icon>{{ allComps[element].title }}
 											</label>
 										</div>
 									</div>
@@ -43,6 +43,7 @@
 				</div>
 			</div>
 		</div>
+
 		<div v-if="customizing" class="widgets-aside">
 			<div class="widgets-top">
 				<div class="widgets-aside-title">
@@ -111,7 +112,9 @@
 						</div>
 						<div v-for="item in myCompsList" :key="item.title" class="widgets-list-item">
 							<div class="item-logo">
-								<el-icon><component :is="item.icon" /></el-icon>
+								<el-icon>
+									<component :is="item.icon" />
+								</el-icon>
 							</div>
 							<div class="item-info">
 								<h2>{{ item.title }}</h2>
@@ -132,7 +135,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref, reactive, computed, onMounted, nextTick } from 'vue';
+import { ref, computed, onMounted, nextTick } from 'vue';
 import draggable from 'vuedraggable';
 import { clone } from '/@/utils/arrayOperation';
 import allComps from './components/index';
@@ -146,8 +149,8 @@ const defaultGrid = {
 	layout: [12, 6, 6],
 	copmsList: [
 		['welcome', 'commit'],
-		['about', 'ver'],
-		['timeing', 'progressing'],
+		['about', 'version'],
+		['timer', 'schedule'],
 	],
 };
 
@@ -182,7 +185,7 @@ const availableCompsList = computed(() => {
 });
 
 const myCompsList = computed(() => {
-	const myGrid = Local.get('DASHBOARDGRID') || ['welcome', 'myapp', 'ver', 'timeing', 'progressing', 'echarts', 'about', 'commit'];
+	const myGrid = Local.get('DASHBOARDGRID') || ['welcome', 'myapp', 'version', 'timer', 'echarts', 'about', 'commit', 'schedule'];
 	return availableCompsList.value.filter((comp) => !comp.disabled && myGrid.includes(comp.key));
 });
 
@@ -255,7 +258,7 @@ const close = () => {
 	flex: 1;
 	overflow: auto;
 	overflow-x: hidden;
-	padding: 10px;
+	padding: 4px;
 }
 .widgets-aside {
 	width: 360px;
@@ -292,7 +295,7 @@ const close = () => {
 }
 
 .widgets-top {
-	margin-bottom: 15px;
+	margin-bottom: 8px;
 	display: flex;
 	justify-content: space-between;
 	align-items: center;
