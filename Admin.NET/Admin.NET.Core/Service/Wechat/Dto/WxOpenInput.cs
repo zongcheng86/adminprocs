@@ -125,20 +125,20 @@ public class VerifySignatureInput
     /// <summary>
     /// 签名
     /// </summary>
-    public string signature { get; set; }
+    public string Signature { get; set; }
 
     /// <summary>
     /// 时间戳
     /// </summary>
-    public string timestamp { get; set; }
+    public string Timestamp { get; set; }
 
     /// <summary>
     /// 随机数
     /// </summary>
-    public string nonce { get; set; }
+    public string Nonce { get; set; }
 
     /// <summary>
     /// 随机字符串
     /// </summary>
-    public string echostr { get; set; }
+    public string Echostr { get; set; }
 }
