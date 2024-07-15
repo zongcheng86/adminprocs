@@ -182,6 +182,7 @@ const handleAdd = () => {
 		pagePath: 'main',
 		nameSpace: state.applicationNamespaces[0],
 		generateMenu: false,
+		isApiService: false,
 	});
 };
 
