@@ -9,8 +9,7 @@ import 'vxe-table-plugin-element/dist/style.css';
 import VxeUI, { VxeComponentSizeType } from 'vxe-pc-ui';
 import ExcelJS from 'exceljs';
 import { useThemeConfig } from '/@/stores/themeConfig';
-const vxeSize:VxeComponentSizeType = useThemeConfig().themeConfig.globalComponentSize == 'small' ? 'mini' 
-		: useThemeConfig().themeConfig.globalComponentSize == 'default' ? 'small' : 'medium';
+const vxeSize: VxeComponentSizeType = useThemeConfig().themeConfig.globalComponentSize == 'small' ? 'mini' : useThemeConfig().themeConfig.globalComponentSize == 'default' ? 'small' : 'medium';
 
 export const setupVXETable = (app: App) => {
 	// 加载插件

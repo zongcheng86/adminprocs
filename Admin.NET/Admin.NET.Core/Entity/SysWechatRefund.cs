@@ -63,7 +63,7 @@ public class SysWechatRefund : EntityBase
     /// 退款资金来源, 可不传，默认使用未结算资金退款（仅对老资金流商户适用）
     /// </summary>
     [SugarColumn(ColumnDescription = "退款资金来源", Length = 32)]
-    public string FundsAccount { get; set; }
+    public string? FundsAccount { get; set; }
 
     /// <summary>
     /// 关联的商户订单号

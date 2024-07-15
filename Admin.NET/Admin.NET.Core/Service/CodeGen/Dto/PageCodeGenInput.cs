@@ -9,7 +9,7 @@ namespace Admin.NET.Core.Service;
 /// <summary>
 /// 代码生成参数类
 /// </summary>
-public class CodeGenInput : BasePageInput
+public class PageCodeGenInput : BasePageInput
 {
     /// <summary>
     /// 作者姓名
@@ -100,9 +100,14 @@ public class CodeGenInput : BasePageInput
     /// 打印模版名称
     /// </summary>
     public virtual string PrintName { get; set; }
+
+    /// <summary>
+    /// 是否使用 Api Service
+    /// </summary>
+    public virtual bool IsApiService { get; set; }
 }
 
-public class AddCodeGenInput : CodeGenInput
+public class AddCodeGenInput : PageCodeGenInput
 {
     /// <summary>
     /// 数据库表名
@@ -157,6 +162,11 @@ public class AddCodeGenInput : CodeGenInput
     /// </summary>
     [Required(ErrorMessage = "是否生成菜单不能为空")]
     public override bool GenerateMenu { get; set; }
+
+    /// <summary>
+    /// 是否使用 Api Service
+    /// </summary>
+    public override bool IsApiService { get; set; }
 }
 
 public class DeleteCodeGenInput
@@ -168,7 +178,7 @@ public class DeleteCodeGenInput
     public long Id { get; set; }
 }
 
-public class UpdateCodeGenInput : CodeGenInput
+public class UpdateCodeGenInput : PageCodeGenInput
 {
     /// <summary>
     /// 代码生成器Id

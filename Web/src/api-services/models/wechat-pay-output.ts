@@ -29,6 +29,30 @@ export interface WechatPayOutput {
     openId?: string | null;
 
     /**
+     * 商户(支付交易)单号,微信唯一
+     *
+     * @type {string}
+     * @memberof WechatPayOutput
+     */
+    outTradeNumber?: string | null;
+
+    /**
+     * 关联的商户(商品交易)订单号
+     *
+     * @type {number}
+     * @memberof WechatPayOutput
+     */
+    orderId?: number;
+
+    /**
+     * 关联的商户订单状态(或者为第几次支付，有些订单涉及多次支付，比如先付预付款，后补尾款)
+     *
+     * @type {number}
+     * @memberof WechatPayOutput
+     */
+    orderStatus?: number;
+
+    /**
      * 订单金额
      *
      * @type {number}
@@ -51,4 +75,36 @@ export interface WechatPayOutput {
      * @memberof WechatPayOutput
      */
     goodsTag?: string | null;
+
+    /**
+     * 支付发起时间
+     *
+     * @type {Date}
+     * @memberof WechatPayOutput
+     */
+    createTime?: Date;
+
+    /**
+     * 支付完成时间
+     *
+     * @type {Date}
+     * @memberof WechatPayOutput
+     */
+    successTime?: Date;
+
+    /**
+     * 交易状态(支付成功后，微信返回)
+     *
+     * @type {string}
+     * @memberof WechatPayOutput
+     */
+    tradeState?: string | null;
+
+    /**
+     * 交易状态描述(支付成功后，微信返回)
+     *
+     * @type {string}
+     * @memberof WechatPayOutput
+     */
+    tradeStateDescription?: string | null;
 }

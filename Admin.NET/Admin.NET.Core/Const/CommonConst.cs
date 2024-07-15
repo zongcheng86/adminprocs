@@ -88,6 +88,11 @@ public class CommonConst
     public const string SysValidationLog = "sys_validation_log";
 
     /// <summary>
+    /// 行政区域同步层级 1-省级,2-市级,3-区县级,4-街道级,5-村级
+    /// </summary>
+    public const string SysRegionSyncLevel = "sys_region_sync_level";
+
+    /// <summary>
     /// 日志保留天数
     /// </summary>
     public const string SysLogRetentionDays = "sys_log_retention_days";

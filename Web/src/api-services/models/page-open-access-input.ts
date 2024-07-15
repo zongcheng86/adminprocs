@@ -12,19 +12,41 @@
  * Do not edit the class manually.
  */
 
+import { Filter } from './filter';
+import { Search } from './search';
  /**
- * 系统域登录信息配置输入参数
+ * 开放接口身份输入参数
  *
  * @export
- * @interface SysLdapInput
+ * @interface PageOpenAccessInput
  */
-export interface SysLdapInput {
+export interface PageOpenAccessInput {
+
+    /**
+     * @type {Search}
+     * @memberof PageOpenAccessInput
+     */
+    search?: Search;
+
+    /**
+     * 模糊查询关键字
+     *
+     * @type {string}
+     * @memberof PageOpenAccessInput
+     */
+    keyword?: string | null;
+
+    /**
+     * @type {Filter}
+     * @memberof PageOpenAccessInput
+     */
+    filter?: Filter;
 
     /**
      * 当前页码
      *
      * @type {number}
-     * @memberof SysLdapInput
+     * @memberof PageOpenAccessInput
      */
     page?: number;
 
@@ -32,7 +54,7 @@ export interface SysLdapInput {
      * 页码容量
      *
      * @type {number}
-     * @memberof SysLdapInput
+     * @memberof PageOpenAccessInput
      */
     pageSize?: number;
 
@@ -40,7 +62,7 @@ export interface SysLdapInput {
      * 排序字段
      *
      * @type {string}
-     * @memberof SysLdapInput
+     * @memberof PageOpenAccessInput
      */
     field?: string | null;
 
@@ -48,7 +70,7 @@ export interface SysLdapInput {
      * 排序方向
      *
      * @type {string}
-     * @memberof SysLdapInput
+     * @memberof PageOpenAccessInput
      */
     order?: string | null;
 
@@ -56,23 +78,15 @@ export interface SysLdapInput {
      * 降序排序
      *
      * @type {string}
-     * @memberof SysLdapInput
+     * @memberof PageOpenAccessInput
      */
     descStr?: string | null;
 
     /**
-     * 关键字查询
+     * 身份标识
      *
      * @type {string}
-     * @memberof SysLdapInput
+     * @memberof PageOpenAccessInput
      */
-    searchKey?: string | null;
-
-    /**
-     * 主机
-     *
-     * @type {string}
-     * @memberof SysLdapInput
-     */
-    host?: string | null;
+    accessKey?: string | null;
 }

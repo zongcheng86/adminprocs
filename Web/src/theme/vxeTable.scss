@@ -36,10 +36,11 @@
 .vxe-cell {
 	padding-left: 5px !important;
 	padding-right: 5px !important;
+	user-select: text !important;
+
 	.el-button {
 		padding: 0 !important;
 	}
-	user-select: text !important;
 }
 
 .vxe-pager.size--mini {

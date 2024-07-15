@@ -7,6 +7,10 @@
 					<span> {{ props.title }} </span>
 				</div>
 			</template>
+			<div style="color: red; padding: 15px 15px; background: #faecd8; margin-bottom: 10px">
+				<el-icon style="transform: translateY(2px)"><ele-Bell /></el-icon>
+				<span> 如果是在前端生成的实体/表（在生成表选择项里面找不到），请重启后台服务后再进行代码生成。 </span>
+			</div>
 			<el-form :model="state.ruleForm" ref="ruleFormRef" label-width="auto">
 				<el-row :gutter="10">
 					<el-col :xs="24" :sm="12" :md="12" :lg="12" :xl="12" class="mb20">
@@ -54,6 +58,14 @@
 					</el-col>
 					<el-col :xs="24" :sm="12" :md="12" :lg="12" :xl="12" class="mb20">
 						<el-form-item label="生成表" prop="tableName" :rules="[{ required: true, message: '生成表不能为空', trigger: 'blur' }]">
+							<template v-slot:label>
+								<div>
+									生成表
+									<el-tooltip raw-content content="如果是在前端生成的实体/表（在生成表选择项里面找不到），请重启后台服务后再进行代码生成。" placement="top">
+										<SvgIcon name="fa fa-question-circle-o" :size="16" />
+									</el-tooltip>
+								</div>
+							</template>
 							<el-select v-model="state.ruleForm.tableName" @change="tableChanged" value-key="value" filterable clearable class="w100">
 								<el-option v-for="item in state.tableData" :key="item.entityName" :label="item.entityName + ' ( ' + item.tableName + ' ) [' + item.tableComment + ']'" :value="item" />
 							</el-select>
@@ -119,6 +131,14 @@
 							<el-select v-model="state.ruleForm.generateType" filterable class="w100">
 								<el-option v-for="item in state.codeGenTypeList" :key="item.value" :label="item.value" :value="item.code" />
 							</el-select>
+						</el-form-item>
+					</el-col>
+					<el-col :xs="24" :sm="12" :md="12" :lg="12" :xl="12" class="mb20">
+						<el-form-item label="接口模式" prop="isApiService">
+							<el-radio-group v-model="state.ruleForm.isApiService">
+								<el-radio :value="true">使用API Service</el-radio>
+								<el-radio :value="false">不使用</el-radio>
+							</el-radio-group>
 						</el-form-item>
 					</el-col>
 					<el-col :xs="24" :sm="12" :md="12" :lg="12" :xl="12" class="mb20">

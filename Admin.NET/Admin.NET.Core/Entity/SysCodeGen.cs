@@ -122,4 +122,10 @@ public partial class SysCodeGen : EntityBase
     [SugarColumn(ColumnDescription = "打印模版名称", Length = 32)]
     [MaxLength(32)]
     public string? PrintName { get; set; }
+
+    /// <summary>
+    /// 是否使用 Api Service
+    /// </summary>
+    [SugarColumn(ColumnDescription = "是否使用 Api Service")]
+    public bool IsApiService { get; set; } = false;
 }

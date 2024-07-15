@@ -1,6 +1,6 @@
 <template>
 	<div class="sys-dictType-container">
-		<el-dialog v-model="state.visible" draggable overflow destroy-on-close width="700px">
+		<el-dialog v-model="state.visible" draggable :close-on-click-modal="false" width="700px">
 			<template #header>
 				<div style="color: #fff">
 					<el-icon size="16" style="margin-right: 3px; display: inline; vertical-align: middle"> <ele-Edit /> </el-icon>
