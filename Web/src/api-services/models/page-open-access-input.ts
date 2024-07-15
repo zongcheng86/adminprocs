@@ -12,6 +12,8 @@
  * Do not edit the class manually.
  */
 
+import { Filter } from './filter';
+import { Search } from './search';
  /**
  * 开放接口身份输入参数
  *
@@ -19,6 +21,26 @@
  * @interface PageOpenAccessInput
  */
 export interface PageOpenAccessInput {
+
+    /**
+     * @type {Search}
+     * @memberof PageOpenAccessInput
+     */
+    search?: Search;
+
+    /**
+     * 模糊查询关键字
+     *
+     * @type {string}
+     * @memberof PageOpenAccessInput
+     */
+    keyword?: string | null;
+
+    /**
+     * @type {Filter}
+     * @memberof PageOpenAccessInput
+     */
+    filter?: Filter;
 
     /**
      * 当前页码

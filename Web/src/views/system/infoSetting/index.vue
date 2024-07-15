@@ -11,7 +11,7 @@
 							<el-icon><ele-PictureRounded /></el-icon> 系统图标
 						</div>
 					</template> -->
-					<el-upload class="avatar-uploader" :showFileList="false" :autoUpload="false" accept=".jpg,.png,.svg" action="" :limit="1" :onChange="handleUploadChange">
+					<el-upload ref="uploadRef" class="avatar-uploader" :showFileList="false" :autoUpload="false" accept=".jpg,.png,.svg" action="" :limit="1" :onChange="handleUploadChange">
 						<img v-if="state.formData.sysLogo" :src="state.formData.sysLogo" class="avatar" />
 						<SvgIcon v-else class="avatar-uploader-icon" name="ele-Plus" :size="28" />
 					</el-upload>
@@ -46,18 +46,21 @@
 </template>
 
 <script setup lang="ts" name="sysInfoSetting">
-import { nextTick, onMounted, reactive } from 'vue';
-import { getAPI } from '/@/utils/axios-utils';
-import { SysConfigApi } from '/@/api-services';
-import { ElMessage } from 'element-plus';
+import { nextTick, reactive, ref } from 'vue';
+import { ElMessage, UploadInstance } from 'element-plus';
 import { fileToBase64 } from '/@/utils/base64Conver';
 
+import { getAPI } from '/@/utils/axios-utils';
+import { SysConfigApi } from '/@/api-services';
+
+const uploadRef = ref<UploadInstance>();
 const state = reactive({
 	isLoading: false,
 	file: undefined as any,
 	formData: {
 		sysLogoBlob: undefined,
 		sysLogo: '',
+		sysLogoFileName: '',
 		sysTitle: '',
 		sysViceTitle: '',
 		sysViceDesc: '',
@@ -68,10 +71,49 @@ const state = reactive({
 	},
 });
 
-// 页面初始化
-onMounted(async () => {
-	loadData();
-});
+// 通过onChange方法获得文件列表
+const handleUploadChange = (file: any) => {
+	uploadRef.value!.clearFiles();
+
+	state.file = file;
+	state.formData.sysLogo = URL.createObjectURL(state.file.raw); // 显示预览logo
+};
+
+// 保存
+const onSave = async () => {
+	// 如果有选择图标，则转换为 base64
+	let sysLogoBase64 = '';
+	let sysLogoFileName = '';
+	if (state.file) {
+		sysLogoBase64 = (await fileToBase64(state.file.raw)) as string;
+		sysLogoFileName = state.file.raw.name;
+	}
+
+	try {
+		state.isLoading = true;
+		const res = await getAPI(SysConfigApi).apiSysConfigSaveSysInfoPost({
+			sysLogoBase64: sysLogoBase64,
+			sysLogoFileName: sysLogoFileName,
+			sysTitle: state.formData.sysTitle,
+			sysViceTitle: state.formData.sysViceTitle,
+			sysViceDesc: state.formData.sysViceDesc,
+			sysWatermark: state.formData.sysWatermark,
+			sysCopyright: state.formData.sysCopyright,
+			sysIcp: state.formData.sysIcp,
+			sysIcpUrl: state.formData.sysIcpUrl,
+		});
+		if (res.data!.type !== 'success') return;
+
+		// 清空 file 变量
+		state.file = undefined;
+		await loadData();
+		ElMessage.success('保存成功');
+	} finally {
+		nextTick(() => {
+			state.isLoading = false;
+		});
+	}
+};
 
 // 加载数据
 const loadData = async () => {
@@ -84,6 +126,7 @@ const loadData = async () => {
 		state.formData = {
 			sysLogoBlob: undefined,
 			sysLogo: result.sysLogo,
+			sysLogoFileName: '',
 			sysTitle: result.sysTitle,
 			sysViceTitle: result.sysViceTitle,
 			sysViceDesc: result.sysViceDesc,
@@ -99,48 +142,7 @@ const loadData = async () => {
 	}
 };
 
-// 通过onChange方法获得文件列表
-const handleUploadChange = (file: any) => {
-	state.file = file;
-	// 改变 sysLogo，显示预览
-	state.formData.sysLogo = URL.createObjectURL(state.file.raw);
-};
-
-// 保存
-const onSave = async () => {
-	// 如果有选择图标，则转换为 base64
-	let sysLogoBase64 = '';
-	if (state.file) {
-		sysLogoBase64 = (await fileToBase64(state.file.raw)) as string;
-	}
-
-	try {
-		state.isLoading = true;
-		const res = await getAPI(SysConfigApi).apiSysConfigSaveSysInfoPost({
-			sysLogoBase64: sysLogoBase64,
-			sysTitle: state.formData.sysTitle,
-			sysViceTitle: state.formData.sysViceTitle,
-			sysViceDesc: state.formData.sysViceDesc,
-			sysWatermark: state.formData.sysWatermark,
-			sysCopyright: state.formData.sysCopyright,
-			sysIcp: state.formData.sysIcp,
-			sysIcpUrl: state.formData.sysIcpUrl,
-		});
-		if (res.data!.type !== 'success') return;
-
-		// 清空 file 变量
-		state.file = undefined;
-		await loadData();
-		ElMessage.success('保存成功');
-
-		// 重新加载
-		window.location.reload();
-	} finally {
-		nextTick(() => {
-			state.isLoading = false;
-		});
-	}
-};
+loadData();
 </script>
 
 <style lang="scss" scoped>
@@ -148,6 +150,7 @@ const onSave = async () => {
 	width: 100px;
 	height: 100px;
 	display: block;
+	object-fit: contain;
 }
 
 :deep(.avatar-uploader) .el-upload {

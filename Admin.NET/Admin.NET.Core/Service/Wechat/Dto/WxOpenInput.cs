@@ -122,19 +122,21 @@ public class AddSubscribeMessageTemplateInput
 /// </summary>
 public class VerifySignatureInput
 {
-
     /// <summary>
     /// 签名
     /// </summary>
     public string signature { get; set; }
+
     /// <summary>
     /// 时间戳
     /// </summary>
     public string timestamp { get; set; }
+
     /// <summary>
     /// 随机数
     /// </summary>
     public string nonce { get; set; }
+
     /// <summary>
     /// 随机字符串
     /// </summary>
