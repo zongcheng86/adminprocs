@@ -34,7 +34,7 @@
 
 <script lang="ts" setup name="editSchedule">
 import { onMounted, reactive, ref } from 'vue';
-import { dayjs, ElMessageBox, ElNotification } from 'element-plus';
+import { dayjs, ElMessageBox, ElMessage, ElNotification } from 'element-plus';
 
 import { getAPI } from '/@/utils/axios-utils';
 import { SysScheduleApi } from '/@/api-services/api';
@@ -93,13 +93,17 @@ const submit = () => {
 
 // 删除
 const remove = () => {
-	console.log(JSON.stringify(state.ruleForm));
-
-	ruleFormRef.value.validate(async (valid: boolean) => {
-		await getAPI(SysScheduleApi).apiSysScheduleDeletePost(state.ruleForm);
-
-		closeDialog();
-	});
+	ElMessageBox.confirm(`确定删除吗?`, '提示', {
+		confirmButtonText: '确定',
+		cancelButtonText: '取消',
+		type: 'warning',
+	})
+		.then(async () => {
+			await getAPI(SysScheduleApi).apiSysScheduleDeletePost(state.ruleForm);
+			closeDialog();
+			ElMessage.success('操作成功');
+		})
+		.catch(() => {});
 };
 
 // 导出对象
