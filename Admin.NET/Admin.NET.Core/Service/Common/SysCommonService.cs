@@ -150,7 +150,7 @@ public class SysCommonService : IDynamicApiController, ITransient
     {
         try
         {
-            IHardwareInfo hardwareInfo = new HardwareInfo();
+            HardwareInfo hardwareInfo = new();
             hardwareInfo.RefreshBIOSList(); // 刷新 BIOS 信息
             hardwareInfo.RefreshMotherboardList(); // 刷新主板信息
             hardwareInfo.RefreshCPUList(false); // 刷新 CPU 信息
