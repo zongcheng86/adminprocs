@@ -23,6 +23,7 @@
 			</el-form>
 			<template #footer>
 				<span class="dialog-footer">
+					<el-button v-if="state.showRemove" @click="remove">删除</el-button>
 					<el-button @click="cancel">取 消</el-button>
 					<el-button type="primary" @click="submit">确 定</el-button>
 				</span>
@@ -47,6 +48,7 @@ const emits = defineEmits(['handleQuery']);
 const ruleFormRef = ref();
 const state = reactive({
 	isShowDialog: false,
+	showRemove: false,
 	ruleForm: {} as any,
 });
 
@@ -54,8 +56,9 @@ const state = reactive({
 onMounted(async () => {});
 
 // 打开弹窗
-const openDialog = (row: any) => {
+const openDialog = (row: any, showRemove: boolean = false) => {
 	ruleFormRef.value?.resetFields();
+	state.showRemove = showRemove;
 
 	state.ruleForm = JSON.parse(JSON.stringify(row));
 	state.ruleForm.scheduleTime = dayjs(state.ruleForm.scheduleTime ?? new Date()).format('YYYY-MM-DD HH:mm:ss');
@@ -84,6 +87,17 @@ const submit = () => {
 		} else {
 			await getAPI(SysScheduleApi).apiSysScheduleAddPost(state.ruleForm);
 		}
+		closeDialog();
+	});
+};
+
+// 删除
+const remove = () => {
+	console.log(JSON.stringify(state.ruleForm));
+
+	ruleFormRef.value.validate(async (valid: boolean) => {
+		await getAPI(SysScheduleApi).apiSysScheduleDeletePost(state.ruleForm);
+
 		closeDialog();
 	});
 };
