@@ -18,7 +18,7 @@
     }
 }
 <template>
-    <div class="@(@Model.LowerClassName)-container" v-loading="options.loading">
+    <div class="@(@Model.LowerClassName)-container">
         <el-card shadow="hover" :body-style="{ padding: '20px 20px 16px 10px', display: 'flex', width: '100%', height: '100%', alignItems: 'start' }">
 			<el-form :model="state.queryParams" ref="queryForm" :show-message="false" :inlineMessage="true" label-width="auto" style="flex: 1 1 0%" @@submit.prevent="handleQuery" >
 				<el-row :gutter="10">
@@ -334,7 +334,9 @@ const handleQueryApi = async (page: VxeGridPropTypes.ProxyAjaxQueryPageParams, s
 
 // 查询操作
 const handleQuery = async (reset = false) => {
+	options.loading = true;
 	await xGrid.value?.commitProxy('query');
+	options.loading = false;
 };
 
 // 重置操作
