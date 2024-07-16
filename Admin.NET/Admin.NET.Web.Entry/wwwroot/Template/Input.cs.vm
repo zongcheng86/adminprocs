@@ -29,7 +29,7 @@ if (@column.ColumnKey != "True"){
     /// <summary>
     /// @(@Model.BusName)分页查询输入参数
     /// </summary>
-    public class @(@Model.ClassName)Input : BasePageInput
+    public class Page@(@Model.ClassName)Input : BasePageInput
     {
         /// <summary>
         /// 关键字查询
