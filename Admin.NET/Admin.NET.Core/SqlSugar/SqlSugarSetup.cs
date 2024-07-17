@@ -172,9 +172,11 @@ public static class SqlSugarSetup
                         entityInfo.SetValue(YitIdHelper.NextId());
                 }
                 // 若创建时间为空则赋值当前时间
-                else if (entityInfo.PropertyName == nameof(EntityBase.CreateTime) && entityInfo.EntityColumnInfo.PropertyInfo.GetValue(entityInfo.EntityValue) == null)
+                else if (entityInfo.PropertyName == nameof(EntityBase.CreateTime))
                 {
-                    entityInfo.SetValue(DateTime.UtcNow);
+                    var createTime = entityInfo.EntityColumnInfo.PropertyInfo.GetValue(entityInfo.EntityValue);
+                    if (createTime.Equals(DateTime.Parse("0001/1/1 0:00:00")))
+                        entityInfo.SetValue(DateTime.UtcNow);
                 }
                 // 若当前用户非空（web线程时）
                 if (App.User != null)
