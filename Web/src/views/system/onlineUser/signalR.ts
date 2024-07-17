@@ -15,6 +15,10 @@ const connection = new SignalR.HubConnectionBuilder()
 
 connection.keepAliveIntervalInMilliseconds = 15 * 1000; // 心跳检测15s
 connection.serverTimeoutInMilliseconds = 30 * 60 * 1000; // 超时时间30m
+// 若30s内没有收到服务器端发过来的信息，则认为服务器端异常
+connection.serverTimeoutInMilliseconds = 30 * 1000;
+// 若15s内没有向服务器发送任何消息，则ping一下服务器端
+connection.keepAliveIntervalInMilliseconds = 15 * 1000;
 
 // 启动连接
 connection.start().then(() => {
@@ -39,5 +43,21 @@ connection.onreconnected(() => {
 });
 
 connection.on('OnlineUserList', () => {});
+
+// 接收消息
+connection.on('ReceiveMessage', (message: any) => {
+	var tmpMsg = `${message.message}<br/>`;
+	tmpMsg += `<p style="color:#808080; font-size:12px">发送人员：${message.sendUserName}<p>`;
+	tmpMsg += `<p style="color:#808080; font-size:12px">发送时间：${message.sendTime}<p>`;
+
+	ElNotification({
+		title: `消息【${message.title}】`,
+		message: tmpMsg,
+		type: 'info',
+		position: 'top-right',
+		dangerouslyUseHTMLString: true,
+		duration: 0,
+	});
+});
 
 export { connection as signalR };
