@@ -111,7 +111,7 @@ const state = reactive({
 	},
 	localPageParam: {
 		pageSize: 50 as number,
-		defaultSort: { field: 'orderNo', order: 'asc', descStr: 'desc' },
+		defaultSort: { field: 'id', order: 'asc', descStr: 'desc' },
 	},
 	visible: false,
 	title: '',
