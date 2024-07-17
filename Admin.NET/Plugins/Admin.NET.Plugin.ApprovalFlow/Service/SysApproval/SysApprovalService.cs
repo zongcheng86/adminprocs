@@ -48,7 +48,7 @@ public class SysApprovalService : ITransient
                     var approvalFlow = new ApprovalFlowRecord
                     {
                         FormName = funcName,
-                        CreateTime = DateTime.UtcNow,
+                        CreateTime = DateTime.Now,
                     };
 
                     // 判断是否需要审批
@@ -59,7 +59,7 @@ public class SysApprovalService : ITransient
                         FlowId = approvalFlow.Id,
                         FormName = funcName,
                         FormType = typeName,
-                        CreateTime = DateTime.UtcNow,
+                        CreateTime = DateTime.Now,
                     };
 
                     // 判断是否需要审批

@@ -55,11 +55,11 @@ public class RoleApiJob : IJob
 
         var originColor = Console.ForegroundColor;
         Console.ForegroundColor = ConsoleColor.Blue;
-        Console.WriteLine($"【{DateTime.UtcNow}】初始化管理员角色接口资源");
+        Console.WriteLine($"【{DateTime.Now}】初始化管理员角色接口资源");
         Console.ForegroundColor = originColor;
 
         // 自定义日志
-        _logger.LogInformation($"【{DateTime.UtcNow}】初始化管理员角色接口资源");
+        _logger.LogInformation($"【{DateTime.Now}】初始化管理员角色接口资源");
 
         await Task.CompletedTask;
     }
