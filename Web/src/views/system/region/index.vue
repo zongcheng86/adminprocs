@@ -119,6 +119,8 @@ const options = useVxeTable<SysRegion>(
 	},
 	// vxeGrid配置参数(此处可覆写任何参数)，参考vxe-table官方文档
 	{
+		stripe: false,
+		checkboxConfig: { range: false },
 		// 代理配置
 		proxyConfig: { autoLoad: true, ajax: { query: ({ page, sort }) => handleQueryApi(page, sort) } },
 		// 排序配置
