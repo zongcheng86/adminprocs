@@ -11,7 +11,7 @@ namespace Admin.NET.Core;
 /// </summary>
 [SugarTable(null, "系统微信退款表")]
 [SysTable]
-[SugarIndex("sys_wechat_refund_order_id", nameof(OrderId), OrderByType.Desc)]
+[SugarIndex("index_{table}_O", nameof(OrderId), OrderByType.Desc)]
 public class SysWechatRefund : EntityBase
 {
     /// <summary>
