@@ -68,7 +68,7 @@ public class SysWechatPayService : IDynamicApiController, ITransient
     [DisplayName("微信支付统一下单获取Id(商户直连)")]
     public async Task<CreatePayTransactionOutput> CreatePayTransaction([FromBody] WechatPayTransactionInput input)
     {
-        string outTradeNumber = DateTimeOffset.Now.ToString("yyyyMMddHHmmssfff") + (new Random()).Next(100, 1000); // 微信需要的订单号(唯一)
+        string outTradeNumber = DateTimeOffset.UtcNow.ToString("yyyyMMddHHmmssfff") + (new Random()).Next(100, 1000); // 微信需要的订单号(唯一)
 
         //检查订单信息是否已存在(使用“商户交易单号+状态”唯一性判断)
         var wechatPay = await _sysWechatPayRep.GetFirstAsync(u => u.OrderId == input.OrderId && u.OrderStatus == input.OrderStatus);
@@ -84,7 +84,7 @@ public class SysWechatPayService : IDynamicApiController, ITransient
             Description = input.Description,
             Attachment = input.Attachment,
             GoodsTag = input.GoodsTag,
-            ExpireTime = DateTimeOffset.Now.AddMinutes(10),
+            ExpireTime = DateTimeOffset.UtcNow.AddMinutes(10),
             NotifyUrl = _payCallBackOptions.WechatPayUrl,
             Amount = new CreatePayTransactionJsapiRequest.Types.Amount() { Total = input.Total },
             Payer = new CreatePayTransactionJsapiRequest.Types.Payer() { OpenId = input.OpenId }
@@ -126,7 +126,7 @@ public class SysWechatPayService : IDynamicApiController, ITransient
     [DisplayName("微信支付统一下单获取Id(服务商模式)")]
     public async Task<CreatePayTransactionOutput> CreatePayPartnerTransaction([FromBody] WechatPayTransactionInput input)
     {
-        string outTradeNumber = DateTimeOffset.Now.ToString("yyyyMMddHHmmssfff") + (new Random()).Next(100, 1000); // 微信需要的订单号(唯一)
+        string outTradeNumber = DateTimeOffset.UtcNow.ToString("yyyyMMddHHmmssfff") + (new Random()).Next(100, 1000); // 微信需要的订单号(唯一)
 
         //检查订单信息是否已存在(使用“商户交易单号+状态”唯一性判断)
         var wechatPay = await _sysWechatPayRep.GetFirstAsync(u => u.OrderId == input.OrderId && u.OrderStatus == input.OrderStatus);
@@ -145,7 +145,7 @@ public class SysWechatPayService : IDynamicApiController, ITransient
             Description = input.Description,
             Attachment = input.Attachment,
             GoodsTag = input.GoodsTag,
-            ExpireTime = DateTimeOffset.Now.AddMinutes(10),
+            ExpireTime = DateTimeOffset.UtcNow.AddMinutes(10),
             NotifyUrl = _payCallBackOptions.WechatPayUrl,
             Amount = new CreatePayPartnerTransactionJsapiRequest.Types.Amount() { Total = input.Total },
             Payer = new CreatePayPartnerTransactionJsapiRequest.Types.Payer() { OpenId = input.OpenId }
@@ -288,7 +288,7 @@ public class SysWechatPayService : IDynamicApiController, ITransient
         var request = new CreateRefundDomesticRefundRequest()
         {
             OutTradeNumber = input.OutTradeNumber,
-            OutRefundNumber = "REFUND_" + DateTimeOffset.Now.ToString("yyyyMMddHHmmssfff"),
+            OutRefundNumber = "REFUND_" + DateTimeOffset.UtcNow.ToString("yyyyMMddHHmmssfff"),
             Amount = new CreateRefundDomesticRefundRequest.Types.Amount()
             {
                 Total = input.Total,

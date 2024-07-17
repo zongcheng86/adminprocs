@@ -200,19 +200,19 @@ export const SysWxOpenApiAxiosParamCreator = function (configuration?: Configura
             }
 
             if (signature !== undefined) {
-                localVarQueryParameter['signature'] = signature;
+                localVarQueryParameter['Signature'] = signature;
             }
 
             if (timestamp !== undefined) {
-                localVarQueryParameter['timestamp'] = timestamp;
+                localVarQueryParameter['Timestamp'] = timestamp;
             }
 
             if (nonce !== undefined) {
-                localVarQueryParameter['nonce'] = nonce;
+                localVarQueryParameter['Nonce'] = nonce;
             }
 
             if (echostr !== undefined) {
-                localVarQueryParameter['echostr'] = echostr;
+                localVarQueryParameter['Echostr'] = echostr;
             }
 
             const query = new URLSearchParams(localVarUrlObj.search);

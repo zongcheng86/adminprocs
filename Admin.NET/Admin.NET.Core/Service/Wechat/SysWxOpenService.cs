@@ -123,13 +123,13 @@ public class SysWxOpenService : IDynamicApiController, ITransient
     [DisplayName("验证签名")]
     public string VerifySignature([FromQuery] VerifySignatureInput input)
     {
-        bool valid = _wechatApiClient.VerifyEventSignatureForEcho(input.timestamp, input.nonce, input.signature);
+        bool valid = _wechatApiClient.VerifyEventSignatureForEcho(input.Timestamp, input.Nonce, input.Signature);
         if (!valid)
         {
             return "fail";
         }
 
-        return input.echostr;
+        return input.Echostr;
     }
 
     /// <summary>

@@ -1,5 +1,5 @@
 <template>
-	<div class="sys-org-container" v-loading="options.loading">
+	<div class="sys-org-container">
 		<el-row :gutter="5" style="width: 100%; height: 100%">
 			<el-col :span="4" :xs="24" style="display: flex; height: 100%">
 				<OrgTree ref="orgTreeRef" @node-click="handleNodeChange" />

@@ -1,5 +1,5 @@
 <template>
-	<div class="sys-region-container" v-loading="options.loading">
+	<div class="sys-region-container">
 		<el-row :gutter="5" style="width: 100%; height: 100%">
 			<el-col :span="6" :xs="24" style="display: flex; height: 100%">
 				<RegionTree ref="regionTreeRef" @node-click="handleNodeChange" />
@@ -119,6 +119,8 @@ const options = useVxeTable<SysRegion>(
 	},
 	// vxeGrid配置参数(此处可覆写任何参数)，参考vxe-table官方文档
 	{
+		stripe: false,
+		checkboxConfig: { range: false },
 		// 代理配置
 		proxyConfig: { autoLoad: true, ajax: { query: ({ page, sort }) => handleQueryApi(page, sort) } },
 		// 排序配置
@@ -150,7 +152,9 @@ const handleQueryApi = async (page: VxeGridPropTypes.ProxyAjaxQueryPageParams, s
 
 // 查询操作
 const handleQuery = async () => {
+	options.loading = true;
 	await xGrid.value?.commitProxy('query');
+	options.loading = false;
 };
 
 // 重置操作
