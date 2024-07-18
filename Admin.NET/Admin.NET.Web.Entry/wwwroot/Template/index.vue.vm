@@ -53,7 +53,7 @@
 					<el-col :xs="24" :sm="12" :md="8" :lg="6" :xl="6" class="mb5" v-if="state.showAdvanceQueryUI">
 						<el-form-item label="@column.ColumnComment" prop="@(@column.LowerPropertyName)">
 							<el-select v-model="state.queryParams.@(@column.LowerPropertyName)" filterable placeholder="请选择@(@column.ColumnComment)" clearable @@keyup.enter.native="handleQuery" >
-								<el-option v-for="(item,index) in dl('@(@column.DictTypeCode)')" :key="index" :value="item.code" :label="`${item.name} [${item.code}] ${item.value}`" />
+								<el-option v-for="(item,index) in dl('@(@column.DictTypeCode)')" :key="index" :value="item.value" :label="`${item.name} [${item.code}] ${item.value}`" />
 							</el-select>
 						</el-form-item>
 					</el-col>
@@ -194,7 +194,7 @@ import { Local } from '/@@/utils/storage';
 @:import { codeToName, getConstType } from "/@@/utils/constHelper";
 } 
 @if(@Model.TableField.Any(x=>x.EffectType == "Select") || @Model.TableField.Any(x=>x.EffectType == "EnumSelector")){
-@:import { getDictDataItem as di, getDictDataList as dl } from '/@@/utils/dict-utils';
+@:import { getDictLabelByVal as di, getDictDataList as dl } from '/@@/utils/dict-utils';
 }
 @if(@Model.TableField.Any(x=>x.EffectType == "EnumSelector")){
 @:import { getDictLabelByVal as dv } from '/@@/utils/dict-utils';
@@ -313,7 +313,7 @@ const options = useVxeTable<@(@Model.ClassName)>(
 		// 工具栏配置
 		toolbarConfig: { export: false },
 		// 行设置
-		rowConfig: { height: 80 },
+		// rowConfig: { height: 80 },
 	}
 );
 
