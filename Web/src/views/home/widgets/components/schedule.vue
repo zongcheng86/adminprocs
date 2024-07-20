@@ -23,15 +23,18 @@
 			</el-calendar>
 		</div>
 		<div class="schedule-list">
-			<div class="item" v-for="(item, index) in state.TodayScheduleData" :key="index" @click="openEditSchedule(item)">
-				<el-icon style="display: inline; vertical-align: middle"> <ele-Calendar /> </el-icon>
-				<span class="content" style="padding-left: 10px">
-					<span>
-						{{ item.scheduleTime }}
-					</span>
-					<span style="padding-left: 15px; font-weight: 600; color: var(--el-color-primary)">
+			<div class="item" v-for="(item, index) in state.TodayScheduleData" :key="index">
+				<el-icon v-if="item.status == 1" class="icon" @click="changeStatus(item)"> <ele-CircleCheck /> </el-icon>
+				<el-icon v-else class="icon" @click="changeStatus(item)"> <ele-Edit /> </el-icon>
+
+				<span class="content" style="padding-left: 10px" @click="openEditSchedule(item)">
+					<span> {{ item.startTime }} - {{ item.endTime }} </span>
+					<span :class="item.status == 1 ? 'finish' : 'no'" style="padding-left: 15px; font-weight: 600; color: var(--el-color-primary)">
 						{{ item.content }}
 					</span>
+				</span>
+				<span style="float: right">
+					<el-icon class="icon" @click="delItem(item)"> <ele-CircleClose /> </el-icon>
 				</span>
 			</div>
 		</div>
@@ -50,7 +53,7 @@ export default {
 
 <script setup lang="ts">
 import { reactive, onMounted, ref } from 'vue';
-import { dayjs } from 'element-plus';
+import { dayjs, ElMessage, ElMessageBox } from 'element-plus';
 import calendar from '/@/utils/calendar.js';
 
 import EditSchedule from '/@/views/home/widgets/components/scheduleEdit.vue';
@@ -78,6 +81,7 @@ onMounted(async () => {
 
 // 查询操作
 const handleQuery = async () => {
+	// debugger;
 	state.queryParams.startTime = GetMonthFirstDay(state.calendarValue);
 	state.queryParams.endTime = GetMonthLastDay(state.calendarValue);
 
@@ -89,6 +93,35 @@ const handleQuery = async () => {
 			return FormatDate(item.scheduleTime) == FormatDate(state.calendarValue);
 		});
 	}
+};
+
+// 删除
+const delItem = (row: any) => {
+	console.log(row);
+	ElMessageBox.confirm(`确定删日程：${row.startTime}-${row.endTime}【${row.content}】?`, '提示', {
+		confirmButtonText: '确定',
+		cancelButtonText: '取消',
+		type: 'warning',
+	})
+		.then(async () => {
+			await getAPI(SysScheduleApi).apiSysScheduleDeletePost(row);
+			await handleQuery();
+			ElMessage.success('删除成功');
+		})
+		.catch(() => {});
+};
+
+// 修改状态
+const changeStatus = async (row: any) => {
+	await getAPI(SysScheduleApi)
+		.apiSysScheduleSetStatusPost({ id: row.id, status: row.status == 1 ? 0 : 1 })
+		.then(() => {
+			row.status = row.status == 1 ? 0 : 1;
+			ElMessage.success('日程状态设置成功');
+		})
+		.catch(() => {
+			ElMessage.success('日程状态设置异常');
+		});
 };
 
 // 农历转换
@@ -110,31 +143,36 @@ const handleQueryByDate = async (date: any) => {
 
 // 打开新增页面
 const openAddSchedule = () => {
+	var timerange = GetRecentTime();
+
 	state.editTitle = '添加日程';
-	editScheduleRef.value?.openDialog({ id: undefined, status: 1, orderNo: 100 });
+	editScheduleRef.value?.openDialog({ id: undefined, status: 0, orderNo: 100, startTime: timerange.startTime, endTime: timerange.endTime });
 };
 
 // 打开编辑页面
 const openEditSchedule = async (row: any) => {
+	if (row.status == 1) return;
 	state.editTitle = '编辑日程';
 	editScheduleRef.value?.openDialog(row, true);
 };
 
 // 点击日历中的日期
-async function handleClickDate(data: any) {
+const handleClickDate = async (data: any) => {
 	await handleQueryByDate(data.day);
-}
+};
 
-function GetMonthFirstDay(date: any) {
+// 获取当月第一天
+const GetMonthFirstDay = (date: any) => {
 	var newDate = new Date(date);
 	newDate.setDate(1);
 	newDate.setHours(0);
 	newDate.setMinutes(0);
 	newDate.setSeconds(0);
 	return newDate;
-}
+};
 
-function GetMonthLastDay(date: any) {
+// 获取当月最后一天
+const GetMonthLastDay = (date: any) => {
 	var newDate = new Date(date);
 	newDate.setMonth(newDate.getMonth() + 1);
 	newDate.setDate(0);
@@ -142,29 +180,83 @@ function GetMonthLastDay(date: any) {
 	newDate.setMinutes(0);
 	newDate.setSeconds(0);
 	return newDate;
-}
+};
 
 // 去掉时分秒的日期
-function FormatDateDelHMS(date: any) {
+const FormatDateDelHMS = (date: any) => {
 	var newDate = new Date(date);
 	newDate.setHours(0);
 	newDate.setMinutes(0);
 	newDate.setSeconds(0);
 	return newDate;
-}
+};
 
-function FormatDateEndHMS(date: any) {
+const FormatDateEndHMS = (date: any) => {
 	var newDate = new Date(date);
 	newDate.setHours(23);
 	newDate.setMinutes(59);
 	newDate.setSeconds(59);
 	return newDate;
-}
+};
 
 // 格式化日期
-function FormatDate(date: any) {
+const FormatDate = (date: any) => {
 	return dayjs(date).format('YYYY-MM-DD');
-}
+};
+
+// 获取最近的初始时间  EndTime默认为StartTime + 1(hour)
+const GetRecentTime = () => {
+	var date = new Date();
+	// 计算最近的开始时间
+	var currentHour = date.getHours();
+	var currentMin = date.getMinutes();
+
+	var starHour = dayjs(date).format('HH');
+	var endHour = dayjs(date).format('HH');
+	var starMin = '00';
+	var endMin = '00';
+	// 如果当前时间已经23 那么starHour和endHour都是23
+	if (currentHour == 23) {
+		starHour = '23';
+		endHour = '23';
+		starMin = '00';
+		endMin = '45';
+	} else {
+		// 判断分钟数属于那个层级
+		if (currentMin < 15) {
+			starMin = '15';
+			endMin = '15';
+			// 计算结束时间
+			date.setHours(date.getHours() + 1);
+			endHour = dayjs(date).format('HH');
+		} else if (currentMin >= 15 && currentMin < 30) {
+			starMin = '30';
+			endMin = '30';
+
+			// 计算结束时间
+			date.setHours(date.getHours() + 1);
+			endHour = dayjs(date).format('HH');
+		} else if (currentMin >= 30 && currentMin < 45) {
+			starMin = '45';
+			endMin = '45';
+			// 计算结束时间
+			date.setHours(date.getHours() + 1);
+			endHour = dayjs(date).format('HH');
+		} else if (currentMin >= 45) {
+			// 分钟 : 00
+			starMin = '00';
+			endMin = '00';
+
+			// 开始时间+1
+			date.setHours(date.getHours() + 1);
+			starHour = dayjs(date).format('HH');
+			// 计算结束时间
+			date.setHours(date.getHours() + 1);
+			endHour = dayjs(date).format('HH');
+		}
+	}
+	return { startTime: starHour + ':' + starMin, endTime: endHour + ':' + endMin };
+};
 </script>
 
 <style lang="scss" scoped>
@@ -240,6 +332,14 @@ function FormatDate(date: any) {
 		.content {
 			color: #666;
 			font-size: 14px;
+		}
+		.icon {
+			display: inline;
+			vertical-align: middle;
+			color: var(--el-color-primary);
+		}
+		.finish {
+			text-decoration: line-through 2px var(--el-color-danger) !important;
 		}
 	}
 }
