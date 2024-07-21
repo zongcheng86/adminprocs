@@ -1,5 +1,5 @@
 <template>
-	<div class="sys-user-container" v-loading="options.loading">
+	<div class="sys-user-container">
 		<el-row :gutter="5" style="width: 100%; height: 100%">
 			<el-col :span="4" :xs="24" style="display: flex; height: 100%">
 				<OrgTree ref="treeRef" @node-click="handleNodeChange" />
@@ -54,7 +54,8 @@
 						<template #row_sex="{ row }">
 							<el-tag v-if="row.sex === 1" type="success">男</el-tag>
 							<el-tag v-else-if="row.sex === 2" type="danger">女</el-tag>
-							<el-tag v-else type="info">其他</el-tag>
+							<el-tag v-else-if="row.sex === 0" type="info">未知的性别</el-tag>
+							<el-tag v-else-if="row.sex === 9" type="info">未说明的性别</el-tag>
 						</template>
 						<template #row_accountType="{ row }">
 							<el-tag v-if="row.accountType === 888">系统管理员</el-tag>
@@ -183,7 +184,9 @@ const handleQueryApi = async (page: VxeGridPropTypes.ProxyAjaxQueryPageParams, s
 
 // 查询操作
 const handleQuery = async () => {
+	options.loading = true;
 	await xGrid.value?.commitProxy('query');
+	options.loading = false;
 };
 
 // 重置操作

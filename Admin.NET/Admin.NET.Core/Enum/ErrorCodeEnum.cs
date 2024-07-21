@@ -212,6 +212,18 @@ public enum ErrorCodeEnum
     D1029,
 
     /// <summary>
+    /// 开放接口绑定账号禁止删除
+    /// </summary>
+    [ErrorCodeItemMetadata("开放接口绑定账号禁止删除")]
+    D1030,
+
+    /// <summary>
+    /// 开放接口绑定租户禁止删除
+    /// </summary>
+    [ErrorCodeItemMetadata("开放接口绑定租户禁止删除")]
+    D1031,
+
+    /// <summary>
     /// 父机构不存在
     /// </summary>
     [ErrorCodeItemMetadata("父机构不存在")]
@@ -678,6 +690,24 @@ public enum ErrorCodeEnum
     /// </summary>
     [ErrorCodeItemMetadata("已有相同编码或名称")]
     R2002,
+
+    /// <summary>
+    /// 行政区代码只能为6、9或12位
+    /// </summary>
+    [ErrorCodeItemMetadata("行政区代码只能为6、9或12位")]
+    R2003,
+
+    /// <summary>
+    /// 父节点不能为自己的子节点
+    /// </summary>
+    [ErrorCodeItemMetadata("父节点不能为自己的子节点")]
+    R2004,
+
+    /// <summary>
+    /// 同步国家统计局数据异常,请稍后重试
+    /// </summary>
+    [ErrorCodeItemMetadata("同步国家统计局数据异常,请稍后重试")]
+    R2005,
 
     /// <summary>
     /// 默认租户状态禁止修改

@@ -179,7 +179,9 @@ const handleQueryApi = async (page: VxeGridPropTypes.ProxyAjaxQueryPageParams, s
 
 // 查询操作
 const handleQuery = async () => {
+	options.loading = true;
 	await xGrid.value?.commitProxy('query');
+	options.loading = false;
 };
 
 // 重置操作

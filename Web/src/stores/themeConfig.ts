@@ -102,7 +102,7 @@ export const useThemeConfig = defineStore('themeConfig', {
 			// 是否开启水印
 			isWatermark: true,
 			// 水印文案
-			watermarkText: 'Admin.NET.Pro',
+			watermarkText: 'Admin.NET',
 
 			/**
 			 * 其它设置
@@ -149,7 +149,7 @@ export const useThemeConfig = defineStore('themeConfig', {
 			// 系统 logo 地址
 			logoUrl: '',
 			// Icp备案号
-			icp: '京ICP备12345678号',
+			icp: '省ICP备12345678号',
 			// Icp地址
 			icpUrl: 'https://beian.miit.gov.cn',
 		},

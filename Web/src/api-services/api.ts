@@ -45,6 +45,7 @@ export * from './apis/sys-print-api';
 export * from './apis/sys-proc-api';
 export * from './apis/sys-region-api';
 export * from './apis/sys-role-api';
+export * from './apis/sys-schedule-api';
 export * from './apis/sys-server-api';
 export * from './apis/sys-sms-api';
 export * from './apis/sys-tenant-api';

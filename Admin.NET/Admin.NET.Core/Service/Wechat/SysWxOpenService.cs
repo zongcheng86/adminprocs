@@ -115,6 +115,24 @@ public class SysWxOpenService : IDynamicApiController, ITransient
     }
 
     /// <summary>
+    /// 验证签名 🔖
+    /// </summary>
+    [AllowAnonymous]
+    [NonUnify]
+    [ApiDescriptionSettings(Name = "VerifySignature"), HttpGet]
+    [DisplayName("验证签名")]
+    public string VerifySignature([FromQuery] VerifySignatureInput input)
+    {
+        bool valid = _wechatApiClient.VerifyEventSignatureForEcho(input.Timestamp, input.Nonce, input.Signature);
+        if (!valid)
+        {
+            return "fail";
+        }
+
+        return input.Echostr;
+    }
+
+    /// <summary>
     /// 获取订阅消息模板列表 🔖
     /// </summary>
     [DisplayName("获取订阅消息模板列表")]

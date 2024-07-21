@@ -12,6 +12,8 @@
  * Do not edit the class manually.
  */
 
+import { Filter } from './filter';
+import { Search } from './search';
  /**
  * 代码生成参数类
  *
@@ -19,6 +21,26 @@
  * @interface PageCodeGenInput
  */
 export interface PageCodeGenInput {
+
+    /**
+     * @type {Search}
+     * @memberof PageCodeGenInput
+     */
+    search?: Search;
+
+    /**
+     * 模糊查询关键字
+     *
+     * @type {string}
+     * @memberof PageCodeGenInput
+     */
+    keyword?: string | null;
+
+    /**
+     * @type {Filter}
+     * @memberof PageCodeGenInput
+     */
+    filter?: Filter;
 
     /**
      * 当前页码

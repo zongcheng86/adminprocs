@@ -116,3 +116,29 @@ public class AddSubscribeMessageTemplateInput
     [Required(ErrorMessage = "服务场景描述不能为空")]
     public string SceneDescription { get; set; }
 }
+
+/// <summary>
+/// 验证签名
+/// </summary>
+public class VerifySignatureInput
+{
+    /// <summary>
+    /// 签名
+    /// </summary>
+    public string Signature { get; set; }
+
+    /// <summary>
+    /// 时间戳
+    /// </summary>
+    public string Timestamp { get; set; }
+
+    /// <summary>
+    /// 随机数
+    /// </summary>
+    public string Nonce { get; set; }
+
+    /// <summary>
+    /// 随机字符串
+    /// </summary>
+    public string Echostr { get; set; }
+}

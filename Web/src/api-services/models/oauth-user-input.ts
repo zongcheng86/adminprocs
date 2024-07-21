@@ -12,6 +12,8 @@
  * Do not edit the class manually.
  */
 
+import { Filter } from './filter';
+import { Search } from './search';
  /**
  * 
  *
@@ -19,6 +21,26 @@
  * @interface OAuthUserInput
  */
 export interface OAuthUserInput {
+
+    /**
+     * @type {Search}
+     * @memberof OAuthUserInput
+     */
+    search?: Search;
+
+    /**
+     * 模糊查询关键字
+     *
+     * @type {string}
+     * @memberof OAuthUserInput
+     */
+    keyword?: string | null;
+
+    /**
+     * @type {Filter}
+     * @memberof OAuthUserInput
+     */
+    filter?: Filter;
 
     /**
      * 当前页码

@@ -4,6 +4,7 @@
 //
 // 不得利用本项目从事危害国家安全、扰乱社会秩序、侵犯他人合法权益等法律法规禁止的活动！任何基于本项目二次开发而产生的一切法律纠纷和责任，我们不承担任何责任！
 
+using Hardware.Info;
 using Microsoft.AspNetCore.Mvc.ApiExplorer;
 using Microsoft.AspNetCore.Mvc.Controllers;
 using Org.BouncyCastle.Crypto.Parameters;
@@ -120,5 +121,51 @@ public class SysCommonService : IDynamicApiController, ITransient
             apiList.Add(apiOuput);
         }
         return apiList;
+    }
+
+    /// <summary>
+    /// 下载标记错误的临时 Excel（全局） 🔖
+    /// </summary>
+    /// <returns></returns>
+    [DisplayName("下载标记错误的临时 Excel")]
+    public async Task<IActionResult> DownloadErrorExcelTemp([FromQuery] string fileName = null)
+    {
+        var userId = App.User?.FindFirst(ClaimConst.UserId)?.Value;
+        var resultStream = App.GetRequiredService<SysCacheService>().Get<MemoryStream>(CacheConst.KeyExcelTemp + userId);
+
+        if (resultStream == null)
+            throw Oops.Oh("错误标记文件已过期。");
+
+        return await Task.FromResult(new FileStreamResult(resultStream, "application/octet-stream")
+        {
+            FileDownloadName = $"{(string.IsNullOrEmpty(fileName) ? "错误标记＿" + DateTime.Now.ToString("yyyyMMddhhmmss") : fileName)}.xlsx"
+        });
+    }
+
+    /// <summary>
+    /// 获取机器序列号 🔖
+    /// </summary>
+    /// <returns></returns>
+    public string GetMachineSerialKey()
+    {
+        try
+        {
+            HardwareInfo hardwareInfo = new();
+            hardwareInfo.RefreshBIOSList(); // 刷新 BIOS 信息
+            hardwareInfo.RefreshMotherboardList(); // 刷新主板信息
+            hardwareInfo.RefreshCPUList(false); // 刷新 CPU 信息
+
+            var biosSerialNumber = hardwareInfo.BiosList.MinBy(u => u.SerialNumber)?.SerialNumber;
+            var mbSerialNumber = hardwareInfo.MotherboardList.MinBy(u => u.SerialNumber)?.SerialNumber;
+            var cpuProcessorId = hardwareInfo.CpuList.MinBy(u => u.ProcessorId)?.ProcessorId;
+            // 根据 BIOS、主板和 CPU 信息生成 MD5 摘要
+            var md5Data = MD5Encryption.Encrypt($"{biosSerialNumber}_{mbSerialNumber}_{cpuProcessorId}", true);
+            var serialKey = $"{md5Data[..8]}-{md5Data[8..16]}-{md5Data[16..24]}-{md5Data[24..]}";
+            return serialKey;
+        }
+        catch (Exception ex)
+        {
+            throw Oops.Oh($"获取机器码失败：{ex.Message}");
+        }
     }
 }

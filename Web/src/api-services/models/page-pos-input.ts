@@ -12,6 +12,8 @@
  * Do not edit the class manually.
  */
 
+import { Filter } from './filter';
+import { Search } from './search';
  /**
  * 
  *
@@ -19,6 +21,26 @@
  * @interface PagePosInput
  */
 export interface PagePosInput {
+
+    /**
+     * @type {Search}
+     * @memberof PagePosInput
+     */
+    search?: Search;
+
+    /**
+     * 模糊查询关键字
+     *
+     * @type {string}
+     * @memberof PagePosInput
+     */
+    keyword?: string | null;
+
+    /**
+     * @type {Filter}
+     * @memberof PagePosInput
+     */
+    filter?: Filter;
 
     /**
      * 当前页码

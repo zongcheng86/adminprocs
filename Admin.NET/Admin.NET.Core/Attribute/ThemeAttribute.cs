@@ -20,26 +20,3 @@ public class ThemeAttribute : Attribute
         this.Theme = theme;
     }
 }
-
-public static class ThemeExtend
-{
-    /// <summary>
-    /// 扩展方法
-    /// </summary>
-    /// <param name="enumValue"></param>
-    /// <returns></returns>
-    public static string GetTheme(this Enum enumValue)
-    {
-        Type type = enumValue.GetType();
-        FieldInfo field = type.GetField(enumValue.ToString());
-        if (field.IsDefined(typeof(ThemeAttribute), true))
-        {
-            var themeAttribute = (ThemeAttribute)field.GetCustomAttribute(typeof(ThemeAttribute));
-            return themeAttribute.Theme;
-        }
-        else
-        {
-            return string.Empty;
-        }
-    }
-}
