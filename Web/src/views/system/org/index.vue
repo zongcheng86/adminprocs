@@ -44,7 +44,7 @@
 				<el-card class="full-table" shadow="hover" style="margin-top: 5px; flex: 1">
 					<vxe-grid ref="xGrid" class="xGrid-style" v-bind="options" v-on="gridEvents">
 						<template #toolbar_buttons>
-							<el-button type="primary" icon="ele-Plus" @click="handleAdd" v-auth="'sysOrg:add'"> 新增 </el-button>
+							<el-button type="primary" icon="ele-Plus" @click="handleAdd" v-auth="'sysOrg/add'"> 新增 </el-button>
 							<el-button-group style="padding-left: 12px">
 								<el-button type="primary" icon="ele-Expand" @click="handleExpand"> 全部展开 </el-button>
 								<el-button type="primary" icon="ele-Fold" @click="handleFold"> 全部折叠 </el-button>
@@ -63,10 +63,10 @@
 						</template>
 						<template #row_buttons="{ row }">
 							<el-tooltip content="编辑" placement="top">
-								<el-button icon="ele-Edit" size="small" text type="primary" @click="handleEdit(row)" v-auth="'sysOrg:update'"></el-button>
+								<el-button icon="ele-Edit" size="small" text type="primary" @click="handleEdit(row)" v-auth="'sysOrg/update'"></el-button>
 							</el-tooltip>
 							<el-tooltip content="删除" placement="top">
-								<el-button icon="ele-Delete" size="small" text type="danger" @click="handleDelete(row)" v-auth="'sysOrg:delete'"></el-button>
+								<el-button icon="ele-Delete" size="small" text type="danger" @click="handleDelete(row)" v-auth="'sysOrg/delete'"></el-button>
 							</el-tooltip>
 						</template>
 					</vxe-grid>
@@ -81,7 +81,6 @@
 <script lang="ts" setup name="sysOrg">
 import { onMounted, reactive, ref, nextTick } from 'vue';
 import { ElMessageBox, ElMessage } from 'element-plus';
-import { auth } from '/@/utils/authFunction';
 import { VxeGridInstance, VxeGridListeners } from 'vxe-table';
 import { useVxeTable } from '/@/hooks/useVxeTableOptionsHook';
 

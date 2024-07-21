@@ -47,7 +47,7 @@
 							<el-button icon="ele-Position" text type="primary" @click="openSendMessage(row)"> </el-button>
 						</el-tooltip>
 						<el-tooltip content="强制下线" placement="top">
-							<el-button icon="ele-CircleCloseFilled" text type="danger" v-auth="'sysOnlineUser:forceOffline'" @click="forceOffline(row)"> </el-button>
+							<el-button icon="ele-CircleCloseFilled" text type="danger" v-auth="'sysOnlineUser/forceOffline'" @click="forceOffline(row)"> </el-button>
 						</el-tooltip>
 					</template>
 				</vxe-grid>

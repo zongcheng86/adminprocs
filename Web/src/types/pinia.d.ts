@@ -4,7 +4,7 @@
 
 // 用户信息
 declare interface UserInfos<T = any> {
-	authBtnList: string[];
+	authApiList: string[];
 	photo: string;
 	roles: string[];
 	time: number;

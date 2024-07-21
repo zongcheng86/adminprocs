@@ -1,5 +1,5 @@
 <template>
-	<slot v-if="getUserAuthBtnList" />
+	<slot v-if="getUserAuthApiList" />
 </template>
 
 <script setup lang="ts" name="authAll">
@@ -21,7 +21,7 @@ const stores = useUserInfo();
 const { userInfos } = storeToRefs(stores);
 
 // 获取 pinia 中的用户权限
-const getUserAuthBtnList = computed(() => {
-	return judgementSameArr(props.value, userInfos.value.authBtnList);
+const getUserAuthApiList = computed(() => {
+	return judgementSameArr(props.value, userInfos.value.authApiList);
 });
 </script>

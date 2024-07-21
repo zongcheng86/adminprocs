@@ -87,9 +87,9 @@ public class LoginUserOutput
     public string PosName { get; set; }
 
     /// <summary>
-    /// 按钮权限集合
+    /// 接口权限集合
     /// </summary>
-    public List<string> Buttons { get; set; }
+    public List<string> Apis { get; set; }
 
     /// <summary>
     /// 角色集合

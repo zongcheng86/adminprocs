@@ -38,6 +38,7 @@
 					:filter-node-method="filterNode"
 					@node-click="nodeClick"
 					:show-checkbox="state.isShowCheckbox"
+					:default-expanded-keys="state.orgData[0] && [state.orgData[0].id]"
 					:default-checked-keys="state.ownOrgData"
 					highlight-current
 					:check-strictly="!state.strictly"
