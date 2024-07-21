@@ -284,7 +284,7 @@ public static class SqlSugarSetup
         // 初始化/创建数据库
         if (config.DbSettings.EnableInitDb)
         {
-            Log.Information($"初始化 {config.DbType} 数据库 {config.ConfigId} {config.ConnectionString}");
+            Log.Information($"初始化数据库 {config.DbType} - {config.ConfigId} - {config.ConnectionString}");
             if (config.DbType != SqlSugar.DbType.Oracle)
                 dbProvider.DbMaintenance.CreateDatabase();
         }
@@ -292,7 +292,7 @@ public static class SqlSugarSetup
         // 初始化表结构
         if (config.TableSettings.EnableInitTable)
         {
-            Log.Information($"初始化 {config.DbType} 表结构 {config.ConfigId}");
+            Log.Information($"初始化表结构 {config.DbType} - {config.ConfigId}");
             var entityTypes = App.EffectiveTypes.Where(u => !u.IsInterface && !u.IsAbstract && u.IsClass && u.IsDefined(typeof(SugarTable), false))
                 .Where(u => !u.GetCustomAttributes<IgnoreTableAttribute>().Any())
                 .WhereIF(config.TableSettings.EnableIncreTable, u => u.IsDefined(typeof(IncreTableAttribute), false)).ToList();
@@ -303,11 +303,11 @@ public static class SqlSugarSetup
                 entityTypes = entityTypes.Where(u => u.GetCustomAttributes<LogTableAttribute>().Any()).ToList();
             else
                 entityTypes = entityTypes.Where(u => u.GetCustomAttribute<TenantAttribute>()?.configId.ToString() == config.ConfigId.ToString()).ToList(); // 自定义的库
-            
-            int count = 0, sum = entityTypes.Count();
+
+            int count = 0, sum = entityTypes.Count;
             foreach (var entityType in entityTypes)
             {
-                Console.WriteLine($"创建表({config.ConfigId} - {++count}/{sum})：{entityType}");
+                Console.WriteLine($"创建表 {entityType} ({config.ConfigId} - {++count}/{sum})");
                 if (entityType.GetCustomAttribute<SplitTableAttribute>() == null)
                     dbProvider.CodeFirst.InitTables(entityType);
                 else
@@ -318,12 +318,12 @@ public static class SqlSugarSetup
         // 初始化种子数据
         if (config.SeedSettings.EnableInitSeed)
         {
-            Log.Information($"初始化 {config.DbType} 种子数据 {config.ConfigId}");
+            Log.Information($"初始化种子数据 {config.DbType} - {config.ConfigId}");
             var seedDataTypes = App.EffectiveTypes.Where(u => !u.IsInterface && !u.IsAbstract && u.IsClass && u.GetInterfaces().Any(i => i.HasImplementedRawGeneric(typeof(ISqlSugarEntitySeedData<>))))
                 .WhereIF(config.SeedSettings.EnableIncreSeed, u => u.IsDefined(typeof(IncreSeedAttribute), false))
                 .OrderBy(u => u.GetCustomAttributes(typeof(SeedDataAttribute), false).Length > 0 ? ((SeedDataAttribute)u.GetCustomAttributes(typeof(SeedDataAttribute), false)[0]).Order : 0).ToList();
-            
-            int count = 0, sum = seedDataTypes.Count();
+
+            int count = 0, sum = seedDataTypes.Count;
             foreach (var seedType in seedDataTypes)
             {
                 var entityType = seedType.GetInterfaces().First().GetGenericArguments().First();
@@ -349,7 +349,7 @@ public static class SqlSugarSetup
                 if (seedData == null) continue;
 
                 var entityInfo = dbProvider.EntityMaintenance.GetEntityInfo(entityType);
-                Console.WriteLine($"添加数据({config.ConfigId} - {++count}/{sum})：{entityInfo.DbTableName}");
+                Console.WriteLine($"添加数据 {entityInfo.DbTableName} ({config.ConfigId} - {++count}/{sum})");
 
                 if (entityType.GetCustomAttribute<SplitTableAttribute>(true) != null)
                 {
