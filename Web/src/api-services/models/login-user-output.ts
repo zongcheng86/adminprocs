@@ -140,12 +140,12 @@ export interface LoginUserOutput {
     posName?: string | null;
 
     /**
-     * 按钮权限集合
+     * 接口权限集合
      *
      * @type {Array<string>}
      * @memberof LoginUserOutput
      */
-    buttons?: Array<string> | null;
+    apis?: Array<string> | null;
 
     /**
      * 角色集合

@@ -142,6 +142,7 @@ public class SysFileService : IDynamicApiController, ITransient
     /// </summary>
     /// <param name="Id"></param>
     /// <returns></returns>
+    [DisplayName("文件预览")]
     [AllowAnonymous]
     public async Task<IActionResult> GetPreview([FromRoute] long Id)
     {
@@ -499,6 +500,7 @@ public class SysFileService : IDynamicApiController, ITransient
     /// <param name="input"></param>
     /// <returns></returns>
     /// <exception cref="ArgumentNullException"></exception>
+    [DisplayName("根据关联查询附件")]
     public async Task<List<FileOutput>> GetRelationFiles([FromQuery] RelationQueryInput input)
     {
         return await _sysFileRep.AsQueryable()

@@ -12,11 +12,6 @@ namespace Admin.NET.Core;
 public class CacheConst
 {
     /// <summary>
-    /// 用户权限缓存（按钮集合）
-    /// </summary>
-    public const string KeyUserButton = "sys_user_button:";
-
-    /// <summary>
     /// 用户接口缓存（接口集合）
     /// </summary>
     public const string KeyUserApi = "sys_user_api:";
