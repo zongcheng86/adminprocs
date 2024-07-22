@@ -38,10 +38,10 @@ public class SysWechatPayService : IDynamicApiController, ITransient
     /// <returns></returns>
     private WechatTenpayClient CreateTenpayClient()
     {
-        var cerFilePath = _wechatPayOptions.MerchantCertificatePrivateKey;
+        var cerFilePath = App.WebHostEnvironment.ContentRootPath + _wechatPayOptions.MerchantCertificatePrivateKey;
 
         if (!File.Exists(cerFilePath))
-            throw Oops.Oh<Exception>("商户证书文件不存在:" + cerFilePath);
+            Log.Warning("商户证书文件不存在:" + cerFilePath);
 
         var tenpayClientOptions = new WechatTenpayClientOptions()
         {
