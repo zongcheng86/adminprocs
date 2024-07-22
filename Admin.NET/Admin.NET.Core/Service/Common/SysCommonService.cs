@@ -86,7 +86,7 @@ public class SysCommonService : IDynamicApiController, ITransient
             foreach (ApiDescription action in actions)
             {
                 // 路由
-                var route = action.RelativePath.Contains('{') ? action.RelativePath[..action.RelativePath.IndexOf('{')] : action.RelativePath; // 去掉路由参数
+                var route = action.RelativePath.Contains('{') ? action.RelativePath[..(action.RelativePath.IndexOf('{') - 1)] : action.RelativePath; // 去掉路由参数
                 route = route[(route.IndexOf('/') + 1)..]; // 去掉路由前缀
 
                 // 接口分组/控制器信息

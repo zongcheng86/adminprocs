@@ -21,6 +21,7 @@ public class SysRoleService : IDynamicApiController, ITransient
     private readonly SysOrgService _sysOrgService;
     private readonly SysUserRoleService _sysUserRoleService;
     private readonly SysCacheService _sysCacheService;
+    private readonly SysCommonService _sysCommonService;
 
     public SysRoleService(UserManager userManager,
         SqlSugarRepository<SysRole> sysRoleRep,
@@ -30,7 +31,8 @@ public class SysRoleService : IDynamicApiController, ITransient
         SysBaseApiService sysBaseApiService,
         SysOrgService sysOrgService,
         SysUserRoleService sysUserRoleService,
-        SysCacheService sysCacheService)
+        SysCacheService sysCacheService,
+        SysCommonService sysCommonService)
     {
         _userManager = userManager;
         _sysRoleRep = sysRoleRep;
@@ -41,6 +43,7 @@ public class SysRoleService : IDynamicApiController, ITransient
         _sysOrgService = sysOrgService;
         _sysUserRoleService = sysUserRoleService;
         _sysCacheService = sysCacheService;
+        _sysCommonService = sysCommonService;
     }
 
     /// <summary>
@@ -181,13 +184,6 @@ public class SysRoleService : IDynamicApiController, ITransient
     [DisplayName("授权角色菜单")]
     public async Task GrantMenu(RoleMenuInput input)
     {
-        // 删除与该角色相关的用户菜单缓存
-        var userIdList = await _sysUserRoleService.GetUserIdList(input.Id);
-        foreach (var userId in userIdList)
-        {
-            _sysCacheService.Remove(CacheConst.KeyUserButton + userId);
-        }
-
         await _sysRoleMenuService.GrantRoleMenu(input);
     }
 
@@ -314,10 +310,24 @@ public class SysRoleService : IDynamicApiController, ITransient
         var apiList = _sysCacheService.Get<List<string>>(CacheConst.KeyUserApi + userId);
         if (apiList == null)
         {
-            // 当前用户已拥有的角色集合
-            var roleIds = _userManager.SuperAdmin ? null : await _sysUserRoleService.GetUserRoleIdList(_userManager.UserId);
-
-            apiList = await _sysRoleApiService.GetRoleApiList(roleIds);
+            // 超管时获取所有接口资源
+            if (_userManager.SuperAdmin)
+            {
+                var allApiList = _sysCommonService.GetApiList();
+                apiList = new List<string>();
+                foreach (var apiOutput in allApiList)
+                {
+                    foreach (var controller in apiOutput.Children)
+                    {
+                        apiList.AddRange(controller.Children.Select(u => u.Route));
+                    }
+                }
+            }
+            else
+            {
+                var roleIds = await _sysUserRoleService.GetUserRoleIdList(_userManager.UserId);
+                apiList = await _sysRoleApiService.GetRoleApiList(roleIds);
+            }
             _sysCacheService.Set(CacheConst.KeyUserApi + userId, apiList, TimeSpan.FromDays(7));
         }
         return apiList;
@@ -350,5 +360,38 @@ public class SysRoleService : IDynamicApiController, ITransient
             _sysCacheService.Set(CacheConst.KeyBaseApi, apiList);
         }
         return apiList;
+    }
+
+    /// <summary>
+    /// 初始化管理员角色接口资源
+    /// </summary>
+    /// <returns></returns>
+    [DisplayName("初始化管理员角色接口资源")]
+    public async Task InitAdminRoleApi()
+    {
+        // 获取所有接口资源
+        var allApiList = _sysCommonService.GetApiList();
+
+        var idIndex = 0;
+        var sysRoleApis = new List<SysRoleApi>();
+        foreach (var apiOutput in allApiList)
+        {
+            foreach (var controller in apiOutput.Children)
+            {                
+                if (controller.Name == "sysTenant") continue; // 排除租户管理接口
+
+                foreach (var api in controller.Children)
+                {
+                    sysRoleApis.Add(new SysRoleApi { Id = 1400000000101 + idIndex, RoleId = 1300000000101, Route = api.Route });
+                    idIndex++;
+                }
+            }
+        }
+        // 更新系统管理员角色的接口资源
+        var storage = _sysRoleRep.Context.StorageableByObject(sysRoleApis).ToStorage();
+        storage.AsInsertable.ExecuteCommand();
+        storage.AsUpdateable.ExecuteCommand();
+
+        await Task.CompletedTask;
     }
 }

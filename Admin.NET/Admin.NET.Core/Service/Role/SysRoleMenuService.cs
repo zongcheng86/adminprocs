@@ -47,10 +47,6 @@ public class SysRoleMenuService : ITransient
             MenuId = u
         }).ToList();
         await _sysRoleMenuRep.InsertRangeAsync(menus);
-
-        // 清除缓存
-        // _sysCacheService.RemoveByPrefixKey(CacheConst.KeyUserMenu);
-        _sysCacheService.RemoveByPrefixKey(CacheConst.KeyUserButton);
     }
 
     /// <summary>

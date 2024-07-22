@@ -31,7 +31,7 @@
 							<el-radio-group v-model="state.ruleForm.type">
 								<el-radio :value="1">目录</el-radio>
 								<el-radio :value="2">菜单</el-radio>
-								<el-radio :value="3">按钮</el-radio>
+								<!-- <el-radio :value="3">按钮</el-radio> -->
 							</el-radio-group>
 						</el-form-item>
 					</el-col>

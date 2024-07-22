@@ -19,7 +19,7 @@
 			<el-row>
 				<el-col>
 					<el-button-group>
-						<el-button type="primary" icon="ele-Search" @click="handleQuery(true)" v-auth="'sysJob:pageJobDetail'" :loading="options.loading"> 查询 </el-button>
+						<el-button type="primary" icon="ele-Search" @click="handleQuery(true)" v-auth="'sysJob/pageJobDetail'" :loading="options.loading"> 查询 </el-button>
 						<el-button icon="ele-Refresh" @click="resetQuery" :loading="options.loading"> 重置 </el-button>
 					</el-button-group>
 				</el-col>
@@ -31,7 +31,7 @@
 				<template #toolbar_buttons>
 					<el-button-group>
 						<el-tooltip content="增加作业">
-							<el-button icon="ele-CirclePlus" @click="handleAdd" v-auth="'sysJob:addJobDetail'"> </el-button>
+							<el-button icon="ele-CirclePlus" @click="handleAdd" v-auth="'sysJob/addJobDetail'"> </el-button>
 						</el-tooltip>
 						<el-tooltip content="启动所有作业">
 							<el-button icon="ele-VideoPlay" @click="startAllJob" />
@@ -191,10 +191,10 @@
 						<el-button size="small" type="primary" icon="ele-CircleClose" text @click="cancelJob(row)" />
 					</el-tooltip>
 					<el-tooltip content="编辑作业">
-						<el-button size="small" type="primary" icon="ele-Edit" text @click="handleEdit(row)" v-auth="'sysJob:updateJobDetail'"> </el-button>
+						<el-button size="small" type="primary" icon="ele-Edit" text @click="handleEdit(row)" v-auth="'sysJob/updateJobDetail'"> </el-button>
 					</el-tooltip>
 					<el-tooltip content="删除作业">
-						<el-button size="small" type="danger" icon="ele-Delete" text @click="handleDelete(row)" v-auth="'sysJob:deleteJobDetail'"> </el-button>
+						<el-button size="small" type="danger" icon="ele-Delete" text @click="handleDelete(row)" v-auth="'sysJob/deleteJobDetail'"> </el-button>
 					</el-tooltip>
 				</template>
 				<template #pager>

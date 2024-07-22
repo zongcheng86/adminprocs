@@ -6,7 +6,15 @@
 
 namespace Admin.NET.Core.Service;
 
-public class ScheduleInput
+public class ScheduleInput : BaseIdInput
+{
+    /// <summary>
+    /// 状态
+    /// </summary>
+    public virtual FinishStatusEnum Status { get; set; }
+}
+
+public class ListScheduleInput
 {
     public DateTime? StartTime { get; set; }
 

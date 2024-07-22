@@ -83,7 +83,7 @@ export const useUserInfo = defineStore('userInfo', {
 							orgName: d.orgName,
 							posName: d.posName,
 							roles: d.roleIds,
-							authBtnList: d.buttons,
+							authApiList: d.apis,
 							time: new Date().getTime(),
 						};
 						// vue-next-admin 提交Id：225bce7 提交消息：admin-23.03.26:发布v2.4.32版本

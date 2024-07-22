@@ -9,7 +9,7 @@ import { resolveDirective, withDirectives } from 'vue';
  */
 export function auth(value: string): boolean {
 	const stores = useUserInfo();
-	return stores.userInfos.authBtnList.some((v: string) => v === value);
+	return stores.userInfos.authApiList.some((v: string) => v === value);
 }
 
 /**
@@ -20,7 +20,7 @@ export function auth(value: string): boolean {
 export function auths(value: Array<string>): boolean {
 	let flag = false;
 	const stores = useUserInfo();
-	stores.userInfos.authBtnList.map((val: string) => {
+	stores.userInfos.authApiList.map((val: string) => {
 		value.map((v: string) => {
 			if (val === v) flag = true;
 		});
@@ -35,7 +35,7 @@ export function auths(value: Array<string>): boolean {
  */
 export function authAll(value: Array<string>): boolean {
 	const stores = useUserInfo();
-	return judgementSameArr(value, stores.userInfos.authBtnList);
+	return judgementSameArr(value, stores.userInfos.authApiList);
 }
 /**
  * 单个权限验证，是否满足，返回VNode

@@ -12,6 +12,7 @@
  * Do not edit the class manually.
  */
 
+import { FinishStatusEnum } from './finish-status-enum';
  /**
  * 
  *
@@ -21,14 +22,16 @@
 export interface ScheduleInput {
 
     /**
-     * @type {Date}
+     * 主键Id
+     *
+     * @type {number}
      * @memberof ScheduleInput
      */
-    startTime?: Date | null;
+    id: number;
 
     /**
-     * @type {Date}
+     * @type {FinishStatusEnum}
      * @memberof ScheduleInput
      */
-    endTime?: Date | null;
+    status?: FinishStatusEnum;
 }

@@ -43,7 +43,7 @@ public class SysRoleApiService : ITransient
     public async Task<List<string>> GetRoleApiList(List<long> roleIdList)
     {
         return await _sysRoleApiRep.AsQueryable()
-            .Where(u => roleIdList.Contains(u.RoleId))
+            .WhereIF(roleIdList != null, u => roleIdList.Contains(u.RoleId))
             .Select(u => u.Route).ToListAsync();
     }
 
