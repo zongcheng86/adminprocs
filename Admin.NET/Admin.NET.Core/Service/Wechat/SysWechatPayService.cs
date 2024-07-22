@@ -19,10 +19,10 @@ public class SysWechatPayService : IDynamicApiController, ITransient
 
     private readonly WechatTenpayClient _wechatTenpayClient;
 
-    public SysWechatPayService(SqlSugarRepository<SysWechatPay> sysWechatPayRep
-        , SqlSugarRepository<SysWechatRefund> sysWechatRefundRep
-        , IOptions<WechatPayOptions> wechatPayOptions
-        , IOptions<PayCallBackOptions> payCallBackOptions)
+    public SysWechatPayService(SqlSugarRepository<SysWechatPay> sysWechatPayRep,
+        SqlSugarRepository<SysWechatRefund> sysWechatRefundRep,
+        IOptions<WechatPayOptions> wechatPayOptions,
+        IOptions<PayCallBackOptions> payCallBackOptions)
     {
         _sysWechatPayRep = sysWechatPayRep;
         this._sysWechatRefundRep = sysWechatRefundRep;
@@ -378,7 +378,7 @@ public class SysWechatPayService : IDynamicApiController, ITransient
                 wechatPay.TradeType = response.TradeType; // 交易类型
                 wechatPay.TradeState = response.TradeState; // 交易状态
                 wechatPay.TradeStateDescription = response.TradeStateDescription; // 交易状态描述
-                wechatPay.BankType = response.BankType; // 付款银行类型                
+                wechatPay.BankType = response.BankType; // 付款银行类型
                 wechatPay.PayerTotal = response.Amount?.PayerTotal; // 用户支付金额
                 wechatPay.SuccessTime = response.SuccessTime; // 支付完成时间
                 await _sysWechatPayRep.AsUpdateable(wechatPay).IgnoreColumns(true).ExecuteCommandAsync();
@@ -420,7 +420,7 @@ public class SysWechatPayService : IDynamicApiController, ITransient
                 wechatPay.TradeType = response.TradeType; // 交易类型
                 wechatPay.TradeState = response.TradeState; // 交易状态
                 wechatPay.TradeStateDescription = response.TradeStateDescription; // 交易状态描述
-                wechatPay.BankType = response.BankType; // 付款银行类型                
+                wechatPay.BankType = response.BankType; // 付款银行类型
                 wechatPay.PayerTotal = response.Amount?.PayerTotal; // 用户支付金额
                 wechatPay.SuccessTime = response.SuccessTime; // 支付完成时间
                 await _sysWechatPayRep.AsUpdateable(wechatPay).IgnoreColumns(true).ExecuteCommandAsync();
