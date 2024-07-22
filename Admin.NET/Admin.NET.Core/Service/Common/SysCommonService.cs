@@ -91,6 +91,8 @@ public class SysCommonService : IDynamicApiController, ITransient
 
                 // 接口分组/控制器信息
                 var controllerActionDescriptor = action.ActionDescriptor as ControllerActionDescriptor;
+                if (controllerActionDescriptor == null)
+                    continue;
                 var apiDescription = controllerActionDescriptor.ControllerTypeInfo.GetCustomAttribute<ApiDescriptionSettingsAttribute>(true);
                 var controllerName = controllerActionDescriptor.ControllerName;
                 if (!apiOuput.Children.Exists(u => u.Name == controllerName))
