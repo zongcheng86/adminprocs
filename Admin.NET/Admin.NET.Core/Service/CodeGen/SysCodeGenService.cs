@@ -83,7 +83,7 @@ public class SysCodeGenService : IDynamicApiController, ITransient
 
         // 加入配置表中
         await _codeGenConfigService.DeleteCodeGenConfig(codeGen.Id);
-        _codeGenConfigService.AddList(GetColumnList(input), codeGen);
+        _codeGenConfigService.AddList(GetColumnList(input.Adapt<AddCodeGenInput>()), codeGen);
     }
 
     /// <summary>
