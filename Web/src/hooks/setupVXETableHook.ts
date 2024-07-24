@@ -33,13 +33,13 @@ export const setupVXETable = (app: App) => {
 			round: false, // 是否为圆角边框
 			emptyText: '暂无数据', //
 			columnConfig: {
-				isCurrent: true, // 当鼠标点击列头时，是否要高亮当前列
-				isHover: true, // 当鼠标移到列头时，是否要高亮当前头
+				isCurrent: false, // 当鼠标点击列头时，是否要高亮当前列
+				isHover: false, // 当鼠标移到列头时，是否要高亮当前头
 				resizable: true, // 每一列是否启用列宽调整
 				minWidth: 70, // 每一列的最小宽度(auto, px, %)
 			},
 			rowConfig: {
-				isCurrent: false, // 当鼠标点击行时，是否要高亮当前行
+				isCurrent: true, // 当鼠标点击行时，是否要高亮当前行
 				isHover: true, // 当鼠标移到行时，是否要高亮当前行
 			},
 			radioConfig: {
