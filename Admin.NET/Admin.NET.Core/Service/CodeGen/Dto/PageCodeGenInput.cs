@@ -178,7 +178,7 @@ public class DeleteCodeGenInput
     public long Id { get; set; }
 }
 
-public class UpdateCodeGenInput : PageCodeGenInput
+public class UpdateCodeGenInput : AddCodeGenInput
 {
     /// <summary>
     /// 代码生成器Id
