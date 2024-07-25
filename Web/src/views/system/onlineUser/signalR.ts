@@ -46,7 +46,7 @@ connection.on('OnlineUserList', () => {});
 
 // 接收消息
 connection.on('ReceiveMessage', (message: any) => {
-	var tmpMsg = `${message.message}<br/>`;
+	var tmpMsg = `<div style="white-space: pre-wrap;">${message.message}<div><br/>`;
 	tmpMsg += `<p style="color:#808080; font-size:12px">发送人员：${message.sendUserName}<p>`;
 	tmpMsg += `<p style="color:#808080; font-size:12px">发送时间：${message.sendTime}<p>`;
 
