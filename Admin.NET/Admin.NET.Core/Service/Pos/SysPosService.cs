@@ -42,7 +42,7 @@ public class SysPosService : IDynamicApiController, ITransient
             {
                 TenantName = b.Name
             }, true)
-            .OrderBy(u => u.OrderNo)
+            .OrderBy(u => new { u.OrderNo, u.Id })
             .ToPagedListAsync(input.Page, input.PageSize);
     }
 
@@ -63,7 +63,7 @@ public class SysPosService : IDynamicApiController, ITransient
             {
                 TenantName = b.Name
             }, true)
-            .OrderBy(u => u.OrderNo).ToListAsync();
+            .OrderBy(u => new { u.OrderNo, u.Id }).ToListAsync();
     }
 
     /// <summary>
