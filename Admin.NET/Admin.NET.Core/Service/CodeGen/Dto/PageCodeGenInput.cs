@@ -87,6 +87,11 @@ public class PageCodeGenInput : BasePageInput
     public virtual long? MenuPid { get; set; }
 
     /// <summary>
+    /// 菜单图标
+    /// </summary>
+    public virtual string MenuIcon { get; set; }
+
+    /// <summary>
     /// 页面目录
     /// </summary>
     public virtual string PagePath { get; set; }
