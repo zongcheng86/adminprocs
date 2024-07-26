@@ -97,6 +97,7 @@ const state = reactive({
 	orgTypeList: [] as any,
 });
 
+// 页面初始化
 onMounted(async () => {
 	let resDicData = await getAPI(SysDictDataApi).apiSysDictDataDataListCodeGet('org_type');
 	state.orgTypeList = resDicData.data.result;

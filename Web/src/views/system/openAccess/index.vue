@@ -121,9 +121,8 @@ const options = useVxeTable<OpenAccessOutput>(
 );
 
 // 页面初始化
-onMounted(async () => {
+onMounted(() => {
 	state.localPageParam = Local.get(localPageParamKey) || state.localPageParam;
-	await handleQuery();
 });
 
 // 查询api

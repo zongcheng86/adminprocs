@@ -146,7 +146,6 @@ const options = useVxeTable<SysCodeGen>(
 // 页面初始化
 onMounted(async () => {
 	state.localPageParam = Local.get(localPageParamKey) || state.localPageParam;
-	await handleQuery();
 
 	// 获取命名空间集合
 	let res = await getAPI(SysCodeGenApi).apiSysCodeGenApplicationNamespacesGet();

@@ -65,6 +65,7 @@ const props = defineProps({
 	applicationNamespaces: { type: Array },
 });
 
+// 页面初始化
 onMounted(async () => {
 	let resDicData = await getAPI(SysDictTypeApi).apiSysDictTypeDataListGet('code_gen_base_class');
 	state.codeGenBaseClassName = resDicData.data.result;

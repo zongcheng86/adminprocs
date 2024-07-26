@@ -123,6 +123,7 @@ const options = useVxeTable<SysMenu>(
 	// vxeGrid配置参数(此处可覆写任何参数)，参考vxe-table官方文档
 	{
 		stripe: false,
+		// 多选配置
 		checkboxConfig: { range: false },
 		// 代理配置
 		proxyConfig: { autoLoad: true, ajax: { query: () => handleQueryApi() } },

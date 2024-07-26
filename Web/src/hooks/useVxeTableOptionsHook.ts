@@ -4,6 +4,7 @@ import { VxeGridProps, VxeGridPropTypes, VxeComponentSizeType } from 'vxe-table'
 import { useThemeConfig } from '/@/stores/themeConfig';
 import { merge } from 'lodash-es';
 
+// 根据主题配置获取组件大小
 const vxeSize: VxeComponentSizeType = useThemeConfig().themeConfig.globalComponentSize == 'small' ? 'mini' : useThemeConfig().themeConfig.globalComponentSize == 'default' ? 'small' : 'medium';
 
 /**
@@ -28,7 +29,6 @@ export const useVxeTable = <T>(opt: iVxeOption, extras?: VxeGridProps<T>) => {
 	opt = Object.assign({ enableExport: true, remoteExport: false }, opt);
 	// 创建tableId,表格id固定才可以记录调整列宽，再次刷新仍有效。
 	opt.id = opt.id ? opt.id : String(new Date().getTime());
-	// console.log(opt);
 	const options = reactive<VxeGridProps>({
 		id: opt.id,
 		height: 'auto',
@@ -59,7 +59,7 @@ export const useVxeTable = <T>(opt: iVxeOption, extras?: VxeGridProps<T>) => {
 			enabled: true,
 			size: vxeSize,
 			pageSize: 20,
-		}, // 分页
+		},
 		printConfig: { sheetName: '' },
 		proxyConfig: {
 			enabled: true,

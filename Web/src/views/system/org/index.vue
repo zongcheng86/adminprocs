@@ -128,6 +128,7 @@ const options = useVxeTable<SysOrg>(
 	// vxeGrid配置参数(此处可覆写任何参数)，参考vxe-table官方文档
 	{
 		stripe: false,
+		// 多选配置
 		checkboxConfig: { range: false },
 		// 代理配置
 		proxyConfig: { autoLoad: true, ajax: { query: () => handleQueryApi() } },
@@ -135,13 +136,13 @@ const options = useVxeTable<SysOrg>(
 		pagerConfig: { enabled: false },
 		// 工具栏配置
 		toolbarConfig: { export: false },
+		// 树形配置
 		treeConfig: { expandAll: false },
 	}
 );
 
 // 页面初始化
 onMounted(async () => {
-	await handleQuery();
 	let resDicData = await getAPI(SysDictDataApi).apiSysDictDataDataListCodeGet('org_type');
 	state.orgTypeList = resDicData.data.result;
 	// 展开表格所有数据，数据量大时请勿开启

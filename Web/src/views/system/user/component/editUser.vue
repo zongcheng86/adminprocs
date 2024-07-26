@@ -288,8 +288,8 @@ const state = reactive({
 // 页面初始化
 onMounted(async () => {
 	state.loading = true;
-	const { data } = await getAPI(SysPosApi).apiSysPosPagePost({ page: 1, pageSize: 9999 });
-	state.posData = data.result?.items ?? [];
+	const { data } = await getAPI(SysPosApi).apiSysPosListGet();
+	state.posData = data.result ?? [];
 	const { data: res } = await getAPI(SysRoleApi).apiSysRoleListGet();
 	state.roleData = res.result ?? [];
 	state.loading = false;

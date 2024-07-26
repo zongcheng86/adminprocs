@@ -120,6 +120,7 @@ const options = useVxeTable<SysRegion>(
 	// vxeGrid配置参数(此处可覆写任何参数)，参考vxe-table官方文档
 	{
 		stripe: false,
+		// 多选配置
 		checkboxConfig: { range: false },
 		// 代理配置
 		proxyConfig: { autoLoad: true, ajax: { query: ({ page, sort }) => handleQueryApi(page, sort) } },
@@ -133,9 +134,8 @@ const options = useVxeTable<SysRegion>(
 );
 
 // 页面初始化
-onMounted(async () => {
+onMounted(() => {
 	state.localPageParam = Local.get(localPageParamKey) || state.localPageParam;
-	await handleQuery();
 	// 展开表格所有数据，数据量大时请勿开启
 	nextTick(() => {
 		setTimeout(() => {

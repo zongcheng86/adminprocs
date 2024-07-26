@@ -211,9 +211,7 @@ const options = useVxeTable<SysFile>(
 );
 
 // 页面初始化
-onMounted(async () => {
-	await handleQuery();
-});
+onMounted(() => {});
 
 // 查询api
 const handleQueryApi = async (page: VxeGridPropTypes.ProxyAjaxQueryPageParams, sort: VxeGridPropTypes.ProxyAjaxQuerySortCheckedParams) => {

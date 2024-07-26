@@ -197,14 +197,14 @@ const optionsDictType = useVxeTable<SysDictType>(
 		toolbarConfig: { export: false },
 		// 行配置
 		rowConfig: { isCurrent: true, isHover: true },
+		// 多选配置
 		checkboxConfig: { range: true, highlight: false },
 	}
 );
 
 // 页面初始化
-onMounted(async () => {
+onMounted(() => {
 	state.localPageParamDictType = Local.get(localPageParamKey) || state.localPageParamDictType;
-	await handleQuery();
 });
 
 // 查询api
@@ -312,6 +312,7 @@ const optionsDictData = useVxeTable<SysDictData>(
 
 // 查询api
 const handleQueryDictDataApi = async (page: VxeGridPropTypes.ProxyAjaxQueryPageParams, sort: VxeGridPropTypes.ProxyAjaxQuerySortCheckedParams) => {
+	if (state.queryParamsDictData.dictTypeId == undefined) return;
 	const params = Object.assign(state.queryParamsDictData, { page: page.currentPage, pageSize: page.pageSize, field: sort.field, order: sort.order, descStr: 'desc' }) as PageDictDataInput;
 	return getAPI(SysDictDataApi).apiSysDictDataPagePost(params);
 };
