@@ -210,7 +210,7 @@ public class SysMenuService : IDynamicApiController, ITransient
 
             if (string.IsNullOrEmpty(permission))
                 throw Oops.Oh(ErrorCodeEnum.D4003);
-            if (!permission.Contains(':'))
+            if (!permission.Contains('/'))
                 throw Oops.Oh(ErrorCodeEnum.D4004);
         }
         else
