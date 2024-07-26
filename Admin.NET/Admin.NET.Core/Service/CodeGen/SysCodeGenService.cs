@@ -554,7 +554,7 @@ public class SysCodeGenService : IDynamicApiController, ITransient
             Pid = menuPid,
             Title = "查询",
             Type = MenuTypeEnum.Btn,
-            Permission = className[..1].ToLower() + className[1..] + ":page",
+            Permission = className[..1].ToLower() + className[1..] + "/page",
             OrderNo = menuOrder
         };
         menuOrder += 10;
@@ -565,7 +565,7 @@ public class SysCodeGenService : IDynamicApiController, ITransient
             Pid = menuPid,
             Title = "详情",
             Type = MenuTypeEnum.Btn,
-            Permission = className[..1].ToLower() + className[1..] + ":detail",
+            Permission = className[..1].ToLower() + className[1..] + "/detail",
             OrderNo = menuOrder
         };
         menuOrder += 10;
@@ -576,7 +576,7 @@ public class SysCodeGenService : IDynamicApiController, ITransient
             Pid = menuPid,
             Title = "增加",
             Type = MenuTypeEnum.Btn,
-            Permission = className[..1].ToLower() + className[1..] + ":add",
+            Permission = className[..1].ToLower() + className[1..] + "/add",
             OrderNo = menuOrder
         };
         menuOrder += 10;
@@ -587,7 +587,7 @@ public class SysCodeGenService : IDynamicApiController, ITransient
             Pid = menuPid,
             Title = "删除",
             Type = MenuTypeEnum.Btn,
-            Permission = className[..1].ToLower() + className[1..] + ":delete",
+            Permission = className[..1].ToLower() + className[1..] + "/delete",
             OrderNo = menuOrder
         };
         menuOrder += 10;
@@ -598,7 +598,7 @@ public class SysCodeGenService : IDynamicApiController, ITransient
             Pid = menuPid,
             Title = "编辑",
             Type = MenuTypeEnum.Btn,
-            Permission = className[..1].ToLower() + className[1..] + ":update",
+            Permission = className[..1].ToLower() + className[1..] + "/update",
             OrderNo = menuOrder
         };
         menuOrder += 10;
@@ -609,7 +609,7 @@ public class SysCodeGenService : IDynamicApiController, ITransient
             Pid = menuPid,
             Title = "打印",
             Type = MenuTypeEnum.Btn,
-            Permission = className[..1].ToLower() + className[1..] + ":print",
+            Permission = className[..1].ToLower() + className[1..] + "/print",
             OrderNo = menuOrder
         };
         menuOrder += 10;
@@ -620,7 +620,7 @@ public class SysCodeGenService : IDynamicApiController, ITransient
             Pid = menuPid,
             Title = "导入",
             Type = MenuTypeEnum.Btn,
-            Permission = className[..1].ToLower() + className[1..] + ":import",
+            Permission = className[..1].ToLower() + className[1..] + "/import",
             OrderNo = menuOrder
         };
         menuOrder += 10;
@@ -631,7 +631,7 @@ public class SysCodeGenService : IDynamicApiController, ITransient
             Pid = menuPid,
             Title = "导出",
             Type = MenuTypeEnum.Btn,
-            Permission = className[..1].ToLower() + className[1..] + ":export",
+            Permission = className[..1].ToLower() + className[1..] + "/export",
             OrderNo = menuOrder
         };
         menuOrder += 10;
@@ -647,7 +647,7 @@ public class SysCodeGenService : IDynamicApiController, ITransient
                 Pid = menuPid,
                 Title = "外键" + @column.ColumnName,
                 Type = MenuTypeEnum.Btn,
-                Permission = className[..1].ToLower() + className[1..] + ":" + column.FkEntityName + column.ColumnName + "Dropdown",
+                Permission = className[..1].ToLower() + className[1..] + "/" + column.FkEntityName + column.ColumnName + "Dropdown",
                 OrderNo = menuOrder
             };
             menuOrder += 10;
@@ -661,7 +661,7 @@ public class SysCodeGenService : IDynamicApiController, ITransient
                 Pid = menuPid,
                 Title = "树型" + @column.ColumnName,
                 Type = MenuTypeEnum.Btn,
-                Permission = className[..1].ToLower() + className[1..] + ":" + column.FkEntityName + "Tree",
+                Permission = className[..1].ToLower() + className[1..] + "/" + column.FkEntityName + "Tree",
                 OrderNo = menuOrder
             };
             menuOrder += 10;
@@ -675,7 +675,7 @@ public class SysCodeGenService : IDynamicApiController, ITransient
                 Pid = menuPid,
                 Title = "上传" + @column.ColumnName,
                 Type = MenuTypeEnum.Btn,
-                Permission = className[..1].ToLower() + className[1..] + ":Upload" + column.ColumnName,
+                Permission = className[..1].ToLower() + className[1..] + "/Upload" + column.ColumnName,
                 OrderNo = menuOrder
             };
             menuOrder += 10;
