@@ -5,12 +5,12 @@
 				<el-row :gutter="10">
 					<el-col class="mb5" :xs="24" :sm="12" :md="8" :lg="6" :xl="6">
 						<el-form-item label="作业编号" prop="jobId">
-							<el-input v-model="state.queryParams.jobId" placeholder="作业编号" clearable @keyup.enter.native="handleQuery(true)" />
+							<el-input v-model="state.queryParams.jobId" placeholder="作业编号" clearable @keyup.enter.native="handleQuery" />
 						</el-form-item>
 					</el-col>
 					<el-col class="mb5" :xs="24" :sm="12" :md="8" :lg="6" :xl="6">
 						<el-form-item label="描述信息" prop="description">
-							<el-input v-model="state.queryParams.description" placeholder="描述信息" clearable @keyup.enter.native="handleQuery(true)" />
+							<el-input v-model="state.queryParams.description" placeholder="描述信息" clearable @keyup.enter.native="handleQuery" />
 						</el-form-item>
 					</el-col>
 				</el-row>
@@ -19,15 +19,15 @@
 			<el-row>
 				<el-col>
 					<el-button-group>
-						<el-button type="primary" icon="ele-Search" @click="handleQuery(true)" v-auth="'sysJob/pageJobDetail'" :loading="options.loading"> 查询 </el-button>
-						<el-button icon="ele-Refresh" @click="resetQuery" :loading="options.loading"> 重置 </el-button>
+						<el-button type="primary" icon="ele-Search" @click="handleQuery" v-auth="'sysJob/pageJobDetail'" :loading="optionsJob.loading"> 查询 </el-button>
+						<el-button icon="ele-Refresh" @click="resetQuery" :loading="optionsJob.loading"> 重置 </el-button>
 					</el-button-group>
 				</el-col>
 			</el-row>
 		</el-card>
 
 		<el-card class="full-table" shadow="hover" style="margin-top: 5px">
-			<vxe-grid ref="xGrid" class="xGrid-style" v-bind="options" @sort-change="sortChange">
+			<vxe-grid ref="xGridJob" class="xGrid-style" v-bind="optionsJob" v-on="gridEventsJob">
 				<template #toolbar_buttons>
 					<el-button-group>
 						<el-tooltip content="增加作业">
@@ -59,8 +59,8 @@
 				<template #empty>
 					<el-empty :image-size="200" />
 				</template>
-				<template #row_content="scope">
-					<vxe-table style="margin: 5px" align="center" :data="(scope.row as JobDetailOutput).jobTriggers">
+				<template #row_content="{ row }">
+					<vxe-table ref="xGridTrigger" class="xGrid-style" :data="(row as JobDetailOutput).jobTriggers" style="margin: 5px" align="center">
 						<!-- <vxe-column type="checkbox" width="40" fixed="left"></vxe-column>  -->
 						<vxe-column type="seq" width="40" fixed="left"></vxe-column>
 						<vxe-column field="triggerId" title="触发器编号" :minWidth="180" showOverflow="tooltip"></vxe-column>
@@ -113,7 +113,7 @@
 								<el-tag type="info" v-else> 否 </el-tag>
 							</template>
 						</vxe-column>
-						<vxe-column title="操作" :minWidth="130" fixed="right">
+						<vxe-column title="操作" :minWidth="150" fixed="right">
 							<template #default="scope">
 								<el-tooltip content="启动触发器">
 									<el-button size="small" type="primary" icon="ele-VideoPlay" text @click="startTrigger(scope.row)" />
@@ -146,8 +146,8 @@
 					<el-tag type="warning" v-if="(row as JobDetailOutput).jobDetail?.createType == JobCreateTypeEnum.NUMBER_1"> 脚本 </el-tag>
 					<el-tag type="success" v-if="(row as JobDetailOutput).jobDetail?.createType == JobCreateTypeEnum.NUMBER_2"> HTTP请求 </el-tag>
 				</template>
-				<template #row_includeAnnotations="{ row }">
-					<el-tag v-if="(row as JobDetailOutput).jobDetail?.includeAnnotations == true"> 是 </el-tag>
+				<template #row_includeAnnotation="{ row }">
+					<el-tag v-if="(row as JobDetailOutput).jobDetail?.includeAnnotation == true"> 是 </el-tag>
 					<el-tag v-else> 否 </el-tag>
 				</template>
 				<template #row_properties="{ row }">
@@ -197,15 +197,6 @@
 						<el-button size="small" type="danger" icon="ele-Delete" text @click="handleDelete(row)" v-auth="'sysJob/deleteJobDetail'"> </el-button>
 					</el-tooltip>
 				</template>
-				<template #pager>
-					<vxe-pager
-						:loading="options.loading"
-						v-model:current-page="state.tableParams.page"
-						v-model:page-size="state.tableParams.pageSize"
-						:total="state.tableParams.total"
-						@page-change="pageChange"
-					/>
-				</template>
 			</vxe-grid>
 		</el-card>
 
@@ -217,7 +208,7 @@
 				</div>
 			</template>
 			<el-card class="full-table" shadow="hover">
-				<vxe-grid ref="xRecordGrid" class="xGrid-style" v-bind="recordOptions" @sort-change="recordSortChange">
+				<vxe-grid ref="xGridRecord" class="xGrid-style" v-bind="optionsRecord" v-on="gridEventsRecord">
 					<template #toolbar_buttons></template>
 					<template #toolbar_tools> </template>
 					<template #empty>
@@ -238,15 +229,6 @@
 						<el-tag type="danger" effect="plain" v-if="(row as SysJobTrigger).status == 11"> 未知作业触发器 </el-tag>
 						<el-tag type="danger" effect="plain" v-if="(row as SysJobTrigger).status == 12"> 未知作业处理程序 </el-tag>
 					</template>
-					<template #pager>
-						<vxe-pager
-							:loading="recordOptions.loading"
-							v-model:current-page="state.recordTableParams.page"
-							v-model:page-size="state.recordTableParams.pageSize"
-							:total="state.recordTableParams.total"
-							@page-change="recordPageChange"
-						/>
-					</template>
 				</vxe-grid>
 			</el-card>
 		</el-drawer>
@@ -260,11 +242,10 @@
 <script lang="ts" setup name="sysJob">
 import { onMounted, reactive, ref } from 'vue';
 import { ElMessageBox, ElMessage } from 'element-plus';
-import { auth } from '/@/utils/authFunction';
-import { VxeGridInstance, VxePagerEvents, VxePagerDefines } from 'vxe-table';
-import { useVxeTable } from '/@/hooks/vxeTableOptionsHook';
 import { useRouter } from 'vue-router';
 import { Timer } from '@element-plus/icons-vue';
+import { VxeGridInstance, VxeGridListeners, VxeGridPropTypes } from 'vxe-table';
+import { useVxeTable } from '/@/hooks/useVxeTableOptionsHook';
 
 import EditJobDetail from '/@/views/system/job/component/editJobDetail.vue';
 import EditJobTrigger from '/@/views/system/job/component/editJobTrigger.vue';
@@ -272,10 +253,11 @@ import JobCluster from '/@/views/system/job/component/jobCluster.vue';
 
 import { getAPI } from '/@/utils/axios-utils';
 import { SysJobApi } from '/@/api-services/api';
-import { JobCreateTypeEnum, JobDetailOutput, SysJobTrigger, SysJobTriggerRecord } from '/@/api-services/models';
+import { JobCreateTypeEnum, JobDetailOutput, SysJobTrigger, SysJobTriggerRecord, PageJobDetailInput, PageJobTriggerRecordInput } from '/@/api-services/models';
 
-const xGrid = ref<VxeGridInstance>();
-const xRecordGrid = ref<VxeGridInstance>();
+const xGridJob = ref<VxeGridInstance>();
+const xGridTrigger = ref<VxeGridInstance>();
+const xGridRecord = ref<VxeGridInstance>();
 const router = useRouter();
 const editJobDetailRef = ref<InstanceType<typeof EditJobDetail>>();
 const editJobTriggerRef = ref<InstanceType<typeof EditJobTrigger>>();
@@ -285,21 +267,13 @@ const state = reactive({
 		jobId: undefined,
 		description: undefined,
 	},
-	tableParams: {
-		page: 1,
-		pageSize: 50,
-		field: 'id', // 默认的排序字段
-		order: 'aes', // 排序方向
-		descStr: 'desc', // 降序排序的关键字符
-		total: 0 as any,
+	jobPageParam: {
+		pageSize: 50 as number,
+		defaultSort: { field: 'id', order: 'asc', descStr: 'desc' } as any,
 	},
-	recordTableParams: {
-		page: 1,
-		pageSize: 50,
-		field: 'id', // 默认的排序字段
-		order: 'desc', // 排序方向
-		descStr: 'desc', // 降序排序的关键字符
-		total: 0 as any,
+	recordPageParam: {
+		pageSize: 50 as number,
+		defaultSort: { field: 'id', order: 'desc', descStr: 'desc' } as any,
 	},
 	editJobDetailTitle: '',
 	editJobTriggerTitle: '',
@@ -312,70 +286,59 @@ const state = reactive({
 });
 
 // 表格参数配置
-const options = useVxeTable<JobDetailOutput>({
-	id: 'sysJob',
-	name: '作业信息',
-	columns: [
-		// { type: 'checkbox', width: 40 },
-		{ type: 'seq', title: '序号', width: 50, fixed: 'left' },
-		{ type: 'expand', width: 40, slots: { content: 'row_content' } },
-		{ field: 'jobDetail.jobId', title: '作业编号', minWidth: 180, showOverflow: 'tooltip', slots: { default: 'row_jobId' } },
-		{ field: 'jobDetail.groupName', title: '组名称', minWidth: 80, showOverflow: 'tooltip' },
-		{ field: 'jobDetail.jobType', title: '类型', minWidth: 180, showOverflow: 'tooltip' },
-		// { field: 'jobDetail.assemblyName', title: '程序集', minWidth: 100, showOverflow: 'tooltip', sortable: true },
-		{ field: 'jobDetail.description', title: '描述', minWidth: 150, showOverflow: 'tooltip' },
-		{ field: 'jobDetail.concurrent', title: '执行方式', minWidth: 80, showOverflow: 'tooltip', slots: { default: 'row_concurrent' } },
-		{ field: 'jobDetail.createType', title: '作业创建类型', minWidth: 100, showOverflow: 'tooltip', slots: { default: 'row_createType' } },
-		{ field: 'jobDetail.includeAnnotations', title: '扫描特性触发器', minWidth: 120, showOverflow: 'tooltip', slots: { default: 'row_includeAnnotations' } },
-		{ field: 'jobDetail.updatedTime', title: '更新时间', minWidth: 130, showOverflow: 'tooltip' },
-		{ field: 'jobDetail.properties', title: '额外数据', minWidth: 140, showOverflow: 'tooltip', slots: { default: 'row_properties' } },
-		{ title: '操作', minWidth: 200, showOverflow: true, slots: { default: 'row_buttons' } },
-	],
-	enableExport: auth('sysJob:export'),
-	searchCallback: () => handleQuery(),
-	queryAllCallback: () => fetchData({ pageSize: 99999 }),
-});
+const optionsJob = useVxeTable<JobDetailOutput>(
+	{
+		id: 'sysJob',
+		name: '作业信息',
+		columns: [
+			// { type: 'checkbox', width: 40 },
+			{ type: 'seq', title: '序号', width: 50, fixed: 'left' },
+			{ type: 'expand', width: 40, slots: { content: 'row_content' } },
+			{ field: 'jobDetail.jobId', title: '作业编号', minWidth: 180, showOverflow: 'tooltip', slots: { default: 'row_jobId' } },
+			{ field: 'jobDetail.groupName', title: '组名称', minWidth: 80, showOverflow: 'tooltip' },
+			{ field: 'jobDetail.jobType', title: '类型', minWidth: 180, showOverflow: 'tooltip' },
+			// { field: 'jobDetail.assemblyName', title: '程序集', minWidth: 100, showOverflow: 'tooltip', sortable: true },
+			{ field: 'jobDetail.description', title: '描述', minWidth: 150, showOverflow: 'tooltip' },
+			{ field: 'jobDetail.concurrent', title: '执行方式', minWidth: 80, showOverflow: 'tooltip', slots: { default: 'row_concurrent' } },
+			{ field: 'jobDetail.createType', title: '作业创建类型', minWidth: 100, showOverflow: 'tooltip', slots: { default: 'row_createType' } },
+			{ field: 'jobDetail.includeAnnotation', title: '扫描特性触发器', minWidth: 120, showOverflow: 'tooltip', slots: { default: 'row_includeAnnotation' } },
+			{ field: 'jobDetail.updatedTime', title: '更新时间', minWidth: 130, showOverflow: 'tooltip' },
+			{ field: 'jobDetail.properties', title: '额外数据', minWidth: 140, showOverflow: 'tooltip', slots: { default: 'row_properties' } },
+			{ title: '操作', minWidth: 250, showOverflow: true, slots: { default: 'row_buttons' } },
+		],
+	},
+	// vxeGrid配置参数(此处可覆写任何参数)，参考vxe-table官方文档
+	{
+		// 代理配置
+		proxyConfig: { autoLoad: true, ajax: { query: ({ page, sort }) => handleQueryApi(page, sort) } },
+		// 排序配置
+		sortConfig: { defaultSort: state.jobPageParam.defaultSort },
+		// 分页配置
+		pagerConfig: { pageSize: state.jobPageParam.pageSize },
+		// 工具栏配置
+		toolbarConfig: { export: false },
+	}
+);
 
 // 页面初始化
-onMounted(async () => {
-	await handleQuery();
-});
+onMounted(async () => {});
 
-// 查询操作
-const handleQuery = async (reset = false) => {
-	options.loading = true;
-	if (reset) state.tableParams.page = 1;
-	var res = await fetchData(null);
-	await xGrid.value?.loadData(res.data.result?.items ?? []);
-	state.tableParams.total = res.data.result?.total;
-	options.loading = false;
+// 查询api
+const handleQueryApi = async (page: VxeGridPropTypes.ProxyAjaxQueryPageParams, sort: VxeGridPropTypes.ProxyAjaxQuerySortCheckedParams) => {
+	const params = Object.assign(state.queryParams, { page: page.currentPage, pageSize: page.pageSize, field: sort.field, order: sort.order, descStr: 'desc' }) as PageJobDetailInput;
+	return getAPI(SysJobApi).apiSysJobPageJobDetailPost(params);
 };
 
-// 获取数据
-const fetchData = async (tableParams: any) => {
-	let params = Object.assign(state.queryParams, state.tableParams, tableParams);
-	return getAPI(SysJobApi).apiSysJobPageJobDetailPost(params);
+// 查询操作
+const handleQuery = async () => {
+	await xGridJob.value?.commitProxy('query');
 };
 
 // 重置操作
 const resetQuery = async () => {
 	state.queryParams.jobId = undefined;
 	state.queryParams.description = undefined;
-	await handleQuery(true);
-};
-
-// 改变页码序号或页面容量
-const pageChange: VxePagerEvents.PageChange = async ({ currentPage, pageSize }: VxePagerDefines.PageChangeEventParams) => {
-	state.tableParams.page = currentPage;
-	state.tableParams.pageSize = pageSize;
-	await handleQuery();
-};
-
-// 列排序
-const sortChange = async (options: any) => {
-	state.tableParams.field = options.field;
-	state.tableParams.order = options.order;
-	await handleQuery();
+	await xGridJob.value?.commitProxy('reload');
 };
 
 // 打开新增作业页面
@@ -403,6 +366,18 @@ const handleDelete = (row: JobDetailOutput) => {
 			ElMessage.success('删除成功');
 		})
 		.catch(() => {});
+};
+
+// 作业表格事件
+const gridEventsJob: VxeGridListeners<JobDetailOutput> = {
+	// 只对 pager-config 配置时有效，分页发生改变时会触发该事件
+	async pageChange({ pageSize }) {
+		state.jobPageParam.pageSize = pageSize;
+	},
+	// 当排序条件发生变化时会触发该事件
+	async sortChange({ field, order }) {
+		state.jobPageParam.defaultSort = { field: field, order: order!, descStr: 'desc' };
+	},
 };
 
 // 打开新增触发器页面
@@ -534,12 +509,12 @@ const getHttpMethodDesc = (httpMethodStr: string | undefined | null): string => 
 
 //全部展开
 const handleExpand = () => {
-	xGrid.value?.setAllRowExpand(true);
+	xGridJob.value?.setAllRowExpand(true);
 };
 
 //全部折叠
 const handleFold = () => {
-	xGrid.value?.clearRowExpand();
+	xGridJob.value?.clearRowExpand();
 };
 
 // 打开作业触发器运行记录
@@ -550,54 +525,57 @@ const openJobTriggerRecord = async (row: any) => {
 };
 
 // 表格参数配置-触发器
-const recordOptions = useVxeTable<SysJobTriggerRecord>({
-	id: 'sysJobRecord',
-	name: '执行记录',
-	columns: [
-		// { type: 'checkbox', width: 40, fixed: 'left' },
-		{ type: 'seq', title: '序号', width: 50, fixed: 'left' },
-		{ field: 'jobId', title: '作业编号', minWidth: 200, showOverflow: 'tooltip' },
-		{ field: 'triggerId', title: '触发器编号', minWidth: 200, showOverflow: 'tooltip' },
-		{ field: 'numberOfRuns', title: '当前运行次数', minWidth: 100, showOverflow: 'tooltip' },
-		{ field: 'lastRunTime', title: '最近运行时间', minWidth: 130, showOverflow: 'tooltip' },
-		{ field: 'nextRunTime', title: '下一次运行时间', minWidth: 130, showOverflow: 'tooltip' },
-		{ field: 'status', title: '触发器状态', minWidth: 110, showOverflow: 'tooltip', slots: { default: 'row_status' } },
-		{ field: 'result', title: '执行结果', minWidth: 200, showOverflow: 'title' },
-		{ field: 'elapsedTime', title: '耗时(ms)', minWidth: 80, showOverflow: 'tooltip' },
-		{ field: 'createdTime', title: '创建时间', minWidth: 130, showOverflow: 'tooltip' },
-	],
-	searchCallback: () => handleQueryRecord(),
-	queryAllCallback: () => fetchRecordData({ pageSize: 99999 }),
-});
+const optionsRecord = useVxeTable<SysJobTriggerRecord>(
+	{
+		id: 'sysJobRecord',
+		name: '执行记录',
+		columns: [
+			// { type: 'checkbox', width: 40, fixed: 'left' },
+			{ type: 'seq', title: '序号', width: 50, fixed: 'left' },
+			{ field: 'jobId', title: '作业编号', minWidth: 200, showOverflow: 'tooltip' },
+			{ field: 'triggerId', title: '触发器编号', minWidth: 200, showOverflow: 'tooltip' },
+			{ field: 'numberOfRuns', title: '当前运行次数', minWidth: 100, showOverflow: 'tooltip' },
+			{ field: 'lastRunTime', title: '最近运行时间', minWidth: 130, showOverflow: 'tooltip' },
+			{ field: 'nextRunTime', title: '下一次运行时间', minWidth: 130, showOverflow: 'tooltip' },
+			{ field: 'status', title: '触发器状态', minWidth: 110, showOverflow: 'tooltip', slots: { default: 'row_status' } },
+			{ field: 'result', title: '执行结果', minWidth: 200, showOverflow: 'title' },
+			{ field: 'elapsedTime', title: '耗时(ms)', minWidth: 80, showOverflow: 'tooltip' },
+			{ field: 'createdTime', title: '创建时间', minWidth: 130, showOverflow: 'tooltip' },
+		],
+	}, // vxeGrid配置参数(此处可覆写任何参数)，参考vxe-table官方文档
+	{
+		// 代理配置
+		proxyConfig: { autoLoad: true, ajax: { query: ({ page, sort }) => handleQueryRecordApi(page, sort) } },
+		// 排序配置
+		sortConfig: { defaultSort: state.jobPageParam.defaultSort },
+		// 分页配置
+		pagerConfig: { pageSize: state.jobPageParam.pageSize },
+		// 工具栏配置
+		toolbarConfig: { export: false },
+	}
+);
 
-// 查询操作
-const handleQueryRecord = async (reset = false) => {
-	recordOptions.loading = true;
-	if (reset) state.recordTableParams.page = 1;
-	var res = await fetchRecordData(null);
-	await xRecordGrid.value?.loadData(res.data.result?.items ?? []);
-	state.recordTableParams.total = res.data.result?.total;
-	recordOptions.loading = false;
-};
-
-// 获取数据
-const fetchRecordData = async (tableParams: any) => {
-	let params = Object.assign({ jobId: state.currentJob.jobDetail.jobId }, state.recordTableParams, tableParams);
+// 查询api
+const handleQueryRecordApi = async (page: VxeGridPropTypes.ProxyAjaxQueryPageParams, sort: VxeGridPropTypes.ProxyAjaxQuerySortCheckedParams) => {
+	const params = Object.assign(state.queryParams, { page: page.currentPage, pageSize: page.pageSize, field: sort.field, order: sort.order, descStr: 'desc' }) as PageJobTriggerRecordInput;
 	return getAPI(SysJobApi).apiSysJobPageJobTriggerRecordPost(params);
 };
 
-// 改变页码序号或页面容量
-const recordPageChange: VxePagerEvents.PageChange = async ({ currentPage, pageSize }: VxePagerDefines.PageChangeEventParams) => {
-	state.recordTableParams.page = currentPage;
-	state.recordTableParams.pageSize = pageSize;
-	await handleQueryRecord();
+// 查询操作
+const handleQueryRecord = async () => {
+	await xGridRecord.value?.commitProxy('query');
 };
 
-// 列排序
-const recordSortChange = async (options: any) => {
-	state.recordTableParams.field = options.field;
-	state.recordTableParams.order = options.order;
-	await handleQueryRecord();
+// 作业表格事件
+const gridEventsRecord: VxeGridListeners<SysJobTriggerRecord> = {
+	// 只对 pager-config 配置时有效，分页发生改变时会触发该事件
+	async pageChange({ pageSize }) {
+		state.recordPageParam.pageSize = pageSize;
+	},
+	// 当排序条件发生变化时会触发该事件
+	async sortChange({ field, order }) {
+		state.recordPageParam.defaultSort = { field: field, order: order!, descStr: 'desc' };
+	},
 };
 </script>
 
