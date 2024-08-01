@@ -39,8 +39,47 @@
 				<template #empty>
 					<el-empty :image-size="200" />
 				</template>
+				<template #row_buttons="{ row }">
+					<el-button icon="ele-InfoFilled" text type="primary" @click="handleView({ row })">详情</el-button>
+				</template>
 			</vxe-grid>
 		</el-card>
+
+		<el-dialog v-model="state.visible" draggable overflow destroy-on-close>
+			<template #header>
+				<div style="color: #fff">
+					<el-icon size="16" style="margin-right: 3px; display: inline; vertical-align: middle"> <ele-Document /> </el-icon>
+					<span> 日志详情 </span>
+				</div>
+			</template>
+			<el-tabs v-model="state.activeTab">
+				<el-tab-pane label="日志消息" name="message">
+					<el-scrollbar height="calc(100vh - 250px)">
+						<pre>{{ state.detail.message }}</pre>
+					</el-scrollbar>
+				</el-tab-pane>
+				<el-tab-pane label="SQL" name="sql" :lazy="true">
+					<el-scrollbar height="calc(100vh - 250px)">
+						<vue-json-pretty :data="state.detail.sql" showLength showIcon showLineNumber showSelectController />
+					</el-scrollbar>
+				</el-tab-pane>
+				<el-tab-pane label="参数" name="parameters" :lazy="true">
+					<el-scrollbar height="calc(100vh - 250px)">
+						<vue-json-pretty :data="state.detail.parameters" showLength showIcon showLineNumber showSelectController />
+					</el-scrollbar>
+				</el-tab-pane>
+				<el-tab-pane label="操作前记录" name="beforeData" :lazy="true">
+					<el-scrollbar height="calc(100vh - 250px)">
+						<vue-json-pretty :data="state.detail.beforeData" showLength showIcon showLineNumber showSelectController />
+					</el-scrollbar>
+				</el-tab-pane>
+				<el-tab-pane label="操作后记录" name="afterData" :lazy="true">
+					<el-scrollbar height="calc(100vh - 250px)">
+						<vue-json-pretty :data="state.detail.afterData" showLength showIcon showLineNumber showSelectController />
+					</el-scrollbar>
+				</el-tab-pane>
+			</el-tabs>
+		</el-dialog>	
 	</div>
 </template>
 
@@ -68,6 +107,15 @@ const state = reactive({
 		pageSize: 50 as number,
 		defaultSort: { field: 'id', order: 'desc', descStr: 'desc' },
 	},
+	visible: false,
+	detail: {
+		message: '' as string | null | undefined,
+		sql: undefined,
+		parameters: undefined,
+		afterData: undefined,
+		beforeData: undefined,
+	},
+	activeTab: 'message',
 });
 
 // 本地存储参数
@@ -89,6 +137,7 @@ const options = useVxeTable<SysLogDiff>(
 			{ field: 'afterData', title: '操作后记录', minWidth: 150, showOverflow: 'tooltip' },
 			{ field: 'businessData', title: '业务对象', minWidth: 150, showOverflow: 'tooltip' },
 			{ field: 'createTime', title: '操作时间', minWidth: 100, showOverflow: 'tooltip' },
+			{ title: '操作', fixed: 'right', width: 100, showOverflow: true, slots: { default: 'row_buttons' } },
 		],
 	},
 	// vxeGrid配置参数(此处可覆写任何参数)，参考vxe-table官方文档
@@ -151,5 +200,18 @@ const handleClear = async () => {
 	options.loading = false;
 	ElMessage.success('清空成功');
 	handleQuery();
+};
+
+// 查看详情
+const handleView = async ({ row }: any) => {
+	const { data } = await getAPI(SysLogDiffApi).apiSysLogDiffDetailIdGet(row.id);
+	state.activeTab = 'message';
+	state.detail.message = data?.result?.diffType;
+	// 如果请求参数是JSON字符串，则尝试转为JSON对象
+	state.detail.sql = StringToObj(data?.result?.sql);
+	state.detail.parameters = StringToObj(data?.result?.parameters);
+	state.detail.afterData = StringToObj(data?.result?.afterData);
+	state.detail.beforeData = StringToObj(data?.result?.beforeData);
+	state.visible = true;
 };
 </script>
