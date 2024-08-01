@@ -20,10 +20,13 @@ namespace Admin.NET.Core.Service;
 public class SysCommonService : IDynamicApiController, ITransient
 {
     private readonly IApiDescriptionGroupCollectionProvider _apiProvider;
+    private readonly UserManager _userManager;
 
-    public SysCommonService(IApiDescriptionGroupCollectionProvider apiProvider)
+    public SysCommonService(IApiDescriptionGroupCollectionProvider apiProvider,
+        UserManager userManager)
     {
         _apiProvider = apiProvider;
+        _userManager = userManager;
     }
 
     /// <summary>
@@ -68,6 +71,8 @@ public class SysCommonService : IDynamicApiController, ITransient
 
         //// 路由前缀
         //var defaultRoutePrefix = App.GetOptions<DynamicApiControllerSettingsOptions>().DefaultRoutePrefix;
+
+        //var menuIdList = _userManager.SuperAdmin ? new List<long>() : await GetMenuIdList();
 
         // 获取所有接口分组
         var apiDescriptionGroups = _apiProvider.ApiDescriptionGroups.Items;

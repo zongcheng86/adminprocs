@@ -475,7 +475,7 @@ public class SysTenantService : IDynamicApiController, ITransient
     [NonAction]
     public SqlSugarScopeProvider GetTenantDbConnectionScope(long tenantId)
     {
-        var iTenant = SqlSugarSetup.ITenant;
+        var iTenant = _sysTenantRep.AsTenant();
 
         // 若已存在租户库连接，则直接返回
         if (iTenant.IsAnyConnection(tenantId.ToString()))
