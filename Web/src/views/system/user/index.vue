@@ -20,6 +20,11 @@
 								</el-form-item>
 							</el-col>
 							<el-col class="mb5" :xs="24" :sm="12" :md="8" :lg="6" :xl="6">
+								<el-form-item label="职位名称">
+									<el-input v-model="state.queryParams.posName" placeholder="职位名称" clearable />
+								</el-form-item>
+							</el-col>
+							<el-col class="mb5" :xs="24" :sm="12" :md="8" :lg="6" :xl="6">
 								<el-form-item label="手机号码" prop="phone">
 									<el-input v-model="state.queryParams.phone" placeholder="手机号码" clearable @keyup.enter.native="handleQuery" />
 								</el-form-item>
@@ -113,6 +118,7 @@ const state = reactive({
 		orgId: -1,
 		account: undefined,
 		realName: undefined,
+		posName: undefined,
 		phone: undefined,
 	},
 	localPageParam: {
@@ -192,6 +198,7 @@ const resetQuery = async () => {
 	state.queryParams.orgId = -1;
 	state.queryParams.account = undefined;
 	state.queryParams.realName = undefined;
+	state.queryParams.posName = undefined;
 	state.queryParams.phone = undefined;
 	await xGrid.value?.commitProxy('reload');
 };

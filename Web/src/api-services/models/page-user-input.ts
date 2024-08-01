@@ -99,6 +99,14 @@ export interface PageUserInput {
     realName?: string | null;
 
     /**
+     * 职位名称
+     *
+     * @type {string}
+     * @memberof PageUserInput
+     */
+    posName?: string | null;
+
+    /**
      * 手机号
      *
      * @type {string}

@@ -14,13 +14,28 @@
 						</el-form-item>
 					</el-col>
 					<el-col class="mb5" :xs="24" :sm="12" :md="8" :lg="6" :xl="6">
-						<el-form-item label="显示名称" prop="displayTitle">
-							<el-input v-model="state.queryParams.displayTitle" clearable placeholder="显示名称" @keyup.enter.native="handleQuery" />
+						<el-form-item label="模块名称">
+							<el-input v-model="state.queryParams.controllerName" placeholder="方法名称" clearable />
 						</el-form-item>
 					</el-col>
 					<el-col class="mb5" :xs="24" :sm="12" :md="8" :lg="6" :xl="6">
-						<el-form-item label="操作人" prop="realName">
-							<el-input v-model="state.queryParams.realName" clearable placeholder="操作人" @keyup.enter.native="handleQuery" />
+						<el-form-item label="方法名称">
+							<el-input v-model="state.queryParams.actionName" placeholder="方法名称" clearable />
+						</el-form-item>
+					</el-col>
+					<el-col class="mb5" :xs="24" :sm="12" :md="8" :lg="6" :xl="6">
+						<el-form-item label="账号名称">
+							<el-input v-model="state.queryParams.account" placeholder="账号名称" clearable />
+						</el-form-item>
+					</el-col>
+					<el-col class="mb5" :xs="24" :sm="12" :md="8" :lg="6" :xl="6">
+						<el-form-item label="耗时">
+							<el-input v-model="state.queryParams.elapsed" placeholder="耗时>?MS" clearable />
+						</el-form-item>
+					</el-col>
+					<el-col class="mb5" :xs="24" :sm="12" :md="8" :lg="6" :xl="6">
+						<el-form-item label="IP地址">
+							<el-input v-model="state.queryParams.remoteIp" placeholder="IP地址" clearable />
 						</el-form-item>
 					</el-col>
 				</el-row>
@@ -114,8 +129,11 @@ const state = reactive({
 	queryParams: {
 		startTime: undefined,
 		endTime: undefined,
-		displayTitle: '',
-		realName: '',
+		controllerName: undefined,
+		actionName: undefined,
+		account: undefined,
+		elapsed: undefined,
+		remoteIp: undefined,
 	},
 	localPageParam: {
 		pageSize: 50 as number,
@@ -202,8 +220,11 @@ const handleQuery = async () => {
 const resetQuery = async () => {
 	state.queryParams.startTime = undefined;
 	state.queryParams.endTime = undefined;
-	state.queryParams.displayTitle = '';
-	state.queryParams.realName = '';
+	state.queryParams.controllerName = undefined;
+	state.queryParams.actionName = undefined;
+	state.queryParams.account = undefined;
+	state.queryParams.elapsed = undefined;
+	state.queryParams.remoteIp = undefined;
 	await xGrid.value?.commitProxy('reload');
 };
 

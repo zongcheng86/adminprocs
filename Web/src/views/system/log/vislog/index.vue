@@ -14,13 +14,31 @@
 						</el-form-item>
 					</el-col>
 					<el-col class="mb5" :xs="24" :sm="12" :md="8" :lg="6" :xl="6">
-						<el-form-item label="显示名称" prop="displayTitle">
-							<el-input v-model="state.queryParams.displayTitle" clearable placeholder="显示名称" @keyup.enter.native="handleQuery" />
+						<el-form-item label="方法名称">
+							<el-input v-model="state.queryParams.actionName" placeholder="方法名称" clearable />
 						</el-form-item>
 					</el-col>
 					<el-col class="mb5" :xs="24" :sm="12" :md="8" :lg="6" :xl="6">
-						<el-form-item label="操作人" prop="realName">
-							<el-input v-model="state.queryParams.realName" clearable placeholder="操作人" @keyup.enter.native="handleQuery" />
+						<el-form-item label="账号名称">
+							<el-input v-model="state.queryParams.account" placeholder="账号名称" clearable />
+						</el-form-item>
+					</el-col>
+					<el-col class="mb5" :xs="24" :sm="12" :md="8" :lg="6" :xl="6">
+						<el-form-item label="状态">
+							<el-select v-model="state.queryParams.status" placeholder="状态" clearable>
+								<el-option label="成功" :value="200" />
+								<el-option label="失败" :value="400" />
+							</el-select>
+						</el-form-item>
+					</el-col>
+					<el-col class="mb5" :xs="24" :sm="12" :md="8" :lg="6" :xl="6">
+						<el-form-item label="耗时">
+							<el-input v-model="state.queryParams.elapsed" placeholder="耗时>?MS" clearable />
+						</el-form-item>
+					</el-col>
+					<el-col class="mb5" :xs="24" :sm="12" :md="8" :lg="6" :xl="6">
+						<el-form-item label="IP地址">
+							<el-input v-model="state.queryParams.remoteIp" placeholder="IP地址" clearable />
 						</el-form-item>
 					</el-col>
 				</el-row>
@@ -79,10 +97,13 @@ const mapRef = ref<InstanceType<typeof VisMap>>();
 const shortcuts = useDateTimeShortCust();
 const state = reactive({
 	queryParams: {
-		startTime: undefined as string | undefined,
-		endTime: undefined as string | undefined,
-		displayTitle: '',
-		realName: '',
+		startTime: undefined,
+		endTime: undefined,
+		status: undefined,
+		actionName: undefined,
+		account: undefined,
+		elapsed: undefined,
+		remoteIp: undefined,
 	},
 	localPageParam: {
 		pageSize: 50 as number,
@@ -151,8 +172,11 @@ const handleQuery = async () => {
 const resetQuery = async () => {
 	state.queryParams.startTime = undefined;
 	state.queryParams.endTime = undefined;
-	state.queryParams.displayTitle = '';
-	state.queryParams.realName = '';
+	state.queryParams.status = undefined;
+	state.queryParams.actionName = undefined;
+	state.queryParams.account = undefined;
+	state.queryParams.elapsed = undefined;
+	state.queryParams.remoteIp = undefined;
 	await xGrid.value?.commitProxy('reload');
 };
 
