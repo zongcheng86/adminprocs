@@ -7,7 +7,6 @@ import { i18n } from '/@/i18n/index';
 import other from '/@/utils/other';
 import ElementPlus from 'element-plus';
 import '/@/theme/index.scss';
-import VueGridLayout from 'vue-grid-layout';
 // 动画库
 import 'animate.css';
 // 栅格布局
