@@ -1,11 +1,10 @@
 <template>
 	<div class="sys-region-container">
-		<el-row :gutter="5" style="width: 100%; height: 100%">
-			<el-col :span="6" :xs="24" style="display: flex; height: 100%">
+		<splitpanes class="default-theme">
+			<pane size="20" style="display: flex; flex: 1">
 				<RegionTree ref="regionTreeRef" @node-click="handleNodeChange" />
-			</el-col>
-
-			<el-col :span="18" :xs="24" style="display: flex; flex-direction: column; height: 100%">
+			</pane>
+			<pane size="80">
 				<el-card shadow="hover" :body-style="{ padding: '5px 5px 0 5px', display: 'flex', width: '100%', height: '100%', alignItems: 'start' }">
 					<el-form :model="state.queryParams" ref="queryForm" :show-message="false" :inlineMessage="true" label-width="auto" style="flex: 1 1 0%">
 						<el-row :gutter="10">
@@ -58,8 +57,8 @@
 						</template>
 					</vxe-grid>
 				</el-card>
-			</el-col>
-		</el-row>
+			</pane>
+		</splitpanes>
 
 		<EditRegion ref="editRegionRef" :title="state.title" @handleQuery="handleQuery" />
 	</div>
@@ -72,6 +71,8 @@ import { auth } from '/@/utils/authFunction';
 import { VxeGridInstance, VxeGridListeners, VxeGridPropTypes } from 'vxe-table';
 import { useVxeTable } from '/@/hooks/useVxeTableOptionsHook';
 import { Local } from '/@/utils/storage';
+import { Splitpanes, Pane } from 'splitpanes';
+import 'splitpanes/dist/splitpanes.css';
 
 import RegionTree from '/@/views/system/region/component/regionTree.vue';
 import EditRegion from '/@/views/system/region/component/editRegion.vue';

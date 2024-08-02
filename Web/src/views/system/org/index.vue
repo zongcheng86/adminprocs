@@ -1,11 +1,10 @@
 <template>
 	<div class="sys-org-container">
-		<el-row :gutter="5" style="width: 100%; height: 100%">
-			<el-col :span="4" :xs="24" style="display: flex; height: 100%">
+		<splitpanes class="default-theme">
+			<pane size="15" style="display: flex; flex: 1">
 				<OrgTree ref="orgTreeRef" @node-click="handleNodeChange" />
-			</el-col>
-
-			<el-col :span="20" :xs="24" style="display: flex; flex-direction: column; height: 100%">
+			</pane>
+			<pane size="85">
 				<el-card shadow="hover" :body-style="{ padding: '5px 5px 0 5px', display: 'flex', width: '100%', height: '100%', alignItems: 'start' }">
 					<el-form :model="state.queryParams" ref="queryForm" :show-message="false" :inlineMessage="true" label-width="auto" style="flex: 1 1 0%">
 						<el-row :gutter="10">
@@ -71,8 +70,8 @@
 						</template>
 					</vxe-grid>
 				</el-card>
-			</el-col>
-		</el-row>
+			</pane>
+		</splitpanes>
 
 		<EditOrg ref="editOrgRef" :title="state.title" :orgData="state.treeData" @reload="handleQuery" />
 	</div>
@@ -83,6 +82,8 @@ import { onMounted, reactive, ref, nextTick } from 'vue';
 import { ElMessageBox, ElMessage } from 'element-plus';
 import { VxeGridInstance, VxeGridListeners } from 'vxe-table';
 import { useVxeTable } from '/@/hooks/useVxeTableOptionsHook';
+import { Splitpanes, Pane } from 'splitpanes';
+import 'splitpanes/dist/splitpanes.css';
 
 import OrgTree from '/@/views/system/org/component/orgTree.vue';
 import EditOrg from '/@/views/system/org/component/editOrg.vue';
@@ -115,7 +116,7 @@ const options = useVxeTable<SysOrg>(
 		columns: [
 			// { type: 'checkbox', width: 40, fixed: 'left' },
 			{ type: 'seq', title: '序号', width: 60, fixed: 'left' },
-			{ field: 'name', title: '机构名称', minWidth: 200, showOverflow: 'tooltip', treeNode: true },
+			{ field: 'name', title: '机构名称', minWidth: 200, showOverflow: 'tooltip', treeNode: true, align: 'left', headerAlign: 'center' },
 			{ field: 'code', title: '机构编码', minWidth: 200, showOverflow: 'tooltip' },
 			{ field: 'level', title: '级别', minWidth: 70, showOverflow: 'tooltip' },
 			{ field: 'type', title: '机构类型', minWidth: 80, formatter: ({ cellValue }: any) => state.orgTypeList.find((u: any) => u.code == cellValue)?.value, showOverflow: 'tooltip' },

@@ -1,10 +1,10 @@
 <template>
 	<div class="sys-user-container">
-		<splitpanes>
-			<pane size="16">
+		<splitpanes class="default-theme">
+			<pane size="15" style="display: flex; flex: 1">
 				<OrgTree ref="orgTreeRef" @node-click="handleNodeChange" />
 			</pane>
-			<pane size="94">
+			<pane size="85">
 				<el-card shadow="hover" :body-style="{ padding: '5px 5px 0 5px', display: 'flex', width: '100%', height: '100%', alignItems: 'start' }">
 					<el-form :model="state.queryParams" ref="queryForm" :show-message="false" :inlineMessage="true" label-width="auto" style="flex: 1 1 0%">
 						<el-row :gutter="10">
