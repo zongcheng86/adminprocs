@@ -1,6 +1,6 @@
 <template>
 	<div class="sys-cache-container">
-		<NoticeBar text="系统缓存数据管理，请慎重操作！" leftIcon="iconfont icon-tongzhi2" background="var(--el-color-primary-light-9)" color="var(--el-color-primary)" style="margin-bottom: 5px" />
+		<NoticeBar text="系统缓存数据管理，请慎重操作！" style="margin-bottom: 5px" />
 		<splitpanes class="default-theme">
 			<pane size="20">
 				<el-card shadow="hover" header="缓存列表" v-loading="state.loading" style="height: 100%" body-style="height:100%; overflow:auto">

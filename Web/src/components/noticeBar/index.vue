@@ -3,7 +3,9 @@
 		<div class="notice-bar-warp" :style="{ color, fontSize: `${size}px` }">
 			<i v-if="leftIcon" class="notice-bar-warp-left-icon" :class="leftIcon"></i>
 			<div class="notice-bar-warp-text-box" ref="noticeBarWarpRef">
-				<div class="notice-bar-warp-text" ref="noticeBarTextRef" v-if="!scrollable">{{ text }}</div>
+				<div class="notice-bar-warp-text" ref="noticeBarTextRef" v-if="!scrollable">
+					<div v-html="text" data-slate-editor />
+				</div>
 				<div class="notice-bar-warp-slot" v-else><slot /></div>
 			</div>
 			<SvgIcon :name="rightIcon" v-if="rightIcon" class="notice-bar-warp-right-icon" @click="onRightIconClick" />
@@ -24,7 +26,7 @@ const props = defineProps({
 	// 通知文本内容
 	text: {
 		type: String,
-		default: () => '',
+		default: () => '欢迎使用 Admin.NET 通用权限开发框架 <a href="https://gitee.com/zuohuaijun/Admin.NET" target="_blank">https://gitee.com/zuohuaijun/Admin.NET</a>',
 	},
 	// 通知文本颜色
 	color: {
@@ -64,7 +66,7 @@ const props = defineProps({
 	// 自定义左侧图标
 	leftIcon: {
 		type: String,
-		default: () => '',
+		default: () => 'iconfont icon-tongzhi2',
 	},
 	// 自定义右侧图标
 	rightIcon: {
