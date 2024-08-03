@@ -133,6 +133,7 @@ const state = reactive({
 	capsLockVisible: false,
 });
 
+// 页面初始化
 onMounted(async () => {
 	// 若URL带有Token参数（第三方登录）
 	var accessToken = route.query.token;
@@ -141,9 +142,8 @@ onMounted(async () => {
 	}
 
 	// 获取登录配置
-	var res1 = await getAPI(SysAuthApi).apiSysAuthLoginConfigGet();
-	state.secondVerEnabled = res1.data.result.secondVerEnabled ?? true;
-	state.captchaEnabled = res1.data.result.captchaEnabled ?? true;
+	state.secondVerEnabled = themeConfig.value.secondVer ?? true;
+	state.captchaEnabled = themeConfig.value.captcha ?? true;
 
 	// 获取验证码
 	getCaptcha();
@@ -152,7 +152,7 @@ onMounted(async () => {
 	document.addEventListener('keyup', handleKeyPress);
 });
 
-// 页面初始化
+// 页面卸载
 onUnmounted(() => {
 	document.removeEventListener('keyup', handleKeyPress);
 });
