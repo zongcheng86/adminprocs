@@ -15,7 +15,7 @@
 					</el-col>
 					<el-col class="mb5" :xs="24" :sm="12" :md="8" :lg="6" :xl="6">
 						<el-form-item label="模块名称">
-							<el-input v-model="state.queryParams.controllerName" placeholder="方法名称" clearable />
+							<el-input v-model="state.queryParams.controllerName" placeholder="模块名称" clearable />
 						</el-form-item>
 					</el-col>
 					<el-col class="mb5" :xs="24" :sm="12" :md="8" :lg="6" :xl="6">
