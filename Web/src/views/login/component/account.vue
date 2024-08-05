@@ -146,7 +146,7 @@ onMounted(async () => {
 	}
 
 	// 获取登录配置
-	state.secondVerEnabled = themeConfig.value.secondVer ?? true;
+	state.secondVerEnabled = themeConfig.value.secondVer ?? false;
 	state.captchaEnabled = themeConfig.value.captcha ?? true;
 
 	// 获取验证码

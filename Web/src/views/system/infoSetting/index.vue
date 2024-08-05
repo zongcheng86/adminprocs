@@ -37,14 +37,14 @@
 				<el-descriptions-item label="ICP地址">
 					<el-input v-model="state.formData.sysIcpUrl" />
 				</el-descriptions-item>
-				<el-descriptions-item label="登录二次验证">
-					<el-radio-group v-model="state.formData.sysSecondVer">
+				<el-descriptions-item label="图形验证码">
+					<el-radio-group v-model="state.formData.sysCaptcha">
 						<el-radio :value="true">启用</el-radio>
 						<el-radio :value="false">禁用</el-radio>
 					</el-radio-group>
 				</el-descriptions-item>
-				<el-descriptions-item label="图形验证码">
-					<el-radio-group v-model="state.formData.sysCaptcha">
+				<el-descriptions-item label="登录二次验证">
+					<el-radio-group v-model="state.formData.sysSecondVer">
 						<el-radio :value="true">启用</el-radio>
 						<el-radio :value="false">禁用</el-radio>
 					</el-radio-group>
@@ -81,8 +81,8 @@ const state = reactive({
 		sysCopyright: '',
 		sysIcp: '',
 		sysIcpUrl: '',
-		sysSecondVer: undefined,
-		sysCaptcha: undefined,
+		sysSecondVer: false,
+		sysCaptcha: true,
 	},
 });
 
@@ -123,8 +123,11 @@ const onSave = async () => {
 
 		// 清空 file 变量
 		state.file = undefined;
-		await loadData();
+		// await loadData();
 		ElMessage.success('保存成功');
+
+		// 刷新浏览器
+		window.location.reload();
 	} finally {
 		nextTick(() => {
 			state.isLoading = false;
