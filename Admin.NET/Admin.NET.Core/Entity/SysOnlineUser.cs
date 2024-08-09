@@ -65,4 +65,10 @@ public partial class SysOnlineUser : EntityTenantId
     [SugarColumn(ColumnDescription = "操作系统", Length = 128)]
     [MaxLength(128)]
     public string? Os { get; set; }
+
+    /// <summary>
+    /// 登陆模式
+    /// </summary>
+    [SugarColumn(ColumnDescription = "登陆模式")]
+    public LoginModeEnum LoginMode { get; set; }
 }

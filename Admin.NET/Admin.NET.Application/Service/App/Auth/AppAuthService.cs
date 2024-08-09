@@ -99,7 +99,7 @@ public class AppAuthService : IDynamicApiController, ITransient
         // 登录成功则清空密码错误次数
         _sysCacheService.Remove(keyPasswordErrorTimes);
 
-        return await CreateToken(user);
+        return await CreateToken(user, input.LoginMode);
     }
 
     /// <summary>
@@ -148,19 +148,23 @@ public class AppAuthService : IDynamicApiController, ITransient
         var user = await _sysUserRep.AsQueryable().Includes(t => t.SysOrg).ClearFilter().FirstAsync(u => u.Phone.Equals(input.Phone));
         _ = user ?? throw Oops.Oh(ErrorCodeEnum.D0009);
 
-        return await CreateToken(user);
+        return await CreateToken(user, input.LoginMode);
     }
 
     /// <summary>
     /// 生成Token令牌 🔖
     /// </summary>
     /// <param name="user"></param>
+    /// <param name="loginMode"></param>
     /// <returns></returns>
     [NonAction]
-    public virtual async Task<LoginOutput> CreateToken(SysUser user)
+    public virtual async Task<LoginOutput> CreateToken(SysUser user, LoginModeEnum loginMode)
     {
+        // 兼容处理前端未传递loginMode,导致收不到消息
+        if (loginMode == 0) loginMode = LoginModeEnum.PC;
+
         // 单用户登录
-        await _sysOnlineUserService.SingleLogin(user.Id);
+        await _sysOnlineUserService.SingleLogin(user.Id, loginMode);
 
         // 生成Token令牌
         var tokenExpire = await _sysConfigService.GetTokenExpire();
@@ -174,6 +178,7 @@ public class AppAuthService : IDynamicApiController, ITransient
             { AppClaimConst.OrgId, user.OrgId },
             { AppClaimConst.OrgName, user.SysOrg?.Name },
             { AppClaimConst.OrgType, user.SysOrg?.Type },
+            { ClaimConst.LoginMode, loginMode },
         }, tokenExpire);
 
         // 生成刷新Token令牌

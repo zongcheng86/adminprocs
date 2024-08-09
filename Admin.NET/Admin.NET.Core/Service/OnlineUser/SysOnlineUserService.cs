@@ -74,16 +74,21 @@ public class SysOnlineUserService : IDynamicApiController, ITransient
     /// <summary>
     /// 单用户登录
     /// </summary>
+    /// <param name="userId"></param>
+    /// <param name="loginMode"></param>
     /// <returns></returns>
     [NonAction]
-    public async Task SingleLogin(long userId)
+    public async Task SingleLogin(long userId, LoginModeEnum loginMode)
     {
         if (await _sysConfigService.GetConfigValue<bool>(ConfigConst.SysSingleLogin))
         {
             var users = await _sysOnlineUerRep.GetListAsync(u => u.UserId == userId);
             foreach (var user in users)
             {
-                await ForceOffline(user);
+                if (loginMode == user.LoginMode)
+                {
+                    await ForceOffline(user);
+                }
             }
         }
     }
