@@ -279,7 +279,8 @@ public class SysFileService : IDynamicApiController, ITransient
     /// </summary>
     /// <param name="input"></param>
     /// <returns></returns>
-    private async Task<SysFile> GetFile([FromQuery] FileInput input)
+    [DisplayName("获取文件")]
+    public async Task<SysFile> GetFile([FromQuery] FileInput input)
     {
         var file = await _sysFileRep.CopyNew().GetFirstAsync(u => u.Id == input.Id);
         return file ?? throw Oops.Oh(ErrorCodeEnum.D8000);

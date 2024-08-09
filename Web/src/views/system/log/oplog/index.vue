@@ -15,7 +15,7 @@
 					</el-col>
 					<el-col class="mb5" :xs="24" :sm="12" :md="8" :lg="6" :xl="6">
 						<el-form-item label="模块名称">
-							<el-input v-model="state.queryParams.controllerName" placeholder="方法名称" clearable />
+							<el-input v-model="state.queryParams.controllerName" placeholder="模块名称" clearable />
 						</el-form-item>
 					</el-col>
 					<el-col class="mb5" :xs="24" :sm="12" :md="8" :lg="6" :xl="6">
@@ -56,6 +56,7 @@
 		<el-card class="full-table" shadow="hover" style="margin-top: 5px">
 			<vxe-grid ref="xGrid" class="xGrid-style" v-bind="options" v-on="gridEvents" @cell-dblclick="handleView">
 				<template #toolbar_buttons>
+					<el-button icon="ele-FolderOpened" type="primary" @click="exportLog" v-auth="'sysLogOp/export'"> 导出 </el-button>
 					<el-button icon="ele-DeleteFilled" type="danger" @click="handleClear" v-auth="'sysLogOp/clear'"> 清空 </el-button>
 				</template>
 				<template #toolbar_tools> </template>
@@ -115,6 +116,7 @@ import { auth } from '/@/utils/authFunction';
 import { VxeGridInstance, VxeGridListeners, VxeGridPropTypes } from 'vxe-table';
 import { useVxeTable } from '/@/hooks/useVxeTableOptionsHook';
 import { Local } from '/@/utils/storage';
+import { downloadByData, getFileName } from '/@/utils/download';
 import VueJsonPretty from 'vue-json-pretty';
 import 'vue-json-pretty/lib/styles.css';
 import { StringToObj } from '/@/utils/json-utils';
@@ -260,6 +262,16 @@ const handleView = async ({ row }: any) => {
 	state.detail.requestParam = StringToObj(data?.result?.requestParam);
 	state.detail.returnResult = StringToObj(data?.result?.returnResult);
 	state.visible = true;
+};
+
+// 导出日志
+const exportLog = async () => {
+	options.loading = true;
+	var res = await getAPI(SysLogOpApi).apiSysLogOpExportPost(state.queryParams, { responseType: 'blob' });
+	options.loading = false;
+
+	var fileName = getFileName(res.headers);
+	downloadByData(res.data as any, fileName);
 };
 </script>
 

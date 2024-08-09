@@ -37,6 +37,19 @@
 				<el-descriptions-item label="ICP地址">
 					<el-input v-model="state.formData.sysIcpUrl" />
 				</el-descriptions-item>
+				<el-descriptions-item label="图形验证码">
+					<el-radio-group v-model="state.formData.sysCaptcha">
+						<el-radio :value="true">启用</el-radio>
+						<el-radio :value="false">禁用</el-radio>
+					</el-radio-group>
+				</el-descriptions-item>
+				<el-descriptions-item label="登录二次验证">
+					<el-radio-group v-model="state.formData.sysSecondVer">
+						<el-radio :value="true">启用</el-radio>
+						<el-radio :value="false">禁用</el-radio>
+					</el-radio-group>
+				</el-descriptions-item>
+
 				<template #extra>
 					<el-button type="primary" icon="ele-SuccessFilled" @click="onSave">保存</el-button>
 				</template>
@@ -68,6 +81,8 @@ const state = reactive({
 		sysCopyright: '',
 		sysIcp: '',
 		sysIcpUrl: '',
+		sysSecondVer: false,
+		sysCaptcha: true,
 	},
 });
 
@@ -101,13 +116,18 @@ const onSave = async () => {
 			sysCopyright: state.formData.sysCopyright,
 			sysIcp: state.formData.sysIcp,
 			sysIcpUrl: state.formData.sysIcpUrl,
+			sysSecondVer: state.formData.sysSecondVer,
+			sysCaptcha: state.formData.sysCaptcha,
 		});
 		if (res.data!.type !== 'success') return;
 
 		// 清空 file 变量
 		state.file = undefined;
-		await loadData();
+		// await loadData();
 		ElMessage.success('保存成功');
+
+		// 刷新浏览器
+		window.location.reload();
 	} finally {
 		nextTick(() => {
 			state.isLoading = false;
@@ -134,6 +154,8 @@ const loadData = async () => {
 			sysCopyright: result.sysCopyright,
 			sysIcp: result.sysIcp,
 			sysIcpUrl: result.sysIcpUrl,
+			sysSecondVer: result.sysSecondVer,
+			sysCaptcha: result.sysCaptcha,
 		};
 	} finally {
 		nextTick(() => {

@@ -1,13 +1,21 @@
 <template>
+	<div>
+		<NoticeBar style="margin: 4px" />
+		<div style="float: right; margin: -35px 10px 0 0">
+			<el-button v-if="customizing" type="warning" icon="ele-Check" circle plain @click="save"></el-button>
+			<el-button v-else type="warning" icon="ele-Edit" circle plain @click="custom"></el-button>
+		</div>
+	</div>
+
 	<div :class="['widgets-home', customizing ? 'customizing' : '']" ref="main">
 		<div class="widgets-content">
-			<div class="widgets-top">
+			<!-- <div class="widgets-top">
 				<div class="widgets-top-title">控制台</div>
 				<div class="widgets-top-actions">
 					<el-button v-if="customizing" type="primary" icon="ele-Check" round @click="save">完成</el-button>
 					<el-button v-else type="primary" icon="ele-Edit" round @click="custom">自定义</el-button>
 				</div>
-			</div>
+			</div> -->
 			<div class="widgets" ref="widgetsRef">
 				<div class="widgets-wrapper">
 					<div v-if="nowCompsList.length <= 0" class="no-widgets">
@@ -15,29 +23,19 @@
 					</div>
 					<el-row :gutter="8">
 						<el-col v-for="(item, index) in grid.layout" :key="index" :md="item" :xs="24">
-							<draggable
-								v-model="grid.copmsList[index]"
-								animation="200"
-								handle=".customize-overlay"
-								group="people"
-								item-key="com"
-								drag-class="aaaaa"
-								force-fallback
-								fallback-on-body
-								class="draggable-box"
-							>
-								<template #item="{ element }">
+							<VueDraggable v-model="grid.copmsList[index]" :animation="200" group="grid" handle=".customize-overlay" class="draggable-box">
+								<div v-for="item in grid.copmsList[index]" :key="item">
 									<div class="widgets-item mb8">
-										<component :is="allComps[element]"></component>
+										<component :is="allComps[item]"></component>
 										<div v-if="customizing" class="customize-overlay">
-											<el-button class="close" type="danger" plain icon="ele-Close" @click="remove(element)"></el-button>
-											<label v-if="allComps[element]">
-												<el-icon> <component :is="allComps[element].icon" /> </el-icon>{{ allComps[element].title }}
+											<el-button class="close" type="danger" plain icon="ele-Close" @click="remove(item)"></el-button>
+											<label v-if="allComps[item]">
+												<el-icon> <component :is="allComps[item].icon" /> </el-icon>{{ allComps[item].title }}
 											</label>
 										</div>
 									</div>
-								</template>
-							</draggable>
+								</div>
+							</VueDraggable>
 						</el-col>
 					</el-row>
 				</div>
@@ -136,10 +134,11 @@
 
 <script setup lang="ts">
 import { ref, computed, onMounted, nextTick } from 'vue';
-import draggable from 'vuedraggable';
+import { VueDraggable } from 'vue-draggable-plus';
 import { clone } from '/@/utils/arrayOperation';
 import allComps from './components/index';
 import { Local } from '/@/utils/storage';
+import NoticeBar from '/@/components/noticeBar/index.vue';
 
 interface Grid {
 	layout: number[];
@@ -148,7 +147,7 @@ interface Grid {
 const defaultGrid = {
 	layout: [12, 6, 6],
 	copmsList: [
-		['welcome', 'commit'],
+		['welcome', 'myapp', 'commit'],
 		['about', 'version'],
 		['timer', 'schedule'],
 	],
@@ -266,7 +265,7 @@ const close = () => {
 	box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
 	position: relative;
 	overflow: auto;
-	padding-top: 20px;
+	padding-top: 10px;
 }
 .widgets-aside-title {
 	margin-top: 10px;

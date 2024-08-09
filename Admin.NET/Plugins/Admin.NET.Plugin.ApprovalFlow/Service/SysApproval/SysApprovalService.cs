@@ -42,7 +42,7 @@ public class SysApprovalService : ITransient
                 var funcName = path[2];
                 var typeName = path[3];
 
-                var list = await App.GetService<ApprovalFlowService>().FormRoutes();
+                var list = await App.GetRequiredService<ApprovalFlowService>().FormRoutes();
                 if (list.Any(u => u.Contains(funcName) && u.Contains(typeName)))
                 {
                     var approvalFlow = new ApprovalFlowRecord

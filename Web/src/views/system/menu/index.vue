@@ -109,7 +109,7 @@ const options = useVxeTable<SysMenu>(
 		columns: [
 			// { type: 'checkbox', width: 40, fixed: 'left' },
 			{ type: 'seq', title: '序号', width: 60, fixed: 'left' },
-			{ field: 'title', title: '菜单名称', minWidth: 180, showOverflow: 'tooltip', treeNode: true, slots: { default: 'row_title' } },
+			{ field: 'title', title: '菜单名称', minWidth: 180, showOverflow: 'tooltip', treeNode: true, align: 'left', headerAlign: 'center', slots: { default: 'row_title' } },
 			{ field: 'type', title: '菜单类型', minWidth: 100, showOverflow: 'tooltip', slots: { default: 'row_type' } },
 			{ field: 'path', title: '路由路径', minWidth: 150, showOverflow: 'tooltip' },
 			{ field: 'component', title: '组件路径', minWidth: 150, showOverflow: 'tooltip' },

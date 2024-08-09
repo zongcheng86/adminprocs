@@ -1,11 +1,10 @@
 <template>
 	<div class="sys-user-container">
-		<el-row :gutter="5" style="width: 100%; height: 100%">
-			<el-col :span="4" :xs="24" style="display: flex; height: 100%">
-				<OrgTree ref="treeRef" @node-click="handleNodeChange" />
-			</el-col>
-
-			<el-col :span="20" :xs="24" style="display: flex; flex-direction: column; height: 100%">
+		<splitpanes class="default-theme">
+			<pane size="15" style="display: flex">
+				<OrgTree ref="orgTreeRef" @node-click="handleNodeChange" />
+			</pane>
+			<pane size="85" style="display: flex; flex-direction: column">
 				<el-card shadow="hover" :body-style="{ padding: '5px 5px 0 5px', display: 'flex', width: '100%', height: '100%', alignItems: 'start' }">
 					<el-form :model="state.queryParams" ref="queryForm" :show-message="false" :inlineMessage="true" label-width="auto" style="flex: 1 1 0%">
 						<el-row :gutter="10">
@@ -44,7 +43,7 @@
 					</el-row>
 				</el-card>
 
-				<el-card class="full-table" shadow="hover" style="margin-top: 5px">
+				<el-card class="full-table" shadow="hover" style="margin-top: 5px; flex: 1">
 					<vxe-grid ref="xGrid" class="xGrid-style" v-bind="options" v-on="gridEvents">
 						<template #toolbar_buttons>
 							<el-button type="primary" icon="ele-Plus" @click="handleAdd" v-auth="'sysUser/add'"> 新增 </el-button>
@@ -86,8 +85,8 @@
 						</template>
 					</vxe-grid>
 				</el-card>
-			</el-col>
-		</el-row>
+			</pane>
+		</splitpanes>
 
 		<EditUser ref="editUserRef" :title="state.title" :orgData="state.treeData" @handleQuery="handleQuery" />
 	</div>
@@ -100,6 +99,8 @@ import { VxeGridInstance, VxeGridListeners, VxeGridPropTypes } from 'vxe-table';
 import { useVxeTable } from '/@/hooks/useVxeTableOptionsHook';
 import { Local } from '/@/utils/storage';
 import XEUtils from 'xe-utils';
+import { Splitpanes, Pane } from 'splitpanes';
+import 'splitpanes/dist/splitpanes.css';
 
 import OrgTree from '/@/views/system/org/component/orgTree.vue';
 import EditUser from '/@/views/system/user/component/editUser.vue';
