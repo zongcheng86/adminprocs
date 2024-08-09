@@ -50,9 +50,14 @@ public class SysMessageService : IDynamicApiController, ITransient
         // 是否开启单用户登录
         if (await _sysConfigService.GetConfigValue<bool>(ConfigConst.SysSingleLogin))
         {
-            var user = _sysCacheService.Get<SysOnlineUser>(cacheKey);
-            if (user == null) return;
-            await _chatHubContext.Clients.AllExcept(user.ConnectionId).ReceiveMessage(input);
+            var values = Enum.GetValues(typeof(LoginModeEnum)).Cast<LoginModeEnum>().ToList();
+
+            foreach (var value in values)
+            {
+                var user = _sysCacheService.Get<SysOnlineUser>(cacheKey + value);
+                if (user == null) continue;
+                await _chatHubContext.Clients.AllExcept(user.ConnectionId).ReceiveMessage(input);
+            }
         }
         else
         {
@@ -78,9 +83,14 @@ public class SysMessageService : IDynamicApiController, ITransient
         // 是否开启单用户登录
         if (await _sysConfigService.GetConfigValue<bool>(ConfigConst.SysSingleLogin))
         {
-            var user = _sysCacheService.Get<SysOnlineUser>(cacheKey);
-            if (user == null) return;
-            await _chatHubContext.Clients.Client(user.ConnectionId).ReceiveMessage(input);
+            var values = Enum.GetValues(typeof(LoginModeEnum)).Cast<LoginModeEnum>().ToList();
+
+            foreach (var value in values)
+            {
+                var user = _sysCacheService.Get<SysOnlineUser>(cacheKey + value);
+                if (user == null) continue;
+                await _chatHubContext.Clients.Client(user.ConnectionId).ReceiveMessage(input);
+            }
         }
         else
         {
@@ -109,8 +119,13 @@ public class SysMessageService : IDynamicApiController, ITransient
             // 是否开启单用户登录
             if (await _sysConfigService.GetConfigValue<bool>(ConfigConst.SysSingleLogin))
             {
-                var user = _sysCacheService.Get<SysOnlineUser>(cacheKey);
-                if (user != null) userList.Add(user.ConnectionId);
+                var values = Enum.GetValues(typeof(LoginModeEnum)).Cast<LoginModeEnum>().ToList();
+
+                foreach (var value in values)
+                {
+                    var user = _sysCacheService.Get<SysOnlineUser>(cacheKey + value);
+                    if (user != null) userList.Add(user.ConnectionId);
+                }
             }
             else
             {

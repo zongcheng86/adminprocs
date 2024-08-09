@@ -47,6 +47,7 @@ public class OnlineUserHub : Hub<IOnlineUserHub>
         var account = httpContext.User.FindFirst(ClaimConst.Account)?.Value;
         var realName = httpContext.User.FindFirst(ClaimConst.RealName)?.Value;
         var tenantId = (httpContext.User.FindFirst(ClaimConst.TenantId)?.Value).ToLong();
+        var loginMode = (LoginModeEnum)(httpContext.User.FindFirst(ClaimConst.LoginMode)?.Value).ToInt();
 
         var user = new SysOnlineUser
         {
@@ -59,13 +60,14 @@ public class OnlineUserHub : Hub<IOnlineUserHub>
             Browser = httpContext.GetClientBrowser(),
             Os = httpContext.GetClientOs(),
             TenantId = tenantId,
+            LoginMode = loginMode,
         };
         await _sysOnlineUerRep.InsertAsync(user);
 
         // 是否开启单用户登录
         if (await _sysConfigService.GetConfigValue<bool>(ConfigConst.SysSingleLogin))
         {
-            _sysCacheService.Set(CacheConst.KeyUserOnline + user.UserId, user);
+            _sysCacheService.Set(CacheConst.KeyUserOnline + user.UserId + loginMode, user);
         }
         else
         {
