@@ -109,7 +109,7 @@ public class SysOAuthService : IDynamicApiController, ITransient
             wechatUser = await _sysOAuthUserRep.AsQueryable().Includes(u => u.SysUser).ClearFilter().FirstAsync(u => u.OpenId == openIdClaim.Value);
         }
 
-        // 构建Token令牌 TODO 这里先默认所有回调登陆的都是PC
+        // 构建Token令牌，默认回调登录为PC模式
         var token = await App.GetRequiredService<SysAuthService>().CreateToken(wechatUser.SysUser, LoginModeEnum.PC);
 
         return new RedirectResult($"{redirectUrl}/#/login?token={token.AccessToken}");

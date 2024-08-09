@@ -36,7 +36,7 @@ public class LoginInput
     public string Code { get; set; }
 
     /// <summary>
-    /// 登陆模式
+    /// 登录模式
     /// </summary>
     public LoginModeEnum LoginMode { get; set; }
 }
@@ -59,7 +59,7 @@ public class LoginPhoneInput
     public string Code { get; set; }
 
     /// <summary>
-    /// 登陆模式
+    /// 登录模式
     /// </summary>
     public LoginModeEnum LoginMode { get; set; }
 }

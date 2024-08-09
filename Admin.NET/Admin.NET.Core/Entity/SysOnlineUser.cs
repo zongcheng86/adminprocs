@@ -67,8 +67,8 @@ public partial class SysOnlineUser : EntityTenantId
     public string? Os { get; set; }
 
     /// <summary>
-    /// 登陆模式
+    /// 登录模式
     /// </summary>
-    [SugarColumn(ColumnDescription = "登陆模式")]
+    [SugarColumn(ColumnDescription = "登录模式")]
     public LoginModeEnum LoginMode { get; set; }
 }

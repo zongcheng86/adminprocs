@@ -9,7 +9,8 @@ import { CodeInspectorPlugin } from 'code-inspector-plugin';
 import fs from 'fs';
 import { visualizer } from 'rollup-plugin-visualizer';
 import { webUpdateNotice } from '@plugin-web-update-notification/vite';
-import UnoCSS from 'unocss/vite'
+import UnoCSS from 'unocss/vite';
+
 const pathResolve = (dir: string) => {
 	return resolve(__dirname, '.', dir);
 };
