@@ -280,7 +280,7 @@ public class SysWechatPayService : IDynamicApiController, ITransient
     }
 
     /// <summary>
-    /// 退款申请
+    /// 退款申请 🔖
     /// https://pay.weixin.qq.com/docs/merchant/apis/mini-program-payment/create.html
     /// </summary>
     /// <param name="input"></param>
@@ -332,7 +332,7 @@ public class SysWechatPayService : IDynamicApiController, ITransient
     }
 
     /// <summary>
-    /// 查询单笔退款（通过商户退款单号）
+    /// 查询单笔退款（通过商户退款单号） 🔖
     /// https://pay.weixin.qq.com/docs/merchant/apis/mini-program-payment/query-by-out-refund-no.html
     /// </summary>
     /// <param name="outRefundNumber"></param>
@@ -348,12 +348,12 @@ public class SysWechatPayService : IDynamicApiController, ITransient
     }
 
     /// <summary>
-    /// 微信支付订单号查询(校正)
+    /// 微信支付订单号查询（校正） 🔖
     /// https://api.mch.weixin.qq.com/v3/pay/transactions/id/{transaction_id}
     /// </summary>
     /// <param name="transactionId"></param>
     /// <returns></returns>
-    [DisplayName("微信支付订单号查询(校正)")]
+    [DisplayName("微信支付订单号查询（校正）")]
     public async Task<WechatPayOutput> GetPayTransactionByIdAsync(string transactionId)
     {
         if (string.IsNullOrEmpty(transactionId))
@@ -389,12 +389,12 @@ public class SysWechatPayService : IDynamicApiController, ITransient
     }
 
     /// <summary>
-    /// 商户订单号查询(校正)
+    /// 商户订单号查询（校正） 🔖
     ///  https://api.mch.weixin.qq.com/v3/pay/transactions/out-trade-no/{out_trade_no}
     /// </summary>
     /// <param name="outTradeNumber"></param>
     /// <returns></returns>
-    [DisplayName("微信商户订单号查询(校正)")]
+    [DisplayName("微信商户订单号查询（校正）")]
     public async Task<WechatPayOutput> GetPayTransactionByOutTradeNumberAsync(string outTradeNumber)
     {
         if (string.IsNullOrEmpty(outTradeNumber))
@@ -431,11 +431,11 @@ public class SysWechatPayService : IDynamicApiController, ITransient
     }
 
     /// <summary>
-    /// 获取支付记录列表(分页)
+    /// 获取支付记录分页列表 🔖
     /// </summary>
     /// <param name="input">PageSysWechatPayInput</param>
     /// <returns></returns>
-    [DisplayName("获取支付记录列表(分页)")]
+    [DisplayName("获取支付记录分页列表")]
     public async Task<SqlSugarPagedList<SysWechatPay>> PageAsync(PageSysWechatPayInput input)
     {
         var query = _sysWechatPayRep.AsQueryable()

@@ -79,24 +79,18 @@ namespace Admin.NET.Web.Core
         /// <returns></returns>
         private static async Task<bool> CheckAuthorizeAsync(DefaultHttpContext httpContext)
         {
-            // 排除超管权限
+            // 排除超管账号
             if (App.User.FindFirst(ClaimConst.AccountType)?.Value == ((int)AccountTypeEnum.SuperAdmin).ToString())
                 return true;
 
-            // 接口路由权限
+            // 当前接口路由
             var path = httpContext.Request.Path.ToString();
-
             var serviceScope = httpContext.RequestServices.CreateScope();
+
+            // 若当前路由在已有角色接口资源里面则放行
             var sysRoleService = serviceScope.ServiceProvider.GetRequiredService<SysRoleService>();
-
-            // 若当前路由在基础接口资源集合里面则放行
-            var baseApis = await sysRoleService.GetBaseApiList();
-            if (baseApis.Exists(u => path.Contains(u, StringComparison.CurrentCultureIgnoreCase)))
-                return true;
-
-            // 判断当前路由是否在角色已有接口资源里面
             var roleApis = await sysRoleService.GetUserApiList();
-            return roleApis.Exists(u => path.Contains(u, StringComparison.CurrentCultureIgnoreCase));
+            return roleApis.Exists(u => path.Equals(u, StringComparison.CurrentCultureIgnoreCase));
         }
     }
 }

@@ -81,7 +81,7 @@ export const SysWxOpenApiAxiosParamCreator = function (configuration?: Configura
         },
         /**
          * 
-         * @summary 生成二维码
+         * @summary 生成小程序二维码 🔖
          * @param {GenerateQRImageInput} [body] 扫码进入的小程序页面路径，最大长度 128 个字符，不能为空； eg: pages / index ? id &#x3D; AY000001
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -467,7 +467,7 @@ export const SysWxOpenApiFp = function(configuration?: Configuration) {
         },
         /**
          * 
-         * @summary 生成二维码
+         * @summary 生成小程序二维码 🔖
          * @param {GenerateQRImageInput} [body] 扫码进入的小程序页面路径，最大长度 128 个字符，不能为空； eg: pages / index ? id &#x3D; AY000001
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -587,7 +587,7 @@ export const SysWxOpenApiFactory = function (configuration?: Configuration, base
         },
         /**
          * 
-         * @summary 生成二维码
+         * @summary 生成小程序二维码 🔖
          * @param {GenerateQRImageInput} [body] 扫码进入的小程序页面路径，最大长度 128 个字符，不能为空； eg: pages / index ? id &#x3D; AY000001
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -681,7 +681,7 @@ export class SysWxOpenApi extends BaseAPI {
     }
     /**
      * 
-     * @summary 生成二维码
+     * @summary 生成小程序二维码 🔖
      * @param {GenerateQRImageInput} [body] 扫码进入的小程序页面路径，最大长度 128 个字符，不能为空； eg: pages / index ? id &#x3D; AY000001
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}

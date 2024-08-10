@@ -83,7 +83,7 @@ export const SysWechatPayApiAxiosParamCreator = function (configuration?: Config
         },
         /**
          * 
-         * @summary 获取支付记录列表(分页)
+         * @summary 获取支付记录分页列表 🔖
          * @param {PageSysWechatPayInput} [body] PageSysWechatPayInput
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -314,7 +314,7 @@ export const SysWechatPayApiAxiosParamCreator = function (configuration?: Config
         },
         /**
          * 
-         * @summary 微信支付订单号查询(校正)  https://api.mch.weixin.qq.com/v3/pay/transactions/id/{transaction_id}
+         * @summary 微信支付订单号查询（校正） 🔖  https://api.mch.weixin.qq.com/v3/pay/transactions/id/{transaction_id}
          * @param {string} transactionId 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -363,7 +363,7 @@ export const SysWechatPayApiAxiosParamCreator = function (configuration?: Config
         },
         /**
          * 
-         * @summary 商户订单号查询(校正)   https://api.mch.weixin.qq.com/v3/pay/transactions/out-trade-no/{out_trade_no}
+         * @summary 商户订单号查询（校正） 🔖   https://api.mch.weixin.qq.com/v3/pay/transactions/out-trade-no/{out_trade_no}
          * @param {string} outTradeNumber 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -460,7 +460,7 @@ export const SysWechatPayApiAxiosParamCreator = function (configuration?: Config
         },
         /**
          * 
-         * @summary 查询单笔退款（通过商户退款单号）  https://pay.weixin.qq.com/docs/merchant/apis/mini-program-payment/query-by-out-refund-no.html
+         * @summary 查询单笔退款（通过商户退款单号） 🔖  https://pay.weixin.qq.com/docs/merchant/apis/mini-program-payment/query-by-out-refund-no.html
          * @param {string} outRefundNumber 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -509,7 +509,7 @@ export const SysWechatPayApiAxiosParamCreator = function (configuration?: Config
         },
         /**
          * 
-         * @summary 退款申请  https://pay.weixin.qq.com/docs/merchant/apis/mini-program-payment/create.html
+         * @summary 退款申请 🔖  https://pay.weixin.qq.com/docs/merchant/apis/mini-program-payment/create.html
          * @param {RefundRequestInput} [body] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -580,7 +580,7 @@ export const SysWechatPayApiFp = function(configuration?: Configuration) {
         },
         /**
          * 
-         * @summary 获取支付记录列表(分页)
+         * @summary 获取支付记录分页列表 🔖
          * @param {PageSysWechatPayInput} [body] PageSysWechatPayInput
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -648,7 +648,7 @@ export const SysWechatPayApiFp = function(configuration?: Configuration) {
         },
         /**
          * 
-         * @summary 微信支付订单号查询(校正)  https://api.mch.weixin.qq.com/v3/pay/transactions/id/{transaction_id}
+         * @summary 微信支付订单号查询（校正） 🔖  https://api.mch.weixin.qq.com/v3/pay/transactions/id/{transaction_id}
          * @param {string} transactionId 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -662,7 +662,7 @@ export const SysWechatPayApiFp = function(configuration?: Configuration) {
         },
         /**
          * 
-         * @summary 商户订单号查询(校正)   https://api.mch.weixin.qq.com/v3/pay/transactions/out-trade-no/{out_trade_no}
+         * @summary 商户订单号查询（校正） 🔖   https://api.mch.weixin.qq.com/v3/pay/transactions/out-trade-no/{out_trade_no}
          * @param {string} outTradeNumber 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -690,7 +690,7 @@ export const SysWechatPayApiFp = function(configuration?: Configuration) {
         },
         /**
          * 
-         * @summary 查询单笔退款（通过商户退款单号）  https://pay.weixin.qq.com/docs/merchant/apis/mini-program-payment/query-by-out-refund-no.html
+         * @summary 查询单笔退款（通过商户退款单号） 🔖  https://pay.weixin.qq.com/docs/merchant/apis/mini-program-payment/query-by-out-refund-no.html
          * @param {string} outRefundNumber 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -704,7 +704,7 @@ export const SysWechatPayApiFp = function(configuration?: Configuration) {
         },
         /**
          * 
-         * @summary 退款申请  https://pay.weixin.qq.com/docs/merchant/apis/mini-program-payment/create.html
+         * @summary 退款申请 🔖  https://pay.weixin.qq.com/docs/merchant/apis/mini-program-payment/create.html
          * @param {RefundRequestInput} [body] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -737,7 +737,7 @@ export const SysWechatPayApiFactory = function (configuration?: Configuration, b
         },
         /**
          * 
-         * @summary 获取支付记录列表(分页)
+         * @summary 获取支付记录分页列表 🔖
          * @param {PageSysWechatPayInput} [body] PageSysWechatPayInput
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -785,7 +785,7 @@ export const SysWechatPayApiFactory = function (configuration?: Configuration, b
         },
         /**
          * 
-         * @summary 微信支付订单号查询(校正)  https://api.mch.weixin.qq.com/v3/pay/transactions/id/{transaction_id}
+         * @summary 微信支付订单号查询（校正） 🔖  https://api.mch.weixin.qq.com/v3/pay/transactions/id/{transaction_id}
          * @param {string} transactionId 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -795,7 +795,7 @@ export const SysWechatPayApiFactory = function (configuration?: Configuration, b
         },
         /**
          * 
-         * @summary 商户订单号查询(校正)   https://api.mch.weixin.qq.com/v3/pay/transactions/out-trade-no/{out_trade_no}
+         * @summary 商户订单号查询（校正） 🔖   https://api.mch.weixin.qq.com/v3/pay/transactions/out-trade-no/{out_trade_no}
          * @param {string} outTradeNumber 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -815,7 +815,7 @@ export const SysWechatPayApiFactory = function (configuration?: Configuration, b
         },
         /**
          * 
-         * @summary 查询单笔退款（通过商户退款单号）  https://pay.weixin.qq.com/docs/merchant/apis/mini-program-payment/query-by-out-refund-no.html
+         * @summary 查询单笔退款（通过商户退款单号） 🔖  https://pay.weixin.qq.com/docs/merchant/apis/mini-program-payment/query-by-out-refund-no.html
          * @param {string} outRefundNumber 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -825,7 +825,7 @@ export const SysWechatPayApiFactory = function (configuration?: Configuration, b
         },
         /**
          * 
-         * @summary 退款申请  https://pay.weixin.qq.com/docs/merchant/apis/mini-program-payment/create.html
+         * @summary 退款申请 🔖  https://pay.weixin.qq.com/docs/merchant/apis/mini-program-payment/create.html
          * @param {RefundRequestInput} [body] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -856,7 +856,7 @@ export class SysWechatPayApi extends BaseAPI {
     }
     /**
      * 
-     * @summary 获取支付记录列表(分页)
+     * @summary 获取支付记录分页列表 🔖
      * @param {PageSysWechatPayInput} [body] PageSysWechatPayInput
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
@@ -909,7 +909,7 @@ export class SysWechatPayApi extends BaseAPI {
     }
     /**
      * 
-     * @summary 微信支付订单号查询(校正)  https://api.mch.weixin.qq.com/v3/pay/transactions/id/{transaction_id}
+     * @summary 微信支付订单号查询（校正） 🔖  https://api.mch.weixin.qq.com/v3/pay/transactions/id/{transaction_id}
      * @param {string} transactionId 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
@@ -920,7 +920,7 @@ export class SysWechatPayApi extends BaseAPI {
     }
     /**
      * 
-     * @summary 商户订单号查询(校正)   https://api.mch.weixin.qq.com/v3/pay/transactions/out-trade-no/{out_trade_no}
+     * @summary 商户订单号查询（校正） 🔖   https://api.mch.weixin.qq.com/v3/pay/transactions/out-trade-no/{out_trade_no}
      * @param {string} outTradeNumber 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
@@ -942,7 +942,7 @@ export class SysWechatPayApi extends BaseAPI {
     }
     /**
      * 
-     * @summary 查询单笔退款（通过商户退款单号）  https://pay.weixin.qq.com/docs/merchant/apis/mini-program-payment/query-by-out-refund-no.html
+     * @summary 查询单笔退款（通过商户退款单号） 🔖  https://pay.weixin.qq.com/docs/merchant/apis/mini-program-payment/query-by-out-refund-no.html
      * @param {string} outRefundNumber 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
@@ -953,7 +953,7 @@ export class SysWechatPayApi extends BaseAPI {
     }
     /**
      * 
-     * @summary 退款申请  https://pay.weixin.qq.com/docs/merchant/apis/mini-program-payment/create.html
+     * @summary 退款申请 🔖  https://pay.weixin.qq.com/docs/merchant/apis/mini-program-payment/create.html
      * @param {RefundRequestInput} [body] 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}

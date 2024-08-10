@@ -7,8 +7,9 @@
 namespace Admin.NET.Core.Service;
 
 /// <summary>
-/// 系统日程服务
+/// 系统日程服务 🧩
 /// </summary>
+[AllowAnonymous]
 [ApiDescriptionSettings(Order = 295)]
 public class SysScheduleService : IDynamicApiController, ITransient
 {
@@ -23,7 +24,7 @@ public class SysScheduleService : IDynamicApiController, ITransient
     }
 
     /// <summary>
-    /// 获取日程列表
+    /// 获取日程列表 🔖
     /// </summary>
     /// <returns></returns>
     [DisplayName("获取日程列表")]
@@ -38,7 +39,7 @@ public class SysScheduleService : IDynamicApiController, ITransient
     }
 
     /// <summary>
-    /// 获取日程详情
+    /// 获取日程详情 🔖
     /// </summary>
     /// <param name="id"></param>
     /// <returns></returns>
@@ -49,7 +50,7 @@ public class SysScheduleService : IDynamicApiController, ITransient
     }
 
     /// <summary>
-    /// 增加日程
+    /// 增加日程 🔖
     /// </summary>
     /// <param name="input"></param>
     /// <returns></returns>
@@ -62,7 +63,7 @@ public class SysScheduleService : IDynamicApiController, ITransient
     }
 
     /// <summary>
-    /// 更新日程
+    /// 更新日程 🔖
     /// </summary>
     /// <param name="input"></param>
     /// <returns></returns>
@@ -74,7 +75,7 @@ public class SysScheduleService : IDynamicApiController, ITransient
     }
 
     /// <summary>
-    /// 删除日程
+    /// 删除日程 🔖
     /// </summary>
     /// <param name="input"></param>
     /// <returns></returns>
@@ -86,7 +87,7 @@ public class SysScheduleService : IDynamicApiController, ITransient
     }
 
     /// <summary>
-    /// 设置日程状态
+    /// 设置日程状态 🔖
     /// </summary>
     /// <param name="input"></param>
     /// <returns></returns>

@@ -32,7 +32,6 @@
 			<vxe-grid ref="xGrid" class="xGrid-style" v-bind="options" v-on="gridEvents">
 				<template #toolbar_buttons>
 					<el-button type="primary" icon="ele-Plus" @click="handleAdd" v-auth="'sysRole/add'"> 新增 </el-button>
-					<el-button type="primary" icon="ele-Link" @click="openBaseApi" plain> 设置基础接口资源 </el-button>
 				</template>
 				<template #toolbar_tools></template>
 				<template #empty>
@@ -82,7 +81,6 @@ import { Local } from '/@/utils/storage';
 import EditRole from '/@/views/system/role/component/editRole.vue';
 import GrantData from '/@/views/system/role/component/grantData.vue';
 import GrantApi from '/@/views/system/role/component/grantApi.vue';
-import BaseApi from '/@/views/system/role/component/baseApi.vue';
 import ModifyRecord from '/@/components/table/modifyRecord.vue';
 
 import { getAPI } from '/@/utils/axios-utils';
@@ -93,7 +91,6 @@ const xGrid = ref<VxeGridInstance>();
 const editRoleRef = ref<InstanceType<typeof EditRole>>();
 const grantDataRef = ref<InstanceType<typeof GrantData>>();
 const grantApiRef = ref<InstanceType<typeof GrantApi>>();
-const baseApiRef = ref<InstanceType<typeof BaseApi>>();
 const state = reactive({
 	queryParams: {
 		name: undefined,
@@ -214,10 +211,5 @@ const openGrantData = (row: any) => {
 // 打开授权接口资源页面
 const openGrantApi = (row: any) => {
 	grantApiRef.value?.openDrawer(row);
-};
-
-// 打开基础接口资源页面
-const openBaseApi = () => {
-	baseApiRef.value?.openDrawer();
 };
 </script>

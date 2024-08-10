@@ -12,6 +12,7 @@
  * Do not edit the class manually.
  */
 
+import { LoginModeEnum } from './login-mode-enum';
  /**
  * 用户登录参数
  *
@@ -53,4 +54,10 @@ export interface LoginInput {
      * @memberof LoginInput
      */
     code?: string | null;
+
+    /**
+     * @type {LoginModeEnum}
+     * @memberof LoginInput
+     */
+    loginMode?: LoginModeEnum;
 }

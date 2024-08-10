@@ -128,7 +128,7 @@ export const SysOpenAccessApiAxiosParamCreator = function (configuration?: Confi
         },
         /**
          * 
-         * @summary 生成签名
+         * @summary 生成签名 🔖
          * @param {GenerateSignatureInput} [body] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -352,7 +352,7 @@ export const SysOpenAccessApiFp = function(configuration?: Configuration) {
         },
         /**
          * 
-         * @summary 生成签名
+         * @summary 生成签名 🔖
          * @param {GenerateSignatureInput} [body] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -436,7 +436,7 @@ export const SysOpenAccessApiFactory = function (configuration?: Configuration, 
         },
         /**
          * 
-         * @summary 生成签名
+         * @summary 生成签名 🔖
          * @param {GenerateSignatureInput} [body] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -507,7 +507,7 @@ export class SysOpenAccessApi extends BaseAPI {
     }
     /**
      * 
-     * @summary 生成签名
+     * @summary 生成签名 🔖
      * @param {GenerateSignatureInput} [body] 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}

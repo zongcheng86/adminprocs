@@ -132,7 +132,7 @@ export const SysConfigApiAxiosParamCreator = function (configuration?: Configura
         },
         /**
          * 
-         * @summary 批量更新参数配置值
+         * @summary 批量更新参数配置值 🔖
          * @param {Array<BatchConfigInput>} [body] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -595,7 +595,7 @@ export const SysConfigApiFp = function(configuration?: Configuration) {
         },
         /**
          * 
-         * @summary 批量更新参数配置值
+         * @summary 批量更新参数配置值 🔖
          * @param {Array<BatchConfigInput>} [body] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -748,7 +748,7 @@ export const SysConfigApiFactory = function (configuration?: Configuration, base
         },
         /**
          * 
-         * @summary 批量更新参数配置值
+         * @summary 批量更新参数配置值 🔖
          * @param {Array<BatchConfigInput>} [body] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -868,7 +868,7 @@ export class SysConfigApi extends BaseAPI {
     }
     /**
      * 
-     * @summary 批量更新参数配置值
+     * @summary 批量更新参数配置值 🔖
      * @param {Array<BatchConfigInput>} [body] 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}

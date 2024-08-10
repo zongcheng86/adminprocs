@@ -12,6 +12,7 @@
  * Do not edit the class manually.
  */
 
+import { LoginModeEnum } from './login-mode-enum';
  /**
  * 
  *
@@ -37,4 +38,10 @@ export interface LoginPhoneInput {
      * @example 123456
      */
     code: string;
+
+    /**
+     * @type {LoginModeEnum}
+     * @memberof LoginPhoneInput
+     */
+    loginMode?: LoginModeEnum;
 }

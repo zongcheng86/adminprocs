@@ -213,7 +213,7 @@ public class SysConfigService : IDynamicApiController, ITransient
     }
 
     /// <summary>
-    /// 批量更新参数配置值
+    /// 批量更新参数配置值 🔖
     /// </summary>
     /// <param name="input"></param>
     /// <returns></returns>

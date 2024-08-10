@@ -42,8 +42,5 @@ public class OnlineUserJob : IJob
 
         // 缓存租户列表
         await serviceScope.ServiceProvider.GetRequiredService<SysTenantService>().CacheTenant();
-
-        // 初始化管理员角色接口资源
-        await serviceScope.ServiceProvider.GetRequiredService<SysRoleService>().InitAdminRoleApi();
     }
 }

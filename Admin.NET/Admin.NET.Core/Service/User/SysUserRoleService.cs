@@ -37,7 +37,6 @@ public class SysUserRoleService : ITransient
             RoleId = u
         }).ToList();
         await _sysUserRoleRep.InsertRangeAsync(roles);
-        _sysCacheService.Remove(CacheConst.KeyUserApi + input.UserId);
     }
 
     /// <summary>
@@ -47,14 +46,6 @@ public class SysUserRoleService : ITransient
     /// <returns></returns>
     public async Task DeleteUserRoleByRoleId(long roleId)
     {
-        await _sysUserRoleRep.AsQueryable()
-             .Where(u => u.RoleId == roleId)
-             .Select(u => u.UserId)
-             .ForEachAsync(userId =>
-             {
-                 _sysCacheService.Remove(CacheConst.KeyUserApi + userId);
-             });
-
         await _sysUserRoleRep.DeleteAsync(u => u.RoleId == roleId);
     }
 
@@ -66,7 +57,6 @@ public class SysUserRoleService : ITransient
     public async Task DeleteUserRoleByUserId(long userId)
     {
         await _sysUserRoleRep.DeleteAsync(u => u.UserId == userId);
-        _sysCacheService.Remove(CacheConst.KeyUserApi + userId);
     }
 
     /// <summary>

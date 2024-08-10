@@ -35,6 +35,7 @@ public class SysMenuService : IDynamicApiController, ITransient
     /// 获取登录菜单树 🔖
     /// </summary>
     /// <returns></returns>
+    [AllowAnonymous]
     [DisplayName("获取登录菜单树")]
     public async Task<List<MenuOutput>> GetLoginMenuTree()
     {

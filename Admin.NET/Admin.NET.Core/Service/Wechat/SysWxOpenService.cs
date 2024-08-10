@@ -212,7 +212,7 @@ public class SysWxOpenService : IDynamicApiController, ITransient
     }
 
     /// <summary>
-    /// 生成二维码
+    /// 生成小程序二维码 🔖
     /// </summary>
     /// <param name="input"> 扫码进入的小程序页面路径，最大长度 128 个字符，不能为空； eg: pages / index ? id = AY000001 </param>
     /// <returns></returns>

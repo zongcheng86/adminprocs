@@ -12,6 +12,7 @@
  * Do not edit the class manually.
  */
 
+import { LoginModeEnum } from './login-mode-enum';
  /**
  * 系统在线用户表
  *
@@ -99,4 +100,10 @@ export interface SysOnlineUser {
      * @memberof SysOnlineUser
      */
     os?: string | null;
+
+    /**
+     * @type {LoginModeEnum}
+     * @memberof SysOnlineUser
+     */
+    loginMode?: LoginModeEnum;
 }

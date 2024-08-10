@@ -12,27 +12,13 @@
  * Do not edit the class manually.
  */
 
- /**
- * 设置基础接口资源
- *
+/**
+ * 登录模式枚举<br />&nbsp;PC模式 PC = 1<br />&nbsp;APP APP = 2<br />
  * @export
- * @interface BaseApiInput
+ * @enum {string}
  */
-export interface BaseApiInput {
-
-    /**
-     * 主键Id
-     *
-     * @type {number}
-     * @memberof BaseApiInput
-     */
-    id: number;
-
-    /**
-     * 接口路由集合
-     *
-     * @type {Array<string>}
-     * @memberof BaseApiInput
-     */
-    apiList?: Array<string> | null;
+export enum LoginModeEnum {
+    NUMBER_1 = 1,
+    NUMBER_2 = 2
 }
+

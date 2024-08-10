@@ -17,8 +17,8 @@ public class SysRoleService : IDynamicApiController, ITransient
     private readonly SysRoleOrgService _sysRoleOrgService;
     private readonly SysRoleMenuService _sysRoleMenuService;
     private readonly SysRoleApiService _sysRoleApiService;
-    private readonly SysBaseApiService _sysBaseApiService;
     private readonly SysOrgService _sysOrgService;
+    private readonly SysMenuService _sysMenuService;
     private readonly SysUserRoleService _sysUserRoleService;
     private readonly SysCacheService _sysCacheService;
     private readonly SysCommonService _sysCommonService;
@@ -28,8 +28,8 @@ public class SysRoleService : IDynamicApiController, ITransient
         SysRoleOrgService sysRoleOrgService,
         SysRoleMenuService sysRoleMenuService,
         SysRoleApiService sysRoleApiService,
-        SysBaseApiService sysBaseApiService,
         SysOrgService sysOrgService,
+        SysMenuService sysMenuService,
         SysUserRoleService sysUserRoleService,
         SysCacheService sysCacheService,
         SysCommonService sysCommonService)
@@ -39,8 +39,8 @@ public class SysRoleService : IDynamicApiController, ITransient
         _sysRoleOrgService = sysRoleOrgService;
         _sysRoleMenuService = sysRoleMenuService;
         _sysRoleApiService = sysRoleApiService;
-        _sysBaseApiService = sysBaseApiService;
         _sysOrgService = sysOrgService;
+        _sysMenuService = sysMenuService;
         _sysUserRoleService = sysUserRoleService;
         _sysCacheService = sysCacheService;
         _sysCommonService = sysCommonService;
@@ -289,28 +289,30 @@ public class SysRoleService : IDynamicApiController, ITransient
     }
 
     /// <summary>
-    /// 根据角色Id获取接口资源集合 🔖
+    /// 获取角色接口资源集合 🔖
     /// </summary>
     /// <param name="input"></param>
     /// <returns></returns>
-    [DisplayName("根据角色Id获取接口资源集合")]
-    public async Task<List<string>> GetOwnApiList([FromQuery] RoleInput input)
+    [DisplayName("获取角色接口资源集合")]
+    public async Task<List<string>> GetRoleApiList([FromQuery] RoleInput input)
     {
-        return await _sysRoleApiService.GetRoleApiList(new List<long> { input.Id });
+        var roleApis = await _sysRoleApiService.GetRoleApiList(new List<long> { input.Id });
+        var roleButtons = await GetRoleButtonList(new List<long> { input.Id });
+        return roleApis.Union(roleButtons).ToList();
     }
 
     /// <summary>
-    /// 获取用户拥有接口资源集合（缓存） 🔖
+    /// 获取用户接口资源集合 🔖
     /// </summary>
     /// <returns></returns>
-    [DisplayName("获取用户拥有接口资源集合")]
+    [DisplayName("获取用户接口资源集合")]
     public async Task<List<string>> GetUserApiList()
     {
         var userId = _userManager.UserId;
         var apiList = _sysCacheService.Get<List<string>>(CacheConst.KeyUserApi + userId);
         if (apiList == null)
         {
-            // 超管时获取所有接口资源
+            // 超管账号获取所有接口资源
             if (_userManager.SuperAdmin)
             {
                 var allApiList = _sysCommonService.GetApiList();
@@ -327,6 +329,8 @@ public class SysRoleService : IDynamicApiController, ITransient
             {
                 var roleIds = await _sysUserRoleService.GetUserRoleIdList(_userManager.UserId);
                 apiList = await _sysRoleApiService.GetRoleApiList(roleIds);
+                var roleButtons = await GetRoleButtonList(roleIds);
+                apiList = apiList.Union(roleButtons).ToList();
             }
             _sysCacheService.Set(CacheConst.KeyUserApi + userId, apiList, TimeSpan.FromDays(7));
         }
@@ -334,64 +338,37 @@ public class SysRoleService : IDynamicApiController, ITransient
     }
 
     /// <summary>
-    /// 设置基础接口资源
+    /// 获取用户按钮权限集合
     /// </summary>
-    /// <param name="input"></param>
     /// <returns></returns>
-    [DisplayName("设置基础接口资源")]
-    public async Task SetBaseApi(BaseApiInput input)
+    [NonAction]
+    public async Task<List<string>> GetUserButtonList()
     {
-        _sysCacheService.Remove(CacheConst.KeyBaseApi);
+        var menuIdList = new List<long>();
+        if (!_userManager.SuperAdmin)
+        {
+            var roleIdList = await _sysUserRoleService.GetUserRoleIdList(_userManager.UserId);
+            menuIdList = await _sysRoleMenuService.GetRoleMenuIdList(roleIdList);
+        }
 
-        await _sysBaseApiService.SetBaseApi(input);
+        return await _sysRoleRep.ChangeRepository<SqlSugarRepository<SysMenu>>().AsQueryable()
+                .Where(u => u.Type == MenuTypeEnum.Btn)
+                .WhereIF(menuIdList.Count > 0, u => menuIdList.Contains(u.Id))
+                .Select(u => u.Permission).ToListAsync();
     }
 
     /// <summary>
-    /// 获取基础接口资源集合
+    /// 获取角色按钮权限集合
     /// </summary>
+    /// <param name="roleIds"></param>
     /// <returns></returns>
-    [DisplayName("获取基础接口资源集合")]
-    public async Task<List<string>> GetBaseApiList()
+    [NonAction]
+    public async Task<List<string>> GetRoleButtonList(List<long> roleIds)
     {
-        var apiList = _sysCacheService.Get<List<string>>(CacheConst.KeyBaseApi);
-        if (apiList == null)
-        {
-            apiList = await _sysBaseApiService.GetBaseApiList();
-            _sysCacheService.Set(CacheConst.KeyBaseApi, apiList);
-        }
-        return apiList;
-    }
-
-    /// <summary>
-    /// 初始化管理员角色接口资源
-    /// </summary>
-    /// <returns></returns>
-    [DisplayName("初始化管理员角色接口资源")]
-    public async Task InitAdminRoleApi()
-    {
-        // 获取所有接口资源
-        var allApiList = _sysCommonService.GetApiList();
-
-        var idIndex = 0;
-        var sysRoleApis = new List<SysRoleApi>();
-        foreach (var apiOutput in allApiList)
-        {
-            foreach (var controller in apiOutput.Children)
-            {                
-                if (controller.Name == "sysTenant") continue; // 排除租户管理接口
-
-                foreach (var api in controller.Children)
-                {
-                    sysRoleApis.Add(new SysRoleApi { Id = 1400000000101 + idIndex, RoleId = 1300000000101, Route = api.Route });
-                    idIndex++;
-                }
-            }
-        }
-        // 更新系统管理员角色的接口资源
-        var storage = _sysRoleRep.Context.StorageableByObject(sysRoleApis).ToStorage();
-        storage.AsInsertable.ExecuteCommand();
-        storage.AsUpdateable.ExecuteCommand();
-
-        await Task.CompletedTask;
+        var menuIdList = await _sysRoleMenuService.GetRoleMenuIdList(roleIds);
+        return await _sysRoleRep.ChangeRepository<SqlSugarRepository<SysMenu>>().AsQueryable()
+                .Where(u => u.Type == MenuTypeEnum.Btn)
+                .WhereIF(menuIdList.Count > 0, u => menuIdList.Contains(u.Id))
+                .Select(u => u.Permission).ToListAsync();
     }
 }

@@ -138,7 +138,7 @@ public class SysFileService : IDynamicApiController, ITransient
     }
 
     /// <summary>
-    /// 文件预览
+    /// 文件预览 🔖
     /// </summary>
     /// <param name="Id"></param>
     /// <returns></returns>
@@ -275,7 +275,7 @@ public class SysFileService : IDynamicApiController, ITransient
     }
 
     /// <summary>
-    /// 获取文件
+    /// 获取文件 🔖
     /// </summary>
     /// <param name="input"></param>
     /// <returns></returns>
@@ -389,7 +389,7 @@ public class SysFileService : IDynamicApiController, ITransient
         }
         else if (App.Configuration["SSHProvider:IsEnable"].ToBoolean())
         {
-            var fullPath = string.Concat(path.StartsWith("/") ? path : "/" + path, "/", finalName);
+            var fullPath = string.Concat(path.StartsWith('/') ? path : "/" + path, "/", finalName);
             using (SSHHelper helper = new SSHHelper(App.Configuration["SSHProvider:Host"],
                App.Configuration["SSHProvider:Port"].ToInt(), App.Configuration["SSHProvider:Username"], App.Configuration["SSHProvider:Password"]))
             {
@@ -475,7 +475,7 @@ public class SysFileService : IDynamicApiController, ITransient
     }
 
     /// <summary>
-    /// 修改附件关联对象
+    /// 修改附件关联对象 🔖
     /// </summary>
     /// <param name="ids"></param>
     /// <param name="relationName"></param>

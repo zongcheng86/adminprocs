@@ -29,7 +29,7 @@ public class SysOpenAccessService : IDynamicApiController, ITransient
     }
 
     /// <summary>
-    /// 生成签名
+    /// 生成签名 🔖
     /// </summary>
     /// <param name="input"></param>
     /// <returns></returns>

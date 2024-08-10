@@ -61,7 +61,7 @@
 <script lang="ts" setup>
 import { reactive, onMounted, ref, watch } from 'vue';
 import type { ElTree } from 'element-plus';
-import { Search, MoreFilled } from '@element-plus/icons-vue';
+import { Search } from '@element-plus/icons-vue';
 
 import { getAPI } from '/@/utils/axios-utils';
 import { SysCommonApi, SysRoleApi } from '/@/api-services/api';
@@ -111,7 +111,7 @@ const openDrawer = async (row: any) => {
 	state.loading = false;
 
 	// 获取已有接口资源
-	var res1 = await getAPI(SysRoleApi).apiSysRoleOwnApiListGet(state.roleId);
+	var res1 = await getAPI(SysRoleApi).apiSysRoleRoleApiListGet(state.roleId);
 	state.ownApiList = res1.data.result ?? [];
 
 	setTimeout(() => {

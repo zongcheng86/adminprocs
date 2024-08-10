@@ -12,6 +12,7 @@ namespace Admin.NET.Core.Service;
 /// <summary>
 /// 系统登录授权服务 🧩
 /// </summary>
+[AllowAnonymous]
 [ApiDescriptionSettings(Order = 500)]
 public class SysAuthService : IDynamicApiController, ITransient
 {
@@ -55,7 +56,6 @@ public class SysAuthService : IDynamicApiController, ITransient
     /// <param name="input"></param>
     /// <remarks>用户名/密码：superadmin/123456</remarks>
     /// <returns></returns>
-    [AllowAnonymous]
     [DisplayName("账号密码登录")]
     public virtual async Task<LoginOutput> Login([Required] LoginInput input)
     {
@@ -188,7 +188,6 @@ public class SysAuthService : IDynamicApiController, ITransient
     /// </summary>
     /// <param name="input"></param>
     /// <returns></returns>
-    [AllowAnonymous]
     [DisplayName("手机号登录")]
     public virtual async Task<LoginOutput> LoginPhone([Required] LoginPhoneInput input)
     {
@@ -215,7 +214,7 @@ public class SysAuthService : IDynamicApiController, ITransient
     internal async Task<LoginOutput> CreateToken(SysUser user, LoginModeEnum loginMode)
     {
         // 默认PC端登录模式
-        if (loginMode == 0) 
+        if (loginMode == 0)
             loginMode = LoginModeEnum.PC;
 
         // 单用户登录
@@ -337,7 +336,6 @@ public class SysAuthService : IDynamicApiController, ITransient
     /// 获取验证码 🔖
     /// </summary>
     /// <returns></returns>
-    [AllowAnonymous]
     [SuppressMonitor]
     [DisplayName("获取验证码")]
     public dynamic GetCaptcha()
@@ -352,7 +350,6 @@ public class SysAuthService : IDynamicApiController, ITransient
     /// Swagger登录检查 🔖
     /// </summary>
     /// <returns></returns>
-    [AllowAnonymous]
     [HttpPost("/api/swagger/checkUrl"), NonUnify]
     [DisplayName("Swagger登录检查")]
     public int SwaggerCheckUrl()
@@ -365,7 +362,6 @@ public class SysAuthService : IDynamicApiController, ITransient
     /// </summary>
     /// <param name="auth"></param>
     /// <returns></returns>
-    [AllowAnonymous]
     [HttpPost("/api/swagger/submitUrl"), NonUnify]
     [DisplayName("Swagger登录提交")]
     public async Task<int> SwaggerSubmitUrl([FromForm] SpecificationAuth auth)

@@ -33,7 +33,7 @@ export const SysScheduleApiAxiosParamCreator = function (configuration?: Configu
     return {
         /**
          * 
-         * @summary 增加日程
+         * @summary 增加日程 🔖
          * @param {AddScheduleInput} [body] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -81,7 +81,7 @@ export const SysScheduleApiAxiosParamCreator = function (configuration?: Configu
         },
         /**
          * 
-         * @summary 删除日程
+         * @summary 删除日程 🔖
          * @param {DeleteScheduleInput} [body] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -129,7 +129,7 @@ export const SysScheduleApiAxiosParamCreator = function (configuration?: Configu
         },
         /**
          * 
-         * @summary 获取日程详情
+         * @summary 获取日程详情 🔖
          * @param {number} id 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -178,7 +178,7 @@ export const SysScheduleApiAxiosParamCreator = function (configuration?: Configu
         },
         /**
          * 
-         * @summary 获取日程列表
+         * @summary 获取日程列表 🔖
          * @param {ListScheduleInput} [body] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -226,7 +226,7 @@ export const SysScheduleApiAxiosParamCreator = function (configuration?: Configu
         },
         /**
          * 
-         * @summary 设置日程状态
+         * @summary 设置日程状态 🔖
          * @param {ScheduleInput} [body] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -274,7 +274,7 @@ export const SysScheduleApiAxiosParamCreator = function (configuration?: Configu
         },
         /**
          * 
-         * @summary 更新日程
+         * @summary 更新日程 🔖
          * @param {UpdateScheduleInput} [body] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -331,7 +331,7 @@ export const SysScheduleApiFp = function(configuration?: Configuration) {
     return {
         /**
          * 
-         * @summary 增加日程
+         * @summary 增加日程 🔖
          * @param {AddScheduleInput} [body] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -345,7 +345,7 @@ export const SysScheduleApiFp = function(configuration?: Configuration) {
         },
         /**
          * 
-         * @summary 删除日程
+         * @summary 删除日程 🔖
          * @param {DeleteScheduleInput} [body] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -359,7 +359,7 @@ export const SysScheduleApiFp = function(configuration?: Configuration) {
         },
         /**
          * 
-         * @summary 获取日程详情
+         * @summary 获取日程详情 🔖
          * @param {number} id 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -373,7 +373,7 @@ export const SysScheduleApiFp = function(configuration?: Configuration) {
         },
         /**
          * 
-         * @summary 获取日程列表
+         * @summary 获取日程列表 🔖
          * @param {ListScheduleInput} [body] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -387,7 +387,7 @@ export const SysScheduleApiFp = function(configuration?: Configuration) {
         },
         /**
          * 
-         * @summary 设置日程状态
+         * @summary 设置日程状态 🔖
          * @param {ScheduleInput} [body] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -401,7 +401,7 @@ export const SysScheduleApiFp = function(configuration?: Configuration) {
         },
         /**
          * 
-         * @summary 更新日程
+         * @summary 更新日程 🔖
          * @param {UpdateScheduleInput} [body] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -424,7 +424,7 @@ export const SysScheduleApiFactory = function (configuration?: Configuration, ba
     return {
         /**
          * 
-         * @summary 增加日程
+         * @summary 增加日程 🔖
          * @param {AddScheduleInput} [body] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -434,7 +434,7 @@ export const SysScheduleApiFactory = function (configuration?: Configuration, ba
         },
         /**
          * 
-         * @summary 删除日程
+         * @summary 删除日程 🔖
          * @param {DeleteScheduleInput} [body] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -444,7 +444,7 @@ export const SysScheduleApiFactory = function (configuration?: Configuration, ba
         },
         /**
          * 
-         * @summary 获取日程详情
+         * @summary 获取日程详情 🔖
          * @param {number} id 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -454,7 +454,7 @@ export const SysScheduleApiFactory = function (configuration?: Configuration, ba
         },
         /**
          * 
-         * @summary 获取日程列表
+         * @summary 获取日程列表 🔖
          * @param {ListScheduleInput} [body] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -464,7 +464,7 @@ export const SysScheduleApiFactory = function (configuration?: Configuration, ba
         },
         /**
          * 
-         * @summary 设置日程状态
+         * @summary 设置日程状态 🔖
          * @param {ScheduleInput} [body] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -474,7 +474,7 @@ export const SysScheduleApiFactory = function (configuration?: Configuration, ba
         },
         /**
          * 
-         * @summary 更新日程
+         * @summary 更新日程 🔖
          * @param {UpdateScheduleInput} [body] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -494,7 +494,7 @@ export const SysScheduleApiFactory = function (configuration?: Configuration, ba
 export class SysScheduleApi extends BaseAPI {
     /**
      * 
-     * @summary 增加日程
+     * @summary 增加日程 🔖
      * @param {AddScheduleInput} [body] 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
@@ -505,7 +505,7 @@ export class SysScheduleApi extends BaseAPI {
     }
     /**
      * 
-     * @summary 删除日程
+     * @summary 删除日程 🔖
      * @param {DeleteScheduleInput} [body] 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
@@ -516,7 +516,7 @@ export class SysScheduleApi extends BaseAPI {
     }
     /**
      * 
-     * @summary 获取日程详情
+     * @summary 获取日程详情 🔖
      * @param {number} id 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
@@ -527,7 +527,7 @@ export class SysScheduleApi extends BaseAPI {
     }
     /**
      * 
-     * @summary 获取日程列表
+     * @summary 获取日程列表 🔖
      * @param {ListScheduleInput} [body] 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
@@ -538,7 +538,7 @@ export class SysScheduleApi extends BaseAPI {
     }
     /**
      * 
-     * @summary 设置日程状态
+     * @summary 设置日程状态 🔖
      * @param {ScheduleInput} [body] 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
@@ -549,7 +549,7 @@ export class SysScheduleApi extends BaseAPI {
     }
     /**
      * 
-     * @summary 更新日程
+     * @summary 更新日程 🔖
      * @param {UpdateScheduleInput} [body] 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
