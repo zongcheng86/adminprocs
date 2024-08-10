@@ -69,7 +69,7 @@ public partial class SysOnlineUser : EntityTenantId
     public string? Os { get; set; }
 
     /// <summary>
-    /// 登陆模式
+    /// 登录模式
     /// </summary>
     [SugarColumn(ColumnDescription = "登陆模式")]
     public LoginModeEnum? LoginMode { get; set; }
@@ -77,4 +77,5 @@ public partial class SysOnlineUser : EntityTenantId
     [SugarColumn(ColumnDescription = "设备")]
     [MaxLength(256)]
     public string? Device { get; set; }
+
 }

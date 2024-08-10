@@ -346,7 +346,7 @@ public enum ErrorCodeEnum
     /// <summary>
     /// 权限标识格式错误
     /// </summary>
-    [ErrorCodeItemMetadata("权限标识格式错误 如xxx:xxx")]
+    [ErrorCodeItemMetadata("权限标识格式错误 如xxx/xxx")]
     D4004,
 
     /// <summary>

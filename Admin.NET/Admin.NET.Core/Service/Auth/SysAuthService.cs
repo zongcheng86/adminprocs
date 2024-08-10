@@ -66,9 +66,9 @@ public class SysAuthService : IDynamicApiController, ITransient
         var keyPasswordErrorTimes = $"{CacheConst.KeyPasswordErrorTimes}{input.Account}";
         var passwordErrorTimes = _sysCacheService.Get<int>(keyPasswordErrorTimes);
         var passwordMaxErrorTimes = await _sysConfigService.GetConfigValue<int>(ConfigConst.SysPasswordMaxErrorTimes);
-        // 若未配置或误配置为0、负数, 则默认密码错误次数最大为10次
+        // 若未配置或误配置为0、负数, 则默认密码错误次数最大为5次
         if (passwordMaxErrorTimes < 1)
-            passwordMaxErrorTimes = 10;
+            passwordMaxErrorTimes = 5;
         if (passwordErrorTimes > passwordMaxErrorTimes)
             throw Oops.Oh(ErrorCodeEnum.D1027);
 
@@ -214,8 +214,9 @@ public class SysAuthService : IDynamicApiController, ITransient
     [NonAction]
     internal async Task<LoginOutput> CreateToken(SysUser user, LoginModeEnum loginMode)
     {
-        // 兼容处理前端未传递loginMode,导致收不到消息
-        if (loginMode == 0) loginMode = LoginModeEnum.PC;
+        // 默认PC端登录模式
+        if (loginMode == 0) 
+            loginMode = LoginModeEnum.PC;
 
         // 单用户登录
         await _sysOnlineUserService.SingleLogin(user.Id, loginMode);

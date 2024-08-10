@@ -7,7 +7,7 @@ import { i18n } from '/@/i18n/index';
 import other from '/@/utils/other';
 import ElementPlus from 'element-plus';
 import '/@/theme/index.scss';
-import 'virtual:uno.css'
+import 'virtual:uno.css';
 // 动画库
 import 'animate.css';
 // 栅格布局
