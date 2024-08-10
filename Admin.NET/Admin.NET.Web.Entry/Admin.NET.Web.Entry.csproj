@@ -23,11 +23,11 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Content Update="wwwroot\Avatar\**" CopyToPublishDirectory="Never" />
+    <Content Update="wwwroot\avatar\**" CopyToPublishDirectory="Never" />
   </ItemGroup>
 
   <ItemGroup>
-    <Content Update="wwwroot\Template\**">
+    <Content Update="wwwroot\template\**">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
   </ItemGroup>
