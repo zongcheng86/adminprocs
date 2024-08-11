@@ -65,18 +65,15 @@ public class OnlineUserHub : Hub<IOnlineUserHub>
         };
         await _sysOnlineUerRep.InsertAsync(user);
 
-  //      _sysCacheService.HashAdd(CacheConst.KeyUserOnline, user.UserId.ToString(), user);
-
         // 是否开启单用户登录
         if (await _sysConfigService.GetConfigValue<bool>(ConfigConst.SysSingleLogin))
         {
-            _sysCacheService.HashAdd(CacheConst.KeyUserOnline,""+user.UserId + loginMode, user);
+            _sysCacheService.HashAdd(CacheConst.KeyUserOnline, "" + user.UserId + loginMode, user);
         }
-        else  //非单用户登录则绑定用户设备信息
+        else  // 非单用户登录则绑定用户设备信息
         {
             _sysCacheService.HashAdd(CacheConst.KeyUserOnline, user.UserId + device, user);
         }
-        
 
         // 以租户Id进行分组
         var groupName = $"{GROUP_ONLINE}{user.TenantId}";
@@ -112,13 +109,13 @@ public class OnlineUserHub : Hub<IOnlineUserHub>
         if (await _sysConfigService.GetConfigValue<bool>(ConfigConst.SysSingleLogin))
         {
             _sysCacheService.HashDel<SysOnlineUser>(CacheConst.KeyUserOnline, "" + user.UserId + user.LoginMode);
-            //    _sysCacheService.Remove(CacheConst.KeyUserOnline + user.UserId);
+            // _sysCacheService.Remove(CacheConst.KeyUserOnline + user.UserId);
         }
         else
         {
             var device = httpContext.GetClientDeviceInfo().Trim();
             _sysCacheService.HashDel<SysOnlineUser>(CacheConst.KeyUserOnline, user.UserId + device);
-            //     _sysCacheService.Remove(CacheConst.KeyUserOnline + user.UserId + device);
+            // _sysCacheService.Remove(CacheConst.KeyUserOnline + user.UserId + device);
         }
 
         // 通知当前组用户变动

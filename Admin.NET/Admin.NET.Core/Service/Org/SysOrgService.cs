@@ -302,7 +302,7 @@ public class SysOrgService : IDynamicApiController, ITransient
     [NonAction]
     public async Task<List<long>> GetUserOrgIdList(long userId, long userOrgId)
     {
-      return  await _sysCacheService.AdGetAsync(CacheConst.KeyUserOrg, async (i1, i2) =>
+        return await _sysCacheService.AdGetAsync(CacheConst.KeyUserOrg, async (_, _) =>
         {
             // 本人创建机构集合
             var orgList0 = await _sysOrgRep.AsQueryable().Where(u => u.CreateUserId == userId).Select(u => u.Id).ToListAsync();
@@ -311,7 +311,11 @@ public class SysOrgService : IDynamicApiController, ITransient
             // 角色机构集合
             var orgList2 = await GetUserRoleOrgIdList(userId, userOrgId);
             // 机构并集
-            return orgList1.Select(u => u.OrgId).Union(orgList2).Union(orgList0).ToList();
+            var orgIdList = orgList1.Select(u => u.OrgId).Union(orgList2).Union(orgList0).ToList();
+            // 当前所属机构
+            if (!orgIdList.Contains(userOrgId))
+                orgIdList.Add(userOrgId);
+            return orgIdList;
         }, userId, userOrgId);
     }
 
