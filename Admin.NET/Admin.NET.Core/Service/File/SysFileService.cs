@@ -405,7 +405,7 @@ public class SysFileService : IDynamicApiController, ITransient
             var host = CommonUtil.GetLocalhost();
             if (!host.EndsWith('/'))
                 host += "/";
-            newFile.Url = $"/sysFile/preview/{newFile.Id}";
+            newFile.Url = $"/api/sysFile/preview/{newFile.Id}";
         }
         await _sysFileRep.AsInsertable(newFile).ExecuteCommandAsync();
         return newFile;

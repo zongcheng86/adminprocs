@@ -69,6 +69,10 @@ const viteConfig = defineConfig((mode: ConfigEnv) => {
 					target: env.VITE_API_URL,
 					changeOrigin: true,
 				},
+				'^/api': {
+					target: env.VITE_API_URL,
+					changeOrigin: true,
+				},
 			},
 		},
 		build: {
