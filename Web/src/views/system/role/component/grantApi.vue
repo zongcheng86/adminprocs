@@ -95,9 +95,7 @@ const initTreeData = async () => {
 	state.loading = true;
 	var res = await getAPI(SysCommonApi).apiSysCommonApiListGet();
 	var tData = res.data.result ?? [];
-
 	treeRef.value?.setCheckedKeys([]); // 清空选中值
-
 	state.allApiData = tData;
 	state.loading = false;
 };
@@ -106,10 +104,9 @@ const initTreeData = async () => {
 const openDrawer = async (row: any) => {
 	state.selectedTabName = 0;
 	state.roleId = row.id;
-	state.drawerTitle = '授权角色接口资源【' + row.name + '】';
-	state.isVisible = true;
-	state.loading = false;
+	state.drawerTitle = '设置角色接口黑名单【' + row.name + '】';
 
+	state.loading = true;
 	// 获取已有接口资源
 	var res1 = await getAPI(SysRoleApi).apiSysRoleRoleApiListGet(state.roleId);
 	state.ownApiList = res1.data.result ?? [];
@@ -119,6 +116,7 @@ const openDrawer = async (row: any) => {
 	}, 200);
 
 	state.loading = false;
+	state.isVisible = true;
 };
 
 // 节点过滤

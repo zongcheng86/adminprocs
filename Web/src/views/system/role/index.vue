@@ -58,16 +58,17 @@
 					<el-tooltip content="删除" placement="top">
 						<el-button icon="ele-Delete" size="small" text type="danger" @click="handleDelete(row)" v-auth="'sysRole/delete'"></el-button>
 					</el-tooltip>
-					<el-button icon="ele-OfficeBuilding" size="small" text type="primary" @click="openGrantData(row)" v-auth="'sysRole/grantDataScope'">数据范围</el-button>
+					<el-button icon="ele-Menu" size="small" text type="primary" @click="openGrantMenu(row)" v-auth="'sysRole/grantMenu'">授权菜单</el-button>
+					<el-button icon="ele-OfficeBuilding" size="small" text type="primary" @click="openGrantData(row)" v-auth="'sysRole/grantDataScope'">授权数据</el-button>
 					<el-button icon="ele-Link" size="small" text type="primary" @click="openGrantApi(row)" v-auth="'sysRole/grantApi'"> 接口黑名单 </el-button>
 				</template>
 			</vxe-grid>
 		</el-card>
 
 		<EditRole ref="editRoleRef" :title="state.title" @handleQuery="handleQuery" />
+		<GrantMenu ref="grantMenuRef" />
 		<GrantData ref="grantDataRef" @handleQuery="handleQuery" />
-		<GrantApi ref="grantApiRef" @handleQuery="handleQuery" />
-		<BaseApi ref="baseApiRef" />
+		<GrantApi ref="grantApiRef" />
 	</div>
 </template>
 
@@ -79,6 +80,7 @@ import { useVxeTable } from '/@/hooks/useVxeTableOptionsHook';
 import { Local } from '/@/utils/storage';
 
 import EditRole from '/@/views/system/role/component/editRole.vue';
+import GrantMenu from '/@/views/system/role/component/grantMenu.vue';
 import GrantData from '/@/views/system/role/component/grantData.vue';
 import GrantApi from '/@/views/system/role/component/grantApi.vue';
 import ModifyRecord from '/@/components/table/modifyRecord.vue';
@@ -89,6 +91,7 @@ import { PageRoleInput, PageRoleOutput } from '/@/api-services/models';
 
 const xGrid = ref<VxeGridInstance>();
 const editRoleRef = ref<InstanceType<typeof EditRole>>();
+const grantMenuRef = ref<InstanceType<typeof GrantMenu>>();
 const grantDataRef = ref<InstanceType<typeof GrantData>>();
 const grantApiRef = ref<InstanceType<typeof GrantApi>>();
 const state = reactive({
@@ -121,7 +124,7 @@ const options = useVxeTable<PageRoleOutput>(
 			{ field: 'orderNo', title: '排序', width: 80, showOverflow: 'tooltip' },
 			{ field: 'status', title: '状态', width: 80, showOverflow: 'tooltip', slots: { default: 'row_status' } },
 			{ field: '', title: '修改记录', width: 100, showOverflow: 'tooltip', slots: { default: 'row_record' } },
-			{ title: '操作', fixed: 'right', width: 280, showOverflow: true, slots: { default: 'row_buttons' } },
+			{ title: '操作', fixed: 'right', width: 360, showOverflow: true, slots: { default: 'row_buttons' } },
 		],
 	},
 	// vxeGrid配置参数(此处可覆写任何参数)，参考vxe-table官方文档
@@ -201,6 +204,11 @@ const gridEvents: VxeGridListeners<PageRoleOutput> = {
 		state.localPageParam.defaultSort = { field: field, order: order!, descStr: 'desc' };
 		Local.set(localPageParamKey, state.localPageParam);
 	},
+};
+
+// 打开授权菜单页面
+const openGrantMenu = (row: any) => {
+	grantMenuRef.value?.openDrawer(row);
 };
 
 // 打开授权数据范围页面

@@ -4,7 +4,7 @@
 			<template #header>
 				<div style="color: #fff">
 					<el-icon size="16" style="margin-right: 3px; display: inline; vertical-align: middle"> <ele-Edit /> </el-icon>
-					<span> 授权数据范围 </span>
+					<span> {{ state.title }} </span>
 				</div>
 			</template>
 			<el-form :model="state.ruleForm" label-position="top">
@@ -47,6 +47,7 @@ const emits = defineEmits(['handleQuery']);
 const orgTreeRef = ref();
 const state = reactive({
 	isShowDialog: false,
+	title: '',
 	ruleForm: {} as RoleOrgInput,
 	dataScopeType: [
 		{ value: 1, label: '全部数据' },
@@ -59,6 +60,8 @@ const state = reactive({
 
 // 打开弹窗
 const openDialog = async (row: any) => {
+	state.title = '授权角色数据范围【' + row.name + '】';
+
 	state.ruleForm = JSON.parse(JSON.stringify(row));
 	var res = await getAPI(SysRoleApi).apiSysRoleOwnOrgListGet(row.id);
 	setTimeout(() => {
