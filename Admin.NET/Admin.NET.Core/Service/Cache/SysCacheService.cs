@@ -179,6 +179,19 @@ public class SysCacheService : IDynamicApiController, ISingleton
     }
 
     /// <summary>
+    /// 清空所有缓存 🔖
+    /// </summary>
+    /// <returns></returns>
+    [DisplayName("清空所有缓存")]
+    [ApiDescriptionSettings(Name = "Clear")]
+    public void Clear()
+    {
+        _cacheProvider.Cache.Clear();
+
+        Cache.Default.Clear();
+    }
+
+    /// <summary>
     /// 检查缓存是否存在
     /// </summary>
     /// <param name="key">键</param>
