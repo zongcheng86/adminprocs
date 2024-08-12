@@ -1,5 +1,5 @@
 <template>
-	<div class="sys-oplog-container">
+	<div class="syslogvis-container">
 		<el-card shadow="hover" :body-style="{ padding: '5px 5px 0 5px', display: 'flex', width: '100%', height: '100%', alignItems: 'start' }">
 			<el-form :model="state.queryParams" ref="queryForm" :show-message="false" :inlineMessage="true" label-width="auto" style="flex: 1 1 0%">
 				<el-row :gutter="10">
@@ -14,11 +14,6 @@
 						</el-form-item>
 					</el-col>
 					<el-col class="mb5" :xs="24" :sm="12" :md="8" :lg="6" :xl="6">
-						<el-form-item label="模块名称">
-							<el-input v-model="state.queryParams.controllerName" placeholder="模块名称" clearable />
-						</el-form-item>
-					</el-col>
-					<el-col class="mb5" :xs="24" :sm="12" :md="8" :lg="6" :xl="6">
 						<el-form-item label="方法名称">
 							<el-input v-model="state.queryParams.actionName" placeholder="方法名称" clearable />
 						</el-form-item>
@@ -26,6 +21,14 @@
 					<el-col class="mb5" :xs="24" :sm="12" :md="8" :lg="6" :xl="6">
 						<el-form-item label="账号名称">
 							<el-input v-model="state.queryParams.account" placeholder="账号名称" clearable />
+						</el-form-item>
+					</el-col>
+					<el-col class="mb5" :xs="24" :sm="12" :md="8" :lg="6" :xl="6">
+						<el-form-item label="状态">
+							<el-select v-model="state.queryParams.status" placeholder="状态" clearable>
+								<el-option label="成功" :value="200" />
+								<el-option label="失败" :value="400" />
+							</el-select>
 						</el-form-item>
 					</el-col>
 					<el-col class="mb5" :xs="24" :sm="12" :md="8" :lg="6" :xl="6">
@@ -46,7 +49,7 @@
 			<el-row>
 				<el-col>
 					<el-button-group>
-						<el-button type="primary" icon="ele-Search" @click="handleQuery" v-auth="'sysLogOp/page'" :loading="options.loading"> 查询 </el-button>
+						<el-button type="primary" icon="ele-Search" @click="handleQuery" v-auth="'sysLogVis/page'" :loading="options.loading"> 查询 </el-button>
 						<el-button icon="ele-Refresh" @click="resetQuery" :loading="options.loading"> 重置 </el-button>
 					</el-button-group>
 				</el-col>
@@ -54,84 +57,48 @@
 		</el-card>
 
 		<el-card class="full-table" shadow="hover" style="margin-top: 5px">
-			<vxe-grid ref="xGrid" class="xGrid-style" v-bind="options" v-on="gridEvents" @cell-dblclick="handleView">
+			<vxe-grid ref="xGrid" class="xGrid-style" v-bind="options" v-on="gridEvents">
 				<template #toolbar_buttons>
-					<el-button icon="ele-FolderOpened" type="primary" @click="exportLog" v-auth="'sysLogOp/export'"> 导出 </el-button>
-					<el-button icon="ele-DeleteFilled" type="danger" @click="handleClear" v-auth="'sysLogOp/clear'"> 清空 </el-button>
+					<el-button icon="ele-MapLocation" type="primary" @click="handleMap" v-auth="'sysLogVis/visMap'"> 热力图 </el-button>
+					<el-button icon="ele-DeleteFilled" type="danger" @click="handleClear" v-auth="'sysLogVis/clear'"> 清空 </el-button>
 				</template>
 				<template #toolbar_tools> </template>
 				<template #empty>
 					<el-empty :image-size="200" />
 				</template>
-				<template #row_logLevel="{ row }">
-					<el-tag v-if="row.logLevel === 1">调试</el-tag>
-					<el-tag v-else-if="row.logLevel === 2">消息</el-tag>
-					<el-tag v-else-if="row.logLevel === 3">警告</el-tag>
-					<el-tag v-else-if="row.logLevel === 4">错误</el-tag>
-					<el-tag v-else>其他</el-tag>
-				</template>
 				<template #row_status="{ row }">
 					<el-tag v-if="row.status === '200'" type="success">成功</el-tag>
 					<el-tag v-else type="danger">失败</el-tag>
 				</template>
-				<template #row_buttons="{ row }">
-					<el-button icon="ele-InfoFilled" text type="primary" @click="handleView({ row })">详情</el-button>
-				</template>
 			</vxe-grid>
 		</el-card>
 
-		<el-dialog v-model="state.visible" draggable overflow destroy-on-close>
-			<template #header>
-				<div style="color: #fff">
-					<el-icon size="16" style="margin-right: 3px; display: inline; vertical-align: middle"> <ele-Document /> </el-icon>
-					<span> 日志详情 </span>
-				</div>
-			</template>
-			<el-tabs v-model="state.activeTab">
-				<el-tab-pane label="日志消息" name="message">
-					<el-scrollbar height="calc(100vh - 250px)">
-						<pre>{{ state.detail.message }}</pre>
-					</el-scrollbar>
-				</el-tab-pane>
-				<el-tab-pane label="请求参数" name="request" :lazy="true">
-					<el-scrollbar height="calc(100vh - 250px)">
-						<vue-json-pretty :data="state.detail.requestParam" showLength showIcon showLineNumber showSelectController />
-					</el-scrollbar>
-				</el-tab-pane>
-				<el-tab-pane label="返回内容" name="return" :lazy="true">
-					<el-scrollbar height="calc(100vh - 250px)">
-						<vue-json-pretty :data="state.detail.returnResult" showLength showIcon showLineNumber showSelectController />
-					</el-scrollbar>
-				</el-tab-pane>
-			</el-tabs>
-		</el-dialog>
+		<VisMap ref="mapRef" :title="state.title" />
 	</div>
 </template>
 
-<script lang="ts" setup name="sysOpLog">
-import { onMounted, reactive, ref } from 'vue';
+<script lang="ts" setup name="sysLogVis">
+import { onMounted, reactive, ref, defineAsyncComponent } from 'vue';
 import { ElMessage } from 'element-plus';
 import { useDateTimeShortCust } from '/@/hooks/dateTimeShortCust';
-import { auth } from '/@/utils/authFunction';
 import { VxeGridInstance, VxeGridListeners, VxeGridPropTypes } from 'vxe-table';
 import { useVxeTable } from '/@/hooks/useVxeTableOptionsHook';
 import { Local } from '/@/utils/storage';
-import { downloadByData, getFileName } from '/@/utils/download';
-import VueJsonPretty from 'vue-json-pretty';
-import 'vue-json-pretty/lib/styles.css';
-import { StringToObj } from '/@/utils/json-utils';
 
 import { getAPI } from '/@/utils/axios-utils';
-import { SysLogOpApi } from '/@/api-services/api';
-import { SysLogOp, PageLogInput } from '/@/api-services/models';
+import { SysLogVisApi } from '/@/api-services';
+import { SysLogVis, PageLogInput } from '/@/api-services/models';
 
-const shortcuts = useDateTimeShortCust();
+const VisMap = defineAsyncComponent(() => import('./component/visMap.vue'));
+
 const xGrid = ref<VxeGridInstance>();
+const mapRef = ref<InstanceType<typeof VisMap>>();
+const shortcuts = useDateTimeShortCust();
 const state = reactive({
 	queryParams: {
 		startTime: undefined,
 		endTime: undefined,
-		controllerName: undefined,
+		status: undefined,
 		actionName: undefined,
 		account: undefined,
 		elapsed: undefined,
@@ -141,49 +108,32 @@ const state = reactive({
 		pageSize: 50 as number,
 		defaultSort: { field: 'id', order: 'desc', descStr: 'desc' },
 	},
-	visible: false,
-	detail: {
-		requestParam: undefined,
-		returnResult: undefined,
-		message: '' as string | null | undefined,
-		exception: undefined,
-	},
-	activeTab: 'message',
+	title: '',
 });
 
 // 本地存储参数
-const localPageParamKey = 'localPageParam:sysOpLog';
+const localPageParamKey = 'localPageParam:sysVisLog';
 // 表格参数配置
-const options = useVxeTable<SysLogOp>(
+const options = useVxeTable<SysLogVis>(
 	{
-		id: 'sysOpLog',
-		name: '操作日志',
+		id: 'sysVisLog',
+		name: '访问日志',
 		columns: [
 			// { type: 'checkbox', width: 40 },
 			{ type: 'seq', title: '序号', width: 60, fixed: 'left' },
-			{ field: 'controllerName', title: '模块名称', minWidth: 120, showOverflow: 'tooltip' },
 			{ field: 'displayTitle', title: '显示名称', minWidth: 150, showOverflow: 'tooltip' },
 			{ field: 'actionName', title: '方法名称', minWidth: 150, showOverflow: 'tooltip' },
-			{ field: 'httpMethod', title: '请求方式', minWidth: 90, showOverflow: 'tooltip' },
-			// { field: 'returnResult', title: '返回结果', minWidth: 150, showOverflow: 'tooltip' },
-			{ field: 'logLevel', title: '级别', minWidth: 70, showOverflow: 'tooltip', slots: { default: 'row_logLevel' } },
-			{ field: 'eventId', title: '事件Id', minWidth: 80, showOverflow: 'tooltip' },
-			{ field: 'threadId', title: '线程Id', minWidth: 90, showOverflow: 'tooltip' },
-			{ field: 'traceId', title: '请求跟踪Id', minWidth: 150, showOverflow: 'tooltip' },
-			{ field: 'account', title: '账号名称', minWidth: 100, showOverflow: 'tooltip' },
-			{ field: 'realName', title: '真实姓名', minWidth: 100, showOverflow: 'tooltip' },
-			{ field: 'remoteIp', title: 'IP地址', minWidth: 100, showOverflow: 'tooltip' },
-			{ field: 'location', title: '登录地点', minWidth: 100, showOverflow: 'tooltip' },
+			{ field: 'account', title: '账号名称', minWidth: 150, showOverflow: 'tooltip' },
+			{ field: 'realName', title: '真实姓名', minWidth: 150, showOverflow: 'tooltip' },
+			{ field: 'remoteIp', title: 'IP地址', minWidth: 150, showOverflow: 'tooltip' },
+			{ field: 'location', title: '登录地点', minWidth: 150, showOverflow: 'tooltip' },
 			{ field: 'longitude', title: '经度', minWidth: 100, showOverflow: 'tooltip' },
 			{ field: 'latitude', title: '纬度', minWidth: 100, showOverflow: 'tooltip' },
-			{ field: 'browser', title: '浏览器', minWidth: 100, showOverflow: 'tooltip' },
-			{ field: 'os', title: '操作系统', minWidth: 100, showOverflow: 'tooltip' },
+			{ field: 'browser', title: '浏览器', minWidth: 150, showOverflow: 'tooltip' },
+			{ field: 'os', title: '操作系统', minWidth: 150, showOverflow: 'tooltip' },
 			{ field: 'status', title: '状态', minWidth: 70, showOverflow: 'tooltip', slots: { default: 'row_status' } },
 			{ field: 'elapsed', title: '耗时(ms)', minWidth: 100, showOverflow: 'tooltip' },
-			// { field: 'exception', title: '异常对象', minWidth: 150, showOverflow: 'tooltip' },
-			// { field: 'message', title: '日志消息', minWidth: 160, showOverflow: 'tooltip' },
-			{ field: 'logDateTime', title: '日志时间', minWidth: 160, showOverflow: 'tooltip' },
-			{ title: '操作', fixed: 'right', width: 100, showOverflow: true, slots: { default: 'row_buttons' } },
+			{ field: 'logDateTime', title: '日志时间', minWidth: 150, showOverflow: 'tooltip' },
 		],
 	},
 	// vxeGrid配置参数(此处可覆写任何参数)，参考vxe-table官方文档
@@ -200,15 +150,14 @@ const options = useVxeTable<SysLogOp>(
 );
 
 // 页面初始化
-onMounted(async () => {
+onMounted(() => {
 	state.localPageParam = Local.get(localPageParamKey) || state.localPageParam;
-	await handleQuery();
 });
 
 // 查询api
 const handleQueryApi = async (page: VxeGridPropTypes.ProxyAjaxQueryPageParams, sort: VxeGridPropTypes.ProxyAjaxQuerySortCheckedParams) => {
 	const params = Object.assign(state.queryParams, { page: page.currentPage, pageSize: page.pageSize, field: sort.field, order: sort.order, descStr: 'desc' }) as PageLogInput;
-	return getAPI(SysLogOpApi).apiSysLogOpPagePost(params);
+	return getAPI(SysLogVisApi).apiSysLogVisPagePost(params);
 };
 
 // 查询操作
@@ -222,7 +171,7 @@ const handleQuery = async () => {
 const resetQuery = async () => {
 	state.queryParams.startTime = undefined;
 	state.queryParams.endTime = undefined;
-	state.queryParams.controllerName = undefined;
+	state.queryParams.status = undefined;
 	state.queryParams.actionName = undefined;
 	state.queryParams.account = undefined;
 	state.queryParams.elapsed = undefined;
@@ -231,7 +180,7 @@ const resetQuery = async () => {
 };
 
 // 表格事件
-const gridEvents: VxeGridListeners<SysLogOp> = {
+const gridEvents: VxeGridListeners<SysLogVis> = {
 	// 只对 pager-config 配置时有效，分页发生改变时会触发该事件
 	async pageChange({ pageSize }) {
 		state.localPageParam.pageSize = pageSize;
@@ -247,41 +196,15 @@ const gridEvents: VxeGridListeners<SysLogOp> = {
 // 清空日志
 const handleClear = async () => {
 	options.loading = true;
-	await getAPI(SysLogOpApi).apiSysLogOpClearPost();
+	await getAPI(SysLogVisApi).apiSysLogVisClearPost();
 	options.loading = false;
 	ElMessage.success('清空成功');
 	await handleQuery();
 };
 
-// 查看详情
-const handleView = async ({ row }: any) => {
-	const { data } = await getAPI(SysLogOpApi).apiSysLogOpDetailIdGet(row.id);
-	state.activeTab = 'message';
-	state.detail.message = data?.result?.message;
-	// 如果请求参数是JSON字符串，则尝试转为JSON对象
-	state.detail.requestParam = StringToObj(data?.result?.requestParam);
-	state.detail.returnResult = StringToObj(data?.result?.returnResult);
-	state.visible = true;
-};
-
-// 导出日志
-const exportLog = async () => {
-	options.loading = true;
-	var res = await getAPI(SysLogOpApi).apiSysLogOpExportPost(state.queryParams, { responseType: 'blob' });
-	options.loading = false;
-
-	var fileName = getFileName(res.headers);
-	downloadByData(res.data as any, fileName);
+// 打开访问热力图
+const handleMap = async () => {
+	state.title = '访问者热力图';
+	mapRef.value?.openDialog();
 };
 </script>
-
-<style lang="scss" scoped>
-pre {
-	line-height: 20px;
-	white-space: pre-wrap;
-	white-space: -moz-pre-wrap;
-	white-space: -pre-wrap;
-	white-space: -o-pre-wrap;
-	word-wrap: break-word;
-}
-</style>

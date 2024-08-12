@@ -85,12 +85,18 @@ namespace Admin.NET.Web.Core
 
             // 当前接口路由
             var path = httpContext.Request.Path.ToString();
-            var serviceScope = httpContext.RequestServices.CreateScope();
 
-            // 若当前路由在已有角色接口资源里面则放行
+            // 获取当前用户按钮权限集合和接口黑名单
+            var serviceScope = httpContext.RequestServices.CreateScope();
             var sysRoleService = serviceScope.ServiceProvider.GetRequiredService<SysRoleService>();
             var roleApis = await sysRoleService.GetUserApiList();
-            return roleApis.Exists(u => path.Equals(u, StringComparison.CurrentCultureIgnoreCase));
+
+            // 若当前路由在按钮权限集合里面则放行
+            if (roleApis[0].Exists(u => path.Contains(u, StringComparison.CurrentCultureIgnoreCase)))
+                return true;
+
+            // 若当前路由在已接口黑名单里面则禁止
+            return roleApis[1].TrueForAll(u => !path.Contains(u, StringComparison.CurrentCultureIgnoreCase));
         }
     }
 }

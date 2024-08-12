@@ -1,5 +1,5 @@
 <template>
-	<div class="sys-difflog-container">
+	<div class="syslogdiff-container">
 		<el-card shadow="hover" :body-style="{ padding: '5px 5px 0 5px', display: 'flex', width: '100%', height: '100%', alignItems: 'start' }">
 			<el-form :model="state.queryParams" ref="queryForm" :show-message="false" :inlineMessage="true" label-width="auto" style="flex: 1 1 0%">
 				<el-row :gutter="10">
@@ -83,11 +83,10 @@
 	</div>
 </template>
 
-<script lang="ts" setup name="sysDiffLog">
+<script lang="ts" setup name="sysLogDiff">
 import { onMounted, reactive, ref } from 'vue';
 import { ElMessage } from 'element-plus';
 import { useDateTimeShortCust } from '/@/hooks/dateTimeShortCust';
-import { auth } from '/@/utils/authFunction';
 
 import { VxeGridInstance, VxeGridListeners, VxeGridPropTypes } from 'vxe-table';
 import { useVxeTable } from '/@/hooks/useVxeTableOptionsHook';
@@ -159,9 +158,8 @@ const options = useVxeTable<SysLogDiff>(
 );
 
 // 页面初始化
-onMounted(async () => {
+onMounted(() => {
 	state.localPageParam = Local.get(localPageParamKey) || state.localPageParam;
-	await handleQuery();
 });
 
 // 查询api

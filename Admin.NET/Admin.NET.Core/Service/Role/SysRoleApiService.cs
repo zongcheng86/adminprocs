@@ -7,7 +7,7 @@
 namespace Admin.NET.Core.Service;
 
 /// <summary>
-/// 系统角色接口资源服务
+/// 系统角色接口黑名单服务
 /// </summary>
 public class SysRoleApiService : ITransient
 {
@@ -19,7 +19,7 @@ public class SysRoleApiService : ITransient
     }
 
     /// <summary>
-    /// 授权角色接口资源
+    /// 授权角色接口
     /// </summary>
     /// <param name="input"></param>
     /// <returns></returns>
@@ -36,7 +36,7 @@ public class SysRoleApiService : ITransient
     }
 
     /// <summary>
-    /// 根据角色Id集合获取接口资源集合
+    /// 根据角色Id集合获取接口集合
     /// </summary>
     /// <param name="roleIdList"></param>
     /// <returns></returns>
@@ -48,7 +48,7 @@ public class SysRoleApiService : ITransient
     }
 
     /// <summary>
-    /// 根据角色Id删除接口资源
+    /// 根据角色Id删除接口
     /// </summary>
     /// <param name="roleId"></param>
     /// <returns></returns>

@@ -7,7 +7,7 @@
 namespace Admin.NET.Core.Service;
 
 /// <summary>
-/// 授权角色接口资源
+/// 授权角色接口黑名单
 /// </summary>
 public class RoleApiInput : BaseIdInput
 {

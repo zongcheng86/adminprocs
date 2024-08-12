@@ -214,7 +214,7 @@ public class AppAuthService : IDynamicApiController, ITransient
         // 角色集合
         var roleIds = await _sysUserRep.ChangeRepository<SqlSugarRepository<SysUserRole>>().AsQueryable().Where(u => u.UserId == user.Id).Select(u => u.RoleId).ToListAsync();
         // 接口集合
-        var apis = await _sysRoleService.GetUserApiList();
+        var apis = (await _sysRoleService.GetUserApiList())[0];
 
         return new LoginUserOutput
         {

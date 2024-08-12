@@ -7,9 +7,9 @@
 namespace Admin.NET.Core;
 
 /// <summary>
-/// 系统角色接口表
+/// 系统角色接口黑名单表
 /// </summary>
-[SugarTable(null, "系统角色接口表")]
+[SugarTable(null, "系统角色接口黑名单表")]
 [SysTable]
 public class SysRoleApi : EntityBaseId
 {

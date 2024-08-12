@@ -19,12 +19,11 @@ public class SysRoleMenuSeedData : ISqlSugarEntitySeedData<SysRoleMenu>
     {
         return new[]
         {
-            // 数据面板【admin/1300000000101】
+            ////// 数据面板【admin/1300000000101】
             new SysRoleMenu{ Id=1300000000101, RoleId=1300000000101, MenuId=1300000000101 },
             new SysRoleMenu{ Id=1300000000102, RoleId=1300000000101, MenuId=1300000000111 },
             new SysRoleMenu{ Id=1300000000103, RoleId=1300000000101, MenuId=1300000000121 },
-
-            // 系统管理
+            ////// 系统管理
             new SysRoleMenu{ Id=1300000000111, RoleId=1300000000101, MenuId=1310000000101 },
             // 账号管理
             new SysRoleMenu{ Id=1300000000121, RoleId=1300000000101, MenuId=1310000000111 },
@@ -37,6 +36,7 @@ public class SysRoleMenuSeedData : ISqlSugarEntitySeedData<SysRoleMenu>
             new SysRoleMenu{ Id=1300000000128, RoleId=1300000000101, MenuId=1310000000118 },
             new SysRoleMenu{ Id=1300000000129, RoleId=1300000000101, MenuId=1310000000119 },
             new SysRoleMenu{ Id=1300000000130, RoleId=1300000000101, MenuId=1310000000120 },
+            new SysRoleMenu{ Id=1300000000131, RoleId=1300000000101, MenuId=1310000000121 },
             // 角色管理
             new SysRoleMenu{ Id=1300000000141, RoleId=1300000000101, MenuId=1310000000131 },
             new SysRoleMenu{ Id=1300000000142, RoleId=1300000000101, MenuId=1310000000132 },
@@ -46,6 +46,7 @@ public class SysRoleMenuSeedData : ISqlSugarEntitySeedData<SysRoleMenu>
             new SysRoleMenu{ Id=1300000000146, RoleId=1300000000101, MenuId=1310000000136 },
             new SysRoleMenu{ Id=1300000000147, RoleId=1300000000101, MenuId=1310000000137 },
             new SysRoleMenu{ Id=1300000000148, RoleId=1300000000101, MenuId=1310000000138 },
+            new SysRoleMenu{ Id=1300000000149, RoleId=1300000000101, MenuId=1310000000139 },
             // 机构管理
             new SysRoleMenu{ Id=1300000000151, RoleId=1300000000101, MenuId=1310000000141 },
             new SysRoleMenu{ Id=1300000000152, RoleId=1300000000101, MenuId=1310000000142 },
@@ -58,6 +59,7 @@ public class SysRoleMenuSeedData : ISqlSugarEntitySeedData<SysRoleMenu>
             new SysRoleMenu{ Id=1300000000163, RoleId=1300000000101, MenuId=1310000000153 },
             new SysRoleMenu{ Id=1300000000164, RoleId=1300000000101, MenuId=1310000000154 },
             new SysRoleMenu{ Id=1300000000165, RoleId=1300000000101, MenuId=1310000000155 },
+            new SysRoleMenu{ Id=1300000000166, RoleId=1300000000101, MenuId=1310000000156 },
             // 个人中心
             new SysRoleMenu{ Id=1300000000171, RoleId=1300000000101, MenuId=1310000000161 },
             new SysRoleMenu{ Id=1300000000172, RoleId=1300000000101, MenuId=1310000000162 },
@@ -78,9 +80,29 @@ public class SysRoleMenuSeedData : ISqlSugarEntitySeedData<SysRoleMenu>
             new SysRoleMenu{ Id=1300000000193, RoleId=1300000000101, MenuId=1310000000183 },
             new SysRoleMenu{ Id=1300000000194, RoleId=1300000000101, MenuId=1310000000184 },
             new SysRoleMenu{ Id=1300000000195, RoleId=1300000000101, MenuId=1310000000185 },
-
-            //// 平台管理
-            //new SysRoleMenu{ Id=1300000000201, RoleId=1300000000101, MenuId=1310000000301 },
+            // AD域配置
+            new SysRoleMenu{ Id=1300000001201, RoleId=1300000000101, MenuId=1310000000191 },
+            new SysRoleMenu{ Id=1300000001202, RoleId=1300000000101, MenuId=1310000000192 },
+            new SysRoleMenu{ Id=1300000001203, RoleId=1300000000101, MenuId=1310000000193 },
+            new SysRoleMenu{ Id=1300000001204, RoleId=1300000000101, MenuId=1310000000194 },
+            new SysRoleMenu{ Id=1300000001205, RoleId=1300000000101, MenuId=1310000000195 },
+            new SysRoleMenu{ Id=1300000001206, RoleId=1300000000101, MenuId=1310000000196 },
+            new SysRoleMenu{ Id=1300000001207, RoleId=1300000000101, MenuId=1310000000197 },
+            new SysRoleMenu{ Id=1300000001208, RoleId=1300000000101, MenuId=1310000000198 },
+            ////// 平台管理
+            new SysRoleMenu{ Id=1300000000201, RoleId=1300000000101, MenuId=1310000000301 },
+            // 字典管理
+            new SysRoleMenu{ Id=1300000000231, RoleId=1300000000101, MenuId=1310000000331 },
+            new SysRoleMenu{ Id=1300000000232, RoleId=1300000000101, MenuId=1310000000332 },
+            new SysRoleMenu{ Id=1300000000233, RoleId=1300000000101, MenuId=1310000000333 },
+            new SysRoleMenu{ Id=1300000000234, RoleId=1300000000101, MenuId=1310000000334 },
+            new SysRoleMenu{ Id=1300000000235, RoleId=1300000000101, MenuId=1310000000335 },
+            // 字典管理
+            new SysRoleMenu{ Id=1300000000241, RoleId=1300000000101, MenuId=1310000000341 },
+            new SysRoleMenu{ Id=1300000000242, RoleId=1300000000101, MenuId=1310000000342 },
+            new SysRoleMenu{ Id=1300000000243, RoleId=1300000000101, MenuId=1310000000343 },
+            new SysRoleMenu{ Id=1300000000244, RoleId=1300000000101, MenuId=1310000000344 },
+            new SysRoleMenu{ Id=1300000000245, RoleId=1300000000101, MenuId=1310000000345 },
             // 任务调度
             new SysRoleMenu{ Id=1300000000251, RoleId=1300000000101, MenuId=1310000000351 },
             new SysRoleMenu{ Id=1300000000252, RoleId=1300000000101, MenuId=1310000000352 },
@@ -107,27 +129,60 @@ public class SysRoleMenuSeedData : ISqlSugarEntitySeedData<SysRoleMenu>
             new SysRoleMenu{ Id=1300000000294, RoleId=1300000000101, MenuId=1310000000394 },
             new SysRoleMenu{ Id=1300000000295, RoleId=1300000000101, MenuId=1310000000395 },
             new SysRoleMenu{ Id=1300000000296, RoleId=1300000000101, MenuId=1310000000396 },
-
-            //// 日志管理
-            //new SysRoleMenu{ Id=1300000000301, RoleId=1300000000101, MenuId=1310000000501 },
+            // 打印模板
+            new SysRoleMenu{ Id=1300000001401, RoleId=1300000000101, MenuId=1310000000401 },
+            new SysRoleMenu{ Id=1300000001402, RoleId=1300000000101, MenuId=1310000000402 },
+            new SysRoleMenu{ Id=1300000001403, RoleId=1300000000101, MenuId=1310000000403 },
+            new SysRoleMenu{ Id=1300000001404, RoleId=1300000000101, MenuId=1310000000404 },
+            new SysRoleMenu{ Id=1300000001405, RoleId=1300000000101, MenuId=1310000000405 },
+            // 动态插件
+            new SysRoleMenu{ Id=1300000001411, RoleId=1300000000101, MenuId=1310000000411 },
+            new SysRoleMenu{ Id=1300000001412, RoleId=1300000000101, MenuId=1310000000412 },
+            new SysRoleMenu{ Id=1300000001413, RoleId=1300000000101, MenuId=1310000000413 },
+            new SysRoleMenu{ Id=1300000001414, RoleId=1300000000101, MenuId=1310000000414 },
+            new SysRoleMenu{ Id=1300000001415, RoleId=1300000000101, MenuId=1310000000415 },
+            // 开放接口
+            new SysRoleMenu{ Id=1300000001421, RoleId=1300000000101, MenuId=1310000000421 },
+            new SysRoleMenu{ Id=1300000001422, RoleId=1300000000101, MenuId=1310000000422 },
+            new SysRoleMenu{ Id=1300000001423, RoleId=1300000000101, MenuId=1310000000423 },
+            new SysRoleMenu{ Id=1300000001424, RoleId=1300000000101, MenuId=1310000000424 },
+            new SysRoleMenu{ Id=1300000001425, RoleId=1300000000101, MenuId=1310000000425 },
+            // 系统配置
+            new SysRoleMenu{ Id=1300000001431, RoleId=1300000000101, MenuId=1310000000431 },
+            // 微信支付
+            new SysRoleMenu{ Id=1300000001441, RoleId=1300000000101, MenuId=1310000000441 },
+            new SysRoleMenu{ Id=1300000001442, RoleId=1300000000101, MenuId=1310000000442 },
+            new SysRoleMenu{ Id=1300000001443, RoleId=1300000000101, MenuId=1310000000443 },
+            new SysRoleMenu{ Id=1300000001444, RoleId=1300000000101, MenuId=1310000000444 },
+            new SysRoleMenu{ Id=1300000001445, RoleId=1300000000101, MenuId=1310000000445 },
+            new SysRoleMenu{ Id=1300000001446, RoleId=1300000000101, MenuId=1310000000446 },
+            ////// 日志管理
+            new SysRoleMenu{ Id=1300000000301, RoleId=1300000000101, MenuId=1310000000501 },
             new SysRoleMenu{ Id=1300000000311, RoleId=1300000000101, MenuId=1310000000511 },
             new SysRoleMenu{ Id=1300000000312, RoleId=1300000000101, MenuId=1310000000512 },
             new SysRoleMenu{ Id=1300000000313, RoleId=1300000000101, MenuId=1310000000513 },
+            new SysRoleMenu{ Id=1300000000314, RoleId=1300000000101, MenuId=1310000000514 },
             new SysRoleMenu{ Id=1300000000321, RoleId=1300000000101, MenuId=1310000000521 },
             new SysRoleMenu{ Id=1300000000322, RoleId=1300000000101, MenuId=1310000000522 },
             new SysRoleMenu{ Id=1300000000323, RoleId=1300000000101, MenuId=1310000000523 },
             new SysRoleMenu{ Id=1300000000324, RoleId=1300000000101, MenuId=1310000000524 },
             new SysRoleMenu{ Id=1300000000331, RoleId=1300000000101, MenuId=1310000000531 },
             new SysRoleMenu{ Id=1300000000332, RoleId=1300000000101, MenuId=1310000000532 },
-            new SysRoleMenu{ Id=1300000000333, RoleId=1300000000101, MenuId=1310000000543 },
-
-            // 帮助文档
+            new SysRoleMenu{ Id=1300000000333, RoleId=1300000000101, MenuId=1310000000533 },
+            new SysRoleMenu{ Id=1300000000334, RoleId=1300000000101, MenuId=1310000000534 },
+            new SysRoleMenu{ Id=1300000000341, RoleId=1300000000101, MenuId=1310000000541 },
+            new SysRoleMenu{ Id=1300000000342, RoleId=1300000000101, MenuId=1310000000542 },
+            new SysRoleMenu{ Id=1300000000343, RoleId=1300000000101, MenuId=1310000000543 },
+            ////// 帮助文档
             new SysRoleMenu{ Id=1300000000401, RoleId=1300000000101, MenuId=1310000000701 },
             new SysRoleMenu{ Id=1300000000402, RoleId=1300000000101, MenuId=1310000000711 },
             new SysRoleMenu{ Id=1300000000403, RoleId=1300000000101, MenuId=1310000000712 },
+            new SysRoleMenu{ Id=1300000000404, RoleId=1300000000101, MenuId=1310000000713 },
+            new SysRoleMenu{ Id=1300000000405, RoleId=1300000000101, MenuId=1310000000714 },
+            new SysRoleMenu{ Id=1300000000455, RoleId=1300000000101, MenuId=1310000000801 },
 
             // 其他角色默认菜单
-            // 数据面板【1300000000102】
+            ////// 数据面板【1300000000102】
             new SysRoleMenu{ Id=1300000000501, RoleId=1300000000102, MenuId=1300000000101 },
             new SysRoleMenu{ Id=1300000000502, RoleId=1300000000102, MenuId=1300000000111 },
             new SysRoleMenu{ Id=1300000000503, RoleId=1300000000102, MenuId=1300000000121 },
@@ -140,7 +195,7 @@ public class SysRoleMenuSeedData : ISqlSugarEntitySeedData<SysRoleMenu>
             new SysRoleMenu{ Id=1300000000524, RoleId=1300000000102, MenuId=1310000000164 },
             new SysRoleMenu{ Id=1300000000525, RoleId=1300000000102, MenuId=1310000000165 },
 
-            // 数据面板【1300000000103】
+            ////// 数据面板【1300000000103】
             new SysRoleMenu{ Id=1300000000601, RoleId=1300000000103, MenuId=1300000000101 },
             new SysRoleMenu{ Id=1300000000602, RoleId=1300000000103, MenuId=1300000000111 },
             new SysRoleMenu{ Id=1300000000603, RoleId=1300000000103, MenuId=1300000000121 },
@@ -153,7 +208,7 @@ public class SysRoleMenuSeedData : ISqlSugarEntitySeedData<SysRoleMenu>
             new SysRoleMenu{ Id=1300000000624, RoleId=1300000000103, MenuId=1310000000164 },
             new SysRoleMenu{ Id=1300000000625, RoleId=1300000000103, MenuId=1310000000165 },
 
-            // 数据面板【1300000000104】
+            ////// 数据面板【1300000000104】
             new SysRoleMenu{ Id=1300000000701, RoleId=1300000000104, MenuId=1300000000101 },
             new SysRoleMenu{ Id=1300000000702, RoleId=1300000000104, MenuId=1300000000111 },
             new SysRoleMenu{ Id=1300000000703, RoleId=1300000000104, MenuId=1300000000121 },
@@ -166,7 +221,7 @@ public class SysRoleMenuSeedData : ISqlSugarEntitySeedData<SysRoleMenu>
             new SysRoleMenu{ Id=1300000000724, RoleId=1300000000104, MenuId=1310000000164 },
             new SysRoleMenu{ Id=1300000000725, RoleId=1300000000104, MenuId=1310000000165 },
 
-            // 数据面板【1300000000105】
+            ////// 数据面板【1300000000105】
             new SysRoleMenu{ Id=1300000000801, RoleId=1300000000105, MenuId=1300000000101 },
             new SysRoleMenu{ Id=1300000000802, RoleId=1300000000105, MenuId=1300000000111 },
             new SysRoleMenu{ Id=1300000000803, RoleId=1300000000105, MenuId=1300000000121 },
