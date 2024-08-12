@@ -106,4 +106,12 @@ export interface SysOnlineUser {
      * @memberof SysOnlineUser
      */
     loginMode?: LoginModeEnum;
+
+    /**
+     * 登录设备
+     *
+     * @type {string}
+     * @memberof SysOnlineUser
+     */
+    device?: string | null;
 }

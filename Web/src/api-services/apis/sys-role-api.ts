@@ -20,6 +20,7 @@ import { BASE_PATH, COLLECTION_FORMATS, RequestArgs, BaseAPI, RequiredError } fr
 import { AddRoleInput } from '../models';
 import { AdminResultInt32 } from '../models';
 import { AdminResultListInt64 } from '../models';
+import { AdminResultListListString } from '../models';
 import { AdminResultListRoleOutput } from '../models';
 import { AdminResultListString } from '../models';
 import { AdminResultSqlSugarPagedListPageRoleOutput } from '../models';
@@ -135,7 +136,7 @@ export const SysRoleApiAxiosParamCreator = function (configuration?: Configurati
         },
         /**
          * 
-         * @summary 授权角色接口资源 🔖
+         * @summary 授权角色接口 🔖
          * @param {RoleApiInput} [body] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -484,7 +485,7 @@ export const SysRoleApiAxiosParamCreator = function (configuration?: Configurati
         },
         /**
          * 
-         * @summary 获取角色接口资源集合 🔖
+         * @summary 获取角色接口黑名单集合 🔖
          * @param {number} id 主键Id
          * @param {StatusEnum} [status] 状态
          * @param {*} [options] Override http request option.
@@ -637,7 +638,7 @@ export const SysRoleApiAxiosParamCreator = function (configuration?: Configurati
         },
         /**
          * 
-         * @summary 获取用户接口资源集合 🔖
+         * @summary 获取用户接口集合 🔖
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
@@ -717,7 +718,7 @@ export const SysRoleApiFp = function(configuration?: Configuration) {
         },
         /**
          * 
-         * @summary 授权角色接口资源 🔖
+         * @summary 授权角色接口 🔖
          * @param {RoleApiInput} [body] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -816,7 +817,7 @@ export const SysRoleApiFp = function(configuration?: Configuration) {
         },
         /**
          * 
-         * @summary 获取角色接口资源集合 🔖
+         * @summary 获取角色接口黑名单集合 🔖
          * @param {number} id 主键Id
          * @param {StatusEnum} [status] 状态
          * @param {*} [options] Override http request option.
@@ -859,11 +860,11 @@ export const SysRoleApiFp = function(configuration?: Configuration) {
         },
         /**
          * 
-         * @summary 获取用户接口资源集合 🔖
+         * @summary 获取用户接口集合 🔖
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async apiSysRoleUserApiListGet(options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => Promise<AxiosResponse<AdminResultListString>>> {
+        async apiSysRoleUserApiListGet(options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => Promise<AxiosResponse<AdminResultListListString>>> {
             const localVarAxiosArgs = await SysRoleApiAxiosParamCreator(configuration).apiSysRoleUserApiListGet(options);
             return (axios: AxiosInstance = globalAxios, basePath: string = BASE_PATH) => {
                 const axiosRequestArgs :AxiosRequestConfig = {...localVarAxiosArgs.options, url: basePath + localVarAxiosArgs.url};
@@ -901,7 +902,7 @@ export const SysRoleApiFactory = function (configuration?: Configuration, basePa
         },
         /**
          * 
-         * @summary 授权角色接口资源 🔖
+         * @summary 授权角色接口 🔖
          * @param {RoleApiInput} [body] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -972,7 +973,7 @@ export const SysRoleApiFactory = function (configuration?: Configuration, basePa
         },
         /**
          * 
-         * @summary 获取角色接口资源集合 🔖
+         * @summary 获取角色接口黑名单集合 🔖
          * @param {number} id 主键Id
          * @param {StatusEnum} [status] 状态
          * @param {*} [options] Override http request option.
@@ -1003,11 +1004,11 @@ export const SysRoleApiFactory = function (configuration?: Configuration, basePa
         },
         /**
          * 
-         * @summary 获取用户接口资源集合 🔖
+         * @summary 获取用户接口集合 🔖
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async apiSysRoleUserApiListGet(options?: AxiosRequestConfig): Promise<AxiosResponse<AdminResultListString>> {
+        async apiSysRoleUserApiListGet(options?: AxiosRequestConfig): Promise<AxiosResponse<AdminResultListListString>> {
             return SysRoleApiFp(configuration).apiSysRoleUserApiListGet(options).then((request) => request(axios, basePath));
         },
     };
@@ -1044,7 +1045,7 @@ export class SysRoleApi extends BaseAPI {
     }
     /**
      * 
-     * @summary 授权角色接口资源 🔖
+     * @summary 授权角色接口 🔖
      * @param {RoleApiInput} [body] 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
@@ -1122,7 +1123,7 @@ export class SysRoleApi extends BaseAPI {
     }
     /**
      * 
-     * @summary 获取角色接口资源集合 🔖
+     * @summary 获取角色接口黑名单集合 🔖
      * @param {number} id 主键Id
      * @param {StatusEnum} [status] 状态
      * @param {*} [options] Override http request option.
@@ -1156,12 +1157,12 @@ export class SysRoleApi extends BaseAPI {
     }
     /**
      * 
-     * @summary 获取用户接口资源集合 🔖
+     * @summary 获取用户接口集合 🔖
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      * @memberof SysRoleApi
      */
-    public async apiSysRoleUserApiListGet(options?: AxiosRequestConfig) : Promise<AxiosResponse<AdminResultListString>> {
+    public async apiSysRoleUserApiListGet(options?: AxiosRequestConfig) : Promise<AxiosResponse<AdminResultListListString>> {
         return SysRoleApiFp(this.configuration).apiSysRoleUserApiListGet(options).then((request) => request(this.axios, this.basePath));
     }
 }

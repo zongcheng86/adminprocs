@@ -13,7 +13,7 @@
  */
 
  /**
- * 授权角色接口资源
+ * 授权角色接口黑名单
  *
  * @export
  * @interface RoleApiInput

@@ -6,7 +6,6 @@
 
 using Aliyun.OSS.Util;
 using OnceMi.AspNetCore.OSS;
-using System.IO;
 
 namespace Admin.NET.Core.Service;
 
@@ -153,7 +152,7 @@ public class SysFileService : IDynamicApiController, ITransient
         if (_OSSProviderOptions.IsEnable)
         {
             var filePath = string.Concat(file.FilePath, "/", file.Id.ToString() + file.Suffix);
-            var (stream, encoding, response) = await (await _OSSService.PresignedGetObjectAsync(file.BucketName.ToString(), filePath, 5)).GetAsStreamAsync();            
+            var (stream, encoding, response) = await (await _OSSService.PresignedGetObjectAsync(file.BucketName.ToString(), filePath, 5)).GetAsStreamAsync();
             return new FileDownHelper().File(stream, contextType);
         }
         else
@@ -538,13 +537,13 @@ public class SysFileService : IDynamicApiController, ITransient
             ".swf" => "application/x-shockwave-flash",
             ".rss" => "application/rss+xml; charset=ISO-8859-1",
             ".xml" => "text/xml",
-            //除了以上类型，都允许下载                     
+            // 除了以上类型都允许下载
             _ => "application/octet-stream",
         };
     }
 }
 
-//为了使用 ControllBase 中的方法，需要继承自 ControllBase 的对象
+// 为了使用 ControllBase 中的方法，需要继承自 ControllBase 的对象
 internal class FileDownHelper : ControllerBase
 {
 }
