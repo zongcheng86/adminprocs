@@ -23,6 +23,7 @@ public class SysProcService : IDynamicApiController, ITransient
     /// 导出存储过程数据-指定列，没有指定的字段会被隐藏 🔖
     /// </summary>
     /// <returns></returns>
+    [DisplayName("导出存储过程数据")]
     public async Task<IActionResult> PocExport2(ExportProcInput input)
     {
         var db = _db.AsTenant().GetConnectionScope(input.ConfigId);
@@ -45,6 +46,7 @@ public class SysProcService : IDynamicApiController, ITransient
     /// </summary>
     /// <param name="input"></param>
     /// <returns></returns>
+    [DisplayName("根据模板导出存储过程数据")]
     public async Task<IActionResult> PocExport(ExportProcByTMPInput input)
     {
         var db = _db.AsTenant().GetConnectionScope(input.ConfigId);
@@ -61,6 +63,7 @@ public class SysProcService : IDynamicApiController, ITransient
     /// </summary>
     /// <param name="input"></param>
     /// <returns></returns>
+    [DisplayName("获取存储过程返回表")]
     public async Task<DataTable> ProcTable(BaseProcInput input)
     {
         var db = _db.AsTenant().GetConnectionScope(input.ConfigId);
@@ -74,6 +77,7 @@ public class SysProcService : IDynamicApiController, ITransient
     /// <param name="input"></param>
     /// <returns></returns>
     [HttpPost]
+    [DisplayName("获取存储过程返回数据集")]
     public async Task<DataSet> CommonDataSet(BaseProcInput input)
     {
         var db = _db.AsTenant().GetConnectionScope(input.ConfigId);

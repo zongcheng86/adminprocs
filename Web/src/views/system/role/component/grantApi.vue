@@ -62,12 +62,14 @@
 import { reactive, onMounted, ref, watch } from 'vue';
 import type { ElTree } from 'element-plus';
 import { Search } from '@element-plus/icons-vue';
+import { useI18n } from 'vue-i18n';
 
 import { getAPI } from '/@/utils/axios-utils';
 import { SysCommonApi, SysRoleApi } from '/@/api-services/api';
 
 const filterText = ref('');
 const treeRef = ref<InstanceType<typeof ElTree>>();
+const { t } = useI18n();
 
 const state = reactive({
 	loading: false,
@@ -98,6 +100,13 @@ const initTreeData = async () => {
 	treeRef.value?.setCheckedKeys([]); // 清空选中值
 	state.allApiData = tData;
 	state.loading = false;
+
+	// 翻译所有控制器名称
+	state.allApiData.forEach((pNode: any) => {
+		pNode.children.forEach((cNode: any) => {
+			cNode.name = t('message.apiservice.' + cNode.name) + '【' + cNode.name + '】';
+		});
+	});
 };
 
 // 打开页面

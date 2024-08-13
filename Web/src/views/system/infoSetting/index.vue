@@ -119,15 +119,13 @@ const onSave = async () => {
 			sysSecondVer: state.formData.sysSecondVer,
 			sysCaptcha: state.formData.sysCaptcha,
 		});
-		if (res.data!.type !== 'success') return;
+		if (res.data.code !== 200) return;
 
-		// 清空 file 变量
 		state.file = undefined;
-		// await loadData();
 		ElMessage.success('保存成功');
 
 		// 刷新浏览器
-		window.location.reload();
+		// window.location.reload();
 	} finally {
 		nextTick(() => {
 			state.isLoading = false;

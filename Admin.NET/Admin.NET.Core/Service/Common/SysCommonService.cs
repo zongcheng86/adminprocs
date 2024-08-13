@@ -153,6 +153,7 @@ public class SysCommonService : IDynamicApiController, ITransient
     /// 获取机器序列号 🔖
     /// </summary>
     /// <returns></returns>
+    [DisplayName("获取机器序列号")]
     public string GetMachineSerialKey()
     {
         try
