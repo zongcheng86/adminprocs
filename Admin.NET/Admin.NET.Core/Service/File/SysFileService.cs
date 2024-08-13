@@ -44,16 +44,17 @@ public class SysFileService : IDynamicApiController, ITransient
     [DisplayName("获取文件分页列表")]
     public async Task<SqlSugarPagedList<SysFile>> Page(PageFileInput input)
     {
-        //获取所有公开附件
+        // 获取所有公开附件
         var publicList = _sysFileRep.AsQueryable().ClearFilter().Where(u => u.IsPublic == true);
-        //获取私有附件
+        // 获取私有附件
         var privateList = _sysFileRep.AsQueryable().Where(u => u.IsPublic == false);
-        //合并公开和私有附件并分页
-        return await _sysFileRep.Context.UnionAll(publicList, privateList).WhereIF(!string.IsNullOrWhiteSpace(input.FileName), u => u.FileName.Contains(input.FileName.Trim()))
-             .WhereIF(!string.IsNullOrWhiteSpace(input.StartTime.ToString()) && !string.IsNullOrWhiteSpace(input.EndTime.ToString()),
+        // 合并公开和私有附件并分页
+        return await _sysFileRep.Context.UnionAll(publicList, privateList)
+                    .WhereIF(!string.IsNullOrWhiteSpace(input.FileName), u => u.FileName.Contains(input.FileName.Trim()))
+                    .WhereIF(!string.IsNullOrWhiteSpace(input.StartTime.ToString()) && !string.IsNullOrWhiteSpace(input.EndTime.ToString()),
                          u => u.CreateTime >= input.StartTime && u.CreateTime <= input.EndTime)
-             .OrderBy(u => u.CreateTime, OrderByType.Desc)
-             .ToPagedListAsync(input.Page, input.PageSize);
+                    .OrderBy(u => u.CreateTime, OrderByType.Desc)
+                    .ToPagedListAsync(input.Page, input.PageSize);
     }
 
     /// <summary>

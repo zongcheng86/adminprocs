@@ -47,7 +47,7 @@
 				</template>
 				<template #row_isPublic="{ row }">
 					<el-tag v-if="row.isPublic === true" type="success">是</el-tag>
-							<el-tag v-else type="danger">否</el-tag>
+					<el-tag v-else type="danger">否</el-tag>
 				</template>
 				<template #row_url="{ row }">
 					<el-image
@@ -92,11 +92,10 @@
 					<el-option label="归档文件" value="归档文件" />
 				</el-select>
 				是否公开：
-				<el-radio-group  v-model="state.isPublic">
+				<el-radio-group v-model="state.isPublic">
 					<el-radio :value="false">否</el-radio>
 					<el-radio :value="true">是</el-radio>
 				</el-radio-group>
-				
 
 				<el-upload ref="uploadRef" drag :auto-upload="false" :limit="1" :file-list="state.fileList" action="" :on-change="handleChange" accept=".jpg,.png,.bmp,.gif,.txt,.pdf,.xlsx,.docx">
 					<el-icon class="el-icon--upload">
@@ -133,7 +132,6 @@
 <script lang="ts" setup name="sysFile">
 import { onMounted, reactive, ref } from 'vue';
 import { ElMessageBox, ElMessage, UploadInstance } from 'element-plus';
-import { auth } from '/@/utils/authFunction';
 import { VxeGridInstance, VxeGridListeners, VxeGridPropTypes } from 'vxe-table';
 import { useVxeTable } from '/@/hooks/useVxeTableOptionsHook';
 import { Local } from '/@/utils/storage';
@@ -176,7 +174,7 @@ const state = reactive({
 	pdfUrl: '',
 	fileName: '',
 	fileType: '',
-	isPublic:false,
+	isPublic: false,
 	previewList: [] as string[],
 });
 
@@ -196,7 +194,7 @@ const options = useVxeTable<SysFile>(
 			{ field: 'url', title: '预览', minWidth: 100, slots: { default: 'row_url' } },
 			{ field: 'bucketName', title: '存储位置', minWidth: 180, showOverflow: 'tooltip' },
 			{ field: 'id', title: '存储标识', minWidth: 120, showOverflow: 'tooltip' },
-			{ field: 'isPublic', title: '是否公开', minWidth: 140, showOverflow: 'tooltip', slots: { default: 'row_isPublic' }  },
+			{ field: 'isPublic', title: '是否公开', minWidth: 140, showOverflow: 'tooltip', slots: { default: 'row_isPublic' } },
 			{ field: 'fileType', title: '文件类型', minWidth: 140, showOverflow: 'tooltip' },
 			{ field: 'relationName', title: '关联对象名称', minWidth: 150, showOverflow: 'tooltip' },
 			{ field: 'relationId', title: '关联对象ID', minWidth: 150, showOverflow: 'tooltip' },
@@ -250,7 +248,7 @@ const resetQuery = async () => {
 const showUpload = () => {
 	state.fileList = [];
 	state.visible = true;
-	state.isPublic=false;
+	state.isPublic = false;
 };
 
 // 通过onChanne方法获得文件列表
@@ -261,7 +259,7 @@ const handleChange = (file: any, fileList: []) => {
 // 上传
 const handleUpload = async () => {
 	if (state.fileList.length < 1) return;
-	await getAPI(SysFileApi).apiSysFileUploadFilePostForm(state.fileList[0].raw, state.fileType, state.isPublic,undefined);
+	await getAPI(SysFileApi).apiSysFileUploadFilePostForm(state.fileList[0].raw, state.fileType, state.isPublic, undefined);
 	handleQuery();
 	ElMessage.success('上传成功');
 	state.visible = false;

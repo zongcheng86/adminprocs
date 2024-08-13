@@ -37,6 +37,14 @@ export interface SysFileUploadFileBody {
     fileType?: string;
 
     /**
+     * 是否公开  如果设置true，所有人都可以查看，默认只有自己或有权限的人可以查看
+     *
+     * @type {boolean}
+     * @memberof SysFileUploadFileBody
+     */
+    isPublic?: boolean;
+
+    /**
      * 文件路径
      *
      * @type {string}
