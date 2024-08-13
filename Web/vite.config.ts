@@ -9,7 +9,6 @@ import { CodeInspectorPlugin } from 'code-inspector-plugin';
 import fs from 'fs';
 import { visualizer } from 'rollup-plugin-visualizer';
 import { webUpdateNotice } from '@plugin-web-update-notification/vite';
-import UnoCSS from 'unocss/vite';
 
 const pathResolve = (dir: string) => {
 	return resolve(__dirname, '.', dir);
@@ -53,7 +52,6 @@ const viteConfig = defineConfig((mode: ConfigEnv) => {
 				// exclude: [/\.(br)$/, /\.(gz)$/], // 排除指定文件
 			}),
 			JSON.parse(env.VITE_OPEN_CDN) ? buildConfig.cdn() : null,
-			UnoCSS(),
 		],
 		root: process.cwd(),
 		resolve: { alias },
