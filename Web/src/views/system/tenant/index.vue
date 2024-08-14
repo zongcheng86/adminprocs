@@ -87,7 +87,7 @@
 					</el-tooltip>
 					<el-button icon="ele-Coin" size="small" text type="danger" @click="createTenant(row)" v-auth="'sysTenant/createDb'" :disabled="row.tenantType == 0"> 创建库 </el-button>
 					<el-button icon="ele-Menu" size="small" text type="primary" @click="openGrantMenu(row)" :v-auth="'sysTenant/grantMenu'"> 授权菜单 </el-button>
-					<el-button icon="ele-Link" size="small" text type="primary" @click="openGrantApi(row)"> 授权接口 </el-button>
+					<el-button icon="ele-Link" size="small" text type="primary" @click="openGrantApi(row)"> 接口黑名单 </el-button>
 				</template>
 			</vxe-grid>
 		</el-card>
@@ -101,7 +101,6 @@
 <script lang="ts" setup name="sysTenant">
 import { onMounted, reactive, ref } from 'vue';
 import { ElMessageBox, ElMessage, ElButton } from 'element-plus';
-import { auth } from '/@/utils/authFunction';
 import { VxeGridInstance, VxeGridListeners, VxeGridPropTypes } from 'vxe-table';
 import { useVxeTable } from '/@/hooks/useVxeTableOptionsHook';
 import { Local } from '/@/utils/storage';
@@ -291,7 +290,7 @@ const resetTenantPwd = async (row: any) => {
 };
 
 // 同步所有租户数据库
-const syncTenantDb = (row: any) => {
+const syncTenantDb = () => {
 	ElMessageBox.confirm(`确定同步所有租户数据库?`, '提示', {
 		confirmButtonText: '确定',
 		cancelButtonText: '取消',
