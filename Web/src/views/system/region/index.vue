@@ -37,11 +37,13 @@
 					<vxe-grid ref="xGrid" class="xGrid-style" v-bind="options" v-on="gridEvents" :tree-config="{ transform: true, parentField: 'pid' }">
 						<template #toolbar_buttons>
 							<el-button type="primary" icon="ele-Plus" @click="handleAdd" v-auth="'sysRegion/add'"> 新增 </el-button>
-							<el-button type="danger" icon="ele-Lightning" @click="handlSync" v-auth="'sysRegion/add'"> 同步统计局 </el-button>
-							<el-button-group style="padding-left: 12px">
+							<el-button-group style="padding: 0 12px 0 12px">
 								<el-button type="primary" icon="ele-Expand" @click="handleExpand"> 全部展开 </el-button>
 								<el-button type="primary" icon="ele-Fold" @click="handleFold"> 全部折叠 </el-button>
 							</el-button-group>
+
+							<el-button type="danger" icon="ele-Lightning" @click="syncRegionStats" v-auth="'sysRegion/add'"> 同步国家统计局 </el-button>
+							<el-button type="danger" icon="ele-Lightning" @click="syncRegionMca" v-auth="'sysRegion/add'"> 同步国家地名信息库 </el-button>
 						</template>
 						<template #toolbar_tools> </template>
 						<template #empty>
@@ -54,6 +56,7 @@
 							<el-tooltip content="删除" placement="top">
 								<el-button icon="ele-Delete" text type="danger" v-auth="'sysRegion/delete'" @click="handleDelete(row)"> </el-button>
 							</el-tooltip>
+							<el-button icon="ele-OfficeBuilding" text type="primary" v-auth="'sysOrg/add'" @click="genOrg(row)"> 生成组织架构 </el-button>
 						</template>
 					</vxe-grid>
 				</el-card>
@@ -67,7 +70,6 @@
 <script lang="ts" setup name="sysRegion">
 import { nextTick, onMounted, reactive, ref } from 'vue';
 import { ElMessageBox, ElMessage, ElNotification } from 'element-plus';
-import { auth } from '/@/utils/authFunction';
 import { VxeGridInstance, VxeGridListeners, VxeGridPropTypes } from 'vxe-table';
 import { useVxeTable } from '/@/hooks/useVxeTableOptionsHook';
 import { Local } from '/@/utils/storage';
@@ -111,11 +113,12 @@ const options = useVxeTable<SysRegion>(
 			{ type: 'seq', title: '序号', width: 100, fixed: 'left' },
 			{ field: 'name', title: '行政名称', minWidth: 280, showOverflow: 'tooltip', treeNode: true },
 			{ field: 'code', title: '行政代码', minWidth: 120, showOverflow: 'tooltip' },
-			{ field: 'cityCode', title: '区号', minWidth: 100, showOverflow: 'tooltip' },
+			{ field: 'type', title: '类型', minWidth: 100, showOverflow: 'tooltip' },
 			{ field: 'orderNo', title: '排序', minWidth: 80, showOverflow: 'tooltip' },
-			{ field: 'createTime', title: '修改时间', minWidth: 150, showOverflow: 'tooltip' },
+			{ field: 'cityCode', title: '区号', minWidth: 100, showOverflow: 'tooltip' },
+			// { field: 'createTime', title: '修改时间', minWidth: 150, showOverflow: 'tooltip' },
 			{ field: 'remark', title: '备注', minWidth: 300, showOverflow: 'tooltip' },
-			{ title: '操作', fixed: 'right', width: 100, showOverflow: true, slots: { default: 'row_buttons' } },
+			{ title: '操作', fixed: 'right', width: 200, showOverflow: true, slots: { default: 'row_buttons' } },
 		],
 	},
 	// vxeGrid配置参数(此处可覆写任何参数)，参考vxe-table官方文档
@@ -218,8 +221,8 @@ const handleNodeChange = async (node: any) => {
 	await handleQuery();
 };
 
-// 同步国家统计局操作
-const handlSync = async () => {
+// 同步国家统计局
+const syncRegionStats = async () => {
 	ElMessageBox.confirm('确认同步国家统计局行政区域数据？', '提示', {
 		confirmButtonText: '确定',
 		cancelButtonText: '取消',
@@ -228,11 +231,47 @@ const handlSync = async () => {
 		.then(async () => {
 			ElNotification({
 				title: '提示',
-				message: '后台努力同步中...',
+				message: '努力同步中...',
 				type: 'success',
 				position: 'bottom-right',
 			});
-			await getAPI(SysRegionApi).apiSysRegionSyncPost({ timeout: 1000 * 60 * 30 });
+			await getAPI(SysRegionApi).apiSysRegionSyncRegionStatsPost(); // { timeout: 1000 * 60 * 30 }
+			await handleQuery();
+			ElMessage.success('同步成功');
+		})
+		.catch(() => {});
+};
+
+// 同步国家地名信息库
+const syncRegionMca = async () => {
+	ElMessageBox.confirm('确认同步国家地名信息库行政区域数据？', '提示', {
+		confirmButtonText: '确定',
+		cancelButtonText: '取消',
+		type: 'warning',
+	})
+		.then(async () => {
+			ElNotification({
+				title: '提示',
+				message: '努力同步中...',
+				type: 'success',
+				position: 'bottom-right',
+			});
+			await getAPI(SysRegionApi).apiSysRegionSyncRegionMcaCodePost(110100000000);
+			await handleQuery();
+			ElMessage.success('同步成功');
+		})
+		.catch(() => {});
+};
+
+// 生成组织架构
+const genOrg = (row: any) => {
+	ElMessageBox.confirm('确认生成/更新系统组织架构？', '提示', {
+		confirmButtonText: '确定',
+		cancelButtonText: '取消',
+		type: 'warning',
+	})
+		.then(async () => {
+			await getAPI(SysRegionApi).apiSysRegionGenOrgIdPost(row.id);
 		})
 		.catch(() => {});
 };

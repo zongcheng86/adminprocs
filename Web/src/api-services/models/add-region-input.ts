@@ -86,6 +86,14 @@ export interface AddRegionInput {
     level?: number;
 
     /**
+     * 类型
+     *
+     * @type {string}
+     * @memberof AddRegionInput
+     */
+    type?: string | null;
+
+    /**
      * 拼音
      *
      * @type {string}

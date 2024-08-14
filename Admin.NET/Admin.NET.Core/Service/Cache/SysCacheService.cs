@@ -204,7 +204,7 @@ public class SysCacheService : IDynamicApiController, ISingleton
     /// </summary>
     /// <returns></returns>
     [DisplayName("清空所有缓存")]
-    [ApiDescriptionSettings(Name = "Clear")]
+    [ApiDescriptionSettings(Name = "Clear"), HttpPost]
     public void Clear()
     {
         _cacheProvider.Cache.Clear();

@@ -44,3 +44,16 @@ public class UpdateRegionInput : AddRegionInput
 public class DeleteRegionInput : BaseIdInput
 {
 }
+
+public class SyncInput
+{
+    /// <summary>
+    /// 指定省
+    /// </summary>
+    public string Province { get; set; }
+
+    /// <summary>
+    /// 指定市
+    /// </summary>
+    public string City { get; set; }
+}

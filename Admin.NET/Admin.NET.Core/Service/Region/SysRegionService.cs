@@ -6,6 +6,7 @@
 
 using AngleSharp;
 using AngleSharp.Html.Dom;
+using NewLife.Remoting;
 
 namespace Admin.NET.Core.Service;
 
@@ -146,15 +147,16 @@ public class SysRegionService : IDynamicApiController, ITransient
     }
 
     /// <summary>
-    /// 同步行政区域 🔖
+    /// 同步行政区域（国家统计局） 🔖
     /// </summary>
     /// <returns></returns>
-    [DisplayName("同步行政区域")]
-    public async Task Sync()
+    [DisplayName("同步行政区域（国家统计局）")]
+    public async Task SyncRegionStats(SyncInput input)
     {
         var syncLevel = await _sysConfigService.GetConfigValue<int>(ConfigConst.SysRegionSyncLevel);
         if (syncLevel < 1 || syncLevel > 5)
             syncLevel = 3;//默认区县级
+
         var context = BrowsingContext.New(AngleSharp.Configuration.Default.WithDefaultLoader());
         var dom = await context.OpenAsync(_url);
 
@@ -167,11 +169,12 @@ public class SysRegionService : IDynamicApiController, ITransient
 
         foreach (IHtmlAnchorElement item in itemList)
         {
+            if (!string.IsNullOrWhiteSpace(input.Province) && item.TextContent != input.Province) continue;
             var list = new List<SysRegion>();
 
             var region = new SysRegion
             {
-                Id = YitIdHelper.NextId(),
+                //Id = YitIdHelper.NextId(),
                 Pid = 0,
                 Name = item.TextContent,
                 Remark = item.Href,
@@ -179,90 +182,89 @@ public class SysRegionService : IDynamicApiController, ITransient
             };
             list.Add(region);
 
-            // 市级
-            if (!string.IsNullOrEmpty(item.Href))
+            ////// 市级
+            if (string.IsNullOrEmpty(item.Href)) continue;
+            var dom1 = await context.OpenAsync(item.Href);
+            var itemList1 = dom1.QuerySelectorAll("table.citytable tr.citytr td a");
+            for (var i1 = 0; i1 < itemList1.Length; i1 += 2)
             {
-                var dom1 = await context.OpenAsync(item.Href);
-                var itemList1 = dom1.QuerySelectorAll("table.citytable tr.citytr td a");
-                for (var i1 = 0; i1 < itemList1.Length; i1 += 2)
+                var item1 = (IHtmlAnchorElement)itemList1[i1 + 1];
+                if (!string.IsNullOrWhiteSpace(input.City) && item1.TextContent != input.City) continue;
+
+                string cityCode = itemList1[i1].TextContent;
+                // 若URL中查询的一级行政区域缺少Code则通过二级区域填充
+                if (list.Count == 1 && !string.IsNullOrEmpty(cityCode))
                 {
-                    var item1 = (IHtmlAnchorElement)itemList1[i1 + 1];
-                    var region1 = new SysRegion
+                    region.Code = cityCode.Substring(0, 2).PadRight(cityCode.Length, '0');
+                    region.Id = long.Parse(region.Code);
+                }
+                // 同步层级为“1-省级”退出
+                if (syncLevel < 2)
+                    break;
+
+                var region1 = new SysRegion
+                {
+                    Id = long.Parse(cityCode),
+                    Pid = region.Id,
+                    Name = item1.TextContent,
+                    Code = itemList1[i1].TextContent,
+                    Remark = item1.Href,
+                    Level = 2,
+                };
+
+                list.Add(region1);
+
+                ////// 区县级
+                if (string.IsNullOrEmpty(item1.Href) || syncLevel <= 2) continue;
+                var dom2 = await context.OpenAsync(item1.Href);
+                var itemList2 = dom2.QuerySelectorAll("table.countytable tr.countytr td a");
+                for (var i2 = 0; i2 < itemList2.Length; i2 += 2)
+                {
+                    var item2 = (IHtmlAnchorElement)itemList2[i2 + 1];
+                    var region2 = new SysRegion
                     {
-                        Id = YitIdHelper.NextId(),
-                        Pid = region.Id,
-                        Name = item1.TextContent,
-                        Code = itemList1[i1].TextContent,
-                        Remark = item1.Href,
-                        Level = 2,
+                        Id = long.Parse(itemList2[i2].TextContent),
+                        Pid = region1.Id,
+                        Name = item2.TextContent,
+                        Code = itemList2[i2].TextContent,
+                        Remark = item2.Href,
+                        Level = 3,
                     };
-                    // 若URL中查询的一级行政区域缺少Code则通过二级区域填充
-                    if (list.Count == 1 && !string.IsNullOrEmpty(region1.Code))
-                        region.Code = region1.Code.Substring(0, 2).PadRight(region1.Code.Length, '0');
-                    // 同步层级为“1-省级”退出
-                    if (syncLevel < 2)
-                        break;
+                    list.Add(region2);
 
-                    list.Add(region1);
-
-                    // 区县级
-                    if (!string.IsNullOrEmpty(item1.Href) && syncLevel > 2)
+                    ////// 街道级
+                    if (string.IsNullOrEmpty(item2.Href) || syncLevel <= 3) continue;
+                    var dom3 = await context.OpenAsync(item2.Href);
+                    var itemList3 = dom3.QuerySelectorAll("table.towntable tr.towntr td a");
+                    for (var i3 = 0; i3 < itemList3.Length; i3 += 2)
                     {
-                        var dom2 = await context.OpenAsync(item1.Href);
-                        var itemList2 = dom2.QuerySelectorAll("table.countytable tr.countytr td a");
-                        for (var i2 = 0; i2 < itemList2.Length; i2 += 2)
+                        var item3 = (IHtmlAnchorElement)itemList3[i3 + 1];
+                        var region3 = new SysRegion
                         {
-                            var item2 = (IHtmlAnchorElement)itemList2[i2 + 1];
-                            var region2 = new SysRegion
-                            {
-                                Id = YitIdHelper.NextId(),
-                                Pid = region1.Id,
-                                Name = item2.TextContent,
-                                Code = itemList2[i2].TextContent,
-                                Remark = item2.Href,
-                                Level = 3,
-                            };
-                            list.Add(region2);
+                            Id = long.Parse(itemList3[i3].TextContent),
+                            Pid = region2.Id,
+                            Name = item3.TextContent,
+                            Code = itemList3[i3].TextContent,
+                            Remark = item3.Href,
+                            Level = 4,
+                        };
+                        list.Add(region3);
 
-                            // 街道级
-                            if (!string.IsNullOrEmpty(item2.Href) && syncLevel > 3)
+                        ////// 村级
+                        if (string.IsNullOrEmpty(item3.Href) || syncLevel <= 4) continue;
+                        var dom4 = await context.OpenAsync(item3.Href);
+                        var itemList4 = dom4.QuerySelectorAll("table.villagetable tr.villagetr td");
+                        for (var i4 = 0; i4 < itemList4.Length; i4 += 3)
+                        {
+                            list.Add(new SysRegion
                             {
-                                var dom3 = await context.OpenAsync(item2.Href);
-                                var itemList3 = dom3.QuerySelectorAll("table.towntable tr.towntr td a");
-                                for (var i3 = 0; i3 < itemList3.Length; i3 += 2)
-                                {
-                                    var item3 = (IHtmlAnchorElement)itemList3[i3 + 1];
-                                    var region3 = new SysRegion
-                                    {
-                                        Id = YitIdHelper.NextId(),
-                                        Pid = region2.Id,
-                                        Name = item3.TextContent,
-                                        Code = itemList3[i3].TextContent,
-                                        Remark = item3.Href,
-                                        Level = 4,
-                                    };
-                                    list.Add(region3);
-
-                                    // 村级
-                                    if (!string.IsNullOrEmpty(item3.Href) && syncLevel > 4)
-                                    {
-                                        var dom4 = await context.OpenAsync(item3.Href);
-                                        var itemList4 = dom4.QuerySelectorAll("table.villagetable tr.villagetr td");
-                                        for (var i4 = 0; i4 < itemList4.Length; i4 += 3)
-                                        {
-                                            list.Add(new SysRegion
-                                            {
-                                                Id = YitIdHelper.NextId(),
-                                                Pid = region3.Id,
-                                                Name = itemList4[i4 + 2].TextContent,
-                                                Code = itemList4[i4].TextContent,
-                                                CityCode = itemList4[i4 + 1].TextContent,
-                                                Level = 5,
-                                            });
-                                        }
-                                    }
-                                }
-                            }
+                                Id = long.Parse(itemList4[i4].TextContent),
+                                Pid = region3.Id,
+                                Name = itemList4[i4 + 2].TextContent,
+                                Code = itemList4[i4].TextContent,
+                                CityCode = itemList4[i4 + 1].TextContent,
+                                Level = 5,
+                            });
                         }
                     }
                 }
@@ -271,5 +273,73 @@ public class SysRegionService : IDynamicApiController, ITransient
             //按省份同步快速写入提升同步效率，全部一次性写入容易出现从统计局获取数据失败
             _sysRegionRep.Context.Fastest<SysRegion>().BulkCopy(list);
         }
+    }
+
+    /// <summary>
+    /// 同步行政区划数据（国家地名信息库，最多支持2级深度）
+    /// </summary>
+    /// <returns></returns>
+    [DisplayName("同步行政区划数据（国家地名信息库）")]
+    public async Task<int> SyncRegionMca(long code)
+    {
+        var url = $"https://dmfw.mca.gov.cn/9095/xzqh/getList?code={code}&maxLevel=2";
+
+        var httpClient = new HttpClient();
+        var res = await httpClient.GetAsync<SysRegion>(url);
+        if (res == null) return 0;
+
+        var areaList = new List<SysRegion>()
+        {
+            new SysRegion
+            {
+                Id = Convert.ToInt64(res.Code),
+                Pid = 0,
+                Code = res.Code,
+                Name = res.Name,
+                Type = res.Type,
+                Level = res.Level,
+            }
+        };
+
+        foreach (var item in res.Children)
+        {
+            var region = new SysRegion
+            {
+                Id = Convert.ToInt64(item.Code),
+                Pid = Convert.ToInt64(res.Code),
+                Code = item.Code,
+                Name = item.Name,
+                Type = item.Type,
+                Level = item.Level,
+            };
+            areaList.Add(region);
+
+            foreach (var child in item.Children)
+            {
+                areaList.Add(new SysRegion
+                {
+                    Id = Convert.ToInt64(child.Code),
+                    Pid = region.Id,
+                    Code = child.Code,
+                    Name = child.Name,
+                    Type = child.Type,
+                    Level = child.Level,
+                });
+            }
+        }
+
+        await _sysRegionRep.AsDeleteable().ExecuteCommandAsync();
+        return await _sysRegionRep.AsInsertable(areaList).ExecuteCommandAsync();
+    }
+
+    /// <summary>
+    /// 生成组织架构
+    /// </summary>
+    /// <param name="Id"></param>
+    /// <returns></returns>
+    [DisplayName("生成组织架构")]
+    public async Task GenOrg(long Id)
+    {
+        await Task.CompletedTask;
     }
 }

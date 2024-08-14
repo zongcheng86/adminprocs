@@ -70,6 +70,13 @@ public partial class SysRegion : EntityBaseId
     public int Level { get; set; }
 
     /// <summary>
+    /// 类型
+    /// </summary>
+    [SugarColumn(ColumnDescription = "类型", Length = 32)]
+    [MaxLength(32)]
+    public string? Type { get; set; }
+
+    /// <summary>
     /// 拼音
     /// </summary>
     [SugarColumn(ColumnDescription = "拼音", Length = 128)]

@@ -94,6 +94,14 @@ export interface SysRegion {
     level?: number;
 
     /**
+     * 类型
+     *
+     * @type {string}
+     * @memberof SysRegion
+     */
+    type?: string | null;
+
+    /**
      * 拼音
      *
      * @type {string}
