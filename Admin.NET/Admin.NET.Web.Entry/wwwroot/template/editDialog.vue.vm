@@ -182,8 +182,8 @@
 	@:import { add@(@Model.ClassName), update@(@Model.ClassName), detail@(@Model.ClassName) } from "/@@/api/@(@Model.PagePath)/@(@Model.LowerClassName)";
 
 	if(@Model.TableField.Any(x=>x.EffectType == "Upload")){
-    @:import { Plus } from "@@element-plus/icons-vue";
-    @:import { UploadRequestOptions } from "element-plus";
+    // @:import { Plus } from "@@element-plus/icons-vue";
+    // @:import { UploadRequestOptions } from "element-plus";
     @:import {@string.Join(",",Model.TableField.Where(x=>x.EffectType == "Upload").Select(x=>"upload"+x.PropertyName).ToList())} from '/@@/api/@(@Model.PagePath)/@(@Model.LowerClassName)';
 	}
 }
@@ -342,9 +342,9 @@
 	if(@column.EffectType == "Upload"){
 	@:const upload@(@column.PropertyName)Handle = async (options: UploadRequestOptions) => {
 		@if (@Model.IsApiService) {
-        @:let list = await getAPI(@(@Model.ClassName)Api).api@(@Model.ClassName)Upload@(@column.FkEntityName)PostForm(options);
+        @:let res = await getAPI(@(@Model.ClassName)Api).api@(@Model.ClassName)Upload@(@column.FkEntityName)PostForm(options);
 		} else {
-		@:let list = await upload@(@column.PropertyName)(options);	
+		@:let res = await upload@(@column.PropertyName)(options);	
 		}
 		@:state.ruleForm.@(column.LowerPropertyName) = res.data.result?.url;
 	@:};
