@@ -85,18 +85,18 @@ export interface PageSysWechatPayInput {
     /**
      * order_id
      *
-     * @type {number}
+     * @type {string}
      * @memberof PageSysWechatPayInput
      */
-    orderId?: number | null;
+    orderId?: string | null;
 
     /**
      * order_status
      *
-     * @type {number}
+     * @type {string}
      * @memberof PageSysWechatPayInput
      */
-    orderStatus?: number | null;
+    orderStatus?: string | null;
 
     /**
      * out_trade_number

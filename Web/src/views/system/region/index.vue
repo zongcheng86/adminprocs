@@ -64,6 +64,9 @@
 		</splitpanes>
 
 		<EditRegion ref="editRegionRef" :title="state.title" @handleQuery="handleQuery" />
+		<SyncStatsParam ref="syncStatsParamRef" :title="state.title" @handleQuery="handleQuery" />
+		<SyncMcaParam ref="syncMcaParamRef" :title="state.title" @handleQuery="handleQuery" />
+		<GenOrgLevel ref="genOrgLevelRef" :title="state.title" @handleQuery="handleQuery" />
 	</div>
 </template>
 
@@ -78,6 +81,9 @@ import 'splitpanes/dist/splitpanes.css';
 
 import RegionTree from '/@/views/system/region/component/regionTree.vue';
 import EditRegion from '/@/views/system/region/component/editRegion.vue';
+import SyncStatsParam from '/@/views/system/region/component/syncStatsParam.vue';
+import SyncMcaParam from '/@/views/system/region/component/syncMcaParam.vue';
+import GenOrgLevel from '/@/views/system/region/component/genOrgLevel.vue';
 
 import { getAPI } from '/@/utils/axios-utils';
 import { SysRegionApi } from '/@/api-services/api';
@@ -85,6 +91,9 @@ import { SysRegion, PageRegionInput } from '/@/api-services/models';
 
 const xGrid = ref<VxeGridInstance>();
 const editRegionRef = ref<InstanceType<typeof EditRegion>>();
+const syncStatsParamRef = ref<InstanceType<typeof SyncStatsParam>>();
+const syncMcaParamRef = ref<InstanceType<typeof SyncMcaParam>>();
+const genOrgLevelRef = ref<InstanceType<typeof GenOrgLevel>>();
 const regionTreeRef = ref<InstanceType<typeof RegionTree>>();
 const state = reactive({
 	queryParams: {
@@ -223,57 +232,20 @@ const handleNodeChange = async (node: any) => {
 
 // 同步国家统计局
 const syncRegionStats = async () => {
-	ElMessageBox.confirm('确认同步国家统计局行政区域数据？', '提示', {
-		confirmButtonText: '确定',
-		cancelButtonText: '取消',
-		type: 'warning',
-	})
-		.then(async () => {
-			ElNotification({
-				title: '提示',
-				message: '努力同步中...',
-				type: 'success',
-				position: 'bottom-right',
-			});
-			await getAPI(SysRegionApi).apiSysRegionSyncRegionStatsPost(); // { timeout: 1000 * 60 * 30 }
-			await handleQuery();
-			ElMessage.success('同步成功');
-		})
-		.catch(() => {});
+	state.title = '同步国家统计局行政区域数据';
+	syncStatsParamRef.value?.openDialog();
 };
 
 // 同步国家地名信息库
 const syncRegionMca = async () => {
-	ElMessageBox.confirm('确认同步国家地名信息库行政区域数据？', '提示', {
-		confirmButtonText: '确定',
-		cancelButtonText: '取消',
-		type: 'warning',
-	})
-		.then(async () => {
-			ElNotification({
-				title: '提示',
-				message: '努力同步中...',
-				type: 'success',
-				position: 'bottom-right',
-			});
-			await getAPI(SysRegionApi).apiSysRegionSyncRegionMcaCodePost(110100000000);
-			await handleQuery();
-			ElMessage.success('同步成功');
-		})
-		.catch(() => {});
+	state.title = '同步国家地名信息库行政区域数据';
+	syncMcaParamRef.value?.openDialog();
 };
 
 // 生成组织架构
 const genOrg = (row: any) => {
-	ElMessageBox.confirm('确认生成/更新系统组织架构？', '提示', {
-		confirmButtonText: '确定',
-		cancelButtonText: '取消',
-		type: 'warning',
-	})
-		.then(async () => {
-			await getAPI(SysRegionApi).apiSysRegionGenOrgIdPost(row.id);
-		})
-		.catch(() => {});
+	state.title = '生成/更新系统组织架构';
+	genOrgLevelRef.value?.openDialog(row.id);
 };
 
 // 全部展开

@@ -335,11 +335,60 @@ public class SysRegionService : IDynamicApiController, ITransient
     /// <summary>
     /// 生成组织架构
     /// </summary>
-    /// <param name="Id"></param>
+    /// <param name="input"></param>
     /// <returns></returns>
     [DisplayName("生成组织架构")]
-    public async Task GenOrg(long Id)
+    public async Task GenOrg(GenOrgInput input)
     {
-        await Task.CompletedTask;
+        var region = await _sysRegionRep.GetByIdAsync(input.Id);
+        var orgRep = _sysRegionRep.ChangeRepository<SqlSugarRepository<SysOrg>>();
+        if (!await orgRep.IsAnyAsync(u => u.Id == region.Pid))
+            region.Pid = 0;
+
+        var regionList = await GetRegionListByLevel(region, input.Level);
+        var orgList = regionList.Adapt<List<SysOrg>>();
+        await orgRep.InsertOrUpdateAsync(orgList);
+    }
+
+    /// <summary>
+    /// 根据层级获取行政区域数据
+    /// </summary>
+    /// <param name="region"></param>
+    /// <param name="level"></param>
+    /// <returns></returns>
+    private async Task<List<SysRegion>> GetRegionListByLevel(SysRegion region, int level)
+    {
+        var regionList = new List<SysRegion>();
+        if (level > 5) level = 5;
+        regionList.Add(region);
+
+        if (level == 1) return regionList;
+        var regionList2 = await GetList(new RegionInput { Id = region.Id });
+        regionList.AddRange(regionList2);
+
+        if (level == 2) return regionList;
+        foreach (var item in regionList2)
+        {
+            var regionList3 = await GetList(new RegionInput { Id = item.Id });
+            if (regionList3 == null) continue;
+            regionList.AddRange(regionList3);
+
+            if (level == 3) continue;
+            foreach (var item3 in regionList3)
+            {
+                var regionList4 = await GetList(new RegionInput { Id = item3.Id });
+                if (regionList4 == null) continue;
+                regionList.AddRange(regionList4);
+
+                if (level == 4) continue;
+                foreach (var item4 in regionList4)
+                {
+                    var regionList5 = await GetList(new RegionInput { Id = item4.Id });
+                    if (regionList5 == null) continue;
+                    regionList.AddRange(regionList5);
+                }
+            }
+        }
+        return regionList;
     }
 }

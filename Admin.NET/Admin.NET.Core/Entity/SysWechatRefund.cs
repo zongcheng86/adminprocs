@@ -77,7 +77,6 @@ public class SysWechatRefund : EntityBase
     [SugarColumn(ColumnDescription = "关联的商户订单状态", Length = 32)]
     public string OrderStatus { get; set; }
 
-
     /// <summary>
     /// 关联的商户商品编码
     /// </summary>

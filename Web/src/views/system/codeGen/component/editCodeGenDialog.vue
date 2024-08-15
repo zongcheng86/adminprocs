@@ -7,7 +7,7 @@
 					<span> {{ props.title }} </span>
 				</div>
 			</template>
-			<div style="color: red; padding: 15px 15px; background: #faecd8; margin-bottom: 10px">
+			<div style="color: red; padding: 10px 10px; background: #faecd8; margin-bottom: 10px">
 				<el-icon style="transform: translateY(2px)"><ele-Bell /></el-icon>
 				<span> 如果是在前端生成的实体/表（在生成表选择项里面找不到），请重启后台服务后再进行代码生成。 </span>
 			</div>
@@ -62,7 +62,7 @@
 								<div>
 									生成表
 									<el-tooltip raw-content content="如果是在前端生成的实体/表（在生成表选择项里面找不到），请重启后台服务后再进行代码生成。" placement="top">
-										<SvgIcon name="fa fa-question-circle-o" :size="16" />
+										<el-icon size="16" style="margin-right: 3px; display: inline; vertical-align: middle"><ele-QuestionFilled /></el-icon>
 									</el-tooltip>
 								</div>
 							</template>
@@ -135,6 +135,14 @@
 					</el-col>
 					<el-col :xs="24" :sm="12" :md="12" :lg="12" :xl="12" class="mb20">
 						<el-form-item label="接口模式" prop="isApiService">
+							<template v-slot:label>
+								<div>
+									接口模式
+									<el-tooltip raw-content content="API Service 模式是自动生成前端接口请求文件，推荐此模式。不使用则是指自定义前端接口请求。" placement="top">
+										<el-icon size="16" style="margin-right: 3px; display: inline; vertical-align: middle"><ele-QuestionFilled /></el-icon>
+									</el-tooltip>
+								</div>
+							</template>
 							<el-radio-group v-model="state.ruleForm.isApiService">
 								<el-radio :value="true">使用API Service</el-radio>
 								<el-radio :value="false">不使用</el-radio>

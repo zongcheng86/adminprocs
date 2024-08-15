@@ -57,3 +57,16 @@ public class SyncInput
     /// </summary>
     public string City { get; set; }
 }
+
+public class GenOrgInput
+{
+    /// <summary>
+    /// 区域Id
+    /// </summary>
+    public long Id { get; set; }
+
+    /// <summary>
+    /// 生成层级
+    /// </summary>
+    public int Level { get; set; }
+}

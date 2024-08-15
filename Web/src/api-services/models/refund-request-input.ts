@@ -55,18 +55,18 @@ export interface RefundRequestInput {
     /**
      * 关联的商户订单号
      *
-     * @type {number}
+     * @type {string}
      * @memberof RefundRequestInput
      */
-    orderId?: number;
+    orderId?: string | null;
 
     /**
      * 关联的商户订单状态(或者为第几次支付，有些订单涉及多次支付，比如先付预付款，后补尾款)
      *
-     * @type {number}
+     * @type {string}
      * @memberof RefundRequestInput
      */
-    orderStatus?: number;
+    orderStatus?: string | null;
 
     /**
      * 关联的商户商品编码

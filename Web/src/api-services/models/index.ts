@@ -196,6 +196,7 @@ export * from './filter-operator-enum';
 export * from './finish-status-enum';
 export * from './from';
 export * from './gen-auth-url-input';
+export * from './gen-org-input';
 export * from './gender-enum';
 export * from './generate-qrimage-input';
 export * from './generate-qrimage-output';

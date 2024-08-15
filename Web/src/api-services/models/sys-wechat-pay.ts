@@ -87,18 +87,18 @@ export interface SysWechatPay {
     /**
      * 关联的商户订单号
      *
-     * @type {number}
+     * @type {string}
      * @memberof SysWechatPay
      */
-    orderId?: number;
+    orderId?: string | null;
 
     /**
      * 关联的商户订单状态(或者为第几次支付，有些订单涉及多次支付，比如先付预付款，后补尾款)
      *
-     * @type {number}
+     * @type {string}
      * @memberof SysWechatPay
      */
-    orderStatus?: number;
+    orderStatus?: string | null;
 
     /**
      * 微信商户号
