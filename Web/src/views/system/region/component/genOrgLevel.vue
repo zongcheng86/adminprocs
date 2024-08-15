@@ -29,7 +29,7 @@
 			<template #footer>
 				<span class="dialog-footer">
 					<el-button @click="cancel">取 消</el-button>
-					<el-button type="primary" v-loading="state.loading" @click="submit">确 定</el-button>
+					<el-button type="primary" :loading="state.loading" @click="submit">确 定</el-button>
 				</span>
 			</template>
 		</el-dialog>

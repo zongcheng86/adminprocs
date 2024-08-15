@@ -29,7 +29,7 @@
 				<span class="dialog-footer">
 					<a href="https://www.stats.gov.cn/sj/tjbz/tjyqhdmhcxhfdm/2023/index.html" target="_blank" style="float: left">查看区划名称：国家统计局</a>
 					<el-button @click="cancel">取 消</el-button>
-					<el-button type="primary" v-loading="state.loading" @click="submit">确 定</el-button>
+					<el-button type="primary" :loading="state.loading" @click="submit">确 定</el-button>
 				</span>
 			</template>
 		</el-dialog>
@@ -76,7 +76,7 @@ const submit = () => {
 	ruleFormRef.value.validate(async (valid: boolean) => {
 		if (!valid) return;
 
-		if (!state.ruleForm.city || !state.ruleForm.province) {
+		if (state.ruleForm.city && !state.ruleForm.province) {
 			ElMessage.error('不能单独指定市级！');
 			return;
 		}
