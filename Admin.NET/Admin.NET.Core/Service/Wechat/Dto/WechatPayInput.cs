@@ -36,12 +36,12 @@ public class WechatPayTransactionInput
     /// <summary>
     /// 关联的商户订单号
     /// </summary>
-    public long OrderId { get; set; }
+    public string OrderId { get; set; }
 
     /// <summary>
     /// 关联的商户订单付款状态(或者为第几次支付，有些订单涉及多次支付，比如先付预付款，后补尾款)
     /// </summary>
-    public int OrderStatus { get; set; } = 0;
+    public string OrderStatus { get; set; } = "0";
 }
 
 public class WechatPayParaInput
@@ -81,12 +81,12 @@ public class RefundRequestInput // : WechatTenpayRequest
     /// <summary>
     /// 关联的商户订单号
     /// </summary>
-    public long OrderId { get; set; }
+    public string OrderId { get; set; }
 
     /// <summary>
     /// 关联的商户订单状态(或者为第几次支付，有些订单涉及多次支付，比如先付预付款，后补尾款)
     /// </summary>
-    public int OrderStatus { get; set; }
+    public string OrderStatus { get; set; }
 
     /// <summary>
     /// 关联的商户商品编码
@@ -130,13 +130,13 @@ public class PageSysWechatPayInput : BasePageInput
     /// order_id
     /// </summary>
     /// <example></example>
-    public long? OrderId { get; set; } = -1;
+    public string? OrderId { get; set; } = "-1";
 
     /// <summary>
     /// order_status
     /// </summary>
     /// <example></example>
-    public long? OrderStatus { get; set; } = -1;
+    public string? OrderStatus { get; set; } = "-1";
 
     /// <summary>
     /// out_trade_number

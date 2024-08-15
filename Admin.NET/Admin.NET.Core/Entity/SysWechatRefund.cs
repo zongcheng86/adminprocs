@@ -68,14 +68,15 @@ public class SysWechatRefund : EntityBase
     /// <summary>
     /// 关联的商户订单号
     /// </summary>
-    [SugarColumn(ColumnDescription = "关联的用户订单号")]
-    public long OrderId { get; set; }
+    [SugarColumn(ColumnDescription = "关联的用户订单号", Length = 256)]
+    public string OrderId { get; set; }
 
     /// <summary>
     /// 关联的商户订单状态(或者为第几次支付，有些订单涉及多次支付，比如先付预付款，后补尾款)
     /// </summary>
-    [SugarColumn(ColumnDescription = "关联的商户订单状态")]
-    public int OrderStatus { get; set; }
+    [SugarColumn(ColumnDescription = "关联的商户订单状态", Length = 32)]
+    public string OrderStatus { get; set; }
+
 
     /// <summary>
     /// 关联的商户商品编码
