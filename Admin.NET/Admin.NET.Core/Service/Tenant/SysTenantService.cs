@@ -442,7 +442,6 @@ public class SysTenantService : IDynamicApiController, ITransient
 
         // 默认数据库配置
         var defaultConfig = App.GetOptions<DbConnectionOptions>().ConnectionConfigs.FirstOrDefault();
-
         var config = new DbConnectionConfig
         {
             ConfigId = tenant.Id.ToString(),
@@ -455,7 +454,24 @@ public class SysTenantService : IDynamicApiController, ITransient
                 EnableUnderLine = defaultConfig.DbSettings.EnableUnderLine,
             }
         };
-        SqlSugarSetup.InitTenantDatabase(App.GetRequiredService<ISqlSugarClient>().AsTenant(), config);
+        SqlSugarSetup.InitTenantDatabase(config);
+    }
+
+    /// <summary>
+    /// 创建租户数据 🔖
+    /// </summary>
+    /// <param name="input"></param>
+    /// <returns></returns>
+    [DisplayName("创建租户数据")]
+    public async Task InitTenantData(TenantInput input)
+    {
+        var tenant = await _sysTenantRep.GetSingleAsync(u => u.Id == input.Id);
+        if (tenant == null) return;
+
+        if (string.IsNullOrWhiteSpace(tenant.Connection) || tenant.Connection.Length < 10)
+            throw Oops.Oh(ErrorCodeEnum.Z1004);
+
+        SqlSugarSetup.InitTenantData(_sysTenantRep.AsTenant(), SqlSugarConst.MainConfigId.ToLong());
     }
 
     /// <summary>

@@ -403,12 +403,12 @@ public static class SqlSugarSetup
     /// <summary>
     /// 初始化租户业务数据库
     /// </summary>
-    /// <param name="iTenant"></param>
     /// <param name="config"></param>
-    public static void InitTenantDatabase(ITenant iTenant, DbConnectionConfig config)
+    public static void InitTenantDatabase(DbConnectionConfig config)
     {
         SetDbConfig(config);
 
+        var iTenant = App.GetRequiredService<ISqlSugarClient>().AsTenant();
         if (!iTenant.IsAnyConnection(config.ConfigId.ToString()))
             iTenant.AddConnection(config);
         var db = iTenant.GetConnectionScope(config.ConfigId.ToString());
@@ -431,10 +431,23 @@ public static class SqlSugarSetup
         }
 
         // 初始化业务应用种子数据
+        InitTenantData(iTenant, config.ConfigId.ToLong());
+    }
+
+    /// <summary>
+    /// 初始化租户业务数据
+    /// </summary>
+    /// <param name="iTenant"></param>
+    /// <param name="dbConfigId">租户Id</param>
+    public static void InitTenantData(ITenant iTenant, long dbConfigId)
+    {
+        // 初始化业务应用种子数据
         var seedDataTypes = App.EffectiveTypes.Where(u => !u.IsInterface && !u.IsAbstract && u.IsClass && u.GetInterfaces().Any(i => i.HasImplementedRawGeneric(typeof(ISqlSugarEntitySeedData<>))))
             .Where(u => u.IsDefined(typeof(AppSeedAttribute), false))
             .OrderBy(u => u.GetCustomAttributes(typeof(SeedDataAttribute), false).Length > 0 ? ((SeedDataAttribute)u.GetCustomAttributes(typeof(SeedDataAttribute), false)[0]).Order : 0).ToList();
+        if (seedDataTypes == null || seedDataTypes.Count < 1) return;
 
+        var db = iTenant.GetConnectionScope(dbConfigId);
         foreach (var seedType in seedDataTypes)
         {
             var instance = Activator.CreateInstance(seedType);
@@ -444,7 +457,7 @@ public static class SqlSugarSetup
 
             var entityType = seedType.GetInterfaces().First().GetGenericArguments().First();
             var entityInfo = db.EntityMaintenance.GetEntityInfo(entityType);
-            var dbConfigId = config.ConfigId.ToLong();
+            // var dbConfigId = config.ConfigId.ToLong();
             // 若实体包含租户Id字段，则设置为当前租户Id
             if (entityInfo.Columns.Any(u => u.PropertyName == nameof(EntityTenantId.TenantId)))
             {
