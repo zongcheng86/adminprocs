@@ -4,6 +4,8 @@
 //
 // 不得利用本项目从事危害国家安全、扰乱社会秩序、侵犯他人合法权益等法律法规禁止的活动！任何基于本项目二次开发而产生的一切法律纠纷和责任，我们不承担任何责任！
 
+using Elastic.Clients.Elasticsearch.MachineLearning;
+
 namespace Admin.NET.Core.Service;
 
 /// <summary>
@@ -89,6 +91,9 @@ public class SysCodeGenConfigService : IDynamicApiController, ITransient
         var orderNo = 100;
         foreach (var tableColumn in tableColumnOutputList)
         {
+            if (_db.Queryable<SysCodeGenConfig>().Any(u => u.ColumnName == tableColumn.ColumnName && u.CodeGenId == codeGenerate.Id))
+                continue;
+
             var codeGenConfig = new SysCodeGenConfig();
 
             var YesOrNo = YesNoEnum.Y.ToString();
@@ -132,7 +137,7 @@ public class SysCodeGenConfigService : IDynamicApiController, ITransient
             orderNo += 10; // 每个配置排序间隔10
         }
         // 多库代码生成---这里要切回主库
-        var provider = _db.AsTenant().GetConnectionScope(SqlSugarConst.MainConfigId);
+        var provider = _db.AsTenant().GetConnectionScope(SqlSugarConst.MainConfigId);        
         provider.Insertable(codeGenConfigs).ExecuteCommand();
     }
 

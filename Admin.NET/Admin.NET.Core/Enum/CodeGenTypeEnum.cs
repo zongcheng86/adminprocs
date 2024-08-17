@@ -7,14 +7,20 @@
 namespace Admin.NET.Core;
 
 /// <summary>
-/// 主键Id输入参数
+/// 代码生成类型枚举
 /// </summary>
-public class BaseIdInput
+[Description("代码生成类型枚举")]
+public enum CodeGenTypeEnum
 {
     /// <summary>
-    /// 主键Id
+    /// 前端
     /// </summary>
-    [Required(ErrorMessage = "Id不能为空")]
-    [DataValidation(ValidationTypes.Numeric)]
-    public virtual long Id { get; set; }
+    [Description("前端")]
+    Frontend = 1,
+
+    /// <summary>
+    /// 后端
+    /// </summary>
+    [Description("后端")]
+    Backend = 2,
 }
