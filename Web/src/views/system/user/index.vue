@@ -80,6 +80,9 @@
 							<el-tooltip content="删除" placement="top">
 								<el-button icon="ele-Delete" text type="danger" v-auth="'sysUser/delete'" @click="handleDelete(row)"> </el-button>
 							</el-tooltip>
+							<el-tooltip content="复制" placement="top">
+								<el-button icon="ele-CopyDocument" text type="primary" v-auth="'sysUser/add'" @click="openCopyMenu(row)"> </el-button>
+							</el-tooltip>
 							<el-button icon="ele-RefreshLeft" text type="danger" v-auth="'sysUser/resetPwd'" @click="resetQueryPwd(row)">重置密码</el-button>
 							<el-button icon="ele-Unlock" text type="primary" v-auth="'sysUser/unlockLogin'" @click="handleUnlock(row)">解除锁定</el-button>
 						</template>
@@ -108,10 +111,10 @@ import ModifyRecord from '/@/components/table/modifyRecord.vue';
 
 import { getAPI } from '/@/utils/axios-utils';
 import { SysUserApi, SysOrgApi } from '/@/api-services/api';
-import { SysOrg, PageTenantInput, UserOutput } from '/@/api-services/models';
+import { SysOrg, PageTenantInput, UserOutput, UpdateUserInput } from '/@/api-services/models';
 
 const xGrid = ref<VxeGridInstance>();
-const treeRef = ref<InstanceType<typeof OrgTree>>();
+// const treeRef = ref<InstanceType<typeof OrgTree>>();
 const editUserRef = ref<InstanceType<typeof EditUser>>();
 const state = reactive({
 	treeData: [] as Array<SysOrg>,
@@ -154,7 +157,7 @@ const options = useVxeTable<UserOutput>(
 			{ field: 'status', title: '状态', width: 80, showOverflow: 'tooltip', slots: { default: 'row_status' } },
 			{ field: 'orderNo', title: '排序', width: 80, showOverflow: 'tooltip' },
 			{ field: '', title: '修改记录', width: 100, showOverflow: 'tooltip', slots: { default: 'row_record' } },
-			{ title: '操作', fixed: 'right', width: 280, showOverflow: true, slots: { default: 'row_buttons' } },
+			{ title: '操作', fixed: 'right', width: 300, showOverflow: true, slots: { default: 'row_buttons' } },
 		],
 	},
 	// vxeGrid配置参数(此处可覆写任何参数)，参考vxe-table官方文档
@@ -220,6 +223,15 @@ const handleAdd = () => {
 const handleEdit = (row: any) => {
 	state.title = '编辑账号';
 	editUserRef.value?.openDialog(row);
+};
+
+// 打开复制页面
+const openCopyMenu = (row: any) => {
+	state.title = '复制账号';
+	var copyRow = JSON.parse(JSON.stringify(row)) as UpdateUserInput;
+	copyRow.id = 0;
+	copyRow.account = '';
+	editUserRef.value?.openDialog(copyRow);
 };
 
 // 删除

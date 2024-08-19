@@ -115,6 +115,9 @@
 							<el-tooltip content="删除" placement="top">
 								<el-button icon="ele-Delete" text type="danger" v-auth="'sysDictType/delete'" @click="handleDeleteDictData(row)"> </el-button>
 							</el-tooltip>
+							<el-tooltip content="复制">
+								<el-button icon="ele-CopyDocument" text type="primary" v-auth="'sysDictType/add'" @click="openCopyDictData(row)"> </el-button>
+							</el-tooltip>
 						</template>
 					</vxe-grid>
 				</el-card>
@@ -140,7 +143,7 @@ import ModifyRecord from '/@/components/table/modifyRecord.vue';
 
 import { getAPI } from '/@/utils/axios-utils';
 import { SysDictTypeApi, SysDictDataApi } from '/@/api-services/api';
-import { SysDictType, PageDictTypeInput, SysDictData, PageDictDataInput } from '/@/api-services/models';
+import { SysDictType, PageDictTypeInput, SysDictData, PageDictDataInput, UpdateDictDataInput } from '/@/api-services/models';
 
 const xGridDictType = ref<VxeGridInstance>();
 const xGridDictData = ref<VxeGridInstance>();
@@ -287,7 +290,7 @@ const optionsDictData = useVxeTable<SysDictData>(
 			{ field: 'orderNo', title: '排序', width: 80, showOverflow: 'tooltip' },
 			{ field: 'status', title: '状态', width: 80, showOverflow: 'tooltip', slots: { default: 'row_status' } },
 			{ field: '', title: '修改记录', width: 100, showOverflow: 'tooltip', slots: { default: 'row_record' } },
-			{ title: '操作', fixed: 'right', width: 100, showOverflow: true, slots: { default: 'row_buttons' } },
+			{ title: '操作', fixed: 'right', width: 120, showOverflow: true, slots: { default: 'row_buttons' } },
 		],
 	},
 	// vxeGrid配置参数(此处可覆写任何参数)，参考vxe-table官方文档
@@ -342,6 +345,14 @@ const handleAddDictData = () => {
 const handleEditDictData = (row: any) => {
 	state.title = '编辑字典值';
 	editRefDictData.value?.openDialog(row);
+};
+
+// 打开复制字典值页面
+const openCopyDictData = (row: any) => {
+	state.title = '复制字典值';
+	var copyRow = JSON.parse(JSON.stringify(row)) as UpdateDictDataInput;
+	copyRow.id = 0;
+	editRefDictData.value?.openDialog(copyRow);
 };
 
 // 删除字典值
