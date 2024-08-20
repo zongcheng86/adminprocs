@@ -15,17 +15,19 @@ namespace Admin.NET.Core.Service;
 public class SysCodeGenService : IDynamicApiController, ITransient
 {
     private readonly ISqlSugarClient _db;
-
+    private readonly SqlSugarRepository<SysCodeGenTemplate> _codeGetTemplateRep;
     private readonly SysCodeGenConfigService _codeGenConfigService;
     private readonly IViewEngine _viewEngine;
     private readonly CodeGenOptions _codeGenOptions;
 
     public SysCodeGenService(ISqlSugarClient db,
+        SqlSugarRepository<SysCodeGenTemplate> codeGetTemplateRep,
         SysCodeGenConfigService codeGenConfigService,
         IViewEngine viewEngine,
         IOptions<CodeGenOptions> codeGenOptions)
     {
         _db = db;
+        this._codeGetTemplateRep = codeGetTemplateRep;
         _codeGenConfigService = codeGenConfigService;
         _viewEngine = viewEngine;
         _codeGenOptions = codeGenOptions.Value;
@@ -40,8 +42,8 @@ public class SysCodeGenService : IDynamicApiController, ITransient
     public async Task<SqlSugarPagedList<SysCodeGen>> Page(PageCodeGenInput input)
     {
         return await _db.Queryable<SysCodeGen>()
-            .WhereIF(!string.IsNullOrWhiteSpace(input.TableName), u => u.TableName.Contains(input.TableName.Trim()))
-            .WhereIF(!string.IsNullOrWhiteSpace(input.BusName), u => u.BusName.Contains(input.BusName.Trim()))
+            .WhereIF(!string.IsNullOrWhiteSpace(input.TableName), u => u.TableName!.Contains(input.TableName.Trim()))
+            .WhereIF(!string.IsNullOrWhiteSpace(input.BusName), u => u.BusName!.Contains(input.BusName.Trim()))
             .OrderBy(u => u.Id, OrderByType.Desc)
             .ToPagedListAsync(input.Page, input.PageSize);
     }
@@ -82,8 +84,7 @@ public class SysCodeGenService : IDynamicApiController, ITransient
         var codeGen = input.Adapt<SysCodeGen>();
         await _db.Updateable(codeGen).ExecuteCommandAsync();
 
-        // 更新配置表
-        await _codeGenConfigService.DeleteCodeGenConfig(codeGen.Id);
+        // 更新配置表        
         _codeGenConfigService.AddList(GetColumnList(input.Adapt<AddCodeGenInput>()), codeGen);
     }
 
@@ -149,7 +150,7 @@ public class SysCodeGenService : IDynamicApiController, ITransient
         var tableOutputList = new List<TableOutput>();
         foreach (var item in entityInfos)
         {
-            var table = dbTableInfos.FirstOrDefault(u => u.Name.ToLower() == (config.DbSettings.EnableUnderLine ? UtilMethods.ToUnderLine(item.DbTableName) : item.DbTableName).ToLower());
+            var table = dbTableInfos.FirstOrDefault(u => u.Name.ToLower() == (config!.DbSettings.EnableUnderLine ? UtilMethods.ToUnderLine(item.DbTableName) : item.DbTableName).ToLower());
             if (table == null) continue;
             tableOutputList.Add(new TableOutput
             {
@@ -233,7 +234,7 @@ public class SysCodeGenService : IDynamicApiController, ITransient
             if (propertyInfo != null)
             {
                 columnOutput.PropertyName = propertyInfo.Name;
-                columnOutput.ColumnComment = propertyInfo.GetCustomAttribute<SugarColumn>().ColumnDescription;
+                columnOutput.ColumnComment = propertyInfo.GetCustomAttribute<SugarColumn>()!.ColumnDescription;
             }
             else
             {
@@ -258,7 +259,7 @@ public class SysCodeGenService : IDynamicApiController, ITransient
             var assemblies = AppDomain.CurrentDomain.GetAssemblies();
             foreach (var assembly in assemblies)
             {
-                var assemblyName = assembly.GetName().Name;
+                var assemblyName = assembly.GetName().Name!;
                 if (_codeGenOptions.EntityAssemblyNames.Contains(assemblyName) || _codeGenOptions.EntityAssemblyNames.Any(name => assemblyName.Contains(name)))
                 {
                     Assembly asm = Assembly.Load(assemblyName);
@@ -313,26 +314,18 @@ public class SysCodeGenService : IDynamicApiController, ITransient
     }
 
     /// <summary>
-    /// 代码生成到本地 🔖
+    /// 执行代码生成 🔖
     /// </summary>
     /// <returns></returns>
-    [DisplayName("代码生成到本地")]
+    [DisplayName("执行代码生成")]
     public async Task<dynamic> RunLocal(SysCodeGen input)
     {
         if (string.IsNullOrEmpty(input.GenerateType))
             input.GenerateType = "200";
 
-        // 先删除该表已生成的菜单列表
-        List<string> targetPathList;
-        var zipPath = Path.Combine(App.WebHostEnvironment.WebRootPath, "CodeGen", input.TableName);
-        if (input.GenerateType.StartsWith('1'))
-        {
-            targetPathList = GetZipPathList(input);
-            if (Directory.Exists(zipPath))
-                Directory.Delete(zipPath, true);
-        }
-        else
-            targetPathList = GetTargetPathList(input);
+        string outputPath = Path.Combine(App.WebHostEnvironment.WebRootPath, "CodeGen", input.TableName!);
+        if (Directory.Exists(outputPath))
+            Directory.Delete(outputPath, true);
 
         var tableFieldList = await _codeGenConfigService.GetList(new CodeGenConfig() { CodeGenId = input.Id }); // 字段集合
         var queryWhetherList = tableFieldList.Where(u => u.QueryWhether == YesNoEnum.Y.ToString()).ToList(); // 前端查询集合
@@ -341,28 +334,29 @@ public class SysCodeGenService : IDynamicApiController, ITransient
 
         var data = new CustomViewEngine(_db)
         {
-            ConfigId = input.ConfigId,
-            AuthorName = input.AuthorName,
-            BusName = input.BusName,
-            NameSpace = input.NameSpace,
-            ClassName = input.TableName,
-            PagePath = input.PagePath,
-            ProjectLastName = input.NameSpace.Split('.').Last(),
+            ConfigId = input.ConfigId!,
+            AuthorName = input.AuthorName!,
+            BusName = input.BusName!,
+            NameSpace = input.NameSpace!,
+            ClassName = input.TableName!,
+            PagePath = input.PagePath!,
+            ProjectLastName = input.NameSpace!.Split('.').Last(),
             QueryWhetherList = queryWhetherList,
             TableField = tableFieldList,
             IsJoinTable = joinTableList.Count > 0,
             IsUpload = joinTableList.Where(u => u.EffectType == "Upload").Any(),
-            PrintType = input.PrintType,
-            PrintName = input.PrintName,
+            PrintType = input.PrintType!,
+            PrintName = input.PrintName!,
             IsApiService = input.IsApiService
         };
-        // 模板目录
-        var templatePathList = GetTemplatePathList(input);
+
+        // 模板
+        var templateList = GetTemplateList(input);
         var templatePath = Path.Combine(App.WebHostEnvironment.WebRootPath, "template");
 
-        for (var i = 0; i < templatePathList.Count; i++)
+        for (var i = 0; i < templateList.Count; i++)
         {
-            var templateFilePath = Path.Combine(templatePath, templatePathList[i]);
+            var templateFilePath = Path.Combine(templatePath, templateList[i].Name);
             if (!File.Exists(templateFilePath)) continue;
             var tContent = File.ReadAllText(templateFilePath);
             var tResult = await _viewEngine.RunCompileFromCachedAsync(tContent, data, builderAction: builder =>
@@ -372,23 +366,43 @@ public class SysCodeGenService : IDynamicApiController, ITransient
                 builder.AddUsing("System.Collections.Generic");
                 builder.AddUsing("System.Linq");
             });
-            var dirPath = new DirectoryInfo(targetPathList[i]).Parent.FullName;
+
+            string targetFile = templateList[i].OutputFile
+                .Replace("{TableName}", input.TableName)
+                .Replace("{TableNameLower}", input.TableName!.ToLower());
+
+            string tmpPath;
+            if (!input.GenerateType.StartsWith('1'))
+            {
+                if (templateList[i].Type == CodeGenTypeEnum.Frontend)
+                    tmpPath = Path.Combine(new DirectoryInfo(App.WebHostEnvironment.ContentRootPath).Parent!.Parent!.FullName, _codeGenOptions.FrontRootPath, "src");
+                else
+                    tmpPath = Path.Combine(new DirectoryInfo(App.WebHostEnvironment.ContentRootPath).Parent!.FullName, input.NameSpace);                
+            }
+            else
+            {
+                tmpPath = templateList[i].Type == CodeGenTypeEnum.Frontend ? Path.Combine(outputPath, _codeGenOptions.FrontRootPath, "src") : Path.Combine(outputPath, input!.NameSpace!);
+            }
+            targetFile = Path.Combine( tmpPath, targetFile);
+
+            var dirPath = new DirectoryInfo(targetFile).Parent!.FullName;
             if (!Directory.Exists(dirPath))
                 Directory.CreateDirectory(dirPath);
-            File.WriteAllText(targetPathList[i], tResult, Encoding.UTF8);
+            File.WriteAllText(targetFile, tResult, Encoding.UTF8);
         }
         if (input.GenerateMenu)
-            await AddMenu(input.TableName, input.BusName, input.MenuPid ?? 0, input.MenuIcon, input.PagePath, tableFieldList);
+            await AddMenu(input.TableName!, input.BusName!, input.MenuPid ?? 0, input.MenuIcon!, input.PagePath!, tableFieldList);
+
         // 非ZIP压缩返回空
         if (!input.GenerateType.StartsWith('1'))
             return null;
         else
         {
-            string downloadPath = zipPath + ".zip";
+            string downloadPath = outputPath + ".zip";
             // 判断是否存在同名称文件
             if (File.Exists(downloadPath))
                 File.Delete(downloadPath);
-            ZipFile.CreateFromDirectory(zipPath, downloadPath);
+            ZipFile.CreateFromDirectory(outputPath, downloadPath);
             return new { url = $"{App.HttpContext.Request.Scheme}://{App.HttpContext.Request.Host.Value}/CodeGen/{input.TableName}.zip" };
         }
     }
@@ -407,30 +421,30 @@ public class SysCodeGenService : IDynamicApiController, ITransient
 
         var data = new CustomViewEngine(_db)
         {
-            ConfigId = input.ConfigId,
-            AuthorName = input.AuthorName,
-            BusName = input.BusName,
-            NameSpace = input.NameSpace,
-            ClassName = input.TableName,
-            PagePath = input.PagePath,
-            ProjectLastName = input.NameSpace.Split('.').Last(),
+            ConfigId = input.ConfigId!,
+            AuthorName = input.AuthorName!,
+            BusName = input.BusName!,
+            NameSpace = input.NameSpace!,
+            ClassName = input.TableName!,
+            PagePath = input.PagePath!,
+            ProjectLastName = input.NameSpace!.Split('.').Last(),
             QueryWhetherList = queryWhetherList,
             TableField = tableFieldList,
             IsJoinTable = joinTableList.Count > 0,
             IsUpload = joinTableList.Where(u => u.EffectType == "Upload").Any(),
-            PrintType = input.PrintType,
-            PrintName = input.PrintName,
+            PrintType = input.PrintType!,
+            PrintName = input.PrintName!,
             IsApiService = input.IsApiService
         };
 
         // 获取模板文件并替换
-        var templatePathList = GetTemplatePathList();
+        var templateList = GetTemplateList(input);
         var templatePath = Path.Combine(App.WebHostEnvironment.WebRootPath, "template");
 
         var result = new Dictionary<string, string>();
-        for (var i = 0; i < templatePathList.Count; i++)
+        for (var i = 0; i < templateList.Count; i++)
         {
-            var templateFilePath = Path.Combine(templatePath, templatePathList[i]);
+            var templateFilePath = Path.Combine(templatePath, templateList[i].Name);
             if (!File.Exists(templateFilePath)) continue;
             var tContent = File.ReadAllText(templateFilePath);
             var tResult = await _viewEngine.RunCompileFromCachedAsync(tContent, data, builderAction: builder =>
@@ -440,7 +454,7 @@ public class SysCodeGenService : IDynamicApiController, ITransient
                 builder.AddUsing("System.Collections.Generic");
                 builder.AddUsing("System.Linq");
             });
-            result.Add(templatePathList[i]?.TrimEnd(".vm"), tResult);
+            result.Add(templateList[i].Name?.TrimEnd(".vm")!, tResult);
         }
 
         return result;
@@ -685,136 +699,28 @@ public class SysCodeGenService : IDynamicApiController, ITransient
     }
 
     /// <summary>
-    /// 获取模板文件路径集合
+    /// 获取模板文件集合
     /// </summary>
     /// <returns></returns>
-    private static List<string> GetTemplatePathList(SysCodeGen input)
+    private List<SysCodeGenTemplate> GetTemplateList(SysCodeGen input)
     {
-        if (input.GenerateType.Substring(1, 1).Contains('1'))
+        //TODO: 只获取选中的模板
+        if (input.GenerateType!.Substring(1, 1).Contains('1'))
         {
-            return new() { "index.vue.vm", "editDialog.vue.vm", "manage.js.vm" };
+            return _codeGetTemplateRep.AsQueryable()
+                .Where(u => u.Type == CodeGenTypeEnum.Frontend)
+                .ToList();
         }
         else if (input.GenerateType.Substring(1, 1).Contains('2'))
         {
-            return new() { "Service.cs.vm", "Input.cs.vm", "Output.cs.vm", "Dto.cs.vm" };
+            return _codeGetTemplateRep.AsQueryable()
+                .Where(u => u.Type == CodeGenTypeEnum.Backend)
+                .ToList();
         }
         else
         {
-            return new() { "Service.cs.vm", "Input.cs.vm", "Output.cs.vm", "Dto.cs.vm", "index.vue.vm", "editDialog.vue.vm", "manage.js.vm" };
-        }
-    }
-
-    /// <summary>
-    /// 获取模板文件路径集合
-    /// </summary>
-    /// <returns></returns>
-    private static List<string> GetTemplatePathList() => new() { "Service.cs.vm", "Input.cs.vm", "Output.cs.vm", "Dto.cs.vm", "index.vue.vm", "editDialog.vue.vm", "manage.js.vm" };
-
-    /// <summary>
-    /// 设置生成文件路径
-    /// </summary>
-    /// <param name="input"></param>
-    /// <returns></returns>
-    private List<string> GetTargetPathList(SysCodeGen input)
-    {
-        //var backendPath = Path.Combine(new DirectoryInfo(App.WebHostEnvironment.ContentRootPath).Parent.FullName, _codeGenOptions.BackendApplicationNamespace, "Service", input.TableName);
-        var backendPath = Path.Combine(new DirectoryInfo(App.WebHostEnvironment.ContentRootPath).Parent.FullName, input.NameSpace, "Service", input.TableName);
-        var servicePath = Path.Combine(backendPath, input.TableName + "Service.cs");
-        var inputPath = Path.Combine(backendPath, "Dto", input.TableName + "Input.cs");
-        var outputPath = Path.Combine(backendPath, "Dto", input.TableName + "Output.cs");
-        var viewPath = Path.Combine(backendPath, "Dto", input.TableName + "Dto.cs");
-        var frontendPath = Path.Combine(new DirectoryInfo(App.WebHostEnvironment.ContentRootPath).Parent.Parent.FullName, _codeGenOptions.FrontRootPath, "src", "views", input.PagePath);
-        var indexPath = Path.Combine(frontendPath, input.TableName[..1].ToLower() + input.TableName[1..], "index.vue");//
-        var formModalPath = Path.Combine(frontendPath, input.TableName[..1].ToLower() + input.TableName[1..], "component", "editDialog.vue");
-        var apiJsPath = Path.Combine(new DirectoryInfo(App.WebHostEnvironment.ContentRootPath).Parent.Parent.FullName, _codeGenOptions.FrontRootPath, "src", "api", input.PagePath, input.TableName[..1].ToLower() + input.TableName[1..] + ".ts");
-
-        if (input.GenerateType.Substring(1, 1).Contains('1'))
-        {
-            // 生成到本项目(前端)
-            return new List<string>()
-            {
-                indexPath,
-                formModalPath,
-                apiJsPath
-            };
-        }
-        else if (input.GenerateType.Substring(1, 1).Contains('2'))
-        {
-            // 生成到本项目(后端)
-            return new List<string>()
-            {
-                servicePath,
-                inputPath,
-                outputPath,
-                viewPath,
-            };
-        }
-        else
-        {
-            // 前后端同时生成到本项目
-            return new List<string>()
-            {
-                servicePath,
-                inputPath,
-                outputPath,
-                viewPath,
-                indexPath,
-                formModalPath,
-                apiJsPath
-            };
-        }
-    }
-
-    /// <summary>
-    /// 设置生成文件路径
-    /// </summary>
-    /// <param name="input"></param>
-    /// <returns></returns>
-    private List<string> GetZipPathList(SysCodeGen input)
-    {
-        var zipPath = Path.Combine(App.WebHostEnvironment.WebRootPath, "CodeGen", input.TableName);
-
-        //var backendPath = Path.Combine(zipPath, _codeGenOptions.BackendApplicationNamespace, "Service", input.TableName);
-        var backendPath = Path.Combine(zipPath, input.NameSpace, "Service", input.TableName);
-        var servicePath = Path.Combine(backendPath, input.TableName + "Service.cs");
-        var inputPath = Path.Combine(backendPath, "Dto", input.TableName + "Input.cs");
-        var outputPath = Path.Combine(backendPath, "Dto", input.TableName + "Output.cs");
-        var viewPath = Path.Combine(backendPath, "Dto", input.TableName + "Dto.cs");
-        var frontendPath = Path.Combine(zipPath, _codeGenOptions.FrontRootPath, "src", "views", input.PagePath);
-        var indexPath = Path.Combine(frontendPath, input.TableName[..1].ToLower() + input.TableName[1..], "index.vue");
-        var formModalPath = Path.Combine(frontendPath, input.TableName[..1].ToLower() + input.TableName[1..], "component", "editDialog.vue");
-        var apiJsPath = Path.Combine(zipPath, _codeGenOptions.FrontRootPath, "src", "api", input.PagePath, input.TableName[..1].ToLower() + input.TableName[1..] + ".ts");
-        if (input.GenerateType.StartsWith("11"))
-        {
-            return new List<string>()
-            {
-                indexPath,
-                formModalPath,
-                apiJsPath
-            };
-        }
-        else if (input.GenerateType.StartsWith("12"))
-        {
-            return new List<string>()
-            {
-                servicePath,
-                inputPath,
-                outputPath,
-                viewPath
-            };
-        }
-        else
-        {
-            return new List<string>()
-            {
-                servicePath,
-                inputPath,
-                outputPath,
-                viewPath,
-                indexPath,
-                formModalPath,
-                apiJsPath
-            };
+            return _codeGetTemplateRep.AsQueryable()
+                .ToList();
         }
     }
 }

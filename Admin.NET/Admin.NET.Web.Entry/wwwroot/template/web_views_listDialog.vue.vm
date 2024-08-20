@@ -19,6 +19,13 @@
 }
 <template>
 	<div class="@(@Model.LowerClassName)-container">
+	<el-dialog v-model="isShowDialog" :width="800" draggable="">
+		<template #header>
+			<div style="color: #fff">
+				<!--<el-icon size="16" style="margin-right: 3px; display: inline; vertical-align: middle"> <ele-Edit /> </el-icon>-->
+				<span>{{ title }}</span>
+			</div>
+		</template>
 		<el-card shadow="hover" :body-style="{ padding: '20px 20px 16px 10px', display: 'flex', width: '100%', height: '100%', alignItems: 'start' }">
 			<el-form :model="state.queryParams" ref="queryForm" :show-message="false" :inlineMessage="true" label-width="auto" style="flex: 1 1 0%" @@submit.prevent="handleQuery" >
 				<el-row :gutter="10">
@@ -178,6 +185,7 @@
 
 		<PrintDialog ref="printDialogRef" :title="state.title" @@reloadTable="handleQuery" />
 		<EditDialog ref="editDialogRef" :title="state.title" @@reloadTable="handleQuery" />
+	   </el-dialog>
 	</div>
 </template>
 
@@ -228,10 +236,12 @@ import ModifyRecord from '/@@/components/table/modifyRecord.vue';
 @:import { page@(@Model.ClassName), delete@(@Model.ClassName) } from '/@@/api/@(@Model.PagePath)/@(@Model.LowerClassName)';
 foreach (var column in Model.QueryWhetherList){
 	if(@column.EffectType == "fk"){
-	@:import { get@(@column.FkEntityName)@(@column.PropertyName)Dropdown } from '/@@/api/@(@Model.PagePath)/@(@Model.LowerClassName)';
+@:import { get@(@column.FkEntityName)@(@column.PropertyName)Dropdown } from '/@@/api/@(@Model.PagePath)/@(@Model.LowerClassName)';
 	}
 }
 }
+
+const isShowDialog = ref(false);
 
 // 子窗口对象
 const xGrid = ref<VxeGridInstance>();
@@ -266,7 +276,11 @@ const changeAdvanceQueryUI = () => {
 };
 
 // 表格参数配置
-const options = useVxeTable<@(@Model.ClassName)>(
+@if (@Model.IsApiService) {
+@:const options = useVxeTable<@(@Model.ClassName)>(
+} else {
+@:const options = useVxeTable(
+}
 	{
 		id: '@(@Model.ClassName)',
 		name: '@(@Model.BusName)',
@@ -318,7 +332,15 @@ const options = useVxeTable<@(@Model.ClassName)>(
 );
 
 // 页面初始化
-onMounted(() => {});
+//onMounted(() => {});
+
+  // 打开弹窗
+  const openDialog = async (row: any) => {
+    title.value = "列表";
+    queryParams.pId = row.id;    
+    handleQuery();
+    isShowDialog.value = true;
+  };
 
 // 查询api
 const handleQueryApi = async (page: VxeGridPropTypes.ProxyAjaxQueryPageParams, sort: VxeGridPropTypes.ProxyAjaxQuerySortCheckedParams) => {
@@ -401,7 +423,11 @@ const handleDelete = (row: any) => {
 };
 
 // 表格事件
-const gridEvents: VxeGridListeners<@(@Model.ClassName)> = {
+@if (@Model.IsApiService) {
+@:const gridEvents: VxeGridListeners<@(@Model.ClassName)> = {
+} else {
+@:const gridEvents: VxeGridListeners = {
+}
 	// 只对 pager-config 配置时有效，分页发生改变时会触发该事件
 	async pageChange({ pageSize }) {
 		state.localPageParam.pageSize = pageSize;
@@ -418,8 +444,11 @@ const gridEvents: VxeGridListeners<@(@Model.ClassName)> = {
 	@if(@column.EffectType == "fk") {
 @:const @LowerFirstLetter(@column.FkEntityName)@(@column.PropertyName)DropdownList = ref<any>([]); 
 @:const get@(@column.FkEntityName)@(@column.PropertyName)DropdownList = async () => {
-	//@:let list = await get@(@column.FkEntityName)@(@column.PropertyName)Dropdown();
+	@if (@Model.IsApiService) {
 	@:let list = await getAPI(@(@Model.ClassName)Api).api@(@Model.ClassName)@(@column.FkEntityName)@(@column.PropertyName)DropdownGet();
+	} else {
+	@:let list = await get@(@column.FkEntityName)@(@column.PropertyName)Dropdown();
+	}	
 	@:@LowerFirstLetter(@column.FkEntityName)@(@column.PropertyName)DropdownList.value = list.data.result ?? [];
 @:};
 @:get@(@column.FkEntityName)@(@column.PropertyName)DropdownList();
