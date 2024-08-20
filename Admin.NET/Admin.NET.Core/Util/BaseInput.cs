@@ -64,7 +64,7 @@ public class PhoneInput
     /// <summary>
     /// 手机号码
     /// </summary>
-    /// <example>13980134216</example>    
+    /// <example>13980134216</example>
     [Required(ErrorMessage = "手机号码不能为空")]
     [DataValidation(ValidationTypes.PhoneNumber, ErrorMessage = "手机号码不正确")]
     public string Phone { get; set; }
