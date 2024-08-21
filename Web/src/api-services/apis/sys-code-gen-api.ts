@@ -423,7 +423,7 @@ export const SysCodeGenApiAxiosParamCreator = function (configuration?: Configur
         },
         /**
          * 
-         * @summary 代码生成到本地 🔖
+         * @summary 执行代码生成 🔖
          * @param {SysCodeGen} [body] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -688,7 +688,7 @@ export const SysCodeGenApiFp = function(configuration?: Configuration) {
         },
         /**
          * 
-         * @summary 代码生成到本地 🔖
+         * @summary 执行代码生成 🔖
          * @param {SysCodeGen} [body] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -818,7 +818,7 @@ export const SysCodeGenApiFactory = function (configuration?: Configuration, bas
         },
         /**
          * 
-         * @summary 代码生成到本地 🔖
+         * @summary 执行代码生成 🔖
          * @param {SysCodeGen} [body] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -945,7 +945,7 @@ export class SysCodeGenApi extends BaseAPI {
     }
     /**
      * 
-     * @summary 代码生成到本地 🔖
+     * @summary 执行代码生成 🔖
      * @param {SysCodeGen} [body] 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
