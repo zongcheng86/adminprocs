@@ -22,7 +22,7 @@
 					</el-col>
 					<el-col :xs="24" :sm="12" :md="12" :lg="12" :xl="12" class="mb20">
 						<el-form-item label="库类型" prop="dbType" :rules="[{ required: true, message: '描述不能为空', trigger: 'blur' }]">
-							<el-select v-model="state.ruleForm.dbType" placeholder="数据库类型" clearable disabled class="w100">
+							<el-select v-model="state.ruleForm.dbType" placeholder="数据库类型" filterable clearable disabled class="w100">
 								<el-option label="MySql" :value="'0'" />
 								<el-option label="SqlServer" :value="'1'" />
 								<el-option label="Sqlite" :value="'2'" />
