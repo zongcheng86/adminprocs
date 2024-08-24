@@ -56,16 +56,18 @@ public class SysConstService : IDynamicApiController, ITransient
         {
             var typeList = GetConstAttributeList();
             var type = typeList.FirstOrDefault(u => u.Name == typeName);
-
-            var isEnum = type.BaseType.Name == "Enum";
-            constlist = type.GetFields()?
-                .Where(isEnum, u => u.FieldType.Name == typeName)
-                .Select(u => new ConstOutput
-                {
-                    Name = u.Name,
-                    Code = isEnum ? (int)u.GetValue(BindingFlags.Instance) : u.GetValue(BindingFlags.Instance)
-                }).ToList();
-            _sysCacheService.Set(key, constlist);
+            if (type != null)
+            {
+                var isEnum = type.BaseType.Name == "Enum";
+                constlist = type.GetFields()?
+                    .Where(isEnum, u => u.FieldType.Name == typeName)
+                    .Select(u => new ConstOutput
+                    {
+                        Name = u.Name,
+                        Code = isEnum ? (int)u.GetValue(BindingFlags.Instance) : u.GetValue(BindingFlags.Instance)
+                    }).ToList();
+                _sysCacheService.Set(key, constlist);
+            }
         }
         return await Task.FromResult(constlist);
     }
