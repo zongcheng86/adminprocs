@@ -146,12 +146,12 @@ public class SysCodeGenService : IDynamicApiController, ITransient
 
         var dbTableNames = dbTableInfos.Select(u => u.Name.ToLower()).ToList();
         IEnumerable<EntityInfo> entityInfos = await GetEntityInfos();
-        entityInfos = entityInfos.OrderBy(u => u.EntityName.StartsWith("Sys")? 1 : 0).ThenBy(u => u.EntityName);
+        entityInfos = entityInfos.OrderBy(u => u.EntityName.StartsWith("Sys") ? 1 : 0).ThenBy(u => u.EntityName);
 
         var tableOutputList = new List<TableOutput>();
         foreach (var item in entityInfos)
-        {            
-            string dbTableName = item.DbTableName;            
+        {
+            string dbTableName = item.DbTableName;
             int bracketIndex = dbTableName.IndexOf('{');
             if (bracketIndex != -1)
             {
@@ -207,7 +207,7 @@ public class SysCodeGenService : IDynamicApiController, ITransient
             return null;
         var config = App.GetOptions<DbConnectionOptions>().ConnectionConfigs.FirstOrDefault(u => u.ConfigId.ToString() == input.ConfigId);
         var dbTableName = config.DbSettings.EnableUnderLine ? UtilMethods.ToUnderLine(entityType.DbTableName) : entityType.DbTableName;
-                
+
         int bracketIndex = dbTableName.IndexOf('{');
         if (bracketIndex != -1)
         {
