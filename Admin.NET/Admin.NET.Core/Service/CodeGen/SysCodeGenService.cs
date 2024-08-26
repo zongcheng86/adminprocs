@@ -146,11 +146,18 @@ public class SysCodeGenService : IDynamicApiController, ITransient
 
         var dbTableNames = dbTableInfos.Select(u => u.Name.ToLower()).ToList();
         IEnumerable<EntityInfo> entityInfos = await GetEntityInfos();
+        entityInfos = entityInfos.OrderBy(u => u.EntityName.StartsWith("Sys")? 1 : 0).ThenBy(u => u.EntityName);
 
         var tableOutputList = new List<TableOutput>();
         foreach (var item in entityInfos)
-        {
-            var table = dbTableInfos.FirstOrDefault(u => u.Name.ToLower() == (config!.DbSettings.EnableUnderLine ? UtilMethods.ToUnderLine(item.DbTableName) : item.DbTableName).ToLower());
+        {            
+            string dbTableName = item.DbTableName;            
+            int bracketIndex = dbTableName.IndexOf('{');
+            if (bracketIndex != -1)
+            {
+                dbTableName = dbTableName.Substring(0, bracketIndex);
+            }
+            var table = dbTableInfos.FirstOrDefault(x => x.Name.ToLower().StartsWith(config != null && config.DbSettings.EnableUnderLine ? UtilMethods.ToUnderLine(dbTableName) : dbTableName));
             if (table == null) continue;
             tableOutputList.Add(new TableOutput
             {
@@ -200,6 +207,16 @@ public class SysCodeGenService : IDynamicApiController, ITransient
             return null;
         var config = App.GetOptions<DbConnectionOptions>().ConnectionConfigs.FirstOrDefault(u => u.ConfigId.ToString() == input.ConfigId);
         var dbTableName = config.DbSettings.EnableUnderLine ? UtilMethods.ToUnderLine(entityType.DbTableName) : entityType.DbTableName;
+                
+        int bracketIndex = dbTableName.IndexOf('{');
+        if (bracketIndex != -1)
+        {
+            dbTableName = dbTableName.Substring(0, bracketIndex);
+            var dbTableInfos = _db.AsTenant().GetConnectionScope(input.ConfigId).DbMaintenance.GetTableInfoList(false);
+            var table = dbTableInfos.FirstOrDefault(x => x.Name.ToLower().StartsWith(config != null && config.DbSettings.EnableUnderLine ? UtilMethods.ToUnderLine(dbTableName) : dbTableName));
+            if (table != null)
+                dbTableName = table.Name;
+        }
 
         // 切库---多库代码生成用
         var provider = _db.AsTenant().GetConnectionScope(!string.IsNullOrEmpty(input.ConfigId) ? input.ConfigId : SqlSugarConst.MainConfigId);
@@ -369,7 +386,7 @@ public class SysCodeGenService : IDynamicApiController, ITransient
 
             string targetFile = templateList[i].OutputFile
                 .Replace("{TableName}", input.TableName)
-                .Replace("{TableNameLower}", input.TableName!.ToLower());
+                .Replace("{TableNameLower}", ToFirstLetterLowerCase(input.TableName!));
 
             string tmpPath;
             if (!input.GenerateType.StartsWith('1'))
@@ -722,5 +739,22 @@ public class SysCodeGenService : IDynamicApiController, ITransient
             return _codeGetTemplateRep.AsQueryable()
                 .ToList();
         }
+    }
+
+    /// <summary>
+    /// 小驼峰命名法（camelCase）：首字母小写
+    /// </summary>
+    /// <param name="input"></param>
+    /// <returns></returns>
+    public static string ToFirstLetterLowerCase(string input)
+    {
+        // 检查字符串是否为空或空格
+        if (string.IsNullOrWhiteSpace(input))
+        {
+            return input;
+        }
+
+        // 只转换首字母为小写
+        return char.ToLower(input[0]) + input.Substring(1);
     }
 }
