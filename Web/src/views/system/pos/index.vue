@@ -45,12 +45,9 @@
 					<ModifyRecord :data="row" />
 				</template>
 				<template #row_buttons="{ row }">
-					<el-tooltip content="编辑" placement="top">
-						<el-button icon="ele-Edit" text type="primary" v-auth="'sysPos/update'" @click="handleEdit(row)"> </el-button>
-					</el-tooltip>
-					<el-tooltip content="删除" placement="top">
-						<el-button icon="ele-Delete" text type="danger" v-auth="'sysPos/delete'" @click="handleDelete(row)"> </el-button>
-					</el-tooltip>
+					<el-button icon="ele-Edit" text type="primary" v-auth="'sysPos/update'" @click="handleEdit(row)"> 编辑 </el-button>
+					<el-button icon="ele-Delete" text type="danger" v-auth="'sysPos/delete'" @click="handleDelete(row)"> 删除 </el-button>
+					<el-button icon="ele-CopyDocument" text type="primary" v-auth="'sysPos/add'" @click="openCopyMenu(row)"> 复制 </el-button>
 				</template>
 			</vxe-grid>
 		</el-card>
@@ -71,7 +68,7 @@ import ModifyRecord from '/@/components/table/modifyRecord.vue';
 
 import { getAPI } from '/@/utils/axios-utils';
 import { SysPosApi } from '/@/api-services/api';
-import { PagePosOutput, PagePosInput } from '/@/api-services/models';
+import { PagePosOutput, PagePosInput, UpdatePosInput } from '/@/api-services/models';
 
 const xGrid = ref<VxeGridInstance>();
 const editPosRef = ref<InstanceType<typeof EditPos>>();
@@ -103,7 +100,7 @@ const options = useVxeTable<PagePosOutput>(
 			{ field: 'orderNo', title: '排序', width: 80, showOverflow: 'tooltip' },
 			{ field: 'status', title: '状态', width: 80, showOverflow: 'tooltip', slots: { default: 'row_status' } },
 			{ field: '', title: '修改记录', width: 100, showOverflow: 'tooltip', slots: { default: 'row_record' } },
-			{ title: '操作', fixed: 'right', width: 100, showOverflow: true, slots: { default: 'row_buttons' } },
+			{ title: '操作', fixed: 'right', width: 210, showOverflow: true, slots: { default: 'row_buttons' } },
 		],
 	},
 	// vxeGrid配置参数(此处可覆写任何参数)，参考vxe-table官方文档
@@ -155,6 +152,15 @@ const handleAdd = () => {
 const handleEdit = (row: any) => {
 	state.title = '编辑职位';
 	editPosRef.value?.openDialog(row);
+};
+
+// 打开复制页面
+const openCopyMenu = (row: any) => {
+	state.title = '复制职位';
+	var copyRow = JSON.parse(JSON.stringify(row)) as UpdatePosInput;
+	copyRow.id = 0;
+	copyRow.name = '';
+	editPosRef.value?.openDialog(copyRow);
 };
 
 // 删除

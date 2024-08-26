@@ -13,37 +13,37 @@ public class BaseOutput
 {
     /// <summary>
     /// 创建时间
-    /// </summary>    
+    /// </summary>
     public virtual DateTime CreateTime { get; set; }
-    
+
     /// <summary>
     /// 更新时间
-    /// </summary>    
+    /// </summary>
     public virtual DateTime UpdateTime { get; set; }
-    
+
     ///// <summary>
     ///// 创建者Id
-    ///// </summary>    
+    ///// </summary>
     //public virtual long CreateUserId { get; set; }
-    
+
     ///// <summary>
     ///// 创建者部门Id
-    ///// </summary>    
+    ///// </summary>
     //public virtual long CreateOrgId { get; set; }
-    
+
     /// <summary>
     /// 创建者名称
-    /// </summary>    
+    /// </summary>
     public virtual string CreateUserName { get; set; }
-    
+
     ///// <summary>
     ///// 修改者Id
-    ///// </summary>    
+    ///// </summary>
     //public virtual long UpdateUserId { get; set; }
 
     /// <summary>
     /// 修改者名称
-    /// </summary>    
+    /// </summary>
     public virtual string UpdateUserName { get; set; }
 }
 

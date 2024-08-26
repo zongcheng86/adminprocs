@@ -30,9 +30,7 @@
 
 		<el-card class="full-table" shadow="hover" style="margin-top: 5px">
 			<vxe-grid ref="xGrid" class="xGrid-style" v-bind="options" v-on="gridEvents">
-				<template #toolbar_buttons>
-					<el-button icon="ele-DeleteFilled" type="danger" @click="handleClear" v-auth="'sysLogDiff/clear'"> 清空 </el-button>
-				</template>
+				<template #toolbar_buttons> </template>
 				<template #toolbar_tools>
 					<vxe-button circle icon="vxe-icon-upload" name="导入" code="showImport" class="mr12" />
 				</template>
@@ -85,7 +83,6 @@
 
 <script lang="ts" setup name="sysLogDiff">
 import { onMounted, reactive, ref } from 'vue';
-import { ElMessage } from 'element-plus';
 import { useDateTimeShortCust } from '/@/hooks/dateTimeShortCust';
 
 import { VxeGridInstance, VxeGridListeners, VxeGridPropTypes } from 'vxe-table';
@@ -194,15 +191,6 @@ const gridEvents: VxeGridListeners<SysLogDiff> = {
 		state.localPageParam.defaultSort = { field: field, order: order!, descStr: 'desc' };
 		Local.set(localPageParamKey, state.localPageParam);
 	},
-};
-
-// 清空日志
-const handleClear = async () => {
-	options.loading = true;
-	await getAPI(SysLogDiffApi).apiSysLogDiffClearPost();
-	options.loading = false;
-	ElMessage.success('清空成功');
-	handleQuery();
 };
 
 // 查看详情

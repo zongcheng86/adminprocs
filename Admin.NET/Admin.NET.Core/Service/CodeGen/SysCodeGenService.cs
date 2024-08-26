@@ -84,7 +84,7 @@ public class SysCodeGenService : IDynamicApiController, ITransient
         var codeGen = input.Adapt<SysCodeGen>();
         await _db.Updateable(codeGen).ExecuteCommandAsync();
 
-        // 更新配置表        
+        // 更新配置表
         _codeGenConfigService.AddList(GetColumnList(input.Adapt<AddCodeGenInput>()), codeGen);
     }
 
@@ -377,13 +377,13 @@ public class SysCodeGenService : IDynamicApiController, ITransient
                 if (templateList[i].Type == CodeGenTypeEnum.Frontend)
                     tmpPath = Path.Combine(new DirectoryInfo(App.WebHostEnvironment.ContentRootPath).Parent!.Parent!.FullName, _codeGenOptions.FrontRootPath, "src");
                 else
-                    tmpPath = Path.Combine(new DirectoryInfo(App.WebHostEnvironment.ContentRootPath).Parent!.FullName, input.NameSpace);                
+                    tmpPath = Path.Combine(new DirectoryInfo(App.WebHostEnvironment.ContentRootPath).Parent!.FullName, input.NameSpace);
             }
             else
             {
                 tmpPath = templateList[i].Type == CodeGenTypeEnum.Frontend ? Path.Combine(outputPath, _codeGenOptions.FrontRootPath, "src") : Path.Combine(outputPath, input!.NameSpace!);
             }
-            targetFile = Path.Combine( tmpPath, targetFile);
+            targetFile = Path.Combine(tmpPath, targetFile);
 
             var dirPath = new DirectoryInfo(targetFile).Parent!.FullName;
             if (!Directory.Exists(dirPath))

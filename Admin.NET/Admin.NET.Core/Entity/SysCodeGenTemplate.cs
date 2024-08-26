@@ -7,9 +7,9 @@
 namespace Admin.NET.Core;
 
 /// <summary>
-/// 代码生成模板配置
+/// 代码生成模板配置表
 /// </summary>
-[SugarTable(null, "代码生成模板配置")]
+[SugarTable(null, "代码生成模板配置表")]
 [SysTable]
 public partial class SysCodeGenTemplate : EntityBase
 {
@@ -21,27 +21,29 @@ public partial class SysCodeGenTemplate : EntityBase
     public string Name { get; set; }
 
     /// <summary>
-    /// 是否是内置模板（Y-是，N-否）
+    /// 代码生成类型
     /// </summary>
-    [SugarColumn(ColumnDescription = "是否是内置模板")]
-    public CodeGenTypeEnum Type { get; set; }
+    [SugarColumn(ColumnDescription = "代码生成类型")]
+    public CodeGenTypeEnum Type { get; set; } = CodeGenTypeEnum.Backend;
 
     /// <summary>
     /// 是否是内置模板（Y-是，N-否）
     /// </summary>
     [SugarColumn(ColumnDescription = "是否是内置模板")]
-    public YesNoEnum SysFlag { get; set; }
+    public YesNoEnum SysFlag { get; set; } = YesNoEnum.Y;
 
     /// <summary>
     /// 输出位置
     /// </summary>
     [SugarColumn(ColumnDescription = "输出位置", Length = 256)]
+    [Required, MaxLength(256)]
     public string OutputFile { get; set; }
 
     /// <summary>
     /// 描述
     /// </summary>
-    [SugarColumn(ColumnDescription = "描述", Length = 200)]
+    [SugarColumn(ColumnDescription = "描述", Length = 256)]
+    [Required, MaxLength(256)]
     public string Describe { get; set; }
 
     /// <summary>

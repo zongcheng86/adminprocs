@@ -29,7 +29,7 @@
 </template>
 
 <script lang="ts" setup name="sysPreviewCode">
-import { reactive, ref, nextTick, toRaw } from 'vue';
+import { reactive, ref, nextTick } from 'vue';
 import * as monaco from 'monaco-editor';
 import EditorWorker from 'monaco-editor/esm/vs/editor/editor.worker?worker';
 import commonFunction from '/@/utils/commonFunction';
@@ -111,7 +111,7 @@ const cancel = () => {
 	state.isShowDialog = false;
 };
 
-//复制代码
+// 复制代码
 const handleCopy = () => {
 	copyText(state.codes[state.current]);
 };

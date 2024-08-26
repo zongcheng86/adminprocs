@@ -82,6 +82,11 @@ public class ConfigConst
     public const string SysRegionSyncLevel = "sys_region_sync_level";
 
     /// <summary>
+    /// Default 分组
+    /// </summary>
+    public const string SysDefaultGroup = "Default";
+
+    /// <summary>
     /// WebConfig 分组
     /// </summary>
     public const string SysWebConfigGroup = "WebConfig";
