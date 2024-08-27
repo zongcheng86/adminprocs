@@ -385,6 +385,7 @@ public class SysCodeGenService : IDynamicApiController, ITransient
             });
 
             string targetFile = templateList[i].OutputFile
+                .Replace("{PagePath}", input.PagePath)
                 .Replace("{TableName}", input.TableName)
                 .Replace("{TableNameLower}", ToFirstLetterLowerCase(input.TableName!));
 
