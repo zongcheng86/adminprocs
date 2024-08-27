@@ -192,4 +192,32 @@ public class CodeGenConfig
     /// 排序
     /// </summary>
     public int OrderNo { get; set; }
+
+    /// <summary>
+    /// 字段验证规则
+    /// </summary>
+    public string Rules { get; set; }
+
+    #region 不在数据库中的字段
+
+    /// <summary>
+    /// 字段验证集合
+    /// </summary>
+    public List<VerifyRuleItem>? RuleItems { get; set; }
+
+    /// <summary>
+    /// 是否远程验证
+    /// </summary>
+    public bool RemoteVerify { get; set; } = false;
+
+    /// <summary>
+    /// 是否存在验证规则
+    /// </summary>
+    public bool AnyRule { get; set; } = false;
+
+    /// <summary>
+    /// 验证触发器
+    /// </summary>
+    public string Trigger { get; set; }
+    #endregion
 }

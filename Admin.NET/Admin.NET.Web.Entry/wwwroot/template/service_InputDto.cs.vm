@@ -6,6 +6,18 @@
 
 using Admin.NET.Core;
 using System.ComponentModel.DataAnnotations;
+@{
+	string RemoteField="";
+	string PKName="";
+    foreach (var column in Model.TableField){
+        if(column.RemoteVerify){
+			RemoteField=@column.PropertyName;
+		}
+		if(column.ColumnKey == "True"){
+			PKName=column.PropertyName;
+		}
+    }
+}
 
 namespace @Model.NameSpace;
 
@@ -67,11 +79,20 @@ if (@column.ColumnKey != "True"){
     public class Add@(@Model.ClassName)Input : @(@Model.ClassName)BaseInput
     {
 @foreach (var column in Model.TableField){
-if (@column.WhetherRequired == "Y"){
+if (@column.WhetherAddUpdate == "Y"){
         @:/// <summary>
         @:/// @column.ColumnComment
         @:/// </summary>
+        @if(@column.WhetherRequired=="Y"){
         @:[Required(ErrorMessage = "@(@column.ColumnComment)不能为空")]
+        }
+        @if(@column.AnyRule){
+		@foreach(var rule in @column.RuleItems){
+		@if(rule.Type=="pattern"){
+		@:[RegularExpression(@@"@(@rule.Pattern)", ErrorMessage = "@(@rule.Message)")]
+		}
+		}
+        }
         @:public override @column.NetType @column.PropertyName { get; set; }
         @:
 }
@@ -109,6 +130,23 @@ if (@column.ColumnKey == "True"){
         @:public @column.NetType @column.PropertyName { get; set; }
         @:
 }
+if (@column.WhetherAddUpdate == "Y"){
+        @:/// <summary>
+        @:/// @column.ColumnComment
+        @:/// </summary>
+        @if(@column.WhetherRequired=="Y"){
+        @:[Required(ErrorMessage = "@(@column.ColumnComment)不能为空")]
+        }
+        @if(@column.AnyRule){
+		@foreach(var rule in @column.RuleItems){
+		@if(rule.Type=="pattern"){
+		@:[RegularExpression(@@"@(@rule.Pattern)", ErrorMessage = "@(@rule.Message)")]
+		}
+		}
+        }
+        @:public override @column.NetType @column.PropertyName { get; set; }
+        @:
+}
 }
     }
 
@@ -119,3 +157,22 @@ if (@column.ColumnKey == "True"){
     {
 
     }
+
+
+@if(@Model.RemoteVerify){
+	@:/// <summary>
+	@:/// 检查@(RemoteField)字段参数
+	@:/// </summary>
+	@:public class Exists@(RemoteField)Input
+	@:{
+	    @:/// <summary>
+	    @:/// 字段名称
+	    @:/// </summary>
+	    @:public string FieldName { get; set; }
+	    @:
+	    @:/// <summary>
+	    @:/// 旧字段名
+	    @:/// </summary>
+	    @:public string OldFieldName { get; set; }
+	@:}
+}

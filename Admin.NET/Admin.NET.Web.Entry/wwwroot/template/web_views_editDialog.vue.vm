@@ -1,6 +1,18 @@
 @{Dictionary<string, int> definedObjects = new Dictionary<string, int>();}
 @{var pkField = Model.TableField.Where(c => c.ColumnKey == "True").FirstOrDefault();}
-@{string pkFieldName = LowerFirstLetter(pkField.PropertyName);}
+@{
+	string pkFieldName = LowerFirstLetter(pkField.PropertyName);
+	string RemoteField="";
+	string PKName="";
+	foreach (var column in Model.TableField){
+		if(column.RemoteVerify){
+			RemoteField=@column.PropertyName;
+		}
+		if(column.ColumnKey == "True"){
+			PKName=column.PropertyName;
+		}
+	}
+}
 <template>
 	<div class="@(@Model.LowerClassName)-container">
 		<el-dialog v-model="state.isShowDialog" :width="800" draggable="" :close-on-click-modal="false">
@@ -153,7 +165,13 @@ import type { FormRules } from "element-plus";
 // 模型
 @:import { Update@(@Model.ClassName)Input } from '/@@/api-services/models';
 } else {
-@:import { add@(@Model.ClassName), update@(@Model.ClassName), detail@(@Model.ClassName) } from "/@@/api/@(@Model.PagePath)/@(@Model.LowerClassName)";
+@:import {
+@if(Model.RemoteVerify){
+ @:exists@(RemoteField),
+} 
+@:add@(@Model.ClassName), 
+@:update@(@Model.ClassName), 
+@:detail@(@Model.ClassName) } from "/@@/api/@(@Model.PagePath)/@(@Model.LowerClassName)";
 
 if(@Model.TableField.Any(x=>x.EffectType == "Upload")){
 @:import { Plus } from "@@element-plus/icons-vue";
@@ -211,12 +229,51 @@ const state = reactive({
 //自行添加其他规则
 const rules = ref<FormRules>({
 	@foreach (var column in Model.TableField){
-	if(@column.WhetherRequired == "Y"){
-	if(@column.EffectType == "Input" || @column.EffectType == "InputNumber" ||@column.EffectType == "InputTextArea"){
-	@:@column.LowerPropertyName: [{required: true, message: '请输入@(@column.ColumnComment)！', trigger: 'blur',},],
-	}else if(@column.EffectType == "DatePicker" || @column.EffectType == "Select" ||@column.EffectType == "ApiTreeSelect"){
-	@:@column.LowerPropertyName: [{required: true, message: '请选择@(@column.ColumnComment)！', trigger: 'change',},],
-	}
+	if(@column.WhetherAddUpdate == "Y"){
+	string triggerTip="请输入";
+		@if(@column.AnyRule){
+			@:@column.LowerPropertyName: [
+				@foreach(var rule in @column.RuleItems){
+				string trigger="blur";
+				if(@column.EffectType == "DatePicker" || @column.EffectType == "Select" ||@column.EffectType == "ApiTreeSelect"){
+					trigger="change";
+				}
+				if(rule.Type=="required"){
+					@:{required: true, message: '@(@triggerTip)@(@column.ColumnComment)!', trigger: '@(@trigger)',},
+				}else if(rule.Type=="array"){
+					@:{ type: 'array', required: true, message: '请选择至少一种@(@column.ColumnComment)', trigger: 'change', },
+				}else if(rule.Type=="length"){
+					@:{ min: @(@rule.Min), max: @(@rule.Max), message: '长度应该是@(@rule.Min)到@(@rule.Max)', trigger: '@(@trigger)' },
+				}else if(rule.Type=="pattern"){
+					@:{ pattern: @(@rule.Pattern), message: '@(@column.ColumnComment)', trigger: '@(@trigger)' },
+				}else if(rule.Type=="remote"){
+					@:{
+						@:asyncValidator: (rule, value, callback) => {
+							@:if (!value) {
+								@:callback(new Error("请输入@(@column.ColumnComment)"));
+							@:}
+							@:let param = {
+								@:fieldName: value,
+								@:oldFieldName: ruleForm.old@(RemoteField)
+							@:};
+							@:exists@(RemoteField)(param).then((res) => {
+								@:if (res.data.result) {
+									@:callback();
+								@:} else {
+									@:callback(new Error("@(@column.ColumnComment)不可用"));
+								@:}
+							@:}).finally(() => {
+								@:callback(new Error("发生错误了!"));
+							@:});
+						@:}, trigger: '@(@trigger)'
+					@:},
+				}else{
+				
+				}
+				
+			}
+			@:],
+		}
 	}
 	}
 });
@@ -230,14 +287,25 @@ const openDialog = async (row: any) => {
 	// state.ruleForm = JSON.parse(JSON.stringify(row));
 	// 改用detail获取最新数据来编辑
 	let rowData = JSON.parse(JSON.stringify(row));
-	if (rowData.id)
+	if (rowData.@(@pkFieldName)) {
 		@if (@Model.IsApiService) {
-		@:state.ruleForm = (await getAPI(@(@Model.ClassName)Api).api@(@Model.ClassName)DetailGet(rowData.id)).data.result;
-		} else {
-		@:state.ruleForm = (await detail@(@Model.ClassName)(rowData.id)).data.result;
+		@:let data = (await getAPI(@(@Model.ClassName)Api).api@(@Model.ClassName)DetailGet(rowData.@(@pkFieldName))).data.result;
+		@if(Model.RemoteVerify){
+		@:const { @LowerFirstLetter(@RemoteField) } = data;
+		@:data.old@(RemoteField) = @LowerFirstLetter(@RemoteField);
 		}
-	else
+		@:state.ruleForm = data;
+		} else {
+		@:let data = (await detail@(@Model.ClassName)(rowData.@(@pkFieldName))).data.result;
+		@if(Model.RemoteVerify){
+		@:const { @LowerFirstLetter(@RemoteField) } = data;
+		@:data.old@(RemoteField) = @LowerFirstLetter(@RemoteField);
+		}
+		@:state.ruleForm = data;
+		}
+	} else {
 		state.ruleForm = rowData;
+	}
 	state.isShowDialog = true;
 };
 
