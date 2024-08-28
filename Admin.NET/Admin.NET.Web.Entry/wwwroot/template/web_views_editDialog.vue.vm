@@ -264,8 +264,8 @@ const rules = ref<FormRules>({
 								@:callback(new Error("请输入@(@column.ColumnComment)"));
 							@:}
 							@:let param = {
-								@:fieldName: value,
-								@:oldFieldName: state.ruleForm.old@(RemoteField)
+								@:fieldValue: value,
+								@:oldFieldValue: state.ruleForm.old@(RemoteField)
 							@:};
 							@:exists@(RemoteField)(param).then((res) => {
 								@:if (res.data.result) {
