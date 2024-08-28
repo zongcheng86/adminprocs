@@ -151,6 +151,7 @@ public class SysCodeGenConfigService : IDynamicApiController, ITransient
             codeGenConfig.EffectType = CodeGenUtil.DataTypeToEff(codeGenConfig.NetType);
             codeGenConfig.QueryType = GetDefaultQueryType(codeGenConfig); // QueryTypeEnum.eq.ToString();
             codeGenConfig.OrderNo = orderNo;
+            codeGenConfig.DefaultValue = GetDefaultValue(tableColumn.DefaultValue);
             codeGenConfigs.Add(codeGenConfig);
 
             orderNo += 10; // 每个配置排序间隔10
@@ -173,5 +174,35 @@ public class SysCodeGenConfigService : IDynamicApiController, ITransient
             "DateTime" => "~",
             _ => "==",
         };
+    }
+
+    /// <summary>
+    /// 获取默认值
+    /// </summary>
+    /// <param name="dataValue"></param>
+    /// <returns></returns>
+    private static string? GetDefaultValue(string dataValue)
+    {
+        if (dataValue == null) return null;
+        string value = "";
+        // 正则表达式模式
+        // \( 和 \) 用来匹配字面量的括号
+        // .+ 用来匹配一个或多个任意字符，但不包括换行符
+        string pattern = @"\((.+)\)";//适合MSSQL其他数据库没有测试
+
+        // 使用 Regex 类进行匹配
+        Match match = Regex.Match(dataValue, pattern);
+
+        // 如果找到了匹配项
+        if (match.Success)
+        {
+            // 提取括号内的值
+            value = match.Groups[1].Value.Trim('\'');
+        }
+        else
+        {
+            value = dataValue;
+        }
+        return value;
     }
 }

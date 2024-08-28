@@ -210,4 +210,10 @@ public partial class SysCodeGenConfig : EntityBase
     /// </summary>
     [SugarColumn(ColumnDescription = "字段验证规则", ColumnDataType = StaticConfig.CodeFirst_BigString)]
     public string? Rules { get; set; }
+
+    /// <summary>
+    /// 默认值
+    /// </summary>
+    [SugarColumn(ColumnDescription = "默认值", Length = 256)]
+    public string? DefaultValue { get; set; }
 }
