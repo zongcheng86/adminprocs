@@ -72,7 +72,11 @@
 					}else if(@column.EffectType == "InputTextArea"){
 					@:<el-col :xs="24" :sm="24" :md="24" :lg="24" :xl="24" class="mb20">
 						@:<el-form-item label="@column.ColumnComment" prop="@(@column.LowerPropertyName)">
-							@:<el-input v-model="state.ruleForm.@(@column.LowerPropertyName)" placeholder="请输入@(@column.ColumnComment)" type="textarea" maxlength="@(@column.ColumnLength)" show-word-limit clearable />
+							@:<el-input v-model="state.ruleForm.@(@column.LowerPropertyName)" placeholder="请输入@(@column.ColumnComment)" type="textarea"
+							@if(@column.ColumnLength>0){
+							 @:maxlength="@(@column.ColumnLength)"
+							}
+							@:show-word-limit clearable />
 						</el-form-item>
 					</el-col>
 					}else if(@column.EffectType == "Select"){
@@ -94,7 +98,11 @@
 					}else if(@column.EffectType == "Switch"){
 					@:<el-col :xs="24" :sm="12" :md="12" :lg="12" :xl="12" class="mb20">
 						@:<el-form-item label="@column.ColumnComment" prop="@(@column.LowerPropertyName)">
-							@:<el-switch v-model="state.ruleForm.@(@column.LowerPropertyName)" active-text="是" inactive-text="否" />
+							@:<el-switch v-model="state.ruleForm.@(@column.LowerPropertyName)" 
+							@if(@column.NetType.StartsWith("int")){
+							@:active-value="1" inactive-value="0"
+							}
+							@:active-text="是" inactive-text="否" />
 						</el-form-item>
 					</el-col>
 					}else if(@column.EffectType == "DatePicker"){
