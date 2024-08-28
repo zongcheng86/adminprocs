@@ -254,7 +254,7 @@ const rules = ref<FormRules>({
 							@:}
 							@:let param = {
 								@:fieldName: value,
-								@:oldFieldName: ruleForm.old@(RemoteField)
+								@:oldFieldName: state.ruleForm.old@(RemoteField)
 							@:};
 							@:exists@(RemoteField)(param).then((res) => {
 								@:if (res.data.result) {
