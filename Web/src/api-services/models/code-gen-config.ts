@@ -294,6 +294,14 @@ export interface CodeGenConfig {
     rules?: string | null;
 
     /**
+     * 默认值
+     *
+     * @type {string}
+     * @memberof CodeGenConfig
+     */
+    defaultValue?: string | null;
+
+    /**
      * 字段验证集合
      *
      * @type {Array<VerifyRuleItem>}

@@ -215,5 +215,6 @@ public partial class SysCodeGenConfig : EntityBase
     /// 默认值
     /// </summary>
     [SugarColumn(ColumnDescription = "默认值", Length = 256)]
+    [MaxLength(256)]
     public string? DefaultValue { get; set; }
 }

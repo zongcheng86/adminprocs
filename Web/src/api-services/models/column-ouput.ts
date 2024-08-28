@@ -91,4 +91,12 @@ export interface ColumnOuput {
      * @memberof ColumnOuput
      */
     columnKey?: string | null;
+
+    /**
+     * 默认值
+     *
+     * @type {string}
+     * @memberof ColumnOuput
+     */
+    defaultValue?: string | null;
 }

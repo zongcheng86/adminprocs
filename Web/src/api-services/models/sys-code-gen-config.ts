@@ -315,4 +315,12 @@ export interface SysCodeGenConfig {
      * @memberof SysCodeGenConfig
      */
     rules?: string | null;
+
+    /**
+     * 默认值
+     *
+     * @type {string}
+     * @memberof SysCodeGenConfig
+     */
+    defaultValue?: string | null;
 }
