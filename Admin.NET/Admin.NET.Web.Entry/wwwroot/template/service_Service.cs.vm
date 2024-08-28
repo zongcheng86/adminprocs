@@ -272,20 +272,20 @@ if(@column.EffectType == "ApiTreeSelect" && !definedObjects.ContainsKey("@(@colu
     @:[DisplayName("检查@(RemoteField)字段是否可用")]
     @:public async Task<bool> Exists@(RemoteField)Async(Exists@(RemoteField)Input param)
     @:{
-        @:if (string.IsNullOrWhiteSpace(param.FieldName))
+        @:if (string.IsNullOrWhiteSpace(param.FieldValue))
         @:{
             @:return false;
         @:}
-        @:if (!string.IsNullOrWhiteSpace(param.OldFieldName))
+        @:if (!string.IsNullOrWhiteSpace(param.OldFieldValue))
         @:{
-            @:if (param.FieldName.Trim() == param.OldFieldName.Trim())
+            @:if (param.FieldValue.Trim() == param.OldFieldValue.Trim())
             @:{
                 @://编辑状态下触发的
                 @:return true;
             @:}
         @:}
 
-        @:return !(await _@(@Model.LowerClassName)Rep.IsAnyAsync(t => t.@(RemoteField).Equals(param.FieldName.Trim())));
+        @:return !(await _@(@Model.LowerClassName)Rep.IsAnyAsync(t => t.@(RemoteField).Equals(param.FieldValue.Trim())));
     @:}
 }
 
