@@ -175,7 +175,7 @@ if (@column.ColumnKey == "True"){
         var entity = input.Adapt<@(@Model.ClassName)>();
         @if(Model.RemoteVerify){
         @://验证重复值
-        @:if (await _advertsRep.IsAnyAsync(t => t.@(RemoteField) == entity.@(RemoteField) && t.@(@PKName) != entity.@(@PKName)))
+        @:if (await _@(@Model.LowerClassName)Rep.IsAnyAsync(t => t.@(RemoteField) == entity.@(RemoteField) && t.@(@PKName) != entity.@(@PKName)))
         @:{
             @://已存在
             @:throw Oops.Oh(ErrorCodeEnum.D1006);
