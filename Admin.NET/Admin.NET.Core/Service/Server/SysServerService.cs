@@ -10,6 +10,7 @@ using AspNet.Security.OAuth.Gitee;
 using AspNet.Security.OAuth.Weixin;
 using AspNetCoreRateLimit;
 using Elastic.Clients.Elasticsearch;
+using HashidsNet;
 using IPTools.Core;
 using Lazy.Captcha.Core;
 using Magicodes.ExporterAndImporter.Pdf;
@@ -121,6 +122,7 @@ public class SysServerService : IDynamicApiController, ITransient
         var ipToolAssembly = typeof(IpTool).Assembly.GetName();
         var weixinAuthenticationOptionsAssembly = typeof(WeixinAuthenticationOptions).Assembly.GetName();
         var giteeAuthenticationOptionsAssembly = typeof(GiteeAuthenticationOptions).Assembly.GetName();
+        var hashidsAssembly = typeof(Hashids).Assembly.GetName();
 
         return new[]
         {
@@ -149,6 +151,7 @@ public class SysServerService : IDynamicApiController, ITransient
             new { ipToolAssembly.Name, ipToolAssembly.Version },
             new { weixinAuthenticationOptionsAssembly.Name, weixinAuthenticationOptionsAssembly.Version },
             new { giteeAuthenticationOptionsAssembly.Name, giteeAuthenticationOptionsAssembly.Version },
+            new { hashidsAssembly.Name, hashidsAssembly.Version },
         };
     }
 }
