@@ -157,7 +157,7 @@ public class SysCodeGenService : IDynamicApiController, ITransient
             {
                 dbTableName = dbTableName.Substring(0, bracketIndex);
             }
-            var table = dbTableInfos.FirstOrDefault(x => x.Name.ToLower().StartsWith(config != null && config.DbSettings.EnableUnderLine ? UtilMethods.ToUnderLine(dbTableName) : dbTableName));
+            var table = dbTableInfos.FirstOrDefault(x => x.Name.ToLower().StartsWith((config != null && config.DbSettings.EnableUnderLine ? UtilMethods.ToUnderLine(dbTableName) : dbTableName).ToLower()));
             if (table == null) continue;
             tableOutputList.Add(new TableOutput
             {
@@ -233,7 +233,7 @@ public class SysCodeGenService : IDynamicApiController, ITransient
             IsNullable = u.IsNullable,
             ColumnKey = u.IsPrimarykey.ToString(),
             NetType = CodeGenUtil.ConvertDataType(u, provider.CurrentConnectionConfig.DbType),
-            DataType = CodeGenUtil.ConvertDataType(u, provider.CurrentConnectionConfig.DbType),
+            DataType = u.DataType,
             ColumnComment = string.IsNullOrWhiteSpace(u.ColumnDescription) ? u.DbColumnName : u.ColumnDescription
         }).ToList();
 
@@ -345,26 +345,48 @@ public class SysCodeGenService : IDynamicApiController, ITransient
             Directory.Delete(outputPath, true);
 
         var tableFieldList = await _codeGenConfigService.GetList(new CodeGenConfig() { CodeGenId = input.Id }); // 字段集合
+        #region 构造前端需要验证的数据
+        foreach (var item in tableFieldList)
+        {
+            List<VerifyRuleItem> list = new List<VerifyRuleItem>();
+            if (!string.IsNullOrWhiteSpace(item.Rules))
+            {
+                if (item.Rules != "[]")
+                {
+                    list = JSON.Deserialize<List<VerifyRuleItem>>(item.Rules);
+                }
+            }
+            else
+            {
+                item.Rules = "[]";
+            }
+            item.RuleItems = list;
+            item.WhetherRequired = list.Any(t => t.Type == "required") ? YesNoEnum.Y.ToString() : YesNoEnum.N.ToString();
+            item.AnyRule = list.Count > 0;
+            item.RemoteVerify = list.Any(t => t.Type == "remote");
+        }
+        #endregion
         var queryWhetherList = tableFieldList.Where(u => u.QueryWhether == YesNoEnum.Y.ToString()).ToList(); // 前端查询集合
         var joinTableList = tableFieldList.Where(u => u.EffectType == "Upload" || u.EffectType == "fk" || u.EffectType == "ApiTreeSelect").ToList(); // 需要连表查询的字段
         (string joinTableNames, string lowerJoinTableNames) = GetJoinTableStr(joinTableList); // 获取连表的实体名和别名
 
         var data = new CustomViewEngine(_db)
         {
-            ConfigId = input.ConfigId!,
-            AuthorName = input.AuthorName!,
-            BusName = input.BusName!,
-            NameSpace = input.NameSpace!,
-            ClassName = input.TableName!,
-            PagePath = input.PagePath!,
-            ProjectLastName = input.NameSpace!.Split('.').Last(),
-            QueryWhetherList = queryWhetherList,
-            TableField = tableFieldList,
-            IsJoinTable = joinTableList.Count > 0,
-            IsUpload = joinTableList.Where(u => u.EffectType == "Upload").Any(),
-            PrintType = input.PrintType!,
-            PrintName = input.PrintName!,
-            IsApiService = input.IsApiService
+            ConfigId = input.ConfigId!,//库定位器名
+            AuthorName = input.AuthorName!,//作者
+            BusName = input.BusName!,//业务名称
+            NameSpace = input.NameSpace!,//命名空间
+            ClassName = input.TableName!,//类名称
+            PagePath = input.PagePath!,//页面目录
+            ProjectLastName = input.NameSpace!.Split('.').Last(),//项目最后个名称，生成的时候赋值
+            QueryWhetherList = queryWhetherList,//查询条件
+            TableField = tableFieldList,//表字段配置信息
+            IsJoinTable = joinTableList.Count > 0,//是否联表
+            IsUpload = joinTableList.Where(u => u.EffectType == "Upload").Any(),//是否上传
+            PrintType = input.PrintType!,//支持打印类型
+            PrintName = input.PrintName!,//打印模板名称
+            IsApiService = input.IsApiService,
+            RemoteVerify = tableFieldList.Any(t => t.RemoteVerify == true),//远程验证
         };
 
         // 模板
@@ -433,26 +455,48 @@ public class SysCodeGenService : IDynamicApiController, ITransient
     public async Task<Dictionary<string, string>> Preview(SysCodeGen input)
     {
         var tableFieldList = await _codeGenConfigService.GetList(new CodeGenConfig() { CodeGenId = input.Id }); // 字段集合
+        #region 构造前端需要验证的数据
+        foreach (var item in tableFieldList)
+        {
+            List<VerifyRuleItem> list = new List<VerifyRuleItem>();
+            if (!string.IsNullOrWhiteSpace(item.Rules))
+            {
+                if (item.Rules != "[]")
+                {
+                    list = JSON.Deserialize<List<VerifyRuleItem>>(item.Rules);
+                }
+            }
+            else
+            {
+                item.Rules = "[]";
+            }
+            item.RuleItems = list;
+            item.WhetherRequired = list.Any(t => t.Type == "required") ? YesNoEnum.Y.ToString() : YesNoEnum.N.ToString();
+            item.AnyRule = list.Count > 0;
+            item.RemoteVerify = list.Any(t => t.Type == "remote");
+        }
+        #endregion
         var queryWhetherList = tableFieldList.Where(u => u.QueryWhether == YesNoEnum.Y.ToString()).ToList(); // 前端查询集合
         var joinTableList = tableFieldList.Where(u => u.EffectType == "Upload" || u.EffectType == "fk" || u.EffectType == "ApiTreeSelect").ToList(); // 需要连表查询的字段
         (string joinTableNames, string lowerJoinTableNames) = GetJoinTableStr(joinTableList); // 获取连表的实体名和别名
 
         var data = new CustomViewEngine(_db)
         {
-            ConfigId = input.ConfigId!,
-            AuthorName = input.AuthorName!,
-            BusName = input.BusName!,
-            NameSpace = input.NameSpace!,
-            ClassName = input.TableName!,
-            PagePath = input.PagePath!,
-            ProjectLastName = input.NameSpace!.Split('.').Last(),
-            QueryWhetherList = queryWhetherList,
-            TableField = tableFieldList,
-            IsJoinTable = joinTableList.Count > 0,
-            IsUpload = joinTableList.Where(u => u.EffectType == "Upload").Any(),
-            PrintType = input.PrintType!,
-            PrintName = input.PrintName!,
-            IsApiService = input.IsApiService
+            ConfigId = input.ConfigId!,//库定位器名
+            AuthorName = input.AuthorName!,//作者
+            BusName = input.BusName!,//业务名称
+            NameSpace = input.NameSpace!,//命名空间
+            ClassName = input.TableName!,//类名称
+            PagePath = input.PagePath!,//页面目录
+            ProjectLastName = input.NameSpace!.Split('.').Last(),//项目最后个名称，生成的时候赋值
+            QueryWhetherList = queryWhetherList,//查询条件
+            TableField = tableFieldList,//表字段配置信息
+            IsJoinTable = joinTableList.Count > 0,//是否联表
+            IsUpload = joinTableList.Where(u => u.EffectType == "Upload").Any(),//是否上传
+            PrintType = input.PrintType!,//支持打印类型
+            PrintName = input.PrintName!,//打印模板名称
+            IsApiService = input.IsApiService,
+            RemoteVerify = tableFieldList.Any(t => t.RemoteVerify == true)//远程验证
         };
 
         // 获取模板文件并替换

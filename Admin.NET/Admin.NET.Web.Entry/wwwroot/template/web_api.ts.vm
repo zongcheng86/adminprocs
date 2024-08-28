@@ -1,4 +1,16 @@
-@{Dictionary<string, int> definedObjects = new Dictionary<string, int>();}
+@{
+	Dictionary<string, int> definedObjects = new Dictionary<string, int>();
+	string RemoteField="";
+	string PKName="";
+	foreach (var column in Model.TableField){
+		if(column.RemoteVerify){
+			RemoteField=@column.PropertyName;
+		}
+		if(column.ColumnKey == "True"){
+			PKName=column.PropertyName;
+		}
+	}
+}
 import request from '/@@/utils/request';
 enum Api {
   Add@(@Model.ClassName) = '/api/@(@Model.LowerClassName)/add',
@@ -6,6 +18,9 @@ enum Api {
   Update@(@Model.ClassName) = '/api/@(@Model.LowerClassName)/update',
   Page@(@Model.ClassName) = '/api/@(@Model.LowerClassName)/page',
   Detail@(@Model.ClassName) = '/api/@(@Model.LowerClassName)/detail',
+  @if(Model.RemoteVerify){
+  @:Exists@(RemoteField) = '/api/@(@Model.LowerClassName)/exists@(RemoteField)',
+  }
   @foreach (var column in Model.TableField){
 if(@column.EffectType == "fk" && (@column.WhetherAddUpdate == "Y" || column.QueryWhether == "Y")){
   @:Get@(@column.FkEntityName)@(@column.PropertyName)Dropdown = '/api/@(@Model.LowerClassName)/@(@column.FkEntityName)@(@column.PropertyName)Dropdown',
@@ -111,4 +126,14 @@ if(@column.EffectType == "Upload"){
 @:};
 	break;
 	}
+}
+
+@if(Model.RemoteVerify){
+@:// 检查@(RemoteField)是否存在
+@:export const exists@(RemoteField) = (params?: any) =>
+	@:request({
+		@:url: Api.Exists@(RemoteField),
+		@:method: 'post',
+		@:data: params,
+	@:});
 }

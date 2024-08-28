@@ -10,10 +10,18 @@ using Microsoft.AspNetCore.Http;
     string joinTableName = "u";
     Dictionary<string, int> definedObjects = new Dictionary<string, int>();
     bool haveLikeCdt = false;
+    string RemoteField="";
+	string PKName="";
     foreach (var column in Model.TableField){
         if (column.QueryWhether == "Y" && column.QueryType == "like"){
             haveLikeCdt = true;
         }
+        if(column.RemoteVerify){
+			RemoteField=@column.PropertyName;
+		}
+		if(column.ColumnKey == "True"){
+			PKName=column.PropertyName;
+		}
     }
 }
 namespace @Model.NameSpace;
@@ -121,8 +129,16 @@ if (@column.QueryWhether == "Y"){
     public async Task<long> Add(Add@(@Model.ClassName)Input input)
     {
         var entity = input.Adapt<@(@Model.ClassName)>();
+    	@if(Model.RemoteVerify){
+        @://验证重复值
+        @:if (await _@(@Model.LowerClassName)Rep.IsAnyAsync(t => t.@(RemoteField) == entity.@(RemoteField)))
+        @:{
+            @://已存在
+            @:throw Oops.Oh(ErrorCodeEnum.D1006);
+        @:}
+		}
         await _@(@Model.LowerClassName)Rep.InsertAsync(entity);
-        return entity.Id;
+        return entity.@(@PKName);
     }
 
     /// <summary>
@@ -153,7 +169,15 @@ if (@column.ColumnKey == "True"){
     public async Task Update(Update@(@Model.ClassName)Input input)
     {
         var entity = input.Adapt<@(@Model.ClassName)>();
-        await _@(@Model.LowerClassName)Rep.AsUpdateable(entity).IgnoreColumns(ignoreAllNullColumns: true).ExecuteCommandAsync();
+        @if(Model.RemoteVerify){
+		@://验证重复值
+		@:if (await _advertsRep.IsAnyAsync(t => t.@(RemoteField) == entity.@(RemoteField) && t.@(@PKName) != entity.@(@PKName)))
+		@:{
+		    @://已存在
+		    @:throw Oops.Oh(ErrorCodeEnum.D1006);
+		@:}
+        }
+		await _@(@Model.LowerClassName)Rep.AsUpdateable(entity).IgnoreColumns(ignoreAllNullColumns: true).ExecuteCommandAsync();
     }
 
     /// <summary>
@@ -233,4 +257,32 @@ if(@column.EffectType == "ApiTreeSelect" && !definedObjects.ContainsKey("@(@colu
     @:}
 }
 }
+
+@if(Model.RemoteVerify){
+    @:/// <summary>
+    @:/// 检查@(RemoteField)字段是否可用
+    @:/// </summary>
+    @:/// <param name="param">检查字段参数</param>
+    @:/// <returns></returns>
+    @:[ApiDescriptionSettings(Name = "exists@(RemoteField)",Description = "检查@(RemoteField)字段是否可用", Order = 940), HttpPost]
+    @:[DisplayName("检查@(RemoteField)字段是否可用")]
+    @:public async Task<bool> Exists@(RemoteField)Async(Exists@(RemoteField)Input param)
+    @:{
+        @:if (string.IsNullOrWhiteSpace(param.FieldName))
+        @:{
+            @:return false;
+        @:}
+        @:if (!string.IsNullOrWhiteSpace(param.OldFieldName))
+        @:{
+            @:if (param.FieldName.Trim() == param.OldFieldName.Trim())
+            @:{
+                @://编辑状态下触发的
+                @:return true;
+            @:}
+        @:}
+
+        @:return !(await _@(@Model.LowerClassName)Rep.IsAnyAsync(t => t.@(RemoteField).Equals(param.FieldName.Trim())));
+    @:}
+}
+
 }

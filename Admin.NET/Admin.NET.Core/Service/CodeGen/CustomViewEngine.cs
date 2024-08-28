@@ -54,6 +54,11 @@ public class CustomViewEngine : ViewEngineModel
 
     public bool IsApiService { get; set; }
 
+    /// <summary>
+    /// 远程验证
+    /// </summary>
+    public bool RemoteVerify { get; set; }
+
     public List<CodeGenConfig> QueryWhetherList { get; set; }
 
     public List<CodeGenConfig> TableField { get; set; }

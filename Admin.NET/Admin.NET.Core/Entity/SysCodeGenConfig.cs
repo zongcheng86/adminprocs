@@ -204,4 +204,10 @@ public partial class SysCodeGenConfig : EntityBase
     /// </summary>
     [SugarColumn(ColumnDescription = "排序")]
     public int OrderNo { get; set; } = 100;
+
+    /// <summary>
+    /// 字段验证规则
+    /// </summary>
+    [SugarColumn(ColumnDescription = "字段验证规则", ColumnDataType = StaticConfig.CodeFirst_BigString)]
+    public string? Rules { get; set; }
 }

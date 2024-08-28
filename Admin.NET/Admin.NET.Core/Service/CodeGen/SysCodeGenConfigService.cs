@@ -119,7 +119,25 @@ public class SysCodeGenConfigService : IDynamicApiController, ITransient
             codeGenConfig.WhetherRetract = YesNoEnum.N.ToString();
 
             // 生成代码时，主键并不是必要输入项，故一定要排除主键字段
-            codeGenConfig.WhetherRequired = (tableColumn.IsNullable || tableColumn.IsPrimarykey) ? YesNoEnum.N.ToString() : YesNoEnum.Y.ToString();
+            //codeGenConfig.WhetherRequired = (tableColumn.IsNullable || tableColumn.IsPrimarykey) ? YesNoEnum.N.ToString() : YesNoEnum.Y.ToString();
+            #region 添加校验规则
+            //添加校验规则
+            codeGenConfig.Id = YitIdHelper.NextId();
+            //验证规则
+            List<VerifyRuleItem> ruleItems = new List<VerifyRuleItem>();
+            if (!tableColumn.IsNullable && !tableColumn.IsPrimarykey)
+            {
+                ruleItems.Add(new VerifyRuleItem()
+                {
+                    Key = codeGenConfig.Id,
+                    Type = "required",
+                    Message = $"{tableColumn.ColumnComment}不能为空",
+                });
+            }
+            codeGenConfig.WhetherRequired = ruleItems.Any(t => t.Type == "required") ? YesNoEnum.Y.ToString() : YesNoEnum.N.ToString();
+            codeGenConfig.Rules = ruleItems.ToJson(); 
+            #endregion
+
             codeGenConfig.QueryWhether = YesOrNo;
             codeGenConfig.WhetherAddUpdate = YesOrNo;
             codeGenConfig.WhetherTable = YesOrNo;
