@@ -181,7 +181,7 @@ if(@Model.TableField.Any(x=>x.EffectType == "Upload")){
 foreach (var column in Model.QueryWhetherList){
 if(@column.EffectType == "fk"){
 @:import { get@(@column.FkEntityName)@(@column.PropertyName)Dropdown } from '/@@/api/@(@Model.PagePath)/@(@Model.LowerClassName)';
-	    }
+		}
 	}
 }
 @if(@Model.TableField.Any(x=>x.EffectType == "ConstSelector")){
@@ -199,7 +199,7 @@ if(@column.EffectType == "fk"){
 @foreach (var column in Model.TableField){
 if(@column.EffectType == "ApiTreeSelect" && !definedObjects.ContainsKey("import__@(@column.FkEntityName)Tree")){
 @{definedObjects.Add("import__@(@column.FkEntityName)Tree", 1);}
-    }
+	}
 }
 @if(@Model.TableField.Any(x=>x.EffectType == "EnumSelector")){
 @:import { SysEnumApi } from '/@@/api-services/api';
@@ -327,13 +327,13 @@ const submit = async () => {
 			let values = state.ruleForm;
 			if (state.ruleForm.@(@pkFieldName) == undefined || state.ruleForm.@(@pkFieldName) == null || state.ruleForm.@(@pkFieldName) == "" || state.ruleForm.@(@pkFieldName) == 0) {
 				@if (@Model.IsApiService) {
-                @:await getAPI(@(@Model.ClassName)Api).api@(@Model.ClassName)AddPost(state.ruleForm);
+				@:await getAPI(@(@Model.ClassName)Api).api@(@Model.ClassName)AddPost(state.ruleForm);
 				} else {
 				@:await add@(@Model.ClassName)(values);
 				}
 			} else {
 				@if (@Model.IsApiService) {
-                @:await getAPI(@(@Model.ClassName)Api).api@(@Model.ClassName)UpdatePost(state.ruleForm);
+				@:await getAPI(@(@Model.ClassName)Api).api@(@Model.ClassName)UpdatePost(state.ruleForm);
 				} else {
 				@:await update@(@Model.ClassName)(values);
 				}
@@ -352,7 +352,7 @@ const submit = async () => {
 if(@column.EffectType == "fk" && @column.WhetherAddUpdate == "Y"){
 @:const @LowerFirstLetter(@column.FkEntityName)@(@column.PropertyName)DropdownList = ref<any>([]); 
 @:const get@(@column.FkEntityName)@(@column.PropertyName)DropdownList = async () => {
-    @if (@Model.IsApiService) {
+	@if (@Model.IsApiService) {
 	@:let list = await getAPI(@(@Model.ClassName)Api).api@(@Model.ClassName)@(@column.FkEntityName)@(@column.PropertyName)DropdownGet();
 	} else {
 	@:let list = await get@(@column.FkEntityName)@(@column.PropertyName)Dropdown();
@@ -369,7 +369,7 @@ if(@column.EffectType == "ApiTreeSelect" && !definedObjects.ContainsKey("define_
 	@{definedObjects.Add("define_get@(@column.FkEntityName)TreeData", 1);}
 @:const @LowerFirstLetter(@column.FkEntityName)TreeData = ref<any>([]); 
 @:const get@(@column.FkEntityName)TreeData = async () => {
-    @:let list = await getAPI(@(@Model.ClassName)Api).api@(@Model.ClassName)@(@column.FkEntityName)TreeGet();
+	@:let list = await getAPI(@(@Model.ClassName)Api).api@(@Model.ClassName)@(@column.FkEntityName)TreeGet();
 	@:@LowerFirstLetter(@column.FkEntityName)TreeData.value = list.data.result ?? [];
 @:};
 @:get@(@column.FkEntityName)TreeData();
@@ -391,7 +391,7 @@ if(column.WhetherAddUpdate=="N") continue;
 if(@column.EffectType == "Upload"){
 @:const upload@(@column.PropertyName)Handle = async (options: UploadRequestOptions) => {
 	@if (@Model.IsApiService) {
-    @:let res = await getAPI(@(@Model.ClassName)Api).api@(@Model.ClassName)Upload@(@column.FkEntityName)PostForm(options);
+	@:let res = await getAPI(@(@Model.ClassName)Api).api@(@Model.ClassName)Upload@(@column.FkEntityName)PostForm(options);
 	} else {
 	@:let res = await upload@(@column.PropertyName)(options);	
 	}

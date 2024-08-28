@@ -19,7 +19,15 @@
 				<el-table-column prop="effectType" label="作用类型" width="140" show-overflow-tooltip>
 					<template #default="scope">
 						<div class="effect-type-container">
-							<el-select v-model="scope.row.effectType" class="m-2" style="width: 90%" placeholder="Select" :disabled="judgeColumns(scope.row)" @change="effectTypeChange(scope.row, scope.$index)" filterable>
+							<el-select
+								v-model="scope.row.effectType"
+								class="m-2"
+								style="width: 90%"
+								placeholder="Select"
+								:disabled="judgeColumns(scope.row)"
+								@change="effectTypeChange(scope.row, scope.$index)"
+								filterable
+							>
 								<el-option v-for="item in state.effectTypeList" :key="item.code" :label="item.value" :value="item.code" />
 							</el-select>
 							<el-button
@@ -80,10 +88,9 @@
 						<el-input v-model="scope.row.orderNo" autocomplete="off" type="number" />
 					</template>
 				</el-table-column>
-				<el-table-column prop="orderNo" label="校验" width="120" align="center" show-overflow-tooltip>
+				<el-table-column prop="orderNo" label="校验规则" width="120"  show-overflow-tooltip>
 					<template #default="scope">
-						<el-button type="primary" v-if="(scope.row.columnKey=== 'False') && (!scope.row.whetherCommon)"
-							@click="openVerifyDialog(scope.row)">规则{{ scope.row.ruleCount }}</el-button>
+						<el-button type="primary" plain v-if="scope.row.columnKey === 'False' && !scope.row.whetherCommon" @click="openVerifyDialog(scope.row)">校验规则{{ scope.row.ruleCount }}</el-button>
 						<span v-else></span>
 					</template>
 				</el-table-column>
@@ -113,7 +120,7 @@ import verifyDialog from '/@/views/system/codeGen/component/verifyDialog.vue';
 
 import { getAPI } from '/@/utils/axios-utils';
 import { SysCodeGenConfigApi, SysConstApi, SysDictDataApi, SysDictTypeApi, SysEnumApi } from '/@/api-services/api';
-import { CodeGenConfig } from '/@/api-services/models/code-gen-config';
+// import { CodeGenConfig } from '/@/api-services/models/code-gen-config';
 
 const emits = defineEmits(['handleQuery']);
 const fkDialogRef = ref();
@@ -122,7 +129,7 @@ const verifyDialogRef = ref();
 const state = reactive({
 	isShowDialog: false,
 	loading: false,
-	tableData: [] as CodeGenConfig[],
+	tableData: [] as any, // CodeGenConfig[],
 	dbData: [] as any,
 	effectTypeList: [] as any,
 	dictTypeCodeList: [] as any,
@@ -198,8 +205,8 @@ const handleQuery = async (row: any) => {
 			if (item[key] === 'N' || (lstWhetherColumn.includes(key) && item[key] === null)) {
 				item[key] = false;
 			}
-		};
-		//验证规则相关
+		}
+		// 验证规则相关
 		let rules = new Array();
 		if (item.rules != '' && item.rules !== null) {
 			rules = JSON.parse(item.rules);
@@ -244,7 +251,7 @@ const openVerifyDialog = (row: any) => {
 	verifyDialogRef.value.openDialog(row);
 };
 
-//验证提交回调
+// 验证提交回调
 const submitVerifyOk = (data: any) => {
 	console.log('submitVerifyOk', data);
 	for (let i = 0; i < state.tableData.length; i++) {
@@ -255,13 +262,13 @@ const submitVerifyOk = (data: any) => {
 			let rules = new Array();
 			if (data.rules != '' && data.rules !== null) {
 				rules = JSON.parse(data.rules);
-				let requiredRule = rules.find(t => t.type === 'required');
+				let requiredRule = rules.find((t) => t.type === 'required');
 				if (requiredRule) {
 					state.tableData[i].whetherRequired = true;
 				} else {
 					state.tableData[i].whetherRequired = false;
 				}
-			};
+			}
 			break;
 		}
 	}
@@ -283,14 +290,14 @@ const submit = async () => {
 	state.loading = true;
 	var lst = state.tableData;
 	console.log(lst);
-	let ignoreFields=['remoteVerify','anyRule','columnKey'];
-	lst.forEach((item: CodeGenConfig) => {
+	let ignoreFields = ['remoteVerify', 'anyRule', 'columnKey'];
+	lst.forEach((item: any) => {
 		// 必填那一项转换
 		for (var key in item) {
-			if (item[key] === true&&!ignoreFields.includes(key)) {
+			if (item[key] === true && !ignoreFields.includes(key)) {
 				item[key] = 'Y';
 			}
-			if (item[key] === false&&!ignoreFields.includes(key)) {
+			if (item[key] === false && !ignoreFields.includes(key)) {
 				item[key] = 'N';
 			}
 		}
@@ -299,51 +306,6 @@ const submit = async () => {
 	state.loading = false;
 	closeDialog();
 };
-
-const convertDbType = (dbType: number) => {
-	let result = '';
-	switch (dbType) {
-		case 0:
-			result = 'MySql';
-			break;
-		case 1:
-			result = 'SqlServer';
-			break;
-		case 2:
-			result = 'Sqlite';
-			break;
-		case 3:
-			result = 'Oracle';
-			break;
-		case 4:
-			result = 'PostgreSql';
-			break;
-		case 5:
-			result = 'Dm';
-			break;
-		case 6:
-			result = 'Kdbndp';
-			break;
-		case 7:
-			result = 'Oscar';
-			break;
-		case 8:
-			result = 'MySqlConnector';
-			break;
-		case 9:
-			result = 'Access';
-			break;
-		default:
-			result = 'Custom';
-			break;
-	}
-	return result;
-};
-
-const isOrNotSelect = () => [
-	{ label: '是', value: 1 },
-	{ label: '否', value: 0 },
-];
 
 // 导出对象
 defineExpose({ openDialog });

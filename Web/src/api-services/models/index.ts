@@ -404,6 +404,7 @@ export * from './user-input';
 export * from './user-menu-input';
 export * from './user-output';
 export * from './user-role-input';
+export * from './verify-rule-item';
 export * from './visual-column';
 export * from './visual-db-table';
 export * from './visual-table';

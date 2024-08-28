@@ -307,4 +307,12 @@ export interface SysCodeGenConfig {
      * @memberof SysCodeGenConfig
      */
     orderNo?: number;
+
+    /**
+     * 字段验证规则
+     *
+     * @type {string}
+     * @memberof SysCodeGenConfig
+     */
+    rules?: string | null;
 }

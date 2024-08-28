@@ -120,7 +120,9 @@ public class SysCodeGenConfigService : IDynamicApiController, ITransient
 
             // 生成代码时，主键并不是必要输入项，故一定要排除主键字段
             //codeGenConfig.WhetherRequired = (tableColumn.IsNullable || tableColumn.IsPrimarykey) ? YesNoEnum.N.ToString() : YesNoEnum.Y.ToString();
+
             #region 添加校验规则
+
             //添加校验规则
             codeGenConfig.Id = YitIdHelper.NextId();
             //验证规则
@@ -135,8 +137,9 @@ public class SysCodeGenConfigService : IDynamicApiController, ITransient
                 });
             }
             codeGenConfig.WhetherRequired = ruleItems.Any(t => t.Type == "required") ? YesNoEnum.Y.ToString() : YesNoEnum.N.ToString();
-            codeGenConfig.Rules = ruleItems.ToJson(); 
-            #endregion
+            codeGenConfig.Rules = ruleItems.ToJson();
+
+            #endregion 添加校验规则
 
             codeGenConfig.QueryWhether = YesOrNo;
             codeGenConfig.WhetherAddUpdate = YesOrNo;

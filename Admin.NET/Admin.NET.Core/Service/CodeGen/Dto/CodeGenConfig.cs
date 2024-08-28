@@ -219,5 +219,6 @@ public class CodeGenConfig
     /// 验证触发器
     /// </summary>
     public string Trigger { get; set; }
-    #endregion
+
+    #endregion 不在数据库中的字段
 }
