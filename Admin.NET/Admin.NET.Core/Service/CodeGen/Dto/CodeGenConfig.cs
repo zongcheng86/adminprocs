@@ -198,6 +198,11 @@ public class CodeGenConfig
     /// </summary>
     public string Rules { get; set; }
 
+    /// <summary>
+    /// 默认值
+    /// </summary>
+    public string? DefaultValue { get; set; }
+
     #region 不在数据库中的字段
 
     /// <summary>

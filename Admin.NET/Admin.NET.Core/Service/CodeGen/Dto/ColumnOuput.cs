@@ -55,4 +55,9 @@ public class ColumnOuput
     /// 主外键
     /// </summary>
     public string ColumnKey { get; set; }
+
+    /// <summary>
+    /// 默认值
+    /// </summary>
+    public string DefaultValue { get; set; }
 }
