@@ -12,6 +12,7 @@
  * Do not edit the class manually.
  */
 
+import { VerifyRuleItem } from './verify-rule-item';
  /**
  * 代码生成详细配置参数
  *
@@ -283,4 +284,44 @@ export interface CodeGenConfig {
      * @memberof CodeGenConfig
      */
     orderNo?: number;
+
+    /**
+     * 字段验证规则
+     *
+     * @type {string}
+     * @memberof CodeGenConfig
+     */
+    rules?: string | null;
+
+    /**
+     * 字段验证集合
+     *
+     * @type {Array<VerifyRuleItem>}
+     * @memberof CodeGenConfig
+     */
+    ruleItems?: Array<VerifyRuleItem> | null;
+
+    /**
+     * 是否远程验证
+     *
+     * @type {boolean}
+     * @memberof CodeGenConfig
+     */
+    remoteVerify?: boolean;
+
+    /**
+     * 是否存在验证规则
+     *
+     * @type {boolean}
+     * @memberof CodeGenConfig
+     */
+    anyRule?: boolean;
+
+    /**
+     * 验证触发器
+     *
+     * @type {string}
+     * @memberof CodeGenConfig
+     */
+    trigger?: string | null;
 }

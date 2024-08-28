@@ -345,7 +345,9 @@ public class SysCodeGenService : IDynamicApiController, ITransient
             Directory.Delete(outputPath, true);
 
         var tableFieldList = await _codeGenConfigService.GetList(new CodeGenConfig() { CodeGenId = input.Id }); // 字段集合
+
         #region 构造前端需要验证的数据
+
         foreach (var item in tableFieldList)
         {
             List<VerifyRuleItem> list = new List<VerifyRuleItem>();
@@ -365,7 +367,9 @@ public class SysCodeGenService : IDynamicApiController, ITransient
             item.AnyRule = list.Count > 0;
             item.RemoteVerify = list.Any(t => t.Type == "remote");
         }
-        #endregion
+
+        #endregion 构造前端需要验证的数据
+
         var queryWhetherList = tableFieldList.Where(u => u.QueryWhether == YesNoEnum.Y.ToString()).ToList(); // 前端查询集合
         var joinTableList = tableFieldList.Where(u => u.EffectType == "Upload" || u.EffectType == "fk" || u.EffectType == "ApiTreeSelect").ToList(); // 需要连表查询的字段
         (string joinTableNames, string lowerJoinTableNames) = GetJoinTableStr(joinTableList); // 获取连表的实体名和别名
@@ -455,7 +459,9 @@ public class SysCodeGenService : IDynamicApiController, ITransient
     public async Task<Dictionary<string, string>> Preview(SysCodeGen input)
     {
         var tableFieldList = await _codeGenConfigService.GetList(new CodeGenConfig() { CodeGenId = input.Id }); // 字段集合
+
         #region 构造前端需要验证的数据
+
         foreach (var item in tableFieldList)
         {
             List<VerifyRuleItem> list = new List<VerifyRuleItem>();
@@ -475,7 +481,9 @@ public class SysCodeGenService : IDynamicApiController, ITransient
             item.AnyRule = list.Count > 0;
             item.RemoteVerify = list.Any(t => t.Type == "remote");
         }
-        #endregion
+
+        #endregion 构造前端需要验证的数据
+
         var queryWhetherList = tableFieldList.Where(u => u.QueryWhether == YesNoEnum.Y.ToString()).ToList(); // 前端查询集合
         var joinTableList = tableFieldList.Where(u => u.EffectType == "Upload" || u.EffectType == "fk" || u.EffectType == "ApiTreeSelect").ToList(); // 需要连表查询的字段
         (string joinTableNames, string lowerJoinTableNames) = GetJoinTableStr(joinTableList); // 获取连表的实体名和别名

@@ -11,17 +11,17 @@ using Microsoft.AspNetCore.Http;
     Dictionary<string, int> definedObjects = new Dictionary<string, int>();
     bool haveLikeCdt = false;
     string RemoteField="";
-	string PKName="";
+    string PKName="";
     foreach (var column in Model.TableField){
         if (column.QueryWhether == "Y" && column.QueryType == "like"){
             haveLikeCdt = true;
         }
         if(column.RemoteVerify){
-			RemoteField=@column.PropertyName;
-		}
-		if(column.ColumnKey == "True"){
-			PKName=column.PropertyName;
-		}
+            RemoteField=@column.PropertyName;
+        }
+        if(column.ColumnKey == "True"){
+            PKName=column.PropertyName;
+        }
     }
 }
 namespace @Model.NameSpace;
@@ -48,7 +48,7 @@ public class @(@Model.ClassName)Service : IDynamicApiController, ITransient
     public async Task<SqlSugarPagedList<@(@Model.ClassName)Output>> Page(Page@(@Model.ClassName)Input input)
     {
 @if (haveLikeCdt) {
-		@:input.SearchKey = input.SearchKey?.Trim();
+        @:input.SearchKey = input.SearchKey?.Trim();
 }
         var query = _@(@Model.LowerClassName)Rep.AsQueryable()
 @{string conditionFlag = "";}
@@ -116,7 +116,7 @@ if (@column.QueryWhether == "Y"){
 } else {
             @:.Select<@(@Model.ClassName)Output>();
 }
-		return await query.OrderBuilder(input).ToPagedListAsync(input.Page, input.PageSize);
+        return await query.OrderBuilder(input).ToPagedListAsync(input.Page, input.PageSize);
     }
 
     /// <summary>
@@ -136,7 +136,7 @@ if (@column.QueryWhether == "Y"){
             @://已存在
             @:throw Oops.Oh(ErrorCodeEnum.D1006);
         @:}
-		}
+        }
         await _@(@Model.LowerClassName)Rep.InsertAsync(entity);
         return entity.@(@PKName);
     }
@@ -170,14 +170,14 @@ if (@column.ColumnKey == "True"){
     {
         var entity = input.Adapt<@(@Model.ClassName)>();
         @if(Model.RemoteVerify){
-		@://验证重复值
-		@:if (await _advertsRep.IsAnyAsync(t => t.@(RemoteField) == entity.@(RemoteField) && t.@(@PKName) != entity.@(@PKName)))
-		@:{
-		    @://已存在
-		    @:throw Oops.Oh(ErrorCodeEnum.D1006);
-		@:}
+        @://验证重复值
+        @:if (await _advertsRep.IsAnyAsync(t => t.@(RemoteField) == entity.@(RemoteField) && t.@(@PKName) != entity.@(@PKName)))
+        @:{
+            @://已存在
+            @:throw Oops.Oh(ErrorCodeEnum.D1006);
+        @:}
         }
-		await _@(@Model.LowerClassName)Rep.AsUpdateable(entity).IgnoreColumns(ignoreAllNullColumns: true).ExecuteCommandAsync();
+        await _@(@Model.LowerClassName)Rep.AsUpdateable(entity).IgnoreColumns(ignoreAllNullColumns: true).ExecuteCommandAsync();
     }
 
     /// <summary>
