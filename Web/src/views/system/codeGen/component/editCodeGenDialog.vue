@@ -286,11 +286,6 @@ const submit = () => {
 	});
 };
 
-const isOrNotSelect = () => [
-	{ label: '是', value: 1 },
-	{ label: '否', value: 0 },
-];
-
 // 导出对象
 defineExpose({ openDialog });
 </script>
