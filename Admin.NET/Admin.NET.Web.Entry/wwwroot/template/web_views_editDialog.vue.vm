@@ -26,7 +26,7 @@
 				<el-row :gutter="35">
 					@foreach (var column in Model.TableField){
 					if(@column.ColumnKey == "True"){
-					@:<el-form-item v-show="false">
+					@:<el-form-item style="display: none !important;">
 						<el-input v-model="state.ruleForm.@(@column.LowerPropertyName)" />
 					</el-form-item>
 					}else{
@@ -254,7 +254,7 @@ const rules = ref<FormRules>({
 							@:}
 							@:let param = {
 								@:fieldName: value,
-								@:oldFieldName: ruleForm.old@(RemoteField)
+								@:oldFieldName: state.ruleForm.old@(RemoteField)
 							@:};
 							@:exists@(RemoteField)(param).then((res) => {
 								@:if (res.data.result) {
