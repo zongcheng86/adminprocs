@@ -228,7 +228,7 @@ const handleConfig = (row: any) => {
 
 // 开始生成代码
 const handleGenerate = (row: any) => {
-	ElMessageBox.confirm(`确定要生成吗?`, '提示', {
+	ElMessageBox.confirm(`确定要生成【${row.tableName}】表吗?`, '提示', {
 		confirmButtonText: '确定',
 		cancelButtonText: '取消',
 		type: 'warning',
