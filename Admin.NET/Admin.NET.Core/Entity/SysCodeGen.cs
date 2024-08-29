@@ -128,4 +128,10 @@ public partial class SysCodeGen : EntityBase
     /// </summary>
     [SugarColumn(ColumnDescription = "是否使用 Api Service")]
     public bool IsApiService { get; set; } = false;
+
+    /// <summary>
+    /// 模板关系
+    /// </summary>
+    [Navigate(NavigateType.OneToMany, nameof(SysCodeGenTemplateRelation.CodeGenId))]//SysCodeGenTemplateRelation表中的CodeGenId
+    public List<SysCodeGenTemplateRelation> CodeGenTemplateRelations { get; set; }//注意禁止给CodeGenTemplateRelations手动赋值
 }

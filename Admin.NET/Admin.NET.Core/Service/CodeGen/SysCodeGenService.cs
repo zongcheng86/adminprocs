@@ -42,6 +42,7 @@ public class SysCodeGenService : IDynamicApiController, ITransient
     public async Task<SqlSugarPagedList<SysCodeGen>> Page(PageCodeGenInput input)
     {
         return await _db.Queryable<SysCodeGen>()
+            .Includes(u => u.CodeGenTemplateRelations)
             .WhereIF(!string.IsNullOrWhiteSpace(input.TableName), u => u.TableName!.Contains(input.TableName.Trim()))
             .WhereIF(!string.IsNullOrWhiteSpace(input.BusName), u => u.BusName!.Contains(input.BusName.Trim()))
             .OrderBy(u => u.Id, OrderByType.Desc)
@@ -62,11 +63,40 @@ public class SysCodeGenService : IDynamicApiController, ITransient
             throw Oops.Oh(ErrorCodeEnum.D1400);
 
         var codeGen = input.Adapt<SysCodeGen>();
-        var newCodeGen = await _db.Insertable(codeGen).ExecuteReturnEntityAsync();
+        long id = YitIdHelper.NextId();
+        var templateRelations = GetCodeGenTemplateRelation(id, input.CodeGenTemplateIds);
+        codeGen.Id = id;
+        codeGen.CodeGenTemplateRelations = templateRelations;
+        //var newCodeGen = await _db.Insertable(codeGen).ExecuteReturnEntityAsync();
+        var newCodeGen = await _db.InsertNav(codeGen)
+            .Include(t => t.CodeGenTemplateRelations)
+            .ExecuteReturnEntityAsync();
 
         // 增加配置表
         _codeGenConfigService.AddList(GetColumnList(input), newCodeGen);
     }
+
+    /// <summary>
+    /// 获取代码生成模板关系集合 🔖
+    /// </summary>
+    /// <param name="codeGenId"></param>
+    /// <param name="templateIds"></param>
+    /// <returns></returns>
+    private List<SysCodeGenTemplateRelation> GetCodeGenTemplateRelation(long codeGenId, List<long> templateIds)
+    {
+
+        List<SysCodeGenTemplateRelation> list = new List<SysCodeGenTemplateRelation>();
+        foreach (var item in templateIds)
+        {
+            SysCodeGenTemplateRelation relation = new SysCodeGenTemplateRelation();
+            relation.CodeGenId = codeGenId;
+            relation.TemplateId = item;
+            list.Add(relation);
+        }
+        return list;
+    }
+
+
 
     /// <summary>
     /// 更新代码生成 🔖
@@ -82,7 +112,12 @@ public class SysCodeGenService : IDynamicApiController, ITransient
             throw Oops.Oh(ErrorCodeEnum.D1400);
 
         var codeGen = input.Adapt<SysCodeGen>();
-        await _db.Updateable(codeGen).ExecuteCommandAsync();
+        var templateRelations = GetCodeGenTemplateRelation(codeGen.Id, input.CodeGenTemplateIds);
+        codeGen.CodeGenTemplateRelations = templateRelations;
+        //await _db.Updateable(codeGen).ExecuteCommandAsync();
+        await _db.UpdateNav(codeGen)
+            .Include(t => t.CodeGenTemplateRelations)
+            .ExecuteCommandAsync();
 
         // 更新配置表
         _codeGenConfigService.AddList(GetColumnList(input.Adapt<AddCodeGenInput>()), codeGen);
@@ -102,7 +137,10 @@ public class SysCodeGenService : IDynamicApiController, ITransient
         var codeGenConfigTaskList = new List<Task>();
         inputs.ForEach(u =>
         {
-            _db.Deleteable<SysCodeGen>().In(u.Id).ExecuteCommand();
+            //_db.Deleteable<SysCodeGen>().In(u.Id).ExecuteCommand();
+            _db.DeleteNav<SysCodeGen>(t=>t.Id==u.Id)
+               .Include(t => t.CodeGenTemplateRelations)
+               .ExecuteCommand();
 
             // 删除配置表
             codeGenConfigTaskList.Add(_codeGenConfigService.DeleteCodeGenConfig(u.Id));
@@ -775,22 +813,26 @@ public class SysCodeGenService : IDynamicApiController, ITransient
     /// <returns></returns>
     private List<SysCodeGenTemplate> GetTemplateList(SysCodeGen input)
     {
+        //var codeGen= _codeGenRep.AsQueryable()
         //TODO: 只获取选中的模板
         if (input.GenerateType!.Substring(1, 1).Contains('1'))
         {
             return _codeGetTemplateRep.AsQueryable()
                 .Where(u => u.Type == CodeGenTypeEnum.Frontend)
+                .Where(u => u.Id == SqlFunc.Subqueryable<SysCodeGenTemplateRelation>().Where(s => s.CodeGenId == input.Id).GroupBy(s => s.TemplateId).Select(s => s.TemplateId))
                 .ToList();
         }
         else if (input.GenerateType.Substring(1, 1).Contains('2'))
         {
             return _codeGetTemplateRep.AsQueryable()
                 .Where(u => u.Type == CodeGenTypeEnum.Backend)
+                .Where(u => u.Id == SqlFunc.Subqueryable<SysCodeGenTemplateRelation>().Where(s => s.CodeGenId == input.Id).GroupBy(s => s.TemplateId).Select(s => s.TemplateId))
                 .ToList();
         }
         else
         {
             return _codeGetTemplateRep.AsQueryable()
+                .Where(u => u.Id == SqlFunc.Subqueryable<SysCodeGenTemplateRelation>().Where(s => s.CodeGenId == input.Id).GroupBy(s => s.TemplateId).Select(s => s.TemplateId))
                 .ToList();
         }
     }

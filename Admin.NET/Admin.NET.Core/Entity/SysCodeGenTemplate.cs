@@ -33,6 +33,12 @@ public partial class SysCodeGenTemplate : EntityBase
     public YesNoEnum SysFlag { get; set; } = YesNoEnum.Y;
 
     /// <summary>
+    /// 是否默认
+    /// </summary>
+    [SugarColumn(ColumnDescription = "是否默认")]
+    public bool? IsDefault { get; set; }
+
+    /// <summary>
     /// 输出位置
     /// </summary>
     [SugarColumn(ColumnDescription = "输出位置", Length = 256)]
