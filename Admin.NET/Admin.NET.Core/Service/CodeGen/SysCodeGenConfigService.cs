@@ -141,7 +141,7 @@ public class SysCodeGenConfigService : IDynamicApiController, ITransient
 
             #endregion 添加校验规则
 
-            codeGenConfig.QueryWhether = YesOrNo;
+            codeGenConfig.QueryWhether = YesNoEnum.N.ToString();
             codeGenConfig.WhetherAddUpdate = YesOrNo;
             codeGenConfig.WhetherTable = YesOrNo;
 
