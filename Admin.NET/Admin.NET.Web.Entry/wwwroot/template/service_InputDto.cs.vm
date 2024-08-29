@@ -94,8 +94,14 @@ if (@column.WhetherAddUpdate == "Y"){
         @if(rule.Type=="pattern"){
         @:[RegularExpression(@@"@(@FormatPattern(rule.Pattern))", ErrorMessage = "@(@rule.Message)")]
         }
-        @if(rule.Type=="length"){
+        @if(rule.Type=="length"&&column.NetType.StartsWith("string")){
         @:[StringLength(@(@rule.Max),MinimumLength = @(@rule.Min), ErrorMessage = "@(@column.ColumnComment)只能是@(@rule.Min)至@(@rule.Max)字符")]
+        }
+        @if(rule.Type=="length"&&column.NetType.StartsWith("DateTime")){
+        @:[Range(typeof(DateTime), "@(@rule.Min)", "@(@rule.Max)", ErrorMessage = "@(@column.ColumnComment)只能是@(@rule.Min)到@(@rule.Max)")]
+        }
+        @if(rule.Type=="length"&&(column.NetType.StartsWith("int")||column.NetType.StartsWith("long")||column.NetType.StartsWith("decimal")||column.NetType.StartsWith("float")||column.NetType.StartsWith("double"))){
+        @:[Range(@(@rule.Min), @(@rule.Max), ErrorMessage = "@(@column.ColumnComment)只能是@(@rule.Min)至@(@rule.Max)")]
         }
         }
         }
@@ -151,8 +157,14 @@ if (@column.WhetherAddUpdate == "Y"){
         @if(rule.Type=="pattern"){
         @:[RegularExpression(@@"@(@FormatPattern(rule.Pattern))", ErrorMessage = "@(@rule.Message)")]
         }
-        @if(rule.Type=="length"){
+        @if(rule.Type=="length"&&column.NetType.StartsWith("string")){
         @:[StringLength(@(@rule.Max),MinimumLength = @(@rule.Min), ErrorMessage = "@(@column.ColumnComment)只能是@(@rule.Min)至@(@rule.Max)字符")]
+        }
+        @if(rule.Type=="length"&&column.NetType.StartsWith("DateTime")){
+        @:[Range(typeof(DateTime), "@(@rule.Min)", "@(@rule.Max)", ErrorMessage = "@(@column.ColumnComment)只能是@(@rule.Min)到@(@rule.Max)")]
+        }
+        @if(rule.Type=="length"&&(column.NetType.StartsWith("int")||column.NetType.StartsWith("long")||column.NetType.StartsWith("decimal")||column.NetType.StartsWith("float")||column.NetType.StartsWith("double"))){
+        @:[Range(@(@rule.Min), @(@rule.Max), ErrorMessage = "@(@column.ColumnComment)只能是@(@rule.Min)至@(@rule.Max)")]
         }
         }
         }
