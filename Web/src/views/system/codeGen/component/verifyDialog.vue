@@ -13,8 +13,8 @@
 			<el-table :data="state.tableData" style="width: 100%" v-loading="state.loading" border>
 				<el-table-column prop="type" label="类型" width="120" show-overflow-tooltip />
 				<el-table-column prop="message" label="提示信息" minWidth="180" show-overflow-tooltip />
-				<el-table-column prop="max" label="最大值" minWidth="100" show-overflow-tooltip />
 				<el-table-column prop="min" label="最小值" minWidth="100" show-overflow-tooltip />
+				<el-table-column prop="max" label="最大值" minWidth="100" show-overflow-tooltip />
 				<el-table-column prop="pattern" label="正则式" minWidth="120" show-overflow-tooltip />
 				<el-table-column prop="action" label="操作" width="100" align="center" show-overflow-tooltip>
 					<template #default="scope">
@@ -45,7 +45,9 @@ const state = reactive({
 	loading: false,
 	tableData: [] as any,
 	title: '',
+	column: {} as any,
 });
+const column=ref();
 
 // 打开弹窗
 const openDialog = (row: any) => {
@@ -58,11 +60,13 @@ const openDialog = (row: any) => {
 	// state.tableData = row.rules;
 	state.id = row.id;
 	state.isShowDialog = true;
+	state.column = row;
+	// console.log('column',row);
 };
 
 // 打开验证规则弹窗
 const openRuleDialog = () => {
-	ruleDialogRef.value.openDialog(state.id);
+	ruleDialogRef.value.openDialog(state.column);
 };
 
 // 关闭弹窗

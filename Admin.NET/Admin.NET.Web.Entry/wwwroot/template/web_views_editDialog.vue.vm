@@ -26,7 +26,7 @@
 				<el-row :gutter="35">
 					@foreach (var column in Model.TableField){
 					if(@column.ColumnKey == "True"){
-					@:<el-form-item style="display: none !important;">
+					@:<el-form-item  style="display: none !important;">
 						<el-input v-model="state.ruleForm.@(@column.LowerPropertyName)" />
 					</el-form-item>
 					}else{
@@ -253,7 +253,7 @@ const rules = ref<FormRules>({
 					@:{required: true, message: '@(@triggerTip)@(@column.ColumnComment)!', trigger: '@(@trigger)',},
 				}else if(rule.Type=="array"){
 					@:{ type: 'array', required: true, message: '请选择至少一种@(@column.ColumnComment)', trigger: 'change', },
-				}else if(rule.Type=="length"){
+				}else if(rule.Type=="length"&&(column.EffectType=="Input"||column.EffectType == "InputTextArea")){
 					@:{ min: @(@rule.Min), max: @(@rule.Max), message: '长度应该是@(@rule.Min)到@(@rule.Max)', trigger: '@(@trigger)' },
 				}else if(rule.Type=="pattern"){
 					@:{ pattern: @(@rule.Pattern), message: '@(@column.ColumnComment)', trigger: '@(@trigger)' },

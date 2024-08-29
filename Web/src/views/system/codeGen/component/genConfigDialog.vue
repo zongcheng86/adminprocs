@@ -289,7 +289,7 @@ const cancel = () => {
 const submit = async () => {
 	state.loading = true;
 	var lst = state.tableData;
-	console.log(lst);
+	// console.log(lst);
 	let ignoreFields = ['remoteVerify', 'anyRule', 'columnKey'];
 	lst.forEach((item: any) => {
 		// 必填那一项转换
