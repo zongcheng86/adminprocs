@@ -172,6 +172,11 @@ public class AddCodeGenInput : PageCodeGenInput
     /// 是否使用 Api Service
     /// </summary>
     public override bool IsApiService { get; set; }
+
+    /// <summary>
+    /// 模板Id集合
+    /// </summary>
+    public List<long> CodeGenTemplateIds { get; set; }
 }
 
 public class DeleteCodeGenInput

@@ -249,4 +249,12 @@ export interface UpdateCodeGenInput {
      * @memberof UpdateCodeGenInput
      */
     id: number;
+    
+    /**
+     * 模板关系
+     *
+     * @type {any[]}
+     * @memberof UpdateCodeGenInput
+     */
+    codeGenTemplateRelations:any[];
 }
