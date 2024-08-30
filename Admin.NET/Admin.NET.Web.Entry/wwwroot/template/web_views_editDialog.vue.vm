@@ -160,6 +160,9 @@
 :deep(.el-input-number) {
 	width: 100%;
 }
+:deep(.el-slider .el-input-number){
+	width: auto;
+}
 </style>
 
 <script lang="ts" setup>
