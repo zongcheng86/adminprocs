@@ -109,6 +109,7 @@ public class SysServerService : IDynamicApiController, ITransient
         var giteeAuthenticationOptionsAssembly = typeof(AspNet.Security.OAuth.Gitee.GiteeAuthenticationOptions).Assembly.GetName();
         var hashidsAssembly = typeof(HashidsNet.Hashids).Assembly.GetName();
         var sftpClientAssembly = typeof(Renci.SshNet.SftpClient).Assembly.GetName();
+        var hardwareInfoAssembly = typeof(Hardware.Info.HardwareInfo).Assembly.GetName();
 
         return new[]
         {
@@ -140,6 +141,7 @@ public class SysServerService : IDynamicApiController, ITransient
             new { giteeAuthenticationOptionsAssembly.Name, giteeAuthenticationOptionsAssembly.Version },
             new { hashidsAssembly.Name, hashidsAssembly.Version },
             new { sftpClientAssembly.Name, sftpClientAssembly.Version },
+            new { hardwareInfoAssembly.Name, hardwareInfoAssembly.Version },
         };
     }
 }

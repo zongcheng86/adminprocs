@@ -88,7 +88,7 @@
 						<el-input v-model="scope.row.orderNo" autocomplete="off" type="number" />
 					</template>
 				</el-table-column>
-				<el-table-column prop="orderNo" label="校验规则" width="120"  show-overflow-tooltip>
+				<el-table-column prop="orderNo" label="校验规则" width="120" show-overflow-tooltip>
 					<template #default="scope">
 						<el-button type="primary" plain v-if="scope.row.columnKey === 'False' && !scope.row.whetherCommon" @click="openVerifyDialog(scope.row)">校验规则{{ scope.row.ruleCount }}</el-button>
 						<span v-else></span>

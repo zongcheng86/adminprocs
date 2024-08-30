@@ -13,6 +13,7 @@ namespace Admin.NET.Core.Service;
 public class SysCodeGenTemplateService : IDynamicApiController, ITransient
 {
     private readonly SqlSugarRepository<SysCodeGenTemplate> _codeGenTemplateRep;
+
     public SysCodeGenTemplateService(SqlSugarRepository<SysCodeGenTemplate> codeGenTemplateRep)
     {
         _codeGenTemplateRep = codeGenTemplateRep;

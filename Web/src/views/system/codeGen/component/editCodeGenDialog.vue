@@ -3,8 +3,7 @@
 		<el-dialog v-model="state.isShowDialog" draggable :close-on-click-modal="false" width="700px">
 			<template #header>
 				<div style="color: #fff">
-					<el-icon size="16" style="margin-right: 3px; display: inline; vertical-align: middle"> <ele-Edit />
-					</el-icon>
+					<el-icon size="16" style="margin-right: 3px; display: inline; vertical-align: middle"> <ele-Edit /> </el-icon>
 					<span> {{ props.title }} </span>
 				</div>
 			</template>
@@ -18,18 +17,14 @@
 						<el-row :gutter="10">
 							<el-col :xs="24" :sm="12" :md="12" :lg="12" :xl="12" class="mb20">
 								<el-form-item label="库定位器" prop="configId">
-									<el-select v-model="state.ruleForm.configId" placeholder="库名" filterable
-										@change="dbChanged()" class="w100">
-										<el-option v-for="item in state.dbData" :key="item.configId"
-											:label="item.configId" :value="item.configId" />
+									<el-select v-model="state.ruleForm.configId" placeholder="库名" filterable @change="dbChanged()" class="w100">
+										<el-option v-for="item in state.dbData" :key="item.configId" :label="item.configId" :value="item.configId" />
 									</el-select>
 								</el-form-item>
 							</el-col>
 							<el-col :xs="24" :sm="12" :md="12" :lg="12" :xl="12" class="mb20">
-								<el-form-item label="库类型" prop="dbType"
-									:rules="[{ required: true, message: '描述不能为空', trigger: 'blur' }]">
-									<el-select v-model="state.ruleForm.dbType" placeholder="数据库类型" filterable clearable
-										disabled class="w100">
+								<el-form-item label="库类型" prop="dbType" :rules="[{ required: true, message: '描述不能为空', trigger: 'blur' }]">
+									<el-select v-model="state.ruleForm.dbType" placeholder="数据库类型" filterable clearable disabled class="w100">
 										<el-option label="MySql" :value="'0'" />
 										<el-option label="SqlServer" :value="'1'" />
 										<el-option label="Sqlite" :value="'2'" />
@@ -60,28 +55,21 @@
 							</el-col>
 							<el-col :xs="24" :sm="24" :md="24" :lg="24" :xl="24" class="mb20">
 								<el-form-item label="库地址" prop="connectionString">
-									<el-input v-model="state.ruleForm.connectionString" disabled clearable
-										type="textarea" />
+									<el-input v-model="state.ruleForm.connectionString" disabled clearable type="textarea" />
 								</el-form-item>
 							</el-col>
 							<el-col :xs="24" :sm="12" :md="12" :lg="12" :xl="12" class="mb20">
-								<el-form-item label="生成表" prop="tableName"
-									:rules="[{ required: true, message: '生成表不能为空', trigger: 'blur' }]">
+								<el-form-item label="生成表" prop="tableName" :rules="[{ required: true, message: '生成表不能为空', trigger: 'blur' }]">
 									<template v-slot:label>
 										<div>
 											生成表
-											<el-tooltip raw-content
-												content="如果是在前端生成的实体/表（在生成表选择项里面找不到），请重启后台服务后再进行代码生成。" placement="top">
-												<el-icon size="16"
-													style="margin-right: 3px; display: inline; vertical-align: middle"><ele-QuestionFilled /></el-icon>
+											<el-tooltip raw-content content="如果是在前端生成的实体/表（在生成表选择项里面找不到），请重启后台服务后再进行代码生成。" placement="top">
+												<el-icon size="16" style="margin-right: 3px; display: inline; vertical-align: middle"><ele-QuestionFilled /></el-icon>
 											</el-tooltip>
 										</div>
 									</template>
-									<el-select v-model="state.ruleForm.tableName" @change="tableChanged"
-										value-key="value" filterable clearable class="w100">
-										<el-option v-for="item in state.tableData" :key="item.entityName"
-											:label="item.entityName + ' ( ' + item.tableName + ' ) [' + item.tableComment + ']'"
-											:value="item" />
+									<el-select v-model="state.ruleForm.tableName" @change="tableChanged" value-key="value" filterable clearable class="w100">
+										<el-option v-for="item in state.tableData" :key="item.entityName" :label="item.entityName + ' ( ' + item.tableName + ' ) [' + item.tableComment + ']'" :value="item" />
 									</el-select>
 								</el-form-item>
 							</el-col>
@@ -100,16 +88,21 @@
 							</el-col>
 							<el-col :xs="24" :sm="12" :md="12" :lg="12" :xl="12" class="mb20">
 								<el-form-item label="菜单图标" prop="menuIcon">
-									<IconSelector v-model="state.ruleForm.menuIcon" :size="getGlobalComponentSize"
-										placeholder="菜单图标" type="all" />
+									<IconSelector v-model="state.ruleForm.menuIcon" :size="getGlobalComponentSize" placeholder="菜单图标" type="all" />
 								</el-form-item>
 							</el-col>
 							<el-col :xs="24" :sm="12" :md="12" :lg="12" :xl="12" class="mb20">
 								<el-form-item label="父级菜单" prop="menuPid">
-									<el-cascader :options="state.menuData"
+									<el-cascader
+										:options="state.menuData"
 										:props="{ checkStrictly: true, emitPath: false, value: 'id', label: 'title' }"
-										placeholder="请选择上级菜单" :disabled="!state.ruleForm.generateMenu" clearable
-										class="w100" v-model="state.ruleForm.menuPid" @change="menuChange">
+										placeholder="请选择上级菜单"
+										:disabled="!state.ruleForm.generateMenu"
+										clearable
+										class="w100"
+										v-model="state.ruleForm.menuPid"
+										@change="menuChange"
+									>
 										<template #default="{ node, data }">
 											<span>{{ data.title }}</span>
 											<span v-if="!node.isLeaf"> ({{ data.children.length }}) </span>
@@ -118,13 +111,10 @@
 								</el-form-item>
 							</el-col>
 							<el-col :xs="24" :sm="12" :md="12" :lg="12" :xl="12" class="mb20">
-								<el-form-item label="命名空间" prop="nameSpace"
-									:rules="[{ required: true, message: '请选择命名空间', trigger: 'blur' }]">
+								<el-form-item label="命名空间" prop="nameSpace" :rules="[{ required: true, message: '请选择命名空间', trigger: 'blur' }]">
 									<!-- <el-input v-model="state.ruleForm.nameSpace" clearable placeholder="请输入" /> -->
-									<el-select v-model="state.ruleForm.nameSpace" filterable clearable class="w100"
-										placeholder="命名空间">
-										<el-option v-for="(item, index) in props.applicationNamespaces" :key="index"
-											:label="item" :value="item" />
+									<el-select v-model="state.ruleForm.nameSpace" filterable clearable class="w100" placeholder="命名空间">
+										<el-option v-for="(item, index) in props.applicationNamespaces" :key="index" :label="item" :value="item" />
 									</el-select>
 								</el-form-item>
 							</el-col>
@@ -141,8 +131,7 @@
 							<el-col :xs="24" :sm="12" :md="12" :lg="12" :xl="12" class="mb20">
 								<el-form-item label="生成方式" prop="generateType">
 									<el-select v-model="state.ruleForm.generateType" filterable class="w100">
-										<el-option v-for="item in state.codeGenTypeList" :key="item.value"
-											:label="item.value" :value="item.code" />
+										<el-option v-for="item in state.codeGenTypeList" :key="item.value" :label="item.value" :value="item.code" />
 									</el-select>
 								</el-form-item>
 							</el-col>
@@ -151,11 +140,8 @@
 									<template v-slot:label>
 										<div>
 											接口模式
-											<el-tooltip raw-content
-												content="API Service 模式是自动生成前端接口请求文件，推荐此模式。不使用则是指自定义前端接口请求。"
-												placement="top">
-												<el-icon size="16"
-													style="margin-right: 3px; display: inline; vertical-align: middle"><ele-QuestionFilled /></el-icon>
+											<el-tooltip raw-content content="API Service 模式是自动生成前端接口请求文件，推荐此模式。不使用则是指自定义前端接口请求。" placement="top">
+												<el-icon size="16" style="margin-right: 3px; display: inline; vertical-align: middle"><ele-QuestionFilled /></el-icon>
 											</el-tooltip>
 										</div>
 									</template>
@@ -167,19 +153,15 @@
 							</el-col>
 							<el-col :xs="24" :sm="12" :md="12" :lg="12" :xl="12" class="mb20">
 								<el-form-item label="支持打印" prop="printType">
-									<el-select v-model="state.ruleForm.printType" filterable class="w100"
-										@change="printTypeChanged">
-										<el-option v-for="item in state.printTypeList" :key="item.value"
-											:label="item.value" :value="item.code" />
+									<el-select v-model="state.ruleForm.printType" filterable class="w100" @change="printTypeChanged">
+										<el-option v-for="item in state.printTypeList" :key="item.value" :label="item.value" :value="item.code" />
 									</el-select>
 								</el-form-item>
 							</el-col>
-							<el-col :xs="24" :sm="12" :md="12" :lg="12" :xl="12" class="mb20"
-								v-if="state.ruleForm.printType == 'custom'">
+							<el-col :xs="24" :sm="12" :md="12" :lg="12" :xl="12" class="mb20" v-if="state.ruleForm.printType == 'custom'">
 								<el-form-item label="打印模版" prop="printName">
 									<el-select v-model="state.ruleForm.printName" filterable class="w100">
-										<el-option v-for="item in state.printList" :key="item.id" :label="item.name"
-											:value="item.name" />
+										<el-option v-for="item in state.printList" :key="item.id" :label="item.name" :value="item.name" />
 									</el-select>
 								</el-form-item>
 							</el-col>
@@ -187,8 +169,7 @@
 					</el-form>
 				</el-tab-pane>
 				<el-tab-pane label="选择模板" name="template">
-					<el-table ref="templateTableRef" :data="templateTableData" @selection-change="handleSelectionChange"
-						style="width: 100%">
+					<el-table ref="templateTableRef" :data="templateTableData" @selection-change="handleSelectionChange" style="width: 100%">
 						<el-table-column type="selection" width="55" />
 						<el-table-column property="name" label="模板文件名" width="200" />
 						<el-table-column property="describe" label="描述" show-overflow-tooltip />
@@ -208,14 +189,14 @@
 <script lang="ts" setup name="sysEditCodeGen">
 import { computed, onMounted, reactive, ref, nextTick } from 'vue';
 import IconSelector from '/@/components/iconSelector/index.vue';
-import { ElMessage } from "element-plus";
+import { ElMessage } from 'element-plus';
 import other from '/@/utils/other';
 
 import { getAPI } from '/@/utils/axios-utils';
 import { SysCodeGenApi, SysDictDataApi, SysMenuApi, SysPrintApi } from '/@/api-services/api';
 import { UpdateCodeGenInput, AddCodeGenInput, SysMenu, SysPrint } from '/@/api-services/models';
 
-import { listSysCodeGenTemplate } from "/@/api/system/sysCodeGenTemplate";
+import { listSysCodeGenTemplate } from '/@/api/system/sysCodeGenTemplate';
 
 const props = defineProps({
 	title: String,
@@ -236,7 +217,7 @@ const state = reactive({
 
 const activeTab = ref('codeGen');
 const templateTableRef = ref();
-const multipleSelection = ref([] as any)
+const multipleSelection = ref([] as any);
 const templateTableData = ref([] as any);
 
 onMounted(async () => {
@@ -289,14 +270,13 @@ const getSysCodeGenTemplateList = async () => {
 
 		multipleSelection.value = checkedRows;
 	});
-
 };
 
 //表格选中事件
 const handleSelectionChange = (val: any[]) => {
 	multipleSelection.value = val;
 	// console.log(val);
-}
+};
 
 // db改变
 const dbChanged = async () => {
@@ -358,11 +338,11 @@ const submit = () => {
 	if (multipleSelection.value.length == 0) {
 		ElMessage({
 			message: `请选择模板`,
-			type: "error",
+			type: 'error',
 		});
 		activeTab.value = 'template';
 		return;
-	};
+	}
 	let codeGenTemplateIds: any[] = [];
 	multipleSelection.value.forEach((item: any) => {
 		codeGenTemplateIds.push(item.id);

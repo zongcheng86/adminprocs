@@ -243,18 +243,18 @@ export interface UpdateCodeGenInput {
     isApiService?: boolean;
 
     /**
+     * 模板Id集合
+     *
+     * @type {Array<number>}
+     * @memberof UpdateCodeGenInput
+     */
+    codeGenTemplateIds?: Array<number> | null;
+
+    /**
      * 代码生成器Id
      *
      * @type {number}
      * @memberof UpdateCodeGenInput
      */
     id: number;
-    
-    /**
-     * 模板关系
-     *
-     * @type {any[]}
-     * @memberof UpdateCodeGenInput
-     */
-    codeGenTemplateRelations:any[];
 }

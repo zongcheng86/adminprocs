@@ -52,7 +52,7 @@
 			</vxe-grid>
 		</el-card>
 
-		<EditPos ref="editPosRef" :title="state.title" @handleSearch="handleQuery" />
+		<EditPos ref="editPosRef" :title="state.title" @handleQuery="handleQuery" />
 	</div>
 </template>
 

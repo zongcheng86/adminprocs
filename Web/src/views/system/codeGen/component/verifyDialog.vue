@@ -47,7 +47,7 @@ const state = reactive({
 	title: '',
 	column: {} as any,
 });
-const column=ref();
+const column = ref();
 
 // 打开弹窗
 const openDialog = (row: any) => {

@@ -241,4 +241,12 @@ export interface AddCodeGenInput {
      * @memberof AddCodeGenInput
      */
     isApiService?: boolean;
+
+    /**
+     * 模板Id集合
+     *
+     * @type {Array<number>}
+     * @memberof AddCodeGenInput
+     */
+    codeGenTemplateIds?: Array<number> | null;
 }

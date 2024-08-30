@@ -84,7 +84,6 @@ public class SysCodeGenService : IDynamicApiController, ITransient
     /// <returns></returns>
     private List<SysCodeGenTemplateRelation> GetCodeGenTemplateRelation(long codeGenId, List<long> templateIds)
     {
-
         List<SysCodeGenTemplateRelation> list = new List<SysCodeGenTemplateRelation>();
         foreach (var item in templateIds)
         {
@@ -95,8 +94,6 @@ public class SysCodeGenService : IDynamicApiController, ITransient
         }
         return list;
     }
-
-
 
     /// <summary>
     /// 更新代码生成 🔖
@@ -138,7 +135,7 @@ public class SysCodeGenService : IDynamicApiController, ITransient
         inputs.ForEach(u =>
         {
             //_db.Deleteable<SysCodeGen>().In(u.Id).ExecuteCommand();
-            _db.DeleteNav<SysCodeGen>(t=>t.Id==u.Id)
+            _db.DeleteNav<SysCodeGen>(t => t.Id == u.Id)
                .Include(t => t.CodeGenTemplateRelations)
                .ExecuteCommand();
 

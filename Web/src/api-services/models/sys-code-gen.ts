@@ -12,6 +12,7 @@
  * Do not edit the class manually.
  */
 
+import { SysCodeGenTemplateRelation } from './sys-code-gen-template-relation';
  /**
  * 代码生成表
  *
@@ -219,4 +220,12 @@ export interface SysCodeGen {
      * @memberof SysCodeGen
      */
     isApiService?: boolean;
+
+    /**
+     * 模板关系
+     *
+     * @type {Array<SysCodeGenTemplateRelation>}
+     * @memberof SysCodeGen
+     */
+    codeGenTemplateRelations?: Array<SysCodeGenTemplateRelation> | null;
 }
