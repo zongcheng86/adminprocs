@@ -272,7 +272,7 @@ const getSysCodeGenTemplateList = async () => {
 			// console.log('state.ruleForm.codeGenTemplateRelations', state.ruleForm.codeGenTemplateRelations);
 			//修改
 			data.forEach((element: any) => {
-				if (element.isDefault && state.ruleForm.codeGenTemplateRelations.some((ele: any) => ele.templateId == element.id)) {
+				if (state.ruleForm.codeGenTemplateRelations.some((ele: any) => ele.templateId == element.id)) {
 					checkedRows.push(element);
 					templateTableRef.value.toggleRowSelection(element, true);
 				}

@@ -161,7 +161,7 @@
 					<ModifyRecord :data="row" />
 				</template>
 				<template #row_buttons="{ row }">
-					@if(@Model.PrintType == "custom") {
+					@if(@Model.PrintType != "off") {
 					<el-tooltip content="打印" placement="top">
 						<el-button icon="ele-Printer" size="small" text type="primary" @@click="handlePrint(row)" v-auth="'@(@Model.LowerClassName)/print'" />
 					</el-tooltip>
@@ -175,8 +175,9 @@
 				</template>
 			</vxe-grid>
 		</el-card>
-
-		<PrintDialog ref="printDialogRef" :title="state.title" @@reloadTable="handleQuery" />
+		@if(@Model.PrintType != "off"){
+		@:<PrintDialog ref="printDialogRef" :title="state.title" @@reloadTable="handleQuery" />
+		}
 		<EditDialog ref="editDialogRef" :title="state.title" @@reloadTable="handleQuery" />
 	</div>
 </template>
@@ -210,7 +211,9 @@ import { Local } from '/@@/utils/storage';
 @:import { SysPrint } from '/@@/api-services/models';
 }
 // 子窗口
-import PrintDialog from '/@@/views/system/print/component/hiprint/preview.vue';
+@if(@Model.PrintType != "off") {
+@:import PrintDialog from '/@@/views/system/print/component/hiprint/preview.vue';
+}
 import EditDialog from '/@@/views/@(@Model.PagePath)/@(@Model.LowerClassName)/component/editDialog.vue';
 import ModifyRecord from '/@@/components/table/modifyRecord.vue';
 
@@ -235,7 +238,9 @@ foreach (var column in Model.QueryWhetherList){
 
 // 子窗口对象
 const xGrid = ref<VxeGridInstance>();
-const printDialogRef = ref<InstanceType<typeof PrintDialog>>();
+@if(@Model.PrintType != "off") {
+@:const printDialogRef = ref<InstanceType<typeof PrintDialog>>();
+}
 const editDialogRef = ref<InstanceType<typeof EditDialog>>();
 
 // 变量
@@ -359,7 +364,7 @@ const handleAdd = () => {
 	@foreach (var column in Model.TableField){
 		if(@column.WhetherAddUpdate == "Y"&&@column.DefaultValue!=null){
 			if(@column.NetType.StartsWith("int")||@column.NetType.StartsWith("decimal")){
-		@:@column.LowerPropertyName:@(@column.DefaultValue),
+		@:@column.LowerPropertyName:@(string.IsNullOrEmpty(@column.DefaultValue)?0:@column.DefaultValue),
 			}
 			if(@column.NetType.StartsWith("string")){
 		@:@column.LowerPropertyName:'@(@column.DefaultValue)',
@@ -376,10 +381,11 @@ const handleEdit = (row: any) => {
 	editDialogRef.value?.openDialog(row);
 };
 
-// 打开打印页面
-const handlePrint = async (row: any) => {
-	state.title = '打印@(@Model.BusName)';
-	@if(@Model.PrintType == "custom"){
+@if(@Model.PrintType != "off") {
+@:// 打开打印页面
+@:const handlePrint = async (row: any) => {
+	@:state.title = '打印@(@Model.BusName)';
+	@if(@Model.PrintType != "off"){
 	if (@Model.IsApiService) {
 	@:var res = await getAPI(SysPrintApi).apiSysPrintPrintNameGet('@Model.PrintName');
 	} else {
@@ -396,7 +402,8 @@ const handlePrint = async (row: any) => {
 	@if(@Model.PrintType == "auto"){
 	@:printDialogRef.value.showDialog(row);
 	}
-};
+@:};
+}
 
 // 删除
 const handleDelete = (row: any) => {
