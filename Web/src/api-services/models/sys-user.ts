@@ -413,4 +413,12 @@ export interface SysUser {
      * @memberof SysUser
      */
     signature?: string | null;
+
+    /**
+     * 最新密码修改时间
+     *
+     * @type {Date}
+     * @memberof SysUser
+     */
+    lastChangePasswordTime?: Date | null;
 }

@@ -314,6 +314,12 @@ public partial class SysUser : EntityTenant
     public string? Signature { get; set; }
 
     /// <summary>
+    /// 最新密码修改时间
+    /// </summary>
+    [SugarColumn(ColumnDescription = "最新密码修改时间")]
+    public DateTime? LastChangePasswordTime { get; set; }
+
+    /// <summary>
     /// 验证超级管理员类型，若账号类型为超级管理员则报错
     /// </summary>
     /// <param name="errorMsg">自定义错误消息</param>
