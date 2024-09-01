@@ -109,7 +109,7 @@ public class SysPosService : IDynamicApiController, ITransient
     [DisplayName("删除职位")]
     public async Task DeletePos(DeletePosInput input)
     {
-        var sysPos = await _sysPosRep.GetFirstAsync(u => u.Id == input.Id) ?? throw Oops.Oh(ErrorCodeEnum.D6003);
+        var sysPos = await _sysPosRep.GetByIdAsync(input.Id) ?? throw Oops.Oh(ErrorCodeEnum.D6003);
         if (!_userManager.SuperAdmin && sysPos.CreateUserId != _userManager.UserId)
             throw Oops.Oh(ErrorCodeEnum.D6002);
 
@@ -124,6 +124,6 @@ public class SysPosService : IDynamicApiController, ITransient
         if (hasExtPosEmp)
             throw Oops.Oh(ErrorCodeEnum.D6001);
 
-        await _sysPosRep.DeleteAsync(u => u.Id == input.Id);
+        await _sysPosRep.DeleteByIdAsync(input.Id);
     }
 }

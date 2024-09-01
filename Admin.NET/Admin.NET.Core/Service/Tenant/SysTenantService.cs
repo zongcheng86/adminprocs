@@ -154,7 +154,7 @@ public class SysTenantService : IDynamicApiController, ITransient
     [DisplayName("设置租户状态")]
     public async Task<int> SetStatus(TenantInput input)
     {
-        var tenant = await _sysTenantRep.GetFirstAsync(u => u.Id == input.Id);
+        var tenant = await _sysTenantRep.GetByIdAsync(input.Id);
         if (tenant == null || tenant.ConfigId == SqlSugarConst.MainConfigId)
             throw Oops.Oh(ErrorCodeEnum.Z1001);
 
@@ -271,7 +271,7 @@ public class SysTenantService : IDynamicApiController, ITransient
         if (isOpenAccessTenant)
             throw Oops.Oh(ErrorCodeEnum.D1031);
 
-        await _sysTenantRep.DeleteAsync(u => u.Id == input.Id);
+        await _sysTenantRep.DeleteByIdAsync(input.Id);
 
         await CacheTenant(input.Id);
 
@@ -431,7 +431,7 @@ public class SysTenantService : IDynamicApiController, ITransient
     [DisplayName("创建租户数据库")]
     public async Task InitTenantDb(TenantInput input)
     {
-        var tenant = await _sysTenantRep.GetSingleAsync(u => u.Id == input.Id);
+        var tenant = await _sysTenantRep.GetByIdAsync(input.Id);
         if (tenant == null) return;
 
         if (tenant.DbType == SqlSugar.DbType.Oracle)
@@ -465,7 +465,7 @@ public class SysTenantService : IDynamicApiController, ITransient
     [DisplayName("创建租户数据")]
     public async Task InitTenantData(TenantInput input)
     {
-        var tenant = await _sysTenantRep.GetSingleAsync(u => u.Id == input.Id);
+        var tenant = await _sysTenantRep.GetByIdAsync(input.Id);
         if (tenant == null) return;
 
         if (string.IsNullOrWhiteSpace(tenant.Connection) || tenant.Connection.Length < 10)

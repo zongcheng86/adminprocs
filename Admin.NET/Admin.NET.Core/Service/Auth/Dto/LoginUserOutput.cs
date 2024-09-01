@@ -100,4 +100,9 @@ public class LoginUserOutput
     /// 水印文字
     /// </summary>
     public string WatermarkText { get; set; }
+
+    /// <summary>
+    /// 最新密码修改时间
+    /// </summary>
+    public DateTime? LastChangePasswordTime;
 }

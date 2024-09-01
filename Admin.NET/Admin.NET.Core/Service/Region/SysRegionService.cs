@@ -69,7 +69,7 @@ public class SysRegionService : IDynamicApiController, ITransient
 
         if (input.Pid != 0)
         {
-            var pRegion = await _sysRegionRep.GetFirstAsync(u => u.Id == input.Pid);
+            var pRegion = await _sysRegionRep.GetByIdAsync(input.Pid);
             pRegion ??= await _sysRegionRep.GetFirstAsync(u => u.Code == input.Pid.ToString());
             if (pRegion == null)
                 throw Oops.Oh(ErrorCodeEnum.D2000);
@@ -98,13 +98,13 @@ public class SysRegionService : IDynamicApiController, ITransient
         if (input.Code.Length != 12 && input.Code.Length != 9 && input.Code.Length != 6)
             throw Oops.Oh(ErrorCodeEnum.R2003);
 
-        var sysRegion = await _sysRegionRep.GetFirstAsync(u => u.Id == input.Id);
+        var sysRegion = await _sysRegionRep.GetByIdAsync(input.Id);
         if (sysRegion == null)
             throw Oops.Oh(ErrorCodeEnum.D1002);
 
         if (sysRegion.Pid != input.Pid && input.Pid != 0)
         {
-            var pRegion = await _sysRegionRep.GetFirstAsync(u => u.Id == input.Pid);
+            var pRegion = await _sysRegionRep.GetByIdAsync(input.Pid);
             pRegion ??= await _sysRegionRep.GetFirstAsync(u => u.Code == input.Pid.ToString());
             if (pRegion == null)
                 throw Oops.Oh(ErrorCodeEnum.D2000);

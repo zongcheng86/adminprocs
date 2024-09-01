@@ -124,7 +124,7 @@ public class SysRoleService : IDynamicApiController, ITransient
     public async Task DeleteRole(DeleteRoleInput input)
     {
         // 禁止删除系统管理员角色
-        var sysRole = await _sysRoleRep.GetFirstAsync(u => u.Id == input.Id) ?? throw Oops.Oh(ErrorCodeEnum.D1002);
+        var sysRole = await _sysRoleRep.GetByIdAsync(input.Id) ?? throw Oops.Oh(ErrorCodeEnum.D1002);
         if (sysRole.Code == CommonConst.SysAdminRole)
             throw Oops.Oh(ErrorCodeEnum.D1019);
 
@@ -189,7 +189,7 @@ public class SysRoleService : IDynamicApiController, ITransient
             SqlSugarFilter.DeleteUserOrgCache(userId, _sysRoleRep.Context.CurrentConnectionConfig.ConfigId.ToString());
         }
 
-        var role = await _sysRoleRep.GetFirstAsync(u => u.Id == input.Id);
+        var role = await _sysRoleRep.GetByIdAsync(input.Id);
         var dataScope = input.DataScope;
         if (!_userManager.SuperAdmin)
         {

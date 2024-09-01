@@ -85,6 +85,6 @@ public class SysPrintService : IDynamicApiController, ITransient
     [DisplayName("删除打印模板")]
     public async Task DeletePrint(DeletePrintInput input)
     {
-        await _sysPrintRep.DeleteAsync(u => u.Id == input.Id);
+        await _sysPrintRep.DeleteByIdAsync(input.Id);
     }
 }

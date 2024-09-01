@@ -231,7 +231,7 @@ public class SysFileService : IDynamicApiController, ITransient
     [DisplayName("删除文件")]
     public async Task DeleteFile(DeleteFileInput input)
     {
-        var file = await _sysFileRep.GetFirstAsync(u => u.Id == input.Id);
+        var file = await _sysFileRep.GetByIdAsync(input.Id);
         if (file != null)
         {
             await _sysFileRep.DeleteAsync(file);
@@ -281,7 +281,7 @@ public class SysFileService : IDynamicApiController, ITransient
     [DisplayName("获取文件")]
     public async Task<SysFile> GetFile([FromQuery] FileInput input)
     {
-        var file = await _sysFileRep.CopyNew().GetFirstAsync(u => u.Id == input.Id);
+        var file = await _sysFileRep.CopyNew().GetByIdAsync(input.Id);
         return file ?? throw Oops.Oh(ErrorCodeEnum.D8000);
     }
 
@@ -431,7 +431,7 @@ public class SysFileService : IDynamicApiController, ITransient
         var sysFile = await HandleUploadFile(file, "upload/avatar", _imageType);
 
         var sysUserRep = _sysFileRep.ChangeRepository<SqlSugarRepository<SysUser>>();
-        var user = sysUserRep.GetFirst(u => u.Id == _userManager.UserId);
+        var user = await sysUserRep.GetByIdAsync(_userManager.UserId);
         // 删除已有头像文件
         if (!string.IsNullOrWhiteSpace(user.Avatar))
         {
@@ -453,7 +453,7 @@ public class SysFileService : IDynamicApiController, ITransient
         var sysFile = await HandleUploadFile(file, "upload/signature", _imageType);
 
         var sysUserRep = _sysFileRep.ChangeRepository<SqlSugarRepository<SysUser>>();
-        var user = sysUserRep.GetFirst(u => u.Id == _userManager.UserId);
+        var user = await sysUserRep.GetByIdAsync(_userManager.UserId);
         // 删除已有电子签名文件
         if (!string.IsNullOrWhiteSpace(user.Signature) && user.Signature.EndsWith(".png"))
         {

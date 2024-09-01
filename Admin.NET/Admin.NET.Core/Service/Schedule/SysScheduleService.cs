@@ -46,7 +46,7 @@ public class SysScheduleService : IDynamicApiController, ITransient
     [DisplayName("获取日程详情")]
     public async Task<SysSchedule> GetDetail(long id)
     {
-        return await _sysSchedule.GetFirstAsync(u => u.Id == id);
+        return await _sysSchedule.GetByIdAsync(id);
     }
 
     /// <summary>
@@ -83,7 +83,7 @@ public class SysScheduleService : IDynamicApiController, ITransient
     [DisplayName("删除日程")]
     public async Task DeleteUserSchedule(DeleteScheduleInput input)
     {
-        await _sysSchedule.DeleteAsync(u => u.Id == input.Id);
+        await _sysSchedule.DeleteByIdAsync(input.Id);
     }
 
     /// <summary>

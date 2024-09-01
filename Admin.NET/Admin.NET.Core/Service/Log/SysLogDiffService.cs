@@ -42,6 +42,6 @@ public class SysLogDiffService : IDynamicApiController, ITransient
     [DisplayName("获取差异日志详情")]
     public async Task<SysLogDiff> GetDetail(long id)
     {
-        return await _sysLogDiffRep.GetFirstAsync(u => u.Id == id);
+        return await _sysLogDiffRep.GetByIdAsync(id);
     }
 }

@@ -49,7 +49,7 @@ public class SysLogOpService : IDynamicApiController, ITransient
     [DisplayName("获取操作日志详情")]
     public async Task<SysLogOp> GetDetail(long id)
     {
-        return await _sysLogOpRep.GetFirstAsync(u => u.Id == id);
+        return await _sysLogOpRep.GetByIdAsync(id);
     }
 
     /// <summary>

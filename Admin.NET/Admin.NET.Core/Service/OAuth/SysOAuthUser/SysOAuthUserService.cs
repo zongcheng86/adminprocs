@@ -70,6 +70,6 @@ public class SysOAuthUserService : IDynamicApiController, ITransient
     [DisplayName("删除OAuth账号")]
     public async Task DeleteWechatUser(DeleteOAuthUserInput input)
     {
-        await _sysOAuthUserRep.DeleteAsync(u => u.Id == input.Id);
+        await _sysOAuthUserRep.DeleteByIdAsync(input.Id);
     }
 }

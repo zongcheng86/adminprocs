@@ -51,7 +51,7 @@ public class SysLogExService : IDynamicApiController, ITransient
     [DisplayName("获取异常日志详情")]
     public async Task<SysLogEx> GetDetail(long id)
     {
-        return await _sysLogExRep.GetFirstAsync(u => u.Id == id);
+        return await _sysLogExRep.GetByIdAsync(id);
     }
 
     /// <summary>

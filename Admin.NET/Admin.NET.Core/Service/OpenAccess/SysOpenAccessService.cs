@@ -112,11 +112,11 @@ public class SysOpenAccessService : IDynamicApiController, ITransient
     [DisplayName("删除开放接口身份")]
     public async Task DeleteOpenAccess(DeleteOpenAccessInput input)
     {
-        var openAccess = await _sysOpenAccessRep.GetFirstAsync(u => u.Id == input.Id);
+        var openAccess = await _sysOpenAccessRep.GetByIdAsync(input.Id);
         if (openAccess != null)
             _sysCacheService.Remove(CacheConst.KeyOpenAccess + openAccess.AccessKey);
 
-        await _sysOpenAccessRep.DeleteAsync(u => u.Id == input.Id);
+        await _sysOpenAccessRep.DeleteByIdAsync(input.Id);
     }
 
     /// <summary>

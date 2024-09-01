@@ -90,7 +90,7 @@ public class SysPluginService : IDynamicApiController, ITransient
         // 移除动态程序集/接口
         RemoveAssembly(plugin.AssemblyName);
 
-        await _sysPluginRep.DeleteAsync(u => u.Id == input.Id);
+        await _sysPluginRep.DeleteByIdAsync(input.Id);
     }
 
     /// <summary>

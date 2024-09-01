@@ -123,7 +123,7 @@ public class SysJobService : IDynamicApiController, ITransient
         if (isExist)
             throw Oops.Oh(ErrorCodeEnum.D1006);
 
-        var sysJobDetail = await _sysJobDetailRep.GetFirstAsync(u => u.Id == input.Id);
+        var sysJobDetail = await _sysJobDetailRep.GetByIdAsync(input.Id);
         if (sysJobDetail.JobId != input.JobId)
             throw Oops.Oh(ErrorCodeEnum.D1704);
 
