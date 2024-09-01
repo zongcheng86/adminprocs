@@ -140,7 +140,7 @@ onMounted(async () => {
 	// 强制下线
 	signalR.off('ForceOffline');
 	signalR.on('ForceOffline', async (data: any) => {
-		console.log('强制下线', data);
+		// console.log('强制下线', data);
 		await signalR.stop();
 
 		await getAPI(SysAuthApi).apiSysAuthLogoutPost();
@@ -191,6 +191,20 @@ const resetQuery = () => {
 	handleQuery();
 };
 
+// 表格事件
+const gridEvents: VxeGridListeners<SysOnlineUser> = {
+	// 只对 pager-config 配置时有效，分页发生改变时会触发该事件
+	async pageChange({ pageSize }) {
+		state.localPageParam.pageSize = pageSize;
+		Local.set(localPageParamKey, state.localPageParam);
+	},
+	// 当排序条件发生变化时会触发该事件
+	async sortChange({ field, order }) {
+		state.localPageParam.defaultSort = { field: field, order: order!, descStr: 'desc' };
+		Local.set(localPageParamKey, state.localPageParam);
+	},
+};
+
 // 发送消息
 const openSendMessage = (row: any) => {
 	sendMessageRef.value?.openDialog(row);
@@ -209,20 +223,6 @@ const forceOffline = async (row: any) => {
 			});
 		})
 		.catch(() => {});
-};
-
-// 表格事件
-const gridEvents: VxeGridListeners<SysOnlineUser> = {
-	// 只对 pager-config 配置时有效，分页发生改变时会触发该事件
-	async pageChange({ pageSize }) {
-		state.localPageParam.pageSize = pageSize;
-		Local.set(localPageParamKey, state.localPageParam);
-	},
-	// 当排序条件发生变化时会触发该事件
-	async sortChange({ field, order }) {
-		state.localPageParam.defaultSort = { field: field, order: order!, descStr: 'desc' };
-		Local.set(localPageParamKey, state.localPageParam);
-	},
 };
 
 // 导出对象
