@@ -40,6 +40,7 @@
 		"js-cookie": "^3.0.5",
 		"js-table2excel": "^1.1.2",
 		"jsplumb": "^2.15.6",
+		"jwchat": "^2.0.3",
 		"lodash-es": "^4.17.21",
 		"md-editor-v3": "^4.19.2",
 		"mitt": "^3.0.1",
