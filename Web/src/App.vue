@@ -38,7 +38,6 @@ const route = useRoute();
 const stores = useTagsViewRoutes();
 const storesThemeConfig = useThemeConfig();
 const { themeConfig } = storeToRefs(storesThemeConfig);
-const needUpdate = ref(false);
 
 // 设置锁屏时组件显示隐藏
 const setLockScreen = computed(() => {
@@ -47,28 +46,16 @@ const setLockScreen = computed(() => {
 	return themeConfig.value.isLockScreen ? themeConfig.value.lockScreenTime > 1 : themeConfig.value.lockScreenTime >= 0;
 });
 
-// // 获取版本号
-// const getVersion = computed(() => {
-// 	let isVersion = false;
-// 	if (route.path !== '/login') {
-// 		// @ts-ignore
-// 		if ((Local.get('version') && Local.get('version') !== __NEXT_VERSION__) || !Local.get('version')) isVersion = true;
-// 	}
-// 	return isVersion;
-// });
-
-// checkUpdate(() => {
-// 	needUpdate.value = true;
-// }, 60000);
-
 // 获取全局组件大小
 const getGlobalComponentSize = computed(() => {
 	return other.globalComponentSize();
 });
+
 // 获取全局 i18n
 const getGlobalI18n = computed(() => {
 	return messages.value[locale.value];
 });
+
 // 设置初始化，防止刷新时恢复默认
 onBeforeMount(() => {
 	// 设置批量第三方 icon 图标
@@ -76,6 +63,7 @@ onBeforeMount(() => {
 	// 设置批量第三方 js
 	setIntroduction.jsCdn();
 });
+
 // 页面加载时
 onMounted(() => {
 	nextTick(() => {
@@ -94,10 +82,12 @@ onMounted(() => {
 		}
 	});
 });
+
 // 页面销毁时，关闭监听布局配置/i18n监听
 onUnmounted(() => {
 	mittBus.off('openSettingsDrawer', () => {});
 });
+
 // 监听路由的变化，设置网站标题
 watch(
 	() => route.path,
@@ -136,6 +126,8 @@ const loadSysInfo = () => {
 			// 登录验证
 			themeConfig.value.secondVer = data.sysSecondVer;
 			themeConfig.value.captcha = data.sysCaptcha;
+			// 开启强制修改密码
+			themeConfig.value.sysForceChangePassword = data.sysForceChangePassword;
 
 			// 更新 favicon
 			updateFavicon(data.sysLogo);

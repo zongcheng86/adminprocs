@@ -247,6 +247,7 @@ public class SysConfigService : IDynamicApiController, ITransient
         var sysIcpUrl = await GetConfigValue<string>(ConfigConst.SysWebIcpUrl);
         var sysSecondVer = await GetConfigValue<bool>(ConfigConst.SysSecondVer);
         var sysCaptcha = await GetConfigValue<bool>(ConfigConst.SysCaptcha);
+        var sysForceChangePassword = await GetConfigValue<bool>(ConfigConst.SysForceChangePassword);
 
         return new
         {
@@ -259,7 +260,8 @@ public class SysConfigService : IDynamicApiController, ITransient
             SysIcp = sysIcp,
             SysIcpUrl = sysIcpUrl,
             SysSecondVer = sysSecondVer,
-            SysCaptcha = sysCaptcha
+            SysCaptcha = sysCaptcha,
+            SysForceChangePassword = sysForceChangePassword
         };
     }
 

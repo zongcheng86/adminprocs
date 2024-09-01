@@ -79,8 +79,10 @@
 				</el-dropdown-menu>
 			</template>
 		</el-dropdown>
+
 		<Search ref="searchRef" />
 		<OnlineUser ref="onlineUserRef" />
+		<ChangePassword ref="changePasswordRef" />
 	</div>
 </template>
 
@@ -107,6 +109,7 @@ import { SysAuthApi, SysNoticeApi } from '/@/api-services/api';
 const UserNews = defineAsyncComponent(() => import('/@/layout/navBars/topBar/userNews.vue'));
 const Search = defineAsyncComponent(() => import('/@/layout/navBars/topBar/search.vue'));
 const OnlineUser = defineAsyncComponent(() => import('/@/views/system/onlineUser/index.vue'));
+const ChangePassword = defineAsyncComponent(() => import('/@/views/system/user/component/changePassword.vue'));
 
 // 定义变量内容
 const { locale, t } = useI18n();
@@ -117,6 +120,7 @@ const { userInfos } = storeToRefs(stores);
 const { themeConfig } = storeToRefs(storesThemeConfig);
 const searchRef = ref();
 const onlineUserRef = ref();
+const changePasswordRef = ref();
 const state = reactive({
 	isScreenfull: false,
 	disabledI18n: 'zh-cn',
@@ -251,6 +255,9 @@ onMounted(async () => {
 	// 	// 设置已读
 	// 	notice.readStatus = 1;
 	// });
+
+	// 强制修改密码
+	forceChangePassword();
 });
 // // 页面卸载时
 // onUnmounted(() => {
@@ -271,6 +278,16 @@ const receiveNotice = (msg: any) => {
 		icon: 'logo.png', //public目录下的
 		timeout: 4500, // 通知显示时间，单位为毫秒
 	});
+};
+
+// 开启强制修改密码
+const forceChangePassword = () => {
+	var forceChangePasswordEnabled = themeConfig.value.sysForceChangePassword ?? true;
+	if (!forceChangePasswordEnabled) return;
+
+	if (userInfos.value.lastChangePasswordTime == null || userInfos.value.lastChangePasswordTime == undefined) {
+		changePasswordRef.value?.openDialog();
+	}
 };
 </script>
 
