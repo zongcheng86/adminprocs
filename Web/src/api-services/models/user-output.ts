@@ -415,6 +415,14 @@ export interface UserOutput {
     signature?: string | null;
 
     /**
+     * 最新密码修改时间
+     *
+     * @type {Date}
+     * @memberof UserOutput
+     */
+    lastChangePasswordTime?: Date | null;
+
+    /**
      * 机构名称
      *
      * @type {string}

@@ -82,6 +82,11 @@ public class ConfigConst
     public const string SysRegionSyncLevel = "sys_region_sync_level";
 
     /// <summary>
+    /// 开启强制修改密码
+    /// </summary>
+    public const string SysForceChangePassword = "sys_force_change_password";
+
+    /// <summary>
     /// Default 分组
     /// </summary>
     public const string SysDefaultGroup = "Default";

@@ -230,6 +230,7 @@ public class SysAuthService : IDynamicApiController, ITransient
             { ClaimConst.OrgName, user.SysOrg?.Name },
             { ClaimConst.OrgType, user.SysOrg?.Type },
             { ClaimConst.LoginMode, loginMode },
+            { ClaimConst.LastChangePasswordTime, user.LastChangePasswordTime },
         }, tokenExpire);
 
         // 生成刷新Token令牌
