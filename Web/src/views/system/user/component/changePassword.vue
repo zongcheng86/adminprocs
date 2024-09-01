@@ -9,7 +9,7 @@
 			</template>
 			<div style="color: red; padding: 10px 10px; background: #faecd8; margin-bottom: 30px">
 				<el-icon style="transform: translateY(2px)"><ele-Bell /></el-icon>
-				<span> 系统安全策略：若长时间没用更新密码，请定期更新密码。 </span>
+				<span> 系统安全策略：若长时间没有修改密码，请定期更新密码。 </span>
 			</div>
 			<el-form :model="state.ruleForm" ref="ruleFormRef" label-width="auto">
 				<el-row :gutter="10">
