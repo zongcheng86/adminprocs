@@ -430,7 +430,8 @@ public class SysCodeGenService : IDynamicApiController, ITransient
         };
 
         // 模板
-        var templateList = GetTemplateList(input);
+        var templateAllList = GetTemplateList(input);
+        var templateList = templateAllList.Where(t => t.Type != CodeGenTypeEnum.SeedData).ToList();
         var templatePath = Path.Combine(App.WebHostEnvironment.WebRootPath, "template");
 
         for (var i = 0; i < templateList.Count; i++)
@@ -471,7 +472,56 @@ public class SysCodeGenService : IDynamicApiController, ITransient
             File.WriteAllText(targetFile, tResult, Encoding.UTF8);
         }
         if (input.GenerateMenu)
-            await AddMenu(input.TableName!, input.BusName!, input.MenuPid ?? 0, input.MenuIcon!, input.PagePath!, tableFieldList);
+        {
+            var menus = await AddMenu(input.TableName!, input.BusName!, input.MenuPid ?? 0, input.MenuIcon!, input.PagePath!, tableFieldList);
+
+            //获得种子模板
+            var seedDataTemplates = templateAllList.Where(t => t.Type == CodeGenTypeEnum.SeedData).ToList();
+            for (var i = 0; i < seedDataTemplates.Count; i++)
+            {
+                var templateFilePath = Path.Combine(templatePath, seedDataTemplates[i].Name);
+                if (!File.Exists(templateFilePath)) continue;
+                var tContent = File.ReadAllText(templateFilePath);
+                var seedData = new
+                {
+                    AuthorName = input.AuthorName!,//作者
+                    BusName = input.BusName!,//业务名称
+                    NameSpace = input.NameSpace!,//命名空间
+                    ClassName = input.TableName!,//类名称
+                    input.ConfigId,
+                    MenuList = menus,//菜单集合
+                };
+                var tResult = await _viewEngine.RunCompileAsync(tContent, seedData, builderAction: builder =>
+                {
+                    builder.AddAssemblyReferenceByName("System.Linq");
+                    builder.AddAssemblyReferenceByName("System.Collections");
+                    builder.AddUsing("System.Collections.Generic");
+                    builder.AddUsing("System.Linq");
+                });
+
+                string targetFile = seedDataTemplates[i].OutputFile
+                    .Replace("{PagePath}", input.PagePath)
+                    .Replace("{TableName}", input.TableName)
+                    .Replace("{TableNameLower}", ToFirstLetterLowerCase(input.TableName!));
+
+                string tmpPath;
+                if (!input.GenerateType.StartsWith('1'))
+                {
+                    tmpPath = Path.Combine(new DirectoryInfo(App.WebHostEnvironment.ContentRootPath).Parent!.FullName, input.NameSpace);
+                }
+                else
+                {
+                    tmpPath = Path.Combine(outputPath, input!.NameSpace!);
+                }
+
+                targetFile = Path.Combine(tmpPath, targetFile);
+
+                var dirPath = new DirectoryInfo(targetFile).Parent!.FullName;
+                if (!Directory.Exists(dirPath))
+                    Directory.CreateDirectory(dirPath);
+                File.WriteAllText(targetFile, tResult, Encoding.UTF8);
+            }
+        }
 
         // 非ZIP压缩返回空
         if (!input.GenerateType.StartsWith('1'))
@@ -544,7 +594,8 @@ public class SysCodeGenService : IDynamicApiController, ITransient
         };
 
         // 获取模板文件并替换
-        var templateList = GetTemplateList(input);
+        var templateAllList = GetTemplateList(input);
+        var templateList = templateAllList.Where(t => t.Type != CodeGenTypeEnum.SeedData).ToList();
         var templatePath = Path.Combine(App.WebHostEnvironment.WebRootPath, "template");
 
         var result = new Dictionary<string, string>();
@@ -600,7 +651,7 @@ public class SysCodeGenService : IDynamicApiController, ITransient
     /// <param name="pagePath"></param>
     /// <param name="tableFieldList"></param>
     /// <returns></returns>
-    private async Task AddMenu(string className, string busName, long pid, string menuIcon, string pagePath, List<CodeGenConfig> tableFieldList)
+    private async Task<List<SysMenu>> AddMenu(string className, string busName, long pid, string menuIcon, string pagePath, List<CodeGenConfig> tableFieldList)
     {
         var pPath = string.Empty;
         // 若 pid=0 为顶级则创建菜单目录
@@ -802,6 +853,8 @@ public class SysCodeGenService : IDynamicApiController, ITransient
             menuList.Add(menuType1);
         }
         await _db.Insertable(menuList).ExecuteCommandAsync();
+        menuList.Insert(0, menuType);
+        return menuList;
     }
 
     /// <summary>

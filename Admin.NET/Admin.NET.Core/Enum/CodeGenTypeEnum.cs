@@ -23,4 +23,10 @@ public enum CodeGenTypeEnum
     /// </summary>
     [Description("后端")]
     Backend = 2,
+
+    /// <summary>
+    /// 种子数据
+    /// </summary>
+    [Description("种子数据")]
+    SeedData =3,
 }
