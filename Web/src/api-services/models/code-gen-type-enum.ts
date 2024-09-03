@@ -13,12 +13,13 @@
  */
 
 /**
- * 代码生成类型枚举<br />&nbsp;前端 Frontend = 1<br />&nbsp;后端 Backend = 2<br />
+ * 代码生成类型枚举<br />&nbsp;前端 Frontend = 1<br />&nbsp;后端 Backend = 2<br />&nbsp;种子数据 SeedData = 3<br />
  * @export
  * @enum {string}
  */
 export enum CodeGenTypeEnum {
     NUMBER_1 = 1,
-    NUMBER_2 = 2
+    NUMBER_2 = 2,
+    NUMBER_3 = 3
 }
 

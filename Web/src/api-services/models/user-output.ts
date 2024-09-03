@@ -415,6 +415,14 @@ export interface UserOutput {
     signature?: string | null;
 
     /**
+     * Token版本号
+     *
+     * @type {number}
+     * @memberof UserOutput
+     */
+    tokenVersion?: number;
+
+    /**
      * 最新密码修改时间
      *
      * @type {Date}

@@ -5,16 +5,14 @@
 // 不得利用本项目从事危害国家安全、扰乱社会秩序、侵犯他人合法权益等法律法规禁止的活动！任何基于本项目二次开发而产生的一切法律纠纷和责任，我们不承担任何责任！
 
 using Furion.TimeCrontab;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace Admin.NET.Core;
 
+/// <summary>
+/// 每天晚上2点进行数据库备份
+/// </summary>
 [JobDetail("job_DbBackupJob", Description = "备份数据库", GroupName = "default", Concurrent = false)]
-[Cron("0 1 * * *", CronStringFormat.Default, TriggerId = "trigger_DbBackupJob", Description = "备份数据库", RunOnStart = false)]
+[Cron("0 0 2 * * ? *", CronStringFormat.Default, TriggerId = "trigger_DbBackupJob", Description = "备份数据库", RunOnStart = false)]
 public class DbBackupJob : IJob
 {
     private readonly IServiceScopeFactory _scopeFactory;
@@ -26,18 +24,18 @@ public class DbBackupJob : IJob
 
     public async Task ExecuteAsync(JobExecutingContext context, CancellationToken stoppingToken)
     {
+        using var serviceScope = _scopeFactory.CreateScope();
+        var dbBackupService = serviceScope.ServiceProvider.GetRequiredService<SysDbBackupService>();
+
         string msg = $"【{DateTime.Now}】开始备份数据库";
         var originColor = Console.ForegroundColor;
         Console.ForegroundColor = ConsoleColor.Red;
         Console.WriteLine(msg);
         Console.ForegroundColor = originColor;
 
-        using var serviceScope = _scopeFactory.CreateScope();
-        var dbBackupService = serviceScope.ServiceProvider.GetRequiredService<DbBackupService>();
-
-        //清理7天前的备份文件
+        // 清理7天前的备份文件
         dbBackupService.DeleteExpiredDbFile(7);
-        //开始备份
+        // 开始备份
         await dbBackupService.Backup();
 
         msg = $"【{DateTime.Now}】数据库备份完成";

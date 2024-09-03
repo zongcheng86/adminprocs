@@ -17,25 +17,3 @@ export const getAllDictList = () =>
 		url: `${Api.AllDictList}`,
 		method: 'get',
 	});
-
-// 获取所有备份文件
-export const getBackupList = () =>
-	request({
-		url: `/api/dbBackup/page`,
-		method: 'post',
-	});
-
-// 新增备份文件
-export const addBackup = () =>
-	request({
-		url: `/api/dbBackup/add`,
-		method: 'post',
-	});
-	
-// 删除备份文件
-export const deleteBackup = (fileName: String) =>
-	request({
-		url: `/api/dbBackup/delete`,
-		method: 'post',
-		params: { fileName },
-	});

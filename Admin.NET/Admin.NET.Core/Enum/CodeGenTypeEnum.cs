@@ -28,5 +28,5 @@ public enum CodeGenTypeEnum
     /// 种子数据
     /// </summary>
     [Description("种子数据")]
-    SeedData =3,
+    SeedData = 3,
 }

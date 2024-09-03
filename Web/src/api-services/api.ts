@@ -21,6 +21,7 @@ export * from './apis/sys-common-api';
 export * from './apis/sys-config-api';
 export * from './apis/sys-const-api';
 export * from './apis/sys-database-api';
+export * from './apis/sys-db-backup-api';
 export * from './apis/sys-dict-data-api';
 export * from './apis/sys-dict-type-api';
 export * from './apis/sys-email-api';

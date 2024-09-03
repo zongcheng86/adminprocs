@@ -4,31 +4,58 @@
 //
 // 不得利用本项目从事危害国家安全、扰乱社会秩序、侵犯他人合法权益等法律法规禁止的活动！任何基于本项目二次开发而产生的一切法律纠纷和责任，我们不承担任何责任！
 
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
 namespace Admin.NET.Core.Service;
 
-public class DbBackupService : IDynamicApiController, ITransient
+/// <summary>
+/// 系统数据库备份服务 🧩
+/// </summary>
+[ApiDescriptionSettings(Order = 255)]
+public class SysDbBackupService : IDynamicApiController, ITransient
 {
     private readonly SqlSugarRepository<SysUser> _sysUserRep;
     private readonly string backupDir;
 
-    public DbBackupService(SqlSugarRepository<SysUser> sysUserRep)
+    public SysDbBackupService(SqlSugarRepository<SysUser> sysUserRep)
     {
         _sysUserRep = sysUserRep;
         backupDir = Path.Combine(App.WebHostEnvironment.WebRootPath, "DbBackup");
     }
 
     /// <summary>
-    /// 备份数据库
+    /// 获取备份列表 🔖
     /// </summary>
     /// <returns></returns>
-    [HttpPost]
-    [ApiDescriptionSettings(Name = "Add")]
+    [DisplayName("获取备份列表")]
+    public List<DbBackupOutput> GetList()
+    {
+        try
+        {
+            var fileList = Directory.GetFiles(backupDir);
+
+            var dbBackupList = new List<DbBackupOutput>();
+            foreach (var item in fileList)
+            {
+                var info = new FileInfo(item);
+                dbBackupList.Add(new DbBackupOutput
+                {
+                    FileName = info.Name,
+                    Size = info.Length,
+                    CreateTime = info.CreationTime
+                });
+            }
+            return dbBackupList;
+        }
+        catch
+        {
+            return null;
+        }
+    }
+
+    /// <summary>
+    /// 备份数据库 🔖
+    /// </summary>
+    /// <returns></returns>
+    [ApiDescriptionSettings(Name = "Add"), HttpPost]
     [DisplayName("备份数据库")]
     public async Task AddBackup()
     {
@@ -36,10 +63,22 @@ public class DbBackupService : IDynamicApiController, ITransient
     }
 
     /// <summary>
-    /// 备份数据库  用于job调用
+    /// 删除备份 🔖
+    /// </summary>
+    /// <param name="fileName"></param>
+    [ApiDescriptionSettings(Name = "Delete"), HttpPost]
+    [DisplayName("删除备份")]
+    public void DeleteBackup([FromQuery] string fileName)
+    {
+        var path = Path.Combine(backupDir, fileName);
+        File.Delete(path);
+    }
+
+    /// <summary>
+    /// 备份数据库
     /// </summary>
     /// <returns></returns>
-    [ApiDescriptionSettings(false)]
+    [NonAction]
     public async Task Backup()
     {
         await Task.Run(() =>
@@ -48,9 +87,10 @@ public class DbBackupService : IDynamicApiController, ITransient
             foreach (var option in options.ConnectionConfigs)
             {
                 var configId = option.ConfigId == null || string.IsNullOrWhiteSpace(option.ConfigId.ToString())
-                    ? SqlSugarConst.MainConfigId
-                    : option.ConfigId.ToString();
-                if (option?.DbType == SqlSugar.DbType.MySql)    //备份mysql  其他数据库自行扩展
+                    ? SqlSugarConst.MainConfigId : option.ConfigId.ToString();
+
+                // 备份mysql  其他数据库自行扩展
+                if (option?.DbType == SqlSugar.DbType.MySql)
                 {
                     var path = Path.Combine(backupDir, $"{configId}-{DateTime.Now:yyyyMMddHHmmss}.sql");
                     _sysUserRep.Context.DbMaintenance.BackupDataBase(_sysUserRep.Context.Ado.Connection.Database, path);
@@ -63,7 +103,7 @@ public class DbBackupService : IDynamicApiController, ITransient
     /// 删除过期备份文件
     /// </summary>
     /// <param name="day">过期天数</param>
-    [ApiDescriptionSettings(false)]
+    [NonAction]
     public void DeleteExpiredDbFile(int day = 7)
     {
         var list = Directory.GetFiles(backupDir);
@@ -82,42 +122,5 @@ public class DbBackupService : IDynamicApiController, ITransient
                 }
             }
         }
-    }
-
-    /// <summary>
-    /// 获取备份列表
-    /// </summary>
-    /// <returns></returns>
-    [HttpPost]
-    [ApiDescriptionSettings(Name = "Page")]
-    [DisplayName("获取备份列表")]
-    public List<BackupDto> GetBackupList()
-    {
-        var list = Directory.GetFiles(backupDir);
-        var result = new List<BackupDto>();
-        foreach (var item in list)
-        {
-            var info = new FileInfo(item);
-            result.Add(new BackupDto
-            {
-                FileName = info.Name,
-                Size = info.Length,
-                CreateTime = info.CreationTime
-            });
-        }
-        return result;
-    }
-
-    /// <summary>
-    /// 删除备份
-    /// </summary>
-    /// <param name="fileName"></param>
-    [HttpPost]
-    [ApiDescriptionSettings(Name = "Delete")]
-    [DisplayName("删除备份")]
-    public void DeleteBackup([FromQuery] string fileName)
-    {
-        var path = Path.Combine(backupDir, fileName);
-        File.Delete(path);
     }
 }

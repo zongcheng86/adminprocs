@@ -400,6 +400,14 @@ export interface UpdateUserInput {
     signature?: string | null;
 
     /**
+     * Token版本号
+     *
+     * @type {number}
+     * @memberof UpdateUserInput
+     */
+    tokenVersion?: number;
+
+    /**
      * 最新密码修改时间
      *
      * @type {Date}
