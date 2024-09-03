@@ -25,7 +25,7 @@ import { AdminResultListSysCodeGenTemplate } from '../models';
 export const SysCodeGenTemplateApiAxiosParamCreator = function (configuration?: Configuration) {
     return {
         /**
-         * 获取代码生成模板配置列表
+         * 
          * @summary 获取代码生成模板配置列表
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -77,7 +77,7 @@ export const SysCodeGenTemplateApiAxiosParamCreator = function (configuration?: 
 export const SysCodeGenTemplateApiFp = function(configuration?: Configuration) {
     return {
         /**
-         * 获取代码生成模板配置列表
+         * 
          * @summary 获取代码生成模板配置列表
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -99,7 +99,7 @@ export const SysCodeGenTemplateApiFp = function(configuration?: Configuration) {
 export const SysCodeGenTemplateApiFactory = function (configuration?: Configuration, basePath?: string, axios?: AxiosInstance) {
     return {
         /**
-         * 获取代码生成模板配置列表
+         * 
          * @summary 获取代码生成模板配置列表
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -118,7 +118,7 @@ export const SysCodeGenTemplateApiFactory = function (configuration?: Configurat
  */
 export class SysCodeGenTemplateApi extends BaseAPI {
     /**
-     * 获取代码生成模板配置列表
+     * 
      * @summary 获取代码生成模板配置列表
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
