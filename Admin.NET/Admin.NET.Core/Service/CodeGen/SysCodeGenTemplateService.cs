@@ -7,7 +7,7 @@
 namespace Admin.NET.Core.Service;
 
 /// <summary>
-/// 代码生成模板配置服务 🧩
+/// 系统代码生成模板配置服务 🧩
 /// </summary>
 [ApiDescriptionSettings(Order = 260)]
 public class SysCodeGenTemplateService : IDynamicApiController, ITransient
@@ -23,9 +23,8 @@ public class SysCodeGenTemplateService : IDynamicApiController, ITransient
     /// 获取代码生成模板配置列表
     /// </summary>
     /// <returns></returns>
-    [ApiDescriptionSettings(Name = "list", Description = "获取代码生成模板配置列表", Order = 950), HttpGet]
     [DisplayName("获取代码生成模板配置列表")]
-    public async Task<List<SysCodeGenTemplate>> List()
+    public async Task<List<SysCodeGenTemplate>> GetList()
     {
         return await _codeGenTemplateRep.AsQueryable().Select<SysCodeGenTemplate>().ToListAsync();
     }
