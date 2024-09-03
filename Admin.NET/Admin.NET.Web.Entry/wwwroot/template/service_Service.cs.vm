@@ -24,6 +24,7 @@ using Microsoft.AspNetCore.Http;
         }
     }
 }
+using @(@Model.NameSpace).Entity;
 namespace @Model.NameSpace;
 
 /// <summary>
