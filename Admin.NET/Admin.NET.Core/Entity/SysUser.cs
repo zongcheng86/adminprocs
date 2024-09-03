@@ -314,6 +314,12 @@ public partial class SysUser : EntityTenant
     public string? Signature { get; set; }
 
     /// <summary>
+    /// Token版本号
+    /// </summary>
+    [SugarColumn(ColumnDescription = "Token版本号")]
+    public int TokenVersion { get; set; } = 1;
+
+    /// <summary>
     /// 最新密码修改时间
     /// </summary>
     [SugarColumn(ColumnDescription = "最新密码修改时间")]

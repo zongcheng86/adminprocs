@@ -46,6 +46,8 @@ namespace Admin.NET.Web.Core
                 return;
             }
 
+            // 验证Token版本号
+
             var sysConfigService = serviceScope.ServiceProvider.GetRequiredService<SysConfigService>();
             var tokenExpire = await sysConfigService.GetTokenExpire();
             var refreshTokenExpire = await sysConfigService.GetRefreshTokenExpire();

@@ -65,4 +65,9 @@ public class ClaimConst
     /// 登录模式PC、APP
     /// </summary>
     public const string LoginMode = "LoginMode";
+
+    /// <summary>
+    /// Token版本号
+    /// </summary>
+    public const string TokenVersion = "TokenVersion";
 }
