@@ -222,7 +222,7 @@ export interface SysCodeGen {
     isApiService?: boolean;
 
     /**
-     * 模板关系
+     * 模板关系：SysCodeGenTemplateRelation表中的CodeGenId，注意禁止给CodeGenTemplateRelations手动赋值
      *
      * @type {Array<SysCodeGenTemplateRelation>}
      * @memberof SysCodeGen

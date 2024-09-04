@@ -12,6 +12,7 @@
  * Do not edit the class manually.
  */
 
+import { WechatPayParaOutput } from './wechat-pay-para-output';
  /**
  * 
  *
@@ -31,4 +32,10 @@ export interface CreatePayTransactionOutput {
      * @memberof CreatePayTransactionOutput
      */
     outTradeNumber?: string | null;
+
+    /**
+     * @type {WechatPayParaOutput}
+     * @memberof CreatePayTransactionOutput
+     */
+    singInfo?: WechatPayParaOutput;
 }
