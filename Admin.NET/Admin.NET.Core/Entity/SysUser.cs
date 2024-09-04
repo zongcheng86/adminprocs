@@ -316,8 +316,8 @@ public partial class SysUser : EntityTenant
     /// <summary>
     /// Token版本号
     /// </summary>
-    [SugarColumn(ColumnDescription = "Token版本号")]
-    public int TokenVersion { get; set; } = 1;
+    [SugarColumn(ColumnDescription = "Token版本号", DefaultValue = "1")]
+    public int TokenVersion { get; set; }
 
     /// <summary>
     /// 最新密码修改时间
