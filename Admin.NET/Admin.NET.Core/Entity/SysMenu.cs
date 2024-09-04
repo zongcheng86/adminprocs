@@ -24,8 +24,8 @@ public partial class SysMenu : EntityBase
     /// <summary>
     /// 菜单类型（1目录 2菜单 3按钮）
     /// </summary>
-    [SugarColumn(ColumnDescription = "菜单类型")]
-    public MenuTypeEnum Type { get; set; }
+    [SugarColumn(ColumnDescription = "菜单类型", DefaultValue = "2")]
+    public MenuTypeEnum Type { get; set; } = MenuTypeEnum.Menu;
 
     /// <summary>
     /// 路由名称
@@ -110,13 +110,13 @@ public partial class SysMenu : EntityBase
     /// <summary>
     /// 排序
     /// </summary>
-    [SugarColumn(ColumnDescription = "排序")]
+    [SugarColumn(ColumnDescription = "排序", DefaultValue = "100")]
     public int OrderNo { get; set; } = 100;
 
     /// <summary>
     /// 状态
     /// </summary>
-    [SugarColumn(ColumnDescription = "状态")]
+    [SugarColumn(ColumnDescription = "状态", DefaultValue = "1")]
     public StatusEnum Status { get; set; } = StatusEnum.Enable;
 
     /// <summary>

@@ -52,13 +52,13 @@ public partial class SysJobDetail : EntityBaseId
     /// <summary>
     /// 是否并行执行
     /// </summary>
-    [SugarColumn(ColumnDescription = "是否并行执行")]
+    [SugarColumn(ColumnDescription = "是否并行执行", DefaultValue = "true")]
     public bool Concurrent { get; set; } = true;
 
     /// <summary>
     /// 是否扫描特性触发器
     /// </summary>
-    [SugarColumn(ColumnDescription = "是否扫描特性触发器", ColumnName = "annotation")]
+    [SugarColumn(ColumnDescription = "是否扫描特性触发器", ColumnName = "annotation", DefaultValue = "false")]
     public bool IncludeAnnotation { get; set; } = false;
 
     /// <summary>
@@ -76,7 +76,7 @@ public partial class SysJobDetail : EntityBaseId
     /// <summary>
     /// 作业创建类型
     /// </summary>
-    [SugarColumn(ColumnDescription = "作业创建类型")]
+    [SugarColumn(ColumnDescription = "作业创建类型", DefaultValue = "0")]
     public JobCreateTypeEnum CreateType { get; set; } = JobCreateTypeEnum.BuiltIn;
 
     /// <summary>

@@ -35,14 +35,14 @@ public partial class SysTenant : EntityBase
     /// <summary>
     /// 租户类型
     /// </summary>
-    [SugarColumn(ColumnDescription = "租户类型")]
-    public TenantTypeEnum TenantType { get; set; }
+    [SugarColumn(ColumnDescription = "租户类型", DefaultValue = "0")]
+    public TenantTypeEnum TenantType { get; set; } = TenantTypeEnum.Id;
 
     /// <summary>
     /// 数据库类型
     /// </summary>
-    [SugarColumn(ColumnDescription = "数据库类型")]
-    public SqlSugar.DbType DbType { get; set; }
+    [SugarColumn(ColumnDescription = "数据库类型", DefaultValue = "4")]
+    public SqlSugar.DbType DbType { get; set; } = SqlSugar.DbType.PostgreSQL;
 
     /// <summary>
     /// 数据库连接
@@ -67,7 +67,7 @@ public partial class SysTenant : EntityBase
     /// <summary>
     /// 排序
     /// </summary>
-    [SugarColumn(ColumnDescription = "排序")]
+    [SugarColumn(ColumnDescription = "排序", DefaultValue = "100")]
     public int OrderNo { get; set; } = 100;
 
     /// <summary>
@@ -80,6 +80,6 @@ public partial class SysTenant : EntityBase
     /// <summary>
     /// 状态
     /// </summary>
-    [SugarColumn(ColumnDescription = "状态")]
+    [SugarColumn(ColumnDescription = "状态", DefaultValue = "1")]
     public StatusEnum Status { get; set; } = StatusEnum.Enable;
 }

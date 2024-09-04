@@ -32,20 +32,20 @@ public partial class SysRole : EntityTenant
     /// <summary>
     /// 排序
     /// </summary>
-    [SugarColumn(ColumnDescription = "排序")]
+    [SugarColumn(ColumnDescription = "排序", DefaultValue = "100")]
     public int OrderNo { get; set; } = 100;
 
     /// <summary>
     /// 数据范围（1全部数据 2本部门及以下数据 3本部门数据 4仅本人数据 5自定义数据）
     /// </summary>
-    [SugarColumn(ColumnDescription = "数据范围")]
+    [SugarColumn(ColumnDescription = "数据范围", DefaultValue = "4")]
     public DataScopeEnum DataScope { get; set; } = DataScopeEnum.Self;
 
     /// <summary>
     /// 是否是内置（Y-是，N-否）
     /// </summary>
-    [SugarColumn(ColumnDescription = "是否是内置")]
-    public YesNoEnum SysFlag { get; set; }
+    [SugarColumn(ColumnDescription = "是否是内置", DefaultValue = "1")]
+    public YesNoEnum SysFlag { get; set; } = YesNoEnum.Y;
 
     /// <summary>
     /// 备注
@@ -57,6 +57,6 @@ public partial class SysRole : EntityTenant
     /// <summary>
     /// 状态
     /// </summary>
-    [SugarColumn(ColumnDescription = "状态")]
+    [SugarColumn(ColumnDescription = "状态", DefaultValue = "1")]
     public StatusEnum Status { get; set; } = StatusEnum.Enable;
 }

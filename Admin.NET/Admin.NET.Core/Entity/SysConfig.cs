@@ -39,8 +39,8 @@ public partial class SysConfig : EntityBase
     /// <summary>
     /// 是否是内置参数（Y-是，N-否）
     /// </summary>
-    [SugarColumn(ColumnDescription = "是否是内置参数")]
-    public YesNoEnum SysFlag { get; set; }
+    [SugarColumn(ColumnDescription = "是否是内置参数", DefaultValue = "1")]
+    public YesNoEnum SysFlag { get; set; } = YesNoEnum.Y;
 
     /// <summary>
     /// 分组编码
@@ -52,7 +52,7 @@ public partial class SysConfig : EntityBase
     /// <summary>
     /// 排序
     /// </summary>
-    [SugarColumn(ColumnDescription = "排序")]
+    [SugarColumn(ColumnDescription = "排序", DefaultValue = "100")]
     public int OrderNo { get; set; } = 100;
 
     /// <summary>

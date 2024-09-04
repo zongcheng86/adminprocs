@@ -47,6 +47,6 @@ public class SysSchedule : EntityTenant
     /// <summary>
     /// 完成状态
     /// </summary>
-    [SugarColumn(ColumnDescription = "完成状态")]
+    [SugarColumn(ColumnDescription = "完成状态", DefaultValue = "0")]
     public FinishStatusEnum Status { get; set; } = FinishStatusEnum.UnFinish;
 }

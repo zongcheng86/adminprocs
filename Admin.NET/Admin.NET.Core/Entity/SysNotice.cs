@@ -33,8 +33,8 @@ public partial class SysNotice : EntityBase
     /// <summary>
     /// 类型（1通知 2公告）
     /// </summary>
-    [SugarColumn(ColumnDescription = "类型（1通知 2公告）")]
-    public NoticeTypeEnum Type { get; set; }
+    [SugarColumn(ColumnDescription = "类型（1通知 2公告）", DefaultValue = "1")]
+    public NoticeTypeEnum Type { get; set; } = NoticeTypeEnum.NOTICE;
 
     /// <summary>
     /// 发布人Id
@@ -77,6 +77,6 @@ public partial class SysNotice : EntityBase
     /// <summary>
     /// 状态（0草稿 1发布 2撤回 3删除）
     /// </summary>
-    [SugarColumn(ColumnDescription = "状态（0草稿 1发布 2撤回 3删除）")]
-    public NoticeStatusEnum Status { get; set; }
+    [SugarColumn(ColumnDescription = "状态（0草稿 1发布 2撤回 3删除）", DefaultValue = "0")]
+    public NoticeStatusEnum Status { get; set; } = NoticeStatusEnum.DRAFT;
 }

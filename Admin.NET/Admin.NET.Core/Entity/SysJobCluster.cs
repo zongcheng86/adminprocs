@@ -30,8 +30,8 @@ public partial class SysJobCluster : EntityBaseId
     /// <summary>
     /// 状态
     /// </summary>
-    [SugarColumn(ColumnDescription = "状态")]
-    public ClusterStatus Status { get; set; }
+    [SugarColumn(ColumnDescription = "状态", DefaultValue = "1")]
+    public ClusterStatus Status { get; set; } = ClusterStatus.Working;
 
     /// <summary>
     /// 更新时间

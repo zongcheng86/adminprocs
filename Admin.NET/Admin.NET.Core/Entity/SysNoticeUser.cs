@@ -40,6 +40,6 @@ public partial class SysNoticeUser : EntityBaseId
     /// <summary>
     /// 状态（0未读 1已读）
     /// </summary>
-    [SugarColumn(ColumnDescription = "状态（0未读 1已读）")]
+    [SugarColumn(ColumnDescription = "状态（0未读 1已读）", DefaultValue = "0")]
     public NoticeUserStatusEnum ReadStatus { get; set; } = NoticeUserStatusEnum.UNREAD;
 }

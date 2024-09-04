@@ -55,7 +55,7 @@ public partial class SysUser : EntityTenant
     /// <summary>
     /// 性别-男_1、女_2
     /// </summary>
-    [SugarColumn(ColumnDescription = "性别")]
+    [SugarColumn(ColumnDescription = "性别", DefaultValue = "1")]
     public GenderEnum Sex { get; set; } = GenderEnum.Male;
 
     /// <summary>
@@ -87,8 +87,8 @@ public partial class SysUser : EntityTenant
     /// <summary>
     /// 证件类型
     /// </summary>
-    [SugarColumn(ColumnDescription = "证件类型")]
-    public CardTypeEnum CardType { get; set; }
+    [SugarColumn(ColumnDescription = "证件类型", DefaultValue = "0")]
+    public CardTypeEnum CardType { get; set; } = CardTypeEnum.IdCard;
 
     /// <summary>
     /// 身份证号
@@ -114,8 +114,8 @@ public partial class SysUser : EntityTenant
     /// <summary>
     /// 文化程度
     /// </summary>
-    [SugarColumn(ColumnDescription = "文化程度")]
-    public CultureLevelEnum CultureLevel { get; set; }
+    [SugarColumn(ColumnDescription = "文化程度", DefaultValue = "10")]
+    public CultureLevelEnum CultureLevel { get; set; } = CultureLevelEnum.Level10;
 
     /// <summary>
     /// 政治面貌
@@ -175,7 +175,7 @@ public partial class SysUser : EntityTenant
     /// <summary>
     /// 状态
     /// </summary>
-    [SugarColumn(ColumnDescription = "状态")]
+    [SugarColumn(ColumnDescription = "状态", DefaultValue = "1")]
     public StatusEnum Status { get; set; } = StatusEnum.Enable;
 
     /// <summary>
@@ -188,7 +188,7 @@ public partial class SysUser : EntityTenant
     /// <summary>
     /// 账号类型
     /// </summary>
-    [SugarColumn(ColumnDescription = "账号类型")]
+    [SugarColumn(ColumnDescription = "账号类型", DefaultValue = "777")]
     public AccountTypeEnum AccountType { get; set; } = AccountTypeEnum.NormalUser;
 
     /// <summary>
@@ -317,7 +317,7 @@ public partial class SysUser : EntityTenant
     /// Token版本号
     /// </summary>
     [SugarColumn(ColumnDescription = "Token版本号", DefaultValue = "1")]
-    public int TokenVersion { get; set; }
+    public int TokenVersion { get; set; } = 1;
 
     /// <summary>
     /// 最新密码修改时间

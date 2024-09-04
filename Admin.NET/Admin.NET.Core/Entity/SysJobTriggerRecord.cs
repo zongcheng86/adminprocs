@@ -48,7 +48,7 @@ public partial class SysJobTriggerRecord : EntityBaseId
     /// <summary>
     /// 触发器状态
     /// </summary>
-    [SugarColumn(ColumnDescription = "触发器状态")]
+    [SugarColumn(ColumnDescription = "触发器状态", DefaultValue = "1")]
     public TriggerStatus Status { get; set; } = TriggerStatus.Ready;
 
     /// <summary>

@@ -31,9 +31,9 @@ public partial class SysPrint : EntityTenant
     /// <summary>
     /// 打印类型
     /// </summary>
-    [SugarColumn(ColumnDescription = "打印类型")]
+    [SugarColumn(ColumnDescription = "打印类型", DefaultValue = "1")]
     [Required]
-    public virtual PrintTypeEnum? PrintType { get; set; }
+    public virtual PrintTypeEnum? PrintType { get; set; } = PrintTypeEnum.Browser;
 
     /// <summary>
     /// 客户端服务地址
@@ -51,13 +51,13 @@ public partial class SysPrint : EntityTenant
     /// <summary>
     /// 排序
     /// </summary>
-    [SugarColumn(ColumnDescription = "排序")]
+    [SugarColumn(ColumnDescription = "排序", DefaultValue = "100")]
     public int OrderNo { get; set; } = 100;
 
     /// <summary>
     /// 状态
     /// </summary>
-    [SugarColumn(ColumnDescription = "状态")]
+    [SugarColumn(ColumnDescription = "状态", DefaultValue = "1")]
     public StatusEnum Status { get; set; } = StatusEnum.Enable;
 
     /// <summary>

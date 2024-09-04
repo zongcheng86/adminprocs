@@ -81,7 +81,7 @@ public abstract class EntityBase : EntityBaseId, IDeletedFilter
     /// 软删除
     /// </summary>
     [SugarColumn(ColumnDescription = "软删除", DefaultValue = "false")]
-    public virtual bool IsDelete { get; set; }
+    public virtual bool IsDelete { get; set; } = false;
 }
 
 /// <summary>

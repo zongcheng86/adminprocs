@@ -37,7 +37,7 @@ public partial class SysCodeGenConfig : EntityBase
     /// 字段数据长度
     /// </summary>
     [SugarColumn(ColumnDescription = "字段数据长度", DefaultValue = "0")]
-    public int ColumnLength { get; set; }
+    public int ColumnLength { get; set; } = 0;
 
     /// <summary>
     /// 字段描述
@@ -202,7 +202,7 @@ public partial class SysCodeGenConfig : EntityBase
     /// <summary>
     /// 排序
     /// </summary>
-    [SugarColumn(ColumnDescription = "排序")]
+    [SugarColumn(ColumnDescription = "排序", DefaultValue = "100")]
     public int OrderNo { get; set; } = 100;
 
     /// <summary>

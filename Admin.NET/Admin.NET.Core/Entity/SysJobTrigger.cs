@@ -58,7 +58,7 @@ public partial class SysJobTrigger : EntityBaseId
     /// <summary>
     /// 状态
     /// </summary>
-    [SugarColumn(ColumnDescription = "状态")]
+    [SugarColumn(ColumnDescription = "状态", DefaultValue = "1")]
     public TriggerStatus Status { get; set; } = TriggerStatus.Ready;
 
     /// <summary>
@@ -118,25 +118,25 @@ public partial class SysJobTrigger : EntityBaseId
     /// <summary>
     /// 重试间隔时间（ms）
     /// </summary>
-    [SugarColumn(ColumnDescription = "重试间隔时间(ms)")]
+    [SugarColumn(ColumnDescription = "重试间隔时间(ms)", DefaultValue = "1000")]
     public int RetryTimeout { get; set; } = 1000;
 
     /// <summary>
     /// 是否立即启动
     /// </summary>
-    [SugarColumn(ColumnDescription = "是否立即启动")]
+    [SugarColumn(ColumnDescription = "是否立即启动", DefaultValue = "true")]
     public bool StartNow { get; set; } = true;
 
     /// <summary>
     /// 是否启动时执行一次
     /// </summary>
-    [SugarColumn(ColumnDescription = "是否启动时执行一次")]
+    [SugarColumn(ColumnDescription = "是否启动时执行一次", DefaultValue = "false")]
     public bool RunOnStart { get; set; } = false;
 
     /// <summary>
     /// 是否在启动时重置最大触发次数等于一次的作业
     /// </summary>
-    [SugarColumn(ColumnDescription = "是否重置触发次数")]
+    [SugarColumn(ColumnDescription = "是否重置触发次数", DefaultValue = "true")]
     public bool ResetOnlyOnce { get; set; } = true;
 
     /// <summary>

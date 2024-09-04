@@ -126,12 +126,12 @@ public partial class SysCodeGen : EntityBase
     /// <summary>
     /// 是否使用 Api Service
     /// </summary>
-    [SugarColumn(ColumnDescription = "是否使用 Api Service")]
+    [SugarColumn(ColumnDescription = "是否使用 Api Service", DefaultValue = "false")]
     public bool IsApiService { get; set; } = false;
 
     /// <summary>
-    /// 模板关系
+    /// 模板关系：SysCodeGenTemplateRelation表中的CodeGenId，注意禁止给CodeGenTemplateRelations手动赋值
     /// </summary>
-    [Navigate(NavigateType.OneToMany, nameof(SysCodeGenTemplateRelation.CodeGenId))]//SysCodeGenTemplateRelation表中的CodeGenId
-    public List<SysCodeGenTemplateRelation> CodeGenTemplateRelations { get; set; }//注意禁止给CodeGenTemplateRelations手动赋值
+    [Navigate(NavigateType.OneToMany, nameof(SysCodeGenTemplateRelation.CodeGenId))]
+    public List<SysCodeGenTemplateRelation> CodeGenTemplateRelations { get; set; }
 }

@@ -23,13 +23,13 @@ public partial class SysCodeGenTemplate : EntityBase
     /// <summary>
     /// 代码生成类型
     /// </summary>
-    [SugarColumn(ColumnDescription = "代码生成类型")]
+    [SugarColumn(ColumnDescription = "代码生成类型", DefaultValue = "2")]
     public CodeGenTypeEnum Type { get; set; } = CodeGenTypeEnum.Backend;
 
     /// <summary>
     /// 是否是内置模板（Y-是，N-否）
     /// </summary>
-    [SugarColumn(ColumnDescription = "是否是内置模板")]
+    [SugarColumn(ColumnDescription = "是否是内置模板", DefaultValue = "1")]
     public YesNoEnum SysFlag { get; set; } = YesNoEnum.Y;
 
     /// <summary>
@@ -55,6 +55,6 @@ public partial class SysCodeGenTemplate : EntityBase
     /// <summary>
     /// 排序
     /// </summary>
-    [SugarColumn(ColumnDescription = "排序")]
+    [SugarColumn(ColumnDescription = "排序", DefaultValue = "100")]
     public int OrderNo { get; set; } = 100;
 }

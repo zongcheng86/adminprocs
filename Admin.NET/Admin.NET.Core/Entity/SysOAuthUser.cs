@@ -32,7 +32,7 @@ public partial class SysOAuthUser : EntityBase
     /// <summary>
     /// 平台类型
     /// </summary>
-    [SugarColumn(ColumnDescription = "平台类型")]
+    [SugarColumn(ColumnDescription = "平台类型", DefaultValue = "1")]
     public PlatformTypeEnum PlatformType { get; set; } = PlatformTypeEnum.微信公众号;
 
     /// <summary>
