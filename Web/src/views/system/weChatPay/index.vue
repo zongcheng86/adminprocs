@@ -43,15 +43,15 @@
 					<template #default="scope">
 						<el-button
 							size="small"
-							text=""
+							text
 							type="primary"
 							v-if="scope.row.qrcodeContent != null && scope.row.qrcodeContent != '' && (scope.row.tradeState === '' || !scope.row.tradeState)"
 							@click="openQrDialog(scope.row.qrcodeContent)"
 						>
 							付款二维码
 						</el-button>
-						<el-button size="small" text="" type="primary" v-if="scope.row.tradeState === 'REFUND'" @click="openRefundDialog(scope.row.transactionId)">查看退款</el-button>
-						<el-button size="small" text="" type="primary" v-if="scope.row.tradeState === 'SUCCESS'" @click="doRefund(scope.row)">全额退款</el-button>
+						<el-button size="small" text type="primary" v-if="scope.row.tradeState === 'REFUND'" @click="openRefundDialog(scope.row.transactionId)">查看退款</el-button>
+						<el-button size="small" text type="primary" v-if="scope.row.tradeState === 'SUCCESS'" @click="doRefund(scope.row)">全额退款</el-button>
 					</template>
 				</el-table-column>
 			</el-table>
@@ -76,11 +76,11 @@
 				</div>
 			</template>
 			<el-form ref="ruleFormRef" label-width="auto">
-				<el-form-item label="商品">
-					<el-input v-model="addData.description" placeholder="必填" clearable />
+				<el-form-item label="商品名称" prop="description" :rules="[{ required: true, message: '商品名称不能为空', trigger: 'blur' }]">
+					<el-input v-model="addData.description" placeholder="商品名称" clearable />
 				</el-form-item>
-				<el-form-item label="金额(分)">
-					<el-input v-model="addData.total" placeholder="必填，填数字,单位是分" clearable />
+				<el-form-item label="金额(分)" prop="total" :rules="[{ required: true, message: '商品名称不能为空', trigger: 'blur' }]">
+					<el-input v-model="addData.total" placeholder="填数字,单位是分" clearable />
 				</el-form-item>
 				<el-form-item label="附加信息">
 					<el-input v-model="addData.attachment" clearable />
