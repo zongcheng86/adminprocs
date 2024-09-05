@@ -83,7 +83,7 @@ export interface SysPlugin {
      * @type {boolean}
      * @memberof SysPlugin
      */
-    isDelete?: boolean;
+    isDelete?: boolean | null;
 
     /**
      * 租户Id

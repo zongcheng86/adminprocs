@@ -83,7 +83,7 @@ export interface AddSysLdapInput {
      * @type {boolean}
      * @memberof AddSysLdapInput
      */
-    isDelete?: boolean;
+    isDelete?: boolean | null;
 
     /**
      * 租户Id

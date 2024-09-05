@@ -83,7 +83,7 @@ export interface AddConfigInput {
      * @type {boolean}
      * @memberof AddConfigInput
      */
-    isDelete?: boolean;
+    isDelete?: boolean | null;
 
     /**
      * 名称

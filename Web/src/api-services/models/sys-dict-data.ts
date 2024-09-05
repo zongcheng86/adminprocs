@@ -83,7 +83,7 @@ export interface SysDictData {
      * @type {boolean}
      * @memberof SysDictData
      */
-    isDelete?: boolean;
+    isDelete?: boolean | null;
 
     /**
      * 字典类型Id

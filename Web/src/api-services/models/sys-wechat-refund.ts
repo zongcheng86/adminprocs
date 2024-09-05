@@ -82,7 +82,7 @@ export interface SysWechatRefund {
      * @type {boolean}
      * @memberof SysWechatRefund
      */
-    isDelete?: boolean;
+    isDelete?: boolean | null;
 
     /**
      * 微信支付订单号(原支付交易对应的微信订单号)

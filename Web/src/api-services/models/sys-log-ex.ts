@@ -83,7 +83,7 @@ export interface SysLogEx {
      * @type {boolean}
      * @memberof SysLogEx
      */
-    isDelete?: boolean;
+    isDelete?: boolean | null;
 
     /**
      * 租户Id

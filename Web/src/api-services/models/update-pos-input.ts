@@ -83,7 +83,7 @@ export interface UpdatePosInput {
      * @type {boolean}
      * @memberof UpdatePosInput
      */
-    isDelete?: boolean;
+    isDelete?: boolean | null;
 
     /**
      * 租户Id

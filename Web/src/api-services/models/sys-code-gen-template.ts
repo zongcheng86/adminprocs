@@ -84,7 +84,7 @@ export interface SysCodeGenTemplate {
      * @type {boolean}
      * @memberof SysCodeGenTemplate
      */
-    isDelete?: boolean;
+    isDelete?: boolean | null;
 
     /**
      * 模板文件名

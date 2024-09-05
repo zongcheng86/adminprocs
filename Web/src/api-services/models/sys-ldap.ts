@@ -83,7 +83,7 @@ export interface SysLdap {
      * @type {boolean}
      * @memberof SysLdap
      */
-    isDelete?: boolean;
+    isDelete?: boolean | null;
 
     /**
      * 租户Id

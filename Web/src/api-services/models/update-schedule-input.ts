@@ -83,7 +83,7 @@ export interface UpdateScheduleInput {
      * @type {boolean}
      * @memberof UpdateScheduleInput
      */
-    isDelete?: boolean;
+    isDelete?: boolean | null;
 
     /**
      * 租户Id

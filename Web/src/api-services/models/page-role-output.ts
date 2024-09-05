@@ -85,7 +85,7 @@ export interface PageRoleOutput {
      * @type {boolean}
      * @memberof PageRoleOutput
      */
-    isDelete?: boolean;
+    isDelete?: boolean | null;
 
     /**
      * 租户Id

@@ -88,7 +88,7 @@ export interface SysUser {
      * @type {boolean}
      * @memberof SysUser
      */
-    isDelete?: boolean;
+    isDelete?: boolean | null;
 
     /**
      * 租户Id

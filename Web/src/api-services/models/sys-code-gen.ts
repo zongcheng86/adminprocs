@@ -83,7 +83,7 @@ export interface SysCodeGen {
      * @type {boolean}
      * @memberof SysCodeGen
      */
-    isDelete?: boolean;
+    isDelete?: boolean | null;
 
     /**
      * 作者姓名

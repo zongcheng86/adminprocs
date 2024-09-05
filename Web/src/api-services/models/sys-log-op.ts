@@ -83,7 +83,7 @@ export interface SysLogOp {
      * @type {boolean}
      * @memberof SysLogOp
      */
-    isDelete?: boolean;
+    isDelete?: boolean | null;
 
     /**
      * 租户Id

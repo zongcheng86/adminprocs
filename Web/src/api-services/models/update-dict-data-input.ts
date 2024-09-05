@@ -83,7 +83,7 @@ export interface UpdateDictDataInput {
      * @type {boolean}
      * @memberof UpdateDictDataInput
      */
-    isDelete?: boolean;
+    isDelete?: boolean | null;
 
     /**
      * 字典类型Id

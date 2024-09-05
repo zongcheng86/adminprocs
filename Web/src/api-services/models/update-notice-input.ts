@@ -84,7 +84,7 @@ export interface UpdateNoticeInput {
      * @type {boolean}
      * @memberof UpdateNoticeInput
      */
-    isDelete?: boolean;
+    isDelete?: boolean | null;
 
     /**
      * 标题

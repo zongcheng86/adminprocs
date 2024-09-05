@@ -82,7 +82,7 @@ export interface SysCodeGenConfig {
      * @type {boolean}
      * @memberof SysCodeGenConfig
      */
-    isDelete?: boolean;
+    isDelete?: boolean | null;
 
     /**
      * 代码生成主表Id

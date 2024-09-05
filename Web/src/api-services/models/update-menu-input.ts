@@ -85,7 +85,7 @@ export interface UpdateMenuInput {
      * @type {boolean}
      * @memberof UpdateMenuInput
      */
-    isDelete?: boolean;
+    isDelete?: boolean | null;
 
     /**
      * 父Id

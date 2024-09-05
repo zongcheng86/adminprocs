@@ -84,7 +84,7 @@ export interface SysOrg {
      * @type {boolean}
      * @memberof SysOrg
      */
-    isDelete?: boolean;
+    isDelete?: boolean | null;
 
     /**
      * 租户Id

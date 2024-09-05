@@ -88,7 +88,7 @@ export interface UserOutput {
      * @type {boolean}
      * @memberof UserOutput
      */
-    isDelete?: boolean;
+    isDelete?: boolean | null;
 
     /**
      * 租户Id

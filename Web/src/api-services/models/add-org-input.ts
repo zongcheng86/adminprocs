@@ -84,7 +84,7 @@ export interface AddOrgInput {
      * @type {boolean}
      * @memberof AddOrgInput
      */
-    isDelete?: boolean;
+    isDelete?: boolean | null;
 
     /**
      * 租户Id

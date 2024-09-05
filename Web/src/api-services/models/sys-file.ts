@@ -82,7 +82,7 @@ export interface SysFile {
      * @type {boolean}
      * @memberof SysFile
      */
-    isDelete?: boolean;
+    isDelete?: boolean | null;
 
     /**
      * 创建者部门Id

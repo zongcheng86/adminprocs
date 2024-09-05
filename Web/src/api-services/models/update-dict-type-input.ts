@@ -84,7 +84,7 @@ export interface UpdateDictTypeInput {
      * @type {boolean}
      * @memberof UpdateDictTypeInput
      */
-    isDelete?: boolean;
+    isDelete?: boolean | null;
 
     /**
      * 名称

@@ -83,7 +83,7 @@ export interface SysSchedule {
      * @type {boolean}
      * @memberof SysSchedule
      */
-    isDelete?: boolean;
+    isDelete?: boolean | null;
 
     /**
      * 租户Id
