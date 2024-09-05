@@ -115,11 +115,14 @@ public class SysCommonService : IDynamicApiController, ITransient
 
                 // 接口信息
                 var apiController = apiOuput.Children.FirstOrDefault(u => u.Name.Equals(controllerName));
-                var displayName = controllerActionDescriptor.MethodInfo.GetCustomAttribute<DisplayNameAttribute>(true)?.DisplayName;
+                apiDescription = controllerActionDescriptor.MethodInfo.GetCustomAttribute<ApiDescriptionSettingsAttribute>(true);
+                var apiText = apiDescription?.Description;
+                if (string.IsNullOrWhiteSpace(apiText))
+                    apiText = controllerActionDescriptor.MethodInfo.GetCustomAttribute<DisplayNameAttribute>(true)?.DisplayName;
                 apiController.Children.Add(new ApiOutput
                 {
                     Name = "",
-                    Text = displayName,
+                    Text = apiText,
                     Route = route,
                     HttpMethod = action.HttpMethod,
                     Order = apiDescription?.Order ?? 0,
