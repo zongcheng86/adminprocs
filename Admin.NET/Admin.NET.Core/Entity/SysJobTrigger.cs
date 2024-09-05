@@ -118,25 +118,25 @@ public partial class SysJobTrigger : EntityBaseId
     /// <summary>
     /// 重试间隔时间（ms）
     /// </summary>
-    [SugarColumn(ColumnDescription = "重试间隔时间(ms)", DefaultValue = "1000")]
-    public int RetryTimeout { get; set; } = 1000;
+    [SugarColumn(ColumnDescription = "重试间隔时间(ms)", DefaultValue = "3000")]
+    public int RetryTimeout { get; set; } = 3000;
 
     /// <summary>
     /// 是否立即启动
     /// </summary>
-    [SugarColumn(ColumnDescription = "是否立即启动", DefaultValue = "true")]
+    [SugarColumn(ColumnDescription = "是否立即启动")]
     public bool StartNow { get; set; } = true;
 
     /// <summary>
     /// 是否启动时执行一次
     /// </summary>
-    [SugarColumn(ColumnDescription = "是否启动时执行一次", DefaultValue = "false")]
+    [SugarColumn(ColumnDescription = "是否启动时执行一次")]
     public bool RunOnStart { get; set; } = false;
 
     /// <summary>
     /// 是否在启动时重置最大触发次数等于一次的作业
     /// </summary>
-    [SugarColumn(ColumnDescription = "是否重置触发次数", DefaultValue = "true")]
+    [SugarColumn(ColumnDescription = "是否重置触发次数")]
     public bool ResetOnlyOnce { get; set; } = true;
 
     /// <summary>

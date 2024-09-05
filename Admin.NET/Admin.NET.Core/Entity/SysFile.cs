@@ -106,6 +106,6 @@ public partial class SysFile : EntityTenantBaseData
     /// 是否公开
     /// 若为true则所有人都可以查看，默认只有自己或有权限的可以查看
     /// </summary>
-    [SugarColumn(ColumnDescription = "是否公开", DefaultValue = "false")]
+    [SugarColumn(ColumnDescription = "是否公开")]
     public bool IsPublic { get; set; } = false;
 }

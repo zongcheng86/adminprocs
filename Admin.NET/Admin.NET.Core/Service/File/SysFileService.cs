@@ -478,10 +478,10 @@ public class SysFileService : IDynamicApiController, ITransient
         if (ids == null || ids.Count == 0)
             return 0;
         return await _sysFileRep.AsUpdateable()
-            .SetColumns(m => m.RelationName == relationName)
-            .SetColumns(m => m.RelationId == relationId)
-            .SetColumns(m => m.BelongId == belongId)
-            .Where(m => ids.Contains(m.Id))
+            .SetColumns(u => u.RelationName == relationName)
+            .SetColumns(u => u.RelationId == relationId)
+            .SetColumns(u => u.BelongId == belongId)
+            .Where(u => ids.Contains(u.Id))
             .ExecuteCommandAsync();
     }
 
@@ -495,25 +495,24 @@ public class SysFileService : IDynamicApiController, ITransient
     public async Task<List<FileOutput>> GetRelationFiles([FromQuery] RelationQueryInput input)
     {
         return await _sysFileRep.AsQueryable()
-            .Where(m => !m.IsDelete)
-            .WhereIF(input.RelationId.HasValue && input.RelationId > 0, m => m.RelationId == input.RelationId)
-            .WhereIF(input.BelongId.HasValue && input.BelongId > 0, m => m.BelongId == input.BelongId.Value)
-            .WhereIF(!string.IsNullOrWhiteSpace(input.RelationName), m => m.RelationName == input.RelationName)
-            .WhereIF(!string.IsNullOrWhiteSpace(input.FileTypes), m => input.GetFileTypeBS().Contains(m.FileType))
-            .Select(m => new FileOutput
+            .WhereIF(input.RelationId.HasValue && input.RelationId > 0, u => u.RelationId == input.RelationId)
+            .WhereIF(input.BelongId.HasValue && input.BelongId > 0, u => u.BelongId == input.BelongId.Value)
+            .WhereIF(!string.IsNullOrWhiteSpace(input.RelationName), u => u.RelationName == input.RelationName)
+            .WhereIF(!string.IsNullOrWhiteSpace(input.FileTypes), u => input.GetFileTypeBS().Contains(u.FileType))
+            .Select(u => new FileOutput
             {
-                Id = m.Id,
-                FileType = m.FileType,
-                Name = m.FileName,
-                RelationId = m.RelationId,
-                BelongId = m.BelongId,
-                FilePath = m.FilePath,
-                SizeKb = m.SizeKb,
-                Suffix = m.Suffix,
-                RelationName = m.RelationName,
-                Url = SqlFunc.MergeString("/api/sysFile/Preview/", m.Id.ToString()),
-                CreateUserName = m.CreateUserName,
-                CreateTime = m.CreateTime,
+                Id = u.Id,
+                FileType = u.FileType,
+                Name = u.FileName,
+                RelationId = u.RelationId,
+                BelongId = u.BelongId,
+                FilePath = u.FilePath,
+                SizeKb = u.SizeKb,
+                Suffix = u.Suffix,
+                RelationName = u.RelationName,
+                Url = SqlFunc.MergeString("/api/sysFile/Preview/", u.Id.ToString()),
+                CreateUserName = u.CreateUserName,
+                CreateTime = u.CreateTime,
             })
            .ToListAsync();
     }

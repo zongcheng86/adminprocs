@@ -126,7 +126,7 @@ public partial class SysCodeGen : EntityBase
     /// <summary>
     /// 是否使用 Api Service
     /// </summary>
-    [SugarColumn(ColumnDescription = "是否使用 Api Service", DefaultValue = "false")]
+    [SugarColumn(ColumnDescription = "是否使用 Api Service")]
     public bool IsApiService { get; set; } = false;
 
     /// <summary>

@@ -52,13 +52,13 @@ public partial class SysJobDetail : EntityBaseId
     /// <summary>
     /// 是否并行执行
     /// </summary>
-    [SugarColumn(ColumnDescription = "是否并行执行", DefaultValue = "true")]
+    [SugarColumn(ColumnDescription = "是否并行执行")]
     public bool Concurrent { get; set; } = true;
 
     /// <summary>
     /// 是否扫描特性触发器
     /// </summary>
-    [SugarColumn(ColumnDescription = "是否扫描特性触发器", ColumnName = "annotation", DefaultValue = "false")]
+    [SugarColumn(ColumnDescription = "是否扫描特性触发器", ColumnName = "annotation")]
     public bool IncludeAnnotation { get; set; } = false;
 
     /// <summary>
