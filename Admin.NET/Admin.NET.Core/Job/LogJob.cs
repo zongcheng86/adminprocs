@@ -29,7 +29,7 @@ public class LogJob : IJob
         var db = serviceScope.ServiceProvider.GetRequiredService<ISqlSugarClient>().CopyNew();
         var sysConfigService = serviceScope.ServiceProvider.GetRequiredService<SysConfigService>();
 
-        var daysAgo = await sysConfigService.GetConfigValue<int>(ConfigConst.SysLogRetentionDays); // 日志保留天数
+        var daysAgo = await sysConfigService.GetConfigValueByCode<int>(ConfigConst.SysLogRetentionDays); // 日志保留天数
         await db.Deleteable<SysLogVis>().Where(u => u.CreateTime < DateTime.Now.AddDays(-daysAgo)).ExecuteCommandAsync(stoppingToken); // 删除访问日志
         await db.Deleteable<SysLogOp>().Where(u => u.CreateTime < DateTime.Now.AddDays(-daysAgo)).ExecuteCommandAsync(stoppingToken); // 删除操作日志
         await db.Deleteable<SysLogDiff>().Where(u => u.CreateTime < DateTime.Now.AddDays(-daysAgo)).ExecuteCommandAsync(stoppingToken); // 删除差异日志
@@ -44,7 +44,7 @@ public class LogJob : IJob
         _logger.LogInformation(msg);
 
         // 默认 3个月/90天 强制修改一次密码（将最新修改密码时间置空）
-        if (await sysConfigService.GetConfigValue<bool>(ConfigConst.SysForceChangePassword))
+        if (await sysConfigService.GetConfigValueByCode<bool>(ConfigConst.SysForceChangePassword))
         {
             var userIds = await db.Queryable<SysUser>()
                 .Where(u => SqlFunc.IsNullOrEmpty(u.LastChangePasswordTime) || (DateTime.Now - (DateTime)u.LastChangePasswordTime).Days > 90)

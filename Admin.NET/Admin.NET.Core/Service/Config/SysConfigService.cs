@@ -137,12 +137,12 @@ public class SysConfigService : IDynamicApiController, ITransient
     }
 
     /// <summary>
-    /// 获取参数配置值
+    /// 根据Code获取参数配置值
     /// </summary>
     /// <param name="code"></param>
     /// <returns></returns>
-    [NonAction]
-    public async Task<T> GetConfigValue<T>(string code)
+    [DisplayName("根据Code获取参数配置值")]
+    public async Task<T> GetConfigValueByCode<T>(string code)
     {
         if (string.IsNullOrWhiteSpace(code)) return default;
 
@@ -195,7 +195,7 @@ public class SysConfigService : IDynamicApiController, ITransient
     [NonAction]
     public async Task<int> GetTokenExpire()
     {
-        var tokenExpireStr = await GetConfigValue<string>(ConfigConst.SysTokenExpire);
+        var tokenExpireStr = await GetConfigValueByCode<string>(ConfigConst.SysTokenExpire);
         _ = int.TryParse(tokenExpireStr, out var tokenExpire);
         return tokenExpire == 0 ? 20 : tokenExpire;
     }
@@ -207,7 +207,7 @@ public class SysConfigService : IDynamicApiController, ITransient
     [NonAction]
     public async Task<int> GetRefreshTokenExpire()
     {
-        var refreshTokenExpireStr = await GetConfigValue<string>(ConfigConst.SysRefreshTokenExpire);
+        var refreshTokenExpireStr = await GetConfigValueByCode<string>(ConfigConst.SysRefreshTokenExpire);
         _ = int.TryParse(refreshTokenExpireStr, out var refreshTokenExpire);
         return refreshTokenExpire == 0 ? 40 : refreshTokenExpire;
     }
@@ -237,17 +237,17 @@ public class SysConfigService : IDynamicApiController, ITransient
     [DisplayName("获取系统信息")]
     public async Task<dynamic> GetSysInfo()
     {
-        var sysLogo = await GetConfigValue<string>(ConfigConst.SysWebLogo);
-        var sysTitle = await GetConfigValue<string>(ConfigConst.SysWebTitle);
-        var sysViceTitle = await GetConfigValue<string>(ConfigConst.SysWebViceTitle);
-        var sysViceDesc = await GetConfigValue<string>(ConfigConst.SysWebViceDesc);
-        var sysWatermark = await GetConfigValue<string>(ConfigConst.SysWebWatermark);
-        var sysCopyright = await GetConfigValue<string>(ConfigConst.SysWebCopyright);
-        var sysIcp = await GetConfigValue<string>(ConfigConst.SysWebIcp);
-        var sysIcpUrl = await GetConfigValue<string>(ConfigConst.SysWebIcpUrl);
-        var sysSecondVer = await GetConfigValue<bool>(ConfigConst.SysSecondVer);
-        var sysCaptcha = await GetConfigValue<bool>(ConfigConst.SysCaptcha);
-        var sysForceChangePassword = await GetConfigValue<bool>(ConfigConst.SysForceChangePassword);
+        var sysLogo = await GetConfigValueByCode<string>(ConfigConst.SysWebLogo);
+        var sysTitle = await GetConfigValueByCode<string>(ConfigConst.SysWebTitle);
+        var sysViceTitle = await GetConfigValueByCode<string>(ConfigConst.SysWebViceTitle);
+        var sysViceDesc = await GetConfigValueByCode<string>(ConfigConst.SysWebViceDesc);
+        var sysWatermark = await GetConfigValueByCode<string>(ConfigConst.SysWebWatermark);
+        var sysCopyright = await GetConfigValueByCode<string>(ConfigConst.SysWebCopyright);
+        var sysIcp = await GetConfigValueByCode<string>(ConfigConst.SysWebIcp);
+        var sysIcpUrl = await GetConfigValueByCode<string>(ConfigConst.SysWebIcpUrl);
+        var sysSecondVer = await GetConfigValueByCode<bool>(ConfigConst.SysSecondVer);
+        var sysCaptcha = await GetConfigValueByCode<bool>(ConfigConst.SysCaptcha);
+        var sysForceChangePassword = await GetConfigValueByCode<bool>(ConfigConst.SysForceChangePassword);
 
         return new
         {
@@ -277,7 +277,7 @@ public class SysConfigService : IDynamicApiController, ITransient
         if (!string.IsNullOrEmpty(input.SysLogoBase64))
         {
             // 旧图标文件相对路径
-            var oldSysLogoRelativeFilePath = await GetConfigValue<string>(ConfigConst.SysWebLogo) ?? "";
+            var oldSysLogoRelativeFilePath = await GetConfigValueByCode<string>(ConfigConst.SysWebLogo) ?? "";
             var oldSysLogoAbsoluteFilePath = Path.Combine(App.WebHostEnvironment.WebRootPath, oldSysLogoRelativeFilePath.TrimStart('/'));
 
             var groups = Regex.Match(input.SysLogoBase64, @"data:image/(?<type>.+?);base64,(?<data>.+)").Groups;

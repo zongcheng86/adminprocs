@@ -80,7 +80,7 @@ public class SysOnlineUserService : IDynamicApiController, ITransient
     [NonAction]
     public async Task SingleLogin(long userId, LoginModeEnum loginMode)
     {
-        if (await _sysConfigService.GetConfigValue<bool>(ConfigConst.SysSingleLogin))
+        if (await _sysConfigService.GetConfigValueByCode<bool>(ConfigConst.SysSingleLogin))
         {
             var users = await _sysOnlineUerRep.GetListAsync(u => u.UserId == userId);
             foreach (var user in users)

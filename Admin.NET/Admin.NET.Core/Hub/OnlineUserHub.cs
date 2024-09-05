@@ -68,7 +68,7 @@ public class OnlineUserHub : Hub<IOnlineUserHub>
         await _sysOnlineUerRep.InsertAsync(user);
 
         // 是否开启单用户登录
-        if (await _sysConfigService.GetConfigValue<bool>(ConfigConst.SysSingleLogin))
+        if (await _sysConfigService.GetConfigValueByCode<bool>(ConfigConst.SysSingleLogin))
         {
             _sysCacheService.HashAdd(CacheConst.KeyUserOnline, "" + user.UserId + loginMode, user);
         }
@@ -108,7 +108,7 @@ public class OnlineUserHub : Hub<IOnlineUserHub>
         await _sysOnlineUerRep.DeleteByIdAsync(user.Id);
 
         // 是否开启单用户登录
-        if (await _sysConfigService.GetConfigValue<bool>(ConfigConst.SysSingleLogin))
+        if (await _sysConfigService.GetConfigValueByCode<bool>(ConfigConst.SysSingleLogin))
         {
             _sysCacheService.HashDel<SysOnlineUser>(CacheConst.KeyUserOnline, "" + user.UserId + user.LoginMode);
             // _sysCacheService.Remove(CacheConst.KeyUserOnline + user.UserId);

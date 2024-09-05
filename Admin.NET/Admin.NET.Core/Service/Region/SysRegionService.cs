@@ -153,7 +153,7 @@ public class SysRegionService : IDynamicApiController, ITransient
     [DisplayName("同步行政区域（国家统计局）")]
     public async Task SyncRegionStats(SyncInput input)
     {
-        var syncLevel = await _sysConfigService.GetConfigValue<int>(ConfigConst.SysRegionSyncLevel);
+        var syncLevel = await _sysConfigService.GetConfigValueByCode<int>(ConfigConst.SysRegionSyncLevel);
         if (syncLevel < 1 || syncLevel > 5)
             syncLevel = 3;//默认区县级
 
