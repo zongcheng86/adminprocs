@@ -137,11 +137,22 @@ public class SysConfigService : IDynamicApiController, ITransient
     }
 
     /// <summary>
-    /// 根据Code获取参数配置值
+    /// 根据Code获取参数配置值 🔖
     /// </summary>
     /// <param name="code"></param>
     /// <returns></returns>
     [DisplayName("根据Code获取参数配置值")]
+    public async Task<string> GetConfigValueByCode(string code)
+    {
+        return await GetConfigValueByCode<string>(code);
+    }
+
+    /// <summary>
+    /// 获取参数配置值
+    /// </summary>
+    /// <param name="code"></param>
+    /// <returns></returns>
+    [NonAction]
     public async Task<T> GetConfigValueByCode<T>(string code)
     {
         if (string.IsNullOrWhiteSpace(code)) return default;
