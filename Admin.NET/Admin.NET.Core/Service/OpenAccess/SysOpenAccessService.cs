@@ -12,7 +12,7 @@ namespace Admin.NET.Core.Service;
 /// <summary>
 /// 开放接口身份服务 🧩
 /// </summary>
-[ApiDescriptionSettings(Order = 244)]
+[ApiDescriptionSettings(Order = 244, Description = "开放接口")]
 public class SysOpenAccessService : IDynamicApiController, ITransient
 {
     private readonly SqlSugarRepository<SysOpenAccess> _sysOpenAccessRep;

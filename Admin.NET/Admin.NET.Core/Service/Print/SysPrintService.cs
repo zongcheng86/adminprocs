@@ -9,7 +9,7 @@ namespace Admin.NET.Core.Service;
 /// <summary>
 /// 系统打印模板服务 🧩
 /// </summary>
-[ApiDescriptionSettings(Order = 305)]
+[ApiDescriptionSettings(Order = 305, Description = "打印模板")]
 public class SysPrintService : IDynamicApiController, ITransient
 {
     private readonly SqlSugarRepository<SysPrint> _sysPrintRep;

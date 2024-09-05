@@ -9,7 +9,7 @@ namespace Admin.NET.Core.Service;
 /// <summary>
 /// 系统菜单服务 🧩
 /// </summary>
-[ApiDescriptionSettings(Order = 450)]
+[ApiDescriptionSettings(Order = 450, Description = "系统菜单")]
 public class SysMenuService : IDynamicApiController, ITransient
 {
     private readonly UserManager _userManager;

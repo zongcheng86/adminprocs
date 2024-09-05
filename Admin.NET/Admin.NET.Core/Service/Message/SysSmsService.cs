@@ -15,7 +15,7 @@ namespace Admin.NET.Core.Service;
 /// 系统短信服务 🧩
 /// </summary>
 [AllowAnonymous]
-[ApiDescriptionSettings(Order = 150)]
+[ApiDescriptionSettings(Order = 150, Description = "短信发送")]
 public class SysSmsService : IDynamicApiController, ITransient
 {
     private readonly SMSOptions _smsOptions;

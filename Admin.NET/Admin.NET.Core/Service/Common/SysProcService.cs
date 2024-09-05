@@ -9,7 +9,7 @@ namespace Admin.NET.Core.Service;
 /// <summary>
 /// 系统存储过程服务 🧩
 /// </summary>
-[ApiDescriptionSettings(Order = 102)]
+[ApiDescriptionSettings(Order = 102, Description = "存储过程")]
 public class SysProcService : IDynamicApiController, ITransient
 {
     private readonly ISqlSugarClient _db;

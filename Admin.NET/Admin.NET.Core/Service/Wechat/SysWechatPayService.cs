@@ -12,7 +12,7 @@ namespace Admin.NET.Core.Service;
 /// <summary>
 /// 微信支付服务 🧩
 /// </summary>
-[ApiDescriptionSettings(Order = 210)]
+[ApiDescriptionSettings(Order = 210, Description = "微信支付")]
 public class SysWechatPayService : IDynamicApiController, ITransient
 {
     private readonly SqlSugarRepository<SysWechatPay> _sysWechatPayRep;

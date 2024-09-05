@@ -9,7 +9,7 @@ namespace Admin.NET.Core.Service;
 /// <summary>
 /// 系统访问日志服务 🧩
 /// </summary>
-[ApiDescriptionSettings(Order = 340)]
+[ApiDescriptionSettings(Order = 340, Description = "访问日志")]
 public class SysLogVisService : IDynamicApiController, ITransient
 {
     private readonly SqlSugarRepository<SysLogVis> _sysLogVisRep;

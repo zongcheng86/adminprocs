@@ -10,7 +10,7 @@ namespace Admin.NET.Plugin.GoView.Service;
 /// 系统登录服务 🧩
 /// </summary>
 [UnifyProvider("GoView")]
-[ApiDescriptionSettings(GoViewConst.GroupName, Module = "goview", Name = "sys", Order = 100)]
+[ApiDescriptionSettings(GoViewConst.GroupName, Module = "goview", Name = "sys", Order = 100, Description = "系统登录")]
 public class GoViewSysService : IDynamicApiController
 {
     private readonly SysAuthService _sysAuthService;

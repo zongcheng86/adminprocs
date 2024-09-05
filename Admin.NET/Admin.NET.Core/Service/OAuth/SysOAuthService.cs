@@ -10,10 +10,10 @@ using System.Security.Claims;
 namespace Admin.NET.Core.Service;
 
 /// <summary>
-/// 系统OAuth服务 🧩
+/// 系统OAuth授权服务 🧩
 /// </summary>
 [AllowAnonymous]
-[ApiDescriptionSettings(Order = 498)]
+[ApiDescriptionSettings(Order = 498, Description = "OAuth授权")]
 public class SysOAuthService : IDynamicApiController, ITransient
 {
     private readonly IHttpContextAccessor _httpContextAccessor;

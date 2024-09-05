@@ -9,7 +9,7 @@ namespace Admin.NET.Core.Service;
 /// <summary>
 /// 系统操作日志服务 🧩
 /// </summary>
-[ApiDescriptionSettings(Order = 360)]
+[ApiDescriptionSettings(Order = 360, Description = "操作日志")]
 public class SysLogOpService : IDynamicApiController, ITransient
 {
     private readonly SqlSugarRepository<SysLogOp> _sysLogOpRep;

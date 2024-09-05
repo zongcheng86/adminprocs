@@ -9,7 +9,7 @@ namespace Admin.NET.Core.Service;
 /// <summary>
 /// 系统常量服务 🧩
 /// </summary>
-[ApiDescriptionSettings(Order = 280)]
+[ApiDescriptionSettings(Order = 280, Description = "系统常量")]
 public class SysConstService : IDynamicApiController, ITransient
 {
     private readonly SysCacheService _sysCacheService;

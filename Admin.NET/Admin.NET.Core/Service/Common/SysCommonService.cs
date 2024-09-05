@@ -15,7 +15,7 @@ namespace Admin.NET.Core.Service;
 /// <summary>
 /// 系统通用服务 🧩
 /// </summary>
-[ApiDescriptionSettings(Order = 101)]
+[ApiDescriptionSettings(Order = 101, Description = "通用接口")]
 [AllowAnonymous]
 public class SysCommonService : IDynamicApiController, ITransient
 {
@@ -83,7 +83,8 @@ public class SysCommonService : IDynamicApiController, ITransient
 
             var apiOuput = new ApiOutput
             {
-                Name = string.IsNullOrWhiteSpace(group.GroupName) ? "系统接口" : group.GroupName,
+                Name = "",
+                Text = string.IsNullOrWhiteSpace(group.GroupName) ? "系统接口" : group.GroupName,
                 Route = "",
             };
             // 获取分组的所有接口
@@ -105,6 +106,7 @@ public class SysCommonService : IDynamicApiController, ITransient
                     apiOuput.Children.Add(new ApiOutput
                     {
                         Name = controllerName,
+                        Text = apiDescription.Description,
                         Route = "",
                         Order = apiDescription?.Order ?? 0,
                     });
@@ -115,7 +117,8 @@ public class SysCommonService : IDynamicApiController, ITransient
                 var displayName = controllerActionDescriptor.MethodInfo.GetCustomAttribute<DisplayNameAttribute>(true)?.DisplayName;
                 apiController.Children.Add(new ApiOutput
                 {
-                    Name = displayName,
+                    Name = "",
+                    Text = displayName,
                     Route = route,
                     HttpMethod = action.HttpMethod,
                     Order = apiDescription?.Order ?? 0,

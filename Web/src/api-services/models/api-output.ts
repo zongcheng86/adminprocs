@@ -30,6 +30,14 @@ export interface ApiOutput {
     name?: string | null;
 
     /**
+     * 描述
+     *
+     * @type {string}
+     * @memberof ApiOutput
+     */
+    text?: string | null;
+
+    /**
      * 路由
      *
      * @type {string}

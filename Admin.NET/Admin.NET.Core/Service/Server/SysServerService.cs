@@ -9,7 +9,7 @@ namespace Admin.NET.Core.Service;
 /// <summary>
 /// 系统服务器监控服务 🧩
 /// </summary>
-[ApiDescriptionSettings(Order = 290)]
+[ApiDescriptionSettings(Order = 290, Description = "服务器监控")]
 public class SysServerService : IDynamicApiController, ITransient
 {
     public SysServerService()

@@ -17,6 +17,11 @@ public class ApiOutput
     public string Name { get; set; }
 
     /// <summary>
+    /// 描述
+    /// </summary>
+    public string Text { get; set; }
+
+    /// <summary>
     /// 路由
     /// </summary>
     public string Route { get; set; }

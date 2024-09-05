@@ -9,7 +9,7 @@ namespace Admin.NET.Core.Service;
 /// <summary>
 /// 系统用户服务 🧩
 /// </summary>
-[ApiDescriptionSettings(Order = 490)]
+[ApiDescriptionSettings(Order = 490, Description = "系统用户")]
 public class SysUserService : IDynamicApiController, ITransient
 {
     private readonly UserManager _userManager;

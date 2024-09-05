@@ -9,7 +9,7 @@ namespace Admin.NET.Core.Service;
 /// <summary>
 /// APIJSON服务 🧩
 /// </summary>
-[ApiDescriptionSettings(Order = 100)]
+[ApiDescriptionSettings(Order = 100, Description = "APIJSON")]
 public class APIJSONService : IDynamicApiController, ITransient
 {
     private readonly ISqlSugarClient _db;

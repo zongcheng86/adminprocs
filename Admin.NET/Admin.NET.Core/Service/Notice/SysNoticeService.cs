@@ -9,7 +9,7 @@ namespace Admin.NET.Core.Service;
 /// <summary>
 /// 系统通知公告服务 🧩
 /// </summary>
-[ApiDescriptionSettings(Order = 380)]
+[ApiDescriptionSettings(Order = 380, Description = "通知公告")]
 public class SysNoticeService : IDynamicApiController, ITransient
 {
     private readonly UserManager _userManager;

@@ -11,7 +11,7 @@ namespace Admin.NET.Core.Service;
 /// <summary>
 /// 系统在线用户服务 🧩
 /// </summary>
-[ApiDescriptionSettings(Order = 300)]
+[ApiDescriptionSettings(Order = 300, Description = "在线用户")]
 public class SysOnlineUserService : IDynamicApiController, ITransient
 {
     private readonly SysConfigService _sysConfigService;

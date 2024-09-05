@@ -9,7 +9,7 @@ namespace Admin.NET.Core.Service;
 /// <summary>
 /// 系统角色服务 🧩
 /// </summary>
-[ApiDescriptionSettings(Order = 480)]
+[ApiDescriptionSettings(Order = 480, Description = "系统角色")]
 public class SysRoleService : IDynamicApiController, ITransient
 {
     private readonly UserManager _userManager;

@@ -9,7 +9,7 @@ namespace Admin.NET.Core.Service;
 /// <summary>
 /// 系统异常日志服务 🧩
 /// </summary>
-[ApiDescriptionSettings(Order = 350)]
+[ApiDescriptionSettings(Order = 350, Description = "异常日志")]
 public class SysLogExService : IDynamicApiController, ITransient
 {
     private readonly SqlSugarRepository<SysLogEx> _sysLogExRep;

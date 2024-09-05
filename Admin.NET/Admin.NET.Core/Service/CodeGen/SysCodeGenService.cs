@@ -11,7 +11,7 @@ namespace Admin.NET.Core.Service;
 /// <summary>
 /// 系统代码生成器服务 🧩
 /// </summary>
-[ApiDescriptionSettings(Order = 270)]
+[ApiDescriptionSettings(Order = 270, Description = "代码生成器")]
 public class SysCodeGenService : IDynamicApiController, ITransient
 {
     private readonly ISqlSugarClient _db;

@@ -11,7 +11,7 @@ namespace Admin.NET.Core.Service;
 /// <summary>
 /// 系统消息发送服务 🧩
 /// </summary>
-[ApiDescriptionSettings(Order = 370)]
+[ApiDescriptionSettings(Order = 370, Description = "消息发送")]
 public class SysMessageService : IDynamicApiController, ITransient
 {
     private readonly SysCacheService _sysCacheService;

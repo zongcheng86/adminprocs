@@ -10,7 +10,7 @@ namespace Admin.NET.Core.Service;
 /// 系统用户菜单快捷导航服务 🧩
 /// </summary>
 [AllowAnonymous]
-[ApiDescriptionSettings(Order = 445)]
+[ApiDescriptionSettings(Order = 445, Description = "菜单快捷导航")]
 public class SysUserMenuService : IDynamicApiController, ITransient
 {
     private readonly SqlSugarRepository<SysUserMenu> _sysUserMenuRep;

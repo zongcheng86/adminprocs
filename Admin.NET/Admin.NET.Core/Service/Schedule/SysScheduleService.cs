@@ -10,7 +10,7 @@ namespace Admin.NET.Core.Service;
 /// 系统日程服务 🧩
 /// </summary>
 [AllowAnonymous]
-[ApiDescriptionSettings(Order = 295)]
+[ApiDescriptionSettings(Order = 295, Description = "系统日程")]
 public class SysScheduleService : IDynamicApiController, ITransient
 {
     private readonly UserManager _userManager;

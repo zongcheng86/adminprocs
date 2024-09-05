@@ -9,7 +9,7 @@ namespace Admin.NET.Core.Service;
 /// <summary>
 /// 系统枚举服务 🧩
 /// </summary>
-[ApiDescriptionSettings(Order = 275)]
+[ApiDescriptionSettings(Order = 275, Description = "系统枚举")]
 public class SysEnumService : IDynamicApiController, ITransient
 {
     private readonly EnumOptions _enumOptions;

@@ -9,7 +9,7 @@ namespace Admin.NET.Core.Service;
 /// <summary>
 /// 系统字典值服务 🧩
 /// </summary>
-[ApiDescriptionSettings(Order = 420)]
+[ApiDescriptionSettings(Order = 420, Description = "系统字典值")]
 public class SysDictDataService : IDynamicApiController, ITransient
 {
     private readonly SqlSugarRepository<SysDictData> _sysDictDataRep;

@@ -13,7 +13,7 @@ namespace Admin.NET.Core.Service;
 /// <summary>
 /// 系统行政区域服务 🧩
 /// </summary>
-[ApiDescriptionSettings(Order = 310)]
+[ApiDescriptionSettings(Order = 310, Description = "行政区域")]
 public class SysRegionService : IDynamicApiController, ITransient
 {
     private readonly SqlSugarRepository<SysRegion> _sysRegionRep;

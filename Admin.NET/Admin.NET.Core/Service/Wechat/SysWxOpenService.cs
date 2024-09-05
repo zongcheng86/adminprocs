@@ -9,7 +9,7 @@ namespace Admin.NET.Core.Service;
 /// <summary>
 /// 微信小程序服务 🧩
 /// </summary>
-[ApiDescriptionSettings(Order = 240)]
+[ApiDescriptionSettings(Order = 240, Description = "微信小程序")]
 public class SysWxOpenService : IDynamicApiController, ITransient
 {
     private readonly SqlSugarRepository<SysOAuthUser> _sysOAuthUserRep;

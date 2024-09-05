@@ -13,7 +13,7 @@ namespace Admin.NET.Core.Service;
 /// 系统登录授权服务 🧩
 /// </summary>
 [AllowAnonymous]
-[ApiDescriptionSettings(Order = 500)]
+[ApiDescriptionSettings(Order = 500, Description = "登录授权")]
 public class SysAuthService : IDynamicApiController, ITransient
 {
     private readonly UserManager _userManager;

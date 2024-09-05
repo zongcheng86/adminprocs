@@ -9,7 +9,7 @@ namespace Admin.NET.Core.Service;
 /// <summary>
 /// 系统代码生成配置服务 🧩
 /// </summary>
-[ApiDescriptionSettings(Order = 260)]
+[ApiDescriptionSettings(Order = 260, Description = "代码生成配置")]
 public class SysCodeGenConfigService : IDynamicApiController, ITransient
 {
     private readonly ISqlSugarClient _db;

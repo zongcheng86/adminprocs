@@ -9,7 +9,7 @@ namespace Admin.NET.Core.Service;
 /// <summary>
 /// 系统OAuth账号服务 🧩
 /// </summary>
-[ApiDescriptionSettings(Order = 488)]
+[ApiDescriptionSettings(Order = 488, Description = "OAuth账号")]
 public class SysOAuthUserService : IDynamicApiController, ITransient
 {
     private readonly SqlSugarRepository<SysOAuthUser> _sysOAuthUserRep;

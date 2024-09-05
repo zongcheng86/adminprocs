@@ -12,7 +12,7 @@ namespace Admin.NET.Core.Service;
 /// <summary>
 /// 系统缓存服务 🧩
 /// </summary>
-[ApiDescriptionSettings(Order = 400)]
+[ApiDescriptionSettings(Order = 400, Description = "系统缓存")]
 public class SysCacheService : IDynamicApiController, ISingleton
 {
     private static ICacheProvider _cacheProvider;

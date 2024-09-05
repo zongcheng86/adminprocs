@@ -9,7 +9,7 @@ namespace Admin.NET.Core.Service;
 /// <summary>
 /// 系统机构服务 🧩
 /// </summary>
-[ApiDescriptionSettings(Order = 470)]
+[ApiDescriptionSettings(Order = 470, Description = "系统机构")]
 public class SysOrgService : IDynamicApiController, ITransient
 {
     private readonly UserManager _userManager;

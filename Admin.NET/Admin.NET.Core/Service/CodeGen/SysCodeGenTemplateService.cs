@@ -9,7 +9,7 @@ namespace Admin.NET.Core.Service;
 /// <summary>
 /// 系统代码生成模板配置服务 🧩
 /// </summary>
-[ApiDescriptionSettings(Order = 260)]
+[ApiDescriptionSettings(Order = 260, Description = "代码生成模板配置")]
 public class SysCodeGenTemplateService : IDynamicApiController, ITransient
 {
     private readonly SqlSugarRepository<SysCodeGenTemplate> _codeGenTemplateRep;

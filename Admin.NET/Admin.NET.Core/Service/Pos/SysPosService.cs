@@ -9,7 +9,7 @@ namespace Admin.NET.Core.Service;
 /// <summary>
 /// 系统职位服务 🧩
 /// </summary>
-[ApiDescriptionSettings(Order = 460)]
+[ApiDescriptionSettings(Order = 460, Description = "系统职位")]
 public class SysPosService : IDynamicApiController, ITransient
 {
     private readonly UserManager _userManager;

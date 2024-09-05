@@ -16,7 +16,7 @@ namespace Admin.NET.Application.Service.App;
 /// <summary>
 /// 移动应用服务
 /// </summary>
-[ApiDescriptionSettings(ApplicationConst.GroupName, Order = 500)]
+[ApiDescriptionSettings(ApplicationConst.GroupName, Order = 500, Description = "移动应用")]
 public class AppAuthService : IDynamicApiController, ITransient
 {
     private readonly AppUserManager _appUserManager;

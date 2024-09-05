@@ -13,7 +13,7 @@ namespace Admin.NET.Core.Service;
 /// <summary>
 /// 系统数据库管理服务 🧩
 /// </summary>
-[ApiDescriptionSettings(Order = 250)]
+[ApiDescriptionSettings(Order = 250, Description = "数据库管理")]
 public class SysDatabaseService : IDynamicApiController, ITransient
 {
     private readonly ISqlSugarClient _db;

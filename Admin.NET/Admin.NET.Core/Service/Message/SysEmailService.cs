@@ -12,7 +12,7 @@ namespace Admin.NET.Core.Service;
 /// <summary>
 /// 系统邮件发送服务 🧩
 /// </summary>
-[ApiDescriptionSettings(Order = 370)]
+[ApiDescriptionSettings(Order = 370, Description = "邮件发送")]
 public class SysEmailService : IDynamicApiController, ITransient
 {
     private readonly EmailOptions _emailOptions;

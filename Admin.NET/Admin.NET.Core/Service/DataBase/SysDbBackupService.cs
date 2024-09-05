@@ -9,7 +9,7 @@ namespace Admin.NET.Core.Service;
 /// <summary>
 /// 系统数据库备份服务 🧩
 /// </summary>
-[ApiDescriptionSettings(Order = 255)]
+[ApiDescriptionSettings(Order = 255, Description = "数据库备份")]
 public class SysDbBackupService : IDynamicApiController, ITransient
 {
     private readonly SqlSugarRepository<SysUser> _sysUserRep;
