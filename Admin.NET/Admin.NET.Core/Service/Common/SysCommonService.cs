@@ -101,12 +101,13 @@ public class SysCommonService : IDynamicApiController, ITransient
                     continue;
                 var apiDescription = controllerActionDescriptor.ControllerTypeInfo.GetCustomAttribute<ApiDescriptionSettingsAttribute>(true);
                 var controllerName = controllerActionDescriptor.ControllerName;
+                var controllerText = apiDescription?.Description;
                 if (!apiOuput.Children.Exists(u => u.Name == controllerName))
                 {
                     apiOuput.Children.Add(new ApiOutput
                     {
                         Name = controllerName,
-                        Text = apiDescription.Description,
+                        Text = string.IsNullOrWhiteSpace(controllerText) ? controllerName : controllerText,
                         Route = "",
                         Order = apiDescription?.Order ?? 0,
                     });
