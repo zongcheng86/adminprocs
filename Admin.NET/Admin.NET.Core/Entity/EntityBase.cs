@@ -34,7 +34,7 @@ public abstract class EntityBase : EntityBaseId, IDeletedFilter
     /// 更新时间
     /// </summary>
     [SugarColumn(ColumnDescription = "更新时间")]
-    public virtual DateTime UpdateTime { get; set; }
+    public virtual DateTime? UpdateTime { get; set; }
 
     /// <summary>
     /// 创建者Id
