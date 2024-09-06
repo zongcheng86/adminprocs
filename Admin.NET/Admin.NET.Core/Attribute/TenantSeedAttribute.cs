@@ -7,10 +7,10 @@
 namespace Admin.NET.Core;
 
 /// <summary>
-/// 业务应用种子特性
+/// 租户种子数据特性
 /// </summary>
 [SuppressSniffer]
 [AttributeUsage(AttributeTargets.Class, AllowMultiple = true, Inherited = true)]
-public class AppSeedAttribute : Attribute
+public class TenantSeedAttribute : Attribute
 {
 }

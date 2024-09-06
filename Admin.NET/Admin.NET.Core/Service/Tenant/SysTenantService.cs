@@ -471,7 +471,7 @@ public class SysTenantService : IDynamicApiController, ITransient
         if (string.IsNullOrWhiteSpace(tenant.Connection) || tenant.Connection.Length < 10)
             throw Oops.Oh(ErrorCodeEnum.Z1004);
 
-        SqlSugarSetup.InitTenantData(_sysTenantRep.AsTenant(), SqlSugarConst.MainConfigId.ToLong());
+        SqlSugarSetup.InitTenantData(_sysTenantRep.AsTenant(), tenant.Id);
     }
 
     /// <summary>

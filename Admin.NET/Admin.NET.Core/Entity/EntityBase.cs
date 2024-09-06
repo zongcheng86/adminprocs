@@ -34,7 +34,7 @@ public abstract class EntityBase : EntityBaseId, IDeletedFilter
     /// 更新时间
     /// </summary>
     [SugarColumn(ColumnDescription = "更新时间")]
-    public virtual DateTime? UpdateTime { get; set; }
+    public virtual DateTime UpdateTime { get; set; }
 
     /// <summary>
     /// 创建者Id
@@ -81,7 +81,7 @@ public abstract class EntityBase : EntityBaseId, IDeletedFilter
     /// 软删除
     /// </summary>
     [SugarColumn(ColumnDescription = "软删除")]
-    public virtual bool? IsDelete { get; set; } = false;
+    public virtual bool IsDelete { get; set; } = false;
 }
 
 /// <summary>
