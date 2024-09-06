@@ -16,7 +16,8 @@
     "SecretKey": "",
     "IsEnableHttps": false, // 是否启用HTTPS
     "IsEnableCache": true, // 是否启用缓存
-    "Bucket": "admin.net"
+    "Bucket": "admin.net",
+    "CustomHost": "" // 自定义Host，用于拼接外链的Host，留空则使用Endpoint拼接。由于公司MinioApi必须白名单IP访问，对外访问是另一个域名并且只许Get请求
   },
   "SSHProvider": {
     "IsEnable": false,
