@@ -97,9 +97,17 @@
 					</el-col>
 					<el-col :xs="24" :sm="24" :md="24" :lg="24" :xl="24" class="mb20">
 						<el-form-item label="从库连接串">
+							<template v-slot:label>
+								<div>
+									从库连接串
+									<el-tooltip raw-content content='格式：[{"HitRate":10, "ConnectionString":"xxx"},{"HitRate":10, "ConnectionString":"xxx"}]' placement="top">
+										<SvgIcon name="fa fa-question-circle-o" :size="16" style="vertical-align: middle" />
+									</el-tooltip>
+								</div>
+							</template>
 							<el-input
 								v-model="state.ruleForm.slaveConnections"
-								placeholder="格式：[{'HitRate':10, 'ConnectionString':'xxx'},{'HitRate':10, 'ConnectionString':'xxx'}]"
+								placeholder='格式：[{"HitRate":10, "ConnectionString":"xxx"},{"HitRate":10, "ConnectionString":"xxx"}]'
 								clearable
 								type="textarea"
 								:disabled="state.ruleForm.tenantType == 0 && state.ruleForm.tenantType != undefined"

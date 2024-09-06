@@ -80,6 +80,7 @@ public class SysTenantService : IDynamicApiController, ITransient
                 DbType = u.DbType,
                 Connection = u.Connection,
                 ConfigId = u.ConfigId,
+                SlaveConnections = u.SlaveConnections,
                 OrderNo = u.OrderNo,
                 Remark = u.Remark,
                 Status = u.Status,
@@ -118,7 +119,7 @@ public class SysTenantService : IDynamicApiController, ITransient
         if (isExist) throw Oops.Oh(ErrorCodeEnum.D1301);
 
         // 从库配置判断
-        if (!string.IsNullOrWhiteSpace(input.SlaveConnections) && !JSON.IsValid(input.SlaveConnections))
+        if (input.TenantType == TenantTypeEnum.Db && (string.IsNullOrWhiteSpace(input.SlaveConnections) || !JSON.IsValid(input.SlaveConnections, true)))
             throw Oops.Oh(ErrorCodeEnum.D1302);
 
         switch (input.TenantType)
@@ -329,7 +330,7 @@ public class SysTenantService : IDynamicApiController, ITransient
                 throw Oops.Oh(ErrorCodeEnum.D3004);
         }
         // 从库配置判断
-        if (!string.IsNullOrWhiteSpace(input.SlaveConnections) && !JSON.IsValid(input.SlaveConnections))
+        if (input.TenantType == TenantTypeEnum.Db && (string.IsNullOrWhiteSpace(input.SlaveConnections) || !JSON.IsValid(input.SlaveConnections, true)))
             throw Oops.Oh(ErrorCodeEnum.D1302);
 
         await _sysTenantRep.AsUpdateable(input.Adapt<TenantOutput>()).IgnoreColumns(true).ExecuteCommandAsync();

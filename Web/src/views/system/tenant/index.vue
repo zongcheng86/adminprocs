@@ -152,10 +152,10 @@ const options = useVxeTable<TenantOutput>(
 			{ field: 'dbType', title: '数据库类型', minWidth: 120, showOverflow: 'tooltip', slots: { default: 'row_dbType' } },
 			{ field: 'configId', title: '数据库标识', minWidth: 150, showOverflow: 'tooltip' },
 			{ field: 'connection', title: '数据库连接', minWidth: 300, showOverflow: 'tooltip' },
-			{ field: 'slaveConnections', title: '从库连接', showOverflow: 'tooltip' },
+			{ field: 'slaveConnections', title: '从库连接', minWidth: 300, showOverflow: 'tooltip' },
 			{ field: 'orderNo', title: '排序', width: 80, showOverflow: 'tooltip' },
 			{ field: '', title: '修改记录', width: 100, showOverflow: 'tooltip', slots: { default: 'row_record' } },
-			{ title: '操作', fixed: 'right', width: 430, showOverflow: true, slots: { default: 'row_buttons' } },
+			{ title: '操作', fixed: 'right', width: 400, showOverflow: true, slots: { default: 'row_buttons' } },
 		],
 	},
 	// vxeGrid配置参数(此处可覆写任何参数)，参考vxe-table官方文档
