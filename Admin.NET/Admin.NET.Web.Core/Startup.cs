@@ -22,6 +22,7 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using Newtonsoft.Json;
 using OnceMi.AspNetCore.OSS;
+using PluginCore.AspNetCore.Extensions;
 using SixLabors.ImageSharp.Web.DependencyInjection;
 using System;
 using System.Threading.Tasks;
@@ -99,6 +100,9 @@ public class Startup : AppStartup
 
         // 三方授权登录OAuth
         services.AddOAuth();
+
+        // 插件 PluginCore
+        services.AddPluginCore();
 
         // ElasticSearch
         services.AddElasticSearch();
@@ -254,6 +258,9 @@ public class Startup : AppStartup
 
         // 启用跨域，必须在 UseRouting 和 UseAuthentication 之间注册
         app.UseCorsAccessor();
+
+        // 插件 PluginCore
+        app.UsePluginCore();
 
         // 启用鉴权授权
         app.UseAuthentication();
