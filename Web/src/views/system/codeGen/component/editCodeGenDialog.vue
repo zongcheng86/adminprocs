@@ -11,7 +11,7 @@
 				<el-tab-pane label="代码生成" name="codeGen">
 					<div style="color: red; padding: 10px 10px; background: #faecd8; margin-bottom: 10px">
 						<el-icon style="transform: translateY(2px)"><ele-Bell /></el-icon>
-						<span> 如果是在前端生成的实体/表（在生成表选择项里面找不到），请重启后台服务后再进行代码生成。 </span>
+						<span> 若找不到在前端生成的实体/表，请检查配置文件中实体所在程序集或重启后台服务。 </span>
 					</div>
 					<el-form :model="state.ruleForm" ref="ruleFormRef" label-width="auto">
 						<el-row :gutter="10">
@@ -63,7 +63,7 @@
 									<template v-slot:label>
 										<div>
 											生成表
-											<el-tooltip raw-content content="如果是在前端生成的实体/表（在生成表选择项里面找不到），请重启后台服务后再进行代码生成。" placement="top">
+											<el-tooltip raw-content content="若找不到在前端生成的实体/表，请检查配置文件中实体所在程序集或重启后台服务。" placement="top">
 												<el-icon size="16" style="margin-right: 3px; display: inline; vertical-align: middle"><ele-QuestionFilled /></el-icon>
 											</el-tooltip>
 										</div>

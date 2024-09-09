@@ -121,12 +121,12 @@ public class SysWechatPayService : IDynamicApiController, ITransient
             await _sysWechatPayRep.InsertAsync(wechatPay);
         }
 
-        var singInfo = GenerateParametersForJsapiPay(new WechatPayParaInput() { PrepayId = response.PrepayId });
+        //var singInfo = GenerateParametersForJsapiPay(new WechatPayParaInput() { PrepayId = response.PrepayId });
         return new CreatePayTransactionOutput
         {
             PrepayId = response.PrepayId,
             OutTradeNumber = request.OutTradeNumber,
-            SingInfo = singInfo
+            //SingInfo = singInfo
         };
     }
 

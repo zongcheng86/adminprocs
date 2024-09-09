@@ -175,24 +175,22 @@ public class SysCodeGenService : IDynamicApiController, ITransient
     public async Task<List<TableOutput>> GetTableList(string configId = SqlSugarConst.MainConfigId)
     {
         var provider = _db.AsTenant().GetConnectionScope(configId);
-        var dbTableInfos = provider.DbMaintenance.GetTableInfoList(false); // 不能走缓存,否则切库不起作用
+        var dbTableInfos = provider.DbMaintenance.GetTableInfoList(false);
 
         var config = App.GetOptions<DbConnectionOptions>().ConnectionConfigs.FirstOrDefault(u => configId.Equals(u.ConfigId));
 
-        var dbTableNames = dbTableInfos.Select(u => u.Name.ToLower()).ToList();
-        IEnumerable<EntityInfo> entityInfos = await GetEntityInfos();
-        entityInfos = entityInfos.OrderBy(u => u.EntityName.StartsWith("Sys") ? 1 : 0).ThenBy(u => u.EntityName);
+        IEnumerable<EntityInfo> entityInfos = await GetEntityInfos(); // 获取所有实体定义
+        //entityInfos = entityInfos.OrderBy(u => u.EntityName.StartsWith("Sys") ? 1 : 0).ThenBy(u => u.EntityName);
 
         var tableOutputList = new List<TableOutput>();
         foreach (var item in entityInfos)
         {
-            string dbTableName = item.DbTableName;
+            var dbTableName = item.DbTableName;
             int bracketIndex = dbTableName.IndexOf('{');
             if (bracketIndex != -1)
-            {
                 dbTableName = dbTableName.Substring(0, bracketIndex);
-            }
-            var table = dbTableInfos.FirstOrDefault(x => x.Name.ToLower().StartsWith((config != null && config.DbSettings.EnableUnderLine ? UtilMethods.ToUnderLine(dbTableName) : dbTableName).ToLower()));
+
+            var table = dbTableInfos.FirstOrDefault(u => u.Name.ToLower().StartsWith((config != null && config.DbSettings.EnableUnderLine ? UtilMethods.ToUnderLine(dbTableName) : dbTableName).ToLower()));
             if (table == null) continue;
             tableOutputList.Add(new TableOutput
             {
@@ -303,9 +301,6 @@ public class SysCodeGenService : IDynamicApiController, ITransient
     /// <returns></returns>
     private async Task<IEnumerable<EntityInfo>> GetEntityInfos()
     {
-        var entityInfos = new List<EntityInfo>();
-
-        var type = typeof(SugarTable);
         var types = new List<Type>();
         if (_codeGenOptions.EntityAssemblyNames != null)
         {
@@ -320,31 +315,34 @@ public class SysCodeGenService : IDynamicApiController, ITransient
                 }
             }
         }
+        var sugarTableType = typeof(SugarTable);
         bool IsMyAttribute(Attribute[] o)
         {
             foreach (Attribute a in o)
             {
-                if (a.GetType() == type)
+                if (a.GetType() == sugarTableType)
                     return true;
             }
             return false;
         }
-        Type[] cosType = types.Where(o =>
+        Type[] cosType = types.Where(u =>
         {
-            return IsMyAttribute(Attribute.GetCustomAttributes(o, true));
+            return IsMyAttribute(Attribute.GetCustomAttributes(u, false));
         }
         ).ToArray();
 
+        var entityInfos = new List<EntityInfo>();
         foreach (var ct in cosType)
         {
-            var sugarAttribute = ct.GetCustomAttributes(type, true)?.FirstOrDefault();
+            // 若实体贴[SysTable]特性，则禁止显示系统自带的
+            if (ct.IsDefined(typeof(SysTableAttribute), false))
+                continue;
 
-            var des = ct.GetCustomAttributes(typeof(DescriptionAttribute), true);
-            var description = "";
-            if (des.Length > 0)
-            {
-                description = ((DescriptionAttribute)des[0]).Description;
-            }
+            var des = ct.GetCustomAttributes(typeof(DescriptionAttribute), false);
+            var description = des.Length > 0 ? ((DescriptionAttribute)des[0]).Description : "";
+
+            var sugarAttribute = ct.GetCustomAttributes(sugarTableType, true)?.FirstOrDefault();
+
             entityInfos.Add(new EntityInfo()
             {
                 EntityName = ct.Name,
