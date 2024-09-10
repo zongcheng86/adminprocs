@@ -276,7 +276,7 @@ public class SysRegionService : IDynamicApiController, ITransient
     }
 
     /// <summary>
-    /// 同步行政区划数据（国家地名信息库，最多支持2级深度）
+    /// 同步行政区划数据（国家地名信息库，最多支持2级深度） 🔖
     /// </summary>
     /// <returns></returns>
     [DisplayName("同步行政区划数据（国家地名信息库）")]
@@ -333,7 +333,23 @@ public class SysRegionService : IDynamicApiController, ITransient
     }
 
     /// <summary>
-    /// 生成组织架构
+    /// 同步行政区划数据（天地图行政区划） 🔖
+    /// </summary>
+    /// <returns></returns>
+    [DisplayName("同步行政区划数据（天地图行政区划）")]
+    public async Task<int> SyncRegionTianditu(TiandituInput input)
+    {
+        // 接口说明及地址：http://lbs.tianditu.gov.cn/server/administrative2.html
+        var url = $"http://api.tianditu.gov.cn/v2/administrative?keyword={input.Keyword}&childLevel={input.ChildLevel}&extensions={input.Extensions}&tk={input.Tk}";
+
+        var areaList = new List<SysRegion>();
+
+        await _sysRegionRep.AsDeleteable().ExecuteCommandAsync();
+        return await _sysRegionRep.AsInsertable(areaList).ExecuteCommandAsync();
+    }
+
+    /// <summary>
+    /// 生成组织架构 🔖
     /// </summary>
     /// <param name="input"></param>
     /// <returns></returns>

@@ -115,7 +115,7 @@ export interface SysRegion {
      * @type {number}
      * @memberof SysRegion
      */
-    lng?: number;
+    longitude?: number;
 
     /**
      * 维度
@@ -123,7 +123,7 @@ export interface SysRegion {
      * @type {number}
      * @memberof SysRegion
      */
-    lat?: number;
+    latitude?: number;
 
     /**
      * 排序

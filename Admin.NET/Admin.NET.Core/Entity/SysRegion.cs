@@ -87,13 +87,13 @@ public partial class SysRegion : EntityBaseId
     /// 经度
     /// </summary>
     [SugarColumn(ColumnDescription = "经度")]
-    public float Lng { get; set; }
+    public decimal Longitude { get; set; }
 
     /// <summary>
     /// 维度
     /// </summary>
     [SugarColumn(ColumnDescription = "维度")]
-    public float Lat { get; set; }
+    public decimal Latitude { get; set; }
 
     /// <summary>
     /// 排序

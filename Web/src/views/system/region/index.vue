@@ -44,6 +44,7 @@
 
 							<el-button type="danger" icon="ele-Lightning" @click="syncRegionStats" v-auth="'sysRegion/add'"> 同步国家统计局 </el-button>
 							<el-button type="danger" icon="ele-Lightning" @click="syncRegionMca" v-auth="'sysRegion/add'"> 同步国家地名信息库 </el-button>
+							<el-button type="danger" icon="ele-Lightning" @click="syncRegionTianditu" v-auth="'sysRegion/add'"> 同步天地图行政区划 </el-button>
 						</template>
 						<template #toolbar_tools> </template>
 						<template #empty>
@@ -232,14 +233,20 @@ const handleNodeChange = async (node: any) => {
 
 // 同步国家统计局
 const syncRegionStats = async () => {
-	state.title = '同步国家统计局行政区域数据';
+	state.title = '同步国家统计局';
 	syncStatsParamRef.value?.openDialog();
 };
 
 // 同步国家地名信息库
 const syncRegionMca = async () => {
-	state.title = '同步国家地名信息库行政区域数据';
+	state.title = '同步国家地名信息库';
 	syncMcaParamRef.value?.openDialog();
+};
+
+// 同步天地图行政区划
+const syncRegionTianditu = async () => {
+	state.title = '同步天地图行政区划';
+	// syncTdtParamRef.value?.openDialog();
 };
 
 // 生成组织架构

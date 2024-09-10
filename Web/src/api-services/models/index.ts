@@ -387,6 +387,7 @@ export * from './tenant-output';
 export * from './tenant-type-enum';
 export * from './tenant-user-input';
 export * from './text-info';
+export * from './tianditu-input';
 export * from './trigger-status';
 export * from './type';
 export * from './type-attributes';

@@ -107,7 +107,7 @@ export interface UpdateRegionInput {
      * @type {number}
      * @memberof UpdateRegionInput
      */
-    lng?: number;
+    longitude?: number;
 
     /**
      * 维度
@@ -115,7 +115,7 @@ export interface UpdateRegionInput {
      * @type {number}
      * @memberof UpdateRegionInput
      */
-    lat?: number;
+    latitude?: number;
 
     /**
      * 排序
