@@ -10,6 +10,7 @@ namespace @(@Model.NameSpace).SeedData;
 /// <summary>
 /// @(@Model.BusName)系统菜单表种子数据
 /// </summary>
+[IncreSeed]
 public class @(@Model.ClassName)SeedData : ISqlSugarEntitySeedData<SysMenu>
 {
     /// <summary>
@@ -23,6 +24,9 @@ public class @(@Model.ClassName)SeedData : ISqlSugarEntitySeedData<SysMenu>
 
         #region @(@Model.BusName)
 @foreach (var menu in Model.MenuList){
+@if((int)menu.Type==1){
+        @:list.Add(new SysMenu { Id = @(menu.Id), Pid = @(menu.Pid), Title = "@(menu.Title)", Path = "@(menu.Path)", Name = "@(menu.Name)", Component = "Layout", Icon = "@(menu.Icon)", Type = MenuTypeEnum.Dir, CreateTime = DateTime.Parse("@(menu.CreateTime.ToString("yyyy-MM-dd HH:mm:ss"))"), OrderNo = @(menu.OrderNo) });
+}
 @if((int)menu.Type==2){
         @:list.Add(new SysMenu { Id = @(menu.Id), Pid = @(menu.Pid), Title = "@(menu.Title)", Path = "@(menu.Path)", Name = "@(menu.Name)", Component = "@(menu.Component)", Icon = "@(menu.Icon)", Type = MenuTypeEnum.Menu, CreateTime = DateTime.Parse("@(menu.CreateTime.ToString("yyyy-MM-dd HH:mm:ss"))"), OrderNo = @(menu.OrderNo) });
 }
