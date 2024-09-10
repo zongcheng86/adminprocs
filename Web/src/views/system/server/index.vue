@@ -60,13 +60,15 @@
 						</el-col>
 						<el-col :xs="12" :sm="12" :md="12" :lg="12" :xl="12" style="text-align: center">
 							<el-progress
+								v-for="(item, index) in state.machineUseInfo.cpuRates"
+								:key="index"
 								type="dashboard"
-								:percentage="parseInt(state.machineUseInfo.cpuRate == undefined ? 0 : state.machineUseInfo.cpuRate.substr(0, state.machineUseInfo.cpuRate.length - 1))"
+								:percentage="parseInt(item == undefined ? 0 : item.substr(0, item.length - 1))"
 								:color="'var(--el-color-primary)'"
 							>
 								<template #default>
-									<span>{{ state.machineUseInfo.cpuRate }}<br /></span>
-									<span style="font-size: 10px"> CPU使用率 </span>
+									<span>{{ item }}<br /></span>
+									<span style="font-size: 10px"> CPU使用率<br />核心 {{ index + 1 }}</span>
 								</template>
 							</el-progress>
 						</el-col>

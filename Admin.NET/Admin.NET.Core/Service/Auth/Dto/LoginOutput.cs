@@ -21,3 +21,24 @@ public class LoginOutput
     /// </summary>
     public string RefreshToken { get; set; }
 }
+
+/// <summary>
+/// 验证码输出
+/// </summary>
+public class CaptchaOutput
+{
+    /// <summary>
+    /// Id
+    /// </summary>
+    public string Id { get; set; }
+
+    /// <summary>
+    /// 图片
+    /// </summary>
+    public string Img { get; set; }
+
+    /// <summary>
+    /// 过期时间
+    /// </summary>
+    public int ExpirySeconds { get; set; }
+}

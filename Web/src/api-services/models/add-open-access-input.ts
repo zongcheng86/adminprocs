@@ -83,7 +83,7 @@ export interface AddOpenAccessInput {
      * @type {boolean}
      * @memberof AddOpenAccessInput
      */
-    isDelete?: boolean | null;
+    isDelete?: boolean;
 
     /**
      * 绑定租户Id

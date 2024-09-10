@@ -82,7 +82,7 @@ export interface SysLogDiff {
      * @type {boolean}
      * @memberof SysLogDiff
      */
-    isDelete?: boolean | null;
+    isDelete?: boolean;
 
     /**
      * 操作前记录

@@ -83,7 +83,7 @@ export interface OAuthUserOutput {
      * @type {boolean}
      * @memberof OAuthUserOutput
      */
-    isDelete?: boolean | null;
+    isDelete?: boolean;
 
     /**
      * 系统用户Id

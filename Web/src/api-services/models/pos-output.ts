@@ -83,7 +83,7 @@ export interface PosOutput {
      * @type {boolean}
      * @memberof PosOutput
      */
-    isDelete?: boolean | null;
+    isDelete?: boolean;
 
     /**
      * 租户Id

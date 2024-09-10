@@ -82,7 +82,7 @@ export interface SysWechatPay {
      * @type {boolean}
      * @memberof SysWechatPay
      */
-    isDelete?: boolean | null;
+    isDelete?: boolean;
 
     /**
      * 关联的商户订单号

@@ -85,7 +85,7 @@ export interface TenantOutput {
      * @type {boolean}
      * @memberof TenantOutput
      */
-    isDelete?: boolean | null;
+    isDelete?: boolean;
 
     /**
      * 用户Id

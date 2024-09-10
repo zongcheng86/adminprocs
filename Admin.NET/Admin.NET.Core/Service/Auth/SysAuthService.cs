@@ -18,36 +18,24 @@ public class SysAuthService : IDynamicApiController, ITransient
 {
     private readonly UserManager _userManager;
     private readonly SqlSugarRepository<SysUser> _sysUserRep;
-    private readonly SqlSugarRepository<SysUserLdap> _sysUserLdap;
-    private readonly IHttpContextAccessor _httpContextAccessor;
-    private readonly SysRoleService _sysRoleService;
-    private readonly SysOnlineUserService _sysOnlineUserService;
     private readonly SysConfigService _sysConfigService;
-    private readonly ICaptcha _captcha;
     private readonly SysCacheService _sysCacheService;
-    private readonly SysLdapService _sysLdapService;
+    private readonly IHttpContextAccessor _httpContextAccessor;
+    private readonly ICaptcha _captcha;
 
     public SysAuthService(UserManager userManager,
         SqlSugarRepository<SysUser> sysUserRep,
-        SqlSugarRepository<SysUserLdap> sysUserLdapRep,
-        IHttpContextAccessor httpContextAccessor,
-        SysRoleService sysRoleService,
-        SysOnlineUserService sysOnlineUserService,
         SysConfigService sysConfigService,
-        ICaptcha captcha,
         SysCacheService sysCacheService,
-        SysLdapService sysLdapService)
+        IHttpContextAccessor httpContextAccessor,
+        ICaptcha captcha)
     {
         _userManager = userManager;
         _sysUserRep = sysUserRep;
-        _sysUserLdap = sysUserLdapRep;
-        _httpContextAccessor = httpContextAccessor;
-        _sysRoleService = sysRoleService;
-        _sysOnlineUserService = sysOnlineUserService;
         _sysConfigService = sysConfigService;
-        _captcha = captcha;
         _sysCacheService = sysCacheService;
-        _sysLdapService = sysLdapService;
+        _httpContextAccessor = httpContextAccessor;
+        _captcha = captcha;
     }
 
     /// <summary>
@@ -93,25 +81,15 @@ public class SysAuthService : IDynamicApiController, ITransient
         if (tenant != null && tenant.Status == StatusEnum.Disable)
             throw Oops.Oh(ErrorCodeEnum.Z1003);
 
-        // 国密SM2解密（前端密码传输SM2加密后的）
-        try
-        {
-            input.Password = CryptogramUtil.SM2Decrypt(input.Password);
-        }
-        catch
-        {
-            throw Oops.Oh(ErrorCodeEnum.D0010);
-        }
-
         // 是否开启域登录验证
         if (await _sysConfigService.GetConfigValueByCode<bool>(ConfigConst.SysDomainLogin))
         {
-            var userLdap = await _sysUserLdap.GetFirstAsync(u => u.UserId == user.Id && u.TenantId == tenant.Id);
+            var userLdap = await _sysUserRep.ChangeRepository<SqlSugarRepository<SysUserLdap>>().GetFirstAsync(u => u.UserId == user.Id && u.TenantId == tenant.Id);
             if (userLdap == null)
             {
                 VerifyPassword(input, keyPasswordErrorTimes, passwordErrorTimes, user);
             }
-            else if (!await _sysLdapService.AuthAccount(tenant.Id, userLdap.Account, input.Password))
+            else if (!await App.GetRequiredService<SysLdapService>().AuthAccount(tenant.Id, userLdap.Account, input.Password))
             {
                 _sysCacheService.Set(keyPasswordErrorTimes, ++passwordErrorTimes, TimeSpan.FromMinutes(30));
                 throw Oops.Oh(ErrorCodeEnum.D1000);
@@ -145,6 +123,9 @@ public class SysAuthService : IDynamicApiController, ITransient
         }
         else
         {
+            // 国密SM2解密（前端密码传输SM2加密后的）
+            input.Password = CryptogramUtil.SM2Decrypt(input.Password);
+
             if (!CryptogramUtil.Decrypt(user.Password).Equals(input.Password))
             {
                 _sysCacheService.Set(keyPasswordErrorTimes, ++passwordErrorTimes, TimeSpan.FromMinutes(30));
@@ -215,7 +196,7 @@ public class SysAuthService : IDynamicApiController, ITransient
             loginMode = LoginModeEnum.PC;
 
         // 单用户登录
-        await _sysOnlineUserService.SingleLogin(user.Id, loginMode);
+        await App.GetRequiredService<SysOnlineUserService>().SingleLogin(user.Id, loginMode);
 
         // 生成Token令牌
         var tokenExpire = await _sysConfigService.GetTokenExpire();
@@ -277,8 +258,8 @@ public class SysAuthService : IDynamicApiController, ITransient
         // 角色集合
         var roleIds = await _sysUserRep.ChangeRepository<SqlSugarRepository<SysUserRole>>().AsQueryable().Where(u => u.UserId == user.Id).Select(u => u.RoleId).ToListAsync();
         // 接口集合
-        var apis = (await _sysRoleService.GetUserApiList())[0];
-        // 水印文字（若系统水印为空则禁止显示）
+        var apis = (await App.GetRequiredService<SysRoleService>().GetUserApiList())[0];
+        // 水印文字（若系统水印为空则不显示）
         var watermarkText = await _sysConfigService.GetConfigValueByCode<string>(ConfigConst.SysWebWatermark);
         if (!string.IsNullOrWhiteSpace(watermarkText))
             watermarkText += $"-{user.RealName}"; // $"-{user.RealName}-{_httpContextAccessor.HttpContext.GetRemoteIpAddressToIPv4(true)}-{DateTime.Now}";
@@ -312,7 +293,7 @@ public class SysAuthService : IDynamicApiController, ITransient
     /// <param name="accessToken"></param>
     /// <returns></returns>
     [DisplayName("获取刷新Token")]
-    public virtual string GetRefreshToken([FromQuery] string accessToken)
+    public string GetRefreshToken([FromQuery] string accessToken)
     {
         var refreshTokenExpire = _sysConfigService.GetRefreshTokenExpire().GetAwaiter().GetResult();
         return JWTEncryption.GenerateRefreshToken(accessToken, refreshTokenExpire);
@@ -336,19 +317,19 @@ public class SysAuthService : IDynamicApiController, ITransient
     /// <returns></returns>
     [SuppressMonitor]
     [DisplayName("获取验证码")]
-    public dynamic GetCaptcha()
+    public CaptchaOutput GetCaptcha()
     {
         var codeId = YitIdHelper.NextId().ToString();
         var captcha = _captcha.Generate(codeId);
         var expirySeconds = App.GetOptions<CaptchaOptions>()?.ExpirySeconds ?? 60;
-        return new { Id = codeId, Img = captcha.Base64, ExpirySeconds = expirySeconds };
+        return new CaptchaOutput { Id = codeId, Img = captcha.Base64, ExpirySeconds = expirySeconds };
     }
 
     /// <summary>
     /// Swagger登录检查 🔖
     /// </summary>
     /// <returns></returns>
-    [HttpPost("/api/swagger/checkUrl"), NonUnify]
+    [Route("/api/swagger/checkUrl"), NonUnify]
     [DisplayName("Swagger登录检查")]
     public int SwaggerCheckUrl()
     {
@@ -360,7 +341,7 @@ public class SysAuthService : IDynamicApiController, ITransient
     /// </summary>
     /// <param name="auth"></param>
     /// <returns></returns>
-    [HttpPost("/api/swagger/submitUrl"), NonUnify]
+    [Route("/api/swagger/submitUrl"), NonUnify]
     [DisplayName("Swagger登录提交")]
     public async Task<int> SwaggerSubmitUrl([FromForm] SpecificationAuth auth)
     {

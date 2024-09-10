@@ -75,7 +75,14 @@ public class CryptogramUtil
     /// <returns></returns>
     public static string SM2Decrypt(string cipherText)
     {
-        return GMUtil.SM2Decrypt(PrivateKey, cipherText);
+        try
+        {
+            return GMUtil.SM2Decrypt(PrivateKey, cipherText);
+        }
+        catch
+        {
+            throw Oops.Oh(ErrorCodeEnum.D0010);
+        }
     }
 
     /// <summary>

@@ -89,7 +89,7 @@ export interface AddUserInput {
      * @type {boolean}
      * @memberof AddUserInput
      */
-    isDelete?: boolean | null;
+    isDelete?: boolean;
 
     /**
      * 租户Id

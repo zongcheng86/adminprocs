@@ -84,7 +84,7 @@ export interface UpdatePrintInput {
      * @type {boolean}
      * @memberof UpdatePrintInput
      */
-    isDelete?: boolean | null;
+    isDelete?: boolean;
 
     /**
      * 租户Id

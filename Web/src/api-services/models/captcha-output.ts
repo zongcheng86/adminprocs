@@ -13,46 +13,34 @@
  */
 
  /**
- * 
+ * 验证码输出
  *
  * @export
- * @interface WechatPayParaOutput
+ * @interface CaptchaOutput
  */
-export interface WechatPayParaOutput {
+export interface CaptchaOutput {
 
     /**
+     * Id
+     *
      * @type {string}
-     * @memberof WechatPayParaOutput
+     * @memberof CaptchaOutput
      */
-    appId?: string | null;
+    id?: string | null;
 
     /**
+     * 图片
+     *
      * @type {string}
-     * @memberof WechatPayParaOutput
+     * @memberof CaptchaOutput
      */
-    timeStamp?: string | null;
+    img?: string | null;
 
     /**
-     * @type {string}
-     * @memberof WechatPayParaOutput
+     * 过期时间
+     *
+     * @type {number}
+     * @memberof CaptchaOutput
      */
-    nonceStr?: string | null;
-
-    /**
-     * @type {string}
-     * @memberof WechatPayParaOutput
-     */
-    _package?: string | null;
-
-    /**
-     * @type {string}
-     * @memberof WechatPayParaOutput
-     */
-    signType?: string | null;
-
-    /**
-     * @type {string}
-     * @memberof WechatPayParaOutput
-     */
-    paySign?: string | null;
+    expirySeconds?: number;
 }

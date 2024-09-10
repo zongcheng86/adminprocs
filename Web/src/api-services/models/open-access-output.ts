@@ -83,7 +83,7 @@ export interface OpenAccessOutput {
      * @type {boolean}
      * @memberof OpenAccessOutput
      */
-    isDelete?: boolean | null;
+    isDelete?: boolean;
 
     /**
      * 身份标识

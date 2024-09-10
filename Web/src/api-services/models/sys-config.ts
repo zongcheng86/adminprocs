@@ -83,7 +83,7 @@ export interface SysConfig {
      * @type {boolean}
      * @memberof SysConfig
      */
-    isDelete?: boolean | null;
+    isDelete?: boolean;
 
     /**
      * 名称

@@ -31,7 +31,11 @@ public static class ComputerUtil
         memoryMetrics.UsedRam = Math.Round(memoryMetrics.Used / 1024, 2) + "GB";
         memoryMetrics.TotalRam = Math.Round(memoryMetrics.Total / 1024, 2) + "GB";
         memoryMetrics.RamRate = Math.Ceiling(100 * memoryMetrics.Used / memoryMetrics.Total).ToString() + "%";
-        memoryMetrics.CpuRate = Math.Ceiling(GetCPURate().ParseToDouble()) + "%";
+        var cpuRates = GetCPURates();
+        if (cpuRates != null)
+        {
+            memoryMetrics.CpuRates = cpuRates.Select(u => Math.Ceiling(u.ParseToDouble()) + "%").ToList();
+        }
         return memoryMetrics;
     }
 
@@ -170,25 +174,25 @@ public static class ComputerUtil
         return RuntimeInformation.IsOSPlatform(OSPlatform.OSX);
     }
 
-    public static string GetCPURate()
+    public static List<string> GetCPURates()
     {
-        string cpuRate;
+        var cpuRates = new List<string>();
         if (IsMacOS())
         {
             string output = ShellUtil.Bash("top -l 1 | grep \"CPU usage\" | awk '{print $3 + $5}'");
-            cpuRate = output.Trim();
+            cpuRates.Add(output.Trim());
         }
         else if (IsUnix())
         {
             string output = ShellUtil.Bash("top -b -n1 | grep \"Cpu(s)\" | awk '{print $2 + $4}'");
-            cpuRate = output.Trim();
+            cpuRates.Add(output.Trim());
         }
         else
         {
             string output = ShellUtil.Cmd("wmic", "cpu get LoadPercentage");
-            cpuRate = output.Replace("LoadPercentage", string.Empty).Trim();
+            cpuRates.AddRange(output.Replace("LoadPercentage", string.Empty).Trim().Split("\r\r\n"));
         }
-        return cpuRate;
+        return cpuRates;
     }
 
     /// <summary>
@@ -258,7 +262,7 @@ public class MemoryMetrics
     /// <summary>
     /// CPU使用率%
     /// </summary>
-    public string CpuRate { get; set; }
+    public List<string> CpuRates { get; set; }
 
     /// <summary>
     /// 总内存 GB

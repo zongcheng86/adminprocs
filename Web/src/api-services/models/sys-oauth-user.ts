@@ -83,7 +83,7 @@ export interface SysOAuthUser {
      * @type {boolean}
      * @memberof SysOAuthUser
      */
-    isDelete?: boolean | null;
+    isDelete?: boolean;
 
     /**
      * 系统用户Id

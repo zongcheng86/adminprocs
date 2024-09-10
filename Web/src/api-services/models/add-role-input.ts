@@ -85,7 +85,7 @@ export interface AddRoleInput {
      * @type {boolean}
      * @memberof AddRoleInput
      */
-    isDelete?: boolean | null;
+    isDelete?: boolean;
 
     /**
      * 租户Id

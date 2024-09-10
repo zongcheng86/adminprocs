@@ -25,7 +25,8 @@
     "LoginInfo": {
       "Enabled": true, // 是否开启Swagger登录
       "CheckUrl": "/api/swagger/checkUrl",
-      "SubmitUrl": "/api/swagger/submitUrl"
+      "SubmitUrl": "/api/swagger/submitUrl",
+      "EnableOnProduction": false // 是否在生产环境中自动开启
     },
     "EnumToNumber": true // 枚举类型生成值类型
   }

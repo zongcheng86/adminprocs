@@ -84,7 +84,7 @@ export interface SysNotice {
      * @type {boolean}
      * @memberof SysNotice
      */
-    isDelete?: boolean | null;
+    isDelete?: boolean;
 
     /**
      * 标题

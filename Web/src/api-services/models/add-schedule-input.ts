@@ -83,7 +83,7 @@ export interface AddScheduleInput {
      * @type {boolean}
      * @memberof AddScheduleInput
      */
-    isDelete?: boolean | null;
+    isDelete?: boolean;
 
     /**
      * 租户Id

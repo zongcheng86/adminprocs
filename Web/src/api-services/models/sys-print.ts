@@ -84,7 +84,7 @@ export interface SysPrint {
      * @type {boolean}
      * @memberof SysPrint
      */
-    isDelete?: boolean | null;
+    isDelete?: boolean;
 
     /**
      * 租户Id

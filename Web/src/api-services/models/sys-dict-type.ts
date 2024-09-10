@@ -84,7 +84,7 @@ export interface SysDictType {
      * @type {boolean}
      * @memberof SysDictType
      */
-    isDelete?: boolean | null;
+    isDelete?: boolean;
 
     /**
      * 名称

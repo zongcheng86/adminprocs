@@ -85,7 +85,7 @@ export interface SysMenu {
      * @type {boolean}
      * @memberof SysMenu
      */
-    isDelete?: boolean | null;
+    isDelete?: boolean;
 
     /**
      * 父Id

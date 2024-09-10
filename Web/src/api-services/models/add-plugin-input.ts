@@ -83,7 +83,7 @@ export interface AddPluginInput {
      * @type {boolean}
      * @memberof AddPluginInput
      */
-    isDelete?: boolean | null;
+    isDelete?: boolean;
 
     /**
      * 租户Id

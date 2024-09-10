@@ -83,7 +83,7 @@ export interface PagePosOutput {
      * @type {boolean}
      * @memberof PagePosOutput
      */
-    isDelete?: boolean | null;
+    isDelete?: boolean;
 
     /**
      * 租户Id
