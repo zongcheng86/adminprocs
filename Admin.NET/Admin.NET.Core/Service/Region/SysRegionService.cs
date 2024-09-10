@@ -328,6 +328,12 @@ public class SysRegionService : IDynamicApiController, ITransient
             }
         }
 
+        // 如果存在指定行政区划则删除
+        if (await _sysRegionRep.IsAnyAsync(u => u.Id == code))
+        {
+            await DeleteRegion(new DeleteRegionInput { Id = code });
+        }
+
         await _sysRegionRep.AsDeleteable().ExecuteCommandAsync();
         return await _sysRegionRep.AsInsertable(areaList).ExecuteCommandAsync();
     }
@@ -342,9 +348,61 @@ public class SysRegionService : IDynamicApiController, ITransient
         // 接口说明及地址：http://lbs.tianditu.gov.cn/server/administrative2.html
         var url = $"http://api.tianditu.gov.cn/v2/administrative?keyword={input.Keyword}&childLevel={input.ChildLevel}&extensions={input.Extensions}&tk={input.Tk}";
 
-        var areaList = new List<SysRegion>();
+        var httpClient = new HttpClient();
+        var res = await httpClient.GetAsync<TiandituDto>(url);
+        if (res == null) return 0;
 
-        await _sysRegionRep.AsDeleteable().ExecuteCommandAsync();
+        var parent = res.District[0];
+        var areaList = new List<SysRegion>()
+        {
+            new SysRegion
+            {
+                Id = Convert.ToInt64(parent.Gb),
+                Pid = 0,
+                Code = parent.Gb,
+                Name = parent.Name,
+                Level = parent.Level,
+                Longitude = parent.Center.Lng,
+                Latitude = parent.Center.Lat
+            }
+        };
+
+        foreach (var item in parent.Children)
+        {
+            var region = new SysRegion
+            {
+                Id = Convert.ToInt64(item.Gb),
+                Pid = Convert.ToInt64(parent.Gb),
+                Code = item.Gb,
+                Name = item.Name,
+                Level = item.Level,
+                Longitude = item.Center.Lng,
+                Latitude = item.Center.Lat
+            };
+            areaList.Add(region);
+
+            foreach (var child in item.Children)
+            {
+                areaList.Add(new SysRegion
+                {
+                    Id = Convert.ToInt64(child.Gb),
+                    Pid = region.Id,
+                    Code = child.Gb,
+                    Name = child.Name,
+                    Level = child.Level,
+                    Longitude = child.Center.Lng,
+                    Latitude = child.Center.Lat
+                });
+            }
+        }
+
+        // 若存在指定行政区划则删除
+        if (await _sysRegionRep.IsAnyAsync(u => u.Name.Contains(input.Keyword) || u.Id.ToString() == input.Keyword))
+        {
+            var region = await _sysRegionRep.GetFirstAsync(u => u.Name.Contains(input.Keyword) || u.Id.ToString() == input.Keyword);
+            await DeleteRegion(new DeleteRegionInput { Id = region.Id });
+        }
+
         return await _sysRegionRep.AsInsertable(areaList).ExecuteCommandAsync();
     }
 

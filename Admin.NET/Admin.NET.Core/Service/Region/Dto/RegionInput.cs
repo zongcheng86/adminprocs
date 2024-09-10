@@ -100,10 +100,59 @@ public class TiandituInput
     /// true：返回轮廓数据
     /// false：不返回轮廓数据
     /// </summary>
-    public bool Extensions { get; set; }
+    public bool Extensions { get; set; } = false;
 
     /// <summary>
     /// 密钥
     /// </summary>
     public string Tk { get; set; }
+}
+
+public class TiandituDto
+{
+    public List<TiandituInfo> District { get; set; }
+}
+
+public class TiandituInfo
+{
+    /// <summary>
+    /// 行政编码
+    /// </summary>
+    public string Gb { get; set; }
+
+    /// <summary>
+    /// 名称
+    /// </summary>
+    public string Name { get; set; }
+
+    /// <summary>
+    /// 中心点
+    /// </summary>
+    public CenterPoint Center { get; set; }
+
+    /// <summary>
+    /// 级别
+    /// </summary>
+    public int Level { get; set; }
+
+    /// <summary>
+    /// 子项
+    /// </summary>
+    public List<TiandituInfo> Children { get; set; }
+}
+
+/// <summary>
+/// 中心点经纬度
+/// </summary>
+public class CenterPoint
+{
+    /// <summary>
+    /// 经度
+    /// </summary>
+    public decimal Lng { get; set; }
+
+    /// <summary>
+    /// 维度
+    /// </summary>
+    public decimal Lat { get; set; }
 }

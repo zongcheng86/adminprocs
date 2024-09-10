@@ -657,7 +657,6 @@ public class SysCodeGenService : IDynamicApiController, ITransient
     /// <returns></returns>
     private async Task AddMenu(List<SysMenu> menus, long pid)
     {
-
         var pPath = string.Empty;
         // 若 pid=0 为顶级则创建菜单目录
         if (pid == 0)
@@ -701,7 +700,6 @@ public class SysCodeGenService : IDynamicApiController, ITransient
         }
         await _db.Insertable(menus).ExecuteCommandAsync();
     }
-
 
     /// <summary>
     /// 获得菜单列表
@@ -756,7 +754,6 @@ public class SysCodeGenService : IDynamicApiController, ITransient
             Component = "/" + pagePath + "/" + className[..1].ToLower() + className[1..] + "/index",
             CreateTime = DateTime.Now
         };
-
 
         var menuPid = menuType.Id;
         int menuOrder = 100;

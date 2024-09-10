@@ -44,7 +44,7 @@
 
 							<el-button type="danger" icon="ele-Lightning" @click="syncRegionStats" v-auth="'sysRegion/add'"> 同步国家统计局 </el-button>
 							<el-button type="danger" icon="ele-Lightning" @click="syncRegionMca" v-auth="'sysRegion/add'"> 同步国家地名信息库 </el-button>
-							<el-button type="danger" icon="ele-Lightning" @click="syncRegionTianditu" v-auth="'sysRegion/add'"> 同步天地图行政区划 </el-button>
+							<el-button type="danger" icon="ele-Lightning" @click="syncRegionTianditu" v-auth="'sysRegion/add'"> 同步天地图 </el-button>
 						</template>
 						<template #toolbar_tools> </template>
 						<template #empty>
@@ -67,6 +67,7 @@
 		<EditRegion ref="editRegionRef" :title="state.title" @handleQuery="handleQuery" />
 		<SyncStatsParam ref="syncStatsParamRef" :title="state.title" @handleQuery="handleQuery" />
 		<SyncMcaParam ref="syncMcaParamRef" :title="state.title" @handleQuery="handleQuery" />
+		<SyncTdtParam ref="syncTdtParamRef" :title="state.title" @handleQuery="handleQuery" />
 		<GenOrgLevel ref="genOrgLevelRef" :title="state.title" @handleQuery="handleQuery" />
 	</div>
 </template>
@@ -84,6 +85,7 @@ import RegionTree from '/@/views/system/region/component/regionTree.vue';
 import EditRegion from '/@/views/system/region/component/editRegion.vue';
 import SyncStatsParam from '/@/views/system/region/component/syncStatsParam.vue';
 import SyncMcaParam from '/@/views/system/region/component/syncMcaParam.vue';
+import SyncTdtParam from '/@/views/system/region/component/syncTdtParam.vue';
 import GenOrgLevel from '/@/views/system/region/component/genOrgLevel.vue';
 
 import { getAPI } from '/@/utils/axios-utils';
@@ -94,6 +96,7 @@ const xGrid = ref<VxeGridInstance>();
 const editRegionRef = ref<InstanceType<typeof EditRegion>>();
 const syncStatsParamRef = ref<InstanceType<typeof SyncStatsParam>>();
 const syncMcaParamRef = ref<InstanceType<typeof SyncMcaParam>>();
+const syncTdtParamRef = ref<InstanceType<typeof SyncTdtParam>>();
 const genOrgLevelRef = ref<InstanceType<typeof GenOrgLevel>>();
 const regionTreeRef = ref<InstanceType<typeof RegionTree>>();
 const state = reactive({
@@ -246,7 +249,7 @@ const syncRegionMca = async () => {
 // 同步天地图行政区划
 const syncRegionTianditu = async () => {
 	state.title = '同步天地图行政区划';
-	// syncTdtParamRef.value?.openDialog();
+	syncTdtParamRef.value?.openDialog();
 };
 
 // 生成组织架构
