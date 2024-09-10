@@ -143,6 +143,22 @@ export interface SysOrg {
     directorId?: number | null;
 
     /**
+     * 经度
+     *
+     * @type {number}
+     * @memberof SysOrg
+     */
+    longitude?: number;
+
+    /**
+     * 维度
+     *
+     * @type {number}
+     * @memberof SysOrg
+     */
+    latitude?: number;
+
+    /**
      * 排序
      *
      * @type {number}

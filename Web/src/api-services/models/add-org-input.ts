@@ -127,6 +127,22 @@ export interface AddOrgInput {
     directorId?: number | null;
 
     /**
+     * 经度
+     *
+     * @type {number}
+     * @memberof AddOrgInput
+     */
+    longitude?: number;
+
+    /**
+     * 维度
+     *
+     * @type {number}
+     * @memberof AddOrgInput
+     */
+    latitude?: number;
+
+    /**
      * 排序
      *
      * @type {number}
