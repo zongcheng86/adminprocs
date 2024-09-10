@@ -7,7 +7,7 @@
 		<text style="font-size: 12px;color: #FFFFFF;">Copyright © 2024 Admin.NET All rights reserved.</text>
 		<br />
 		<view class="text-area">
-			<text style="font-size: 12px;color: #FFFFFF; position: absolute; margin: 0; bottom: 20px;">始创于2022年02月10日</text>
+			<text style="font-size: 12px;color: #FFFFFF; position: absolute; margin: 0; bottom: 20px;">始创于2022年10月10日</text>
 		</view>
 	</view>
 </template>
@@ -30,7 +30,7 @@
 	}
 
 	.logo {
-		height: 300rpx;
+		height: 200rpx;
 		width: 200rpx;
 		margin-top: 200rpx;
 		margin-left: auto;
