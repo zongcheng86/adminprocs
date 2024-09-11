@@ -39,17 +39,18 @@
 					<el-tag v-if="row.platformType === 1"> 微信公众号 </el-tag>
 					<el-tag v-else-if="row.platformType === 2"> 微信小程序 </el-tag>
 					<el-tag v-else-if="row.platformType === 3"> QQ </el-tag>
-					<el-tag v-else-if="row.platformType === 4"> Alipay </el-tag>
-					<el-tag v-else-if="row.platformType === 5"> Gitee </el-tag>
+					<el-tag v-else-if="row.platformType === 4"> Gitee </el-tag>
+					<el-tag v-else-if="row.platformType === 5"> Alipay </el-tag>
 					<el-tag v-else> 未知 </el-tag>
 				</template>
 				<template #row_avatar="{ row }">
 					<el-avatar :src="row.avatar" :size="24" style="vertical-align: middle" />
 				</template>
 				<template #row_sex="{ row }">
-					<el-tag v-if="row.sex === 0">男</el-tag>
-					<el-tag v-else type="danger">女</el-tag>
+					<el-tag v-if="row.sex === 1">男</el-tag>
+					<el-tag v-else-if="row.sex === 2" type="danger">女</el-tag>
 				</template>
+				<template #row_address="{ row }"> {{ row.country }} {{ row.province }} {{ row.city }} </template>
 				<template #row_record="{ row }">
 					<ModifyRecord :data="row" />
 				</template>
@@ -97,25 +98,26 @@ const state = reactive({
 });
 
 // 本地存储参数
-const localPageParamKey = 'localPageParam:weChatUser';
+const localPageParamKey = 'localPageParam:oAuthUser';
 // 表格参数配置
 const options = useVxeTable<SysOAuthUser>(
 	{
-		id: 'weChatUser',
+		id: 'oAuthUser',
 		name: '三方账号',
 		columns: [
 			// { type: 'checkbox', width: 40, fixed: 'left' },
 			{ type: 'seq', title: '序号', width: 60, fixed: 'left' },
-			{ field: 'openId', title: 'OpenId', minWidth: 200, showOverflow: 'tooltip' },
-			{ field: 'unionId', title: 'UnionId', minWidth: 200, showOverflow: 'tooltip' },
 			{ field: 'platformType', title: '平台类型', minWidth: 110, showOverflow: 'tooltip', slots: { default: 'row_platformType' } },
 			{ field: 'nickName', title: '昵称', minWidth: 160, showOverflow: 'tooltip' },
-			{ field: 'avatar', title: '头像', minWidth: 70, slots: { default: 'row_avatar' } },
-			{ field: 'mobile', title: '手机号码', minWidth: 160, showOverflow: 'tooltip' },
+			{ field: 'avatar', title: '头像', minWidth: 60, slots: { default: 'row_avatar' } },
 			{ field: 'sex', title: '性别', minWidth: 60, showOverflow: 'tooltip', slots: { default: 'row_sex' } },
-			{ field: 'city', title: '城市', minWidth: 150, showOverflow: 'tooltip' },
-			{ field: 'province', title: '省', minWidth: 120, showOverflow: 'tooltip' },
-			{ field: 'country', title: '国家', minWidth: 150, showOverflow: 'tooltip' },
+			{ field: 'mobile', title: '手机号码', minWidth: 150, showOverflow: 'tooltip' },
+			{ field: '', title: '地址', minWidth: 200, showOverflow: 'tooltip', slots: { default: 'row_address' } },
+			// { field: 'city', title: '城市', minWidth: 150, showOverflow: 'tooltip' },
+			// { field: 'province', title: '省', minWidth: 120, showOverflow: 'tooltip' },
+			// { field: 'country', title: '国家', minWidth: 150, showOverflow: 'tooltip' },
+			{ field: 'openId', title: 'OpenId', showOverflow: 'tooltip' },
+			{ field: 'unionId', title: 'UnionId', showOverflow: 'tooltip' },
 			{ title: '操作', fixed: 'right', width: 100, showOverflow: true, slots: { default: 'row_buttons' } },
 		],
 	},
@@ -159,7 +161,7 @@ const resetQuery = async () => {
 
 // 打开编辑页面
 const handleEdit = (row: any) => {
-	state.title = '编辑微信账号';
+	state.title = '编辑三方账号';
 	editOAuthUserRef.value?.openDialog(row);
 };
 
