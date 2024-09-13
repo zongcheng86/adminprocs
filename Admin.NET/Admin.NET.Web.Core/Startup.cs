@@ -65,12 +65,14 @@ public class Startup : AppStartup
         services.AddRemoteRequest();
         // 任务队列
         services.AddTaskQueue();
-        // 任务调度
+        // 作业调度
         services.AddSchedule(options =>
         {
-            if(App.GetConfig<bool>("Cache:Redis:AutoDetect", true))
-            options.AddPersistence<DbJobPersistence>(); // 添加作业持久化器
-            options.AddMonitor<JobMonitor>(); // 添加作业执行监视器
+            if (App.GetConfig<bool>("JobSchedule:Enabled", true))
+            {
+                options.AddPersistence<DbJobPersistence>(); // 添加作业持久化器
+                options.AddMonitor<JobMonitor>(); // 添加作业执行监视器
+            }
         });
         // 脱敏检测
         services.AddSensitiveDetection();

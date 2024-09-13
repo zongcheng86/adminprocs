@@ -33,8 +33,8 @@
     "WithExposedHeaders": [ "Content-Disposition", "X-Pagination", "access-token", "x-access-token", "Access-Control-Expose-Headersx-access-token" ], // 如果前端不代理且是axios请求
     "SignalRSupport": true // 启用 SignalR 跨域支持
   },
-  // 定时任务/调度作业
-  "ScheduleJob": {
+  // 定时任务/作业调度
+  "JobSchedule": {
     "Enabled": true // 是否开启
   },
   // 雪花Id
