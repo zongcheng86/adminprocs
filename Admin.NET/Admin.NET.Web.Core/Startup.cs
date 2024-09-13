@@ -68,6 +68,7 @@ public class Startup : AppStartup
         // 任务调度
         services.AddSchedule(options =>
         {
+            if(App.GetConfig<bool>("Cache:Redis:AutoDetect", true))
             options.AddPersistence<DbJobPersistence>(); // 添加作业持久化器
             options.AddMonitor<JobMonitor>(); // 添加作业执行监视器
         });

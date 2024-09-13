@@ -32,7 +32,7 @@ public class SysFileService : IDynamicApiController, ITransient
         _sysFileRep = sysFileRep;
         _OSSProviderOptions = oSSProviderOptions.Value;
         _uploadOptions = uploadOptions.Value;
-        if (_OSSProviderOptions.IsEnable)
+        if (_OSSProviderOptions.Enabled)
             _OSSService = ossServiceFactory.Create(Enum.GetName(_OSSProviderOptions.Provider));
     }
 
@@ -120,12 +120,12 @@ public class SysFileService : IDynamicApiController, ITransient
         var fileName = HttpUtility.UrlEncode(file.FileName, Encoding.GetEncoding("UTF-8"));
         var filePath = Path.Combine(file.FilePath, file.Id.ToString() + file.Suffix);
 
-        if (_OSSProviderOptions.IsEnable)
+        if (_OSSProviderOptions.Enabled)
         {
             var stream = await (await _OSSService.PresignedGetObjectAsync(file.BucketName.ToString(), filePath, 5)).GetAsStreamAsync();
             return new FileStreamResult(stream.Stream, "application/octet-stream") { FileDownloadName = fileName + file.Suffix };
         }
-        else if (App.Configuration["SSHProvider:IsEnable"].ToBoolean())
+        else if (App.Configuration["SSHProvider:Enabled"].ToBoolean())
         {
             using (SSHHelper helper = new SSHHelper(App.Configuration["SSHProvider:Host"],
                App.Configuration["SSHProvider:Port"].ToInt(), App.Configuration["SSHProvider:Username"], App.Configuration["SSHProvider:Password"]))
@@ -152,12 +152,12 @@ public class SysFileService : IDynamicApiController, ITransient
         //var fileName = HttpUtility.UrlEncode(file.FileName, Encoding.GetEncoding("UTF-8"));
         var filePath = Path.Combine(file.FilePath, file.Id.ToString() + file.Suffix);
 
-        if (_OSSProviderOptions.IsEnable)
+        if (_OSSProviderOptions.Enabled)
         {
             var stream = await (await _OSSService.PresignedGetObjectAsync(file.BucketName.ToString(), filePath, 5)).GetAsStreamAsync();
             return new FileStreamResult(stream.Stream, "application/octet-stream");
         }
-        else if (App.Configuration["SSHProvider:IsEnable"].ToBoolean())
+        else if (App.Configuration["SSHProvider:Enabled"].ToBoolean())
         {
             using (SSHHelper helper = new SSHHelper(App.Configuration["SSHProvider:Host"],
                App.Configuration["SSHProvider:Port"].ToInt(), App.Configuration["SSHProvider:Username"], App.Configuration["SSHProvider:Password"]))
@@ -180,7 +180,7 @@ public class SysFileService : IDynamicApiController, ITransient
     [DisplayName("下载指定文件Base64格式")]
     public async Task<string> DownloadFileBase64([FromBody] string url)
     {
-        if (_OSSProviderOptions.IsEnable)
+        if (_OSSProviderOptions.Enabled)
         {
             using var httpClient = new HttpClient();
             HttpResponseMessage response = await httpClient.GetAsync(url);
@@ -195,7 +195,7 @@ public class SysFileService : IDynamicApiController, ITransient
                 throw new HttpRequestException($"Request failed with status code: {response.StatusCode}");
             }
         }
-        else if (App.Configuration["SSHProvider:IsEnable"].ToBoolean())
+        else if (App.Configuration["SSHProvider:Enabled"].ToBoolean())
         {
             var sysFile = await _sysFileRep.CopyNew().GetFirstAsync(u => u.Url == url) ?? throw Oops.Oh($"文件不存在");
             using (SSHHelper helper = new SSHHelper(App.Configuration["SSHProvider:Host"],
@@ -236,11 +236,11 @@ public class SysFileService : IDynamicApiController, ITransient
         {
             await _sysFileRep.DeleteAsync(file);
 
-            if (_OSSProviderOptions.IsEnable)
+            if (_OSSProviderOptions.Enabled)
             {
                 await _OSSService.RemoveObjectAsync(file.BucketName.ToString(), string.Concat(file.FilePath, "/", $"{input.Id}{file.Suffix}"));
             }
-            else if (App.Configuration["SSHProvider:IsEnable"].ToBoolean())
+            else if (App.Configuration["SSHProvider:Enabled"].ToBoolean())
             {
                 var fullPath = string.Concat(file.FilePath, "/", file.Id + file.Suffix);
                 using (SSHHelper helper = new SSHHelper(App.Configuration["SSHProvider:Host"],
@@ -349,10 +349,10 @@ public class SysFileService : IDynamicApiController, ITransient
         var newFile = new SysFile
         {
             Id = YitIdHelper.NextId(),
-            // BucketName = _OSSProviderOptions.IsEnable ? _OSSProviderOptions.Provider.ToString() : "Local",
+            // BucketName = _OSSProviderOptions.Enabled ? _OSSProviderOptions.Provider.ToString() : "Local",
             // 阿里云对bucket名称有要求，1.只能包括小写字母，数字，短横线（-）2.必须以小写字母或者数字开头  3.长度必须在3-63字节之间
             // 无法使用Provider
-            BucketName = _OSSProviderOptions.IsEnable ? _OSSProviderOptions.Bucket : "Local",
+            BucketName = _OSSProviderOptions.Enabled ? _OSSProviderOptions.Bucket : "Local",
             FileName = Path.GetFileNameWithoutExtension(file.FileName),
             Suffix = suffix,
             SizeKb = sizeKb,
@@ -363,7 +363,7 @@ public class SysFileService : IDynamicApiController, ITransient
         };
 
         var finalName = newFile.Id + suffix; // 文件最终名称
-        if (_OSSProviderOptions.IsEnable)
+        if (_OSSProviderOptions.Enabled)
         {
             newFile.Provider = Enum.GetName(_OSSProviderOptions.Provider);
             var filePath = string.Concat(path, "/", finalName);
@@ -391,7 +391,7 @@ public class SysFileService : IDynamicApiController, ITransient
                     break;
             }
         }
-        else if (App.Configuration["SSHProvider:IsEnable"].ToBoolean())
+        else if (App.Configuration["SSHProvider:Enabled"].ToBoolean())
         {
             var fullPath = string.Concat(path.StartsWith('/') ? path : "/" + path, "/", finalName);
             using (SSHHelper helper = new SSHHelper(App.Configuration["SSHProvider:Host"],

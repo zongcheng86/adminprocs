@@ -43,7 +43,7 @@ public sealed class OSSProviderOptions : OSSOptions, IConfigurableOptions
     /// <summary>
     /// 是否启用OSS存储
     /// </summary>
-    public bool IsEnable { get; set; }
+    public bool Enabled { get; set; }
 
     /// <summary>
     /// 自定义桶名称 不能直接使用Provider来替代桶名称

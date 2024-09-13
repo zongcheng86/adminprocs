@@ -18,7 +18,7 @@
     },
     "Database": {
       "Enabled": true, // 启用数据库日志
-      "MinimumLevel": "Information"
+      "MinimumLevel": "Information" // 日志级别
     },
     "ElasticSearch": {
       "Enabled": false, // 启用ES日志

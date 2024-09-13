@@ -1,7 +1,9 @@
 {
   "$schema": "https://gitee.com/dotnetchina/Furion/raw/v4/schemas/v4/furion-schema.json",
 
+  // 短信配置
   "SMS": {
+    // 阿里云短信
     "Aliyun": {
       "AccessKeyId": "",
       "AccessKeySecret": "",
@@ -20,6 +22,7 @@
         }
       ]
     },
+    // 腾讯云短信
     "Tencentyun": {
       "SdkAppId": "",
       "AccessKeyId": "",

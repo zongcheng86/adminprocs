@@ -8,7 +8,7 @@
     "EnableMd5": false // 启用文件MDF5验证-防止重复上传
   },
   "OSSProvider": {
-    "IsEnable": false,
+    "Enabled": false,
     "Provider": "Minio", // OSS提供者 Invalid/Minio/Aliyun/QCloud/Qiniu/HuaweiCloud
     "Endpoint": "xxx.xxx.xxx.xxx:8090", // 节点/API地址（在腾讯云OSS中表示AppId）
     "Region": "xxx.xxx.xxx.xxx", // 地域
@@ -20,7 +20,7 @@
     "CustomHost": "" // 自定义Host：拼接外链的Host，若空则使用Endpoint拼接
   },
   "SSHProvider": {
-    "IsEnable": false,
+    "Enabled": false,
     "Host": "127.0.0.1",
     "Port": 8222,
     "Username": "sshuser",
