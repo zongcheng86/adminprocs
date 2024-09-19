@@ -374,7 +374,7 @@ public static class SqlSugarSetup
                             sd.GetType().GetProperty(nameof(EntityBaseId.Id))!.SetValue(sd, ++seedId);
                     }
                 }
-                
+
                 if (entityType.GetCustomAttribute<SplitTableAttribute>(true) != null)
                 {
                     // 拆分表的操作需要实体类型，而通过反射很难实现
