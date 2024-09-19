@@ -477,11 +477,12 @@ public static class SqlSugarSetup
             // 若实体包含Id字段，则设置为当前租户Id递增1
             if (entityInfo.Columns.Any(u => u.PropertyName == nameof(EntityBaseId.Id)))
             {
+                var seedId = tenantId;
                 foreach (var sd in seedData)
                 {
                     var id = sd.GetType().GetProperty(nameof(EntityBaseId.Id))!.GetValue(sd, null);
                     if (id != null && (id.ToString() == "0" || string.IsNullOrWhiteSpace(id.ToString())))
-                        sd.GetType().GetProperty(nameof(EntityBaseId.Id))!.SetValue(sd, ++tenantId);
+                        sd.GetType().GetProperty(nameof(EntityBaseId.Id))!.SetValue(sd, ++seedId);
                 }
             }
 
