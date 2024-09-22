@@ -520,6 +520,7 @@ const handleFold = () => {
 // 打开作业触发器运行记录
 const openJobTriggerRecord = async (row: any) => {
 	state.currentJob = row;
+	state.recordPageParam.jobId = row?.jobDetail?.jobId;
 	state.isVisibleDrawer = true;
 	await handleQueryRecord();
 };
