@@ -72,9 +72,9 @@ public class OnlineUserHub : Hub<IOnlineUserHub>
         {
             _sysCacheService.HashAdd(CacheConst.KeyUserOnline, "" + user.UserId + loginMode, user);
         }
-        else  // 非单用户登录则绑定用户设备信息
+        else  // 非单用户登录则绑定用户连接Id
         {
-            _sysCacheService.HashAdd(CacheConst.KeyUserOnline, user.UserId + device, user);
+            _sysCacheService.HashAdd(CacheConst.KeyUserOnline, user.UserId + Context.ConnectionId, user);
         }
 
         // 以租户Id进行分组
@@ -116,7 +116,7 @@ public class OnlineUserHub : Hub<IOnlineUserHub>
         else
         {
             var device = httpContext.GetClientDeviceInfo().Trim();
-            _sysCacheService.HashDel<SysOnlineUser>(CacheConst.KeyUserOnline, user.UserId + device);
+            _sysCacheService.HashDel<SysOnlineUser>(CacheConst.KeyUserOnline, user.UserId + Context.ConnectionId);
             // _sysCacheService.Remove(CacheConst.KeyUserOnline + user.UserId + device);
         }
 

@@ -141,14 +141,14 @@
 									<template v-slot:label>
 										<div>
 											接口模式
-											<el-tooltip raw-content content="API Service 模式是自动生成前端接口请求文件，推荐此模式。不使用则是指自定义前端接口请求。" placement="top">
+											<el-tooltip raw-content content="接口服务模式是指根据swagger自动生成前端接口请求文件，推荐此模式。传统模式则是指手动编写接口请求并进行数据绑定。" placement="top">
 												<el-icon size="16" style="margin-right: 3px; display: inline; vertical-align: middle"><ele-QuestionFilled /></el-icon>
 											</el-tooltip>
 										</div>
 									</template>
 									<el-radio-group v-model="state.ruleForm.isApiService">
-										<el-radio :value="true">使用API Service</el-radio>
-										<el-radio :value="false">不使用</el-radio>
+										<el-radio :value="true">接口服务</el-radio>
+										<el-radio :value="false">传统模式</el-radio>
 									</el-radio-group>
 								</el-form-item>
 							</el-col>
