@@ -115,9 +115,8 @@ public class OnlineUserHub : Hub<IOnlineUserHub>
         }
         else
         {
-            var device = httpContext.GetClientDeviceInfo().Trim();
             _sysCacheService.HashDel<SysOnlineUser>(CacheConst.KeyUserOnline, user.UserId + Context.ConnectionId);
-            // _sysCacheService.Remove(CacheConst.KeyUserOnline + user.UserId + device);
+            // _sysCacheService.Remove(CacheConst.KeyUserOnline + user.UserId + Context.ConnectionId);
         }
 
         // 通知当前组用户变动
