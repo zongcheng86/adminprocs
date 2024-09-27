@@ -109,27 +109,20 @@ public class SysSmsService : IDynamicApiController, ITransient
     /// <summary>
     /// 发送短信模板
     /// </summary>
-    /// <param name="phoneNumber"></param>
-    /// <param name="templateParam"></param>
+    /// <param name="input"></param>
     /// <returns></returns>
     [AllowAnonymous]
     [DisplayName("发送短信模板")]
-    public async Task AliyunSendSmsTemplate([Required] string phoneNumber, [Required] dynamic templateParam)
+    public async Task AliyunSendSmsTemplate(AliyunSendSmsTemplateInput input)
     {
-        if (!phoneNumber.TryValidate(ValidationTypes.PhoneNumber).IsValid)
-            throw Oops.Oh("请正确填写手机号码");
-
-        if (string.IsNullOrWhiteSpace(templateParam.ToString()))
-            throw Oops.Oh("短信内容不能为空");
-
         var client = CreateAliyunClient();
-        var template = _smsOptions.Aliyun.GetTemplate();
+        var template = _smsOptions.Aliyun.GetTemplate(input.TemplateId);
         var sendSmsRequest = new SendSmsRequest
         {
-            PhoneNumbers = phoneNumber, // 待发送手机号, 多个以逗号分隔
+            PhoneNumbers = input.PhoneNumber, // 待发送手机号, 多个以逗号分隔
             SignName = template.SignName, // 短信签名
             TemplateCode = template.TemplateCode, // 短信模板
-            TemplateParam = templateParam.ToString(), // 模板中的变量替换JSON串
+            TemplateParam = input.TemplateParam.ToString(), // 模板中的变量替换JSON串
             OutId = YitIdHelper.NextId().ToString()
         };
         var sendSmsResponse = await client.SendSmsAsync(sendSmsRequest);
