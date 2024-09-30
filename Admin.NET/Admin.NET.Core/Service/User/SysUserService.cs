@@ -15,6 +15,7 @@ public class SysUserService : IDynamicApiController, ITransient
     private readonly UserManager _userManager;
     private readonly SysOrgService _sysOrgService;
     private readonly SysUserExtOrgService _sysUserExtOrgService;
+    private readonly SysRoleService _sysRoleService;
     private readonly SysUserRoleService _sysUserRoleService;
     private readonly SysConfigService _sysConfigService;
     private readonly SysOnlineUserService _sysOnlineUserService;
@@ -25,6 +26,7 @@ public class SysUserService : IDynamicApiController, ITransient
     public SysUserService(UserManager userManager,
         SysOrgService sysOrgService,
         SysUserExtOrgService sysUserExtOrgService,
+        SysRoleService sysRoleService,
         SysUserRoleService sysUserRoleService,
         SysConfigService sysConfigService,
         SysOnlineUserService sysOnlineUserService,
@@ -35,6 +37,7 @@ public class SysUserService : IDynamicApiController, ITransient
         _userManager = userManager;
         _sysOrgService = sysOrgService;
         _sysUserExtOrgService = sysUserExtOrgService;
+        _sysRoleService = sysRoleService;
         _sysUserRoleService = sysUserRoleService;
         _sysConfigService = sysConfigService;
         _sysOnlineUserService = sysOnlineUserService;
@@ -136,7 +139,7 @@ public class SysUserService : IDynamicApiController, ITransient
 
         // 若账号的角色和组织架构发生变化,则强制下线账号进行权限更新
         var user = await _sysUserRep.AsQueryable().ClearFilter().FirstAsync(u => u.Id == input.Id);
-        var roleIds = await GetOwnRoleList(input.Id);
+        var roleIds = await _sysUserRoleService.GetUserRoleIdList(input.Id);
         if (input.OrgId != user.OrgId || !input.RoleIdList.OrderBy(u => u).SequenceEqual(roleIds.OrderBy(u => u)))
             await _sysOnlineUserService.ForceOffline(input.Id);
         // 更新域账号
@@ -353,9 +356,17 @@ public class SysUserService : IDynamicApiController, ITransient
     /// <param name="userId"></param>
     /// <returns></returns>
     [DisplayName("获取用户拥有角色集合")]
-    public async Task<List<long>> GetOwnRoleList(long userId)
+    public async Task<GrantRoleOutput> GetOwnRoleList(long userId)
     {
-        return await _sysUserRoleService.GetUserRoleIdList(userId);
+        // 获取当前分配用户的角色
+        var granted = (await _sysUserRoleService.GetUserRoleInfoList(userId));
+        // 获取当前用户的角色
+        var available = await _sysRoleService.GetList();
+        // 改变分配用户的角色可分配状态
+        granted.ForEach(u => u.Disabled = !available.Any(e => e.Id == u.Id));
+        // 排除已分配的角色
+        available = available.ExceptBy(granted.Select(e => e.Id), e => e.Id).ToList();
+        return new GrantRoleOutput { Granted = granted, Available = available };
     }
 
     /// <summary>

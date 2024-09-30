@@ -32,13 +32,6 @@
 								</el-form-item>
 							</el-col>
 							<el-col :xs="24" :sm="12" :md="12" :lg="12" :xl="12" class="mb20">
-								<el-form-item label="角色集合" prop="roleIdList" :rules="[{ required: true, message: '角色集合不能为空', trigger: 'blur' }]">
-									<el-select v-model="state.ruleForm.roleIdList" multiple value-key="id" clearable placeholder="角色集合" collapse-tags collapse-tags-tooltip class="w100" filterable>
-										<el-option v-for="item in state.roleData" :key="item.id" :label="item.name" :value="item.id" />
-									</el-select>
-								</el-form-item>
-							</el-col>
-							<el-col :xs="24" :sm="12" :md="12" :lg="12" :xl="12" class="mb20">
 								<el-form-item label="账号类型" prop="accountType" :rules="[{ required: true, message: '账号类型不能为空', trigger: 'blur' }]">
 									<el-select v-model="state.ruleForm.accountType" placeholder="账号类型" collapse-tags collapse-tags-tooltip class="w100">
 										<el-option label="系统管理员" :value="888" :disabled="userInfos.accountType != 888 && userInfos.accountType != 999" />
@@ -129,6 +122,9 @@
 							</el-col>
 						</el-row>
 					</el-form>
+				</el-tab-pane>
+				<el-tab-pane label="角色授权" style="height: 550px; overflow-y: auto; overflow-x: hidden">
+					<Transfer left-title="未授权" right-title="已授权" v-model:leftData="state.available" v-model:rightData="state.granted" />
 				</el-tab-pane>
 				<el-tab-pane label="档案信息" style="height: 550px; overflow-y: auto; overflow-x: hidden">
 					<el-form :model="state.ruleForm" label-width="auto">
@@ -253,7 +249,9 @@ import { useUserInfo } from '/@/stores/userInfo';
 
 import { getAPI } from '/@/utils/axios-utils';
 import { SysPosApi, SysRoleApi, SysUserApi } from '/@/api-services/api';
-import { RoleOutput, SysOrg, PagePosOutput, UpdateUserInput } from '/@/api-services/models';
+import { SysOrg, PagePosOutput, UpdateUserInput } from '/@/api-services/models';
+import Transfer from '/@/components/transfer/index.vue';
+import { ElMessage } from 'element-plus';
 
 const props = defineProps({
 	title: String,
@@ -269,7 +267,8 @@ const state = reactive({
 	selectedTabName: '0', // 选中的 tab 页
 	ruleForm: {} as UpdateUserInput,
 	posData: [] as Array<PagePosOutput>, // 职位数据
-	roleData: [] as Array<RoleOutput>, // 角色数据
+	available: [], // 可授权角色
+	granted: [], // 已授权角色
 });
 // 级联选择器配置选项
 const cascaderProps = { checkStrictly: true, emitPath: false, value: 'id', label: 'name', expandTrigger: 'hover' };
@@ -279,8 +278,6 @@ onMounted(async () => {
 	state.loading = true;
 	const { data } = await getAPI(SysPosApi).apiSysPosListGet();
 	state.posData = data.result ?? [];
-	const { data: res } = await getAPI(SysRoleApi).apiSysRoleListGet();
-	state.roleData = res.result ?? [];
 	state.loading = false;
 });
 
@@ -291,11 +288,17 @@ const openDialog = async (row: any) => {
 	state.selectedTabName = '0'; // 重置为第一个 tab 页
 	state.ruleForm = JSON.parse(JSON.stringify(row));
 	if (row.id != undefined) {
-		var resRole = await getAPI(SysUserApi).apiSysUserOwnRoleListUserIdGet(row.id);
-		state.ruleForm.roleIdList = resRole.data.result;
+		const { data } = await getAPI(SysUserApi).apiSysUserOwnRoleListUserIdGet(row.id);
+		state.available = data.result?.available;
+		state.granted = data.result?.granted;
 		var resExtOrg = await getAPI(SysUserApi).apiSysUserOwnExtOrgListUserIdGet(row.id);
 		state.ruleForm.extOrgIdList = resExtOrg.data.result;
-	} else state.ruleForm.accountType = 777; // 默认普通账号类型
+	} else {
+		state.ruleForm.accountType = 777; // 默认普通账号类型
+		const { data } = await getAPI(SysRoleApi).apiSysRoleListGet();
+		state.available = data.result ?? [];
+		state.granted = [];
+	}
 	state.isShowDialog = true;
 };
 
@@ -314,6 +317,11 @@ const cancel = () => {
 const submit = () => {
 	ruleFormRef.value.validate(async (valid: boolean) => {
 		if (!valid) return;
+		if (state.granted?.length > 0) state.ruleForm.roleIdList = state.granted.map((e) => e.id);
+		else {
+			ElMessage.error(`角色尚未分配`);
+			return;
+		}
 		if (state.ruleForm.id != undefined && state.ruleForm.id > 0) {
 			await getAPI(SysUserApi).apiSysUserUpdatePost(state.ruleForm);
 		} else {
