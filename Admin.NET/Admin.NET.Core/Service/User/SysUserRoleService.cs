@@ -84,6 +84,19 @@ public class SysUserRoleService : ITransient
     }
 
     /// <summary>
+    /// 根据用户Id获取角色集合
+    /// </summary>
+    /// <param name="userId"></param>
+    /// <returns></returns>
+    public async Task<List<RoleOutput>> GetUserRoleInfoList(long userId)
+    {
+        return await _sysUserRoleRep.AsQueryable().Includes(u => u.SysRole)
+            .Where(u => u.UserId == userId)
+            .Select(u => new RoleOutput { Id = u.RoleId, Code = u.SysRole.Code, Name = u.SysRole.Name })
+            .ToListAsync();
+    }
+
+    /// <summary>
     /// 根据角色Id获取用户Id集合
     /// </summary>
     /// <param name="roleId"></param>
