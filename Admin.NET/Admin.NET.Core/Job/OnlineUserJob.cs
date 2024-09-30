@@ -33,7 +33,7 @@ public class OnlineUserJob : IJob
 
         string msg = $"【{DateTime.Now}】清理在线用户成功！服务已重启...";
         var originColor = Console.ForegroundColor;
-        Console.ForegroundColor = ConsoleColor.Red;
+        Console.ForegroundColor = ConsoleColor.Yellow;
         Console.WriteLine(msg);
         Console.ForegroundColor = originColor;
 
