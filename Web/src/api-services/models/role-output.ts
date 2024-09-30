@@ -43,4 +43,12 @@ export interface RoleOutput {
      * @memberof RoleOutput
      */
     code?: string | null;
+
+    /**
+     * 是否禁用
+     *
+     * @type {boolean}
+     * @memberof RoleOutput
+     */
+    disabled?: boolean;
 }

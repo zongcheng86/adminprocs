@@ -45,6 +45,11 @@
 									<el-input v-model="state.ruleForm.email" placeholder="邮箱" clearable />
 								</el-form-item>
 							</el-col>
+							<el-col :xs="24" :sm="12" :md="12" :lg="12" :xl="12" class="mb20">
+								<el-form-item label="入职日期">
+									<el-date-picker v-model="state.ruleForm.joinDate" type="date" placeholder="入职日期" format="YYYY-MM-DD" value-format="YYYY-MM-DD" class="w100" />
+								</el-form-item>
+							</el-col>
 							<el-col :xs="24" :sm="12" :md="12" :lg="12" :xl="12" class="mb5">
 								<el-form-item label="排序">
 									<el-input-number v-model="state.ruleForm.orderNo" placeholder="排序" class="w100" />
@@ -78,11 +83,6 @@
 							<el-col :xs="24" :sm="12" :md="12" :lg="12" :xl="12" class="mb20">
 								<el-form-item label="域账号">
 									<el-input v-model="state.ruleForm.domainAccount" placeholder="域账号" clearable />
-								</el-form-item>
-							</el-col>
-							<el-col :xs="24" :sm="12" :md="12" :lg="12" :xl="12" class="mb20">
-								<el-form-item label="入职日期">
-									<el-date-picker v-model="state.ruleForm.joinDate" type="date" placeholder="入职日期" format="YYYY-MM-DD" value-format="YYYY-MM-DD" class="w100" />
 								</el-form-item>
 							</el-col>
 							<el-divider border-style="dashed" content-position="center">
@@ -124,7 +124,7 @@
 					</el-form>
 				</el-tab-pane>
 				<el-tab-pane label="角色授权" style="height: 550px; overflow-y: auto; overflow-x: hidden">
-					<Transfer left-title="未授权" right-title="已授权" v-model:leftData="state.available" v-model:rightData="state.granted" />
+					<Transfer left-title="未授权" right-title="已授权" v-model:leftData="state.availableRoles" v-model:rightData="state.grantedRoles" />
 				</el-tab-pane>
 				<el-tab-pane label="档案信息" style="height: 550px; overflow-y: auto; overflow-x: hidden">
 					<el-form :model="state.ruleForm" label-width="auto">
@@ -244,14 +244,14 @@
 
 <script lang="ts" setup name="sysEditUser">
 import { onMounted, reactive, ref } from 'vue';
+import { ElMessage } from 'element-plus';
 import { storeToRefs } from 'pinia';
 import { useUserInfo } from '/@/stores/userInfo';
+import Transfer from '/@/components/transfer/index.vue';
 
 import { getAPI } from '/@/utils/axios-utils';
 import { SysPosApi, SysRoleApi, SysUserApi } from '/@/api-services/api';
 import { SysOrg, PagePosOutput, UpdateUserInput } from '/@/api-services/models';
-import Transfer from '/@/components/transfer/index.vue';
-import { ElMessage } from 'element-plus';
 
 const props = defineProps({
 	title: String,
@@ -267,8 +267,8 @@ const state = reactive({
 	selectedTabName: '0', // 选中的 tab 页
 	ruleForm: {} as UpdateUserInput,
 	posData: [] as Array<PagePosOutput>, // 职位数据
-	available: [], // 可授权角色
-	granted: [], // 已授权角色
+	availableRoles: [] as any, // 可授权角色
+	grantedRoles: [] as any, // 已授权角色
 });
 // 级联选择器配置选项
 const cascaderProps = { checkStrictly: true, emitPath: false, value: 'id', label: 'name', expandTrigger: 'hover' };
@@ -289,15 +289,15 @@ const openDialog = async (row: any) => {
 	state.ruleForm = JSON.parse(JSON.stringify(row));
 	if (row.id != undefined) {
 		const { data } = await getAPI(SysUserApi).apiSysUserOwnRoleListUserIdGet(row.id);
-		state.available = data.result?.available;
-		state.granted = data.result?.granted;
+		state.availableRoles = data.result?.availableRoles;
+		state.grantedRoles = data.result?.grantedRoles;
 		var resExtOrg = await getAPI(SysUserApi).apiSysUserOwnExtOrgListUserIdGet(row.id);
 		state.ruleForm.extOrgIdList = resExtOrg.data.result;
 	} else {
 		state.ruleForm.accountType = 777; // 默认普通账号类型
 		const { data } = await getAPI(SysRoleApi).apiSysRoleListGet();
-		state.available = data.result ?? [];
-		state.granted = [];
+		state.availableRoles = data.result ?? [];
+		state.grantedRoles = [];
 	}
 	state.isShowDialog = true;
 };
@@ -317,9 +317,9 @@ const cancel = () => {
 const submit = () => {
 	ruleFormRef.value.validate(async (valid: boolean) => {
 		if (!valid) return;
-		if (state.granted?.length > 0) state.ruleForm.roleIdList = state.granted.map((e) => e.id);
+		if (state.grantedRoles?.length > 0) state.ruleForm.roleIdList = state.grantedRoles.map((e: any) => e.id);
 		else {
-			ElMessage.error(`角色尚未分配`);
+			ElMessage.error(`请分配角色`);
 			return;
 		}
 		if (state.ruleForm.id != undefined && state.ruleForm.id > 0) {

@@ -25,7 +25,6 @@ export interface SmsVerifyCodeInput {
      *
      * @type {string}
      * @memberof SmsVerifyCodeInput
-     * @example admin
      */
     phone: string;
 
@@ -34,7 +33,6 @@ export interface SmsVerifyCodeInput {
      *
      * @type {string}
      * @memberof SmsVerifyCodeInput
-     * @example 123456
      */
     code: string;
 }

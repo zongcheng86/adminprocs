@@ -49,11 +49,12 @@ public class PageRoleOutput : SysRole
 public class GrantRoleOutput
 {
     /// <summary>
-    /// 以分配
+    /// 已经分配
     /// </summary>
-    public IEnumerable<RoleOutput> Granted { get; set; }
+    public IEnumerable<RoleOutput> GrantedRoles { get; set; }
+
     /// <summary>
-    /// 可分配
+    /// 可用分配
     /// </summary>
-    public IEnumerable<RoleOutput> Available { get; set; }
+    public IEnumerable<RoleOutput> AvailableRoles { get; set; }
 }

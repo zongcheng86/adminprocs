@@ -358,15 +358,15 @@ public class SysUserService : IDynamicApiController, ITransient
     [DisplayName("获取用户拥有角色集合")]
     public async Task<GrantRoleOutput> GetOwnRoleList(long userId)
     {
-        // 获取当前分配用户的角色
-        var granted = (await _sysUserRoleService.GetUserRoleInfoList(userId));
-        // 获取当前用户的角色
-        var available = await _sysRoleService.GetList();
-        // 改变分配用户的角色可分配状态
-        granted.ForEach(u => u.Disabled = !available.Any(e => e.Id == u.Id));
+        // 获取当前用户已分配角色
+        var grantedRoles = (await _sysUserRoleService.GetUserRoleInfoList(userId));
+        // 获取当前用户可用的角色
+        var availableRoles = await _sysRoleService.GetList();
+        // 改变用户分配的角色可分配状态
+        grantedRoles.ForEach(u => u.Disabled = !availableRoles.Any(u => u.Id == u.Id));
         // 排除已分配的角色
-        available = available.ExceptBy(granted.Select(e => e.Id), e => e.Id).ToList();
-        return new GrantRoleOutput { Granted = granted, Available = available };
+        availableRoles = availableRoles.ExceptBy(grantedRoles.Select(u => u.Id), u => u.Id).ToList();
+        return new GrantRoleOutput { GrantedRoles = grantedRoles, AvailableRoles = availableRoles };
     }
 
     /// <summary>
