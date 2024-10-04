@@ -17,6 +17,7 @@
 							:disabled="item[props.options.disabled]"
 							:validate-event="false"
 							class="transfer-panel__item"
+							@dblclick="dbClickToRight(item)"
 						>
 						</el-checkbox>
 					</el-checkbox-group>
@@ -54,6 +55,7 @@
 							:disabled="item[props.options.disabled]"
 							:validate-event="false"
 							class="transfer-panel__item"
+							@dblclick="dbClickToLeft(item)"
 						>
 						</el-checkbox>
 					</el-checkbox-group>
@@ -156,6 +158,20 @@ watch(
 	}
 );
 
+// 双击左边的变右边
+const dbClickToRight = (item: any) => {
+	if (item[props.options.value] && item[props.options.disabled] === false) {
+		//取交集
+		let adds = props.leftData.filter((e: any) => item[props.options.value] == e[props.options.value]);
+		//取差集
+		let cuts = props.leftData.filter((e: any) => item[props.options.value] != e[props.options.value]);
+		emits('update:leftData', cuts);
+		emits('update:rightData', props.rightData.concat(adds));
+		emits('right');
+		state.leftChecked = state.leftChecked.filter((e: any) => item[props.options.value] != e);
+	}
+};
+
 // 左边中选中的变右边
 const toRight = () => {
 	if (state.leftChecked?.length > 0) {
@@ -182,6 +198,20 @@ const allToRight = () => {
 		emits('update:rightData', props.rightData.concat(adds));
 		emits('allRight');
 		state.leftChecked = [];
+	}
+};
+
+// 双击右边的变左边
+const dbClickToLeft = (item: any) => {
+	if (item[props.options.value] && item[props.options.disabled] === false) {
+		//取交集
+		let adds = props.rightData.filter((e: any) => item[props.options.value] == e[props.options.value]);
+		//取差集
+		let cuts = props.rightData.filter((e: any) => item[props.options.value] != e[props.options.value]);
+		emits('update:leftData', props.leftData.concat(adds));
+		emits('update:rightData', cuts);
+		emits('left');
+		state.rightChecked = state.rightChecked.filter((e: any) => item[props.options.value] != e);
 	}
 };
 
