@@ -112,8 +112,10 @@ onMounted(async () => {});
 // 打开弹窗
 const openDialog = (row: any) => {
 	state.ruleForm = JSON.parse(JSON.stringify(row));
-	let templateJson = JSON.parse(state.ruleForm.template);
-	mode.value = templateJson.panels[0].index;
+	if (JSON.stringify(state.ruleForm) !== '{}') {
+		let templateJson = JSON.parse(state.ruleForm.template);
+		mode.value = templateJson.panels[0].index;
+	}
 	state.isShowDialog = true;
 	ruleFormRef.value?.resetFields();
 
