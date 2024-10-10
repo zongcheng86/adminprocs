@@ -1,8 +1,9 @@
-import { dayjs } from 'element-plus';
 import { reactive } from 'vue';
-import { VxeGridProps, VxeGridPropTypes, VxeComponentSizeType } from 'vxe-table';
+import { dayjs } from 'element-plus';
 import { useThemeConfig } from '/@/stores/themeConfig';
 import { merge } from 'lodash-es';
+import { VxeGridProps, VxeGridPropTypes, VxeComponentSizeType } from 'vxe-table';
+import { VxeTablePropTypes } from 'vxe-pc-ui/types/components/table';
 
 // 根据主题配置获取组件大小
 const vxeSize: VxeComponentSizeType = useThemeConfig().themeConfig.globalComponentSize == 'small' ? 'mini' : useThemeConfig().themeConfig.globalComponentSize == 'default' ? 'small' : 'medium';
@@ -11,11 +12,17 @@ const vxeSize: VxeComponentSizeType = useThemeConfig().themeConfig.globalCompone
  * @param {String} id 表格唯一标识，为空时自动随机产生;
  * @param {String} id name:表格名称，与导出文件名有关;
  * @param {VxeGridPropTypes.Columns<any>} columns 列配置;
+ * @param {Boolean} showFooter 是否显示表尾;
+ * @param {any} footerData 表尾数据;
+ * @param {VxeTablePropTypes.FooterMethod<any>} footerMethod 表尾方法;
  */
 interface iVxeOption {
 	id?: string;
 	name?: string;
 	columns: VxeGridPropTypes.Columns<any>;
+	showFooter?: boolean;
+	footerData?: any;
+	footerMethod?: VxeTablePropTypes.FooterMethod<any>;
 }
 
 /**
@@ -36,6 +43,9 @@ export const useVxeTable = <T>(opt: iVxeOption, extras?: VxeGridProps<T>) => {
 		align: 'center', // 自动监听父元素的变化去重新计算表格（对于父元素可能存在动态变化、显示隐藏的容器中、列宽异常等场景中的可能会用到）
 		// data: [] as Array<T>,
 		columns: opt.columns,
+		showFooter: opt.showFooter,
+		footerData: opt.footerData,
+		footerMethod: opt.footerMethod,
 		toolbarConfig: {
 			size: vxeSize,
 			slots: { buttons: 'toolbar_buttons', tools: 'toolbar_tools' },
