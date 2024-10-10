@@ -109,6 +109,14 @@ import providers from './providers';
 import PrintPreview from './preview.vue';
 import printData from './print-data';
 
+//父级传递来的参数
+var props = defineProps({
+	modeIndex: {
+		type: Number,
+		default: 0,
+	},
+});
+
 let hiprintTemplate = ref();
 // 模板选择
 let mode = ref(0);
@@ -318,6 +326,7 @@ onMounted(() => {
 	state.modeList = providers.map((e) => {
 		return { type: e.type, name: e.name, value: e.value };
 	});
+	mode.value = props.modeIndex;
 	changeMode();
 	// otherPaper(); // 默认纸张
 });
@@ -325,7 +334,6 @@ onMounted(() => {
 // 初始化纸张大小
 const initPaper = () => {
 	var template = hiprintTemplate.value.getJson();
-	mode.value = template.panels[0].index;
 	var width = template.panels[0].width;
 	var height = template.panels[0].height;
 
