@@ -9,7 +9,7 @@
 					</div>
 				</template>
 				<div style="margin: 0px 0px 0px 0px">
-					<HiprintDesign ref="hiprintDesignRef" />
+					<HiprintDesign :mode-index="mode" ref="hiprintDesignRef" />
 				</div>
 				<template #footer>
 					<span class="dialog-footer" style="margin-top: 10px">
@@ -93,6 +93,8 @@ import { UpdatePrintInput } from '/@/api-services/models';
 
 const hiprintDesignRef = ref<InstanceType<typeof HiprintDesign>>();
 
+const mode = ref(0);
+
 const props = defineProps({
 	title: String,
 });
@@ -110,6 +112,8 @@ onMounted(async () => {});
 // 打开弹窗
 const openDialog = (row: any) => {
 	state.ruleForm = JSON.parse(JSON.stringify(row));
+	let templateJson = JSON.parse(state.ruleForm.template);
+	mode.value = templateJson.panels[0].index;
 	state.isShowDialog = true;
 	ruleFormRef.value?.resetFields();
 
@@ -147,7 +151,9 @@ const templateCancel = () => {
 
 // 模板设置提交
 const templateSubmit = async () => {
-	state.ruleForm.template = JSON.stringify(hiprintDesignRef.value?.hiprintTemplate.getJson());
+	let templateJson=hiprintDesignRef.value?.hiprintTemplate.getJson();
+	templateJson.panels[0].index=hiprintDesignRef.value?.mode;
+	state.ruleForm.template = JSON.stringify(templateJson);
 	if (state.ruleForm.id != undefined && state.ruleForm.id > 0) {
 		await getAPI(SysPrintApi).apiSysPrintUpdatePost(state.ruleForm);
 	} else {
