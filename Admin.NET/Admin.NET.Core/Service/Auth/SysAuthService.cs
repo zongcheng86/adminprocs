@@ -12,7 +12,6 @@ namespace Admin.NET.Core.Service;
 /// <summary>
 /// 系统登录授权服务 🧩
 /// </summary>
-[AllowAnonymous]
 [ApiDescriptionSettings(Order = 500, Description = "登录授权")]
 public class SysAuthService : IDynamicApiController, ITransient
 {
@@ -45,6 +44,7 @@ public class SysAuthService : IDynamicApiController, ITransient
     /// <remarks>用户名/密码：superadmin/123456</remarks>
     /// <returns></returns>
     [DisplayName("账号密码登录")]
+    [AllowAnonymous]
     public virtual async Task<LoginOutput> Login([Required] LoginInput input)
     {
         //// 可以根据域名获取具体租户
@@ -170,6 +170,7 @@ public class SysAuthService : IDynamicApiController, ITransient
     /// <param name="input"></param>
     /// <returns></returns>
     [DisplayName("手机号登录")]
+    [AllowAnonymous]
     public virtual async Task<LoginOutput> LoginPhone([Required] LoginPhoneInput input)
     {
         // 校验短信验证码
@@ -317,6 +318,7 @@ public class SysAuthService : IDynamicApiController, ITransient
     /// <returns></returns>
     [SuppressMonitor]
     [DisplayName("获取验证码")]
+    [AllowAnonymous]
     public CaptchaOutput GetCaptcha()
     {
         var codeId = YitIdHelper.NextId().ToString();
@@ -331,6 +333,7 @@ public class SysAuthService : IDynamicApiController, ITransient
     /// <returns></returns>
     [Route("/api/swagger/checkUrl"), NonUnify]
     [ApiDescriptionSettings(Description = "Swagger登录检查", DisableInherite = true)]
+    [AllowAnonymous]
     public int SwaggerCheckUrl()
     {
         return _httpContextAccessor.HttpContext.User.Identity.IsAuthenticated ? 200 : 401;
@@ -343,6 +346,7 @@ public class SysAuthService : IDynamicApiController, ITransient
     /// <returns></returns>
     [Route("/api/swagger/submitUrl"), NonUnify]
     [ApiDescriptionSettings(Description = "Swagger登录提交", DisableInherite = true)]
+    [AllowAnonymous]
     public async Task<int> SwaggerSubmitUrl([FromForm] SpecificationAuth auth)
     {
         try
