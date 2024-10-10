@@ -147,7 +147,9 @@ const templateCancel = () => {
 
 // 模板设置提交
 const templateSubmit = async () => {
-	state.ruleForm.template = JSON.stringify(hiprintDesignRef.value?.hiprintTemplate.getJson());
+	let templateJson=hiprintDesignRef.value?.hiprintTemplate.getJson();
+	templateJson.panels[0].index=hiprintDesignRef.value?.mode;
+	state.ruleForm.template = JSON.stringify(templateJson);
 	if (state.ruleForm.id != undefined && state.ruleForm.id > 0) {
 		await getAPI(SysPrintApi).apiSysPrintUpdatePost(state.ruleForm);
 	} else {

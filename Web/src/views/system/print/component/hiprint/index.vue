@@ -2,7 +2,7 @@
 	<el-row :gutter="8" style="margin-bottom: 5px">
 		<el-col :span="4">
 			<!-- 流程下拉 模板选择 -->
-			<el-select v-model="state.mode" showSearch @change="changeMode" :defaultValue="0" option-label-prop="label" class="w100">
+			<el-select v-model="mode" showSearch @change="changeMode" :defaultValue="0" option-label-prop="label" class="w100">
 				<el-option v-for="(opt, idx) in state.modeList" :key="idx" :label="opt.name" :value="idx">
 					{{ opt.name }}
 				</el-option>
@@ -110,11 +110,11 @@ import PrintPreview from './preview.vue';
 import printData from './print-data';
 
 let hiprintTemplate = ref();
+// 模板选择
+let mode = ref(0);
 
 const preViewRef = ref();
 const state = reactive({
-	// 模板选择
-	mode: 0,
 	modeList: [] as any,
 	// 当前纸张
 	curPaper: {
@@ -178,7 +178,7 @@ const curPaperType = computed(() => {
 
 // 选择模板
 const changeMode = () => {
-	let provider = providers[state.mode];
+	let provider = providers[mode.value];
 	hiprint.init({
 		providers: [provider.f],
 	});
@@ -325,6 +325,7 @@ onMounted(() => {
 // 初始化纸张大小
 const initPaper = () => {
 	var template = hiprintTemplate.value.getJson();
+	mode.value = template.panels[0].index;
 	var width = template.panels[0].width;
 	var height = template.panels[0].height;
 
@@ -333,7 +334,7 @@ const initPaper = () => {
 };
 
 // 导出对象
-defineExpose({ hiprintTemplate, initPaper });
+defineExpose({ hiprintTemplate, initPaper, mode });
 </script>
 
 <style lang="scss" scoped>
