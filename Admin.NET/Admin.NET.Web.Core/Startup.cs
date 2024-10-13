@@ -32,6 +32,7 @@ using System.Threading.Tasks;
 
 namespace Admin.NET.Web.Core;
 
+[AppStartup(int.MaxValue)]
 public class Startup : AppStartup
 {
     public void ConfigureServices(IServiceCollection services)
