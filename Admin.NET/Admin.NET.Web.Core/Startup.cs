@@ -105,8 +105,7 @@ public class Startup : AppStartup
             .AddInjectWithUnifyResult<AdminResultProvider>()
             .AddJsonOptions(options =>
             {
-                // 解决中文乱码，返回数据被转为Unicode字符串的问题
-                options.JsonSerializerOptions.Encoder = JavaScriptEncoder.Create(UnicodeRanges.All);
+                options.JsonSerializerOptions.Encoder = JavaScriptEncoder.Create(UnicodeRanges.All); // 禁止Unicode转码
             });
 
         // 三方授权登录OAuth

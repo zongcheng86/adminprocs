@@ -2,8 +2,7 @@
 	<el-dialog v-model="state.dialogVisible" draggable :close-on-click-modal="false" :width="Number(state.width) + Number(8) + 'mm'">
 		<template #header>
 			<div style="color: #fff">
-				<el-icon size="16" style="margin-right: 3px; display: inline; vertical-align: middle"> <ele-Printer />
-				</el-icon>
+				<el-icon size="16" style="margin-right: 3px; display: inline; vertical-align: middle"> <ele-Printer /> </el-icon>
 				<span>{{ props.title }}</span>
 			</div>
 		</template>
@@ -19,11 +18,10 @@
 <script lang="ts" setup>
 import { nextTick, reactive, ref } from 'vue';
 
-//父级传递来的参数
 var props = defineProps({
 	title: {
 		type: String,
-		default: "",
+		default: '',
 	},
 });
 
