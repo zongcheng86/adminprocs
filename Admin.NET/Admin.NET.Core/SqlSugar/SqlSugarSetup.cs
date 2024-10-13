@@ -99,6 +99,10 @@ public static class SqlSugarSetup
         // 若库类型是人大金仓则默认设置PG模式
         if (config.DbType == SqlSugar.DbType.Kdbndp)
             config.MoreSettings.DatabaseModel = SqlSugar.DbType.PostgreSQL; // 配置PG模式主要是兼容系统表差异
+
+        // 若库类型是Oracle则默认主键名字和参数名字最大长度
+        if (config.DbType == SqlSugar.DbType.Oracle)
+            config.MoreSettings.MaxParameterNameLength = 30;
     }
 
     /// <summary>
