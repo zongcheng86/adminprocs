@@ -1,6 +1,11 @@
-import { http, toast } from 'uview-plus'
+import {
+	http,
+	toast
+} from 'uview-plus'
 import Base64 from 'base-64'
-import { env } from '.env';
+import {
+	env
+} from '.env';
 
 // token 键定义
 export const accessTokenKey = 'access-token';
@@ -107,8 +112,12 @@ const responseInterceptors = (vm) => {
 		return data || {}
 	}, (response) => {
 		/*  对响应错误做点什么 （statusCode !== 200）*/
-		clearAccessTokens();
-		return Promise.reject(response)
+		if (response.statusCode !== 200) {
+			clearAccessTokens();
+			return Promise.reject(response)
+		} else {
+			return response.data || {}
+		}
 	})
 }
 
