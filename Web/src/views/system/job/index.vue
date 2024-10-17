@@ -8,6 +8,11 @@
 							<el-input v-model="state.queryParams.jobId" placeholder="作业编号" clearable @keyup.enter.native="handleQuery" />
 						</el-form-item>
 					</el-col>
+					<el-form-item label="组名称">
+						<el-select v-model="state.queryParams.groupName" placeholder="组名称" clearable>
+							<el-option v-for="item in state.groupsData" :key="item" :label="item" :value="item" />
+						</el-select>
+					</el-form-item>
 					<el-col class="mb5" :xs="24" :sm="12" :md="8" :lg="6" :xl="6">
 						<el-form-item label="描述信息" prop="description">
 							<el-input v-model="state.queryParams.description" placeholder="描述信息" clearable @keyup.enter.native="handleQuery" />
@@ -265,6 +270,7 @@ const editJobClusterRef = ref<InstanceType<typeof JobCluster>>();
 const state = reactive({
 	queryParams: {
 		jobId: undefined,
+		groupName: undefined,
 		description: undefined,
 	},
 	jobPageParam: {
@@ -283,6 +289,7 @@ const state = reactive({
 	currentJob: {} as any,
 	visible: false,
 	title: '',
+	groupsData: [] as Array<string>,
 });
 
 // 表格参数配置
@@ -321,7 +328,10 @@ const optionsJob = useVxeTable<JobDetailOutput>(
 );
 
 // 页面初始化
-onMounted(async () => {});
+onMounted(async () => {
+	const { data } = await getAPI(SysJobApi).apiSysJobListJobGroupPost();
+	state.groupsData = data.result ?? [];
+});
 
 // 查询api
 const handleQueryApi = async (page: VxeGridPropTypes.ProxyAjaxQueryPageParams, sort: VxeGridPropTypes.ProxyAjaxQuerySortCheckedParams) => {
@@ -337,6 +347,7 @@ const handleQuery = async () => {
 // 重置操作
 const resetQuery = async () => {
 	state.queryParams.jobId = undefined;
+	state.queryParams.groupName = undefined;
 	state.queryParams.description = undefined;
 	await xGridJob.value?.commitProxy('reload');
 };
@@ -362,7 +373,7 @@ const handleDelete = (row: JobDetailOutput) => {
 	})
 		.then(async () => {
 			await getAPI(SysJobApi).apiSysJobDeleteJobDetailPost({ jobId: row.jobDetail?.jobId });
-			handleQuery();
+			await handleQuery();
 			ElMessage.success('删除成功');
 		})
 		.catch(() => {});
@@ -408,7 +419,7 @@ const delJobTrigger = (row: SysJobTrigger) => {
 	})
 		.then(async () => {
 			await getAPI(SysJobApi).apiSysJobDeleteJobTriggerPost({ jobId: row.jobId, triggerId: row.triggerId });
-			handleQuery();
+			await handleQuery();
 			ElMessage.success('删除成功');
 		})
 		.catch(() => {});
@@ -520,7 +531,7 @@ const handleFold = () => {
 // 打开作业触发器运行记录
 const openJobTriggerRecord = async (row: any) => {
 	state.currentJob = row;
-	state.recordPageParam.jobId = row?.jobDetail?.jobId;
+	// state.recordPageParam.jobId = row?.jobDetail?.jobId;
 	state.isVisibleDrawer = true;
 	await handleQueryRecord();
 };
