@@ -12,6 +12,7 @@ declare module 'vcrontab-3';
 declare module 'vue-signature-pad';
 declare module 'vform3-builds';
 declare module 'jwchat';
+declare module 'crypto-js'
 
 // 声明一个模块，防止引入文件时报错
 declare module '*.json';
