@@ -59,4 +59,28 @@ export interface FileInput {
      * @memberof FileInput
      */
     url?: string | null;
+
+    /**
+     * 所属实体ID
+     *
+     * @type {number}
+     * @memberof FileInput
+     */
+    belongId?: number;
+
+    /**
+     * 关联对象Id
+     *
+     * @type {number}
+     * @memberof FileInput
+     */
+    relationId?: number;
+
+    /**
+     * 关联对象名称
+     *
+     * @type {string}
+     * @memberof FileInput
+     */
+    relationName?: string | null;
 }
