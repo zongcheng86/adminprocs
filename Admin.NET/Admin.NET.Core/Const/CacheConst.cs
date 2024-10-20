@@ -17,6 +17,11 @@ public class CacheConst
     public const string KeyUserApi = "sys_user_api:";
 
     /// <summary>
+    /// 移动端接口缓存（接口集合）
+    /// </summary>
+    public const string KeyAppApi = "sys_app_api:";
+
+    /// <summary>
     /// 用户机构缓存
     /// </summary>
     public const string KeyUserOrg = "sys_user_org:";

@@ -63,9 +63,10 @@ public class SysCommonService : IDynamicApiController, ITransient
     /// 获取所有接口/动态API 🔖
     /// </summary>
     /// <param name="groupName"></param>
+    /// <param name="isAppApi"></param>
     /// <returns></returns>
     [DisplayName("获取所有接口/动态API")]
-    public List<ApiOutput> GetApiList([FromQuery] string groupName = "")
+    public List<ApiOutput> GetApiList([FromQuery] string groupName = "", [FromQuery] bool isAppApi = false)
     {
         var apiList = new List<ApiOutput>();
 
@@ -99,6 +100,14 @@ public class SysCommonService : IDynamicApiController, ITransient
                 var controllerActionDescriptor = action.ActionDescriptor as ControllerActionDescriptor;
                 if (controllerActionDescriptor == null)
                     continue;
+
+                // 是否只获取所有的移动端/AppApi接口
+                if (isAppApi)
+                {
+                    var appApiDescription = controllerActionDescriptor.ControllerTypeInfo.GetCustomAttribute<AppApiDescriptionAttribute>(true);
+                    if (appApiDescription == null) continue;
+                }
+
                 var apiDescription = controllerActionDescriptor.ControllerTypeInfo.GetCustomAttribute<ApiDescriptionSettingsAttribute>(true);
                 var controllerName = controllerActionDescriptor.ControllerName;
                 var controllerText = apiDescription?.Description;
@@ -133,6 +142,30 @@ public class SysCommonService : IDynamicApiController, ITransient
             }
 
             apiList.Add(apiOuput);
+        }
+        return apiList;
+    }
+
+    /// <summary>
+    /// 获取所有移动端接口
+    /// </summary>
+    /// <returns></returns>
+    [DisplayName("获取所有移动端接口")]
+    public List<string> GetAppApiList()
+    {
+        var sysCacheService = App.GetRequiredService<SysCacheService>();
+        var apiList = sysCacheService.Get<List<string>>(CacheConst.KeyAppApi);
+        if (apiList == null)
+        {
+            apiList = new List<string>();
+
+            var allApiList = GetApiList("", true);
+            foreach (var apiOutput in allApiList)
+            {
+                foreach (var controller in apiOutput.Children)
+                    apiList.AddRange(controller.Children.Select(u => u.Route));
+            }
+            sysCacheService.Set(CacheConst.KeyAppApi, apiList, TimeSpan.FromDays(7));
         }
         return apiList;
     }

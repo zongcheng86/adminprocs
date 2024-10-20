@@ -81,12 +81,19 @@ namespace Admin.NET.Web.Core
         /// <returns></returns>
         private static async Task<bool> CheckAuthorizeAsync(DefaultHttpContext httpContext)
         {
-            // 排除超管账号
+            // 排除超管权限判断
             if (App.User.FindFirst(ClaimConst.AccountType)?.Value == ((int)AccountTypeEnum.SuperAdmin).ToString())
                 return true;
 
             // 当前接口路由
             var path = httpContext.Request.Path.ToString();
+
+            // 移动端接口权限判断
+            if (App.User.FindFirst(ClaimConst.LoginMode)?.Value == ((int)LoginModeEnum.APP).ToString())
+            {
+                var appApiList = App.GetRequiredService<SysCommonService>().GetAppApiList(); // 获取移动端所有接口
+                return appApiList.Exists(u => path.EndsWith(u, StringComparison.CurrentCultureIgnoreCase));
+            }
 
             // 获取当前用户按钮权限集合和接口黑名单
             var serviceScope = httpContext.RequestServices.CreateScope();
