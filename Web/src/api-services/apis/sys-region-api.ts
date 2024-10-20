@@ -25,10 +25,10 @@ import { AdminResultSqlSugarPagedListSysRegion } from '../models';
 import { DeleteRegionInput } from '../models';
 import { GenOrgInput } from '../models';
 import { PageRegionInput } from '../models';
+import { QueryRegionInput } from '../models';
 import { SyncInput } from '../models';
 import { TiandituInput } from '../models';
 import { UpdateRegionInput } from '../models';
-import { QueryRegionInput } from '../models/query-region-input';
 /**
  * SysRegionApi - axios parameter creator
  * @export

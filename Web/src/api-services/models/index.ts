@@ -295,6 +295,7 @@ export * from './print-type-enum';
 export * from './promotion';
 export * from './property-attributes';
 export * from './property-info';
+export * from './query-region-input';
 export * from './refund-request-input';
 export * from './reset-pwd-user-input';
 export * from './role-api-input';

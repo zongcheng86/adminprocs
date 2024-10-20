@@ -34,6 +34,7 @@ public class QueryRegionInput
     /// 父节点Id
     /// </summary>
     public long? Pid { get; set; }
+
     /// <summary>
     /// 名称
     /// </summary>
@@ -43,6 +44,7 @@ public class QueryRegionInput
     /// 编码
     /// </summary>
     public string Code { get; set; }
+
     /// <summary>
     /// 类型
     /// </summary>

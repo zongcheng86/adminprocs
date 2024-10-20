@@ -26,7 +26,7 @@ export interface QueryRegionInput {
      * @type {number}
      * @memberof QueryRegionInput
      */
-    pid?: number;
+    pid?: number | null;
 
     /**
      * 名称
