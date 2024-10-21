@@ -311,6 +311,14 @@ public class SysRoleService : IDynamicApiController, ITransient
                     foreach (var controller in apiOutput.Children)
                         apiList[0].AddRange(controller.Children.Select(u => u.Route));
                 }
+                
+                // 按钮权限集合
+                var allButtonList = await GetButtonList(new());
+
+                // 没有对应接口的按钮集合
+                var diffList = allButtonList.Except(apiList[0]).ToList();
+                
+                apiList[0].AddRange(diffList);
             }
             else
             {
