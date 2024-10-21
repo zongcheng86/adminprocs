@@ -410,33 +410,36 @@ public class SysCodeGenService : IDynamicApiController, ITransient
 
         var data = new CustomViewEngine(_db)
         {
-            ConfigId = input.ConfigId!,//库定位器名
-            AuthorName = input.AuthorName!,//作者
-            BusName = input.BusName!,//业务名称
-            NameSpace = input.NameSpace!,//命名空间
-            ClassName = input.TableName!,//类名称
-            PagePath = input.PagePath!,//页面目录
-            ProjectLastName = input.NameSpace!.Split('.').Last(),//项目最后个名称，生成的时候赋值
-            QueryWhetherList = queryWhetherList,//查询条件
-            TableField = tableFieldList,//表字段配置信息
-            IsJoinTable = joinTableList.Count > 0,//是否联表
-            IsUpload = joinTableList.Where(u => u.EffectType == "Upload").Any(),//是否上传
-            PrintType = input.PrintType!,//支持打印类型
-            PrintName = input.PrintName!,//打印模板名称
+            ConfigId = input.ConfigId!, // 库定位器名
+            AuthorName = input.AuthorName!, // 作者
+            BusName = input.BusName!, // 业务名称
+            NameSpace = input.NameSpace!, // 命名空间
+            ClassName = input.TableName!, // 类名称
+            PagePath = input.PagePath!, // 页面目录
+            ProjectLastName = input.NameSpace!.Split('.').Last(), // 项目最后个名称，生成的时候赋值
+            QueryWhetherList = queryWhetherList, // 查询条件
+            TableField = tableFieldList, // 表字段配置信息
+            IsJoinTable = joinTableList.Count > 0, // 是否联表
+            IsUpload = joinTableList.Where(u => u.EffectType == "Upload").Any(), // 是否上传
+            PrintType = input.PrintType!, // 支持打印类型
+            PrintName = input.PrintName!, // 打印模板名称
             IsApiService = input.IsApiService,
-            RemoteVerify = tableFieldList.Any(t => t.RemoteVerify == true),//远程验证
+            RemoteVerify = tableFieldList.Any(t => t.RemoteVerify == true), // 远程验证
         };
+
+        // 获得菜单
+        var menuList = await GetMenus(input.TableName!, input.BusName!, input.MenuPid ?? 0, input.MenuIcon!, input.PagePath!, tableFieldList);
+        if (input.GenerateMenu)
+        {
+            await AddMenu(menuList, input.MenuPid ?? 0); // 添加菜单
+        }
 
         // 模板
         var templateList = GetTemplateList(input);
         var templatePath = Path.Combine(App.WebHostEnvironment.WebRootPath, "template");
-
-        // 获得菜单
-        var menuList = await GetMenus(input.TableName!, input.BusName!, input.MenuPid ?? 0, input.MenuIcon!, input.PagePath!, tableFieldList);
-
         for (var i = 0; i < templateList.Count; i++)
         {
-            string tResult = string.Empty;//模板生成结果
+            string tResult = string.Empty; // 模板生成结果
 
             var templateFilePath = Path.Combine(templatePath, templateList[i].Name);
             if (!File.Exists(templateFilePath)) continue;
@@ -444,15 +447,15 @@ public class SysCodeGenService : IDynamicApiController, ITransient
 
             if (templateList[i].Type == CodeGenTypeEnum.SeedData)
             {
-                //种子模板
+                // 种子模板
                 var seedData = new
                 {
-                    AuthorName = input.AuthorName!,//作者
-                    BusName = input.BusName!,//业务名称
-                    NameSpace = input.NameSpace!,//命名空间
-                    ClassName = input.TableName!,//类名称
+                    AuthorName = input.AuthorName!, // 作者
+                    BusName = input.BusName!, // 业务名称
+                    NameSpace = input.NameSpace!, // 命名空间
+                    ClassName = input.TableName!, // 类名称
                     input.ConfigId,
-                    MenuList = menuList,//菜单集合
+                    MenuList = menuList, // 菜单集合
                 };
                 tResult = await _viewEngine.RunCompileAsync(tContent, seedData, builderAction: builder =>
                 {
@@ -497,24 +500,17 @@ public class SysCodeGenService : IDynamicApiController, ITransient
                 Directory.CreateDirectory(dirPath);
             File.WriteAllText(targetFile, tResult, Encoding.UTF8);
         }
-        if (input.GenerateMenu)
-        {
-            //添加菜单
-            await AddMenu(menuList, input.MenuPid ?? 0);
-        }
 
         // 非ZIP压缩返回空
         if (!input.GenerateType.StartsWith('1'))
             return null;
-        else
-        {
-            string downloadPath = outputPath + ".zip";
-            // 判断是否存在同名称文件
-            if (File.Exists(downloadPath))
-                File.Delete(downloadPath);
-            ZipFile.CreateFromDirectory(outputPath, downloadPath);
-            return new { url = $"{App.HttpContext.Request.Scheme}://{App.HttpContext.Request.Host.Value}/codeGen/{input.TableName}.zip" };
-        }
+
+        var downloadPath = outputPath + ".zip";
+        // 判断是否存在同名称文件
+        if (File.Exists(downloadPath))
+            File.Delete(downloadPath);
+        ZipFile.CreateFromDirectory(outputPath, downloadPath);
+        return new { url = $"{App.HttpContext.Request.Scheme}://{App.HttpContext.Request.Host.Value}/codeGen/{input.TableName}.zip" };
     }
 
     /// <summary>
@@ -556,21 +552,21 @@ public class SysCodeGenService : IDynamicApiController, ITransient
 
         var data = new CustomViewEngine(_db)
         {
-            ConfigId = input.ConfigId!,//库定位器名
-            AuthorName = input.AuthorName!,//作者
-            BusName = input.BusName!,//业务名称
-            NameSpace = input.NameSpace!,//命名空间
-            ClassName = input.TableName!,//类名称
-            PagePath = input.PagePath!,//页面目录
-            ProjectLastName = input.NameSpace!.Split('.').Last(),//项目最后个名称，生成的时候赋值
-            QueryWhetherList = queryWhetherList,//查询条件
-            TableField = tableFieldList,//表字段配置信息
+            ConfigId = input.ConfigId!, // 库定位器名
+            AuthorName = input.AuthorName!, // 作者
+            BusName = input.BusName!, // 业务名称
+            NameSpace = input.NameSpace!, // 命名空间
+            ClassName = input.TableName!, // 类名称
+            PagePath = input.PagePath!, // 页面目录
+            ProjectLastName = input.NameSpace!.Split('.').Last(), // 项目最后个名称，生成的时候赋值
+            QueryWhetherList = queryWhetherList, // 查询条件
+            TableField = tableFieldList, // 表字段配置信息
             IsJoinTable = joinTableList.Count > 0,//是否联表
-            IsUpload = joinTableList.Where(u => u.EffectType == "Upload").Any(),//是否上传
-            PrintType = input.PrintType!,//支持打印类型
-            PrintName = input.PrintName!,//打印模板名称
+            IsUpload = joinTableList.Where(u => u.EffectType == "Upload").Any(), // 是否上传
+            PrintType = input.PrintType!, // 支持打印类型
+            PrintName = input.PrintName!, // 打印模板名称
             IsApiService = input.IsApiService,
-            RemoteVerify = tableFieldList.Any(t => t.RemoteVerify == true)//远程验证
+            RemoteVerify = tableFieldList.Any(t => t.RemoteVerify == true) // 远程验证
         };
 
         // 获取模板文件并替换
@@ -580,7 +576,7 @@ public class SysCodeGenService : IDynamicApiController, ITransient
         var result = new Dictionary<string, string>();
         for (var i = 0; i < templateList.Count; i++)
         {
-            string tResult = string.Empty;//模板生成结果
+            string tResult = string.Empty; // 模板生成结果
 
             var templateFilePath = Path.Combine(templatePath, templateList[i].Name);
             if (!File.Exists(templateFilePath)) continue;
@@ -589,16 +585,15 @@ public class SysCodeGenService : IDynamicApiController, ITransient
             if (templateList[i].Type == CodeGenTypeEnum.SeedData)
             {
                 // 种子模板
-                // 获得菜单
                 var menuList = await GetMenus(input.TableName!, input.BusName!, input.MenuPid ?? 0, input.MenuIcon!, input.PagePath!, tableFieldList);
                 var seedData = new
                 {
-                    AuthorName = input.AuthorName!,//作者
-                    BusName = input.BusName!,//业务名称
-                    NameSpace = input.NameSpace!,//命名空间
-                    ClassName = input.TableName!,//类名称
+                    AuthorName = input.AuthorName!, // 作者
+                    BusName = input.BusName!, // 业务名称
+                    NameSpace = input.NameSpace!, // 命名空间
+                    ClassName = input.TableName!, // 类名称
                     input.ConfigId,
-                    MenuList = menuList,//菜单集合
+                    MenuList = menuList, // 菜单集合
                 };
                 tResult = await _viewEngine.RunCompileAsync(tContent, seedData, builderAction: builder =>
                 {
@@ -661,9 +656,8 @@ public class SysCodeGenService : IDynamicApiController, ITransient
         // 若 pid=0 为顶级则创建菜单目录
         if (pid == 0)
         {
-            // 顶级目录
+            // 若已存在相同目录则删除本级和下级
             var menuType0 = menus.Where(u => u.Type == MenuTypeEnum.Dir && u.Pid == 0).FirstOrDefault();
-            // 若先前存在则删除本级和下级
             var menuList0 = await _db.Queryable<SysMenu>().Where(u => u.Title == menuType0.Title && u.Type == menuType0.Type).ToListAsync();
             if (menuList0.Count > 0)
             {
@@ -678,12 +672,10 @@ public class SysCodeGenService : IDynamicApiController, ITransient
                 await _db.Deleteable<SysMenu>().Where(u => listIds.Contains(u.Id)).ExecuteCommandAsync();
                 await _db.Deleteable<SysRoleMenu>().Where(u => listIds.Contains(u.MenuId)).ExecuteCommandAsync();
             }
-            await _db.Insertable(menuType0).ExecuteReturnEntityAsync();
         }
 
-        // 菜单
+        // 若已存在相同菜单则删除本级和下级
         var menuType = menus.Where(u => u.Type == MenuTypeEnum.Menu).FirstOrDefault();
-        // 若先前存在则删除本级和下级
         var menuListCurrent = await _db.Queryable<SysMenu>().Where(u => u.Title == menuType.Title && u.Type == menuType.Type).ToListAsync();
         if (menuListCurrent.Count > 0)
         {
@@ -698,6 +690,7 @@ public class SysCodeGenService : IDynamicApiController, ITransient
             await _db.Deleteable<SysMenu>().Where(u => listIds.Contains(u.Id)).ExecuteCommandAsync();
             await _db.Deleteable<SysRoleMenu>().Where(u => listIds.Contains(u.MenuId)).ExecuteCommandAsync();
         }
+
         await _db.Insertable(menus).ExecuteCommandAsync();
     }
 
@@ -716,7 +709,7 @@ public class SysCodeGenService : IDynamicApiController, ITransient
         var pPath = string.Empty;
         // 若 pid=0 为顶级则创建菜单目录
         SysMenu menuType0 = null;
-        long tempPid = pid;//暂存原始pid
+        long tempPid = pid;
         if (pid == 0)
         {
             // 目录
@@ -727,8 +720,8 @@ public class SysCodeGenService : IDynamicApiController, ITransient
                 Title = busName + "管理",
                 Type = MenuTypeEnum.Dir,
                 Icon = "robot",
-                Path = "/" + className.ToLower() + "/dir",
-                Name = className[..1].ToLower() + className[1..] + "Dir",
+                Path = "/" + className.ToLower(),
+                Name = className[..1].ToLower() + className[1..],
                 Component = "Layout",
                 OrderNo = 100,
                 CreateTime = DateTime.Now
@@ -915,7 +908,7 @@ public class SysCodeGenService : IDynamicApiController, ITransient
         menuList.Insert(0, menuType);
         if (tempPid == 0)
         {
-            //顶级目录需要添加目录本身
+            // 顶级目录需要添加目录本身
             menuList.Insert(0, menuType0);
         }
         return menuList;

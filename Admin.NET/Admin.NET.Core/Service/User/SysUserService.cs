@@ -182,8 +182,8 @@ public class SysUserService : IDynamicApiController, ITransient
         if (isOpenAccessUser)
             throw Oops.Oh(ErrorCodeEnum.D1030);
 
-        // 强制下线
-        await _sysOnlineUserService.ForceOffline(user.Id);
+        // 设置账号Token黑名单
+        await SetUserBalckList(user, StatusEnum.Disable);
 
         await _sysUserRep.DeleteAsync(user);
 
@@ -237,22 +237,33 @@ public class SysUserService : IDynamicApiController, ITransient
         if (!Enum.IsDefined(typeof(StatusEnum), input.Status))
             throw Oops.Oh(ErrorCodeEnum.D3005);
 
+        // 设置账号Token黑名单
+        await SetUserBalckList(user, input.Status);
+
+        user.Status = input.Status;
+        return await _sysUserRep.AsUpdateable(user).UpdateColumns(u => new { u.Status }).ExecuteCommandAsync();
+    }
+
+    /// <summary>
+    /// 设置账号Token黑名单
+    /// </summary>
+    /// <param name="user"></param>
+    /// <param name="status"></param>
+    /// <returns></returns>
+    [NonAction]
+    private async Task SetUserBalckList(SysUser user, StatusEnum status)
+    {
         // 账号禁用则增加黑名单，账号启用则移除黑名单
         var sysCacheService = App.GetRequiredService<SysCacheService>();
-        if (input.Status == StatusEnum.Disable)
+        if (status != StatusEnum.Enable)
         {
             sysCacheService.Set($"{CacheConst.KeyBlacklist}{user.Id}", $"{user.RealName}-{user.Phone}");
-
-            // 强制下线
-            await _sysOnlineUserService.ForceOffline(user.Id);
+            await _sysOnlineUserService.ForceOffline(user.Id); // 强制账号下线
         }
         else
         {
             sysCacheService.Remove($"{CacheConst.KeyBlacklist}{user.Id}");
         }
-
-        user.Status = input.Status;
-        return await _sysUserRep.AsUpdateable(user).UpdateColumns(u => new { u.Status }).ExecuteCommandAsync();
     }
 
     /// <summary>
