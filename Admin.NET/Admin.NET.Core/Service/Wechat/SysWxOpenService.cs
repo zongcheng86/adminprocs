@@ -195,12 +195,7 @@ public class SysWxOpenService : IDynamicApiController, ITransient
     public string VerifySignature([FromQuery] VerifySignatureInput input)
     {
         bool valid = _wechatApiClient.VerifyEventSignatureForEcho(input.Timestamp, input.Nonce, input.Signature);
-        if (!valid)
-        {
-            return "fail";
-        }
-
-        return input.Echostr;
+        return !valid ? "fail" : input.Echostr;
     }
 
     /// <summary>
@@ -300,17 +295,15 @@ public class SysWxOpenService : IDynamicApiController, ITransient
         if (response.IsSuccessful())
         {
             var QRImagePath = App.GetConfig<string>("Wechat:QRImagePath");
-            //判断文件存放路径是否存在
+            // 判断文件存放路径是否存在
             if (!Directory.Exists(QRImagePath))
-            {
                 Directory.CreateDirectory(QRImagePath);
-            }
+
             // 将二维码图片数据保存为文件
-            var filePath = QRImagePath + $"\\{input.ImageName.ToUpper()}.png";
+            var filePath = Path.Combine(QRImagePath, $"{input.ImageName.ToUpper()}.png");
             if (File.Exists(filePath))
-            {
                 File.Delete(filePath);
-            }
+
             File.WriteAllBytes(filePath, response.GetRawBytes());
 
             generateQRImageOutInput.Success = true;
