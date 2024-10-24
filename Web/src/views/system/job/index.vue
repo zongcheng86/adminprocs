@@ -8,11 +8,13 @@
 							<el-input v-model="state.queryParams.jobId" placeholder="作业编号" clearable @keyup.enter.native="handleQuery" />
 						</el-form-item>
 					</el-col>
-					<el-form-item label="组名称">
-						<el-select v-model="state.queryParams.groupName" placeholder="组名称" clearable>
-							<el-option v-for="item in state.groupsData" :key="item" :label="item" :value="item" />
-						</el-select>
-					</el-form-item>
+					<el-col class="mb5" :xs="24" :sm="12" :md="8" :lg="6" :xl="6">
+						<el-form-item label="组名称">
+							<el-select v-model="state.queryParams.groupName" placeholder="组名称" clearable>
+								<el-option v-for="item in state.groupsData" :key="item" :label="item" :value="item" />
+							</el-select>
+						</el-form-item>
+					</el-col>
 					<el-col class="mb5" :xs="24" :sm="12" :md="8" :lg="6" :xl="6">
 						<el-form-item label="描述信息" prop="description">
 							<el-input v-model="state.queryParams.description" placeholder="描述信息" clearable @keyup.enter.native="handleQuery" />
@@ -531,7 +533,7 @@ const handleFold = () => {
 // 打开作业触发器运行记录
 const openJobTriggerRecord = async (row: any) => {
 	state.currentJob = row;
-	// state.recordPageParam.jobId = row?.jobDetail?.jobId;
+	state.recordPageParam.jobId = row?.jobDetail?.jobId;
 	state.isVisibleDrawer = true;
 	await handleQueryRecord();
 };
