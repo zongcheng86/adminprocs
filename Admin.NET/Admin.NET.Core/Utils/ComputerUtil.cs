@@ -190,6 +190,7 @@ public static class ComputerUtil
         else
         {
             string output = ShellUtil.Cmd("wmic", "cpu get LoadPercentage");
+            // string output = ShellUtil.PowerShell("Get-CimInstance -ClassName Win32_Processor | Measure-Command {Start-Sleep -Seconds 1}");
             cpuRates.AddRange(output.Replace("LoadPercentage", string.Empty).Trim().Split("\r\r\n"));
         }
         return cpuRates;
@@ -219,6 +220,7 @@ public static class ComputerUtil
         else
         {
             string output = ShellUtil.Cmd("wmic", "OS get LastBootUpTime/Value");
+            // string output = ShellUtil.PowerShell("(Get-Date) - (Get-CimInstance -ClassName Win32_OperatingSystem).LastBootUpTime");
             string[] outputArr = output.Split('=', (char)StringSplitOptions.RemoveEmptyEntries);
             if (outputArr.Length == 2)
                 runTime = DateTimeUtil.FormatTime((DateTime.Now - outputArr[1].Split('.')[0].ParseToDateTime()).TotalMilliseconds.ToString().Split('.')[0].ParseToLong());
@@ -330,6 +332,7 @@ public class MemoryMetricsClient
     public static MemoryMetrics GetWindowsMetrics()
     {
         string output = ShellUtil.Cmd("wmic", "OS get FreePhysicalMemory,TotalVisibleMemorySize /Value");
+        // string output = ShellUtil.PowerShell("Get-CimInstance -ClassName Win32_OperatingSystem | Select FreePhysicalMemory, TotalVisibleMemorySize");
         var metrics = new MemoryMetrics();
         var lines = output.Trim().Split('\n', (char)StringSplitOptions.RemoveEmptyEntries);
         if (lines.Length <= 0) return metrics;
@@ -415,7 +418,7 @@ public class ShellUtil
     }
 
     /// <summary>
-    /// windows系统命令
+    /// windows CMD 系统命令
     /// </summary>
     /// <param name="fileName"></param>
     /// <param name="args"></param>
@@ -435,6 +438,25 @@ public class ShellUtil
             output = process.StandardOutput.ReadToEnd();
         }
         return output;
+    }
+
+    /// <summary>
+    /// Windows POWERSHELL 系统命令
+    /// </summary>
+    /// <param name="script"></param>
+    /// <returns></returns>
+    public static string PowerShell(string script)
+    {
+        using var PowerShellInstance = System.Management.Automation.PowerShell.Create();
+        PowerShellInstance.AddScript(script);
+        var PSOutput = PowerShellInstance.Invoke();
+
+        var output = new StringBuilder();
+        foreach (var outputItem in PSOutput)
+        {
+            output.AppendLine(outputItem.BaseObject.ToString());
+        }
+        return output.ToString();
     }
 }
 
@@ -467,7 +489,7 @@ public class ShellHelper
     }
 
     /// <summary>
-    /// Windows 系统命令
+    /// Windows CMD 系统命令
     /// </summary>
     /// <param name="fileName"></param>
     /// <param name="args"></param>
@@ -487,5 +509,24 @@ public class ShellHelper
             output = process.StandardOutput.ReadToEnd();
         }
         return output;
+    }
+
+    /// <summary>
+    /// Windows POWERSHELL 系统命令
+    /// </summary>
+    /// <param name="script"></param>
+    /// <returns></returns>
+    public static string PowerShell(string script)
+    {
+        using var PowerShellInstance = System.Management.Automation.PowerShell.Create();
+        PowerShellInstance.AddScript(script);
+        var PSOutput = PowerShellInstance.Invoke();
+
+        var output = new StringBuilder();
+        foreach (var outputItem in PSOutput)
+        {
+            output.AppendLine(outputItem.BaseObject.ToString());
+        }
+        return output.ToString();
     }
 }
