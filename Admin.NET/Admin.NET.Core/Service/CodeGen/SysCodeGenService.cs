@@ -190,7 +190,7 @@ public class SysCodeGenService : IDynamicApiController, ITransient
             if (bracketIndex != -1)
                 dbTableName = dbTableName.Substring(0, bracketIndex);
 
-            var table = dbTableInfos.FirstOrDefault(u => u.Name.ToLower().StartsWith((config != null && config.DbSettings.EnableUnderLine ? UtilMethods.ToUnderLine(dbTableName) : dbTableName).ToLower()));
+            var table = dbTableInfos.FirstOrDefault(u => u.Name.ToLower().Equals((config != null && config.DbSettings.EnableUnderLine ? UtilMethods.ToUnderLine(dbTableName) : dbTableName).ToLower()));
             if (table == null) continue;
             tableOutputList.Add(new TableOutput
             {
