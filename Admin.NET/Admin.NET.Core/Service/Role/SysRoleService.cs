@@ -312,32 +312,30 @@ public class SysRoleService : IDynamicApiController, ITransient
                     foreach (var controller in apiOutput.Children)
                         apiList[0].AddRange(controller.Children.Select(u => u.Route));
                 }
-                
-                // 按钮权限集合
-                var allButtonList = await GetButtonList(new());
 
-                // 没有对应接口的按钮集合
-                var diffList = allButtonList.Except(apiList[0]).ToList();
-                
-                apiList[0].AddRange(diffList);
+                // 所有按钮权限集合
+                var allButtonList = await GetButtonList();
+                // 没有接口对应的按钮权限集合
+                var diffButtonList = allButtonList.Except(apiList[0]).ToList(); // 差集
+                apiList[0].AddRange(diffButtonList);
             }
             else
             {
                 // 当前账号所有角色集合
-                var roleIds = await _sysUserRoleService.GetUserRoleIdList(_userManager.UserId);
+                var roleIdList = await _sysUserRoleService.GetUserRoleIdList(_userManager.UserId);
 
                 // 已勾选按钮权限集合
-                apiList[0] = await GetRoleButtonList(roleIds);
+                apiList[0] = await GetRoleButtonList(roleIdList);
 
                 // 未勾选按钮权限集合（放到接口黑名单里面）
-                var allButtonList = await GetButtonList(new());
+                var allButtonList = await GetButtonList();
                 apiList[1] = allButtonList.Except(apiList[0]).ToList(); // 差集
 
                 // 接口黑名单集合
-                var roleApis = await _sysRoleApiService.GetRoleApiList(roleIds);
-                apiList[1].AddRange(roleApis);
+                var roleApiList = await _sysRoleApiService.GetRoleApiList(roleIdList);
+                apiList[1].AddRange(roleApiList);
             }
-            _sysCacheService.Set(CacheConst.KeyUserApi + userId, apiList, TimeSpan.FromDays(7));
+            _sysCacheService.Set(CacheConst.KeyUserApi + userId, apiList, TimeSpan.FromDays(7)); // 缓存7天
         }
         return apiList;
     }
@@ -375,11 +373,11 @@ public class SysRoleService : IDynamicApiController, ITransient
     /// </summary>
     /// <param name="menuIds"></param>
     /// <returns></returns>
-    private async Task<List<string>> GetButtonList(List<long> menuIds)
+    private async Task<List<string>> GetButtonList(List<long> menuIds = null)
     {
         return await _sysRoleRep.ChangeRepository<SqlSugarRepository<SysMenu>>().AsQueryable()
                 .Where(u => u.Type == MenuTypeEnum.Btn)
-                .WhereIF(menuIds.Count > 0, u => menuIds.Contains(u.Id))
+                .WhereIF(menuIds != null && menuIds.Count > 0, u => menuIds.Contains(u.Id))
                 .Select(u => u.Permission).ToListAsync();
     }
 

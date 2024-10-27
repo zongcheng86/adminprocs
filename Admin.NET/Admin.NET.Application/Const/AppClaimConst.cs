@@ -11,5 +11,4 @@ namespace Admin.NET.Application;
 /// </summary>
 public class AppClaimConst : ClaimConst
 {
-
 }
