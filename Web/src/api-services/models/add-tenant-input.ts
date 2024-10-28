@@ -170,6 +170,14 @@ export interface AddTenantInput {
     status?: StatusEnum;
 
     /**
+     * 过期时间
+     *
+     * @type {Date}
+     * @memberof AddTenantInput
+     */
+    expirationTime?: Date | null;
+
+    /**
      * 电子邮箱
      *
      * @type {string}
