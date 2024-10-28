@@ -178,6 +178,14 @@ export interface TenantOutput {
     expirationTime?: Date | null;
 
     /**
+     * 机构父Id
+     *
+     * @type {number}
+     * @memberof TenantOutput
+     */
+    orgPid?: number;
+
+    /**
      * 租户名称
      *
      * @type {string}

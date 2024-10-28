@@ -178,6 +178,14 @@ export interface UpdateTenantInput {
     expirationTime?: Date | null;
 
     /**
+     * 机构父Id
+     *
+     * @type {number}
+     * @memberof UpdateTenantInput
+     */
+    orgPid?: number;
+
+    /**
      * 电子邮箱
      *
      * @type {string}

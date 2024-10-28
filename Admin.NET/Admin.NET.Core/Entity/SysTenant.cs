@@ -88,4 +88,10 @@ public partial class SysTenant : EntityBase
     /// </summary>
     [SugarColumn(ColumnDescription = "过期时间")]
     public DateTime? ExpirationTime { get; set; }
+
+    /// <summary>
+    /// 机构父Id
+    /// </summary>
+    [SugarColumn(IsIgnore = true)]
+    public long OrgPid { get; set; }
 }

@@ -71,11 +71,13 @@ public class SysTenantService : IDynamicApiController, ITransient
             {
                 Id = u.Id,
                 OrgId = b.Id,
+                OrgPid = b.Pid,
                 Name = b.Name,
                 UserId = a.Id,
                 AdminAccount = a.Account,
                 Phone = a.Phone,
                 Email = a.Email,
+                ExpirationTime = u.ExpirationTime,
                 TenantType = u.TenantType,
                 DbType = u.DbType,
                 Connection = u.Connection,
@@ -180,7 +182,7 @@ public class SysTenantService : IDynamicApiController, ITransient
         {
             Id = tenantId,
             TenantId = tenantId,
-            Pid = 0,
+            Pid = tenant.OrgPid,
             Name = tenantName,
             Code = tenantName,
             Remark = tenantName,
@@ -336,7 +338,7 @@ public class SysTenantService : IDynamicApiController, ITransient
         await _sysTenantRep.AsUpdateable(input.Adapt<TenantOutput>()).IgnoreColumns(true).ExecuteCommandAsync();
 
         // 更新系统机构
-        await _sysOrgRep.UpdateAsync(u => new SysOrg() { Name = input.Name }, u => u.Id == input.OrgId);
+        await _sysOrgRep.UpdateAsync(u => new SysOrg() { Name = input.Name, Pid = input.OrgPid }, u => u.Id == input.OrgId);
 
         // 更新系统用户
         await _sysUserRep.UpdateAsync(u => new SysUser() { Account = input.AdminAccount, Phone = input.Phone, Email = input.Email }, u => u.Id == input.UserId);
