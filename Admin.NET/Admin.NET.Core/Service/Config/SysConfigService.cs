@@ -256,9 +256,10 @@ public class SysConfigService : IDynamicApiController, ITransient
         var sysCopyright = await GetConfigValueByCode<string>(ConfigConst.SysWebCopyright);
         var sysIcp = await GetConfigValueByCode<string>(ConfigConst.SysWebIcp);
         var sysIcpUrl = await GetConfigValueByCode<string>(ConfigConst.SysWebIcpUrl);
-        var sysSecondVer = await GetConfigValueByCode<bool>(ConfigConst.SysSecondVer);
-        var sysCaptcha = await GetConfigValueByCode<bool>(ConfigConst.SysCaptcha);
-        var sysForceChangePassword = await GetConfigValueByCode<bool>(ConfigConst.SysForceChangePassword);
+        var sysSecondVer = await GetConfigValueByCode<bool>(ConfigConst.SysSecondVer); // 登录二次验证
+        var sysCaptcha = await GetConfigValueByCode<bool>(ConfigConst.SysCaptcha); // 图形验证码
+        var sysForceChangePassword = await GetConfigValueByCode<bool>(ConfigConst.SysForceChangePassword); // 强制修改密码
+        var publicKey = App.GetConfig<string>("Cryptogram:PublicKey", true); // 获取密码加解密公钥配置
 
         return new
         {
@@ -272,7 +273,8 @@ public class SysConfigService : IDynamicApiController, ITransient
             SysIcpUrl = sysIcpUrl,
             SysSecondVer = sysSecondVer,
             SysCaptcha = sysCaptcha,
-            SysForceChangePassword = sysForceChangePassword
+            SysForceChangePassword = sysForceChangePassword,
+            PublicKey = publicKey
         };
     }
 
