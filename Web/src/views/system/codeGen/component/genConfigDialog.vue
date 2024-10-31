@@ -1,6 +1,6 @@
 <template>
 	<div class="sys-codeGenConfig-container">
-	  <vxe-modal v-model="state.isShowDialog" title="生成配置" :width="800" :height="350" show-zoom resize fullscreen
+	  <vxe-modal v-model="state.isShowDialog" title="生成配置" :width="800" :height="350" show-footer show-zoom resize fullscreen
 		@close="cancel">
 		<template #default>
 		  <vxe-grid ref="xGrid" class="xGrid-table-style" v-bind="options">
@@ -80,7 +80,6 @@
   import { SysCodeGenConfigApi, SysConstApi, SysDictDataApi, SysDictTypeApi, SysEnumApi } from '/@/api-services/api';
   import { VxeGridInstance, VxeGridProps } from 'vxe-pc-ui';
   import Sortable from 'sortablejs';
-import { log } from 'console';
   // import { CodeGenConfig } from '/@/api-services/models/code-gen-config';
   const xGrid = ref<VxeGridInstance<any>>();
   const emits = defineEmits(['handleQuery']);
