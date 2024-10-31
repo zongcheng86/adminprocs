@@ -86,7 +86,7 @@ public class SysCodeGenConfigService : IDynamicApiController, ITransient
         if (tableColumnOutputList == null) return;
 
         var codeGenConfigs = new List<SysCodeGenConfig>();
-        var orderNo = 100;
+        var orderNo = 1;
         foreach (var tableColumn in tableColumnOutputList)
         {
             if (_db.Queryable<SysCodeGenConfig>().Any(u => u.ColumnName == tableColumn.ColumnName && u.CodeGenId == codeGenerate.Id))
@@ -154,7 +154,7 @@ public class SysCodeGenConfigService : IDynamicApiController, ITransient
             codeGenConfig.DefaultValue = GetDefaultValue(tableColumn.DefaultValue);
             codeGenConfigs.Add(codeGenConfig);
 
-            orderNo += 10; // 每个配置排序间隔10
+            orderNo += 1; // 每个配置排序间隔1
         }
         // 多库代码生成---这里要切回主库
         var provider = _db.AsTenant().GetConnectionScope(SqlSugarConst.MainConfigId);

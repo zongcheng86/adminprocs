@@ -80,6 +80,7 @@
   import { SysCodeGenConfigApi, SysConstApi, SysDictDataApi, SysDictTypeApi, SysEnumApi } from '/@/api-services/api';
   import { VxeGridInstance, VxeGridProps } from 'vxe-pc-ui';
   import Sortable from 'sortablejs';
+import { log } from 'console';
   // import { CodeGenConfig } from '/@/api-services/models/code-gen-config';
   const xGrid = ref<VxeGridInstance<any>>();
   const emits = defineEmits(['handleQuery']);
@@ -236,14 +237,14 @@
 		const fullData = xGrid.value?.getTableData().fullData || [];
 		const newIndex = sortableEvent.newIndex as number;
 		const oldIndex = sortableEvent.oldIndex as number;
-		console.log("oldIndex", oldIndex);
-  
 		// 往前移动
 		if (oldIndex > newIndex) {
 		  const moveRow = fullData?.find((e) => e.orderNo == oldIndex + 1);
 		  for (let i = oldIndex; i > newIndex; i--) {
 			const row = fullData?.find((e) => e.orderNo == i);
-			row.orderNo += 1;
+			if (row) {
+				row.orderNo += 1;
+			}
 		  }
 		  moveRow.orderNo = newIndex + 1;
 		} else {
@@ -251,7 +252,9 @@
 		  const moveRow = fullData?.find((e) => e.orderNo == oldIndex + 1);
 		  for (let i = oldIndex; i < newIndex; i++) {
 			const row = fullData?.find((e) => e.orderNo == i + 2);
-			row.orderNo -= 1;
+			if (row) {
+				row.orderNo -= 1;
+			}
 		  }
 		  moveRow.orderNo = newIndex + 1;
 		}
