@@ -24,7 +24,7 @@ declare type MittType<T = any> = {
 	openShareTagsView?: string;
 	onTagsViewRefreshRouterView?: T;
 	onCurrentContextmenuClick?: T;
-	submitRefreshFk?:T
+	submitRefreshFk?: T;
 };
 
 // mitt 参数类型定义
