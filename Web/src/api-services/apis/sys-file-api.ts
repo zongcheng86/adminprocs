@@ -17,15 +17,21 @@ import { Configuration } from '../configuration';
 // Some imports not used depending on template conditions
 // @ts-ignore
 import { BASE_PATH, COLLECTION_FORMATS, RequestArgs, BaseAPI, RequiredError } from '../base';
+import { AccountTypeEnum } from '../models';
 import { AdminResultIActionResult } from '../models';
-import { AdminResultListFileOutput } from '../models';
 import { AdminResultListSysFile } from '../models';
 import { AdminResultSqlSugarPagedListSysFile } from '../models';
 import { AdminResultString } from '../models';
 import { AdminResultSysFile } from '../models';
+import { CardTypeEnum } from '../models';
+import { CultureLevelEnum } from '../models';
 import { DeleteFileInput } from '../models';
-import { FileInput } from '../models';
+import { GenderEnum } from '../models';
 import { PageFileInput } from '../models';
+import { StatusEnum } from '../models';
+import { SysFile } from '../models';
+import { SysOrg } from '../models';
+import { SysUser } from '../models';
 import { UploadFileFromBase64Input } from '../models';
 /**
  * SysFileApi - axios parameter creator
@@ -132,11 +138,11 @@ export const SysFileApiAxiosParamCreator = function (configuration?: Configurati
         /**
          * 
          * @summary 根据文件Id或Url下载 🔖
-         * @param {FileInput} [body] 
+         * @param {SysFile} [body] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        apiSysFileDownloadFilePost: async (body?: FileInput, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
+        apiSysFileDownloadFilePost: async (body?: SysFile, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
             const localVarPath = `/api/sysFile/downloadFile`;
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, 'https://example.com');
@@ -180,21 +186,263 @@ export const SysFileApiAxiosParamCreator = function (configuration?: Configurati
         /**
          * 
          * @summary 获取文件 🔖
-         * @param {number} id 主键Id
-         * @param {string} [fileName] 文件名称
-         * @param {string} [fileType] 文件类型
-         * @param {boolean} [isPublic] 是否公开  若为true则所有人都可以查看，默认只有自己或有权限的可以查看
-         * @param {string} [url] 文件Url
-         * @param {number} [belongId] 所属实体ID
+         * @param {string} createOrgName 名称
+         * @param {string} createOrgDirectorAccount 账号
+         * @param {string} createOrgDirectorSysOrgName 名称
+         * @param {string} createOrgDirectorManagerUserAccount 账号
+         * @param {string} createOrgDirectorManagerUserSysOrgName 名称
+         * @param {string} createOrgDirectorManagerUserSysPosName 名称
+         * @param {string} createOrgDirectorSysPosName 名称
+         * @param {number} [tenantId] 租户Id
+         * @param {number} [createOrgId] 创建者部门Id
+         * @param {number} [createOrgPid] 父Id
+         * @param {string} [createOrgCode] 编码
+         * @param {number} [createOrgLevel] 级别
+         * @param {string} [createOrgType] 机构类型-数据字典
+         * @param {number} [createOrgDirectorId] 负责人Id
+         * @param {string} [createOrgDirectorPassword] 密码
+         * @param {string} [createOrgDirectorRealName] 真实姓名
+         * @param {string} [createOrgDirectorNickName] 昵称
+         * @param {string} [createOrgDirectorAvatar] 头像
+         * @param {GenderEnum} [createOrgDirectorSex] 性别-男_1、女_2
+         * @param {number} [createOrgDirectorAge] 年龄
+         * @param {Date} [createOrgDirectorBirthday] 出生日期
+         * @param {string} [createOrgDirectorNation] 民族
+         * @param {string} [createOrgDirectorPhone] 手机号码
+         * @param {CardTypeEnum} [createOrgDirectorCardType] 证件类型
+         * @param {string} [createOrgDirectorIdCardNum] 身份证号
+         * @param {string} [createOrgDirectorEmail] 邮箱
+         * @param {string} [createOrgDirectorAddress] 地址
+         * @param {CultureLevelEnum} [createOrgDirectorCultureLevel] 文化程度
+         * @param {string} [createOrgDirectorPoliticalOutlook] 政治面貌
+         * @param {string} [createOrgDirectorCollege] 毕业院校
+         * @param {string} [createOrgDirectorOfficePhone] 办公电话
+         * @param {string} [createOrgDirectorEmergencyContact] 紧急联系人
+         * @param {string} [createOrgDirectorEmergencyPhone] 紧急联系人电话
+         * @param {string} [createOrgDirectorEmergencyAddress] 紧急联系人地址
+         * @param {string} [createOrgDirectorIntroduction] 个人简介
+         * @param {number} [createOrgDirectorOrderNo] 排序
+         * @param {StatusEnum} [createOrgDirectorStatus] 状态
+         * @param {string} [createOrgDirectorRemark] 备注
+         * @param {AccountTypeEnum} [createOrgDirectorAccountType] 账号类型
+         * @param {number} [createOrgDirectorOrgId] 直属机构Id
+         * @param {number} [createOrgDirectorSysOrgPid] 父Id
+         * @param {string} [createOrgDirectorSysOrgCode] 编码
+         * @param {number} [createOrgDirectorSysOrgLevel] 级别
+         * @param {string} [createOrgDirectorSysOrgType] 机构类型-数据字典
+         * @param {number} [createOrgDirectorSysOrgDirectorId] 负责人Id
+         * @param {SysUser} [createOrgDirectorSysOrgDirector] 负责人
+         * @param {number} [createOrgDirectorSysOrgLongitude] 经度
+         * @param {number} [createOrgDirectorSysOrgLatitude] 维度
+         * @param {number} [createOrgDirectorSysOrgOrderNo] 排序
+         * @param {StatusEnum} [createOrgDirectorSysOrgStatus] 状态
+         * @param {string} [createOrgDirectorSysOrgRemark] 备注
+         * @param {Array<SysOrg>} [createOrgDirectorSysOrgChildren] 机构子项
+         * @param {boolean} [createOrgDirectorSysOrgDisabled] 是否禁止选中
+         * @param {number} [createOrgDirectorSysOrgTenantId] 租户Id
+         * @param {Date} [createOrgDirectorSysOrgCreateTime] 创建时间
+         * @param {Date} [createOrgDirectorSysOrgUpdateTime] 更新时间
+         * @param {number} [createOrgDirectorSysOrgCreateUserId] 创建者Id
+         * @param {string} [createOrgDirectorSysOrgCreateUserName] 创建者姓名
+         * @param {number} [createOrgDirectorSysOrgUpdateUserId] 修改者Id
+         * @param {string} [createOrgDirectorSysOrgUpdateUserName] 修改者姓名
+         * @param {boolean} [createOrgDirectorSysOrgIsDelete] 软删除
+         * @param {number} [createOrgDirectorSysOrgId] 雪花Id
+         * @param {number} [createOrgDirectorManagerUserId] 直属主管Id
+         * @param {string} [createOrgDirectorManagerUserPassword] 密码
+         * @param {string} [createOrgDirectorManagerUserRealName] 真实姓名
+         * @param {string} [createOrgDirectorManagerUserNickName] 昵称
+         * @param {string} [createOrgDirectorManagerUserAvatar] 头像
+         * @param {GenderEnum} [createOrgDirectorManagerUserSex] 性别-男_1、女_2
+         * @param {number} [createOrgDirectorManagerUserAge] 年龄
+         * @param {Date} [createOrgDirectorManagerUserBirthday] 出生日期
+         * @param {string} [createOrgDirectorManagerUserNation] 民族
+         * @param {string} [createOrgDirectorManagerUserPhone] 手机号码
+         * @param {CardTypeEnum} [createOrgDirectorManagerUserCardType] 证件类型
+         * @param {string} [createOrgDirectorManagerUserIdCardNum] 身份证号
+         * @param {string} [createOrgDirectorManagerUserEmail] 邮箱
+         * @param {string} [createOrgDirectorManagerUserAddress] 地址
+         * @param {CultureLevelEnum} [createOrgDirectorManagerUserCultureLevel] 文化程度
+         * @param {string} [createOrgDirectorManagerUserPoliticalOutlook] 政治面貌
+         * @param {string} [createOrgDirectorManagerUserCollege] 毕业院校
+         * @param {string} [createOrgDirectorManagerUserOfficePhone] 办公电话
+         * @param {string} [createOrgDirectorManagerUserEmergencyContact] 紧急联系人
+         * @param {string} [createOrgDirectorManagerUserEmergencyPhone] 紧急联系人电话
+         * @param {string} [createOrgDirectorManagerUserEmergencyAddress] 紧急联系人地址
+         * @param {string} [createOrgDirectorManagerUserIntroduction] 个人简介
+         * @param {number} [createOrgDirectorManagerUserOrderNo] 排序
+         * @param {StatusEnum} [createOrgDirectorManagerUserStatus] 状态
+         * @param {string} [createOrgDirectorManagerUserRemark] 备注
+         * @param {AccountTypeEnum} [createOrgDirectorManagerUserAccountType] 账号类型
+         * @param {number} [createOrgDirectorManagerUserOrgId] 直属机构Id
+         * @param {number} [createOrgDirectorManagerUserSysOrgPid] 父Id
+         * @param {string} [createOrgDirectorManagerUserSysOrgCode] 编码
+         * @param {number} [createOrgDirectorManagerUserSysOrgLevel] 级别
+         * @param {string} [createOrgDirectorManagerUserSysOrgType] 机构类型-数据字典
+         * @param {number} [createOrgDirectorManagerUserSysOrgDirectorId] 负责人Id
+         * @param {SysUser} [createOrgDirectorManagerUserSysOrgDirector] 负责人
+         * @param {number} [createOrgDirectorManagerUserSysOrgLongitude] 经度
+         * @param {number} [createOrgDirectorManagerUserSysOrgLatitude] 维度
+         * @param {number} [createOrgDirectorManagerUserSysOrgOrderNo] 排序
+         * @param {StatusEnum} [createOrgDirectorManagerUserSysOrgStatus] 状态
+         * @param {string} [createOrgDirectorManagerUserSysOrgRemark] 备注
+         * @param {Array<SysOrg>} [createOrgDirectorManagerUserSysOrgChildren] 机构子项
+         * @param {boolean} [createOrgDirectorManagerUserSysOrgDisabled] 是否禁止选中
+         * @param {number} [createOrgDirectorManagerUserSysOrgTenantId] 租户Id
+         * @param {Date} [createOrgDirectorManagerUserSysOrgCreateTime] 创建时间
+         * @param {Date} [createOrgDirectorManagerUserSysOrgUpdateTime] 更新时间
+         * @param {number} [createOrgDirectorManagerUserSysOrgCreateUserId] 创建者Id
+         * @param {string} [createOrgDirectorManagerUserSysOrgCreateUserName] 创建者姓名
+         * @param {number} [createOrgDirectorManagerUserSysOrgUpdateUserId] 修改者Id
+         * @param {string} [createOrgDirectorManagerUserSysOrgUpdateUserName] 修改者姓名
+         * @param {boolean} [createOrgDirectorManagerUserSysOrgIsDelete] 软删除
+         * @param {number} [createOrgDirectorManagerUserSysOrgId] 雪花Id
+         * @param {number} [createOrgDirectorManagerUserManagerUserId] 直属主管Id
+         * @param {SysUser} [createOrgDirectorManagerUserManagerUser] 直属主管
+         * @param {number} [createOrgDirectorManagerUserPosId] 职位Id
+         * @param {string} [createOrgDirectorManagerUserSysPosCode] 编码
+         * @param {number} [createOrgDirectorManagerUserSysPosOrderNo] 排序
+         * @param {string} [createOrgDirectorManagerUserSysPosRemark] 备注
+         * @param {StatusEnum} [createOrgDirectorManagerUserSysPosStatus] 状态
+         * @param {number} [createOrgDirectorManagerUserSysPosTenantId] 租户Id
+         * @param {Date} [createOrgDirectorManagerUserSysPosCreateTime] 创建时间
+         * @param {Date} [createOrgDirectorManagerUserSysPosUpdateTime] 更新时间
+         * @param {number} [createOrgDirectorManagerUserSysPosCreateUserId] 创建者Id
+         * @param {string} [createOrgDirectorManagerUserSysPosCreateUserName] 创建者姓名
+         * @param {number} [createOrgDirectorManagerUserSysPosUpdateUserId] 修改者Id
+         * @param {string} [createOrgDirectorManagerUserSysPosUpdateUserName] 修改者姓名
+         * @param {boolean} [createOrgDirectorManagerUserSysPosIsDelete] 软删除
+         * @param {number} [createOrgDirectorManagerUserSysPosId] 雪花Id
+         * @param {string} [createOrgDirectorManagerUserJobNum] 工号
+         * @param {string} [createOrgDirectorManagerUserPosLevel] 职级
+         * @param {string} [createOrgDirectorManagerUserPosTitle] 职称
+         * @param {string} [createOrgDirectorManagerUserExpertise] 擅长领域
+         * @param {string} [createOrgDirectorManagerUserOfficeZone] 办公区域
+         * @param {string} [createOrgDirectorManagerUserOffice] 办公室
+         * @param {Date} [createOrgDirectorManagerUserJoinDate] 入职日期
+         * @param {string} [createOrgDirectorManagerUserLastLoginIp] 最新登录Ip
+         * @param {string} [createOrgDirectorManagerUserLastLoginAddress] 最新登录地点
+         * @param {Date} [createOrgDirectorManagerUserLastLoginTime] 最新登录时间
+         * @param {string} [createOrgDirectorManagerUserLastLoginDevice] 最新登录设备
+         * @param {string} [createOrgDirectorManagerUserSignature] 电子签名
+         * @param {number} [createOrgDirectorManagerUserTokenVersion] Token版本号
+         * @param {Date} [createOrgDirectorManagerUserLastChangePasswordTime] 最新密码修改时间
+         * @param {number} [createOrgDirectorManagerUserTenantId] 租户Id
+         * @param {Date} [createOrgDirectorManagerUserCreateTime] 创建时间
+         * @param {Date} [createOrgDirectorManagerUserUpdateTime] 更新时间
+         * @param {number} [createOrgDirectorManagerUserCreateUserId] 创建者Id
+         * @param {string} [createOrgDirectorManagerUserCreateUserName] 创建者姓名
+         * @param {number} [createOrgDirectorManagerUserUpdateUserId] 修改者Id
+         * @param {string} [createOrgDirectorManagerUserUpdateUserName] 修改者姓名
+         * @param {boolean} [createOrgDirectorManagerUserIsDelete] 软删除
+         * @param {number} [createOrgDirectorManagerUserId] 雪花Id
+         * @param {number} [createOrgDirectorPosId] 职位Id
+         * @param {string} [createOrgDirectorSysPosCode] 编码
+         * @param {number} [createOrgDirectorSysPosOrderNo] 排序
+         * @param {string} [createOrgDirectorSysPosRemark] 备注
+         * @param {StatusEnum} [createOrgDirectorSysPosStatus] 状态
+         * @param {number} [createOrgDirectorSysPosTenantId] 租户Id
+         * @param {Date} [createOrgDirectorSysPosCreateTime] 创建时间
+         * @param {Date} [createOrgDirectorSysPosUpdateTime] 更新时间
+         * @param {number} [createOrgDirectorSysPosCreateUserId] 创建者Id
+         * @param {string} [createOrgDirectorSysPosCreateUserName] 创建者姓名
+         * @param {number} [createOrgDirectorSysPosUpdateUserId] 修改者Id
+         * @param {string} [createOrgDirectorSysPosUpdateUserName] 修改者姓名
+         * @param {boolean} [createOrgDirectorSysPosIsDelete] 软删除
+         * @param {number} [createOrgDirectorSysPosId] 雪花Id
+         * @param {string} [createOrgDirectorJobNum] 工号
+         * @param {string} [createOrgDirectorPosLevel] 职级
+         * @param {string} [createOrgDirectorPosTitle] 职称
+         * @param {string} [createOrgDirectorExpertise] 擅长领域
+         * @param {string} [createOrgDirectorOfficeZone] 办公区域
+         * @param {string} [createOrgDirectorOffice] 办公室
+         * @param {Date} [createOrgDirectorJoinDate] 入职日期
+         * @param {string} [createOrgDirectorLastLoginIp] 最新登录Ip
+         * @param {string} [createOrgDirectorLastLoginAddress] 最新登录地点
+         * @param {Date} [createOrgDirectorLastLoginTime] 最新登录时间
+         * @param {string} [createOrgDirectorLastLoginDevice] 最新登录设备
+         * @param {string} [createOrgDirectorSignature] 电子签名
+         * @param {number} [createOrgDirectorTokenVersion] Token版本号
+         * @param {Date} [createOrgDirectorLastChangePasswordTime] 最新密码修改时间
+         * @param {number} [createOrgDirectorTenantId] 租户Id
+         * @param {Date} [createOrgDirectorCreateTime] 创建时间
+         * @param {Date} [createOrgDirectorUpdateTime] 更新时间
+         * @param {number} [createOrgDirectorCreateUserId] 创建者Id
+         * @param {string} [createOrgDirectorCreateUserName] 创建者姓名
+         * @param {number} [createOrgDirectorUpdateUserId] 修改者Id
+         * @param {string} [createOrgDirectorUpdateUserName] 修改者姓名
+         * @param {boolean} [createOrgDirectorIsDelete] 软删除
+         * @param {number} [createOrgDirectorId] 雪花Id
+         * @param {number} [createOrgLongitude] 经度
+         * @param {number} [createOrgLatitude] 维度
+         * @param {number} [createOrgOrderNo] 排序
+         * @param {StatusEnum} [createOrgStatus] 状态
+         * @param {string} [createOrgRemark] 备注
+         * @param {Array<SysOrg>} [createOrgChildren] 机构子项
+         * @param {boolean} [createOrgDisabled] 是否禁止选中
+         * @param {number} [createOrgTenantId] 租户Id
+         * @param {Date} [createOrgCreateTime] 创建时间
+         * @param {Date} [createOrgUpdateTime] 更新时间
+         * @param {number} [createOrgCreateUserId] 创建者Id
+         * @param {string} [createOrgCreateUserName] 创建者姓名
+         * @param {number} [createOrgUpdateUserId] 修改者Id
+         * @param {string} [createOrgUpdateUserName] 修改者姓名
+         * @param {boolean} [createOrgIsDelete] 软删除
+         * @param {number} [createOrgId] 雪花Id
+         * @param {string} [createOrgName] 创建者部门名称
+         * @param {Date} [createTime] 创建时间
+         * @param {Date} [updateTime] 更新时间
+         * @param {number} [createUserId] 创建者Id
+         * @param {string} [createUserName] 创建者姓名
+         * @param {number} [updateUserId] 修改者Id
+         * @param {string} [updateUserName] 修改者姓名
+         * @param {boolean} [isDelete] 软删除
+         * @param {number} [id] 雪花Id
+         * @param {string} [provider] 提供者
+         * @param {string} [bucketName] 仓储名称
+         * @param {string} [fileName] 文件名称（源文件名）
+         * @param {string} [suffix] 文件后缀
+         * @param {string} [filePath] 存储路径
+         * @param {number} [sizeKb] 文件大小KB
+         * @param {string} [sizeInfo] 文件大小信息-计算后的
+         * @param {string} [url] 外链地址-OSS上传后生成外链地址方便前端预览
+         * @param {string} [fileMd5] 文件MD5
+         * @param {string} [relationName] 关联对象名称（如子对象）
          * @param {number} [relationId] 关联对象Id
-         * @param {string} [relationName] 关联对象名称
+         * @param {number} [belongId] 所属Id（如主对象）
+         * @param {string} [fileType] 文件类别
+         * @param {boolean} [isPublic] 是否公开  若为true则所有人都可以查看，默认只有自己或有权限的可以查看
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        apiSysFileFileGet: async (id: number, fileName?: string, fileType?: string, isPublic?: boolean, url?: string, belongId?: number, relationId?: number, relationName?: string, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
-            // verify required parameter 'id' is not null or undefined
-            if (id === null || id === undefined) {
-                throw new RequiredError('id','Required parameter id was null or undefined when calling apiSysFileFileGet.');
+        apiSysFileFileGet: async (createOrgName: string, createOrgDirectorAccount: string, createOrgDirectorSysOrgName: string, createOrgDirectorManagerUserAccount: string, createOrgDirectorManagerUserSysOrgName: string, createOrgDirectorManagerUserSysPosName: string, createOrgDirectorSysPosName: string, tenantId?: number, createOrgId?: number, createOrgPid?: number, createOrgCode?: string, createOrgLevel?: number, createOrgType?: string, createOrgDirectorId?: number, createOrgDirectorPassword?: string, createOrgDirectorRealName?: string, createOrgDirectorNickName?: string, createOrgDirectorAvatar?: string, createOrgDirectorSex?: GenderEnum, createOrgDirectorAge?: number, createOrgDirectorBirthday?: Date, createOrgDirectorNation?: string, createOrgDirectorPhone?: string, createOrgDirectorCardType?: CardTypeEnum, createOrgDirectorIdCardNum?: string, createOrgDirectorEmail?: string, createOrgDirectorAddress?: string, createOrgDirectorCultureLevel?: CultureLevelEnum, createOrgDirectorPoliticalOutlook?: string, createOrgDirectorCollege?: string, createOrgDirectorOfficePhone?: string, createOrgDirectorEmergencyContact?: string, createOrgDirectorEmergencyPhone?: string, createOrgDirectorEmergencyAddress?: string, createOrgDirectorIntroduction?: string, createOrgDirectorOrderNo?: number, createOrgDirectorStatus?: StatusEnum, createOrgDirectorRemark?: string, createOrgDirectorAccountType?: AccountTypeEnum, createOrgDirectorOrgId?: number, createOrgDirectorSysOrgPid?: number, createOrgDirectorSysOrgCode?: string, createOrgDirectorSysOrgLevel?: number, createOrgDirectorSysOrgType?: string, createOrgDirectorSysOrgDirectorId?: number, createOrgDirectorSysOrgDirector?: SysUser, createOrgDirectorSysOrgLongitude?: number, createOrgDirectorSysOrgLatitude?: number, createOrgDirectorSysOrgOrderNo?: number, createOrgDirectorSysOrgStatus?: StatusEnum, createOrgDirectorSysOrgRemark?: string, createOrgDirectorSysOrgChildren?: Array<SysOrg>, createOrgDirectorSysOrgDisabled?: boolean, createOrgDirectorSysOrgTenantId?: number, createOrgDirectorSysOrgCreateTime?: Date, createOrgDirectorSysOrgUpdateTime?: Date, createOrgDirectorSysOrgCreateUserId?: number, createOrgDirectorSysOrgCreateUserName?: string, createOrgDirectorSysOrgUpdateUserId?: number, createOrgDirectorSysOrgUpdateUserName?: string, createOrgDirectorSysOrgIsDelete?: boolean, createOrgDirectorSysOrgId?: number, createOrgDirectorManagerUserId?: number, createOrgDirectorManagerUserPassword?: string, createOrgDirectorManagerUserRealName?: string, createOrgDirectorManagerUserNickName?: string, createOrgDirectorManagerUserAvatar?: string, createOrgDirectorManagerUserSex?: GenderEnum, createOrgDirectorManagerUserAge?: number, createOrgDirectorManagerUserBirthday?: Date, createOrgDirectorManagerUserNation?: string, createOrgDirectorManagerUserPhone?: string, createOrgDirectorManagerUserCardType?: CardTypeEnum, createOrgDirectorManagerUserIdCardNum?: string, createOrgDirectorManagerUserEmail?: string, createOrgDirectorManagerUserAddress?: string, createOrgDirectorManagerUserCultureLevel?: CultureLevelEnum, createOrgDirectorManagerUserPoliticalOutlook?: string, createOrgDirectorManagerUserCollege?: string, createOrgDirectorManagerUserOfficePhone?: string, createOrgDirectorManagerUserEmergencyContact?: string, createOrgDirectorManagerUserEmergencyPhone?: string, createOrgDirectorManagerUserEmergencyAddress?: string, createOrgDirectorManagerUserIntroduction?: string, createOrgDirectorManagerUserOrderNo?: number, createOrgDirectorManagerUserStatus?: StatusEnum, createOrgDirectorManagerUserRemark?: string, createOrgDirectorManagerUserAccountType?: AccountTypeEnum, createOrgDirectorManagerUserOrgId?: number, createOrgDirectorManagerUserSysOrgPid?: number, createOrgDirectorManagerUserSysOrgCode?: string, createOrgDirectorManagerUserSysOrgLevel?: number, createOrgDirectorManagerUserSysOrgType?: string, createOrgDirectorManagerUserSysOrgDirectorId?: number, createOrgDirectorManagerUserSysOrgDirector?: SysUser, createOrgDirectorManagerUserSysOrgLongitude?: number, createOrgDirectorManagerUserSysOrgLatitude?: number, createOrgDirectorManagerUserSysOrgOrderNo?: number, createOrgDirectorManagerUserSysOrgStatus?: StatusEnum, createOrgDirectorManagerUserSysOrgRemark?: string, createOrgDirectorManagerUserSysOrgChildren?: Array<SysOrg>, createOrgDirectorManagerUserSysOrgDisabled?: boolean, createOrgDirectorManagerUserSysOrgTenantId?: number, createOrgDirectorManagerUserSysOrgCreateTime?: Date, createOrgDirectorManagerUserSysOrgUpdateTime?: Date, createOrgDirectorManagerUserSysOrgCreateUserId?: number, createOrgDirectorManagerUserSysOrgCreateUserName?: string, createOrgDirectorManagerUserSysOrgUpdateUserId?: number, createOrgDirectorManagerUserSysOrgUpdateUserName?: string, createOrgDirectorManagerUserSysOrgIsDelete?: boolean, createOrgDirectorManagerUserSysOrgId?: number, createOrgDirectorManagerUserManagerUserId?: number, createOrgDirectorManagerUserManagerUser?: SysUser, createOrgDirectorManagerUserPosId?: number, createOrgDirectorManagerUserSysPosCode?: string, createOrgDirectorManagerUserSysPosOrderNo?: number, createOrgDirectorManagerUserSysPosRemark?: string, createOrgDirectorManagerUserSysPosStatus?: StatusEnum, createOrgDirectorManagerUserSysPosTenantId?: number, createOrgDirectorManagerUserSysPosCreateTime?: Date, createOrgDirectorManagerUserSysPosUpdateTime?: Date, createOrgDirectorManagerUserSysPosCreateUserId?: number, createOrgDirectorManagerUserSysPosCreateUserName?: string, createOrgDirectorManagerUserSysPosUpdateUserId?: number, createOrgDirectorManagerUserSysPosUpdateUserName?: string, createOrgDirectorManagerUserSysPosIsDelete?: boolean, createOrgDirectorManagerUserSysPosId?: number, createOrgDirectorManagerUserJobNum?: string, createOrgDirectorManagerUserPosLevel?: string, createOrgDirectorManagerUserPosTitle?: string, createOrgDirectorManagerUserExpertise?: string, createOrgDirectorManagerUserOfficeZone?: string, createOrgDirectorManagerUserOffice?: string, createOrgDirectorManagerUserJoinDate?: Date, createOrgDirectorManagerUserLastLoginIp?: string, createOrgDirectorManagerUserLastLoginAddress?: string, createOrgDirectorManagerUserLastLoginTime?: Date, createOrgDirectorManagerUserLastLoginDevice?: string, createOrgDirectorManagerUserSignature?: string, createOrgDirectorManagerUserTokenVersion?: number, createOrgDirectorManagerUserLastChangePasswordTime?: Date, createOrgDirectorManagerUserTenantId?: number, createOrgDirectorManagerUserCreateTime?: Date, createOrgDirectorManagerUserUpdateTime?: Date, createOrgDirectorManagerUserCreateUserId?: number, createOrgDirectorManagerUserCreateUserName?: string, createOrgDirectorManagerUserUpdateUserId?: number, createOrgDirectorManagerUserUpdateUserName?: string, createOrgDirectorManagerUserIsDelete?: boolean, createOrgDirectorManagerUserId?: number, createOrgDirectorPosId?: number, createOrgDirectorSysPosCode?: string, createOrgDirectorSysPosOrderNo?: number, createOrgDirectorSysPosRemark?: string, createOrgDirectorSysPosStatus?: StatusEnum, createOrgDirectorSysPosTenantId?: number, createOrgDirectorSysPosCreateTime?: Date, createOrgDirectorSysPosUpdateTime?: Date, createOrgDirectorSysPosCreateUserId?: number, createOrgDirectorSysPosCreateUserName?: string, createOrgDirectorSysPosUpdateUserId?: number, createOrgDirectorSysPosUpdateUserName?: string, createOrgDirectorSysPosIsDelete?: boolean, createOrgDirectorSysPosId?: number, createOrgDirectorJobNum?: string, createOrgDirectorPosLevel?: string, createOrgDirectorPosTitle?: string, createOrgDirectorExpertise?: string, createOrgDirectorOfficeZone?: string, createOrgDirectorOffice?: string, createOrgDirectorJoinDate?: Date, createOrgDirectorLastLoginIp?: string, createOrgDirectorLastLoginAddress?: string, createOrgDirectorLastLoginTime?: Date, createOrgDirectorLastLoginDevice?: string, createOrgDirectorSignature?: string, createOrgDirectorTokenVersion?: number, createOrgDirectorLastChangePasswordTime?: Date, createOrgDirectorTenantId?: number, createOrgDirectorCreateTime?: Date, createOrgDirectorUpdateTime?: Date, createOrgDirectorCreateUserId?: number, createOrgDirectorCreateUserName?: string, createOrgDirectorUpdateUserId?: number, createOrgDirectorUpdateUserName?: string, createOrgDirectorIsDelete?: boolean, createOrgDirectorId?: number, createOrgLongitude?: number, createOrgLatitude?: number, createOrgOrderNo?: number, createOrgStatus?: StatusEnum, createOrgRemark?: string, createOrgChildren?: Array<SysOrg>, createOrgDisabled?: boolean, createOrgTenantId?: number, createOrgCreateTime?: Date, createOrgUpdateTime?: Date, createOrgCreateUserId?: number, createOrgCreateUserName?: string, createOrgUpdateUserId?: number, createOrgUpdateUserName?: string, createOrgIsDelete?: boolean, createOrgId?: number, createOrgName?: string, createTime?: Date, updateTime?: Date, createUserId?: number, createUserName?: string, updateUserId?: number, updateUserName?: string, isDelete?: boolean, id?: number, provider?: string, bucketName?: string, fileName?: string, suffix?: string, filePath?: string, sizeKb?: number, sizeInfo?: string, url?: string, fileMd5?: string, relationName?: string, relationId?: number, belongId?: number, fileType?: string, isPublic?: boolean, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'createOrgName' is not null or undefined
+            if (createOrgName === null || createOrgName === undefined) {
+                throw new RequiredError('createOrgName','Required parameter createOrgName was null or undefined when calling apiSysFileFileGet.');
+            }
+            // verify required parameter 'createOrgDirectorAccount' is not null or undefined
+            if (createOrgDirectorAccount === null || createOrgDirectorAccount === undefined) {
+                throw new RequiredError('createOrgDirectorAccount','Required parameter createOrgDirectorAccount was null or undefined when calling apiSysFileFileGet.');
+            }
+            // verify required parameter 'createOrgDirectorSysOrgName' is not null or undefined
+            if (createOrgDirectorSysOrgName === null || createOrgDirectorSysOrgName === undefined) {
+                throw new RequiredError('createOrgDirectorSysOrgName','Required parameter createOrgDirectorSysOrgName was null or undefined when calling apiSysFileFileGet.');
+            }
+            // verify required parameter 'createOrgDirectorManagerUserAccount' is not null or undefined
+            if (createOrgDirectorManagerUserAccount === null || createOrgDirectorManagerUserAccount === undefined) {
+                throw new RequiredError('createOrgDirectorManagerUserAccount','Required parameter createOrgDirectorManagerUserAccount was null or undefined when calling apiSysFileFileGet.');
+            }
+            // verify required parameter 'createOrgDirectorManagerUserSysOrgName' is not null or undefined
+            if (createOrgDirectorManagerUserSysOrgName === null || createOrgDirectorManagerUserSysOrgName === undefined) {
+                throw new RequiredError('createOrgDirectorManagerUserSysOrgName','Required parameter createOrgDirectorManagerUserSysOrgName was null or undefined when calling apiSysFileFileGet.');
+            }
+            // verify required parameter 'createOrgDirectorManagerUserSysPosName' is not null or undefined
+            if (createOrgDirectorManagerUserSysPosName === null || createOrgDirectorManagerUserSysPosName === undefined) {
+                throw new RequiredError('createOrgDirectorManagerUserSysPosName','Required parameter createOrgDirectorManagerUserSysPosName was null or undefined when calling apiSysFileFileGet.');
+            }
+            // verify required parameter 'createOrgDirectorSysPosName' is not null or undefined
+            if (createOrgDirectorSysPosName === null || createOrgDirectorSysPosName === undefined) {
+                throw new RequiredError('createOrgDirectorSysPosName','Required parameter createOrgDirectorSysPosName was null or undefined when calling apiSysFileFileGet.');
             }
             const localVarPath = `/api/sysFile/file`;
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
@@ -216,8 +464,948 @@ export const SysFileApiAxiosParamCreator = function (configuration?: Configurati
                 localVarHeaderParameter["Authorization"] = "Bearer " + accessToken;
             }
 
+            if (tenantId !== undefined) {
+                localVarQueryParameter['TenantId'] = tenantId;
+            }
+
+            if (createOrgId !== undefined) {
+                localVarQueryParameter['CreateOrgId'] = createOrgId;
+            }
+
+            if (createOrgPid !== undefined) {
+                localVarQueryParameter['CreateOrg.Pid'] = createOrgPid;
+            }
+
+            if (createOrgName !== undefined) {
+                localVarQueryParameter['CreateOrg.Name'] = createOrgName;
+            }
+
+            if (createOrgCode !== undefined) {
+                localVarQueryParameter['CreateOrg.Code'] = createOrgCode;
+            }
+
+            if (createOrgLevel !== undefined) {
+                localVarQueryParameter['CreateOrg.Level'] = createOrgLevel;
+            }
+
+            if (createOrgType !== undefined) {
+                localVarQueryParameter['CreateOrg.Type'] = createOrgType;
+            }
+
+            if (createOrgDirectorId !== undefined) {
+                localVarQueryParameter['CreateOrg.DirectorId'] = createOrgDirectorId;
+            }
+
+            if (createOrgDirectorAccount !== undefined) {
+                localVarQueryParameter['CreateOrg.Director.Account'] = createOrgDirectorAccount;
+            }
+
+            if (createOrgDirectorPassword !== undefined) {
+                localVarQueryParameter['CreateOrg.Director.Password'] = createOrgDirectorPassword;
+            }
+
+            if (createOrgDirectorRealName !== undefined) {
+                localVarQueryParameter['CreateOrg.Director.RealName'] = createOrgDirectorRealName;
+            }
+
+            if (createOrgDirectorNickName !== undefined) {
+                localVarQueryParameter['CreateOrg.Director.NickName'] = createOrgDirectorNickName;
+            }
+
+            if (createOrgDirectorAvatar !== undefined) {
+                localVarQueryParameter['CreateOrg.Director.Avatar'] = createOrgDirectorAvatar;
+            }
+
+            if (createOrgDirectorSex !== undefined) {
+                localVarQueryParameter['CreateOrg.Director.Sex'] = createOrgDirectorSex;
+            }
+
+            if (createOrgDirectorAge !== undefined) {
+                localVarQueryParameter['CreateOrg.Director.Age'] = createOrgDirectorAge;
+            }
+
+            if (createOrgDirectorBirthday !== undefined) {
+                localVarQueryParameter['CreateOrg.Director.Birthday'] = (createOrgDirectorBirthday as any instanceof Date) ?
+                    (createOrgDirectorBirthday as any).toISOString() :
+                    createOrgDirectorBirthday;
+            }
+
+            if (createOrgDirectorNation !== undefined) {
+                localVarQueryParameter['CreateOrg.Director.Nation'] = createOrgDirectorNation;
+            }
+
+            if (createOrgDirectorPhone !== undefined) {
+                localVarQueryParameter['CreateOrg.Director.Phone'] = createOrgDirectorPhone;
+            }
+
+            if (createOrgDirectorCardType !== undefined) {
+                localVarQueryParameter['CreateOrg.Director.CardType'] = createOrgDirectorCardType;
+            }
+
+            if (createOrgDirectorIdCardNum !== undefined) {
+                localVarQueryParameter['CreateOrg.Director.IdCardNum'] = createOrgDirectorIdCardNum;
+            }
+
+            if (createOrgDirectorEmail !== undefined) {
+                localVarQueryParameter['CreateOrg.Director.Email'] = createOrgDirectorEmail;
+            }
+
+            if (createOrgDirectorAddress !== undefined) {
+                localVarQueryParameter['CreateOrg.Director.Address'] = createOrgDirectorAddress;
+            }
+
+            if (createOrgDirectorCultureLevel !== undefined) {
+                localVarQueryParameter['CreateOrg.Director.CultureLevel'] = createOrgDirectorCultureLevel;
+            }
+
+            if (createOrgDirectorPoliticalOutlook !== undefined) {
+                localVarQueryParameter['CreateOrg.Director.PoliticalOutlook'] = createOrgDirectorPoliticalOutlook;
+            }
+
+            if (createOrgDirectorCollege !== undefined) {
+                localVarQueryParameter['CreateOrg.Director.College'] = createOrgDirectorCollege;
+            }
+
+            if (createOrgDirectorOfficePhone !== undefined) {
+                localVarQueryParameter['CreateOrg.Director.OfficePhone'] = createOrgDirectorOfficePhone;
+            }
+
+            if (createOrgDirectorEmergencyContact !== undefined) {
+                localVarQueryParameter['CreateOrg.Director.EmergencyContact'] = createOrgDirectorEmergencyContact;
+            }
+
+            if (createOrgDirectorEmergencyPhone !== undefined) {
+                localVarQueryParameter['CreateOrg.Director.EmergencyPhone'] = createOrgDirectorEmergencyPhone;
+            }
+
+            if (createOrgDirectorEmergencyAddress !== undefined) {
+                localVarQueryParameter['CreateOrg.Director.EmergencyAddress'] = createOrgDirectorEmergencyAddress;
+            }
+
+            if (createOrgDirectorIntroduction !== undefined) {
+                localVarQueryParameter['CreateOrg.Director.Introduction'] = createOrgDirectorIntroduction;
+            }
+
+            if (createOrgDirectorOrderNo !== undefined) {
+                localVarQueryParameter['CreateOrg.Director.OrderNo'] = createOrgDirectorOrderNo;
+            }
+
+            if (createOrgDirectorStatus !== undefined) {
+                localVarQueryParameter['CreateOrg.Director.Status'] = createOrgDirectorStatus;
+            }
+
+            if (createOrgDirectorRemark !== undefined) {
+                localVarQueryParameter['CreateOrg.Director.Remark'] = createOrgDirectorRemark;
+            }
+
+            if (createOrgDirectorAccountType !== undefined) {
+                localVarQueryParameter['CreateOrg.Director.AccountType'] = createOrgDirectorAccountType;
+            }
+
+            if (createOrgDirectorOrgId !== undefined) {
+                localVarQueryParameter['CreateOrg.Director.OrgId'] = createOrgDirectorOrgId;
+            }
+
+            if (createOrgDirectorSysOrgPid !== undefined) {
+                localVarQueryParameter['CreateOrg.Director.SysOrg.Pid'] = createOrgDirectorSysOrgPid;
+            }
+
+            if (createOrgDirectorSysOrgName !== undefined) {
+                localVarQueryParameter['CreateOrg.Director.SysOrg.Name'] = createOrgDirectorSysOrgName;
+            }
+
+            if (createOrgDirectorSysOrgCode !== undefined) {
+                localVarQueryParameter['CreateOrg.Director.SysOrg.Code'] = createOrgDirectorSysOrgCode;
+            }
+
+            if (createOrgDirectorSysOrgLevel !== undefined) {
+                localVarQueryParameter['CreateOrg.Director.SysOrg.Level'] = createOrgDirectorSysOrgLevel;
+            }
+
+            if (createOrgDirectorSysOrgType !== undefined) {
+                localVarQueryParameter['CreateOrg.Director.SysOrg.Type'] = createOrgDirectorSysOrgType;
+            }
+
+            if (createOrgDirectorSysOrgDirectorId !== undefined) {
+                localVarQueryParameter['CreateOrg.Director.SysOrg.DirectorId'] = createOrgDirectorSysOrgDirectorId;
+            }
+
+            if (createOrgDirectorSysOrgDirector !== undefined) {
+                localVarQueryParameter['CreateOrg.Director.SysOrg.Director'] = createOrgDirectorSysOrgDirector;
+            }
+
+            if (createOrgDirectorSysOrgLongitude !== undefined) {
+                localVarQueryParameter['CreateOrg.Director.SysOrg.Longitude'] = createOrgDirectorSysOrgLongitude;
+            }
+
+            if (createOrgDirectorSysOrgLatitude !== undefined) {
+                localVarQueryParameter['CreateOrg.Director.SysOrg.Latitude'] = createOrgDirectorSysOrgLatitude;
+            }
+
+            if (createOrgDirectorSysOrgOrderNo !== undefined) {
+                localVarQueryParameter['CreateOrg.Director.SysOrg.OrderNo'] = createOrgDirectorSysOrgOrderNo;
+            }
+
+            if (createOrgDirectorSysOrgStatus !== undefined) {
+                localVarQueryParameter['CreateOrg.Director.SysOrg.Status'] = createOrgDirectorSysOrgStatus;
+            }
+
+            if (createOrgDirectorSysOrgRemark !== undefined) {
+                localVarQueryParameter['CreateOrg.Director.SysOrg.Remark'] = createOrgDirectorSysOrgRemark;
+            }
+
+            if (createOrgDirectorSysOrgChildren) {
+                localVarQueryParameter['CreateOrg.Director.SysOrg.Children'] = createOrgDirectorSysOrgChildren;
+            }
+
+            if (createOrgDirectorSysOrgDisabled !== undefined) {
+                localVarQueryParameter['CreateOrg.Director.SysOrg.Disabled'] = createOrgDirectorSysOrgDisabled;
+            }
+
+            if (createOrgDirectorSysOrgTenantId !== undefined) {
+                localVarQueryParameter['CreateOrg.Director.SysOrg.TenantId'] = createOrgDirectorSysOrgTenantId;
+            }
+
+            if (createOrgDirectorSysOrgCreateTime !== undefined) {
+                localVarQueryParameter['CreateOrg.Director.SysOrg.CreateTime'] = (createOrgDirectorSysOrgCreateTime as any instanceof Date) ?
+                    (createOrgDirectorSysOrgCreateTime as any).toISOString() :
+                    createOrgDirectorSysOrgCreateTime;
+            }
+
+            if (createOrgDirectorSysOrgUpdateTime !== undefined) {
+                localVarQueryParameter['CreateOrg.Director.SysOrg.UpdateTime'] = (createOrgDirectorSysOrgUpdateTime as any instanceof Date) ?
+                    (createOrgDirectorSysOrgUpdateTime as any).toISOString() :
+                    createOrgDirectorSysOrgUpdateTime;
+            }
+
+            if (createOrgDirectorSysOrgCreateUserId !== undefined) {
+                localVarQueryParameter['CreateOrg.Director.SysOrg.CreateUserId'] = createOrgDirectorSysOrgCreateUserId;
+            }
+
+            if (createOrgDirectorSysOrgCreateUserName !== undefined) {
+                localVarQueryParameter['CreateOrg.Director.SysOrg.CreateUserName'] = createOrgDirectorSysOrgCreateUserName;
+            }
+
+            if (createOrgDirectorSysOrgUpdateUserId !== undefined) {
+                localVarQueryParameter['CreateOrg.Director.SysOrg.UpdateUserId'] = createOrgDirectorSysOrgUpdateUserId;
+            }
+
+            if (createOrgDirectorSysOrgUpdateUserName !== undefined) {
+                localVarQueryParameter['CreateOrg.Director.SysOrg.UpdateUserName'] = createOrgDirectorSysOrgUpdateUserName;
+            }
+
+            if (createOrgDirectorSysOrgIsDelete !== undefined) {
+                localVarQueryParameter['CreateOrg.Director.SysOrg.IsDelete'] = createOrgDirectorSysOrgIsDelete;
+            }
+
+            if (createOrgDirectorSysOrgId !== undefined) {
+                localVarQueryParameter['CreateOrg.Director.SysOrg.Id'] = createOrgDirectorSysOrgId;
+            }
+
+            if (createOrgDirectorManagerUserId !== undefined) {
+                localVarQueryParameter['CreateOrg.Director.ManagerUserId'] = createOrgDirectorManagerUserId;
+            }
+
+            if (createOrgDirectorManagerUserAccount !== undefined) {
+                localVarQueryParameter['CreateOrg.Director.ManagerUser.Account'] = createOrgDirectorManagerUserAccount;
+            }
+
+            if (createOrgDirectorManagerUserPassword !== undefined) {
+                localVarQueryParameter['CreateOrg.Director.ManagerUser.Password'] = createOrgDirectorManagerUserPassword;
+            }
+
+            if (createOrgDirectorManagerUserRealName !== undefined) {
+                localVarQueryParameter['CreateOrg.Director.ManagerUser.RealName'] = createOrgDirectorManagerUserRealName;
+            }
+
+            if (createOrgDirectorManagerUserNickName !== undefined) {
+                localVarQueryParameter['CreateOrg.Director.ManagerUser.NickName'] = createOrgDirectorManagerUserNickName;
+            }
+
+            if (createOrgDirectorManagerUserAvatar !== undefined) {
+                localVarQueryParameter['CreateOrg.Director.ManagerUser.Avatar'] = createOrgDirectorManagerUserAvatar;
+            }
+
+            if (createOrgDirectorManagerUserSex !== undefined) {
+                localVarQueryParameter['CreateOrg.Director.ManagerUser.Sex'] = createOrgDirectorManagerUserSex;
+            }
+
+            if (createOrgDirectorManagerUserAge !== undefined) {
+                localVarQueryParameter['CreateOrg.Director.ManagerUser.Age'] = createOrgDirectorManagerUserAge;
+            }
+
+            if (createOrgDirectorManagerUserBirthday !== undefined) {
+                localVarQueryParameter['CreateOrg.Director.ManagerUser.Birthday'] = (createOrgDirectorManagerUserBirthday as any instanceof Date) ?
+                    (createOrgDirectorManagerUserBirthday as any).toISOString() :
+                    createOrgDirectorManagerUserBirthday;
+            }
+
+            if (createOrgDirectorManagerUserNation !== undefined) {
+                localVarQueryParameter['CreateOrg.Director.ManagerUser.Nation'] = createOrgDirectorManagerUserNation;
+            }
+
+            if (createOrgDirectorManagerUserPhone !== undefined) {
+                localVarQueryParameter['CreateOrg.Director.ManagerUser.Phone'] = createOrgDirectorManagerUserPhone;
+            }
+
+            if (createOrgDirectorManagerUserCardType !== undefined) {
+                localVarQueryParameter['CreateOrg.Director.ManagerUser.CardType'] = createOrgDirectorManagerUserCardType;
+            }
+
+            if (createOrgDirectorManagerUserIdCardNum !== undefined) {
+                localVarQueryParameter['CreateOrg.Director.ManagerUser.IdCardNum'] = createOrgDirectorManagerUserIdCardNum;
+            }
+
+            if (createOrgDirectorManagerUserEmail !== undefined) {
+                localVarQueryParameter['CreateOrg.Director.ManagerUser.Email'] = createOrgDirectorManagerUserEmail;
+            }
+
+            if (createOrgDirectorManagerUserAddress !== undefined) {
+                localVarQueryParameter['CreateOrg.Director.ManagerUser.Address'] = createOrgDirectorManagerUserAddress;
+            }
+
+            if (createOrgDirectorManagerUserCultureLevel !== undefined) {
+                localVarQueryParameter['CreateOrg.Director.ManagerUser.CultureLevel'] = createOrgDirectorManagerUserCultureLevel;
+            }
+
+            if (createOrgDirectorManagerUserPoliticalOutlook !== undefined) {
+                localVarQueryParameter['CreateOrg.Director.ManagerUser.PoliticalOutlook'] = createOrgDirectorManagerUserPoliticalOutlook;
+            }
+
+            if (createOrgDirectorManagerUserCollege !== undefined) {
+                localVarQueryParameter['CreateOrg.Director.ManagerUser.College'] = createOrgDirectorManagerUserCollege;
+            }
+
+            if (createOrgDirectorManagerUserOfficePhone !== undefined) {
+                localVarQueryParameter['CreateOrg.Director.ManagerUser.OfficePhone'] = createOrgDirectorManagerUserOfficePhone;
+            }
+
+            if (createOrgDirectorManagerUserEmergencyContact !== undefined) {
+                localVarQueryParameter['CreateOrg.Director.ManagerUser.EmergencyContact'] = createOrgDirectorManagerUserEmergencyContact;
+            }
+
+            if (createOrgDirectorManagerUserEmergencyPhone !== undefined) {
+                localVarQueryParameter['CreateOrg.Director.ManagerUser.EmergencyPhone'] = createOrgDirectorManagerUserEmergencyPhone;
+            }
+
+            if (createOrgDirectorManagerUserEmergencyAddress !== undefined) {
+                localVarQueryParameter['CreateOrg.Director.ManagerUser.EmergencyAddress'] = createOrgDirectorManagerUserEmergencyAddress;
+            }
+
+            if (createOrgDirectorManagerUserIntroduction !== undefined) {
+                localVarQueryParameter['CreateOrg.Director.ManagerUser.Introduction'] = createOrgDirectorManagerUserIntroduction;
+            }
+
+            if (createOrgDirectorManagerUserOrderNo !== undefined) {
+                localVarQueryParameter['CreateOrg.Director.ManagerUser.OrderNo'] = createOrgDirectorManagerUserOrderNo;
+            }
+
+            if (createOrgDirectorManagerUserStatus !== undefined) {
+                localVarQueryParameter['CreateOrg.Director.ManagerUser.Status'] = createOrgDirectorManagerUserStatus;
+            }
+
+            if (createOrgDirectorManagerUserRemark !== undefined) {
+                localVarQueryParameter['CreateOrg.Director.ManagerUser.Remark'] = createOrgDirectorManagerUserRemark;
+            }
+
+            if (createOrgDirectorManagerUserAccountType !== undefined) {
+                localVarQueryParameter['CreateOrg.Director.ManagerUser.AccountType'] = createOrgDirectorManagerUserAccountType;
+            }
+
+            if (createOrgDirectorManagerUserOrgId !== undefined) {
+                localVarQueryParameter['CreateOrg.Director.ManagerUser.OrgId'] = createOrgDirectorManagerUserOrgId;
+            }
+
+            if (createOrgDirectorManagerUserSysOrgPid !== undefined) {
+                localVarQueryParameter['CreateOrg.Director.ManagerUser.SysOrg.Pid'] = createOrgDirectorManagerUserSysOrgPid;
+            }
+
+            if (createOrgDirectorManagerUserSysOrgName !== undefined) {
+                localVarQueryParameter['CreateOrg.Director.ManagerUser.SysOrg.Name'] = createOrgDirectorManagerUserSysOrgName;
+            }
+
+            if (createOrgDirectorManagerUserSysOrgCode !== undefined) {
+                localVarQueryParameter['CreateOrg.Director.ManagerUser.SysOrg.Code'] = createOrgDirectorManagerUserSysOrgCode;
+            }
+
+            if (createOrgDirectorManagerUserSysOrgLevel !== undefined) {
+                localVarQueryParameter['CreateOrg.Director.ManagerUser.SysOrg.Level'] = createOrgDirectorManagerUserSysOrgLevel;
+            }
+
+            if (createOrgDirectorManagerUserSysOrgType !== undefined) {
+                localVarQueryParameter['CreateOrg.Director.ManagerUser.SysOrg.Type'] = createOrgDirectorManagerUserSysOrgType;
+            }
+
+            if (createOrgDirectorManagerUserSysOrgDirectorId !== undefined) {
+                localVarQueryParameter['CreateOrg.Director.ManagerUser.SysOrg.DirectorId'] = createOrgDirectorManagerUserSysOrgDirectorId;
+            }
+
+            if (createOrgDirectorManagerUserSysOrgDirector !== undefined) {
+                localVarQueryParameter['CreateOrg.Director.ManagerUser.SysOrg.Director'] = createOrgDirectorManagerUserSysOrgDirector;
+            }
+
+            if (createOrgDirectorManagerUserSysOrgLongitude !== undefined) {
+                localVarQueryParameter['CreateOrg.Director.ManagerUser.SysOrg.Longitude'] = createOrgDirectorManagerUserSysOrgLongitude;
+            }
+
+            if (createOrgDirectorManagerUserSysOrgLatitude !== undefined) {
+                localVarQueryParameter['CreateOrg.Director.ManagerUser.SysOrg.Latitude'] = createOrgDirectorManagerUserSysOrgLatitude;
+            }
+
+            if (createOrgDirectorManagerUserSysOrgOrderNo !== undefined) {
+                localVarQueryParameter['CreateOrg.Director.ManagerUser.SysOrg.OrderNo'] = createOrgDirectorManagerUserSysOrgOrderNo;
+            }
+
+            if (createOrgDirectorManagerUserSysOrgStatus !== undefined) {
+                localVarQueryParameter['CreateOrg.Director.ManagerUser.SysOrg.Status'] = createOrgDirectorManagerUserSysOrgStatus;
+            }
+
+            if (createOrgDirectorManagerUserSysOrgRemark !== undefined) {
+                localVarQueryParameter['CreateOrg.Director.ManagerUser.SysOrg.Remark'] = createOrgDirectorManagerUserSysOrgRemark;
+            }
+
+            if (createOrgDirectorManagerUserSysOrgChildren) {
+                localVarQueryParameter['CreateOrg.Director.ManagerUser.SysOrg.Children'] = createOrgDirectorManagerUserSysOrgChildren;
+            }
+
+            if (createOrgDirectorManagerUserSysOrgDisabled !== undefined) {
+                localVarQueryParameter['CreateOrg.Director.ManagerUser.SysOrg.Disabled'] = createOrgDirectorManagerUserSysOrgDisabled;
+            }
+
+            if (createOrgDirectorManagerUserSysOrgTenantId !== undefined) {
+                localVarQueryParameter['CreateOrg.Director.ManagerUser.SysOrg.TenantId'] = createOrgDirectorManagerUserSysOrgTenantId;
+            }
+
+            if (createOrgDirectorManagerUserSysOrgCreateTime !== undefined) {
+                localVarQueryParameter['CreateOrg.Director.ManagerUser.SysOrg.CreateTime'] = (createOrgDirectorManagerUserSysOrgCreateTime as any instanceof Date) ?
+                    (createOrgDirectorManagerUserSysOrgCreateTime as any).toISOString() :
+                    createOrgDirectorManagerUserSysOrgCreateTime;
+            }
+
+            if (createOrgDirectorManagerUserSysOrgUpdateTime !== undefined) {
+                localVarQueryParameter['CreateOrg.Director.ManagerUser.SysOrg.UpdateTime'] = (createOrgDirectorManagerUserSysOrgUpdateTime as any instanceof Date) ?
+                    (createOrgDirectorManagerUserSysOrgUpdateTime as any).toISOString() :
+                    createOrgDirectorManagerUserSysOrgUpdateTime;
+            }
+
+            if (createOrgDirectorManagerUserSysOrgCreateUserId !== undefined) {
+                localVarQueryParameter['CreateOrg.Director.ManagerUser.SysOrg.CreateUserId'] = createOrgDirectorManagerUserSysOrgCreateUserId;
+            }
+
+            if (createOrgDirectorManagerUserSysOrgCreateUserName !== undefined) {
+                localVarQueryParameter['CreateOrg.Director.ManagerUser.SysOrg.CreateUserName'] = createOrgDirectorManagerUserSysOrgCreateUserName;
+            }
+
+            if (createOrgDirectorManagerUserSysOrgUpdateUserId !== undefined) {
+                localVarQueryParameter['CreateOrg.Director.ManagerUser.SysOrg.UpdateUserId'] = createOrgDirectorManagerUserSysOrgUpdateUserId;
+            }
+
+            if (createOrgDirectorManagerUserSysOrgUpdateUserName !== undefined) {
+                localVarQueryParameter['CreateOrg.Director.ManagerUser.SysOrg.UpdateUserName'] = createOrgDirectorManagerUserSysOrgUpdateUserName;
+            }
+
+            if (createOrgDirectorManagerUserSysOrgIsDelete !== undefined) {
+                localVarQueryParameter['CreateOrg.Director.ManagerUser.SysOrg.IsDelete'] = createOrgDirectorManagerUserSysOrgIsDelete;
+            }
+
+            if (createOrgDirectorManagerUserSysOrgId !== undefined) {
+                localVarQueryParameter['CreateOrg.Director.ManagerUser.SysOrg.Id'] = createOrgDirectorManagerUserSysOrgId;
+            }
+
+            if (createOrgDirectorManagerUserManagerUserId !== undefined) {
+                localVarQueryParameter['CreateOrg.Director.ManagerUser.ManagerUserId'] = createOrgDirectorManagerUserManagerUserId;
+            }
+
+            if (createOrgDirectorManagerUserManagerUser !== undefined) {
+                localVarQueryParameter['CreateOrg.Director.ManagerUser.ManagerUser'] = createOrgDirectorManagerUserManagerUser;
+            }
+
+            if (createOrgDirectorManagerUserPosId !== undefined) {
+                localVarQueryParameter['CreateOrg.Director.ManagerUser.PosId'] = createOrgDirectorManagerUserPosId;
+            }
+
+            if (createOrgDirectorManagerUserSysPosName !== undefined) {
+                localVarQueryParameter['CreateOrg.Director.ManagerUser.SysPos.Name'] = createOrgDirectorManagerUserSysPosName;
+            }
+
+            if (createOrgDirectorManagerUserSysPosCode !== undefined) {
+                localVarQueryParameter['CreateOrg.Director.ManagerUser.SysPos.Code'] = createOrgDirectorManagerUserSysPosCode;
+            }
+
+            if (createOrgDirectorManagerUserSysPosOrderNo !== undefined) {
+                localVarQueryParameter['CreateOrg.Director.ManagerUser.SysPos.OrderNo'] = createOrgDirectorManagerUserSysPosOrderNo;
+            }
+
+            if (createOrgDirectorManagerUserSysPosRemark !== undefined) {
+                localVarQueryParameter['CreateOrg.Director.ManagerUser.SysPos.Remark'] = createOrgDirectorManagerUserSysPosRemark;
+            }
+
+            if (createOrgDirectorManagerUserSysPosStatus !== undefined) {
+                localVarQueryParameter['CreateOrg.Director.ManagerUser.SysPos.Status'] = createOrgDirectorManagerUserSysPosStatus;
+            }
+
+            if (createOrgDirectorManagerUserSysPosTenantId !== undefined) {
+                localVarQueryParameter['CreateOrg.Director.ManagerUser.SysPos.TenantId'] = createOrgDirectorManagerUserSysPosTenantId;
+            }
+
+            if (createOrgDirectorManagerUserSysPosCreateTime !== undefined) {
+                localVarQueryParameter['CreateOrg.Director.ManagerUser.SysPos.CreateTime'] = (createOrgDirectorManagerUserSysPosCreateTime as any instanceof Date) ?
+                    (createOrgDirectorManagerUserSysPosCreateTime as any).toISOString() :
+                    createOrgDirectorManagerUserSysPosCreateTime;
+            }
+
+            if (createOrgDirectorManagerUserSysPosUpdateTime !== undefined) {
+                localVarQueryParameter['CreateOrg.Director.ManagerUser.SysPos.UpdateTime'] = (createOrgDirectorManagerUserSysPosUpdateTime as any instanceof Date) ?
+                    (createOrgDirectorManagerUserSysPosUpdateTime as any).toISOString() :
+                    createOrgDirectorManagerUserSysPosUpdateTime;
+            }
+
+            if (createOrgDirectorManagerUserSysPosCreateUserId !== undefined) {
+                localVarQueryParameter['CreateOrg.Director.ManagerUser.SysPos.CreateUserId'] = createOrgDirectorManagerUserSysPosCreateUserId;
+            }
+
+            if (createOrgDirectorManagerUserSysPosCreateUserName !== undefined) {
+                localVarQueryParameter['CreateOrg.Director.ManagerUser.SysPos.CreateUserName'] = createOrgDirectorManagerUserSysPosCreateUserName;
+            }
+
+            if (createOrgDirectorManagerUserSysPosUpdateUserId !== undefined) {
+                localVarQueryParameter['CreateOrg.Director.ManagerUser.SysPos.UpdateUserId'] = createOrgDirectorManagerUserSysPosUpdateUserId;
+            }
+
+            if (createOrgDirectorManagerUserSysPosUpdateUserName !== undefined) {
+                localVarQueryParameter['CreateOrg.Director.ManagerUser.SysPos.UpdateUserName'] = createOrgDirectorManagerUserSysPosUpdateUserName;
+            }
+
+            if (createOrgDirectorManagerUserSysPosIsDelete !== undefined) {
+                localVarQueryParameter['CreateOrg.Director.ManagerUser.SysPos.IsDelete'] = createOrgDirectorManagerUserSysPosIsDelete;
+            }
+
+            if (createOrgDirectorManagerUserSysPosId !== undefined) {
+                localVarQueryParameter['CreateOrg.Director.ManagerUser.SysPos.Id'] = createOrgDirectorManagerUserSysPosId;
+            }
+
+            if (createOrgDirectorManagerUserJobNum !== undefined) {
+                localVarQueryParameter['CreateOrg.Director.ManagerUser.JobNum'] = createOrgDirectorManagerUserJobNum;
+            }
+
+            if (createOrgDirectorManagerUserPosLevel !== undefined) {
+                localVarQueryParameter['CreateOrg.Director.ManagerUser.PosLevel'] = createOrgDirectorManagerUserPosLevel;
+            }
+
+            if (createOrgDirectorManagerUserPosTitle !== undefined) {
+                localVarQueryParameter['CreateOrg.Director.ManagerUser.PosTitle'] = createOrgDirectorManagerUserPosTitle;
+            }
+
+            if (createOrgDirectorManagerUserExpertise !== undefined) {
+                localVarQueryParameter['CreateOrg.Director.ManagerUser.Expertise'] = createOrgDirectorManagerUserExpertise;
+            }
+
+            if (createOrgDirectorManagerUserOfficeZone !== undefined) {
+                localVarQueryParameter['CreateOrg.Director.ManagerUser.OfficeZone'] = createOrgDirectorManagerUserOfficeZone;
+            }
+
+            if (createOrgDirectorManagerUserOffice !== undefined) {
+                localVarQueryParameter['CreateOrg.Director.ManagerUser.Office'] = createOrgDirectorManagerUserOffice;
+            }
+
+            if (createOrgDirectorManagerUserJoinDate !== undefined) {
+                localVarQueryParameter['CreateOrg.Director.ManagerUser.JoinDate'] = (createOrgDirectorManagerUserJoinDate as any instanceof Date) ?
+                    (createOrgDirectorManagerUserJoinDate as any).toISOString() :
+                    createOrgDirectorManagerUserJoinDate;
+            }
+
+            if (createOrgDirectorManagerUserLastLoginIp !== undefined) {
+                localVarQueryParameter['CreateOrg.Director.ManagerUser.LastLoginIp'] = createOrgDirectorManagerUserLastLoginIp;
+            }
+
+            if (createOrgDirectorManagerUserLastLoginAddress !== undefined) {
+                localVarQueryParameter['CreateOrg.Director.ManagerUser.LastLoginAddress'] = createOrgDirectorManagerUserLastLoginAddress;
+            }
+
+            if (createOrgDirectorManagerUserLastLoginTime !== undefined) {
+                localVarQueryParameter['CreateOrg.Director.ManagerUser.LastLoginTime'] = (createOrgDirectorManagerUserLastLoginTime as any instanceof Date) ?
+                    (createOrgDirectorManagerUserLastLoginTime as any).toISOString() :
+                    createOrgDirectorManagerUserLastLoginTime;
+            }
+
+            if (createOrgDirectorManagerUserLastLoginDevice !== undefined) {
+                localVarQueryParameter['CreateOrg.Director.ManagerUser.LastLoginDevice'] = createOrgDirectorManagerUserLastLoginDevice;
+            }
+
+            if (createOrgDirectorManagerUserSignature !== undefined) {
+                localVarQueryParameter['CreateOrg.Director.ManagerUser.Signature'] = createOrgDirectorManagerUserSignature;
+            }
+
+            if (createOrgDirectorManagerUserTokenVersion !== undefined) {
+                localVarQueryParameter['CreateOrg.Director.ManagerUser.TokenVersion'] = createOrgDirectorManagerUserTokenVersion;
+            }
+
+            if (createOrgDirectorManagerUserLastChangePasswordTime !== undefined) {
+                localVarQueryParameter['CreateOrg.Director.ManagerUser.LastChangePasswordTime'] = (createOrgDirectorManagerUserLastChangePasswordTime as any instanceof Date) ?
+                    (createOrgDirectorManagerUserLastChangePasswordTime as any).toISOString() :
+                    createOrgDirectorManagerUserLastChangePasswordTime;
+            }
+
+            if (createOrgDirectorManagerUserTenantId !== undefined) {
+                localVarQueryParameter['CreateOrg.Director.ManagerUser.TenantId'] = createOrgDirectorManagerUserTenantId;
+            }
+
+            if (createOrgDirectorManagerUserCreateTime !== undefined) {
+                localVarQueryParameter['CreateOrg.Director.ManagerUser.CreateTime'] = (createOrgDirectorManagerUserCreateTime as any instanceof Date) ?
+                    (createOrgDirectorManagerUserCreateTime as any).toISOString() :
+                    createOrgDirectorManagerUserCreateTime;
+            }
+
+            if (createOrgDirectorManagerUserUpdateTime !== undefined) {
+                localVarQueryParameter['CreateOrg.Director.ManagerUser.UpdateTime'] = (createOrgDirectorManagerUserUpdateTime as any instanceof Date) ?
+                    (createOrgDirectorManagerUserUpdateTime as any).toISOString() :
+                    createOrgDirectorManagerUserUpdateTime;
+            }
+
+            if (createOrgDirectorManagerUserCreateUserId !== undefined) {
+                localVarQueryParameter['CreateOrg.Director.ManagerUser.CreateUserId'] = createOrgDirectorManagerUserCreateUserId;
+            }
+
+            if (createOrgDirectorManagerUserCreateUserName !== undefined) {
+                localVarQueryParameter['CreateOrg.Director.ManagerUser.CreateUserName'] = createOrgDirectorManagerUserCreateUserName;
+            }
+
+            if (createOrgDirectorManagerUserUpdateUserId !== undefined) {
+                localVarQueryParameter['CreateOrg.Director.ManagerUser.UpdateUserId'] = createOrgDirectorManagerUserUpdateUserId;
+            }
+
+            if (createOrgDirectorManagerUserUpdateUserName !== undefined) {
+                localVarQueryParameter['CreateOrg.Director.ManagerUser.UpdateUserName'] = createOrgDirectorManagerUserUpdateUserName;
+            }
+
+            if (createOrgDirectorManagerUserIsDelete !== undefined) {
+                localVarQueryParameter['CreateOrg.Director.ManagerUser.IsDelete'] = createOrgDirectorManagerUserIsDelete;
+            }
+
+            if (createOrgDirectorManagerUserId !== undefined) {
+                localVarQueryParameter['CreateOrg.Director.ManagerUser.Id'] = createOrgDirectorManagerUserId;
+            }
+
+            if (createOrgDirectorPosId !== undefined) {
+                localVarQueryParameter['CreateOrg.Director.PosId'] = createOrgDirectorPosId;
+            }
+
+            if (createOrgDirectorSysPosName !== undefined) {
+                localVarQueryParameter['CreateOrg.Director.SysPos.Name'] = createOrgDirectorSysPosName;
+            }
+
+            if (createOrgDirectorSysPosCode !== undefined) {
+                localVarQueryParameter['CreateOrg.Director.SysPos.Code'] = createOrgDirectorSysPosCode;
+            }
+
+            if (createOrgDirectorSysPosOrderNo !== undefined) {
+                localVarQueryParameter['CreateOrg.Director.SysPos.OrderNo'] = createOrgDirectorSysPosOrderNo;
+            }
+
+            if (createOrgDirectorSysPosRemark !== undefined) {
+                localVarQueryParameter['CreateOrg.Director.SysPos.Remark'] = createOrgDirectorSysPosRemark;
+            }
+
+            if (createOrgDirectorSysPosStatus !== undefined) {
+                localVarQueryParameter['CreateOrg.Director.SysPos.Status'] = createOrgDirectorSysPosStatus;
+            }
+
+            if (createOrgDirectorSysPosTenantId !== undefined) {
+                localVarQueryParameter['CreateOrg.Director.SysPos.TenantId'] = createOrgDirectorSysPosTenantId;
+            }
+
+            if (createOrgDirectorSysPosCreateTime !== undefined) {
+                localVarQueryParameter['CreateOrg.Director.SysPos.CreateTime'] = (createOrgDirectorSysPosCreateTime as any instanceof Date) ?
+                    (createOrgDirectorSysPosCreateTime as any).toISOString() :
+                    createOrgDirectorSysPosCreateTime;
+            }
+
+            if (createOrgDirectorSysPosUpdateTime !== undefined) {
+                localVarQueryParameter['CreateOrg.Director.SysPos.UpdateTime'] = (createOrgDirectorSysPosUpdateTime as any instanceof Date) ?
+                    (createOrgDirectorSysPosUpdateTime as any).toISOString() :
+                    createOrgDirectorSysPosUpdateTime;
+            }
+
+            if (createOrgDirectorSysPosCreateUserId !== undefined) {
+                localVarQueryParameter['CreateOrg.Director.SysPos.CreateUserId'] = createOrgDirectorSysPosCreateUserId;
+            }
+
+            if (createOrgDirectorSysPosCreateUserName !== undefined) {
+                localVarQueryParameter['CreateOrg.Director.SysPos.CreateUserName'] = createOrgDirectorSysPosCreateUserName;
+            }
+
+            if (createOrgDirectorSysPosUpdateUserId !== undefined) {
+                localVarQueryParameter['CreateOrg.Director.SysPos.UpdateUserId'] = createOrgDirectorSysPosUpdateUserId;
+            }
+
+            if (createOrgDirectorSysPosUpdateUserName !== undefined) {
+                localVarQueryParameter['CreateOrg.Director.SysPos.UpdateUserName'] = createOrgDirectorSysPosUpdateUserName;
+            }
+
+            if (createOrgDirectorSysPosIsDelete !== undefined) {
+                localVarQueryParameter['CreateOrg.Director.SysPos.IsDelete'] = createOrgDirectorSysPosIsDelete;
+            }
+
+            if (createOrgDirectorSysPosId !== undefined) {
+                localVarQueryParameter['CreateOrg.Director.SysPos.Id'] = createOrgDirectorSysPosId;
+            }
+
+            if (createOrgDirectorJobNum !== undefined) {
+                localVarQueryParameter['CreateOrg.Director.JobNum'] = createOrgDirectorJobNum;
+            }
+
+            if (createOrgDirectorPosLevel !== undefined) {
+                localVarQueryParameter['CreateOrg.Director.PosLevel'] = createOrgDirectorPosLevel;
+            }
+
+            if (createOrgDirectorPosTitle !== undefined) {
+                localVarQueryParameter['CreateOrg.Director.PosTitle'] = createOrgDirectorPosTitle;
+            }
+
+            if (createOrgDirectorExpertise !== undefined) {
+                localVarQueryParameter['CreateOrg.Director.Expertise'] = createOrgDirectorExpertise;
+            }
+
+            if (createOrgDirectorOfficeZone !== undefined) {
+                localVarQueryParameter['CreateOrg.Director.OfficeZone'] = createOrgDirectorOfficeZone;
+            }
+
+            if (createOrgDirectorOffice !== undefined) {
+                localVarQueryParameter['CreateOrg.Director.Office'] = createOrgDirectorOffice;
+            }
+
+            if (createOrgDirectorJoinDate !== undefined) {
+                localVarQueryParameter['CreateOrg.Director.JoinDate'] = (createOrgDirectorJoinDate as any instanceof Date) ?
+                    (createOrgDirectorJoinDate as any).toISOString() :
+                    createOrgDirectorJoinDate;
+            }
+
+            if (createOrgDirectorLastLoginIp !== undefined) {
+                localVarQueryParameter['CreateOrg.Director.LastLoginIp'] = createOrgDirectorLastLoginIp;
+            }
+
+            if (createOrgDirectorLastLoginAddress !== undefined) {
+                localVarQueryParameter['CreateOrg.Director.LastLoginAddress'] = createOrgDirectorLastLoginAddress;
+            }
+
+            if (createOrgDirectorLastLoginTime !== undefined) {
+                localVarQueryParameter['CreateOrg.Director.LastLoginTime'] = (createOrgDirectorLastLoginTime as any instanceof Date) ?
+                    (createOrgDirectorLastLoginTime as any).toISOString() :
+                    createOrgDirectorLastLoginTime;
+            }
+
+            if (createOrgDirectorLastLoginDevice !== undefined) {
+                localVarQueryParameter['CreateOrg.Director.LastLoginDevice'] = createOrgDirectorLastLoginDevice;
+            }
+
+            if (createOrgDirectorSignature !== undefined) {
+                localVarQueryParameter['CreateOrg.Director.Signature'] = createOrgDirectorSignature;
+            }
+
+            if (createOrgDirectorTokenVersion !== undefined) {
+                localVarQueryParameter['CreateOrg.Director.TokenVersion'] = createOrgDirectorTokenVersion;
+            }
+
+            if (createOrgDirectorLastChangePasswordTime !== undefined) {
+                localVarQueryParameter['CreateOrg.Director.LastChangePasswordTime'] = (createOrgDirectorLastChangePasswordTime as any instanceof Date) ?
+                    (createOrgDirectorLastChangePasswordTime as any).toISOString() :
+                    createOrgDirectorLastChangePasswordTime;
+            }
+
+            if (createOrgDirectorTenantId !== undefined) {
+                localVarQueryParameter['CreateOrg.Director.TenantId'] = createOrgDirectorTenantId;
+            }
+
+            if (createOrgDirectorCreateTime !== undefined) {
+                localVarQueryParameter['CreateOrg.Director.CreateTime'] = (createOrgDirectorCreateTime as any instanceof Date) ?
+                    (createOrgDirectorCreateTime as any).toISOString() :
+                    createOrgDirectorCreateTime;
+            }
+
+            if (createOrgDirectorUpdateTime !== undefined) {
+                localVarQueryParameter['CreateOrg.Director.UpdateTime'] = (createOrgDirectorUpdateTime as any instanceof Date) ?
+                    (createOrgDirectorUpdateTime as any).toISOString() :
+                    createOrgDirectorUpdateTime;
+            }
+
+            if (createOrgDirectorCreateUserId !== undefined) {
+                localVarQueryParameter['CreateOrg.Director.CreateUserId'] = createOrgDirectorCreateUserId;
+            }
+
+            if (createOrgDirectorCreateUserName !== undefined) {
+                localVarQueryParameter['CreateOrg.Director.CreateUserName'] = createOrgDirectorCreateUserName;
+            }
+
+            if (createOrgDirectorUpdateUserId !== undefined) {
+                localVarQueryParameter['CreateOrg.Director.UpdateUserId'] = createOrgDirectorUpdateUserId;
+            }
+
+            if (createOrgDirectorUpdateUserName !== undefined) {
+                localVarQueryParameter['CreateOrg.Director.UpdateUserName'] = createOrgDirectorUpdateUserName;
+            }
+
+            if (createOrgDirectorIsDelete !== undefined) {
+                localVarQueryParameter['CreateOrg.Director.IsDelete'] = createOrgDirectorIsDelete;
+            }
+
+            if (createOrgDirectorId !== undefined) {
+                localVarQueryParameter['CreateOrg.Director.Id'] = createOrgDirectorId;
+            }
+
+            if (createOrgLongitude !== undefined) {
+                localVarQueryParameter['CreateOrg.Longitude'] = createOrgLongitude;
+            }
+
+            if (createOrgLatitude !== undefined) {
+                localVarQueryParameter['CreateOrg.Latitude'] = createOrgLatitude;
+            }
+
+            if (createOrgOrderNo !== undefined) {
+                localVarQueryParameter['CreateOrg.OrderNo'] = createOrgOrderNo;
+            }
+
+            if (createOrgStatus !== undefined) {
+                localVarQueryParameter['CreateOrg.Status'] = createOrgStatus;
+            }
+
+            if (createOrgRemark !== undefined) {
+                localVarQueryParameter['CreateOrg.Remark'] = createOrgRemark;
+            }
+
+            if (createOrgChildren) {
+                localVarQueryParameter['CreateOrg.Children'] = createOrgChildren;
+            }
+
+            if (createOrgDisabled !== undefined) {
+                localVarQueryParameter['CreateOrg.Disabled'] = createOrgDisabled;
+            }
+
+            if (createOrgTenantId !== undefined) {
+                localVarQueryParameter['CreateOrg.TenantId'] = createOrgTenantId;
+            }
+
+            if (createOrgCreateTime !== undefined) {
+                localVarQueryParameter['CreateOrg.CreateTime'] = (createOrgCreateTime as any instanceof Date) ?
+                    (createOrgCreateTime as any).toISOString() :
+                    createOrgCreateTime;
+            }
+
+            if (createOrgUpdateTime !== undefined) {
+                localVarQueryParameter['CreateOrg.UpdateTime'] = (createOrgUpdateTime as any instanceof Date) ?
+                    (createOrgUpdateTime as any).toISOString() :
+                    createOrgUpdateTime;
+            }
+
+            if (createOrgCreateUserId !== undefined) {
+                localVarQueryParameter['CreateOrg.CreateUserId'] = createOrgCreateUserId;
+            }
+
+            if (createOrgCreateUserName !== undefined) {
+                localVarQueryParameter['CreateOrg.CreateUserName'] = createOrgCreateUserName;
+            }
+
+            if (createOrgUpdateUserId !== undefined) {
+                localVarQueryParameter['CreateOrg.UpdateUserId'] = createOrgUpdateUserId;
+            }
+
+            if (createOrgUpdateUserName !== undefined) {
+                localVarQueryParameter['CreateOrg.UpdateUserName'] = createOrgUpdateUserName;
+            }
+
+            if (createOrgIsDelete !== undefined) {
+                localVarQueryParameter['CreateOrg.IsDelete'] = createOrgIsDelete;
+            }
+
+            if (createOrgId !== undefined) {
+                localVarQueryParameter['CreateOrg.Id'] = createOrgId;
+            }
+
+            if (createOrgName !== undefined) {
+                localVarQueryParameter['CreateOrgName'] = createOrgName;
+            }
+
+            if (createTime !== undefined) {
+                localVarQueryParameter['CreateTime'] = (createTime as any instanceof Date) ?
+                    (createTime as any).toISOString() :
+                    createTime;
+            }
+
+            if (updateTime !== undefined) {
+                localVarQueryParameter['UpdateTime'] = (updateTime as any instanceof Date) ?
+                    (updateTime as any).toISOString() :
+                    updateTime;
+            }
+
+            if (createUserId !== undefined) {
+                localVarQueryParameter['CreateUserId'] = createUserId;
+            }
+
+            if (createUserName !== undefined) {
+                localVarQueryParameter['CreateUserName'] = createUserName;
+            }
+
+            if (updateUserId !== undefined) {
+                localVarQueryParameter['UpdateUserId'] = updateUserId;
+            }
+
+            if (updateUserName !== undefined) {
+                localVarQueryParameter['UpdateUserName'] = updateUserName;
+            }
+
+            if (isDelete !== undefined) {
+                localVarQueryParameter['IsDelete'] = isDelete;
+            }
+
+            if (id !== undefined) {
+                localVarQueryParameter['Id'] = id;
+            }
+
+            if (provider !== undefined) {
+                localVarQueryParameter['Provider'] = provider;
+            }
+
+            if (bucketName !== undefined) {
+                localVarQueryParameter['BucketName'] = bucketName;
+            }
+
             if (fileName !== undefined) {
                 localVarQueryParameter['FileName'] = fileName;
+            }
+
+            if (suffix !== undefined) {
+                localVarQueryParameter['Suffix'] = suffix;
+            }
+
+            if (filePath !== undefined) {
+                localVarQueryParameter['FilePath'] = filePath;
+            }
+
+            if (sizeKb !== undefined) {
+                localVarQueryParameter['SizeKb'] = sizeKb;
+            }
+
+            if (sizeInfo !== undefined) {
+                localVarQueryParameter['SizeInfo'] = sizeInfo;
+            }
+
+            if (url !== undefined) {
+                localVarQueryParameter['Url'] = url;
+            }
+
+            if (fileMd5 !== undefined) {
+                localVarQueryParameter['FileMd5'] = fileMd5;
+            }
+
+            if (relationName !== undefined) {
+                localVarQueryParameter['RelationName'] = relationName;
+            }
+
+            if (relationId !== undefined) {
+                localVarQueryParameter['RelationId'] = relationId;
+            }
+
+            if (belongId !== undefined) {
+                localVarQueryParameter['BelongId'] = belongId;
             }
 
             if (fileType !== undefined) {
@@ -226,26 +1414,6 @@ export const SysFileApiAxiosParamCreator = function (configuration?: Configurati
 
             if (isPublic !== undefined) {
                 localVarQueryParameter['IsPublic'] = isPublic;
-            }
-
-            if (url !== undefined) {
-                localVarQueryParameter['Url'] = url;
-            }
-
-            if (belongId !== undefined) {
-                localVarQueryParameter['BelongId'] = belongId;
-            }
-
-            if (relationId !== undefined) {
-                localVarQueryParameter['RelationId'] = relationId;
-            }
-
-            if (relationName !== undefined) {
-                localVarQueryParameter['RelationName'] = relationName;
-            }
-
-            if (id !== undefined) {
-                localVarQueryParameter['Id'] = id;
             }
 
             const query = new URLSearchParams(localVarUrlObj.search);
@@ -366,7 +1534,7 @@ export const SysFileApiAxiosParamCreator = function (configuration?: Configurati
          * @summary 根据关联查询附件
          * @param {string} [relationName] 关联对象名称
          * @param {number} [relationId] 关联对象Id
-         * @param {string} [fileTypes] 文件，多个以\&quot;,\&quot;分割
+         * @param {string} [fileTypes] 文件类型：多个以\&quot;,\&quot;分割
          * @param {number} [belongId] 所属Id
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -427,11 +1595,11 @@ export const SysFileApiAxiosParamCreator = function (configuration?: Configurati
         /**
          * 
          * @summary 更新文件 🔖
-         * @param {FileInput} [body] 
+         * @param {SysFile} [body] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        apiSysFileUpdatePost: async (body?: FileInput, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
+        apiSysFileUpdatePost: async (body?: SysFile, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
             const localVarPath = `/api/sysFile/update`;
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, 'https://example.com');
@@ -576,16 +1744,239 @@ export const SysFileApiAxiosParamCreator = function (configuration?: Configurati
          * 
          * @summary 上传文件 🔖
          * @param {Blob} [file] 
+         * @param {string} [path] 
+         * @param {string} [savePath] 
+         * @param {string} [allowSuffix] 
+         * @param {string} [provider] 
+         * @param {string} [bucketName] 
+         * @param {string} [fileName] 
+         * @param {string} [suffix] 
+         * @param {string} [filePath] 
+         * @param {number} [sizeKb] 
+         * @param {string} [sizeInfo] 
+         * @param {string} [url] 
+         * @param {string} [fileMd5] 
+         * @param {string} [relationName] 
+         * @param {number} [relationId] 
+         * @param {number} [belongId] 
          * @param {string} [fileType] 
          * @param {boolean} [isPublic] 
-         * @param {string} [path] 
-         * @param {number} [belongId] 
-         * @param {number} [relationId] 
-         * @param {string} [relationName] 
+         * @param {number} [tenantId] 
+         * @param {number} [createOrgId2] 
+         * @param {number} [createOrgPid] 
+         * @param {string} [createOrgName2] 
+         * @param {string} [createOrgCode] 
+         * @param {number} [createOrgLevel] 
+         * @param {string} [createOrgType] 
+         * @param {number} [createOrgDirectorId2] 
+         * @param {string} [createOrgDirectorAccount] 
+         * @param {string} [createOrgDirectorPassword] 
+         * @param {string} [createOrgDirectorRealName] 
+         * @param {string} [createOrgDirectorNickName] 
+         * @param {string} [createOrgDirectorAvatar] 
+         * @param {GenderEnum} [createOrgDirectorSex] 
+         * @param {number} [createOrgDirectorAge] 
+         * @param {Date} [createOrgDirectorBirthday] 
+         * @param {string} [createOrgDirectorNation] 
+         * @param {string} [createOrgDirectorPhone] 
+         * @param {CardTypeEnum} [createOrgDirectorCardType] 
+         * @param {string} [createOrgDirectorIdCardNum] 
+         * @param {string} [createOrgDirectorEmail] 
+         * @param {string} [createOrgDirectorAddress] 
+         * @param {CultureLevelEnum} [createOrgDirectorCultureLevel] 
+         * @param {string} [createOrgDirectorPoliticalOutlook] 
+         * @param {string} [createOrgDirectorCollege] 
+         * @param {string} [createOrgDirectorOfficePhone] 
+         * @param {string} [createOrgDirectorEmergencyContact] 
+         * @param {string} [createOrgDirectorEmergencyPhone] 
+         * @param {string} [createOrgDirectorEmergencyAddress] 
+         * @param {string} [createOrgDirectorIntroduction] 
+         * @param {number} [createOrgDirectorOrderNo] 
+         * @param {StatusEnum} [createOrgDirectorStatus] 
+         * @param {string} [createOrgDirectorRemark] 
+         * @param {AccountTypeEnum} [createOrgDirectorAccountType] 
+         * @param {number} [createOrgDirectorOrgId] 
+         * @param {number} [createOrgDirectorSysOrgPid] 
+         * @param {string} [createOrgDirectorSysOrgName] 
+         * @param {string} [createOrgDirectorSysOrgCode] 
+         * @param {number} [createOrgDirectorSysOrgLevel] 
+         * @param {string} [createOrgDirectorSysOrgType] 
+         * @param {number} [createOrgDirectorSysOrgDirectorId] 
+         * @param {SysUser} [createOrgDirectorSysOrgDirector] 
+         * @param {number} [createOrgDirectorSysOrgLongitude] 
+         * @param {number} [createOrgDirectorSysOrgLatitude] 
+         * @param {number} [createOrgDirectorSysOrgOrderNo] 
+         * @param {StatusEnum} [createOrgDirectorSysOrgStatus] 
+         * @param {string} [createOrgDirectorSysOrgRemark] 
+         * @param {Array<SysOrg>} [createOrgDirectorSysOrgChildren] 
+         * @param {boolean} [createOrgDirectorSysOrgDisabled] 
+         * @param {number} [createOrgDirectorSysOrgTenantId] 
+         * @param {Date} [createOrgDirectorSysOrgCreateTime] 
+         * @param {Date} [createOrgDirectorSysOrgUpdateTime] 
+         * @param {number} [createOrgDirectorSysOrgCreateUserId] 
+         * @param {string} [createOrgDirectorSysOrgCreateUserName] 
+         * @param {number} [createOrgDirectorSysOrgUpdateUserId] 
+         * @param {string} [createOrgDirectorSysOrgUpdateUserName] 
+         * @param {boolean} [createOrgDirectorSysOrgIsDelete] 
+         * @param {number} [createOrgDirectorSysOrgId] 
+         * @param {number} [createOrgDirectorManagerUserId2] 
+         * @param {string} [createOrgDirectorManagerUserAccount] 
+         * @param {string} [createOrgDirectorManagerUserPassword] 
+         * @param {string} [createOrgDirectorManagerUserRealName] 
+         * @param {string} [createOrgDirectorManagerUserNickName] 
+         * @param {string} [createOrgDirectorManagerUserAvatar] 
+         * @param {GenderEnum} [createOrgDirectorManagerUserSex] 
+         * @param {number} [createOrgDirectorManagerUserAge] 
+         * @param {Date} [createOrgDirectorManagerUserBirthday] 
+         * @param {string} [createOrgDirectorManagerUserNation] 
+         * @param {string} [createOrgDirectorManagerUserPhone] 
+         * @param {CardTypeEnum} [createOrgDirectorManagerUserCardType] 
+         * @param {string} [createOrgDirectorManagerUserIdCardNum] 
+         * @param {string} [createOrgDirectorManagerUserEmail] 
+         * @param {string} [createOrgDirectorManagerUserAddress] 
+         * @param {CultureLevelEnum} [createOrgDirectorManagerUserCultureLevel] 
+         * @param {string} [createOrgDirectorManagerUserPoliticalOutlook] 
+         * @param {string} [createOrgDirectorManagerUserCollege] 
+         * @param {string} [createOrgDirectorManagerUserOfficePhone] 
+         * @param {string} [createOrgDirectorManagerUserEmergencyContact] 
+         * @param {string} [createOrgDirectorManagerUserEmergencyPhone] 
+         * @param {string} [createOrgDirectorManagerUserEmergencyAddress] 
+         * @param {string} [createOrgDirectorManagerUserIntroduction] 
+         * @param {number} [createOrgDirectorManagerUserOrderNo] 
+         * @param {StatusEnum} [createOrgDirectorManagerUserStatus] 
+         * @param {string} [createOrgDirectorManagerUserRemark] 
+         * @param {AccountTypeEnum} [createOrgDirectorManagerUserAccountType] 
+         * @param {number} [createOrgDirectorManagerUserOrgId] 
+         * @param {number} [createOrgDirectorManagerUserSysOrgPid] 
+         * @param {string} [createOrgDirectorManagerUserSysOrgName] 
+         * @param {string} [createOrgDirectorManagerUserSysOrgCode] 
+         * @param {number} [createOrgDirectorManagerUserSysOrgLevel] 
+         * @param {string} [createOrgDirectorManagerUserSysOrgType] 
+         * @param {number} [createOrgDirectorManagerUserSysOrgDirectorId] 
+         * @param {SysUser} [createOrgDirectorManagerUserSysOrgDirector] 
+         * @param {number} [createOrgDirectorManagerUserSysOrgLongitude] 
+         * @param {number} [createOrgDirectorManagerUserSysOrgLatitude] 
+         * @param {number} [createOrgDirectorManagerUserSysOrgOrderNo] 
+         * @param {StatusEnum} [createOrgDirectorManagerUserSysOrgStatus] 
+         * @param {string} [createOrgDirectorManagerUserSysOrgRemark] 
+         * @param {Array<SysOrg>} [createOrgDirectorManagerUserSysOrgChildren] 
+         * @param {boolean} [createOrgDirectorManagerUserSysOrgDisabled] 
+         * @param {number} [createOrgDirectorManagerUserSysOrgTenantId] 
+         * @param {Date} [createOrgDirectorManagerUserSysOrgCreateTime] 
+         * @param {Date} [createOrgDirectorManagerUserSysOrgUpdateTime] 
+         * @param {number} [createOrgDirectorManagerUserSysOrgCreateUserId] 
+         * @param {string} [createOrgDirectorManagerUserSysOrgCreateUserName] 
+         * @param {number} [createOrgDirectorManagerUserSysOrgUpdateUserId] 
+         * @param {string} [createOrgDirectorManagerUserSysOrgUpdateUserName] 
+         * @param {boolean} [createOrgDirectorManagerUserSysOrgIsDelete] 
+         * @param {number} [createOrgDirectorManagerUserSysOrgId] 
+         * @param {number} [createOrgDirectorManagerUserManagerUserId] 
+         * @param {SysUser} [createOrgDirectorManagerUserManagerUser] 
+         * @param {number} [createOrgDirectorManagerUserPosId] 
+         * @param {string} [createOrgDirectorManagerUserSysPosName] 
+         * @param {string} [createOrgDirectorManagerUserSysPosCode] 
+         * @param {number} [createOrgDirectorManagerUserSysPosOrderNo] 
+         * @param {string} [createOrgDirectorManagerUserSysPosRemark] 
+         * @param {StatusEnum} [createOrgDirectorManagerUserSysPosStatus] 
+         * @param {number} [createOrgDirectorManagerUserSysPosTenantId] 
+         * @param {Date} [createOrgDirectorManagerUserSysPosCreateTime] 
+         * @param {Date} [createOrgDirectorManagerUserSysPosUpdateTime] 
+         * @param {number} [createOrgDirectorManagerUserSysPosCreateUserId] 
+         * @param {string} [createOrgDirectorManagerUserSysPosCreateUserName] 
+         * @param {number} [createOrgDirectorManagerUserSysPosUpdateUserId] 
+         * @param {string} [createOrgDirectorManagerUserSysPosUpdateUserName] 
+         * @param {boolean} [createOrgDirectorManagerUserSysPosIsDelete] 
+         * @param {number} [createOrgDirectorManagerUserSysPosId] 
+         * @param {string} [createOrgDirectorManagerUserJobNum] 
+         * @param {string} [createOrgDirectorManagerUserPosLevel] 
+         * @param {string} [createOrgDirectorManagerUserPosTitle] 
+         * @param {string} [createOrgDirectorManagerUserExpertise] 
+         * @param {string} [createOrgDirectorManagerUserOfficeZone] 
+         * @param {string} [createOrgDirectorManagerUserOffice] 
+         * @param {Date} [createOrgDirectorManagerUserJoinDate] 
+         * @param {string} [createOrgDirectorManagerUserLastLoginIp] 
+         * @param {string} [createOrgDirectorManagerUserLastLoginAddress] 
+         * @param {Date} [createOrgDirectorManagerUserLastLoginTime] 
+         * @param {string} [createOrgDirectorManagerUserLastLoginDevice] 
+         * @param {string} [createOrgDirectorManagerUserSignature] 
+         * @param {number} [createOrgDirectorManagerUserTokenVersion] 
+         * @param {Date} [createOrgDirectorManagerUserLastChangePasswordTime] 
+         * @param {number} [createOrgDirectorManagerUserTenantId] 
+         * @param {Date} [createOrgDirectorManagerUserCreateTime] 
+         * @param {Date} [createOrgDirectorManagerUserUpdateTime] 
+         * @param {number} [createOrgDirectorManagerUserCreateUserId] 
+         * @param {string} [createOrgDirectorManagerUserCreateUserName] 
+         * @param {number} [createOrgDirectorManagerUserUpdateUserId] 
+         * @param {string} [createOrgDirectorManagerUserUpdateUserName] 
+         * @param {boolean} [createOrgDirectorManagerUserIsDelete] 
+         * @param {number} [createOrgDirectorManagerUserId] 
+         * @param {number} [createOrgDirectorPosId] 
+         * @param {string} [createOrgDirectorSysPosName] 
+         * @param {string} [createOrgDirectorSysPosCode] 
+         * @param {number} [createOrgDirectorSysPosOrderNo] 
+         * @param {string} [createOrgDirectorSysPosRemark] 
+         * @param {StatusEnum} [createOrgDirectorSysPosStatus] 
+         * @param {number} [createOrgDirectorSysPosTenantId] 
+         * @param {Date} [createOrgDirectorSysPosCreateTime] 
+         * @param {Date} [createOrgDirectorSysPosUpdateTime] 
+         * @param {number} [createOrgDirectorSysPosCreateUserId] 
+         * @param {string} [createOrgDirectorSysPosCreateUserName] 
+         * @param {number} [createOrgDirectorSysPosUpdateUserId] 
+         * @param {string} [createOrgDirectorSysPosUpdateUserName] 
+         * @param {boolean} [createOrgDirectorSysPosIsDelete] 
+         * @param {number} [createOrgDirectorSysPosId] 
+         * @param {string} [createOrgDirectorJobNum] 
+         * @param {string} [createOrgDirectorPosLevel] 
+         * @param {string} [createOrgDirectorPosTitle] 
+         * @param {string} [createOrgDirectorExpertise] 
+         * @param {string} [createOrgDirectorOfficeZone] 
+         * @param {string} [createOrgDirectorOffice] 
+         * @param {Date} [createOrgDirectorJoinDate] 
+         * @param {string} [createOrgDirectorLastLoginIp] 
+         * @param {string} [createOrgDirectorLastLoginAddress] 
+         * @param {Date} [createOrgDirectorLastLoginTime] 
+         * @param {string} [createOrgDirectorLastLoginDevice] 
+         * @param {string} [createOrgDirectorSignature] 
+         * @param {number} [createOrgDirectorTokenVersion] 
+         * @param {Date} [createOrgDirectorLastChangePasswordTime] 
+         * @param {number} [createOrgDirectorTenantId] 
+         * @param {Date} [createOrgDirectorCreateTime] 
+         * @param {Date} [createOrgDirectorUpdateTime] 
+         * @param {number} [createOrgDirectorCreateUserId] 
+         * @param {string} [createOrgDirectorCreateUserName] 
+         * @param {number} [createOrgDirectorUpdateUserId] 
+         * @param {string} [createOrgDirectorUpdateUserName] 
+         * @param {boolean} [createOrgDirectorIsDelete] 
+         * @param {number} [createOrgDirectorId] 
+         * @param {number} [createOrgLongitude] 
+         * @param {number} [createOrgLatitude] 
+         * @param {number} [createOrgOrderNo] 
+         * @param {StatusEnum} [createOrgStatus] 
+         * @param {string} [createOrgRemark] 
+         * @param {Array<SysOrg>} [createOrgChildren] 
+         * @param {boolean} [createOrgDisabled] 
+         * @param {number} [createOrgTenantId] 
+         * @param {Date} [createOrgCreateTime] 
+         * @param {Date} [createOrgUpdateTime] 
+         * @param {number} [createOrgCreateUserId] 
+         * @param {string} [createOrgCreateUserName] 
+         * @param {number} [createOrgUpdateUserId] 
+         * @param {string} [createOrgUpdateUserName] 
+         * @param {boolean} [createOrgIsDelete] 
+         * @param {number} [createOrgId] 
+         * @param {string} [createOrgName] 
+         * @param {Date} [createTime] 
+         * @param {Date} [updateTime] 
+         * @param {number} [createUserId] 
+         * @param {string} [createUserName] 
+         * @param {number} [updateUserId] 
+         * @param {string} [updateUserName] 
+         * @param {boolean} [isDelete] 
+         * @param {number} [id] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        apiSysFileUploadFilePostForm: async (file?: Blob, fileType?: string, isPublic?: boolean, path?: string, belongId?: number, relationId?: number, relationName?: string, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
+        apiSysFileUploadFilePostForm: async (file?: Blob, path?: string, savePath?: string, allowSuffix?: string, provider?: string, bucketName?: string, fileName?: string, suffix?: string, filePath?: string, sizeKb?: number, sizeInfo?: string, url?: string, fileMd5?: string, relationName?: string, relationId?: number, belongId?: number, fileType?: string, isPublic?: boolean, tenantId?: number, createOrgId2?: number, createOrgPid?: number, createOrgName2?: string, createOrgCode?: string, createOrgLevel?: number, createOrgType?: string, createOrgDirectorId2?: number, createOrgDirectorAccount?: string, createOrgDirectorPassword?: string, createOrgDirectorRealName?: string, createOrgDirectorNickName?: string, createOrgDirectorAvatar?: string, createOrgDirectorSex?: GenderEnum, createOrgDirectorAge?: number, createOrgDirectorBirthday?: Date, createOrgDirectorNation?: string, createOrgDirectorPhone?: string, createOrgDirectorCardType?: CardTypeEnum, createOrgDirectorIdCardNum?: string, createOrgDirectorEmail?: string, createOrgDirectorAddress?: string, createOrgDirectorCultureLevel?: CultureLevelEnum, createOrgDirectorPoliticalOutlook?: string, createOrgDirectorCollege?: string, createOrgDirectorOfficePhone?: string, createOrgDirectorEmergencyContact?: string, createOrgDirectorEmergencyPhone?: string, createOrgDirectorEmergencyAddress?: string, createOrgDirectorIntroduction?: string, createOrgDirectorOrderNo?: number, createOrgDirectorStatus?: StatusEnum, createOrgDirectorRemark?: string, createOrgDirectorAccountType?: AccountTypeEnum, createOrgDirectorOrgId?: number, createOrgDirectorSysOrgPid?: number, createOrgDirectorSysOrgName?: string, createOrgDirectorSysOrgCode?: string, createOrgDirectorSysOrgLevel?: number, createOrgDirectorSysOrgType?: string, createOrgDirectorSysOrgDirectorId?: number, createOrgDirectorSysOrgDirector?: SysUser, createOrgDirectorSysOrgLongitude?: number, createOrgDirectorSysOrgLatitude?: number, createOrgDirectorSysOrgOrderNo?: number, createOrgDirectorSysOrgStatus?: StatusEnum, createOrgDirectorSysOrgRemark?: string, createOrgDirectorSysOrgChildren?: Array<SysOrg>, createOrgDirectorSysOrgDisabled?: boolean, createOrgDirectorSysOrgTenantId?: number, createOrgDirectorSysOrgCreateTime?: Date, createOrgDirectorSysOrgUpdateTime?: Date, createOrgDirectorSysOrgCreateUserId?: number, createOrgDirectorSysOrgCreateUserName?: string, createOrgDirectorSysOrgUpdateUserId?: number, createOrgDirectorSysOrgUpdateUserName?: string, createOrgDirectorSysOrgIsDelete?: boolean, createOrgDirectorSysOrgId?: number, createOrgDirectorManagerUserId2?: number, createOrgDirectorManagerUserAccount?: string, createOrgDirectorManagerUserPassword?: string, createOrgDirectorManagerUserRealName?: string, createOrgDirectorManagerUserNickName?: string, createOrgDirectorManagerUserAvatar?: string, createOrgDirectorManagerUserSex?: GenderEnum, createOrgDirectorManagerUserAge?: number, createOrgDirectorManagerUserBirthday?: Date, createOrgDirectorManagerUserNation?: string, createOrgDirectorManagerUserPhone?: string, createOrgDirectorManagerUserCardType?: CardTypeEnum, createOrgDirectorManagerUserIdCardNum?: string, createOrgDirectorManagerUserEmail?: string, createOrgDirectorManagerUserAddress?: string, createOrgDirectorManagerUserCultureLevel?: CultureLevelEnum, createOrgDirectorManagerUserPoliticalOutlook?: string, createOrgDirectorManagerUserCollege?: string, createOrgDirectorManagerUserOfficePhone?: string, createOrgDirectorManagerUserEmergencyContact?: string, createOrgDirectorManagerUserEmergencyPhone?: string, createOrgDirectorManagerUserEmergencyAddress?: string, createOrgDirectorManagerUserIntroduction?: string, createOrgDirectorManagerUserOrderNo?: number, createOrgDirectorManagerUserStatus?: StatusEnum, createOrgDirectorManagerUserRemark?: string, createOrgDirectorManagerUserAccountType?: AccountTypeEnum, createOrgDirectorManagerUserOrgId?: number, createOrgDirectorManagerUserSysOrgPid?: number, createOrgDirectorManagerUserSysOrgName?: string, createOrgDirectorManagerUserSysOrgCode?: string, createOrgDirectorManagerUserSysOrgLevel?: number, createOrgDirectorManagerUserSysOrgType?: string, createOrgDirectorManagerUserSysOrgDirectorId?: number, createOrgDirectorManagerUserSysOrgDirector?: SysUser, createOrgDirectorManagerUserSysOrgLongitude?: number, createOrgDirectorManagerUserSysOrgLatitude?: number, createOrgDirectorManagerUserSysOrgOrderNo?: number, createOrgDirectorManagerUserSysOrgStatus?: StatusEnum, createOrgDirectorManagerUserSysOrgRemark?: string, createOrgDirectorManagerUserSysOrgChildren?: Array<SysOrg>, createOrgDirectorManagerUserSysOrgDisabled?: boolean, createOrgDirectorManagerUserSysOrgTenantId?: number, createOrgDirectorManagerUserSysOrgCreateTime?: Date, createOrgDirectorManagerUserSysOrgUpdateTime?: Date, createOrgDirectorManagerUserSysOrgCreateUserId?: number, createOrgDirectorManagerUserSysOrgCreateUserName?: string, createOrgDirectorManagerUserSysOrgUpdateUserId?: number, createOrgDirectorManagerUserSysOrgUpdateUserName?: string, createOrgDirectorManagerUserSysOrgIsDelete?: boolean, createOrgDirectorManagerUserSysOrgId?: number, createOrgDirectorManagerUserManagerUserId?: number, createOrgDirectorManagerUserManagerUser?: SysUser, createOrgDirectorManagerUserPosId?: number, createOrgDirectorManagerUserSysPosName?: string, createOrgDirectorManagerUserSysPosCode?: string, createOrgDirectorManagerUserSysPosOrderNo?: number, createOrgDirectorManagerUserSysPosRemark?: string, createOrgDirectorManagerUserSysPosStatus?: StatusEnum, createOrgDirectorManagerUserSysPosTenantId?: number, createOrgDirectorManagerUserSysPosCreateTime?: Date, createOrgDirectorManagerUserSysPosUpdateTime?: Date, createOrgDirectorManagerUserSysPosCreateUserId?: number, createOrgDirectorManagerUserSysPosCreateUserName?: string, createOrgDirectorManagerUserSysPosUpdateUserId?: number, createOrgDirectorManagerUserSysPosUpdateUserName?: string, createOrgDirectorManagerUserSysPosIsDelete?: boolean, createOrgDirectorManagerUserSysPosId?: number, createOrgDirectorManagerUserJobNum?: string, createOrgDirectorManagerUserPosLevel?: string, createOrgDirectorManagerUserPosTitle?: string, createOrgDirectorManagerUserExpertise?: string, createOrgDirectorManagerUserOfficeZone?: string, createOrgDirectorManagerUserOffice?: string, createOrgDirectorManagerUserJoinDate?: Date, createOrgDirectorManagerUserLastLoginIp?: string, createOrgDirectorManagerUserLastLoginAddress?: string, createOrgDirectorManagerUserLastLoginTime?: Date, createOrgDirectorManagerUserLastLoginDevice?: string, createOrgDirectorManagerUserSignature?: string, createOrgDirectorManagerUserTokenVersion?: number, createOrgDirectorManagerUserLastChangePasswordTime?: Date, createOrgDirectorManagerUserTenantId?: number, createOrgDirectorManagerUserCreateTime?: Date, createOrgDirectorManagerUserUpdateTime?: Date, createOrgDirectorManagerUserCreateUserId?: number, createOrgDirectorManagerUserCreateUserName?: string, createOrgDirectorManagerUserUpdateUserId?: number, createOrgDirectorManagerUserUpdateUserName?: string, createOrgDirectorManagerUserIsDelete?: boolean, createOrgDirectorManagerUserId?: number, createOrgDirectorPosId?: number, createOrgDirectorSysPosName?: string, createOrgDirectorSysPosCode?: string, createOrgDirectorSysPosOrderNo?: number, createOrgDirectorSysPosRemark?: string, createOrgDirectorSysPosStatus?: StatusEnum, createOrgDirectorSysPosTenantId?: number, createOrgDirectorSysPosCreateTime?: Date, createOrgDirectorSysPosUpdateTime?: Date, createOrgDirectorSysPosCreateUserId?: number, createOrgDirectorSysPosCreateUserName?: string, createOrgDirectorSysPosUpdateUserId?: number, createOrgDirectorSysPosUpdateUserName?: string, createOrgDirectorSysPosIsDelete?: boolean, createOrgDirectorSysPosId?: number, createOrgDirectorJobNum?: string, createOrgDirectorPosLevel?: string, createOrgDirectorPosTitle?: string, createOrgDirectorExpertise?: string, createOrgDirectorOfficeZone?: string, createOrgDirectorOffice?: string, createOrgDirectorJoinDate?: Date, createOrgDirectorLastLoginIp?: string, createOrgDirectorLastLoginAddress?: string, createOrgDirectorLastLoginTime?: Date, createOrgDirectorLastLoginDevice?: string, createOrgDirectorSignature?: string, createOrgDirectorTokenVersion?: number, createOrgDirectorLastChangePasswordTime?: Date, createOrgDirectorTenantId?: number, createOrgDirectorCreateTime?: Date, createOrgDirectorUpdateTime?: Date, createOrgDirectorCreateUserId?: number, createOrgDirectorCreateUserName?: string, createOrgDirectorUpdateUserId?: number, createOrgDirectorUpdateUserName?: string, createOrgDirectorIsDelete?: boolean, createOrgDirectorId?: number, createOrgLongitude?: number, createOrgLatitude?: number, createOrgOrderNo?: number, createOrgStatus?: StatusEnum, createOrgRemark?: string, createOrgChildren?: Array<SysOrg>, createOrgDisabled?: boolean, createOrgTenantId?: number, createOrgCreateTime?: Date, createOrgUpdateTime?: Date, createOrgCreateUserId?: number, createOrgCreateUserName?: string, createOrgUpdateUserId?: number, createOrgUpdateUserName?: string, createOrgIsDelete?: boolean, createOrgId?: number, createOrgName?: string, createTime?: Date, updateTime?: Date, createUserId?: number, createUserName?: string, updateUserId?: number, updateUserName?: string, isDelete?: boolean, id?: number, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
             const localVarPath = `/api/sysFile/uploadFile`;
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, 'https://example.com');
@@ -612,6 +2003,66 @@ export const SysFileApiAxiosParamCreator = function (configuration?: Configurati
                 localVarFormParams.append('File', file as any);
             }
 
+            if (path !== undefined) { 
+                localVarFormParams.append('Path', path as any);
+            }
+
+            if (savePath !== undefined) { 
+                localVarFormParams.append('SavePath', savePath as any);
+            }
+
+            if (allowSuffix !== undefined) { 
+                localVarFormParams.append('AllowSuffix', allowSuffix as any);
+            }
+
+            if (provider !== undefined) { 
+                localVarFormParams.append('Provider', provider as any);
+            }
+
+            if (bucketName !== undefined) { 
+                localVarFormParams.append('BucketName', bucketName as any);
+            }
+
+            if (fileName !== undefined) { 
+                localVarFormParams.append('FileName', fileName as any);
+            }
+
+            if (suffix !== undefined) { 
+                localVarFormParams.append('Suffix', suffix as any);
+            }
+
+            if (filePath !== undefined) { 
+                localVarFormParams.append('FilePath', filePath as any);
+            }
+
+            if (sizeKb !== undefined) { 
+                localVarFormParams.append('SizeKb', sizeKb as any);
+            }
+
+            if (sizeInfo !== undefined) { 
+                localVarFormParams.append('SizeInfo', sizeInfo as any);
+            }
+
+            if (url !== undefined) { 
+                localVarFormParams.append('Url', url as any);
+            }
+
+            if (fileMd5 !== undefined) { 
+                localVarFormParams.append('FileMd5', fileMd5 as any);
+            }
+
+            if (relationName !== undefined) { 
+                localVarFormParams.append('RelationName', relationName as any);
+            }
+
+            if (relationId !== undefined) { 
+                localVarFormParams.append('RelationId', relationId as any);
+            }
+
+            if (belongId !== undefined) { 
+                localVarFormParams.append('BelongId', belongId as any);
+            }
+
             if (fileType !== undefined) { 
                 localVarFormParams.append('FileType', fileType as any);
             }
@@ -620,20 +2071,855 @@ export const SysFileApiAxiosParamCreator = function (configuration?: Configurati
                 localVarFormParams.append('IsPublic', isPublic as any);
             }
 
-            if (path !== undefined) { 
-                localVarFormParams.append('Path', path as any);
+            if (tenantId !== undefined) { 
+                localVarFormParams.append('TenantId', tenantId as any);
             }
 
-            if (belongId !== undefined) { 
-                localVarFormParams.append('BelongId', belongId as any);
+            if (createOrgId !== undefined) { 
+                localVarFormParams.append('CreateOrgId', createOrgId as any);
             }
 
-            if (relationId !== undefined) { 
-                localVarFormParams.append('RelationId', relationId as any);
+            if (createOrgPid !== undefined) { 
+                localVarFormParams.append('CreateOrg.Pid', createOrgPid as any);
             }
 
-            if (relationName !== undefined) { 
-                localVarFormParams.append('RelationName', relationName as any);
+            if (createOrgName !== undefined) { 
+                localVarFormParams.append('CreateOrg.Name', createOrgName as any);
+            }
+
+            if (createOrgCode !== undefined) { 
+                localVarFormParams.append('CreateOrg.Code', createOrgCode as any);
+            }
+
+            if (createOrgLevel !== undefined) { 
+                localVarFormParams.append('CreateOrg.Level', createOrgLevel as any);
+            }
+
+            if (createOrgType !== undefined) { 
+                localVarFormParams.append('CreateOrg.Type', createOrgType as any);
+            }
+
+            if (createOrgDirectorId !== undefined) { 
+                localVarFormParams.append('CreateOrg.DirectorId', createOrgDirectorId as any);
+            }
+
+            if (createOrgDirectorAccount !== undefined) { 
+                localVarFormParams.append('CreateOrg.Director.Account', createOrgDirectorAccount as any);
+            }
+
+            if (createOrgDirectorPassword !== undefined) { 
+                localVarFormParams.append('CreateOrg.Director.Password', createOrgDirectorPassword as any);
+            }
+
+            if (createOrgDirectorRealName !== undefined) { 
+                localVarFormParams.append('CreateOrg.Director.RealName', createOrgDirectorRealName as any);
+            }
+
+            if (createOrgDirectorNickName !== undefined) { 
+                localVarFormParams.append('CreateOrg.Director.NickName', createOrgDirectorNickName as any);
+            }
+
+            if (createOrgDirectorAvatar !== undefined) { 
+                localVarFormParams.append('CreateOrg.Director.Avatar', createOrgDirectorAvatar as any);
+            }
+
+            if (createOrgDirectorSex !== undefined) { 
+                localVarFormParams.append('CreateOrg.Director.Sex', createOrgDirectorSex as any);
+            }
+
+            if (createOrgDirectorAge !== undefined) { 
+                localVarFormParams.append('CreateOrg.Director.Age', createOrgDirectorAge as any);
+            }
+
+            if (createOrgDirectorBirthday !== undefined) { 
+                localVarFormParams.append('CreateOrg.Director.Birthday', createOrgDirectorBirthday as any);
+            }
+
+            if (createOrgDirectorNation !== undefined) { 
+                localVarFormParams.append('CreateOrg.Director.Nation', createOrgDirectorNation as any);
+            }
+
+            if (createOrgDirectorPhone !== undefined) { 
+                localVarFormParams.append('CreateOrg.Director.Phone', createOrgDirectorPhone as any);
+            }
+
+            if (createOrgDirectorCardType !== undefined) { 
+                localVarFormParams.append('CreateOrg.Director.CardType', createOrgDirectorCardType as any);
+            }
+
+            if (createOrgDirectorIdCardNum !== undefined) { 
+                localVarFormParams.append('CreateOrg.Director.IdCardNum', createOrgDirectorIdCardNum as any);
+            }
+
+            if (createOrgDirectorEmail !== undefined) { 
+                localVarFormParams.append('CreateOrg.Director.Email', createOrgDirectorEmail as any);
+            }
+
+            if (createOrgDirectorAddress !== undefined) { 
+                localVarFormParams.append('CreateOrg.Director.Address', createOrgDirectorAddress as any);
+            }
+
+            if (createOrgDirectorCultureLevel !== undefined) { 
+                localVarFormParams.append('CreateOrg.Director.CultureLevel', createOrgDirectorCultureLevel as any);
+            }
+
+            if (createOrgDirectorPoliticalOutlook !== undefined) { 
+                localVarFormParams.append('CreateOrg.Director.PoliticalOutlook', createOrgDirectorPoliticalOutlook as any);
+            }
+
+            if (createOrgDirectorCollege !== undefined) { 
+                localVarFormParams.append('CreateOrg.Director.College', createOrgDirectorCollege as any);
+            }
+
+            if (createOrgDirectorOfficePhone !== undefined) { 
+                localVarFormParams.append('CreateOrg.Director.OfficePhone', createOrgDirectorOfficePhone as any);
+            }
+
+            if (createOrgDirectorEmergencyContact !== undefined) { 
+                localVarFormParams.append('CreateOrg.Director.EmergencyContact', createOrgDirectorEmergencyContact as any);
+            }
+
+            if (createOrgDirectorEmergencyPhone !== undefined) { 
+                localVarFormParams.append('CreateOrg.Director.EmergencyPhone', createOrgDirectorEmergencyPhone as any);
+            }
+
+            if (createOrgDirectorEmergencyAddress !== undefined) { 
+                localVarFormParams.append('CreateOrg.Director.EmergencyAddress', createOrgDirectorEmergencyAddress as any);
+            }
+
+            if (createOrgDirectorIntroduction !== undefined) { 
+                localVarFormParams.append('CreateOrg.Director.Introduction', createOrgDirectorIntroduction as any);
+            }
+
+            if (createOrgDirectorOrderNo !== undefined) { 
+                localVarFormParams.append('CreateOrg.Director.OrderNo', createOrgDirectorOrderNo as any);
+            }
+
+            if (createOrgDirectorStatus !== undefined) { 
+                localVarFormParams.append('CreateOrg.Director.Status', createOrgDirectorStatus as any);
+            }
+
+            if (createOrgDirectorRemark !== undefined) { 
+                localVarFormParams.append('CreateOrg.Director.Remark', createOrgDirectorRemark as any);
+            }
+
+            if (createOrgDirectorAccountType !== undefined) { 
+                localVarFormParams.append('CreateOrg.Director.AccountType', createOrgDirectorAccountType as any);
+            }
+
+            if (createOrgDirectorOrgId !== undefined) { 
+                localVarFormParams.append('CreateOrg.Director.OrgId', createOrgDirectorOrgId as any);
+            }
+
+            if (createOrgDirectorSysOrgPid !== undefined) { 
+                localVarFormParams.append('CreateOrg.Director.SysOrg.Pid', createOrgDirectorSysOrgPid as any);
+            }
+
+            if (createOrgDirectorSysOrgName !== undefined) { 
+                localVarFormParams.append('CreateOrg.Director.SysOrg.Name', createOrgDirectorSysOrgName as any);
+            }
+
+            if (createOrgDirectorSysOrgCode !== undefined) { 
+                localVarFormParams.append('CreateOrg.Director.SysOrg.Code', createOrgDirectorSysOrgCode as any);
+            }
+
+            if (createOrgDirectorSysOrgLevel !== undefined) { 
+                localVarFormParams.append('CreateOrg.Director.SysOrg.Level', createOrgDirectorSysOrgLevel as any);
+            }
+
+            if (createOrgDirectorSysOrgType !== undefined) { 
+                localVarFormParams.append('CreateOrg.Director.SysOrg.Type', createOrgDirectorSysOrgType as any);
+            }
+
+            if (createOrgDirectorSysOrgDirectorId !== undefined) { 
+                localVarFormParams.append('CreateOrg.Director.SysOrg.DirectorId', createOrgDirectorSysOrgDirectorId as any);
+            }
+
+            if (createOrgDirectorSysOrgDirector !== undefined) { 
+                localVarFormParams.append('CreateOrg.Director.SysOrg.Director', createOrgDirectorSysOrgDirector as any);
+            }
+
+            if (createOrgDirectorSysOrgLongitude !== undefined) { 
+                localVarFormParams.append('CreateOrg.Director.SysOrg.Longitude', createOrgDirectorSysOrgLongitude as any);
+            }
+
+            if (createOrgDirectorSysOrgLatitude !== undefined) { 
+                localVarFormParams.append('CreateOrg.Director.SysOrg.Latitude', createOrgDirectorSysOrgLatitude as any);
+            }
+
+            if (createOrgDirectorSysOrgOrderNo !== undefined) { 
+                localVarFormParams.append('CreateOrg.Director.SysOrg.OrderNo', createOrgDirectorSysOrgOrderNo as any);
+            }
+
+            if (createOrgDirectorSysOrgStatus !== undefined) { 
+                localVarFormParams.append('CreateOrg.Director.SysOrg.Status', createOrgDirectorSysOrgStatus as any);
+            }
+
+            if (createOrgDirectorSysOrgRemark !== undefined) { 
+                localVarFormParams.append('CreateOrg.Director.SysOrg.Remark', createOrgDirectorSysOrgRemark as any);
+            }
+            if (createOrgDirectorSysOrgChildren) {
+                createOrgDirectorSysOrgChildren.forEach((element) => {
+                    localVarFormParams.append('CreateOrg.Director.SysOrg.Children', element as any);
+                })
+            }
+
+            if (createOrgDirectorSysOrgDisabled !== undefined) { 
+                localVarFormParams.append('CreateOrg.Director.SysOrg.Disabled', createOrgDirectorSysOrgDisabled as any);
+            }
+
+            if (createOrgDirectorSysOrgTenantId !== undefined) { 
+                localVarFormParams.append('CreateOrg.Director.SysOrg.TenantId', createOrgDirectorSysOrgTenantId as any);
+            }
+
+            if (createOrgDirectorSysOrgCreateTime !== undefined) { 
+                localVarFormParams.append('CreateOrg.Director.SysOrg.CreateTime', createOrgDirectorSysOrgCreateTime as any);
+            }
+
+            if (createOrgDirectorSysOrgUpdateTime !== undefined) { 
+                localVarFormParams.append('CreateOrg.Director.SysOrg.UpdateTime', createOrgDirectorSysOrgUpdateTime as any);
+            }
+
+            if (createOrgDirectorSysOrgCreateUserId !== undefined) { 
+                localVarFormParams.append('CreateOrg.Director.SysOrg.CreateUserId', createOrgDirectorSysOrgCreateUserId as any);
+            }
+
+            if (createOrgDirectorSysOrgCreateUserName !== undefined) { 
+                localVarFormParams.append('CreateOrg.Director.SysOrg.CreateUserName', createOrgDirectorSysOrgCreateUserName as any);
+            }
+
+            if (createOrgDirectorSysOrgUpdateUserId !== undefined) { 
+                localVarFormParams.append('CreateOrg.Director.SysOrg.UpdateUserId', createOrgDirectorSysOrgUpdateUserId as any);
+            }
+
+            if (createOrgDirectorSysOrgUpdateUserName !== undefined) { 
+                localVarFormParams.append('CreateOrg.Director.SysOrg.UpdateUserName', createOrgDirectorSysOrgUpdateUserName as any);
+            }
+
+            if (createOrgDirectorSysOrgIsDelete !== undefined) { 
+                localVarFormParams.append('CreateOrg.Director.SysOrg.IsDelete', createOrgDirectorSysOrgIsDelete as any);
+            }
+
+            if (createOrgDirectorSysOrgId !== undefined) { 
+                localVarFormParams.append('CreateOrg.Director.SysOrg.Id', createOrgDirectorSysOrgId as any);
+            }
+
+            if (createOrgDirectorManagerUserId !== undefined) { 
+                localVarFormParams.append('CreateOrg.Director.ManagerUserId', createOrgDirectorManagerUserId as any);
+            }
+
+            if (createOrgDirectorManagerUserAccount !== undefined) { 
+                localVarFormParams.append('CreateOrg.Director.ManagerUser.Account', createOrgDirectorManagerUserAccount as any);
+            }
+
+            if (createOrgDirectorManagerUserPassword !== undefined) { 
+                localVarFormParams.append('CreateOrg.Director.ManagerUser.Password', createOrgDirectorManagerUserPassword as any);
+            }
+
+            if (createOrgDirectorManagerUserRealName !== undefined) { 
+                localVarFormParams.append('CreateOrg.Director.ManagerUser.RealName', createOrgDirectorManagerUserRealName as any);
+            }
+
+            if (createOrgDirectorManagerUserNickName !== undefined) { 
+                localVarFormParams.append('CreateOrg.Director.ManagerUser.NickName', createOrgDirectorManagerUserNickName as any);
+            }
+
+            if (createOrgDirectorManagerUserAvatar !== undefined) { 
+                localVarFormParams.append('CreateOrg.Director.ManagerUser.Avatar', createOrgDirectorManagerUserAvatar as any);
+            }
+
+            if (createOrgDirectorManagerUserSex !== undefined) { 
+                localVarFormParams.append('CreateOrg.Director.ManagerUser.Sex', createOrgDirectorManagerUserSex as any);
+            }
+
+            if (createOrgDirectorManagerUserAge !== undefined) { 
+                localVarFormParams.append('CreateOrg.Director.ManagerUser.Age', createOrgDirectorManagerUserAge as any);
+            }
+
+            if (createOrgDirectorManagerUserBirthday !== undefined) { 
+                localVarFormParams.append('CreateOrg.Director.ManagerUser.Birthday', createOrgDirectorManagerUserBirthday as any);
+            }
+
+            if (createOrgDirectorManagerUserNation !== undefined) { 
+                localVarFormParams.append('CreateOrg.Director.ManagerUser.Nation', createOrgDirectorManagerUserNation as any);
+            }
+
+            if (createOrgDirectorManagerUserPhone !== undefined) { 
+                localVarFormParams.append('CreateOrg.Director.ManagerUser.Phone', createOrgDirectorManagerUserPhone as any);
+            }
+
+            if (createOrgDirectorManagerUserCardType !== undefined) { 
+                localVarFormParams.append('CreateOrg.Director.ManagerUser.CardType', createOrgDirectorManagerUserCardType as any);
+            }
+
+            if (createOrgDirectorManagerUserIdCardNum !== undefined) { 
+                localVarFormParams.append('CreateOrg.Director.ManagerUser.IdCardNum', createOrgDirectorManagerUserIdCardNum as any);
+            }
+
+            if (createOrgDirectorManagerUserEmail !== undefined) { 
+                localVarFormParams.append('CreateOrg.Director.ManagerUser.Email', createOrgDirectorManagerUserEmail as any);
+            }
+
+            if (createOrgDirectorManagerUserAddress !== undefined) { 
+                localVarFormParams.append('CreateOrg.Director.ManagerUser.Address', createOrgDirectorManagerUserAddress as any);
+            }
+
+            if (createOrgDirectorManagerUserCultureLevel !== undefined) { 
+                localVarFormParams.append('CreateOrg.Director.ManagerUser.CultureLevel', createOrgDirectorManagerUserCultureLevel as any);
+            }
+
+            if (createOrgDirectorManagerUserPoliticalOutlook !== undefined) { 
+                localVarFormParams.append('CreateOrg.Director.ManagerUser.PoliticalOutlook', createOrgDirectorManagerUserPoliticalOutlook as any);
+            }
+
+            if (createOrgDirectorManagerUserCollege !== undefined) { 
+                localVarFormParams.append('CreateOrg.Director.ManagerUser.College', createOrgDirectorManagerUserCollege as any);
+            }
+
+            if (createOrgDirectorManagerUserOfficePhone !== undefined) { 
+                localVarFormParams.append('CreateOrg.Director.ManagerUser.OfficePhone', createOrgDirectorManagerUserOfficePhone as any);
+            }
+
+            if (createOrgDirectorManagerUserEmergencyContact !== undefined) { 
+                localVarFormParams.append('CreateOrg.Director.ManagerUser.EmergencyContact', createOrgDirectorManagerUserEmergencyContact as any);
+            }
+
+            if (createOrgDirectorManagerUserEmergencyPhone !== undefined) { 
+                localVarFormParams.append('CreateOrg.Director.ManagerUser.EmergencyPhone', createOrgDirectorManagerUserEmergencyPhone as any);
+            }
+
+            if (createOrgDirectorManagerUserEmergencyAddress !== undefined) { 
+                localVarFormParams.append('CreateOrg.Director.ManagerUser.EmergencyAddress', createOrgDirectorManagerUserEmergencyAddress as any);
+            }
+
+            if (createOrgDirectorManagerUserIntroduction !== undefined) { 
+                localVarFormParams.append('CreateOrg.Director.ManagerUser.Introduction', createOrgDirectorManagerUserIntroduction as any);
+            }
+
+            if (createOrgDirectorManagerUserOrderNo !== undefined) { 
+                localVarFormParams.append('CreateOrg.Director.ManagerUser.OrderNo', createOrgDirectorManagerUserOrderNo as any);
+            }
+
+            if (createOrgDirectorManagerUserStatus !== undefined) { 
+                localVarFormParams.append('CreateOrg.Director.ManagerUser.Status', createOrgDirectorManagerUserStatus as any);
+            }
+
+            if (createOrgDirectorManagerUserRemark !== undefined) { 
+                localVarFormParams.append('CreateOrg.Director.ManagerUser.Remark', createOrgDirectorManagerUserRemark as any);
+            }
+
+            if (createOrgDirectorManagerUserAccountType !== undefined) { 
+                localVarFormParams.append('CreateOrg.Director.ManagerUser.AccountType', createOrgDirectorManagerUserAccountType as any);
+            }
+
+            if (createOrgDirectorManagerUserOrgId !== undefined) { 
+                localVarFormParams.append('CreateOrg.Director.ManagerUser.OrgId', createOrgDirectorManagerUserOrgId as any);
+            }
+
+            if (createOrgDirectorManagerUserSysOrgPid !== undefined) { 
+                localVarFormParams.append('CreateOrg.Director.ManagerUser.SysOrg.Pid', createOrgDirectorManagerUserSysOrgPid as any);
+            }
+
+            if (createOrgDirectorManagerUserSysOrgName !== undefined) { 
+                localVarFormParams.append('CreateOrg.Director.ManagerUser.SysOrg.Name', createOrgDirectorManagerUserSysOrgName as any);
+            }
+
+            if (createOrgDirectorManagerUserSysOrgCode !== undefined) { 
+                localVarFormParams.append('CreateOrg.Director.ManagerUser.SysOrg.Code', createOrgDirectorManagerUserSysOrgCode as any);
+            }
+
+            if (createOrgDirectorManagerUserSysOrgLevel !== undefined) { 
+                localVarFormParams.append('CreateOrg.Director.ManagerUser.SysOrg.Level', createOrgDirectorManagerUserSysOrgLevel as any);
+            }
+
+            if (createOrgDirectorManagerUserSysOrgType !== undefined) { 
+                localVarFormParams.append('CreateOrg.Director.ManagerUser.SysOrg.Type', createOrgDirectorManagerUserSysOrgType as any);
+            }
+
+            if (createOrgDirectorManagerUserSysOrgDirectorId !== undefined) { 
+                localVarFormParams.append('CreateOrg.Director.ManagerUser.SysOrg.DirectorId', createOrgDirectorManagerUserSysOrgDirectorId as any);
+            }
+
+            if (createOrgDirectorManagerUserSysOrgDirector !== undefined) { 
+                localVarFormParams.append('CreateOrg.Director.ManagerUser.SysOrg.Director', createOrgDirectorManagerUserSysOrgDirector as any);
+            }
+
+            if (createOrgDirectorManagerUserSysOrgLongitude !== undefined) { 
+                localVarFormParams.append('CreateOrg.Director.ManagerUser.SysOrg.Longitude', createOrgDirectorManagerUserSysOrgLongitude as any);
+            }
+
+            if (createOrgDirectorManagerUserSysOrgLatitude !== undefined) { 
+                localVarFormParams.append('CreateOrg.Director.ManagerUser.SysOrg.Latitude', createOrgDirectorManagerUserSysOrgLatitude as any);
+            }
+
+            if (createOrgDirectorManagerUserSysOrgOrderNo !== undefined) { 
+                localVarFormParams.append('CreateOrg.Director.ManagerUser.SysOrg.OrderNo', createOrgDirectorManagerUserSysOrgOrderNo as any);
+            }
+
+            if (createOrgDirectorManagerUserSysOrgStatus !== undefined) { 
+                localVarFormParams.append('CreateOrg.Director.ManagerUser.SysOrg.Status', createOrgDirectorManagerUserSysOrgStatus as any);
+            }
+
+            if (createOrgDirectorManagerUserSysOrgRemark !== undefined) { 
+                localVarFormParams.append('CreateOrg.Director.ManagerUser.SysOrg.Remark', createOrgDirectorManagerUserSysOrgRemark as any);
+            }
+            if (createOrgDirectorManagerUserSysOrgChildren) {
+                createOrgDirectorManagerUserSysOrgChildren.forEach((element) => {
+                    localVarFormParams.append('CreateOrg.Director.ManagerUser.SysOrg.Children', element as any);
+                })
+            }
+
+            if (createOrgDirectorManagerUserSysOrgDisabled !== undefined) { 
+                localVarFormParams.append('CreateOrg.Director.ManagerUser.SysOrg.Disabled', createOrgDirectorManagerUserSysOrgDisabled as any);
+            }
+
+            if (createOrgDirectorManagerUserSysOrgTenantId !== undefined) { 
+                localVarFormParams.append('CreateOrg.Director.ManagerUser.SysOrg.TenantId', createOrgDirectorManagerUserSysOrgTenantId as any);
+            }
+
+            if (createOrgDirectorManagerUserSysOrgCreateTime !== undefined) { 
+                localVarFormParams.append('CreateOrg.Director.ManagerUser.SysOrg.CreateTime', createOrgDirectorManagerUserSysOrgCreateTime as any);
+            }
+
+            if (createOrgDirectorManagerUserSysOrgUpdateTime !== undefined) { 
+                localVarFormParams.append('CreateOrg.Director.ManagerUser.SysOrg.UpdateTime', createOrgDirectorManagerUserSysOrgUpdateTime as any);
+            }
+
+            if (createOrgDirectorManagerUserSysOrgCreateUserId !== undefined) { 
+                localVarFormParams.append('CreateOrg.Director.ManagerUser.SysOrg.CreateUserId', createOrgDirectorManagerUserSysOrgCreateUserId as any);
+            }
+
+            if (createOrgDirectorManagerUserSysOrgCreateUserName !== undefined) { 
+                localVarFormParams.append('CreateOrg.Director.ManagerUser.SysOrg.CreateUserName', createOrgDirectorManagerUserSysOrgCreateUserName as any);
+            }
+
+            if (createOrgDirectorManagerUserSysOrgUpdateUserId !== undefined) { 
+                localVarFormParams.append('CreateOrg.Director.ManagerUser.SysOrg.UpdateUserId', createOrgDirectorManagerUserSysOrgUpdateUserId as any);
+            }
+
+            if (createOrgDirectorManagerUserSysOrgUpdateUserName !== undefined) { 
+                localVarFormParams.append('CreateOrg.Director.ManagerUser.SysOrg.UpdateUserName', createOrgDirectorManagerUserSysOrgUpdateUserName as any);
+            }
+
+            if (createOrgDirectorManagerUserSysOrgIsDelete !== undefined) { 
+                localVarFormParams.append('CreateOrg.Director.ManagerUser.SysOrg.IsDelete', createOrgDirectorManagerUserSysOrgIsDelete as any);
+            }
+
+            if (createOrgDirectorManagerUserSysOrgId !== undefined) { 
+                localVarFormParams.append('CreateOrg.Director.ManagerUser.SysOrg.Id', createOrgDirectorManagerUserSysOrgId as any);
+            }
+
+            if (createOrgDirectorManagerUserManagerUserId !== undefined) { 
+                localVarFormParams.append('CreateOrg.Director.ManagerUser.ManagerUserId', createOrgDirectorManagerUserManagerUserId as any);
+            }
+
+            if (createOrgDirectorManagerUserManagerUser !== undefined) { 
+                localVarFormParams.append('CreateOrg.Director.ManagerUser.ManagerUser', createOrgDirectorManagerUserManagerUser as any);
+            }
+
+            if (createOrgDirectorManagerUserPosId !== undefined) { 
+                localVarFormParams.append('CreateOrg.Director.ManagerUser.PosId', createOrgDirectorManagerUserPosId as any);
+            }
+
+            if (createOrgDirectorManagerUserSysPosName !== undefined) { 
+                localVarFormParams.append('CreateOrg.Director.ManagerUser.SysPos.Name', createOrgDirectorManagerUserSysPosName as any);
+            }
+
+            if (createOrgDirectorManagerUserSysPosCode !== undefined) { 
+                localVarFormParams.append('CreateOrg.Director.ManagerUser.SysPos.Code', createOrgDirectorManagerUserSysPosCode as any);
+            }
+
+            if (createOrgDirectorManagerUserSysPosOrderNo !== undefined) { 
+                localVarFormParams.append('CreateOrg.Director.ManagerUser.SysPos.OrderNo', createOrgDirectorManagerUserSysPosOrderNo as any);
+            }
+
+            if (createOrgDirectorManagerUserSysPosRemark !== undefined) { 
+                localVarFormParams.append('CreateOrg.Director.ManagerUser.SysPos.Remark', createOrgDirectorManagerUserSysPosRemark as any);
+            }
+
+            if (createOrgDirectorManagerUserSysPosStatus !== undefined) { 
+                localVarFormParams.append('CreateOrg.Director.ManagerUser.SysPos.Status', createOrgDirectorManagerUserSysPosStatus as any);
+            }
+
+            if (createOrgDirectorManagerUserSysPosTenantId !== undefined) { 
+                localVarFormParams.append('CreateOrg.Director.ManagerUser.SysPos.TenantId', createOrgDirectorManagerUserSysPosTenantId as any);
+            }
+
+            if (createOrgDirectorManagerUserSysPosCreateTime !== undefined) { 
+                localVarFormParams.append('CreateOrg.Director.ManagerUser.SysPos.CreateTime', createOrgDirectorManagerUserSysPosCreateTime as any);
+            }
+
+            if (createOrgDirectorManagerUserSysPosUpdateTime !== undefined) { 
+                localVarFormParams.append('CreateOrg.Director.ManagerUser.SysPos.UpdateTime', createOrgDirectorManagerUserSysPosUpdateTime as any);
+            }
+
+            if (createOrgDirectorManagerUserSysPosCreateUserId !== undefined) { 
+                localVarFormParams.append('CreateOrg.Director.ManagerUser.SysPos.CreateUserId', createOrgDirectorManagerUserSysPosCreateUserId as any);
+            }
+
+            if (createOrgDirectorManagerUserSysPosCreateUserName !== undefined) { 
+                localVarFormParams.append('CreateOrg.Director.ManagerUser.SysPos.CreateUserName', createOrgDirectorManagerUserSysPosCreateUserName as any);
+            }
+
+            if (createOrgDirectorManagerUserSysPosUpdateUserId !== undefined) { 
+                localVarFormParams.append('CreateOrg.Director.ManagerUser.SysPos.UpdateUserId', createOrgDirectorManagerUserSysPosUpdateUserId as any);
+            }
+
+            if (createOrgDirectorManagerUserSysPosUpdateUserName !== undefined) { 
+                localVarFormParams.append('CreateOrg.Director.ManagerUser.SysPos.UpdateUserName', createOrgDirectorManagerUserSysPosUpdateUserName as any);
+            }
+
+            if (createOrgDirectorManagerUserSysPosIsDelete !== undefined) { 
+                localVarFormParams.append('CreateOrg.Director.ManagerUser.SysPos.IsDelete', createOrgDirectorManagerUserSysPosIsDelete as any);
+            }
+
+            if (createOrgDirectorManagerUserSysPosId !== undefined) { 
+                localVarFormParams.append('CreateOrg.Director.ManagerUser.SysPos.Id', createOrgDirectorManagerUserSysPosId as any);
+            }
+
+            if (createOrgDirectorManagerUserJobNum !== undefined) { 
+                localVarFormParams.append('CreateOrg.Director.ManagerUser.JobNum', createOrgDirectorManagerUserJobNum as any);
+            }
+
+            if (createOrgDirectorManagerUserPosLevel !== undefined) { 
+                localVarFormParams.append('CreateOrg.Director.ManagerUser.PosLevel', createOrgDirectorManagerUserPosLevel as any);
+            }
+
+            if (createOrgDirectorManagerUserPosTitle !== undefined) { 
+                localVarFormParams.append('CreateOrg.Director.ManagerUser.PosTitle', createOrgDirectorManagerUserPosTitle as any);
+            }
+
+            if (createOrgDirectorManagerUserExpertise !== undefined) { 
+                localVarFormParams.append('CreateOrg.Director.ManagerUser.Expertise', createOrgDirectorManagerUserExpertise as any);
+            }
+
+            if (createOrgDirectorManagerUserOfficeZone !== undefined) { 
+                localVarFormParams.append('CreateOrg.Director.ManagerUser.OfficeZone', createOrgDirectorManagerUserOfficeZone as any);
+            }
+
+            if (createOrgDirectorManagerUserOffice !== undefined) { 
+                localVarFormParams.append('CreateOrg.Director.ManagerUser.Office', createOrgDirectorManagerUserOffice as any);
+            }
+
+            if (createOrgDirectorManagerUserJoinDate !== undefined) { 
+                localVarFormParams.append('CreateOrg.Director.ManagerUser.JoinDate', createOrgDirectorManagerUserJoinDate as any);
+            }
+
+            if (createOrgDirectorManagerUserLastLoginIp !== undefined) { 
+                localVarFormParams.append('CreateOrg.Director.ManagerUser.LastLoginIp', createOrgDirectorManagerUserLastLoginIp as any);
+            }
+
+            if (createOrgDirectorManagerUserLastLoginAddress !== undefined) { 
+                localVarFormParams.append('CreateOrg.Director.ManagerUser.LastLoginAddress', createOrgDirectorManagerUserLastLoginAddress as any);
+            }
+
+            if (createOrgDirectorManagerUserLastLoginTime !== undefined) { 
+                localVarFormParams.append('CreateOrg.Director.ManagerUser.LastLoginTime', createOrgDirectorManagerUserLastLoginTime as any);
+            }
+
+            if (createOrgDirectorManagerUserLastLoginDevice !== undefined) { 
+                localVarFormParams.append('CreateOrg.Director.ManagerUser.LastLoginDevice', createOrgDirectorManagerUserLastLoginDevice as any);
+            }
+
+            if (createOrgDirectorManagerUserSignature !== undefined) { 
+                localVarFormParams.append('CreateOrg.Director.ManagerUser.Signature', createOrgDirectorManagerUserSignature as any);
+            }
+
+            if (createOrgDirectorManagerUserTokenVersion !== undefined) { 
+                localVarFormParams.append('CreateOrg.Director.ManagerUser.TokenVersion', createOrgDirectorManagerUserTokenVersion as any);
+            }
+
+            if (createOrgDirectorManagerUserLastChangePasswordTime !== undefined) { 
+                localVarFormParams.append('CreateOrg.Director.ManagerUser.LastChangePasswordTime', createOrgDirectorManagerUserLastChangePasswordTime as any);
+            }
+
+            if (createOrgDirectorManagerUserTenantId !== undefined) { 
+                localVarFormParams.append('CreateOrg.Director.ManagerUser.TenantId', createOrgDirectorManagerUserTenantId as any);
+            }
+
+            if (createOrgDirectorManagerUserCreateTime !== undefined) { 
+                localVarFormParams.append('CreateOrg.Director.ManagerUser.CreateTime', createOrgDirectorManagerUserCreateTime as any);
+            }
+
+            if (createOrgDirectorManagerUserUpdateTime !== undefined) { 
+                localVarFormParams.append('CreateOrg.Director.ManagerUser.UpdateTime', createOrgDirectorManagerUserUpdateTime as any);
+            }
+
+            if (createOrgDirectorManagerUserCreateUserId !== undefined) { 
+                localVarFormParams.append('CreateOrg.Director.ManagerUser.CreateUserId', createOrgDirectorManagerUserCreateUserId as any);
+            }
+
+            if (createOrgDirectorManagerUserCreateUserName !== undefined) { 
+                localVarFormParams.append('CreateOrg.Director.ManagerUser.CreateUserName', createOrgDirectorManagerUserCreateUserName as any);
+            }
+
+            if (createOrgDirectorManagerUserUpdateUserId !== undefined) { 
+                localVarFormParams.append('CreateOrg.Director.ManagerUser.UpdateUserId', createOrgDirectorManagerUserUpdateUserId as any);
+            }
+
+            if (createOrgDirectorManagerUserUpdateUserName !== undefined) { 
+                localVarFormParams.append('CreateOrg.Director.ManagerUser.UpdateUserName', createOrgDirectorManagerUserUpdateUserName as any);
+            }
+
+            if (createOrgDirectorManagerUserIsDelete !== undefined) { 
+                localVarFormParams.append('CreateOrg.Director.ManagerUser.IsDelete', createOrgDirectorManagerUserIsDelete as any);
+            }
+
+            if (createOrgDirectorManagerUserId !== undefined) { 
+                localVarFormParams.append('CreateOrg.Director.ManagerUser.Id', createOrgDirectorManagerUserId as any);
+            }
+
+            if (createOrgDirectorPosId !== undefined) { 
+                localVarFormParams.append('CreateOrg.Director.PosId', createOrgDirectorPosId as any);
+            }
+
+            if (createOrgDirectorSysPosName !== undefined) { 
+                localVarFormParams.append('CreateOrg.Director.SysPos.Name', createOrgDirectorSysPosName as any);
+            }
+
+            if (createOrgDirectorSysPosCode !== undefined) { 
+                localVarFormParams.append('CreateOrg.Director.SysPos.Code', createOrgDirectorSysPosCode as any);
+            }
+
+            if (createOrgDirectorSysPosOrderNo !== undefined) { 
+                localVarFormParams.append('CreateOrg.Director.SysPos.OrderNo', createOrgDirectorSysPosOrderNo as any);
+            }
+
+            if (createOrgDirectorSysPosRemark !== undefined) { 
+                localVarFormParams.append('CreateOrg.Director.SysPos.Remark', createOrgDirectorSysPosRemark as any);
+            }
+
+            if (createOrgDirectorSysPosStatus !== undefined) { 
+                localVarFormParams.append('CreateOrg.Director.SysPos.Status', createOrgDirectorSysPosStatus as any);
+            }
+
+            if (createOrgDirectorSysPosTenantId !== undefined) { 
+                localVarFormParams.append('CreateOrg.Director.SysPos.TenantId', createOrgDirectorSysPosTenantId as any);
+            }
+
+            if (createOrgDirectorSysPosCreateTime !== undefined) { 
+                localVarFormParams.append('CreateOrg.Director.SysPos.CreateTime', createOrgDirectorSysPosCreateTime as any);
+            }
+
+            if (createOrgDirectorSysPosUpdateTime !== undefined) { 
+                localVarFormParams.append('CreateOrg.Director.SysPos.UpdateTime', createOrgDirectorSysPosUpdateTime as any);
+            }
+
+            if (createOrgDirectorSysPosCreateUserId !== undefined) { 
+                localVarFormParams.append('CreateOrg.Director.SysPos.CreateUserId', createOrgDirectorSysPosCreateUserId as any);
+            }
+
+            if (createOrgDirectorSysPosCreateUserName !== undefined) { 
+                localVarFormParams.append('CreateOrg.Director.SysPos.CreateUserName', createOrgDirectorSysPosCreateUserName as any);
+            }
+
+            if (createOrgDirectorSysPosUpdateUserId !== undefined) { 
+                localVarFormParams.append('CreateOrg.Director.SysPos.UpdateUserId', createOrgDirectorSysPosUpdateUserId as any);
+            }
+
+            if (createOrgDirectorSysPosUpdateUserName !== undefined) { 
+                localVarFormParams.append('CreateOrg.Director.SysPos.UpdateUserName', createOrgDirectorSysPosUpdateUserName as any);
+            }
+
+            if (createOrgDirectorSysPosIsDelete !== undefined) { 
+                localVarFormParams.append('CreateOrg.Director.SysPos.IsDelete', createOrgDirectorSysPosIsDelete as any);
+            }
+
+            if (createOrgDirectorSysPosId !== undefined) { 
+                localVarFormParams.append('CreateOrg.Director.SysPos.Id', createOrgDirectorSysPosId as any);
+            }
+
+            if (createOrgDirectorJobNum !== undefined) { 
+                localVarFormParams.append('CreateOrg.Director.JobNum', createOrgDirectorJobNum as any);
+            }
+
+            if (createOrgDirectorPosLevel !== undefined) { 
+                localVarFormParams.append('CreateOrg.Director.PosLevel', createOrgDirectorPosLevel as any);
+            }
+
+            if (createOrgDirectorPosTitle !== undefined) { 
+                localVarFormParams.append('CreateOrg.Director.PosTitle', createOrgDirectorPosTitle as any);
+            }
+
+            if (createOrgDirectorExpertise !== undefined) { 
+                localVarFormParams.append('CreateOrg.Director.Expertise', createOrgDirectorExpertise as any);
+            }
+
+            if (createOrgDirectorOfficeZone !== undefined) { 
+                localVarFormParams.append('CreateOrg.Director.OfficeZone', createOrgDirectorOfficeZone as any);
+            }
+
+            if (createOrgDirectorOffice !== undefined) { 
+                localVarFormParams.append('CreateOrg.Director.Office', createOrgDirectorOffice as any);
+            }
+
+            if (createOrgDirectorJoinDate !== undefined) { 
+                localVarFormParams.append('CreateOrg.Director.JoinDate', createOrgDirectorJoinDate as any);
+            }
+
+            if (createOrgDirectorLastLoginIp !== undefined) { 
+                localVarFormParams.append('CreateOrg.Director.LastLoginIp', createOrgDirectorLastLoginIp as any);
+            }
+
+            if (createOrgDirectorLastLoginAddress !== undefined) { 
+                localVarFormParams.append('CreateOrg.Director.LastLoginAddress', createOrgDirectorLastLoginAddress as any);
+            }
+
+            if (createOrgDirectorLastLoginTime !== undefined) { 
+                localVarFormParams.append('CreateOrg.Director.LastLoginTime', createOrgDirectorLastLoginTime as any);
+            }
+
+            if (createOrgDirectorLastLoginDevice !== undefined) { 
+                localVarFormParams.append('CreateOrg.Director.LastLoginDevice', createOrgDirectorLastLoginDevice as any);
+            }
+
+            if (createOrgDirectorSignature !== undefined) { 
+                localVarFormParams.append('CreateOrg.Director.Signature', createOrgDirectorSignature as any);
+            }
+
+            if (createOrgDirectorTokenVersion !== undefined) { 
+                localVarFormParams.append('CreateOrg.Director.TokenVersion', createOrgDirectorTokenVersion as any);
+            }
+
+            if (createOrgDirectorLastChangePasswordTime !== undefined) { 
+                localVarFormParams.append('CreateOrg.Director.LastChangePasswordTime', createOrgDirectorLastChangePasswordTime as any);
+            }
+
+            if (createOrgDirectorTenantId !== undefined) { 
+                localVarFormParams.append('CreateOrg.Director.TenantId', createOrgDirectorTenantId as any);
+            }
+
+            if (createOrgDirectorCreateTime !== undefined) { 
+                localVarFormParams.append('CreateOrg.Director.CreateTime', createOrgDirectorCreateTime as any);
+            }
+
+            if (createOrgDirectorUpdateTime !== undefined) { 
+                localVarFormParams.append('CreateOrg.Director.UpdateTime', createOrgDirectorUpdateTime as any);
+            }
+
+            if (createOrgDirectorCreateUserId !== undefined) { 
+                localVarFormParams.append('CreateOrg.Director.CreateUserId', createOrgDirectorCreateUserId as any);
+            }
+
+            if (createOrgDirectorCreateUserName !== undefined) { 
+                localVarFormParams.append('CreateOrg.Director.CreateUserName', createOrgDirectorCreateUserName as any);
+            }
+
+            if (createOrgDirectorUpdateUserId !== undefined) { 
+                localVarFormParams.append('CreateOrg.Director.UpdateUserId', createOrgDirectorUpdateUserId as any);
+            }
+
+            if (createOrgDirectorUpdateUserName !== undefined) { 
+                localVarFormParams.append('CreateOrg.Director.UpdateUserName', createOrgDirectorUpdateUserName as any);
+            }
+
+            if (createOrgDirectorIsDelete !== undefined) { 
+                localVarFormParams.append('CreateOrg.Director.IsDelete', createOrgDirectorIsDelete as any);
+            }
+
+            if (createOrgDirectorId !== undefined) { 
+                localVarFormParams.append('CreateOrg.Director.Id', createOrgDirectorId as any);
+            }
+
+            if (createOrgLongitude !== undefined) { 
+                localVarFormParams.append('CreateOrg.Longitude', createOrgLongitude as any);
+            }
+
+            if (createOrgLatitude !== undefined) { 
+                localVarFormParams.append('CreateOrg.Latitude', createOrgLatitude as any);
+            }
+
+            if (createOrgOrderNo !== undefined) { 
+                localVarFormParams.append('CreateOrg.OrderNo', createOrgOrderNo as any);
+            }
+
+            if (createOrgStatus !== undefined) { 
+                localVarFormParams.append('CreateOrg.Status', createOrgStatus as any);
+            }
+
+            if (createOrgRemark !== undefined) { 
+                localVarFormParams.append('CreateOrg.Remark', createOrgRemark as any);
+            }
+            if (createOrgChildren) {
+                createOrgChildren.forEach((element) => {
+                    localVarFormParams.append('CreateOrg.Children', element as any);
+                })
+            }
+
+            if (createOrgDisabled !== undefined) { 
+                localVarFormParams.append('CreateOrg.Disabled', createOrgDisabled as any);
+            }
+
+            if (createOrgTenantId !== undefined) { 
+                localVarFormParams.append('CreateOrg.TenantId', createOrgTenantId as any);
+            }
+
+            if (createOrgCreateTime !== undefined) { 
+                localVarFormParams.append('CreateOrg.CreateTime', createOrgCreateTime as any);
+            }
+
+            if (createOrgUpdateTime !== undefined) { 
+                localVarFormParams.append('CreateOrg.UpdateTime', createOrgUpdateTime as any);
+            }
+
+            if (createOrgCreateUserId !== undefined) { 
+                localVarFormParams.append('CreateOrg.CreateUserId', createOrgCreateUserId as any);
+            }
+
+            if (createOrgCreateUserName !== undefined) { 
+                localVarFormParams.append('CreateOrg.CreateUserName', createOrgCreateUserName as any);
+            }
+
+            if (createOrgUpdateUserId !== undefined) { 
+                localVarFormParams.append('CreateOrg.UpdateUserId', createOrgUpdateUserId as any);
+            }
+
+            if (createOrgUpdateUserName !== undefined) { 
+                localVarFormParams.append('CreateOrg.UpdateUserName', createOrgUpdateUserName as any);
+            }
+
+            if (createOrgIsDelete !== undefined) { 
+                localVarFormParams.append('CreateOrg.IsDelete', createOrgIsDelete as any);
+            }
+
+            if (createOrgId !== undefined) { 
+                localVarFormParams.append('CreateOrg.Id', createOrgId as any);
+            }
+
+            if (createOrgName !== undefined) { 
+                localVarFormParams.append('CreateOrgName', createOrgName as any);
+            }
+
+            if (createTime !== undefined) { 
+                localVarFormParams.append('CreateTime', createTime as any);
+            }
+
+            if (updateTime !== undefined) { 
+                localVarFormParams.append('UpdateTime', updateTime as any);
+            }
+
+            if (createUserId !== undefined) { 
+                localVarFormParams.append('CreateUserId', createUserId as any);
+            }
+
+            if (createUserName !== undefined) { 
+                localVarFormParams.append('CreateUserName', createUserName as any);
+            }
+
+            if (updateUserId !== undefined) { 
+                localVarFormParams.append('UpdateUserId', updateUserId as any);
+            }
+
+            if (updateUserName !== undefined) { 
+                localVarFormParams.append('UpdateUserName', updateUserName as any);
+            }
+
+            if (isDelete !== undefined) { 
+                localVarFormParams.append('IsDelete', isDelete as any);
+            }
+
+            if (id !== undefined) { 
+                localVarFormParams.append('Id', id as any);
             }
 
             localVarHeaderParameter['Content-Type'] = 'multipart/form-data';
@@ -799,11 +3085,11 @@ export const SysFileApiFp = function(configuration?: Configuration) {
         /**
          * 
          * @summary 根据文件Id或Url下载 🔖
-         * @param {FileInput} [body] 
+         * @param {SysFile} [body] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async apiSysFileDownloadFilePost(body?: FileInput, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => Promise<AxiosResponse<AdminResultIActionResult>>> {
+        async apiSysFileDownloadFilePost(body?: SysFile, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => Promise<AxiosResponse<AdminResultIActionResult>>> {
             const localVarAxiosArgs = await SysFileApiAxiosParamCreator(configuration).apiSysFileDownloadFilePost(body, options);
             return (axios: AxiosInstance = globalAxios, basePath: string = BASE_PATH) => {
                 const axiosRequestArgs :AxiosRequestConfig = {...localVarAxiosArgs.options, url: basePath + localVarAxiosArgs.url};
@@ -813,19 +3099,237 @@ export const SysFileApiFp = function(configuration?: Configuration) {
         /**
          * 
          * @summary 获取文件 🔖
-         * @param {number} id 主键Id
-         * @param {string} [fileName] 文件名称
-         * @param {string} [fileType] 文件类型
-         * @param {boolean} [isPublic] 是否公开  若为true则所有人都可以查看，默认只有自己或有权限的可以查看
-         * @param {string} [url] 文件Url
-         * @param {number} [belongId] 所属实体ID
+         * @param {string} createOrgName 名称
+         * @param {string} createOrgDirectorAccount 账号
+         * @param {string} createOrgDirectorSysOrgName 名称
+         * @param {string} createOrgDirectorManagerUserAccount 账号
+         * @param {string} createOrgDirectorManagerUserSysOrgName 名称
+         * @param {string} createOrgDirectorManagerUserSysPosName 名称
+         * @param {string} createOrgDirectorSysPosName 名称
+         * @param {number} [tenantId] 租户Id
+         * @param {number} [createOrgId] 创建者部门Id
+         * @param {number} [createOrgPid] 父Id
+         * @param {string} [createOrgCode] 编码
+         * @param {number} [createOrgLevel] 级别
+         * @param {string} [createOrgType] 机构类型-数据字典
+         * @param {number} [createOrgDirectorId] 负责人Id
+         * @param {string} [createOrgDirectorPassword] 密码
+         * @param {string} [createOrgDirectorRealName] 真实姓名
+         * @param {string} [createOrgDirectorNickName] 昵称
+         * @param {string} [createOrgDirectorAvatar] 头像
+         * @param {GenderEnum} [createOrgDirectorSex] 性别-男_1、女_2
+         * @param {number} [createOrgDirectorAge] 年龄
+         * @param {Date} [createOrgDirectorBirthday] 出生日期
+         * @param {string} [createOrgDirectorNation] 民族
+         * @param {string} [createOrgDirectorPhone] 手机号码
+         * @param {CardTypeEnum} [createOrgDirectorCardType] 证件类型
+         * @param {string} [createOrgDirectorIdCardNum] 身份证号
+         * @param {string} [createOrgDirectorEmail] 邮箱
+         * @param {string} [createOrgDirectorAddress] 地址
+         * @param {CultureLevelEnum} [createOrgDirectorCultureLevel] 文化程度
+         * @param {string} [createOrgDirectorPoliticalOutlook] 政治面貌
+         * @param {string} [createOrgDirectorCollege] 毕业院校
+         * @param {string} [createOrgDirectorOfficePhone] 办公电话
+         * @param {string} [createOrgDirectorEmergencyContact] 紧急联系人
+         * @param {string} [createOrgDirectorEmergencyPhone] 紧急联系人电话
+         * @param {string} [createOrgDirectorEmergencyAddress] 紧急联系人地址
+         * @param {string} [createOrgDirectorIntroduction] 个人简介
+         * @param {number} [createOrgDirectorOrderNo] 排序
+         * @param {StatusEnum} [createOrgDirectorStatus] 状态
+         * @param {string} [createOrgDirectorRemark] 备注
+         * @param {AccountTypeEnum} [createOrgDirectorAccountType] 账号类型
+         * @param {number} [createOrgDirectorOrgId] 直属机构Id
+         * @param {number} [createOrgDirectorSysOrgPid] 父Id
+         * @param {string} [createOrgDirectorSysOrgCode] 编码
+         * @param {number} [createOrgDirectorSysOrgLevel] 级别
+         * @param {string} [createOrgDirectorSysOrgType] 机构类型-数据字典
+         * @param {number} [createOrgDirectorSysOrgDirectorId] 负责人Id
+         * @param {SysUser} [createOrgDirectorSysOrgDirector] 负责人
+         * @param {number} [createOrgDirectorSysOrgLongitude] 经度
+         * @param {number} [createOrgDirectorSysOrgLatitude] 维度
+         * @param {number} [createOrgDirectorSysOrgOrderNo] 排序
+         * @param {StatusEnum} [createOrgDirectorSysOrgStatus] 状态
+         * @param {string} [createOrgDirectorSysOrgRemark] 备注
+         * @param {Array<SysOrg>} [createOrgDirectorSysOrgChildren] 机构子项
+         * @param {boolean} [createOrgDirectorSysOrgDisabled] 是否禁止选中
+         * @param {number} [createOrgDirectorSysOrgTenantId] 租户Id
+         * @param {Date} [createOrgDirectorSysOrgCreateTime] 创建时间
+         * @param {Date} [createOrgDirectorSysOrgUpdateTime] 更新时间
+         * @param {number} [createOrgDirectorSysOrgCreateUserId] 创建者Id
+         * @param {string} [createOrgDirectorSysOrgCreateUserName] 创建者姓名
+         * @param {number} [createOrgDirectorSysOrgUpdateUserId] 修改者Id
+         * @param {string} [createOrgDirectorSysOrgUpdateUserName] 修改者姓名
+         * @param {boolean} [createOrgDirectorSysOrgIsDelete] 软删除
+         * @param {number} [createOrgDirectorSysOrgId] 雪花Id
+         * @param {number} [createOrgDirectorManagerUserId] 直属主管Id
+         * @param {string} [createOrgDirectorManagerUserPassword] 密码
+         * @param {string} [createOrgDirectorManagerUserRealName] 真实姓名
+         * @param {string} [createOrgDirectorManagerUserNickName] 昵称
+         * @param {string} [createOrgDirectorManagerUserAvatar] 头像
+         * @param {GenderEnum} [createOrgDirectorManagerUserSex] 性别-男_1、女_2
+         * @param {number} [createOrgDirectorManagerUserAge] 年龄
+         * @param {Date} [createOrgDirectorManagerUserBirthday] 出生日期
+         * @param {string} [createOrgDirectorManagerUserNation] 民族
+         * @param {string} [createOrgDirectorManagerUserPhone] 手机号码
+         * @param {CardTypeEnum} [createOrgDirectorManagerUserCardType] 证件类型
+         * @param {string} [createOrgDirectorManagerUserIdCardNum] 身份证号
+         * @param {string} [createOrgDirectorManagerUserEmail] 邮箱
+         * @param {string} [createOrgDirectorManagerUserAddress] 地址
+         * @param {CultureLevelEnum} [createOrgDirectorManagerUserCultureLevel] 文化程度
+         * @param {string} [createOrgDirectorManagerUserPoliticalOutlook] 政治面貌
+         * @param {string} [createOrgDirectorManagerUserCollege] 毕业院校
+         * @param {string} [createOrgDirectorManagerUserOfficePhone] 办公电话
+         * @param {string} [createOrgDirectorManagerUserEmergencyContact] 紧急联系人
+         * @param {string} [createOrgDirectorManagerUserEmergencyPhone] 紧急联系人电话
+         * @param {string} [createOrgDirectorManagerUserEmergencyAddress] 紧急联系人地址
+         * @param {string} [createOrgDirectorManagerUserIntroduction] 个人简介
+         * @param {number} [createOrgDirectorManagerUserOrderNo] 排序
+         * @param {StatusEnum} [createOrgDirectorManagerUserStatus] 状态
+         * @param {string} [createOrgDirectorManagerUserRemark] 备注
+         * @param {AccountTypeEnum} [createOrgDirectorManagerUserAccountType] 账号类型
+         * @param {number} [createOrgDirectorManagerUserOrgId] 直属机构Id
+         * @param {number} [createOrgDirectorManagerUserSysOrgPid] 父Id
+         * @param {string} [createOrgDirectorManagerUserSysOrgCode] 编码
+         * @param {number} [createOrgDirectorManagerUserSysOrgLevel] 级别
+         * @param {string} [createOrgDirectorManagerUserSysOrgType] 机构类型-数据字典
+         * @param {number} [createOrgDirectorManagerUserSysOrgDirectorId] 负责人Id
+         * @param {SysUser} [createOrgDirectorManagerUserSysOrgDirector] 负责人
+         * @param {number} [createOrgDirectorManagerUserSysOrgLongitude] 经度
+         * @param {number} [createOrgDirectorManagerUserSysOrgLatitude] 维度
+         * @param {number} [createOrgDirectorManagerUserSysOrgOrderNo] 排序
+         * @param {StatusEnum} [createOrgDirectorManagerUserSysOrgStatus] 状态
+         * @param {string} [createOrgDirectorManagerUserSysOrgRemark] 备注
+         * @param {Array<SysOrg>} [createOrgDirectorManagerUserSysOrgChildren] 机构子项
+         * @param {boolean} [createOrgDirectorManagerUserSysOrgDisabled] 是否禁止选中
+         * @param {number} [createOrgDirectorManagerUserSysOrgTenantId] 租户Id
+         * @param {Date} [createOrgDirectorManagerUserSysOrgCreateTime] 创建时间
+         * @param {Date} [createOrgDirectorManagerUserSysOrgUpdateTime] 更新时间
+         * @param {number} [createOrgDirectorManagerUserSysOrgCreateUserId] 创建者Id
+         * @param {string} [createOrgDirectorManagerUserSysOrgCreateUserName] 创建者姓名
+         * @param {number} [createOrgDirectorManagerUserSysOrgUpdateUserId] 修改者Id
+         * @param {string} [createOrgDirectorManagerUserSysOrgUpdateUserName] 修改者姓名
+         * @param {boolean} [createOrgDirectorManagerUserSysOrgIsDelete] 软删除
+         * @param {number} [createOrgDirectorManagerUserSysOrgId] 雪花Id
+         * @param {number} [createOrgDirectorManagerUserManagerUserId] 直属主管Id
+         * @param {SysUser} [createOrgDirectorManagerUserManagerUser] 直属主管
+         * @param {number} [createOrgDirectorManagerUserPosId] 职位Id
+         * @param {string} [createOrgDirectorManagerUserSysPosCode] 编码
+         * @param {number} [createOrgDirectorManagerUserSysPosOrderNo] 排序
+         * @param {string} [createOrgDirectorManagerUserSysPosRemark] 备注
+         * @param {StatusEnum} [createOrgDirectorManagerUserSysPosStatus] 状态
+         * @param {number} [createOrgDirectorManagerUserSysPosTenantId] 租户Id
+         * @param {Date} [createOrgDirectorManagerUserSysPosCreateTime] 创建时间
+         * @param {Date} [createOrgDirectorManagerUserSysPosUpdateTime] 更新时间
+         * @param {number} [createOrgDirectorManagerUserSysPosCreateUserId] 创建者Id
+         * @param {string} [createOrgDirectorManagerUserSysPosCreateUserName] 创建者姓名
+         * @param {number} [createOrgDirectorManagerUserSysPosUpdateUserId] 修改者Id
+         * @param {string} [createOrgDirectorManagerUserSysPosUpdateUserName] 修改者姓名
+         * @param {boolean} [createOrgDirectorManagerUserSysPosIsDelete] 软删除
+         * @param {number} [createOrgDirectorManagerUserSysPosId] 雪花Id
+         * @param {string} [createOrgDirectorManagerUserJobNum] 工号
+         * @param {string} [createOrgDirectorManagerUserPosLevel] 职级
+         * @param {string} [createOrgDirectorManagerUserPosTitle] 职称
+         * @param {string} [createOrgDirectorManagerUserExpertise] 擅长领域
+         * @param {string} [createOrgDirectorManagerUserOfficeZone] 办公区域
+         * @param {string} [createOrgDirectorManagerUserOffice] 办公室
+         * @param {Date} [createOrgDirectorManagerUserJoinDate] 入职日期
+         * @param {string} [createOrgDirectorManagerUserLastLoginIp] 最新登录Ip
+         * @param {string} [createOrgDirectorManagerUserLastLoginAddress] 最新登录地点
+         * @param {Date} [createOrgDirectorManagerUserLastLoginTime] 最新登录时间
+         * @param {string} [createOrgDirectorManagerUserLastLoginDevice] 最新登录设备
+         * @param {string} [createOrgDirectorManagerUserSignature] 电子签名
+         * @param {number} [createOrgDirectorManagerUserTokenVersion] Token版本号
+         * @param {Date} [createOrgDirectorManagerUserLastChangePasswordTime] 最新密码修改时间
+         * @param {number} [createOrgDirectorManagerUserTenantId] 租户Id
+         * @param {Date} [createOrgDirectorManagerUserCreateTime] 创建时间
+         * @param {Date} [createOrgDirectorManagerUserUpdateTime] 更新时间
+         * @param {number} [createOrgDirectorManagerUserCreateUserId] 创建者Id
+         * @param {string} [createOrgDirectorManagerUserCreateUserName] 创建者姓名
+         * @param {number} [createOrgDirectorManagerUserUpdateUserId] 修改者Id
+         * @param {string} [createOrgDirectorManagerUserUpdateUserName] 修改者姓名
+         * @param {boolean} [createOrgDirectorManagerUserIsDelete] 软删除
+         * @param {number} [createOrgDirectorManagerUserId] 雪花Id
+         * @param {number} [createOrgDirectorPosId] 职位Id
+         * @param {string} [createOrgDirectorSysPosCode] 编码
+         * @param {number} [createOrgDirectorSysPosOrderNo] 排序
+         * @param {string} [createOrgDirectorSysPosRemark] 备注
+         * @param {StatusEnum} [createOrgDirectorSysPosStatus] 状态
+         * @param {number} [createOrgDirectorSysPosTenantId] 租户Id
+         * @param {Date} [createOrgDirectorSysPosCreateTime] 创建时间
+         * @param {Date} [createOrgDirectorSysPosUpdateTime] 更新时间
+         * @param {number} [createOrgDirectorSysPosCreateUserId] 创建者Id
+         * @param {string} [createOrgDirectorSysPosCreateUserName] 创建者姓名
+         * @param {number} [createOrgDirectorSysPosUpdateUserId] 修改者Id
+         * @param {string} [createOrgDirectorSysPosUpdateUserName] 修改者姓名
+         * @param {boolean} [createOrgDirectorSysPosIsDelete] 软删除
+         * @param {number} [createOrgDirectorSysPosId] 雪花Id
+         * @param {string} [createOrgDirectorJobNum] 工号
+         * @param {string} [createOrgDirectorPosLevel] 职级
+         * @param {string} [createOrgDirectorPosTitle] 职称
+         * @param {string} [createOrgDirectorExpertise] 擅长领域
+         * @param {string} [createOrgDirectorOfficeZone] 办公区域
+         * @param {string} [createOrgDirectorOffice] 办公室
+         * @param {Date} [createOrgDirectorJoinDate] 入职日期
+         * @param {string} [createOrgDirectorLastLoginIp] 最新登录Ip
+         * @param {string} [createOrgDirectorLastLoginAddress] 最新登录地点
+         * @param {Date} [createOrgDirectorLastLoginTime] 最新登录时间
+         * @param {string} [createOrgDirectorLastLoginDevice] 最新登录设备
+         * @param {string} [createOrgDirectorSignature] 电子签名
+         * @param {number} [createOrgDirectorTokenVersion] Token版本号
+         * @param {Date} [createOrgDirectorLastChangePasswordTime] 最新密码修改时间
+         * @param {number} [createOrgDirectorTenantId] 租户Id
+         * @param {Date} [createOrgDirectorCreateTime] 创建时间
+         * @param {Date} [createOrgDirectorUpdateTime] 更新时间
+         * @param {number} [createOrgDirectorCreateUserId] 创建者Id
+         * @param {string} [createOrgDirectorCreateUserName] 创建者姓名
+         * @param {number} [createOrgDirectorUpdateUserId] 修改者Id
+         * @param {string} [createOrgDirectorUpdateUserName] 修改者姓名
+         * @param {boolean} [createOrgDirectorIsDelete] 软删除
+         * @param {number} [createOrgDirectorId] 雪花Id
+         * @param {number} [createOrgLongitude] 经度
+         * @param {number} [createOrgLatitude] 维度
+         * @param {number} [createOrgOrderNo] 排序
+         * @param {StatusEnum} [createOrgStatus] 状态
+         * @param {string} [createOrgRemark] 备注
+         * @param {Array<SysOrg>} [createOrgChildren] 机构子项
+         * @param {boolean} [createOrgDisabled] 是否禁止选中
+         * @param {number} [createOrgTenantId] 租户Id
+         * @param {Date} [createOrgCreateTime] 创建时间
+         * @param {Date} [createOrgUpdateTime] 更新时间
+         * @param {number} [createOrgCreateUserId] 创建者Id
+         * @param {string} [createOrgCreateUserName] 创建者姓名
+         * @param {number} [createOrgUpdateUserId] 修改者Id
+         * @param {string} [createOrgUpdateUserName] 修改者姓名
+         * @param {boolean} [createOrgIsDelete] 软删除
+         * @param {number} [createOrgId] 雪花Id
+         * @param {string} [createOrgName] 创建者部门名称
+         * @param {Date} [createTime] 创建时间
+         * @param {Date} [updateTime] 更新时间
+         * @param {number} [createUserId] 创建者Id
+         * @param {string} [createUserName] 创建者姓名
+         * @param {number} [updateUserId] 修改者Id
+         * @param {string} [updateUserName] 修改者姓名
+         * @param {boolean} [isDelete] 软删除
+         * @param {number} [id] 雪花Id
+         * @param {string} [provider] 提供者
+         * @param {string} [bucketName] 仓储名称
+         * @param {string} [fileName] 文件名称（源文件名）
+         * @param {string} [suffix] 文件后缀
+         * @param {string} [filePath] 存储路径
+         * @param {number} [sizeKb] 文件大小KB
+         * @param {string} [sizeInfo] 文件大小信息-计算后的
+         * @param {string} [url] 外链地址-OSS上传后生成外链地址方便前端预览
+         * @param {string} [fileMd5] 文件MD5
+         * @param {string} [relationName] 关联对象名称（如子对象）
          * @param {number} [relationId] 关联对象Id
-         * @param {string} [relationName] 关联对象名称
+         * @param {number} [belongId] 所属Id（如主对象）
+         * @param {string} [fileType] 文件类别
+         * @param {boolean} [isPublic] 是否公开  若为true则所有人都可以查看，默认只有自己或有权限的可以查看
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async apiSysFileFileGet(id: number, fileName?: string, fileType?: string, isPublic?: boolean, url?: string, belongId?: number, relationId?: number, relationName?: string, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => Promise<AxiosResponse<AdminResultSysFile>>> {
-            const localVarAxiosArgs = await SysFileApiAxiosParamCreator(configuration).apiSysFileFileGet(id, fileName, fileType, isPublic, url, belongId, relationId, relationName, options);
+        async apiSysFileFileGet(createOrgName: string, createOrgDirectorAccount: string, createOrgDirectorSysOrgName: string, createOrgDirectorManagerUserAccount: string, createOrgDirectorManagerUserSysOrgName: string, createOrgDirectorManagerUserSysPosName: string, createOrgDirectorSysPosName: string, tenantId?: number, createOrgId?: number, createOrgPid?: number, createOrgCode?: string, createOrgLevel?: number, createOrgType?: string, createOrgDirectorId?: number, createOrgDirectorPassword?: string, createOrgDirectorRealName?: string, createOrgDirectorNickName?: string, createOrgDirectorAvatar?: string, createOrgDirectorSex?: GenderEnum, createOrgDirectorAge?: number, createOrgDirectorBirthday?: Date, createOrgDirectorNation?: string, createOrgDirectorPhone?: string, createOrgDirectorCardType?: CardTypeEnum, createOrgDirectorIdCardNum?: string, createOrgDirectorEmail?: string, createOrgDirectorAddress?: string, createOrgDirectorCultureLevel?: CultureLevelEnum, createOrgDirectorPoliticalOutlook?: string, createOrgDirectorCollege?: string, createOrgDirectorOfficePhone?: string, createOrgDirectorEmergencyContact?: string, createOrgDirectorEmergencyPhone?: string, createOrgDirectorEmergencyAddress?: string, createOrgDirectorIntroduction?: string, createOrgDirectorOrderNo?: number, createOrgDirectorStatus?: StatusEnum, createOrgDirectorRemark?: string, createOrgDirectorAccountType?: AccountTypeEnum, createOrgDirectorOrgId?: number, createOrgDirectorSysOrgPid?: number, createOrgDirectorSysOrgCode?: string, createOrgDirectorSysOrgLevel?: number, createOrgDirectorSysOrgType?: string, createOrgDirectorSysOrgDirectorId?: number, createOrgDirectorSysOrgDirector?: SysUser, createOrgDirectorSysOrgLongitude?: number, createOrgDirectorSysOrgLatitude?: number, createOrgDirectorSysOrgOrderNo?: number, createOrgDirectorSysOrgStatus?: StatusEnum, createOrgDirectorSysOrgRemark?: string, createOrgDirectorSysOrgChildren?: Array<SysOrg>, createOrgDirectorSysOrgDisabled?: boolean, createOrgDirectorSysOrgTenantId?: number, createOrgDirectorSysOrgCreateTime?: Date, createOrgDirectorSysOrgUpdateTime?: Date, createOrgDirectorSysOrgCreateUserId?: number, createOrgDirectorSysOrgCreateUserName?: string, createOrgDirectorSysOrgUpdateUserId?: number, createOrgDirectorSysOrgUpdateUserName?: string, createOrgDirectorSysOrgIsDelete?: boolean, createOrgDirectorSysOrgId?: number, createOrgDirectorManagerUserId?: number, createOrgDirectorManagerUserPassword?: string, createOrgDirectorManagerUserRealName?: string, createOrgDirectorManagerUserNickName?: string, createOrgDirectorManagerUserAvatar?: string, createOrgDirectorManagerUserSex?: GenderEnum, createOrgDirectorManagerUserAge?: number, createOrgDirectorManagerUserBirthday?: Date, createOrgDirectorManagerUserNation?: string, createOrgDirectorManagerUserPhone?: string, createOrgDirectorManagerUserCardType?: CardTypeEnum, createOrgDirectorManagerUserIdCardNum?: string, createOrgDirectorManagerUserEmail?: string, createOrgDirectorManagerUserAddress?: string, createOrgDirectorManagerUserCultureLevel?: CultureLevelEnum, createOrgDirectorManagerUserPoliticalOutlook?: string, createOrgDirectorManagerUserCollege?: string, createOrgDirectorManagerUserOfficePhone?: string, createOrgDirectorManagerUserEmergencyContact?: string, createOrgDirectorManagerUserEmergencyPhone?: string, createOrgDirectorManagerUserEmergencyAddress?: string, createOrgDirectorManagerUserIntroduction?: string, createOrgDirectorManagerUserOrderNo?: number, createOrgDirectorManagerUserStatus?: StatusEnum, createOrgDirectorManagerUserRemark?: string, createOrgDirectorManagerUserAccountType?: AccountTypeEnum, createOrgDirectorManagerUserOrgId?: number, createOrgDirectorManagerUserSysOrgPid?: number, createOrgDirectorManagerUserSysOrgCode?: string, createOrgDirectorManagerUserSysOrgLevel?: number, createOrgDirectorManagerUserSysOrgType?: string, createOrgDirectorManagerUserSysOrgDirectorId?: number, createOrgDirectorManagerUserSysOrgDirector?: SysUser, createOrgDirectorManagerUserSysOrgLongitude?: number, createOrgDirectorManagerUserSysOrgLatitude?: number, createOrgDirectorManagerUserSysOrgOrderNo?: number, createOrgDirectorManagerUserSysOrgStatus?: StatusEnum, createOrgDirectorManagerUserSysOrgRemark?: string, createOrgDirectorManagerUserSysOrgChildren?: Array<SysOrg>, createOrgDirectorManagerUserSysOrgDisabled?: boolean, createOrgDirectorManagerUserSysOrgTenantId?: number, createOrgDirectorManagerUserSysOrgCreateTime?: Date, createOrgDirectorManagerUserSysOrgUpdateTime?: Date, createOrgDirectorManagerUserSysOrgCreateUserId?: number, createOrgDirectorManagerUserSysOrgCreateUserName?: string, createOrgDirectorManagerUserSysOrgUpdateUserId?: number, createOrgDirectorManagerUserSysOrgUpdateUserName?: string, createOrgDirectorManagerUserSysOrgIsDelete?: boolean, createOrgDirectorManagerUserSysOrgId?: number, createOrgDirectorManagerUserManagerUserId?: number, createOrgDirectorManagerUserManagerUser?: SysUser, createOrgDirectorManagerUserPosId?: number, createOrgDirectorManagerUserSysPosCode?: string, createOrgDirectorManagerUserSysPosOrderNo?: number, createOrgDirectorManagerUserSysPosRemark?: string, createOrgDirectorManagerUserSysPosStatus?: StatusEnum, createOrgDirectorManagerUserSysPosTenantId?: number, createOrgDirectorManagerUserSysPosCreateTime?: Date, createOrgDirectorManagerUserSysPosUpdateTime?: Date, createOrgDirectorManagerUserSysPosCreateUserId?: number, createOrgDirectorManagerUserSysPosCreateUserName?: string, createOrgDirectorManagerUserSysPosUpdateUserId?: number, createOrgDirectorManagerUserSysPosUpdateUserName?: string, createOrgDirectorManagerUserSysPosIsDelete?: boolean, createOrgDirectorManagerUserSysPosId?: number, createOrgDirectorManagerUserJobNum?: string, createOrgDirectorManagerUserPosLevel?: string, createOrgDirectorManagerUserPosTitle?: string, createOrgDirectorManagerUserExpertise?: string, createOrgDirectorManagerUserOfficeZone?: string, createOrgDirectorManagerUserOffice?: string, createOrgDirectorManagerUserJoinDate?: Date, createOrgDirectorManagerUserLastLoginIp?: string, createOrgDirectorManagerUserLastLoginAddress?: string, createOrgDirectorManagerUserLastLoginTime?: Date, createOrgDirectorManagerUserLastLoginDevice?: string, createOrgDirectorManagerUserSignature?: string, createOrgDirectorManagerUserTokenVersion?: number, createOrgDirectorManagerUserLastChangePasswordTime?: Date, createOrgDirectorManagerUserTenantId?: number, createOrgDirectorManagerUserCreateTime?: Date, createOrgDirectorManagerUserUpdateTime?: Date, createOrgDirectorManagerUserCreateUserId?: number, createOrgDirectorManagerUserCreateUserName?: string, createOrgDirectorManagerUserUpdateUserId?: number, createOrgDirectorManagerUserUpdateUserName?: string, createOrgDirectorManagerUserIsDelete?: boolean, createOrgDirectorManagerUserId?: number, createOrgDirectorPosId?: number, createOrgDirectorSysPosCode?: string, createOrgDirectorSysPosOrderNo?: number, createOrgDirectorSysPosRemark?: string, createOrgDirectorSysPosStatus?: StatusEnum, createOrgDirectorSysPosTenantId?: number, createOrgDirectorSysPosCreateTime?: Date, createOrgDirectorSysPosUpdateTime?: Date, createOrgDirectorSysPosCreateUserId?: number, createOrgDirectorSysPosCreateUserName?: string, createOrgDirectorSysPosUpdateUserId?: number, createOrgDirectorSysPosUpdateUserName?: string, createOrgDirectorSysPosIsDelete?: boolean, createOrgDirectorSysPosId?: number, createOrgDirectorJobNum?: string, createOrgDirectorPosLevel?: string, createOrgDirectorPosTitle?: string, createOrgDirectorExpertise?: string, createOrgDirectorOfficeZone?: string, createOrgDirectorOffice?: string, createOrgDirectorJoinDate?: Date, createOrgDirectorLastLoginIp?: string, createOrgDirectorLastLoginAddress?: string, createOrgDirectorLastLoginTime?: Date, createOrgDirectorLastLoginDevice?: string, createOrgDirectorSignature?: string, createOrgDirectorTokenVersion?: number, createOrgDirectorLastChangePasswordTime?: Date, createOrgDirectorTenantId?: number, createOrgDirectorCreateTime?: Date, createOrgDirectorUpdateTime?: Date, createOrgDirectorCreateUserId?: number, createOrgDirectorCreateUserName?: string, createOrgDirectorUpdateUserId?: number, createOrgDirectorUpdateUserName?: string, createOrgDirectorIsDelete?: boolean, createOrgDirectorId?: number, createOrgLongitude?: number, createOrgLatitude?: number, createOrgOrderNo?: number, createOrgStatus?: StatusEnum, createOrgRemark?: string, createOrgChildren?: Array<SysOrg>, createOrgDisabled?: boolean, createOrgTenantId?: number, createOrgCreateTime?: Date, createOrgUpdateTime?: Date, createOrgCreateUserId?: number, createOrgCreateUserName?: string, createOrgUpdateUserId?: number, createOrgUpdateUserName?: string, createOrgIsDelete?: boolean, createOrgId?: number, createOrgName?: string, createTime?: Date, updateTime?: Date, createUserId?: number, createUserName?: string, updateUserId?: number, updateUserName?: string, isDelete?: boolean, id?: number, provider?: string, bucketName?: string, fileName?: string, suffix?: string, filePath?: string, sizeKb?: number, sizeInfo?: string, url?: string, fileMd5?: string, relationName?: string, relationId?: number, belongId?: number, fileType?: string, isPublic?: boolean, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => Promise<AxiosResponse<AdminResultSysFile>>> {
+            const localVarAxiosArgs = await SysFileApiAxiosParamCreator(configuration).apiSysFileFileGet(createOrgName, createOrgDirectorAccount, createOrgDirectorSysOrgName, createOrgDirectorManagerUserAccount, createOrgDirectorManagerUserSysOrgName, createOrgDirectorManagerUserSysPosName, createOrgDirectorSysPosName, tenantId, createOrgId, createOrgPid, createOrgCode, createOrgLevel, createOrgType, createOrgDirectorId, createOrgDirectorPassword, createOrgDirectorRealName, createOrgDirectorNickName, createOrgDirectorAvatar, createOrgDirectorSex, createOrgDirectorAge, createOrgDirectorBirthday, createOrgDirectorNation, createOrgDirectorPhone, createOrgDirectorCardType, createOrgDirectorIdCardNum, createOrgDirectorEmail, createOrgDirectorAddress, createOrgDirectorCultureLevel, createOrgDirectorPoliticalOutlook, createOrgDirectorCollege, createOrgDirectorOfficePhone, createOrgDirectorEmergencyContact, createOrgDirectorEmergencyPhone, createOrgDirectorEmergencyAddress, createOrgDirectorIntroduction, createOrgDirectorOrderNo, createOrgDirectorStatus, createOrgDirectorRemark, createOrgDirectorAccountType, createOrgDirectorOrgId, createOrgDirectorSysOrgPid, createOrgDirectorSysOrgCode, createOrgDirectorSysOrgLevel, createOrgDirectorSysOrgType, createOrgDirectorSysOrgDirectorId, createOrgDirectorSysOrgDirector, createOrgDirectorSysOrgLongitude, createOrgDirectorSysOrgLatitude, createOrgDirectorSysOrgOrderNo, createOrgDirectorSysOrgStatus, createOrgDirectorSysOrgRemark, createOrgDirectorSysOrgChildren, createOrgDirectorSysOrgDisabled, createOrgDirectorSysOrgTenantId, createOrgDirectorSysOrgCreateTime, createOrgDirectorSysOrgUpdateTime, createOrgDirectorSysOrgCreateUserId, createOrgDirectorSysOrgCreateUserName, createOrgDirectorSysOrgUpdateUserId, createOrgDirectorSysOrgUpdateUserName, createOrgDirectorSysOrgIsDelete, createOrgDirectorSysOrgId, createOrgDirectorManagerUserId, createOrgDirectorManagerUserPassword, createOrgDirectorManagerUserRealName, createOrgDirectorManagerUserNickName, createOrgDirectorManagerUserAvatar, createOrgDirectorManagerUserSex, createOrgDirectorManagerUserAge, createOrgDirectorManagerUserBirthday, createOrgDirectorManagerUserNation, createOrgDirectorManagerUserPhone, createOrgDirectorManagerUserCardType, createOrgDirectorManagerUserIdCardNum, createOrgDirectorManagerUserEmail, createOrgDirectorManagerUserAddress, createOrgDirectorManagerUserCultureLevel, createOrgDirectorManagerUserPoliticalOutlook, createOrgDirectorManagerUserCollege, createOrgDirectorManagerUserOfficePhone, createOrgDirectorManagerUserEmergencyContact, createOrgDirectorManagerUserEmergencyPhone, createOrgDirectorManagerUserEmergencyAddress, createOrgDirectorManagerUserIntroduction, createOrgDirectorManagerUserOrderNo, createOrgDirectorManagerUserStatus, createOrgDirectorManagerUserRemark, createOrgDirectorManagerUserAccountType, createOrgDirectorManagerUserOrgId, createOrgDirectorManagerUserSysOrgPid, createOrgDirectorManagerUserSysOrgCode, createOrgDirectorManagerUserSysOrgLevel, createOrgDirectorManagerUserSysOrgType, createOrgDirectorManagerUserSysOrgDirectorId, createOrgDirectorManagerUserSysOrgDirector, createOrgDirectorManagerUserSysOrgLongitude, createOrgDirectorManagerUserSysOrgLatitude, createOrgDirectorManagerUserSysOrgOrderNo, createOrgDirectorManagerUserSysOrgStatus, createOrgDirectorManagerUserSysOrgRemark, createOrgDirectorManagerUserSysOrgChildren, createOrgDirectorManagerUserSysOrgDisabled, createOrgDirectorManagerUserSysOrgTenantId, createOrgDirectorManagerUserSysOrgCreateTime, createOrgDirectorManagerUserSysOrgUpdateTime, createOrgDirectorManagerUserSysOrgCreateUserId, createOrgDirectorManagerUserSysOrgCreateUserName, createOrgDirectorManagerUserSysOrgUpdateUserId, createOrgDirectorManagerUserSysOrgUpdateUserName, createOrgDirectorManagerUserSysOrgIsDelete, createOrgDirectorManagerUserSysOrgId, createOrgDirectorManagerUserManagerUserId, createOrgDirectorManagerUserManagerUser, createOrgDirectorManagerUserPosId, createOrgDirectorManagerUserSysPosCode, createOrgDirectorManagerUserSysPosOrderNo, createOrgDirectorManagerUserSysPosRemark, createOrgDirectorManagerUserSysPosStatus, createOrgDirectorManagerUserSysPosTenantId, createOrgDirectorManagerUserSysPosCreateTime, createOrgDirectorManagerUserSysPosUpdateTime, createOrgDirectorManagerUserSysPosCreateUserId, createOrgDirectorManagerUserSysPosCreateUserName, createOrgDirectorManagerUserSysPosUpdateUserId, createOrgDirectorManagerUserSysPosUpdateUserName, createOrgDirectorManagerUserSysPosIsDelete, createOrgDirectorManagerUserSysPosId, createOrgDirectorManagerUserJobNum, createOrgDirectorManagerUserPosLevel, createOrgDirectorManagerUserPosTitle, createOrgDirectorManagerUserExpertise, createOrgDirectorManagerUserOfficeZone, createOrgDirectorManagerUserOffice, createOrgDirectorManagerUserJoinDate, createOrgDirectorManagerUserLastLoginIp, createOrgDirectorManagerUserLastLoginAddress, createOrgDirectorManagerUserLastLoginTime, createOrgDirectorManagerUserLastLoginDevice, createOrgDirectorManagerUserSignature, createOrgDirectorManagerUserTokenVersion, createOrgDirectorManagerUserLastChangePasswordTime, createOrgDirectorManagerUserTenantId, createOrgDirectorManagerUserCreateTime, createOrgDirectorManagerUserUpdateTime, createOrgDirectorManagerUserCreateUserId, createOrgDirectorManagerUserCreateUserName, createOrgDirectorManagerUserUpdateUserId, createOrgDirectorManagerUserUpdateUserName, createOrgDirectorManagerUserIsDelete, createOrgDirectorManagerUserId, createOrgDirectorPosId, createOrgDirectorSysPosCode, createOrgDirectorSysPosOrderNo, createOrgDirectorSysPosRemark, createOrgDirectorSysPosStatus, createOrgDirectorSysPosTenantId, createOrgDirectorSysPosCreateTime, createOrgDirectorSysPosUpdateTime, createOrgDirectorSysPosCreateUserId, createOrgDirectorSysPosCreateUserName, createOrgDirectorSysPosUpdateUserId, createOrgDirectorSysPosUpdateUserName, createOrgDirectorSysPosIsDelete, createOrgDirectorSysPosId, createOrgDirectorJobNum, createOrgDirectorPosLevel, createOrgDirectorPosTitle, createOrgDirectorExpertise, createOrgDirectorOfficeZone, createOrgDirectorOffice, createOrgDirectorJoinDate, createOrgDirectorLastLoginIp, createOrgDirectorLastLoginAddress, createOrgDirectorLastLoginTime, createOrgDirectorLastLoginDevice, createOrgDirectorSignature, createOrgDirectorTokenVersion, createOrgDirectorLastChangePasswordTime, createOrgDirectorTenantId, createOrgDirectorCreateTime, createOrgDirectorUpdateTime, createOrgDirectorCreateUserId, createOrgDirectorCreateUserName, createOrgDirectorUpdateUserId, createOrgDirectorUpdateUserName, createOrgDirectorIsDelete, createOrgDirectorId, createOrgLongitude, createOrgLatitude, createOrgOrderNo, createOrgStatus, createOrgRemark, createOrgChildren, createOrgDisabled, createOrgTenantId, createOrgCreateTime, createOrgUpdateTime, createOrgCreateUserId, createOrgCreateUserName, createOrgUpdateUserId, createOrgUpdateUserName, createOrgIsDelete, createOrgId, createOrgName, createTime, updateTime, createUserId, createUserName, updateUserId, updateUserName, isDelete, id, provider, bucketName, fileName, suffix, filePath, sizeKb, sizeInfo, url, fileMd5, relationName, relationId, belongId, fileType, isPublic, options);
             return (axios: AxiosInstance = globalAxios, basePath: string = BASE_PATH) => {
                 const axiosRequestArgs :AxiosRequestConfig = {...localVarAxiosArgs.options, url: basePath + localVarAxiosArgs.url};
                 return axios.request(axiosRequestArgs);
@@ -864,12 +3368,12 @@ export const SysFileApiFp = function(configuration?: Configuration) {
          * @summary 根据关联查询附件
          * @param {string} [relationName] 关联对象名称
          * @param {number} [relationId] 关联对象Id
-         * @param {string} [fileTypes] 文件，多个以\&quot;,\&quot;分割
+         * @param {string} [fileTypes] 文件类型：多个以\&quot;,\&quot;分割
          * @param {number} [belongId] 所属Id
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async apiSysFileRelationFilesGet(relationName?: string, relationId?: number, fileTypes?: string, belongId?: number, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => Promise<AxiosResponse<AdminResultListFileOutput>>> {
+        async apiSysFileRelationFilesGet(relationName?: string, relationId?: number, fileTypes?: string, belongId?: number, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => Promise<AxiosResponse<AdminResultListSysFile>>> {
             const localVarAxiosArgs = await SysFileApiAxiosParamCreator(configuration).apiSysFileRelationFilesGet(relationName, relationId, fileTypes, belongId, options);
             return (axios: AxiosInstance = globalAxios, basePath: string = BASE_PATH) => {
                 const axiosRequestArgs :AxiosRequestConfig = {...localVarAxiosArgs.options, url: basePath + localVarAxiosArgs.url};
@@ -879,11 +3383,11 @@ export const SysFileApiFp = function(configuration?: Configuration) {
         /**
          * 
          * @summary 更新文件 🔖
-         * @param {FileInput} [body] 
+         * @param {SysFile} [body] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async apiSysFileUpdatePost(body?: FileInput, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => Promise<AxiosResponse<void>>> {
+        async apiSysFileUpdatePost(body?: SysFile, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => Promise<AxiosResponse<void>>> {
             const localVarAxiosArgs = await SysFileApiAxiosParamCreator(configuration).apiSysFileUpdatePost(body, options);
             return (axios: AxiosInstance = globalAxios, basePath: string = BASE_PATH) => {
                 const axiosRequestArgs :AxiosRequestConfig = {...localVarAxiosArgs.options, url: basePath + localVarAxiosArgs.url};
@@ -922,17 +3426,240 @@ export const SysFileApiFp = function(configuration?: Configuration) {
          * 
          * @summary 上传文件 🔖
          * @param {Blob} [file] 
+         * @param {string} [path] 
+         * @param {string} [savePath] 
+         * @param {string} [allowSuffix] 
+         * @param {string} [provider] 
+         * @param {string} [bucketName] 
+         * @param {string} [fileName] 
+         * @param {string} [suffix] 
+         * @param {string} [filePath] 
+         * @param {number} [sizeKb] 
+         * @param {string} [sizeInfo] 
+         * @param {string} [url] 
+         * @param {string} [fileMd5] 
+         * @param {string} [relationName] 
+         * @param {number} [relationId] 
+         * @param {number} [belongId] 
          * @param {string} [fileType] 
          * @param {boolean} [isPublic] 
-         * @param {string} [path] 
-         * @param {number} [belongId] 
-         * @param {number} [relationId] 
-         * @param {string} [relationName] 
+         * @param {number} [tenantId] 
+         * @param {number} [createOrgId2] 
+         * @param {number} [createOrgPid] 
+         * @param {string} [createOrgName2] 
+         * @param {string} [createOrgCode] 
+         * @param {number} [createOrgLevel] 
+         * @param {string} [createOrgType] 
+         * @param {number} [createOrgDirectorId2] 
+         * @param {string} [createOrgDirectorAccount] 
+         * @param {string} [createOrgDirectorPassword] 
+         * @param {string} [createOrgDirectorRealName] 
+         * @param {string} [createOrgDirectorNickName] 
+         * @param {string} [createOrgDirectorAvatar] 
+         * @param {GenderEnum} [createOrgDirectorSex] 
+         * @param {number} [createOrgDirectorAge] 
+         * @param {Date} [createOrgDirectorBirthday] 
+         * @param {string} [createOrgDirectorNation] 
+         * @param {string} [createOrgDirectorPhone] 
+         * @param {CardTypeEnum} [createOrgDirectorCardType] 
+         * @param {string} [createOrgDirectorIdCardNum] 
+         * @param {string} [createOrgDirectorEmail] 
+         * @param {string} [createOrgDirectorAddress] 
+         * @param {CultureLevelEnum} [createOrgDirectorCultureLevel] 
+         * @param {string} [createOrgDirectorPoliticalOutlook] 
+         * @param {string} [createOrgDirectorCollege] 
+         * @param {string} [createOrgDirectorOfficePhone] 
+         * @param {string} [createOrgDirectorEmergencyContact] 
+         * @param {string} [createOrgDirectorEmergencyPhone] 
+         * @param {string} [createOrgDirectorEmergencyAddress] 
+         * @param {string} [createOrgDirectorIntroduction] 
+         * @param {number} [createOrgDirectorOrderNo] 
+         * @param {StatusEnum} [createOrgDirectorStatus] 
+         * @param {string} [createOrgDirectorRemark] 
+         * @param {AccountTypeEnum} [createOrgDirectorAccountType] 
+         * @param {number} [createOrgDirectorOrgId] 
+         * @param {number} [createOrgDirectorSysOrgPid] 
+         * @param {string} [createOrgDirectorSysOrgName] 
+         * @param {string} [createOrgDirectorSysOrgCode] 
+         * @param {number} [createOrgDirectorSysOrgLevel] 
+         * @param {string} [createOrgDirectorSysOrgType] 
+         * @param {number} [createOrgDirectorSysOrgDirectorId] 
+         * @param {SysUser} [createOrgDirectorSysOrgDirector] 
+         * @param {number} [createOrgDirectorSysOrgLongitude] 
+         * @param {number} [createOrgDirectorSysOrgLatitude] 
+         * @param {number} [createOrgDirectorSysOrgOrderNo] 
+         * @param {StatusEnum} [createOrgDirectorSysOrgStatus] 
+         * @param {string} [createOrgDirectorSysOrgRemark] 
+         * @param {Array<SysOrg>} [createOrgDirectorSysOrgChildren] 
+         * @param {boolean} [createOrgDirectorSysOrgDisabled] 
+         * @param {number} [createOrgDirectorSysOrgTenantId] 
+         * @param {Date} [createOrgDirectorSysOrgCreateTime] 
+         * @param {Date} [createOrgDirectorSysOrgUpdateTime] 
+         * @param {number} [createOrgDirectorSysOrgCreateUserId] 
+         * @param {string} [createOrgDirectorSysOrgCreateUserName] 
+         * @param {number} [createOrgDirectorSysOrgUpdateUserId] 
+         * @param {string} [createOrgDirectorSysOrgUpdateUserName] 
+         * @param {boolean} [createOrgDirectorSysOrgIsDelete] 
+         * @param {number} [createOrgDirectorSysOrgId] 
+         * @param {number} [createOrgDirectorManagerUserId2] 
+         * @param {string} [createOrgDirectorManagerUserAccount] 
+         * @param {string} [createOrgDirectorManagerUserPassword] 
+         * @param {string} [createOrgDirectorManagerUserRealName] 
+         * @param {string} [createOrgDirectorManagerUserNickName] 
+         * @param {string} [createOrgDirectorManagerUserAvatar] 
+         * @param {GenderEnum} [createOrgDirectorManagerUserSex] 
+         * @param {number} [createOrgDirectorManagerUserAge] 
+         * @param {Date} [createOrgDirectorManagerUserBirthday] 
+         * @param {string} [createOrgDirectorManagerUserNation] 
+         * @param {string} [createOrgDirectorManagerUserPhone] 
+         * @param {CardTypeEnum} [createOrgDirectorManagerUserCardType] 
+         * @param {string} [createOrgDirectorManagerUserIdCardNum] 
+         * @param {string} [createOrgDirectorManagerUserEmail] 
+         * @param {string} [createOrgDirectorManagerUserAddress] 
+         * @param {CultureLevelEnum} [createOrgDirectorManagerUserCultureLevel] 
+         * @param {string} [createOrgDirectorManagerUserPoliticalOutlook] 
+         * @param {string} [createOrgDirectorManagerUserCollege] 
+         * @param {string} [createOrgDirectorManagerUserOfficePhone] 
+         * @param {string} [createOrgDirectorManagerUserEmergencyContact] 
+         * @param {string} [createOrgDirectorManagerUserEmergencyPhone] 
+         * @param {string} [createOrgDirectorManagerUserEmergencyAddress] 
+         * @param {string} [createOrgDirectorManagerUserIntroduction] 
+         * @param {number} [createOrgDirectorManagerUserOrderNo] 
+         * @param {StatusEnum} [createOrgDirectorManagerUserStatus] 
+         * @param {string} [createOrgDirectorManagerUserRemark] 
+         * @param {AccountTypeEnum} [createOrgDirectorManagerUserAccountType] 
+         * @param {number} [createOrgDirectorManagerUserOrgId] 
+         * @param {number} [createOrgDirectorManagerUserSysOrgPid] 
+         * @param {string} [createOrgDirectorManagerUserSysOrgName] 
+         * @param {string} [createOrgDirectorManagerUserSysOrgCode] 
+         * @param {number} [createOrgDirectorManagerUserSysOrgLevel] 
+         * @param {string} [createOrgDirectorManagerUserSysOrgType] 
+         * @param {number} [createOrgDirectorManagerUserSysOrgDirectorId] 
+         * @param {SysUser} [createOrgDirectorManagerUserSysOrgDirector] 
+         * @param {number} [createOrgDirectorManagerUserSysOrgLongitude] 
+         * @param {number} [createOrgDirectorManagerUserSysOrgLatitude] 
+         * @param {number} [createOrgDirectorManagerUserSysOrgOrderNo] 
+         * @param {StatusEnum} [createOrgDirectorManagerUserSysOrgStatus] 
+         * @param {string} [createOrgDirectorManagerUserSysOrgRemark] 
+         * @param {Array<SysOrg>} [createOrgDirectorManagerUserSysOrgChildren] 
+         * @param {boolean} [createOrgDirectorManagerUserSysOrgDisabled] 
+         * @param {number} [createOrgDirectorManagerUserSysOrgTenantId] 
+         * @param {Date} [createOrgDirectorManagerUserSysOrgCreateTime] 
+         * @param {Date} [createOrgDirectorManagerUserSysOrgUpdateTime] 
+         * @param {number} [createOrgDirectorManagerUserSysOrgCreateUserId] 
+         * @param {string} [createOrgDirectorManagerUserSysOrgCreateUserName] 
+         * @param {number} [createOrgDirectorManagerUserSysOrgUpdateUserId] 
+         * @param {string} [createOrgDirectorManagerUserSysOrgUpdateUserName] 
+         * @param {boolean} [createOrgDirectorManagerUserSysOrgIsDelete] 
+         * @param {number} [createOrgDirectorManagerUserSysOrgId] 
+         * @param {number} [createOrgDirectorManagerUserManagerUserId] 
+         * @param {SysUser} [createOrgDirectorManagerUserManagerUser] 
+         * @param {number} [createOrgDirectorManagerUserPosId] 
+         * @param {string} [createOrgDirectorManagerUserSysPosName] 
+         * @param {string} [createOrgDirectorManagerUserSysPosCode] 
+         * @param {number} [createOrgDirectorManagerUserSysPosOrderNo] 
+         * @param {string} [createOrgDirectorManagerUserSysPosRemark] 
+         * @param {StatusEnum} [createOrgDirectorManagerUserSysPosStatus] 
+         * @param {number} [createOrgDirectorManagerUserSysPosTenantId] 
+         * @param {Date} [createOrgDirectorManagerUserSysPosCreateTime] 
+         * @param {Date} [createOrgDirectorManagerUserSysPosUpdateTime] 
+         * @param {number} [createOrgDirectorManagerUserSysPosCreateUserId] 
+         * @param {string} [createOrgDirectorManagerUserSysPosCreateUserName] 
+         * @param {number} [createOrgDirectorManagerUserSysPosUpdateUserId] 
+         * @param {string} [createOrgDirectorManagerUserSysPosUpdateUserName] 
+         * @param {boolean} [createOrgDirectorManagerUserSysPosIsDelete] 
+         * @param {number} [createOrgDirectorManagerUserSysPosId] 
+         * @param {string} [createOrgDirectorManagerUserJobNum] 
+         * @param {string} [createOrgDirectorManagerUserPosLevel] 
+         * @param {string} [createOrgDirectorManagerUserPosTitle] 
+         * @param {string} [createOrgDirectorManagerUserExpertise] 
+         * @param {string} [createOrgDirectorManagerUserOfficeZone] 
+         * @param {string} [createOrgDirectorManagerUserOffice] 
+         * @param {Date} [createOrgDirectorManagerUserJoinDate] 
+         * @param {string} [createOrgDirectorManagerUserLastLoginIp] 
+         * @param {string} [createOrgDirectorManagerUserLastLoginAddress] 
+         * @param {Date} [createOrgDirectorManagerUserLastLoginTime] 
+         * @param {string} [createOrgDirectorManagerUserLastLoginDevice] 
+         * @param {string} [createOrgDirectorManagerUserSignature] 
+         * @param {number} [createOrgDirectorManagerUserTokenVersion] 
+         * @param {Date} [createOrgDirectorManagerUserLastChangePasswordTime] 
+         * @param {number} [createOrgDirectorManagerUserTenantId] 
+         * @param {Date} [createOrgDirectorManagerUserCreateTime] 
+         * @param {Date} [createOrgDirectorManagerUserUpdateTime] 
+         * @param {number} [createOrgDirectorManagerUserCreateUserId] 
+         * @param {string} [createOrgDirectorManagerUserCreateUserName] 
+         * @param {number} [createOrgDirectorManagerUserUpdateUserId] 
+         * @param {string} [createOrgDirectorManagerUserUpdateUserName] 
+         * @param {boolean} [createOrgDirectorManagerUserIsDelete] 
+         * @param {number} [createOrgDirectorManagerUserId] 
+         * @param {number} [createOrgDirectorPosId] 
+         * @param {string} [createOrgDirectorSysPosName] 
+         * @param {string} [createOrgDirectorSysPosCode] 
+         * @param {number} [createOrgDirectorSysPosOrderNo] 
+         * @param {string} [createOrgDirectorSysPosRemark] 
+         * @param {StatusEnum} [createOrgDirectorSysPosStatus] 
+         * @param {number} [createOrgDirectorSysPosTenantId] 
+         * @param {Date} [createOrgDirectorSysPosCreateTime] 
+         * @param {Date} [createOrgDirectorSysPosUpdateTime] 
+         * @param {number} [createOrgDirectorSysPosCreateUserId] 
+         * @param {string} [createOrgDirectorSysPosCreateUserName] 
+         * @param {number} [createOrgDirectorSysPosUpdateUserId] 
+         * @param {string} [createOrgDirectorSysPosUpdateUserName] 
+         * @param {boolean} [createOrgDirectorSysPosIsDelete] 
+         * @param {number} [createOrgDirectorSysPosId] 
+         * @param {string} [createOrgDirectorJobNum] 
+         * @param {string} [createOrgDirectorPosLevel] 
+         * @param {string} [createOrgDirectorPosTitle] 
+         * @param {string} [createOrgDirectorExpertise] 
+         * @param {string} [createOrgDirectorOfficeZone] 
+         * @param {string} [createOrgDirectorOffice] 
+         * @param {Date} [createOrgDirectorJoinDate] 
+         * @param {string} [createOrgDirectorLastLoginIp] 
+         * @param {string} [createOrgDirectorLastLoginAddress] 
+         * @param {Date} [createOrgDirectorLastLoginTime] 
+         * @param {string} [createOrgDirectorLastLoginDevice] 
+         * @param {string} [createOrgDirectorSignature] 
+         * @param {number} [createOrgDirectorTokenVersion] 
+         * @param {Date} [createOrgDirectorLastChangePasswordTime] 
+         * @param {number} [createOrgDirectorTenantId] 
+         * @param {Date} [createOrgDirectorCreateTime] 
+         * @param {Date} [createOrgDirectorUpdateTime] 
+         * @param {number} [createOrgDirectorCreateUserId] 
+         * @param {string} [createOrgDirectorCreateUserName] 
+         * @param {number} [createOrgDirectorUpdateUserId] 
+         * @param {string} [createOrgDirectorUpdateUserName] 
+         * @param {boolean} [createOrgDirectorIsDelete] 
+         * @param {number} [createOrgDirectorId] 
+         * @param {number} [createOrgLongitude] 
+         * @param {number} [createOrgLatitude] 
+         * @param {number} [createOrgOrderNo] 
+         * @param {StatusEnum} [createOrgStatus] 
+         * @param {string} [createOrgRemark] 
+         * @param {Array<SysOrg>} [createOrgChildren] 
+         * @param {boolean} [createOrgDisabled] 
+         * @param {number} [createOrgTenantId] 
+         * @param {Date} [createOrgCreateTime] 
+         * @param {Date} [createOrgUpdateTime] 
+         * @param {number} [createOrgCreateUserId] 
+         * @param {string} [createOrgCreateUserName] 
+         * @param {number} [createOrgUpdateUserId] 
+         * @param {string} [createOrgUpdateUserName] 
+         * @param {boolean} [createOrgIsDelete] 
+         * @param {number} [createOrgId] 
+         * @param {string} [createOrgName] 
+         * @param {Date} [createTime] 
+         * @param {Date} [updateTime] 
+         * @param {number} [createUserId] 
+         * @param {string} [createUserName] 
+         * @param {number} [updateUserId] 
+         * @param {string} [updateUserName] 
+         * @param {boolean} [isDelete] 
+         * @param {number} [id] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async apiSysFileUploadFilePostForm(file?: Blob, fileType?: string, isPublic?: boolean, path?: string, belongId?: number, relationId?: number, relationName?: string, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => Promise<AxiosResponse<AdminResultSysFile>>> {
-            const localVarAxiosArgs = await SysFileApiAxiosParamCreator(configuration).apiSysFileUploadFilePostForm(file, fileType, isPublic, path, belongId, relationId, relationName, options);
+        async apiSysFileUploadFilePostForm(file?: Blob, path?: string, savePath?: string, allowSuffix?: string, provider?: string, bucketName?: string, fileName?: string, suffix?: string, filePath?: string, sizeKb?: number, sizeInfo?: string, url?: string, fileMd5?: string, relationName?: string, relationId?: number, belongId?: number, fileType?: string, isPublic?: boolean, tenantId?: number, createOrgId2?: number, createOrgPid?: number, createOrgName2?: string, createOrgCode?: string, createOrgLevel?: number, createOrgType?: string, createOrgDirectorId2?: number, createOrgDirectorAccount?: string, createOrgDirectorPassword?: string, createOrgDirectorRealName?: string, createOrgDirectorNickName?: string, createOrgDirectorAvatar?: string, createOrgDirectorSex?: GenderEnum, createOrgDirectorAge?: number, createOrgDirectorBirthday?: Date, createOrgDirectorNation?: string, createOrgDirectorPhone?: string, createOrgDirectorCardType?: CardTypeEnum, createOrgDirectorIdCardNum?: string, createOrgDirectorEmail?: string, createOrgDirectorAddress?: string, createOrgDirectorCultureLevel?: CultureLevelEnum, createOrgDirectorPoliticalOutlook?: string, createOrgDirectorCollege?: string, createOrgDirectorOfficePhone?: string, createOrgDirectorEmergencyContact?: string, createOrgDirectorEmergencyPhone?: string, createOrgDirectorEmergencyAddress?: string, createOrgDirectorIntroduction?: string, createOrgDirectorOrderNo?: number, createOrgDirectorStatus?: StatusEnum, createOrgDirectorRemark?: string, createOrgDirectorAccountType?: AccountTypeEnum, createOrgDirectorOrgId?: number, createOrgDirectorSysOrgPid?: number, createOrgDirectorSysOrgName?: string, createOrgDirectorSysOrgCode?: string, createOrgDirectorSysOrgLevel?: number, createOrgDirectorSysOrgType?: string, createOrgDirectorSysOrgDirectorId?: number, createOrgDirectorSysOrgDirector?: SysUser, createOrgDirectorSysOrgLongitude?: number, createOrgDirectorSysOrgLatitude?: number, createOrgDirectorSysOrgOrderNo?: number, createOrgDirectorSysOrgStatus?: StatusEnum, createOrgDirectorSysOrgRemark?: string, createOrgDirectorSysOrgChildren?: Array<SysOrg>, createOrgDirectorSysOrgDisabled?: boolean, createOrgDirectorSysOrgTenantId?: number, createOrgDirectorSysOrgCreateTime?: Date, createOrgDirectorSysOrgUpdateTime?: Date, createOrgDirectorSysOrgCreateUserId?: number, createOrgDirectorSysOrgCreateUserName?: string, createOrgDirectorSysOrgUpdateUserId?: number, createOrgDirectorSysOrgUpdateUserName?: string, createOrgDirectorSysOrgIsDelete?: boolean, createOrgDirectorSysOrgId?: number, createOrgDirectorManagerUserId2?: number, createOrgDirectorManagerUserAccount?: string, createOrgDirectorManagerUserPassword?: string, createOrgDirectorManagerUserRealName?: string, createOrgDirectorManagerUserNickName?: string, createOrgDirectorManagerUserAvatar?: string, createOrgDirectorManagerUserSex?: GenderEnum, createOrgDirectorManagerUserAge?: number, createOrgDirectorManagerUserBirthday?: Date, createOrgDirectorManagerUserNation?: string, createOrgDirectorManagerUserPhone?: string, createOrgDirectorManagerUserCardType?: CardTypeEnum, createOrgDirectorManagerUserIdCardNum?: string, createOrgDirectorManagerUserEmail?: string, createOrgDirectorManagerUserAddress?: string, createOrgDirectorManagerUserCultureLevel?: CultureLevelEnum, createOrgDirectorManagerUserPoliticalOutlook?: string, createOrgDirectorManagerUserCollege?: string, createOrgDirectorManagerUserOfficePhone?: string, createOrgDirectorManagerUserEmergencyContact?: string, createOrgDirectorManagerUserEmergencyPhone?: string, createOrgDirectorManagerUserEmergencyAddress?: string, createOrgDirectorManagerUserIntroduction?: string, createOrgDirectorManagerUserOrderNo?: number, createOrgDirectorManagerUserStatus?: StatusEnum, createOrgDirectorManagerUserRemark?: string, createOrgDirectorManagerUserAccountType?: AccountTypeEnum, createOrgDirectorManagerUserOrgId?: number, createOrgDirectorManagerUserSysOrgPid?: number, createOrgDirectorManagerUserSysOrgName?: string, createOrgDirectorManagerUserSysOrgCode?: string, createOrgDirectorManagerUserSysOrgLevel?: number, createOrgDirectorManagerUserSysOrgType?: string, createOrgDirectorManagerUserSysOrgDirectorId?: number, createOrgDirectorManagerUserSysOrgDirector?: SysUser, createOrgDirectorManagerUserSysOrgLongitude?: number, createOrgDirectorManagerUserSysOrgLatitude?: number, createOrgDirectorManagerUserSysOrgOrderNo?: number, createOrgDirectorManagerUserSysOrgStatus?: StatusEnum, createOrgDirectorManagerUserSysOrgRemark?: string, createOrgDirectorManagerUserSysOrgChildren?: Array<SysOrg>, createOrgDirectorManagerUserSysOrgDisabled?: boolean, createOrgDirectorManagerUserSysOrgTenantId?: number, createOrgDirectorManagerUserSysOrgCreateTime?: Date, createOrgDirectorManagerUserSysOrgUpdateTime?: Date, createOrgDirectorManagerUserSysOrgCreateUserId?: number, createOrgDirectorManagerUserSysOrgCreateUserName?: string, createOrgDirectorManagerUserSysOrgUpdateUserId?: number, createOrgDirectorManagerUserSysOrgUpdateUserName?: string, createOrgDirectorManagerUserSysOrgIsDelete?: boolean, createOrgDirectorManagerUserSysOrgId?: number, createOrgDirectorManagerUserManagerUserId?: number, createOrgDirectorManagerUserManagerUser?: SysUser, createOrgDirectorManagerUserPosId?: number, createOrgDirectorManagerUserSysPosName?: string, createOrgDirectorManagerUserSysPosCode?: string, createOrgDirectorManagerUserSysPosOrderNo?: number, createOrgDirectorManagerUserSysPosRemark?: string, createOrgDirectorManagerUserSysPosStatus?: StatusEnum, createOrgDirectorManagerUserSysPosTenantId?: number, createOrgDirectorManagerUserSysPosCreateTime?: Date, createOrgDirectorManagerUserSysPosUpdateTime?: Date, createOrgDirectorManagerUserSysPosCreateUserId?: number, createOrgDirectorManagerUserSysPosCreateUserName?: string, createOrgDirectorManagerUserSysPosUpdateUserId?: number, createOrgDirectorManagerUserSysPosUpdateUserName?: string, createOrgDirectorManagerUserSysPosIsDelete?: boolean, createOrgDirectorManagerUserSysPosId?: number, createOrgDirectorManagerUserJobNum?: string, createOrgDirectorManagerUserPosLevel?: string, createOrgDirectorManagerUserPosTitle?: string, createOrgDirectorManagerUserExpertise?: string, createOrgDirectorManagerUserOfficeZone?: string, createOrgDirectorManagerUserOffice?: string, createOrgDirectorManagerUserJoinDate?: Date, createOrgDirectorManagerUserLastLoginIp?: string, createOrgDirectorManagerUserLastLoginAddress?: string, createOrgDirectorManagerUserLastLoginTime?: Date, createOrgDirectorManagerUserLastLoginDevice?: string, createOrgDirectorManagerUserSignature?: string, createOrgDirectorManagerUserTokenVersion?: number, createOrgDirectorManagerUserLastChangePasswordTime?: Date, createOrgDirectorManagerUserTenantId?: number, createOrgDirectorManagerUserCreateTime?: Date, createOrgDirectorManagerUserUpdateTime?: Date, createOrgDirectorManagerUserCreateUserId?: number, createOrgDirectorManagerUserCreateUserName?: string, createOrgDirectorManagerUserUpdateUserId?: number, createOrgDirectorManagerUserUpdateUserName?: string, createOrgDirectorManagerUserIsDelete?: boolean, createOrgDirectorManagerUserId?: number, createOrgDirectorPosId?: number, createOrgDirectorSysPosName?: string, createOrgDirectorSysPosCode?: string, createOrgDirectorSysPosOrderNo?: number, createOrgDirectorSysPosRemark?: string, createOrgDirectorSysPosStatus?: StatusEnum, createOrgDirectorSysPosTenantId?: number, createOrgDirectorSysPosCreateTime?: Date, createOrgDirectorSysPosUpdateTime?: Date, createOrgDirectorSysPosCreateUserId?: number, createOrgDirectorSysPosCreateUserName?: string, createOrgDirectorSysPosUpdateUserId?: number, createOrgDirectorSysPosUpdateUserName?: string, createOrgDirectorSysPosIsDelete?: boolean, createOrgDirectorSysPosId?: number, createOrgDirectorJobNum?: string, createOrgDirectorPosLevel?: string, createOrgDirectorPosTitle?: string, createOrgDirectorExpertise?: string, createOrgDirectorOfficeZone?: string, createOrgDirectorOffice?: string, createOrgDirectorJoinDate?: Date, createOrgDirectorLastLoginIp?: string, createOrgDirectorLastLoginAddress?: string, createOrgDirectorLastLoginTime?: Date, createOrgDirectorLastLoginDevice?: string, createOrgDirectorSignature?: string, createOrgDirectorTokenVersion?: number, createOrgDirectorLastChangePasswordTime?: Date, createOrgDirectorTenantId?: number, createOrgDirectorCreateTime?: Date, createOrgDirectorUpdateTime?: Date, createOrgDirectorCreateUserId?: number, createOrgDirectorCreateUserName?: string, createOrgDirectorUpdateUserId?: number, createOrgDirectorUpdateUserName?: string, createOrgDirectorIsDelete?: boolean, createOrgDirectorId?: number, createOrgLongitude?: number, createOrgLatitude?: number, createOrgOrderNo?: number, createOrgStatus?: StatusEnum, createOrgRemark?: string, createOrgChildren?: Array<SysOrg>, createOrgDisabled?: boolean, createOrgTenantId?: number, createOrgCreateTime?: Date, createOrgUpdateTime?: Date, createOrgCreateUserId?: number, createOrgCreateUserName?: string, createOrgUpdateUserId?: number, createOrgUpdateUserName?: string, createOrgIsDelete?: boolean, createOrgId?: number, createOrgName?: string, createTime?: Date, updateTime?: Date, createUserId?: number, createUserName?: string, updateUserId?: number, updateUserName?: string, isDelete?: boolean, id?: number, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => Promise<AxiosResponse<AdminResultSysFile>>> {
+            const localVarAxiosArgs = await SysFileApiAxiosParamCreator(configuration).apiSysFileUploadFilePostForm(file, path, savePath, allowSuffix, provider, bucketName, fileName, suffix, filePath, sizeKb, sizeInfo, url, fileMd5, relationName, relationId, belongId, fileType, isPublic, tenantId, createOrgId2, createOrgPid, createOrgName2, createOrgCode, createOrgLevel, createOrgType, createOrgDirectorId2, createOrgDirectorAccount, createOrgDirectorPassword, createOrgDirectorRealName, createOrgDirectorNickName, createOrgDirectorAvatar, createOrgDirectorSex, createOrgDirectorAge, createOrgDirectorBirthday, createOrgDirectorNation, createOrgDirectorPhone, createOrgDirectorCardType, createOrgDirectorIdCardNum, createOrgDirectorEmail, createOrgDirectorAddress, createOrgDirectorCultureLevel, createOrgDirectorPoliticalOutlook, createOrgDirectorCollege, createOrgDirectorOfficePhone, createOrgDirectorEmergencyContact, createOrgDirectorEmergencyPhone, createOrgDirectorEmergencyAddress, createOrgDirectorIntroduction, createOrgDirectorOrderNo, createOrgDirectorStatus, createOrgDirectorRemark, createOrgDirectorAccountType, createOrgDirectorOrgId, createOrgDirectorSysOrgPid, createOrgDirectorSysOrgName, createOrgDirectorSysOrgCode, createOrgDirectorSysOrgLevel, createOrgDirectorSysOrgType, createOrgDirectorSysOrgDirectorId, createOrgDirectorSysOrgDirector, createOrgDirectorSysOrgLongitude, createOrgDirectorSysOrgLatitude, createOrgDirectorSysOrgOrderNo, createOrgDirectorSysOrgStatus, createOrgDirectorSysOrgRemark, createOrgDirectorSysOrgChildren, createOrgDirectorSysOrgDisabled, createOrgDirectorSysOrgTenantId, createOrgDirectorSysOrgCreateTime, createOrgDirectorSysOrgUpdateTime, createOrgDirectorSysOrgCreateUserId, createOrgDirectorSysOrgCreateUserName, createOrgDirectorSysOrgUpdateUserId, createOrgDirectorSysOrgUpdateUserName, createOrgDirectorSysOrgIsDelete, createOrgDirectorSysOrgId, createOrgDirectorManagerUserId2, createOrgDirectorManagerUserAccount, createOrgDirectorManagerUserPassword, createOrgDirectorManagerUserRealName, createOrgDirectorManagerUserNickName, createOrgDirectorManagerUserAvatar, createOrgDirectorManagerUserSex, createOrgDirectorManagerUserAge, createOrgDirectorManagerUserBirthday, createOrgDirectorManagerUserNation, createOrgDirectorManagerUserPhone, createOrgDirectorManagerUserCardType, createOrgDirectorManagerUserIdCardNum, createOrgDirectorManagerUserEmail, createOrgDirectorManagerUserAddress, createOrgDirectorManagerUserCultureLevel, createOrgDirectorManagerUserPoliticalOutlook, createOrgDirectorManagerUserCollege, createOrgDirectorManagerUserOfficePhone, createOrgDirectorManagerUserEmergencyContact, createOrgDirectorManagerUserEmergencyPhone, createOrgDirectorManagerUserEmergencyAddress, createOrgDirectorManagerUserIntroduction, createOrgDirectorManagerUserOrderNo, createOrgDirectorManagerUserStatus, createOrgDirectorManagerUserRemark, createOrgDirectorManagerUserAccountType, createOrgDirectorManagerUserOrgId, createOrgDirectorManagerUserSysOrgPid, createOrgDirectorManagerUserSysOrgName, createOrgDirectorManagerUserSysOrgCode, createOrgDirectorManagerUserSysOrgLevel, createOrgDirectorManagerUserSysOrgType, createOrgDirectorManagerUserSysOrgDirectorId, createOrgDirectorManagerUserSysOrgDirector, createOrgDirectorManagerUserSysOrgLongitude, createOrgDirectorManagerUserSysOrgLatitude, createOrgDirectorManagerUserSysOrgOrderNo, createOrgDirectorManagerUserSysOrgStatus, createOrgDirectorManagerUserSysOrgRemark, createOrgDirectorManagerUserSysOrgChildren, createOrgDirectorManagerUserSysOrgDisabled, createOrgDirectorManagerUserSysOrgTenantId, createOrgDirectorManagerUserSysOrgCreateTime, createOrgDirectorManagerUserSysOrgUpdateTime, createOrgDirectorManagerUserSysOrgCreateUserId, createOrgDirectorManagerUserSysOrgCreateUserName, createOrgDirectorManagerUserSysOrgUpdateUserId, createOrgDirectorManagerUserSysOrgUpdateUserName, createOrgDirectorManagerUserSysOrgIsDelete, createOrgDirectorManagerUserSysOrgId, createOrgDirectorManagerUserManagerUserId, createOrgDirectorManagerUserManagerUser, createOrgDirectorManagerUserPosId, createOrgDirectorManagerUserSysPosName, createOrgDirectorManagerUserSysPosCode, createOrgDirectorManagerUserSysPosOrderNo, createOrgDirectorManagerUserSysPosRemark, createOrgDirectorManagerUserSysPosStatus, createOrgDirectorManagerUserSysPosTenantId, createOrgDirectorManagerUserSysPosCreateTime, createOrgDirectorManagerUserSysPosUpdateTime, createOrgDirectorManagerUserSysPosCreateUserId, createOrgDirectorManagerUserSysPosCreateUserName, createOrgDirectorManagerUserSysPosUpdateUserId, createOrgDirectorManagerUserSysPosUpdateUserName, createOrgDirectorManagerUserSysPosIsDelete, createOrgDirectorManagerUserSysPosId, createOrgDirectorManagerUserJobNum, createOrgDirectorManagerUserPosLevel, createOrgDirectorManagerUserPosTitle, createOrgDirectorManagerUserExpertise, createOrgDirectorManagerUserOfficeZone, createOrgDirectorManagerUserOffice, createOrgDirectorManagerUserJoinDate, createOrgDirectorManagerUserLastLoginIp, createOrgDirectorManagerUserLastLoginAddress, createOrgDirectorManagerUserLastLoginTime, createOrgDirectorManagerUserLastLoginDevice, createOrgDirectorManagerUserSignature, createOrgDirectorManagerUserTokenVersion, createOrgDirectorManagerUserLastChangePasswordTime, createOrgDirectorManagerUserTenantId, createOrgDirectorManagerUserCreateTime, createOrgDirectorManagerUserUpdateTime, createOrgDirectorManagerUserCreateUserId, createOrgDirectorManagerUserCreateUserName, createOrgDirectorManagerUserUpdateUserId, createOrgDirectorManagerUserUpdateUserName, createOrgDirectorManagerUserIsDelete, createOrgDirectorManagerUserId, createOrgDirectorPosId, createOrgDirectorSysPosName, createOrgDirectorSysPosCode, createOrgDirectorSysPosOrderNo, createOrgDirectorSysPosRemark, createOrgDirectorSysPosStatus, createOrgDirectorSysPosTenantId, createOrgDirectorSysPosCreateTime, createOrgDirectorSysPosUpdateTime, createOrgDirectorSysPosCreateUserId, createOrgDirectorSysPosCreateUserName, createOrgDirectorSysPosUpdateUserId, createOrgDirectorSysPosUpdateUserName, createOrgDirectorSysPosIsDelete, createOrgDirectorSysPosId, createOrgDirectorJobNum, createOrgDirectorPosLevel, createOrgDirectorPosTitle, createOrgDirectorExpertise, createOrgDirectorOfficeZone, createOrgDirectorOffice, createOrgDirectorJoinDate, createOrgDirectorLastLoginIp, createOrgDirectorLastLoginAddress, createOrgDirectorLastLoginTime, createOrgDirectorLastLoginDevice, createOrgDirectorSignature, createOrgDirectorTokenVersion, createOrgDirectorLastChangePasswordTime, createOrgDirectorTenantId, createOrgDirectorCreateTime, createOrgDirectorUpdateTime, createOrgDirectorCreateUserId, createOrgDirectorCreateUserName, createOrgDirectorUpdateUserId, createOrgDirectorUpdateUserName, createOrgDirectorIsDelete, createOrgDirectorId, createOrgLongitude, createOrgLatitude, createOrgOrderNo, createOrgStatus, createOrgRemark, createOrgChildren, createOrgDisabled, createOrgTenantId, createOrgCreateTime, createOrgUpdateTime, createOrgCreateUserId, createOrgCreateUserName, createOrgUpdateUserId, createOrgUpdateUserName, createOrgIsDelete, createOrgId, createOrgName, createTime, updateTime, createUserId, createUserName, updateUserId, updateUserName, isDelete, id, options);
             return (axios: AxiosInstance = globalAxios, basePath: string = BASE_PATH) => {
                 const axiosRequestArgs :AxiosRequestConfig = {...localVarAxiosArgs.options, url: basePath + localVarAxiosArgs.url};
                 return axios.request(axiosRequestArgs);
@@ -998,29 +3725,247 @@ export const SysFileApiFactory = function (configuration?: Configuration, basePa
         /**
          * 
          * @summary 根据文件Id或Url下载 🔖
-         * @param {FileInput} [body] 
+         * @param {SysFile} [body] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async apiSysFileDownloadFilePost(body?: FileInput, options?: AxiosRequestConfig): Promise<AxiosResponse<AdminResultIActionResult>> {
+        async apiSysFileDownloadFilePost(body?: SysFile, options?: AxiosRequestConfig): Promise<AxiosResponse<AdminResultIActionResult>> {
             return SysFileApiFp(configuration).apiSysFileDownloadFilePost(body, options).then((request) => request(axios, basePath));
         },
         /**
          * 
          * @summary 获取文件 🔖
-         * @param {number} id 主键Id
-         * @param {string} [fileName] 文件名称
-         * @param {string} [fileType] 文件类型
-         * @param {boolean} [isPublic] 是否公开  若为true则所有人都可以查看，默认只有自己或有权限的可以查看
-         * @param {string} [url] 文件Url
-         * @param {number} [belongId] 所属实体ID
+         * @param {string} createOrgName 名称
+         * @param {string} createOrgDirectorAccount 账号
+         * @param {string} createOrgDirectorSysOrgName 名称
+         * @param {string} createOrgDirectorManagerUserAccount 账号
+         * @param {string} createOrgDirectorManagerUserSysOrgName 名称
+         * @param {string} createOrgDirectorManagerUserSysPosName 名称
+         * @param {string} createOrgDirectorSysPosName 名称
+         * @param {number} [tenantId] 租户Id
+         * @param {number} [createOrgId] 创建者部门Id
+         * @param {number} [createOrgPid] 父Id
+         * @param {string} [createOrgCode] 编码
+         * @param {number} [createOrgLevel] 级别
+         * @param {string} [createOrgType] 机构类型-数据字典
+         * @param {number} [createOrgDirectorId] 负责人Id
+         * @param {string} [createOrgDirectorPassword] 密码
+         * @param {string} [createOrgDirectorRealName] 真实姓名
+         * @param {string} [createOrgDirectorNickName] 昵称
+         * @param {string} [createOrgDirectorAvatar] 头像
+         * @param {GenderEnum} [createOrgDirectorSex] 性别-男_1、女_2
+         * @param {number} [createOrgDirectorAge] 年龄
+         * @param {Date} [createOrgDirectorBirthday] 出生日期
+         * @param {string} [createOrgDirectorNation] 民族
+         * @param {string} [createOrgDirectorPhone] 手机号码
+         * @param {CardTypeEnum} [createOrgDirectorCardType] 证件类型
+         * @param {string} [createOrgDirectorIdCardNum] 身份证号
+         * @param {string} [createOrgDirectorEmail] 邮箱
+         * @param {string} [createOrgDirectorAddress] 地址
+         * @param {CultureLevelEnum} [createOrgDirectorCultureLevel] 文化程度
+         * @param {string} [createOrgDirectorPoliticalOutlook] 政治面貌
+         * @param {string} [createOrgDirectorCollege] 毕业院校
+         * @param {string} [createOrgDirectorOfficePhone] 办公电话
+         * @param {string} [createOrgDirectorEmergencyContact] 紧急联系人
+         * @param {string} [createOrgDirectorEmergencyPhone] 紧急联系人电话
+         * @param {string} [createOrgDirectorEmergencyAddress] 紧急联系人地址
+         * @param {string} [createOrgDirectorIntroduction] 个人简介
+         * @param {number} [createOrgDirectorOrderNo] 排序
+         * @param {StatusEnum} [createOrgDirectorStatus] 状态
+         * @param {string} [createOrgDirectorRemark] 备注
+         * @param {AccountTypeEnum} [createOrgDirectorAccountType] 账号类型
+         * @param {number} [createOrgDirectorOrgId] 直属机构Id
+         * @param {number} [createOrgDirectorSysOrgPid] 父Id
+         * @param {string} [createOrgDirectorSysOrgCode] 编码
+         * @param {number} [createOrgDirectorSysOrgLevel] 级别
+         * @param {string} [createOrgDirectorSysOrgType] 机构类型-数据字典
+         * @param {number} [createOrgDirectorSysOrgDirectorId] 负责人Id
+         * @param {SysUser} [createOrgDirectorSysOrgDirector] 负责人
+         * @param {number} [createOrgDirectorSysOrgLongitude] 经度
+         * @param {number} [createOrgDirectorSysOrgLatitude] 维度
+         * @param {number} [createOrgDirectorSysOrgOrderNo] 排序
+         * @param {StatusEnum} [createOrgDirectorSysOrgStatus] 状态
+         * @param {string} [createOrgDirectorSysOrgRemark] 备注
+         * @param {Array<SysOrg>} [createOrgDirectorSysOrgChildren] 机构子项
+         * @param {boolean} [createOrgDirectorSysOrgDisabled] 是否禁止选中
+         * @param {number} [createOrgDirectorSysOrgTenantId] 租户Id
+         * @param {Date} [createOrgDirectorSysOrgCreateTime] 创建时间
+         * @param {Date} [createOrgDirectorSysOrgUpdateTime] 更新时间
+         * @param {number} [createOrgDirectorSysOrgCreateUserId] 创建者Id
+         * @param {string} [createOrgDirectorSysOrgCreateUserName] 创建者姓名
+         * @param {number} [createOrgDirectorSysOrgUpdateUserId] 修改者Id
+         * @param {string} [createOrgDirectorSysOrgUpdateUserName] 修改者姓名
+         * @param {boolean} [createOrgDirectorSysOrgIsDelete] 软删除
+         * @param {number} [createOrgDirectorSysOrgId] 雪花Id
+         * @param {number} [createOrgDirectorManagerUserId] 直属主管Id
+         * @param {string} [createOrgDirectorManagerUserPassword] 密码
+         * @param {string} [createOrgDirectorManagerUserRealName] 真实姓名
+         * @param {string} [createOrgDirectorManagerUserNickName] 昵称
+         * @param {string} [createOrgDirectorManagerUserAvatar] 头像
+         * @param {GenderEnum} [createOrgDirectorManagerUserSex] 性别-男_1、女_2
+         * @param {number} [createOrgDirectorManagerUserAge] 年龄
+         * @param {Date} [createOrgDirectorManagerUserBirthday] 出生日期
+         * @param {string} [createOrgDirectorManagerUserNation] 民族
+         * @param {string} [createOrgDirectorManagerUserPhone] 手机号码
+         * @param {CardTypeEnum} [createOrgDirectorManagerUserCardType] 证件类型
+         * @param {string} [createOrgDirectorManagerUserIdCardNum] 身份证号
+         * @param {string} [createOrgDirectorManagerUserEmail] 邮箱
+         * @param {string} [createOrgDirectorManagerUserAddress] 地址
+         * @param {CultureLevelEnum} [createOrgDirectorManagerUserCultureLevel] 文化程度
+         * @param {string} [createOrgDirectorManagerUserPoliticalOutlook] 政治面貌
+         * @param {string} [createOrgDirectorManagerUserCollege] 毕业院校
+         * @param {string} [createOrgDirectorManagerUserOfficePhone] 办公电话
+         * @param {string} [createOrgDirectorManagerUserEmergencyContact] 紧急联系人
+         * @param {string} [createOrgDirectorManagerUserEmergencyPhone] 紧急联系人电话
+         * @param {string} [createOrgDirectorManagerUserEmergencyAddress] 紧急联系人地址
+         * @param {string} [createOrgDirectorManagerUserIntroduction] 个人简介
+         * @param {number} [createOrgDirectorManagerUserOrderNo] 排序
+         * @param {StatusEnum} [createOrgDirectorManagerUserStatus] 状态
+         * @param {string} [createOrgDirectorManagerUserRemark] 备注
+         * @param {AccountTypeEnum} [createOrgDirectorManagerUserAccountType] 账号类型
+         * @param {number} [createOrgDirectorManagerUserOrgId] 直属机构Id
+         * @param {number} [createOrgDirectorManagerUserSysOrgPid] 父Id
+         * @param {string} [createOrgDirectorManagerUserSysOrgCode] 编码
+         * @param {number} [createOrgDirectorManagerUserSysOrgLevel] 级别
+         * @param {string} [createOrgDirectorManagerUserSysOrgType] 机构类型-数据字典
+         * @param {number} [createOrgDirectorManagerUserSysOrgDirectorId] 负责人Id
+         * @param {SysUser} [createOrgDirectorManagerUserSysOrgDirector] 负责人
+         * @param {number} [createOrgDirectorManagerUserSysOrgLongitude] 经度
+         * @param {number} [createOrgDirectorManagerUserSysOrgLatitude] 维度
+         * @param {number} [createOrgDirectorManagerUserSysOrgOrderNo] 排序
+         * @param {StatusEnum} [createOrgDirectorManagerUserSysOrgStatus] 状态
+         * @param {string} [createOrgDirectorManagerUserSysOrgRemark] 备注
+         * @param {Array<SysOrg>} [createOrgDirectorManagerUserSysOrgChildren] 机构子项
+         * @param {boolean} [createOrgDirectorManagerUserSysOrgDisabled] 是否禁止选中
+         * @param {number} [createOrgDirectorManagerUserSysOrgTenantId] 租户Id
+         * @param {Date} [createOrgDirectorManagerUserSysOrgCreateTime] 创建时间
+         * @param {Date} [createOrgDirectorManagerUserSysOrgUpdateTime] 更新时间
+         * @param {number} [createOrgDirectorManagerUserSysOrgCreateUserId] 创建者Id
+         * @param {string} [createOrgDirectorManagerUserSysOrgCreateUserName] 创建者姓名
+         * @param {number} [createOrgDirectorManagerUserSysOrgUpdateUserId] 修改者Id
+         * @param {string} [createOrgDirectorManagerUserSysOrgUpdateUserName] 修改者姓名
+         * @param {boolean} [createOrgDirectorManagerUserSysOrgIsDelete] 软删除
+         * @param {number} [createOrgDirectorManagerUserSysOrgId] 雪花Id
+         * @param {number} [createOrgDirectorManagerUserManagerUserId] 直属主管Id
+         * @param {SysUser} [createOrgDirectorManagerUserManagerUser] 直属主管
+         * @param {number} [createOrgDirectorManagerUserPosId] 职位Id
+         * @param {string} [createOrgDirectorManagerUserSysPosCode] 编码
+         * @param {number} [createOrgDirectorManagerUserSysPosOrderNo] 排序
+         * @param {string} [createOrgDirectorManagerUserSysPosRemark] 备注
+         * @param {StatusEnum} [createOrgDirectorManagerUserSysPosStatus] 状态
+         * @param {number} [createOrgDirectorManagerUserSysPosTenantId] 租户Id
+         * @param {Date} [createOrgDirectorManagerUserSysPosCreateTime] 创建时间
+         * @param {Date} [createOrgDirectorManagerUserSysPosUpdateTime] 更新时间
+         * @param {number} [createOrgDirectorManagerUserSysPosCreateUserId] 创建者Id
+         * @param {string} [createOrgDirectorManagerUserSysPosCreateUserName] 创建者姓名
+         * @param {number} [createOrgDirectorManagerUserSysPosUpdateUserId] 修改者Id
+         * @param {string} [createOrgDirectorManagerUserSysPosUpdateUserName] 修改者姓名
+         * @param {boolean} [createOrgDirectorManagerUserSysPosIsDelete] 软删除
+         * @param {number} [createOrgDirectorManagerUserSysPosId] 雪花Id
+         * @param {string} [createOrgDirectorManagerUserJobNum] 工号
+         * @param {string} [createOrgDirectorManagerUserPosLevel] 职级
+         * @param {string} [createOrgDirectorManagerUserPosTitle] 职称
+         * @param {string} [createOrgDirectorManagerUserExpertise] 擅长领域
+         * @param {string} [createOrgDirectorManagerUserOfficeZone] 办公区域
+         * @param {string} [createOrgDirectorManagerUserOffice] 办公室
+         * @param {Date} [createOrgDirectorManagerUserJoinDate] 入职日期
+         * @param {string} [createOrgDirectorManagerUserLastLoginIp] 最新登录Ip
+         * @param {string} [createOrgDirectorManagerUserLastLoginAddress] 最新登录地点
+         * @param {Date} [createOrgDirectorManagerUserLastLoginTime] 最新登录时间
+         * @param {string} [createOrgDirectorManagerUserLastLoginDevice] 最新登录设备
+         * @param {string} [createOrgDirectorManagerUserSignature] 电子签名
+         * @param {number} [createOrgDirectorManagerUserTokenVersion] Token版本号
+         * @param {Date} [createOrgDirectorManagerUserLastChangePasswordTime] 最新密码修改时间
+         * @param {number} [createOrgDirectorManagerUserTenantId] 租户Id
+         * @param {Date} [createOrgDirectorManagerUserCreateTime] 创建时间
+         * @param {Date} [createOrgDirectorManagerUserUpdateTime] 更新时间
+         * @param {number} [createOrgDirectorManagerUserCreateUserId] 创建者Id
+         * @param {string} [createOrgDirectorManagerUserCreateUserName] 创建者姓名
+         * @param {number} [createOrgDirectorManagerUserUpdateUserId] 修改者Id
+         * @param {string} [createOrgDirectorManagerUserUpdateUserName] 修改者姓名
+         * @param {boolean} [createOrgDirectorManagerUserIsDelete] 软删除
+         * @param {number} [createOrgDirectorManagerUserId] 雪花Id
+         * @param {number} [createOrgDirectorPosId] 职位Id
+         * @param {string} [createOrgDirectorSysPosCode] 编码
+         * @param {number} [createOrgDirectorSysPosOrderNo] 排序
+         * @param {string} [createOrgDirectorSysPosRemark] 备注
+         * @param {StatusEnum} [createOrgDirectorSysPosStatus] 状态
+         * @param {number} [createOrgDirectorSysPosTenantId] 租户Id
+         * @param {Date} [createOrgDirectorSysPosCreateTime] 创建时间
+         * @param {Date} [createOrgDirectorSysPosUpdateTime] 更新时间
+         * @param {number} [createOrgDirectorSysPosCreateUserId] 创建者Id
+         * @param {string} [createOrgDirectorSysPosCreateUserName] 创建者姓名
+         * @param {number} [createOrgDirectorSysPosUpdateUserId] 修改者Id
+         * @param {string} [createOrgDirectorSysPosUpdateUserName] 修改者姓名
+         * @param {boolean} [createOrgDirectorSysPosIsDelete] 软删除
+         * @param {number} [createOrgDirectorSysPosId] 雪花Id
+         * @param {string} [createOrgDirectorJobNum] 工号
+         * @param {string} [createOrgDirectorPosLevel] 职级
+         * @param {string} [createOrgDirectorPosTitle] 职称
+         * @param {string} [createOrgDirectorExpertise] 擅长领域
+         * @param {string} [createOrgDirectorOfficeZone] 办公区域
+         * @param {string} [createOrgDirectorOffice] 办公室
+         * @param {Date} [createOrgDirectorJoinDate] 入职日期
+         * @param {string} [createOrgDirectorLastLoginIp] 最新登录Ip
+         * @param {string} [createOrgDirectorLastLoginAddress] 最新登录地点
+         * @param {Date} [createOrgDirectorLastLoginTime] 最新登录时间
+         * @param {string} [createOrgDirectorLastLoginDevice] 最新登录设备
+         * @param {string} [createOrgDirectorSignature] 电子签名
+         * @param {number} [createOrgDirectorTokenVersion] Token版本号
+         * @param {Date} [createOrgDirectorLastChangePasswordTime] 最新密码修改时间
+         * @param {number} [createOrgDirectorTenantId] 租户Id
+         * @param {Date} [createOrgDirectorCreateTime] 创建时间
+         * @param {Date} [createOrgDirectorUpdateTime] 更新时间
+         * @param {number} [createOrgDirectorCreateUserId] 创建者Id
+         * @param {string} [createOrgDirectorCreateUserName] 创建者姓名
+         * @param {number} [createOrgDirectorUpdateUserId] 修改者Id
+         * @param {string} [createOrgDirectorUpdateUserName] 修改者姓名
+         * @param {boolean} [createOrgDirectorIsDelete] 软删除
+         * @param {number} [createOrgDirectorId] 雪花Id
+         * @param {number} [createOrgLongitude] 经度
+         * @param {number} [createOrgLatitude] 维度
+         * @param {number} [createOrgOrderNo] 排序
+         * @param {StatusEnum} [createOrgStatus] 状态
+         * @param {string} [createOrgRemark] 备注
+         * @param {Array<SysOrg>} [createOrgChildren] 机构子项
+         * @param {boolean} [createOrgDisabled] 是否禁止选中
+         * @param {number} [createOrgTenantId] 租户Id
+         * @param {Date} [createOrgCreateTime] 创建时间
+         * @param {Date} [createOrgUpdateTime] 更新时间
+         * @param {number} [createOrgCreateUserId] 创建者Id
+         * @param {string} [createOrgCreateUserName] 创建者姓名
+         * @param {number} [createOrgUpdateUserId] 修改者Id
+         * @param {string} [createOrgUpdateUserName] 修改者姓名
+         * @param {boolean} [createOrgIsDelete] 软删除
+         * @param {number} [createOrgId] 雪花Id
+         * @param {string} [createOrgName] 创建者部门名称
+         * @param {Date} [createTime] 创建时间
+         * @param {Date} [updateTime] 更新时间
+         * @param {number} [createUserId] 创建者Id
+         * @param {string} [createUserName] 创建者姓名
+         * @param {number} [updateUserId] 修改者Id
+         * @param {string} [updateUserName] 修改者姓名
+         * @param {boolean} [isDelete] 软删除
+         * @param {number} [id] 雪花Id
+         * @param {string} [provider] 提供者
+         * @param {string} [bucketName] 仓储名称
+         * @param {string} [fileName] 文件名称（源文件名）
+         * @param {string} [suffix] 文件后缀
+         * @param {string} [filePath] 存储路径
+         * @param {number} [sizeKb] 文件大小KB
+         * @param {string} [sizeInfo] 文件大小信息-计算后的
+         * @param {string} [url] 外链地址-OSS上传后生成外链地址方便前端预览
+         * @param {string} [fileMd5] 文件MD5
+         * @param {string} [relationName] 关联对象名称（如子对象）
          * @param {number} [relationId] 关联对象Id
-         * @param {string} [relationName] 关联对象名称
+         * @param {number} [belongId] 所属Id（如主对象）
+         * @param {string} [fileType] 文件类别
+         * @param {boolean} [isPublic] 是否公开  若为true则所有人都可以查看，默认只有自己或有权限的可以查看
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async apiSysFileFileGet(id: number, fileName?: string, fileType?: string, isPublic?: boolean, url?: string, belongId?: number, relationId?: number, relationName?: string, options?: AxiosRequestConfig): Promise<AxiosResponse<AdminResultSysFile>> {
-            return SysFileApiFp(configuration).apiSysFileFileGet(id, fileName, fileType, isPublic, url, belongId, relationId, relationName, options).then((request) => request(axios, basePath));
+        async apiSysFileFileGet(createOrgName: string, createOrgDirectorAccount: string, createOrgDirectorSysOrgName: string, createOrgDirectorManagerUserAccount: string, createOrgDirectorManagerUserSysOrgName: string, createOrgDirectorManagerUserSysPosName: string, createOrgDirectorSysPosName: string, tenantId?: number, createOrgId?: number, createOrgPid?: number, createOrgCode?: string, createOrgLevel?: number, createOrgType?: string, createOrgDirectorId?: number, createOrgDirectorPassword?: string, createOrgDirectorRealName?: string, createOrgDirectorNickName?: string, createOrgDirectorAvatar?: string, createOrgDirectorSex?: GenderEnum, createOrgDirectorAge?: number, createOrgDirectorBirthday?: Date, createOrgDirectorNation?: string, createOrgDirectorPhone?: string, createOrgDirectorCardType?: CardTypeEnum, createOrgDirectorIdCardNum?: string, createOrgDirectorEmail?: string, createOrgDirectorAddress?: string, createOrgDirectorCultureLevel?: CultureLevelEnum, createOrgDirectorPoliticalOutlook?: string, createOrgDirectorCollege?: string, createOrgDirectorOfficePhone?: string, createOrgDirectorEmergencyContact?: string, createOrgDirectorEmergencyPhone?: string, createOrgDirectorEmergencyAddress?: string, createOrgDirectorIntroduction?: string, createOrgDirectorOrderNo?: number, createOrgDirectorStatus?: StatusEnum, createOrgDirectorRemark?: string, createOrgDirectorAccountType?: AccountTypeEnum, createOrgDirectorOrgId?: number, createOrgDirectorSysOrgPid?: number, createOrgDirectorSysOrgCode?: string, createOrgDirectorSysOrgLevel?: number, createOrgDirectorSysOrgType?: string, createOrgDirectorSysOrgDirectorId?: number, createOrgDirectorSysOrgDirector?: SysUser, createOrgDirectorSysOrgLongitude?: number, createOrgDirectorSysOrgLatitude?: number, createOrgDirectorSysOrgOrderNo?: number, createOrgDirectorSysOrgStatus?: StatusEnum, createOrgDirectorSysOrgRemark?: string, createOrgDirectorSysOrgChildren?: Array<SysOrg>, createOrgDirectorSysOrgDisabled?: boolean, createOrgDirectorSysOrgTenantId?: number, createOrgDirectorSysOrgCreateTime?: Date, createOrgDirectorSysOrgUpdateTime?: Date, createOrgDirectorSysOrgCreateUserId?: number, createOrgDirectorSysOrgCreateUserName?: string, createOrgDirectorSysOrgUpdateUserId?: number, createOrgDirectorSysOrgUpdateUserName?: string, createOrgDirectorSysOrgIsDelete?: boolean, createOrgDirectorSysOrgId?: number, createOrgDirectorManagerUserId?: number, createOrgDirectorManagerUserPassword?: string, createOrgDirectorManagerUserRealName?: string, createOrgDirectorManagerUserNickName?: string, createOrgDirectorManagerUserAvatar?: string, createOrgDirectorManagerUserSex?: GenderEnum, createOrgDirectorManagerUserAge?: number, createOrgDirectorManagerUserBirthday?: Date, createOrgDirectorManagerUserNation?: string, createOrgDirectorManagerUserPhone?: string, createOrgDirectorManagerUserCardType?: CardTypeEnum, createOrgDirectorManagerUserIdCardNum?: string, createOrgDirectorManagerUserEmail?: string, createOrgDirectorManagerUserAddress?: string, createOrgDirectorManagerUserCultureLevel?: CultureLevelEnum, createOrgDirectorManagerUserPoliticalOutlook?: string, createOrgDirectorManagerUserCollege?: string, createOrgDirectorManagerUserOfficePhone?: string, createOrgDirectorManagerUserEmergencyContact?: string, createOrgDirectorManagerUserEmergencyPhone?: string, createOrgDirectorManagerUserEmergencyAddress?: string, createOrgDirectorManagerUserIntroduction?: string, createOrgDirectorManagerUserOrderNo?: number, createOrgDirectorManagerUserStatus?: StatusEnum, createOrgDirectorManagerUserRemark?: string, createOrgDirectorManagerUserAccountType?: AccountTypeEnum, createOrgDirectorManagerUserOrgId?: number, createOrgDirectorManagerUserSysOrgPid?: number, createOrgDirectorManagerUserSysOrgCode?: string, createOrgDirectorManagerUserSysOrgLevel?: number, createOrgDirectorManagerUserSysOrgType?: string, createOrgDirectorManagerUserSysOrgDirectorId?: number, createOrgDirectorManagerUserSysOrgDirector?: SysUser, createOrgDirectorManagerUserSysOrgLongitude?: number, createOrgDirectorManagerUserSysOrgLatitude?: number, createOrgDirectorManagerUserSysOrgOrderNo?: number, createOrgDirectorManagerUserSysOrgStatus?: StatusEnum, createOrgDirectorManagerUserSysOrgRemark?: string, createOrgDirectorManagerUserSysOrgChildren?: Array<SysOrg>, createOrgDirectorManagerUserSysOrgDisabled?: boolean, createOrgDirectorManagerUserSysOrgTenantId?: number, createOrgDirectorManagerUserSysOrgCreateTime?: Date, createOrgDirectorManagerUserSysOrgUpdateTime?: Date, createOrgDirectorManagerUserSysOrgCreateUserId?: number, createOrgDirectorManagerUserSysOrgCreateUserName?: string, createOrgDirectorManagerUserSysOrgUpdateUserId?: number, createOrgDirectorManagerUserSysOrgUpdateUserName?: string, createOrgDirectorManagerUserSysOrgIsDelete?: boolean, createOrgDirectorManagerUserSysOrgId?: number, createOrgDirectorManagerUserManagerUserId?: number, createOrgDirectorManagerUserManagerUser?: SysUser, createOrgDirectorManagerUserPosId?: number, createOrgDirectorManagerUserSysPosCode?: string, createOrgDirectorManagerUserSysPosOrderNo?: number, createOrgDirectorManagerUserSysPosRemark?: string, createOrgDirectorManagerUserSysPosStatus?: StatusEnum, createOrgDirectorManagerUserSysPosTenantId?: number, createOrgDirectorManagerUserSysPosCreateTime?: Date, createOrgDirectorManagerUserSysPosUpdateTime?: Date, createOrgDirectorManagerUserSysPosCreateUserId?: number, createOrgDirectorManagerUserSysPosCreateUserName?: string, createOrgDirectorManagerUserSysPosUpdateUserId?: number, createOrgDirectorManagerUserSysPosUpdateUserName?: string, createOrgDirectorManagerUserSysPosIsDelete?: boolean, createOrgDirectorManagerUserSysPosId?: number, createOrgDirectorManagerUserJobNum?: string, createOrgDirectorManagerUserPosLevel?: string, createOrgDirectorManagerUserPosTitle?: string, createOrgDirectorManagerUserExpertise?: string, createOrgDirectorManagerUserOfficeZone?: string, createOrgDirectorManagerUserOffice?: string, createOrgDirectorManagerUserJoinDate?: Date, createOrgDirectorManagerUserLastLoginIp?: string, createOrgDirectorManagerUserLastLoginAddress?: string, createOrgDirectorManagerUserLastLoginTime?: Date, createOrgDirectorManagerUserLastLoginDevice?: string, createOrgDirectorManagerUserSignature?: string, createOrgDirectorManagerUserTokenVersion?: number, createOrgDirectorManagerUserLastChangePasswordTime?: Date, createOrgDirectorManagerUserTenantId?: number, createOrgDirectorManagerUserCreateTime?: Date, createOrgDirectorManagerUserUpdateTime?: Date, createOrgDirectorManagerUserCreateUserId?: number, createOrgDirectorManagerUserCreateUserName?: string, createOrgDirectorManagerUserUpdateUserId?: number, createOrgDirectorManagerUserUpdateUserName?: string, createOrgDirectorManagerUserIsDelete?: boolean, createOrgDirectorManagerUserId?: number, createOrgDirectorPosId?: number, createOrgDirectorSysPosCode?: string, createOrgDirectorSysPosOrderNo?: number, createOrgDirectorSysPosRemark?: string, createOrgDirectorSysPosStatus?: StatusEnum, createOrgDirectorSysPosTenantId?: number, createOrgDirectorSysPosCreateTime?: Date, createOrgDirectorSysPosUpdateTime?: Date, createOrgDirectorSysPosCreateUserId?: number, createOrgDirectorSysPosCreateUserName?: string, createOrgDirectorSysPosUpdateUserId?: number, createOrgDirectorSysPosUpdateUserName?: string, createOrgDirectorSysPosIsDelete?: boolean, createOrgDirectorSysPosId?: number, createOrgDirectorJobNum?: string, createOrgDirectorPosLevel?: string, createOrgDirectorPosTitle?: string, createOrgDirectorExpertise?: string, createOrgDirectorOfficeZone?: string, createOrgDirectorOffice?: string, createOrgDirectorJoinDate?: Date, createOrgDirectorLastLoginIp?: string, createOrgDirectorLastLoginAddress?: string, createOrgDirectorLastLoginTime?: Date, createOrgDirectorLastLoginDevice?: string, createOrgDirectorSignature?: string, createOrgDirectorTokenVersion?: number, createOrgDirectorLastChangePasswordTime?: Date, createOrgDirectorTenantId?: number, createOrgDirectorCreateTime?: Date, createOrgDirectorUpdateTime?: Date, createOrgDirectorCreateUserId?: number, createOrgDirectorCreateUserName?: string, createOrgDirectorUpdateUserId?: number, createOrgDirectorUpdateUserName?: string, createOrgDirectorIsDelete?: boolean, createOrgDirectorId?: number, createOrgLongitude?: number, createOrgLatitude?: number, createOrgOrderNo?: number, createOrgStatus?: StatusEnum, createOrgRemark?: string, createOrgChildren?: Array<SysOrg>, createOrgDisabled?: boolean, createOrgTenantId?: number, createOrgCreateTime?: Date, createOrgUpdateTime?: Date, createOrgCreateUserId?: number, createOrgCreateUserName?: string, createOrgUpdateUserId?: number, createOrgUpdateUserName?: string, createOrgIsDelete?: boolean, createOrgId?: number, createOrgName?: string, createTime?: Date, updateTime?: Date, createUserId?: number, createUserName?: string, updateUserId?: number, updateUserName?: string, isDelete?: boolean, id?: number, provider?: string, bucketName?: string, fileName?: string, suffix?: string, filePath?: string, sizeKb?: number, sizeInfo?: string, url?: string, fileMd5?: string, relationName?: string, relationId?: number, belongId?: number, fileType?: string, isPublic?: boolean, options?: AxiosRequestConfig): Promise<AxiosResponse<AdminResultSysFile>> {
+            return SysFileApiFp(configuration).apiSysFileFileGet(createOrgName, createOrgDirectorAccount, createOrgDirectorSysOrgName, createOrgDirectorManagerUserAccount, createOrgDirectorManagerUserSysOrgName, createOrgDirectorManagerUserSysPosName, createOrgDirectorSysPosName, tenantId, createOrgId, createOrgPid, createOrgCode, createOrgLevel, createOrgType, createOrgDirectorId, createOrgDirectorPassword, createOrgDirectorRealName, createOrgDirectorNickName, createOrgDirectorAvatar, createOrgDirectorSex, createOrgDirectorAge, createOrgDirectorBirthday, createOrgDirectorNation, createOrgDirectorPhone, createOrgDirectorCardType, createOrgDirectorIdCardNum, createOrgDirectorEmail, createOrgDirectorAddress, createOrgDirectorCultureLevel, createOrgDirectorPoliticalOutlook, createOrgDirectorCollege, createOrgDirectorOfficePhone, createOrgDirectorEmergencyContact, createOrgDirectorEmergencyPhone, createOrgDirectorEmergencyAddress, createOrgDirectorIntroduction, createOrgDirectorOrderNo, createOrgDirectorStatus, createOrgDirectorRemark, createOrgDirectorAccountType, createOrgDirectorOrgId, createOrgDirectorSysOrgPid, createOrgDirectorSysOrgCode, createOrgDirectorSysOrgLevel, createOrgDirectorSysOrgType, createOrgDirectorSysOrgDirectorId, createOrgDirectorSysOrgDirector, createOrgDirectorSysOrgLongitude, createOrgDirectorSysOrgLatitude, createOrgDirectorSysOrgOrderNo, createOrgDirectorSysOrgStatus, createOrgDirectorSysOrgRemark, createOrgDirectorSysOrgChildren, createOrgDirectorSysOrgDisabled, createOrgDirectorSysOrgTenantId, createOrgDirectorSysOrgCreateTime, createOrgDirectorSysOrgUpdateTime, createOrgDirectorSysOrgCreateUserId, createOrgDirectorSysOrgCreateUserName, createOrgDirectorSysOrgUpdateUserId, createOrgDirectorSysOrgUpdateUserName, createOrgDirectorSysOrgIsDelete, createOrgDirectorSysOrgId, createOrgDirectorManagerUserId, createOrgDirectorManagerUserPassword, createOrgDirectorManagerUserRealName, createOrgDirectorManagerUserNickName, createOrgDirectorManagerUserAvatar, createOrgDirectorManagerUserSex, createOrgDirectorManagerUserAge, createOrgDirectorManagerUserBirthday, createOrgDirectorManagerUserNation, createOrgDirectorManagerUserPhone, createOrgDirectorManagerUserCardType, createOrgDirectorManagerUserIdCardNum, createOrgDirectorManagerUserEmail, createOrgDirectorManagerUserAddress, createOrgDirectorManagerUserCultureLevel, createOrgDirectorManagerUserPoliticalOutlook, createOrgDirectorManagerUserCollege, createOrgDirectorManagerUserOfficePhone, createOrgDirectorManagerUserEmergencyContact, createOrgDirectorManagerUserEmergencyPhone, createOrgDirectorManagerUserEmergencyAddress, createOrgDirectorManagerUserIntroduction, createOrgDirectorManagerUserOrderNo, createOrgDirectorManagerUserStatus, createOrgDirectorManagerUserRemark, createOrgDirectorManagerUserAccountType, createOrgDirectorManagerUserOrgId, createOrgDirectorManagerUserSysOrgPid, createOrgDirectorManagerUserSysOrgCode, createOrgDirectorManagerUserSysOrgLevel, createOrgDirectorManagerUserSysOrgType, createOrgDirectorManagerUserSysOrgDirectorId, createOrgDirectorManagerUserSysOrgDirector, createOrgDirectorManagerUserSysOrgLongitude, createOrgDirectorManagerUserSysOrgLatitude, createOrgDirectorManagerUserSysOrgOrderNo, createOrgDirectorManagerUserSysOrgStatus, createOrgDirectorManagerUserSysOrgRemark, createOrgDirectorManagerUserSysOrgChildren, createOrgDirectorManagerUserSysOrgDisabled, createOrgDirectorManagerUserSysOrgTenantId, createOrgDirectorManagerUserSysOrgCreateTime, createOrgDirectorManagerUserSysOrgUpdateTime, createOrgDirectorManagerUserSysOrgCreateUserId, createOrgDirectorManagerUserSysOrgCreateUserName, createOrgDirectorManagerUserSysOrgUpdateUserId, createOrgDirectorManagerUserSysOrgUpdateUserName, createOrgDirectorManagerUserSysOrgIsDelete, createOrgDirectorManagerUserSysOrgId, createOrgDirectorManagerUserManagerUserId, createOrgDirectorManagerUserManagerUser, createOrgDirectorManagerUserPosId, createOrgDirectorManagerUserSysPosCode, createOrgDirectorManagerUserSysPosOrderNo, createOrgDirectorManagerUserSysPosRemark, createOrgDirectorManagerUserSysPosStatus, createOrgDirectorManagerUserSysPosTenantId, createOrgDirectorManagerUserSysPosCreateTime, createOrgDirectorManagerUserSysPosUpdateTime, createOrgDirectorManagerUserSysPosCreateUserId, createOrgDirectorManagerUserSysPosCreateUserName, createOrgDirectorManagerUserSysPosUpdateUserId, createOrgDirectorManagerUserSysPosUpdateUserName, createOrgDirectorManagerUserSysPosIsDelete, createOrgDirectorManagerUserSysPosId, createOrgDirectorManagerUserJobNum, createOrgDirectorManagerUserPosLevel, createOrgDirectorManagerUserPosTitle, createOrgDirectorManagerUserExpertise, createOrgDirectorManagerUserOfficeZone, createOrgDirectorManagerUserOffice, createOrgDirectorManagerUserJoinDate, createOrgDirectorManagerUserLastLoginIp, createOrgDirectorManagerUserLastLoginAddress, createOrgDirectorManagerUserLastLoginTime, createOrgDirectorManagerUserLastLoginDevice, createOrgDirectorManagerUserSignature, createOrgDirectorManagerUserTokenVersion, createOrgDirectorManagerUserLastChangePasswordTime, createOrgDirectorManagerUserTenantId, createOrgDirectorManagerUserCreateTime, createOrgDirectorManagerUserUpdateTime, createOrgDirectorManagerUserCreateUserId, createOrgDirectorManagerUserCreateUserName, createOrgDirectorManagerUserUpdateUserId, createOrgDirectorManagerUserUpdateUserName, createOrgDirectorManagerUserIsDelete, createOrgDirectorManagerUserId, createOrgDirectorPosId, createOrgDirectorSysPosCode, createOrgDirectorSysPosOrderNo, createOrgDirectorSysPosRemark, createOrgDirectorSysPosStatus, createOrgDirectorSysPosTenantId, createOrgDirectorSysPosCreateTime, createOrgDirectorSysPosUpdateTime, createOrgDirectorSysPosCreateUserId, createOrgDirectorSysPosCreateUserName, createOrgDirectorSysPosUpdateUserId, createOrgDirectorSysPosUpdateUserName, createOrgDirectorSysPosIsDelete, createOrgDirectorSysPosId, createOrgDirectorJobNum, createOrgDirectorPosLevel, createOrgDirectorPosTitle, createOrgDirectorExpertise, createOrgDirectorOfficeZone, createOrgDirectorOffice, createOrgDirectorJoinDate, createOrgDirectorLastLoginIp, createOrgDirectorLastLoginAddress, createOrgDirectorLastLoginTime, createOrgDirectorLastLoginDevice, createOrgDirectorSignature, createOrgDirectorTokenVersion, createOrgDirectorLastChangePasswordTime, createOrgDirectorTenantId, createOrgDirectorCreateTime, createOrgDirectorUpdateTime, createOrgDirectorCreateUserId, createOrgDirectorCreateUserName, createOrgDirectorUpdateUserId, createOrgDirectorUpdateUserName, createOrgDirectorIsDelete, createOrgDirectorId, createOrgLongitude, createOrgLatitude, createOrgOrderNo, createOrgStatus, createOrgRemark, createOrgChildren, createOrgDisabled, createOrgTenantId, createOrgCreateTime, createOrgUpdateTime, createOrgCreateUserId, createOrgCreateUserName, createOrgUpdateUserId, createOrgUpdateUserName, createOrgIsDelete, createOrgId, createOrgName, createTime, updateTime, createUserId, createUserName, updateUserId, updateUserName, isDelete, id, provider, bucketName, fileName, suffix, filePath, sizeKb, sizeInfo, url, fileMd5, relationName, relationId, belongId, fileType, isPublic, options).then((request) => request(axios, basePath));
         },
         /**
          * 
@@ -1047,22 +3992,22 @@ export const SysFileApiFactory = function (configuration?: Configuration, basePa
          * @summary 根据关联查询附件
          * @param {string} [relationName] 关联对象名称
          * @param {number} [relationId] 关联对象Id
-         * @param {string} [fileTypes] 文件，多个以\&quot;,\&quot;分割
+         * @param {string} [fileTypes] 文件类型：多个以\&quot;,\&quot;分割
          * @param {number} [belongId] 所属Id
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async apiSysFileRelationFilesGet(relationName?: string, relationId?: number, fileTypes?: string, belongId?: number, options?: AxiosRequestConfig): Promise<AxiosResponse<AdminResultListFileOutput>> {
+        async apiSysFileRelationFilesGet(relationName?: string, relationId?: number, fileTypes?: string, belongId?: number, options?: AxiosRequestConfig): Promise<AxiosResponse<AdminResultListSysFile>> {
             return SysFileApiFp(configuration).apiSysFileRelationFilesGet(relationName, relationId, fileTypes, belongId, options).then((request) => request(axios, basePath));
         },
         /**
          * 
          * @summary 更新文件 🔖
-         * @param {FileInput} [body] 
+         * @param {SysFile} [body] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async apiSysFileUpdatePost(body?: FileInput, options?: AxiosRequestConfig): Promise<AxiosResponse<void>> {
+        async apiSysFileUpdatePost(body?: SysFile, options?: AxiosRequestConfig): Promise<AxiosResponse<void>> {
             return SysFileApiFp(configuration).apiSysFileUpdatePost(body, options).then((request) => request(axios, basePath));
         },
         /**
@@ -1089,17 +4034,240 @@ export const SysFileApiFactory = function (configuration?: Configuration, basePa
          * 
          * @summary 上传文件 🔖
          * @param {Blob} [file] 
+         * @param {string} [path] 
+         * @param {string} [savePath] 
+         * @param {string} [allowSuffix] 
+         * @param {string} [provider] 
+         * @param {string} [bucketName] 
+         * @param {string} [fileName] 
+         * @param {string} [suffix] 
+         * @param {string} [filePath] 
+         * @param {number} [sizeKb] 
+         * @param {string} [sizeInfo] 
+         * @param {string} [url] 
+         * @param {string} [fileMd5] 
+         * @param {string} [relationName] 
+         * @param {number} [relationId] 
+         * @param {number} [belongId] 
          * @param {string} [fileType] 
          * @param {boolean} [isPublic] 
-         * @param {string} [path] 
-         * @param {number} [belongId] 
-         * @param {number} [relationId] 
-         * @param {string} [relationName] 
+         * @param {number} [tenantId] 
+         * @param {number} [createOrgId2] 
+         * @param {number} [createOrgPid] 
+         * @param {string} [createOrgName2] 
+         * @param {string} [createOrgCode] 
+         * @param {number} [createOrgLevel] 
+         * @param {string} [createOrgType] 
+         * @param {number} [createOrgDirectorId2] 
+         * @param {string} [createOrgDirectorAccount] 
+         * @param {string} [createOrgDirectorPassword] 
+         * @param {string} [createOrgDirectorRealName] 
+         * @param {string} [createOrgDirectorNickName] 
+         * @param {string} [createOrgDirectorAvatar] 
+         * @param {GenderEnum} [createOrgDirectorSex] 
+         * @param {number} [createOrgDirectorAge] 
+         * @param {Date} [createOrgDirectorBirthday] 
+         * @param {string} [createOrgDirectorNation] 
+         * @param {string} [createOrgDirectorPhone] 
+         * @param {CardTypeEnum} [createOrgDirectorCardType] 
+         * @param {string} [createOrgDirectorIdCardNum] 
+         * @param {string} [createOrgDirectorEmail] 
+         * @param {string} [createOrgDirectorAddress] 
+         * @param {CultureLevelEnum} [createOrgDirectorCultureLevel] 
+         * @param {string} [createOrgDirectorPoliticalOutlook] 
+         * @param {string} [createOrgDirectorCollege] 
+         * @param {string} [createOrgDirectorOfficePhone] 
+         * @param {string} [createOrgDirectorEmergencyContact] 
+         * @param {string} [createOrgDirectorEmergencyPhone] 
+         * @param {string} [createOrgDirectorEmergencyAddress] 
+         * @param {string} [createOrgDirectorIntroduction] 
+         * @param {number} [createOrgDirectorOrderNo] 
+         * @param {StatusEnum} [createOrgDirectorStatus] 
+         * @param {string} [createOrgDirectorRemark] 
+         * @param {AccountTypeEnum} [createOrgDirectorAccountType] 
+         * @param {number} [createOrgDirectorOrgId] 
+         * @param {number} [createOrgDirectorSysOrgPid] 
+         * @param {string} [createOrgDirectorSysOrgName] 
+         * @param {string} [createOrgDirectorSysOrgCode] 
+         * @param {number} [createOrgDirectorSysOrgLevel] 
+         * @param {string} [createOrgDirectorSysOrgType] 
+         * @param {number} [createOrgDirectorSysOrgDirectorId] 
+         * @param {SysUser} [createOrgDirectorSysOrgDirector] 
+         * @param {number} [createOrgDirectorSysOrgLongitude] 
+         * @param {number} [createOrgDirectorSysOrgLatitude] 
+         * @param {number} [createOrgDirectorSysOrgOrderNo] 
+         * @param {StatusEnum} [createOrgDirectorSysOrgStatus] 
+         * @param {string} [createOrgDirectorSysOrgRemark] 
+         * @param {Array<SysOrg>} [createOrgDirectorSysOrgChildren] 
+         * @param {boolean} [createOrgDirectorSysOrgDisabled] 
+         * @param {number} [createOrgDirectorSysOrgTenantId] 
+         * @param {Date} [createOrgDirectorSysOrgCreateTime] 
+         * @param {Date} [createOrgDirectorSysOrgUpdateTime] 
+         * @param {number} [createOrgDirectorSysOrgCreateUserId] 
+         * @param {string} [createOrgDirectorSysOrgCreateUserName] 
+         * @param {number} [createOrgDirectorSysOrgUpdateUserId] 
+         * @param {string} [createOrgDirectorSysOrgUpdateUserName] 
+         * @param {boolean} [createOrgDirectorSysOrgIsDelete] 
+         * @param {number} [createOrgDirectorSysOrgId] 
+         * @param {number} [createOrgDirectorManagerUserId2] 
+         * @param {string} [createOrgDirectorManagerUserAccount] 
+         * @param {string} [createOrgDirectorManagerUserPassword] 
+         * @param {string} [createOrgDirectorManagerUserRealName] 
+         * @param {string} [createOrgDirectorManagerUserNickName] 
+         * @param {string} [createOrgDirectorManagerUserAvatar] 
+         * @param {GenderEnum} [createOrgDirectorManagerUserSex] 
+         * @param {number} [createOrgDirectorManagerUserAge] 
+         * @param {Date} [createOrgDirectorManagerUserBirthday] 
+         * @param {string} [createOrgDirectorManagerUserNation] 
+         * @param {string} [createOrgDirectorManagerUserPhone] 
+         * @param {CardTypeEnum} [createOrgDirectorManagerUserCardType] 
+         * @param {string} [createOrgDirectorManagerUserIdCardNum] 
+         * @param {string} [createOrgDirectorManagerUserEmail] 
+         * @param {string} [createOrgDirectorManagerUserAddress] 
+         * @param {CultureLevelEnum} [createOrgDirectorManagerUserCultureLevel] 
+         * @param {string} [createOrgDirectorManagerUserPoliticalOutlook] 
+         * @param {string} [createOrgDirectorManagerUserCollege] 
+         * @param {string} [createOrgDirectorManagerUserOfficePhone] 
+         * @param {string} [createOrgDirectorManagerUserEmergencyContact] 
+         * @param {string} [createOrgDirectorManagerUserEmergencyPhone] 
+         * @param {string} [createOrgDirectorManagerUserEmergencyAddress] 
+         * @param {string} [createOrgDirectorManagerUserIntroduction] 
+         * @param {number} [createOrgDirectorManagerUserOrderNo] 
+         * @param {StatusEnum} [createOrgDirectorManagerUserStatus] 
+         * @param {string} [createOrgDirectorManagerUserRemark] 
+         * @param {AccountTypeEnum} [createOrgDirectorManagerUserAccountType] 
+         * @param {number} [createOrgDirectorManagerUserOrgId] 
+         * @param {number} [createOrgDirectorManagerUserSysOrgPid] 
+         * @param {string} [createOrgDirectorManagerUserSysOrgName] 
+         * @param {string} [createOrgDirectorManagerUserSysOrgCode] 
+         * @param {number} [createOrgDirectorManagerUserSysOrgLevel] 
+         * @param {string} [createOrgDirectorManagerUserSysOrgType] 
+         * @param {number} [createOrgDirectorManagerUserSysOrgDirectorId] 
+         * @param {SysUser} [createOrgDirectorManagerUserSysOrgDirector] 
+         * @param {number} [createOrgDirectorManagerUserSysOrgLongitude] 
+         * @param {number} [createOrgDirectorManagerUserSysOrgLatitude] 
+         * @param {number} [createOrgDirectorManagerUserSysOrgOrderNo] 
+         * @param {StatusEnum} [createOrgDirectorManagerUserSysOrgStatus] 
+         * @param {string} [createOrgDirectorManagerUserSysOrgRemark] 
+         * @param {Array<SysOrg>} [createOrgDirectorManagerUserSysOrgChildren] 
+         * @param {boolean} [createOrgDirectorManagerUserSysOrgDisabled] 
+         * @param {number} [createOrgDirectorManagerUserSysOrgTenantId] 
+         * @param {Date} [createOrgDirectorManagerUserSysOrgCreateTime] 
+         * @param {Date} [createOrgDirectorManagerUserSysOrgUpdateTime] 
+         * @param {number} [createOrgDirectorManagerUserSysOrgCreateUserId] 
+         * @param {string} [createOrgDirectorManagerUserSysOrgCreateUserName] 
+         * @param {number} [createOrgDirectorManagerUserSysOrgUpdateUserId] 
+         * @param {string} [createOrgDirectorManagerUserSysOrgUpdateUserName] 
+         * @param {boolean} [createOrgDirectorManagerUserSysOrgIsDelete] 
+         * @param {number} [createOrgDirectorManagerUserSysOrgId] 
+         * @param {number} [createOrgDirectorManagerUserManagerUserId] 
+         * @param {SysUser} [createOrgDirectorManagerUserManagerUser] 
+         * @param {number} [createOrgDirectorManagerUserPosId] 
+         * @param {string} [createOrgDirectorManagerUserSysPosName] 
+         * @param {string} [createOrgDirectorManagerUserSysPosCode] 
+         * @param {number} [createOrgDirectorManagerUserSysPosOrderNo] 
+         * @param {string} [createOrgDirectorManagerUserSysPosRemark] 
+         * @param {StatusEnum} [createOrgDirectorManagerUserSysPosStatus] 
+         * @param {number} [createOrgDirectorManagerUserSysPosTenantId] 
+         * @param {Date} [createOrgDirectorManagerUserSysPosCreateTime] 
+         * @param {Date} [createOrgDirectorManagerUserSysPosUpdateTime] 
+         * @param {number} [createOrgDirectorManagerUserSysPosCreateUserId] 
+         * @param {string} [createOrgDirectorManagerUserSysPosCreateUserName] 
+         * @param {number} [createOrgDirectorManagerUserSysPosUpdateUserId] 
+         * @param {string} [createOrgDirectorManagerUserSysPosUpdateUserName] 
+         * @param {boolean} [createOrgDirectorManagerUserSysPosIsDelete] 
+         * @param {number} [createOrgDirectorManagerUserSysPosId] 
+         * @param {string} [createOrgDirectorManagerUserJobNum] 
+         * @param {string} [createOrgDirectorManagerUserPosLevel] 
+         * @param {string} [createOrgDirectorManagerUserPosTitle] 
+         * @param {string} [createOrgDirectorManagerUserExpertise] 
+         * @param {string} [createOrgDirectorManagerUserOfficeZone] 
+         * @param {string} [createOrgDirectorManagerUserOffice] 
+         * @param {Date} [createOrgDirectorManagerUserJoinDate] 
+         * @param {string} [createOrgDirectorManagerUserLastLoginIp] 
+         * @param {string} [createOrgDirectorManagerUserLastLoginAddress] 
+         * @param {Date} [createOrgDirectorManagerUserLastLoginTime] 
+         * @param {string} [createOrgDirectorManagerUserLastLoginDevice] 
+         * @param {string} [createOrgDirectorManagerUserSignature] 
+         * @param {number} [createOrgDirectorManagerUserTokenVersion] 
+         * @param {Date} [createOrgDirectorManagerUserLastChangePasswordTime] 
+         * @param {number} [createOrgDirectorManagerUserTenantId] 
+         * @param {Date} [createOrgDirectorManagerUserCreateTime] 
+         * @param {Date} [createOrgDirectorManagerUserUpdateTime] 
+         * @param {number} [createOrgDirectorManagerUserCreateUserId] 
+         * @param {string} [createOrgDirectorManagerUserCreateUserName] 
+         * @param {number} [createOrgDirectorManagerUserUpdateUserId] 
+         * @param {string} [createOrgDirectorManagerUserUpdateUserName] 
+         * @param {boolean} [createOrgDirectorManagerUserIsDelete] 
+         * @param {number} [createOrgDirectorManagerUserId] 
+         * @param {number} [createOrgDirectorPosId] 
+         * @param {string} [createOrgDirectorSysPosName] 
+         * @param {string} [createOrgDirectorSysPosCode] 
+         * @param {number} [createOrgDirectorSysPosOrderNo] 
+         * @param {string} [createOrgDirectorSysPosRemark] 
+         * @param {StatusEnum} [createOrgDirectorSysPosStatus] 
+         * @param {number} [createOrgDirectorSysPosTenantId] 
+         * @param {Date} [createOrgDirectorSysPosCreateTime] 
+         * @param {Date} [createOrgDirectorSysPosUpdateTime] 
+         * @param {number} [createOrgDirectorSysPosCreateUserId] 
+         * @param {string} [createOrgDirectorSysPosCreateUserName] 
+         * @param {number} [createOrgDirectorSysPosUpdateUserId] 
+         * @param {string} [createOrgDirectorSysPosUpdateUserName] 
+         * @param {boolean} [createOrgDirectorSysPosIsDelete] 
+         * @param {number} [createOrgDirectorSysPosId] 
+         * @param {string} [createOrgDirectorJobNum] 
+         * @param {string} [createOrgDirectorPosLevel] 
+         * @param {string} [createOrgDirectorPosTitle] 
+         * @param {string} [createOrgDirectorExpertise] 
+         * @param {string} [createOrgDirectorOfficeZone] 
+         * @param {string} [createOrgDirectorOffice] 
+         * @param {Date} [createOrgDirectorJoinDate] 
+         * @param {string} [createOrgDirectorLastLoginIp] 
+         * @param {string} [createOrgDirectorLastLoginAddress] 
+         * @param {Date} [createOrgDirectorLastLoginTime] 
+         * @param {string} [createOrgDirectorLastLoginDevice] 
+         * @param {string} [createOrgDirectorSignature] 
+         * @param {number} [createOrgDirectorTokenVersion] 
+         * @param {Date} [createOrgDirectorLastChangePasswordTime] 
+         * @param {number} [createOrgDirectorTenantId] 
+         * @param {Date} [createOrgDirectorCreateTime] 
+         * @param {Date} [createOrgDirectorUpdateTime] 
+         * @param {number} [createOrgDirectorCreateUserId] 
+         * @param {string} [createOrgDirectorCreateUserName] 
+         * @param {number} [createOrgDirectorUpdateUserId] 
+         * @param {string} [createOrgDirectorUpdateUserName] 
+         * @param {boolean} [createOrgDirectorIsDelete] 
+         * @param {number} [createOrgDirectorId] 
+         * @param {number} [createOrgLongitude] 
+         * @param {number} [createOrgLatitude] 
+         * @param {number} [createOrgOrderNo] 
+         * @param {StatusEnum} [createOrgStatus] 
+         * @param {string} [createOrgRemark] 
+         * @param {Array<SysOrg>} [createOrgChildren] 
+         * @param {boolean} [createOrgDisabled] 
+         * @param {number} [createOrgTenantId] 
+         * @param {Date} [createOrgCreateTime] 
+         * @param {Date} [createOrgUpdateTime] 
+         * @param {number} [createOrgCreateUserId] 
+         * @param {string} [createOrgCreateUserName] 
+         * @param {number} [createOrgUpdateUserId] 
+         * @param {string} [createOrgUpdateUserName] 
+         * @param {boolean} [createOrgIsDelete] 
+         * @param {number} [createOrgId] 
+         * @param {string} [createOrgName] 
+         * @param {Date} [createTime] 
+         * @param {Date} [updateTime] 
+         * @param {number} [createUserId] 
+         * @param {string} [createUserName] 
+         * @param {number} [updateUserId] 
+         * @param {string} [updateUserName] 
+         * @param {boolean} [isDelete] 
+         * @param {number} [id] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async apiSysFileUploadFilePostForm(file?: Blob, fileType?: string, isPublic?: boolean, path?: string, belongId?: number, relationId?: number, relationName?: string, options?: AxiosRequestConfig): Promise<AxiosResponse<AdminResultSysFile>> {
-            return SysFileApiFp(configuration).apiSysFileUploadFilePostForm(file, fileType, isPublic, path, belongId, relationId, relationName, options).then((request) => request(axios, basePath));
+        async apiSysFileUploadFilePostForm(file?: Blob, path?: string, savePath?: string, allowSuffix?: string, provider?: string, bucketName?: string, fileName?: string, suffix?: string, filePath?: string, sizeKb?: number, sizeInfo?: string, url?: string, fileMd5?: string, relationName?: string, relationId?: number, belongId?: number, fileType?: string, isPublic?: boolean, tenantId?: number, createOrgId2?: number, createOrgPid?: number, createOrgName2?: string, createOrgCode?: string, createOrgLevel?: number, createOrgType?: string, createOrgDirectorId2?: number, createOrgDirectorAccount?: string, createOrgDirectorPassword?: string, createOrgDirectorRealName?: string, createOrgDirectorNickName?: string, createOrgDirectorAvatar?: string, createOrgDirectorSex?: GenderEnum, createOrgDirectorAge?: number, createOrgDirectorBirthday?: Date, createOrgDirectorNation?: string, createOrgDirectorPhone?: string, createOrgDirectorCardType?: CardTypeEnum, createOrgDirectorIdCardNum?: string, createOrgDirectorEmail?: string, createOrgDirectorAddress?: string, createOrgDirectorCultureLevel?: CultureLevelEnum, createOrgDirectorPoliticalOutlook?: string, createOrgDirectorCollege?: string, createOrgDirectorOfficePhone?: string, createOrgDirectorEmergencyContact?: string, createOrgDirectorEmergencyPhone?: string, createOrgDirectorEmergencyAddress?: string, createOrgDirectorIntroduction?: string, createOrgDirectorOrderNo?: number, createOrgDirectorStatus?: StatusEnum, createOrgDirectorRemark?: string, createOrgDirectorAccountType?: AccountTypeEnum, createOrgDirectorOrgId?: number, createOrgDirectorSysOrgPid?: number, createOrgDirectorSysOrgName?: string, createOrgDirectorSysOrgCode?: string, createOrgDirectorSysOrgLevel?: number, createOrgDirectorSysOrgType?: string, createOrgDirectorSysOrgDirectorId?: number, createOrgDirectorSysOrgDirector?: SysUser, createOrgDirectorSysOrgLongitude?: number, createOrgDirectorSysOrgLatitude?: number, createOrgDirectorSysOrgOrderNo?: number, createOrgDirectorSysOrgStatus?: StatusEnum, createOrgDirectorSysOrgRemark?: string, createOrgDirectorSysOrgChildren?: Array<SysOrg>, createOrgDirectorSysOrgDisabled?: boolean, createOrgDirectorSysOrgTenantId?: number, createOrgDirectorSysOrgCreateTime?: Date, createOrgDirectorSysOrgUpdateTime?: Date, createOrgDirectorSysOrgCreateUserId?: number, createOrgDirectorSysOrgCreateUserName?: string, createOrgDirectorSysOrgUpdateUserId?: number, createOrgDirectorSysOrgUpdateUserName?: string, createOrgDirectorSysOrgIsDelete?: boolean, createOrgDirectorSysOrgId?: number, createOrgDirectorManagerUserId2?: number, createOrgDirectorManagerUserAccount?: string, createOrgDirectorManagerUserPassword?: string, createOrgDirectorManagerUserRealName?: string, createOrgDirectorManagerUserNickName?: string, createOrgDirectorManagerUserAvatar?: string, createOrgDirectorManagerUserSex?: GenderEnum, createOrgDirectorManagerUserAge?: number, createOrgDirectorManagerUserBirthday?: Date, createOrgDirectorManagerUserNation?: string, createOrgDirectorManagerUserPhone?: string, createOrgDirectorManagerUserCardType?: CardTypeEnum, createOrgDirectorManagerUserIdCardNum?: string, createOrgDirectorManagerUserEmail?: string, createOrgDirectorManagerUserAddress?: string, createOrgDirectorManagerUserCultureLevel?: CultureLevelEnum, createOrgDirectorManagerUserPoliticalOutlook?: string, createOrgDirectorManagerUserCollege?: string, createOrgDirectorManagerUserOfficePhone?: string, createOrgDirectorManagerUserEmergencyContact?: string, createOrgDirectorManagerUserEmergencyPhone?: string, createOrgDirectorManagerUserEmergencyAddress?: string, createOrgDirectorManagerUserIntroduction?: string, createOrgDirectorManagerUserOrderNo?: number, createOrgDirectorManagerUserStatus?: StatusEnum, createOrgDirectorManagerUserRemark?: string, createOrgDirectorManagerUserAccountType?: AccountTypeEnum, createOrgDirectorManagerUserOrgId?: number, createOrgDirectorManagerUserSysOrgPid?: number, createOrgDirectorManagerUserSysOrgName?: string, createOrgDirectorManagerUserSysOrgCode?: string, createOrgDirectorManagerUserSysOrgLevel?: number, createOrgDirectorManagerUserSysOrgType?: string, createOrgDirectorManagerUserSysOrgDirectorId?: number, createOrgDirectorManagerUserSysOrgDirector?: SysUser, createOrgDirectorManagerUserSysOrgLongitude?: number, createOrgDirectorManagerUserSysOrgLatitude?: number, createOrgDirectorManagerUserSysOrgOrderNo?: number, createOrgDirectorManagerUserSysOrgStatus?: StatusEnum, createOrgDirectorManagerUserSysOrgRemark?: string, createOrgDirectorManagerUserSysOrgChildren?: Array<SysOrg>, createOrgDirectorManagerUserSysOrgDisabled?: boolean, createOrgDirectorManagerUserSysOrgTenantId?: number, createOrgDirectorManagerUserSysOrgCreateTime?: Date, createOrgDirectorManagerUserSysOrgUpdateTime?: Date, createOrgDirectorManagerUserSysOrgCreateUserId?: number, createOrgDirectorManagerUserSysOrgCreateUserName?: string, createOrgDirectorManagerUserSysOrgUpdateUserId?: number, createOrgDirectorManagerUserSysOrgUpdateUserName?: string, createOrgDirectorManagerUserSysOrgIsDelete?: boolean, createOrgDirectorManagerUserSysOrgId?: number, createOrgDirectorManagerUserManagerUserId?: number, createOrgDirectorManagerUserManagerUser?: SysUser, createOrgDirectorManagerUserPosId?: number, createOrgDirectorManagerUserSysPosName?: string, createOrgDirectorManagerUserSysPosCode?: string, createOrgDirectorManagerUserSysPosOrderNo?: number, createOrgDirectorManagerUserSysPosRemark?: string, createOrgDirectorManagerUserSysPosStatus?: StatusEnum, createOrgDirectorManagerUserSysPosTenantId?: number, createOrgDirectorManagerUserSysPosCreateTime?: Date, createOrgDirectorManagerUserSysPosUpdateTime?: Date, createOrgDirectorManagerUserSysPosCreateUserId?: number, createOrgDirectorManagerUserSysPosCreateUserName?: string, createOrgDirectorManagerUserSysPosUpdateUserId?: number, createOrgDirectorManagerUserSysPosUpdateUserName?: string, createOrgDirectorManagerUserSysPosIsDelete?: boolean, createOrgDirectorManagerUserSysPosId?: number, createOrgDirectorManagerUserJobNum?: string, createOrgDirectorManagerUserPosLevel?: string, createOrgDirectorManagerUserPosTitle?: string, createOrgDirectorManagerUserExpertise?: string, createOrgDirectorManagerUserOfficeZone?: string, createOrgDirectorManagerUserOffice?: string, createOrgDirectorManagerUserJoinDate?: Date, createOrgDirectorManagerUserLastLoginIp?: string, createOrgDirectorManagerUserLastLoginAddress?: string, createOrgDirectorManagerUserLastLoginTime?: Date, createOrgDirectorManagerUserLastLoginDevice?: string, createOrgDirectorManagerUserSignature?: string, createOrgDirectorManagerUserTokenVersion?: number, createOrgDirectorManagerUserLastChangePasswordTime?: Date, createOrgDirectorManagerUserTenantId?: number, createOrgDirectorManagerUserCreateTime?: Date, createOrgDirectorManagerUserUpdateTime?: Date, createOrgDirectorManagerUserCreateUserId?: number, createOrgDirectorManagerUserCreateUserName?: string, createOrgDirectorManagerUserUpdateUserId?: number, createOrgDirectorManagerUserUpdateUserName?: string, createOrgDirectorManagerUserIsDelete?: boolean, createOrgDirectorManagerUserId?: number, createOrgDirectorPosId?: number, createOrgDirectorSysPosName?: string, createOrgDirectorSysPosCode?: string, createOrgDirectorSysPosOrderNo?: number, createOrgDirectorSysPosRemark?: string, createOrgDirectorSysPosStatus?: StatusEnum, createOrgDirectorSysPosTenantId?: number, createOrgDirectorSysPosCreateTime?: Date, createOrgDirectorSysPosUpdateTime?: Date, createOrgDirectorSysPosCreateUserId?: number, createOrgDirectorSysPosCreateUserName?: string, createOrgDirectorSysPosUpdateUserId?: number, createOrgDirectorSysPosUpdateUserName?: string, createOrgDirectorSysPosIsDelete?: boolean, createOrgDirectorSysPosId?: number, createOrgDirectorJobNum?: string, createOrgDirectorPosLevel?: string, createOrgDirectorPosTitle?: string, createOrgDirectorExpertise?: string, createOrgDirectorOfficeZone?: string, createOrgDirectorOffice?: string, createOrgDirectorJoinDate?: Date, createOrgDirectorLastLoginIp?: string, createOrgDirectorLastLoginAddress?: string, createOrgDirectorLastLoginTime?: Date, createOrgDirectorLastLoginDevice?: string, createOrgDirectorSignature?: string, createOrgDirectorTokenVersion?: number, createOrgDirectorLastChangePasswordTime?: Date, createOrgDirectorTenantId?: number, createOrgDirectorCreateTime?: Date, createOrgDirectorUpdateTime?: Date, createOrgDirectorCreateUserId?: number, createOrgDirectorCreateUserName?: string, createOrgDirectorUpdateUserId?: number, createOrgDirectorUpdateUserName?: string, createOrgDirectorIsDelete?: boolean, createOrgDirectorId?: number, createOrgLongitude?: number, createOrgLatitude?: number, createOrgOrderNo?: number, createOrgStatus?: StatusEnum, createOrgRemark?: string, createOrgChildren?: Array<SysOrg>, createOrgDisabled?: boolean, createOrgTenantId?: number, createOrgCreateTime?: Date, createOrgUpdateTime?: Date, createOrgCreateUserId?: number, createOrgCreateUserName?: string, createOrgUpdateUserId?: number, createOrgUpdateUserName?: string, createOrgIsDelete?: boolean, createOrgId?: number, createOrgName?: string, createTime?: Date, updateTime?: Date, createUserId?: number, createUserName?: string, updateUserId?: number, updateUserName?: string, isDelete?: boolean, id?: number, options?: AxiosRequestConfig): Promise<AxiosResponse<AdminResultSysFile>> {
+            return SysFileApiFp(configuration).apiSysFileUploadFilePostForm(file, path, savePath, allowSuffix, provider, bucketName, fileName, suffix, filePath, sizeKb, sizeInfo, url, fileMd5, relationName, relationId, belongId, fileType, isPublic, tenantId, createOrgId2, createOrgPid, createOrgName2, createOrgCode, createOrgLevel, createOrgType, createOrgDirectorId2, createOrgDirectorAccount, createOrgDirectorPassword, createOrgDirectorRealName, createOrgDirectorNickName, createOrgDirectorAvatar, createOrgDirectorSex, createOrgDirectorAge, createOrgDirectorBirthday, createOrgDirectorNation, createOrgDirectorPhone, createOrgDirectorCardType, createOrgDirectorIdCardNum, createOrgDirectorEmail, createOrgDirectorAddress, createOrgDirectorCultureLevel, createOrgDirectorPoliticalOutlook, createOrgDirectorCollege, createOrgDirectorOfficePhone, createOrgDirectorEmergencyContact, createOrgDirectorEmergencyPhone, createOrgDirectorEmergencyAddress, createOrgDirectorIntroduction, createOrgDirectorOrderNo, createOrgDirectorStatus, createOrgDirectorRemark, createOrgDirectorAccountType, createOrgDirectorOrgId, createOrgDirectorSysOrgPid, createOrgDirectorSysOrgName, createOrgDirectorSysOrgCode, createOrgDirectorSysOrgLevel, createOrgDirectorSysOrgType, createOrgDirectorSysOrgDirectorId, createOrgDirectorSysOrgDirector, createOrgDirectorSysOrgLongitude, createOrgDirectorSysOrgLatitude, createOrgDirectorSysOrgOrderNo, createOrgDirectorSysOrgStatus, createOrgDirectorSysOrgRemark, createOrgDirectorSysOrgChildren, createOrgDirectorSysOrgDisabled, createOrgDirectorSysOrgTenantId, createOrgDirectorSysOrgCreateTime, createOrgDirectorSysOrgUpdateTime, createOrgDirectorSysOrgCreateUserId, createOrgDirectorSysOrgCreateUserName, createOrgDirectorSysOrgUpdateUserId, createOrgDirectorSysOrgUpdateUserName, createOrgDirectorSysOrgIsDelete, createOrgDirectorSysOrgId, createOrgDirectorManagerUserId2, createOrgDirectorManagerUserAccount, createOrgDirectorManagerUserPassword, createOrgDirectorManagerUserRealName, createOrgDirectorManagerUserNickName, createOrgDirectorManagerUserAvatar, createOrgDirectorManagerUserSex, createOrgDirectorManagerUserAge, createOrgDirectorManagerUserBirthday, createOrgDirectorManagerUserNation, createOrgDirectorManagerUserPhone, createOrgDirectorManagerUserCardType, createOrgDirectorManagerUserIdCardNum, createOrgDirectorManagerUserEmail, createOrgDirectorManagerUserAddress, createOrgDirectorManagerUserCultureLevel, createOrgDirectorManagerUserPoliticalOutlook, createOrgDirectorManagerUserCollege, createOrgDirectorManagerUserOfficePhone, createOrgDirectorManagerUserEmergencyContact, createOrgDirectorManagerUserEmergencyPhone, createOrgDirectorManagerUserEmergencyAddress, createOrgDirectorManagerUserIntroduction, createOrgDirectorManagerUserOrderNo, createOrgDirectorManagerUserStatus, createOrgDirectorManagerUserRemark, createOrgDirectorManagerUserAccountType, createOrgDirectorManagerUserOrgId, createOrgDirectorManagerUserSysOrgPid, createOrgDirectorManagerUserSysOrgName, createOrgDirectorManagerUserSysOrgCode, createOrgDirectorManagerUserSysOrgLevel, createOrgDirectorManagerUserSysOrgType, createOrgDirectorManagerUserSysOrgDirectorId, createOrgDirectorManagerUserSysOrgDirector, createOrgDirectorManagerUserSysOrgLongitude, createOrgDirectorManagerUserSysOrgLatitude, createOrgDirectorManagerUserSysOrgOrderNo, createOrgDirectorManagerUserSysOrgStatus, createOrgDirectorManagerUserSysOrgRemark, createOrgDirectorManagerUserSysOrgChildren, createOrgDirectorManagerUserSysOrgDisabled, createOrgDirectorManagerUserSysOrgTenantId, createOrgDirectorManagerUserSysOrgCreateTime, createOrgDirectorManagerUserSysOrgUpdateTime, createOrgDirectorManagerUserSysOrgCreateUserId, createOrgDirectorManagerUserSysOrgCreateUserName, createOrgDirectorManagerUserSysOrgUpdateUserId, createOrgDirectorManagerUserSysOrgUpdateUserName, createOrgDirectorManagerUserSysOrgIsDelete, createOrgDirectorManagerUserSysOrgId, createOrgDirectorManagerUserManagerUserId, createOrgDirectorManagerUserManagerUser, createOrgDirectorManagerUserPosId, createOrgDirectorManagerUserSysPosName, createOrgDirectorManagerUserSysPosCode, createOrgDirectorManagerUserSysPosOrderNo, createOrgDirectorManagerUserSysPosRemark, createOrgDirectorManagerUserSysPosStatus, createOrgDirectorManagerUserSysPosTenantId, createOrgDirectorManagerUserSysPosCreateTime, createOrgDirectorManagerUserSysPosUpdateTime, createOrgDirectorManagerUserSysPosCreateUserId, createOrgDirectorManagerUserSysPosCreateUserName, createOrgDirectorManagerUserSysPosUpdateUserId, createOrgDirectorManagerUserSysPosUpdateUserName, createOrgDirectorManagerUserSysPosIsDelete, createOrgDirectorManagerUserSysPosId, createOrgDirectorManagerUserJobNum, createOrgDirectorManagerUserPosLevel, createOrgDirectorManagerUserPosTitle, createOrgDirectorManagerUserExpertise, createOrgDirectorManagerUserOfficeZone, createOrgDirectorManagerUserOffice, createOrgDirectorManagerUserJoinDate, createOrgDirectorManagerUserLastLoginIp, createOrgDirectorManagerUserLastLoginAddress, createOrgDirectorManagerUserLastLoginTime, createOrgDirectorManagerUserLastLoginDevice, createOrgDirectorManagerUserSignature, createOrgDirectorManagerUserTokenVersion, createOrgDirectorManagerUserLastChangePasswordTime, createOrgDirectorManagerUserTenantId, createOrgDirectorManagerUserCreateTime, createOrgDirectorManagerUserUpdateTime, createOrgDirectorManagerUserCreateUserId, createOrgDirectorManagerUserCreateUserName, createOrgDirectorManagerUserUpdateUserId, createOrgDirectorManagerUserUpdateUserName, createOrgDirectorManagerUserIsDelete, createOrgDirectorManagerUserId, createOrgDirectorPosId, createOrgDirectorSysPosName, createOrgDirectorSysPosCode, createOrgDirectorSysPosOrderNo, createOrgDirectorSysPosRemark, createOrgDirectorSysPosStatus, createOrgDirectorSysPosTenantId, createOrgDirectorSysPosCreateTime, createOrgDirectorSysPosUpdateTime, createOrgDirectorSysPosCreateUserId, createOrgDirectorSysPosCreateUserName, createOrgDirectorSysPosUpdateUserId, createOrgDirectorSysPosUpdateUserName, createOrgDirectorSysPosIsDelete, createOrgDirectorSysPosId, createOrgDirectorJobNum, createOrgDirectorPosLevel, createOrgDirectorPosTitle, createOrgDirectorExpertise, createOrgDirectorOfficeZone, createOrgDirectorOffice, createOrgDirectorJoinDate, createOrgDirectorLastLoginIp, createOrgDirectorLastLoginAddress, createOrgDirectorLastLoginTime, createOrgDirectorLastLoginDevice, createOrgDirectorSignature, createOrgDirectorTokenVersion, createOrgDirectorLastChangePasswordTime, createOrgDirectorTenantId, createOrgDirectorCreateTime, createOrgDirectorUpdateTime, createOrgDirectorCreateUserId, createOrgDirectorCreateUserName, createOrgDirectorUpdateUserId, createOrgDirectorUpdateUserName, createOrgDirectorIsDelete, createOrgDirectorId, createOrgLongitude, createOrgLatitude, createOrgOrderNo, createOrgStatus, createOrgRemark, createOrgChildren, createOrgDisabled, createOrgTenantId, createOrgCreateTime, createOrgUpdateTime, createOrgCreateUserId, createOrgCreateUserName, createOrgUpdateUserId, createOrgUpdateUserName, createOrgIsDelete, createOrgId, createOrgName, createTime, updateTime, createUserId, createUserName, updateUserId, updateUserName, isDelete, id, options).then((request) => request(axios, basePath));
         },
         /**
          * 
@@ -1156,31 +4324,249 @@ export class SysFileApi extends BaseAPI {
     /**
      * 
      * @summary 根据文件Id或Url下载 🔖
-     * @param {FileInput} [body] 
+     * @param {SysFile} [body] 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      * @memberof SysFileApi
      */
-    public async apiSysFileDownloadFilePost(body?: FileInput, options?: AxiosRequestConfig) : Promise<AxiosResponse<AdminResultIActionResult>> {
+    public async apiSysFileDownloadFilePost(body?: SysFile, options?: AxiosRequestConfig) : Promise<AxiosResponse<AdminResultIActionResult>> {
         return SysFileApiFp(this.configuration).apiSysFileDownloadFilePost(body, options).then((request) => request(this.axios, this.basePath));
     }
     /**
      * 
      * @summary 获取文件 🔖
-     * @param {number} id 主键Id
-     * @param {string} [fileName] 文件名称
-     * @param {string} [fileType] 文件类型
-     * @param {boolean} [isPublic] 是否公开  若为true则所有人都可以查看，默认只有自己或有权限的可以查看
-     * @param {string} [url] 文件Url
-     * @param {number} [belongId] 所属实体ID
+     * @param {string} createOrgName 名称
+     * @param {string} createOrgDirectorAccount 账号
+     * @param {string} createOrgDirectorSysOrgName 名称
+     * @param {string} createOrgDirectorManagerUserAccount 账号
+     * @param {string} createOrgDirectorManagerUserSysOrgName 名称
+     * @param {string} createOrgDirectorManagerUserSysPosName 名称
+     * @param {string} createOrgDirectorSysPosName 名称
+     * @param {number} [tenantId] 租户Id
+     * @param {number} [createOrgId] 创建者部门Id
+     * @param {number} [createOrgPid] 父Id
+     * @param {string} [createOrgCode] 编码
+     * @param {number} [createOrgLevel] 级别
+     * @param {string} [createOrgType] 机构类型-数据字典
+     * @param {number} [createOrgDirectorId] 负责人Id
+     * @param {string} [createOrgDirectorPassword] 密码
+     * @param {string} [createOrgDirectorRealName] 真实姓名
+     * @param {string} [createOrgDirectorNickName] 昵称
+     * @param {string} [createOrgDirectorAvatar] 头像
+     * @param {GenderEnum} [createOrgDirectorSex] 性别-男_1、女_2
+     * @param {number} [createOrgDirectorAge] 年龄
+     * @param {Date} [createOrgDirectorBirthday] 出生日期
+     * @param {string} [createOrgDirectorNation] 民族
+     * @param {string} [createOrgDirectorPhone] 手机号码
+     * @param {CardTypeEnum} [createOrgDirectorCardType] 证件类型
+     * @param {string} [createOrgDirectorIdCardNum] 身份证号
+     * @param {string} [createOrgDirectorEmail] 邮箱
+     * @param {string} [createOrgDirectorAddress] 地址
+     * @param {CultureLevelEnum} [createOrgDirectorCultureLevel] 文化程度
+     * @param {string} [createOrgDirectorPoliticalOutlook] 政治面貌
+     * @param {string} [createOrgDirectorCollege] 毕业院校
+     * @param {string} [createOrgDirectorOfficePhone] 办公电话
+     * @param {string} [createOrgDirectorEmergencyContact] 紧急联系人
+     * @param {string} [createOrgDirectorEmergencyPhone] 紧急联系人电话
+     * @param {string} [createOrgDirectorEmergencyAddress] 紧急联系人地址
+     * @param {string} [createOrgDirectorIntroduction] 个人简介
+     * @param {number} [createOrgDirectorOrderNo] 排序
+     * @param {StatusEnum} [createOrgDirectorStatus] 状态
+     * @param {string} [createOrgDirectorRemark] 备注
+     * @param {AccountTypeEnum} [createOrgDirectorAccountType] 账号类型
+     * @param {number} [createOrgDirectorOrgId] 直属机构Id
+     * @param {number} [createOrgDirectorSysOrgPid] 父Id
+     * @param {string} [createOrgDirectorSysOrgCode] 编码
+     * @param {number} [createOrgDirectorSysOrgLevel] 级别
+     * @param {string} [createOrgDirectorSysOrgType] 机构类型-数据字典
+     * @param {number} [createOrgDirectorSysOrgDirectorId] 负责人Id
+     * @param {SysUser} [createOrgDirectorSysOrgDirector] 负责人
+     * @param {number} [createOrgDirectorSysOrgLongitude] 经度
+     * @param {number} [createOrgDirectorSysOrgLatitude] 维度
+     * @param {number} [createOrgDirectorSysOrgOrderNo] 排序
+     * @param {StatusEnum} [createOrgDirectorSysOrgStatus] 状态
+     * @param {string} [createOrgDirectorSysOrgRemark] 备注
+     * @param {Array<SysOrg>} [createOrgDirectorSysOrgChildren] 机构子项
+     * @param {boolean} [createOrgDirectorSysOrgDisabled] 是否禁止选中
+     * @param {number} [createOrgDirectorSysOrgTenantId] 租户Id
+     * @param {Date} [createOrgDirectorSysOrgCreateTime] 创建时间
+     * @param {Date} [createOrgDirectorSysOrgUpdateTime] 更新时间
+     * @param {number} [createOrgDirectorSysOrgCreateUserId] 创建者Id
+     * @param {string} [createOrgDirectorSysOrgCreateUserName] 创建者姓名
+     * @param {number} [createOrgDirectorSysOrgUpdateUserId] 修改者Id
+     * @param {string} [createOrgDirectorSysOrgUpdateUserName] 修改者姓名
+     * @param {boolean} [createOrgDirectorSysOrgIsDelete] 软删除
+     * @param {number} [createOrgDirectorSysOrgId] 雪花Id
+     * @param {number} [createOrgDirectorManagerUserId] 直属主管Id
+     * @param {string} [createOrgDirectorManagerUserPassword] 密码
+     * @param {string} [createOrgDirectorManagerUserRealName] 真实姓名
+     * @param {string} [createOrgDirectorManagerUserNickName] 昵称
+     * @param {string} [createOrgDirectorManagerUserAvatar] 头像
+     * @param {GenderEnum} [createOrgDirectorManagerUserSex] 性别-男_1、女_2
+     * @param {number} [createOrgDirectorManagerUserAge] 年龄
+     * @param {Date} [createOrgDirectorManagerUserBirthday] 出生日期
+     * @param {string} [createOrgDirectorManagerUserNation] 民族
+     * @param {string} [createOrgDirectorManagerUserPhone] 手机号码
+     * @param {CardTypeEnum} [createOrgDirectorManagerUserCardType] 证件类型
+     * @param {string} [createOrgDirectorManagerUserIdCardNum] 身份证号
+     * @param {string} [createOrgDirectorManagerUserEmail] 邮箱
+     * @param {string} [createOrgDirectorManagerUserAddress] 地址
+     * @param {CultureLevelEnum} [createOrgDirectorManagerUserCultureLevel] 文化程度
+     * @param {string} [createOrgDirectorManagerUserPoliticalOutlook] 政治面貌
+     * @param {string} [createOrgDirectorManagerUserCollege] 毕业院校
+     * @param {string} [createOrgDirectorManagerUserOfficePhone] 办公电话
+     * @param {string} [createOrgDirectorManagerUserEmergencyContact] 紧急联系人
+     * @param {string} [createOrgDirectorManagerUserEmergencyPhone] 紧急联系人电话
+     * @param {string} [createOrgDirectorManagerUserEmergencyAddress] 紧急联系人地址
+     * @param {string} [createOrgDirectorManagerUserIntroduction] 个人简介
+     * @param {number} [createOrgDirectorManagerUserOrderNo] 排序
+     * @param {StatusEnum} [createOrgDirectorManagerUserStatus] 状态
+     * @param {string} [createOrgDirectorManagerUserRemark] 备注
+     * @param {AccountTypeEnum} [createOrgDirectorManagerUserAccountType] 账号类型
+     * @param {number} [createOrgDirectorManagerUserOrgId] 直属机构Id
+     * @param {number} [createOrgDirectorManagerUserSysOrgPid] 父Id
+     * @param {string} [createOrgDirectorManagerUserSysOrgCode] 编码
+     * @param {number} [createOrgDirectorManagerUserSysOrgLevel] 级别
+     * @param {string} [createOrgDirectorManagerUserSysOrgType] 机构类型-数据字典
+     * @param {number} [createOrgDirectorManagerUserSysOrgDirectorId] 负责人Id
+     * @param {SysUser} [createOrgDirectorManagerUserSysOrgDirector] 负责人
+     * @param {number} [createOrgDirectorManagerUserSysOrgLongitude] 经度
+     * @param {number} [createOrgDirectorManagerUserSysOrgLatitude] 维度
+     * @param {number} [createOrgDirectorManagerUserSysOrgOrderNo] 排序
+     * @param {StatusEnum} [createOrgDirectorManagerUserSysOrgStatus] 状态
+     * @param {string} [createOrgDirectorManagerUserSysOrgRemark] 备注
+     * @param {Array<SysOrg>} [createOrgDirectorManagerUserSysOrgChildren] 机构子项
+     * @param {boolean} [createOrgDirectorManagerUserSysOrgDisabled] 是否禁止选中
+     * @param {number} [createOrgDirectorManagerUserSysOrgTenantId] 租户Id
+     * @param {Date} [createOrgDirectorManagerUserSysOrgCreateTime] 创建时间
+     * @param {Date} [createOrgDirectorManagerUserSysOrgUpdateTime] 更新时间
+     * @param {number} [createOrgDirectorManagerUserSysOrgCreateUserId] 创建者Id
+     * @param {string} [createOrgDirectorManagerUserSysOrgCreateUserName] 创建者姓名
+     * @param {number} [createOrgDirectorManagerUserSysOrgUpdateUserId] 修改者Id
+     * @param {string} [createOrgDirectorManagerUserSysOrgUpdateUserName] 修改者姓名
+     * @param {boolean} [createOrgDirectorManagerUserSysOrgIsDelete] 软删除
+     * @param {number} [createOrgDirectorManagerUserSysOrgId] 雪花Id
+     * @param {number} [createOrgDirectorManagerUserManagerUserId] 直属主管Id
+     * @param {SysUser} [createOrgDirectorManagerUserManagerUser] 直属主管
+     * @param {number} [createOrgDirectorManagerUserPosId] 职位Id
+     * @param {string} [createOrgDirectorManagerUserSysPosCode] 编码
+     * @param {number} [createOrgDirectorManagerUserSysPosOrderNo] 排序
+     * @param {string} [createOrgDirectorManagerUserSysPosRemark] 备注
+     * @param {StatusEnum} [createOrgDirectorManagerUserSysPosStatus] 状态
+     * @param {number} [createOrgDirectorManagerUserSysPosTenantId] 租户Id
+     * @param {Date} [createOrgDirectorManagerUserSysPosCreateTime] 创建时间
+     * @param {Date} [createOrgDirectorManagerUserSysPosUpdateTime] 更新时间
+     * @param {number} [createOrgDirectorManagerUserSysPosCreateUserId] 创建者Id
+     * @param {string} [createOrgDirectorManagerUserSysPosCreateUserName] 创建者姓名
+     * @param {number} [createOrgDirectorManagerUserSysPosUpdateUserId] 修改者Id
+     * @param {string} [createOrgDirectorManagerUserSysPosUpdateUserName] 修改者姓名
+     * @param {boolean} [createOrgDirectorManagerUserSysPosIsDelete] 软删除
+     * @param {number} [createOrgDirectorManagerUserSysPosId] 雪花Id
+     * @param {string} [createOrgDirectorManagerUserJobNum] 工号
+     * @param {string} [createOrgDirectorManagerUserPosLevel] 职级
+     * @param {string} [createOrgDirectorManagerUserPosTitle] 职称
+     * @param {string} [createOrgDirectorManagerUserExpertise] 擅长领域
+     * @param {string} [createOrgDirectorManagerUserOfficeZone] 办公区域
+     * @param {string} [createOrgDirectorManagerUserOffice] 办公室
+     * @param {Date} [createOrgDirectorManagerUserJoinDate] 入职日期
+     * @param {string} [createOrgDirectorManagerUserLastLoginIp] 最新登录Ip
+     * @param {string} [createOrgDirectorManagerUserLastLoginAddress] 最新登录地点
+     * @param {Date} [createOrgDirectorManagerUserLastLoginTime] 最新登录时间
+     * @param {string} [createOrgDirectorManagerUserLastLoginDevice] 最新登录设备
+     * @param {string} [createOrgDirectorManagerUserSignature] 电子签名
+     * @param {number} [createOrgDirectorManagerUserTokenVersion] Token版本号
+     * @param {Date} [createOrgDirectorManagerUserLastChangePasswordTime] 最新密码修改时间
+     * @param {number} [createOrgDirectorManagerUserTenantId] 租户Id
+     * @param {Date} [createOrgDirectorManagerUserCreateTime] 创建时间
+     * @param {Date} [createOrgDirectorManagerUserUpdateTime] 更新时间
+     * @param {number} [createOrgDirectorManagerUserCreateUserId] 创建者Id
+     * @param {string} [createOrgDirectorManagerUserCreateUserName] 创建者姓名
+     * @param {number} [createOrgDirectorManagerUserUpdateUserId] 修改者Id
+     * @param {string} [createOrgDirectorManagerUserUpdateUserName] 修改者姓名
+     * @param {boolean} [createOrgDirectorManagerUserIsDelete] 软删除
+     * @param {number} [createOrgDirectorManagerUserId] 雪花Id
+     * @param {number} [createOrgDirectorPosId] 职位Id
+     * @param {string} [createOrgDirectorSysPosCode] 编码
+     * @param {number} [createOrgDirectorSysPosOrderNo] 排序
+     * @param {string} [createOrgDirectorSysPosRemark] 备注
+     * @param {StatusEnum} [createOrgDirectorSysPosStatus] 状态
+     * @param {number} [createOrgDirectorSysPosTenantId] 租户Id
+     * @param {Date} [createOrgDirectorSysPosCreateTime] 创建时间
+     * @param {Date} [createOrgDirectorSysPosUpdateTime] 更新时间
+     * @param {number} [createOrgDirectorSysPosCreateUserId] 创建者Id
+     * @param {string} [createOrgDirectorSysPosCreateUserName] 创建者姓名
+     * @param {number} [createOrgDirectorSysPosUpdateUserId] 修改者Id
+     * @param {string} [createOrgDirectorSysPosUpdateUserName] 修改者姓名
+     * @param {boolean} [createOrgDirectorSysPosIsDelete] 软删除
+     * @param {number} [createOrgDirectorSysPosId] 雪花Id
+     * @param {string} [createOrgDirectorJobNum] 工号
+     * @param {string} [createOrgDirectorPosLevel] 职级
+     * @param {string} [createOrgDirectorPosTitle] 职称
+     * @param {string} [createOrgDirectorExpertise] 擅长领域
+     * @param {string} [createOrgDirectorOfficeZone] 办公区域
+     * @param {string} [createOrgDirectorOffice] 办公室
+     * @param {Date} [createOrgDirectorJoinDate] 入职日期
+     * @param {string} [createOrgDirectorLastLoginIp] 最新登录Ip
+     * @param {string} [createOrgDirectorLastLoginAddress] 最新登录地点
+     * @param {Date} [createOrgDirectorLastLoginTime] 最新登录时间
+     * @param {string} [createOrgDirectorLastLoginDevice] 最新登录设备
+     * @param {string} [createOrgDirectorSignature] 电子签名
+     * @param {number} [createOrgDirectorTokenVersion] Token版本号
+     * @param {Date} [createOrgDirectorLastChangePasswordTime] 最新密码修改时间
+     * @param {number} [createOrgDirectorTenantId] 租户Id
+     * @param {Date} [createOrgDirectorCreateTime] 创建时间
+     * @param {Date} [createOrgDirectorUpdateTime] 更新时间
+     * @param {number} [createOrgDirectorCreateUserId] 创建者Id
+     * @param {string} [createOrgDirectorCreateUserName] 创建者姓名
+     * @param {number} [createOrgDirectorUpdateUserId] 修改者Id
+     * @param {string} [createOrgDirectorUpdateUserName] 修改者姓名
+     * @param {boolean} [createOrgDirectorIsDelete] 软删除
+     * @param {number} [createOrgDirectorId] 雪花Id
+     * @param {number} [createOrgLongitude] 经度
+     * @param {number} [createOrgLatitude] 维度
+     * @param {number} [createOrgOrderNo] 排序
+     * @param {StatusEnum} [createOrgStatus] 状态
+     * @param {string} [createOrgRemark] 备注
+     * @param {Array<SysOrg>} [createOrgChildren] 机构子项
+     * @param {boolean} [createOrgDisabled] 是否禁止选中
+     * @param {number} [createOrgTenantId] 租户Id
+     * @param {Date} [createOrgCreateTime] 创建时间
+     * @param {Date} [createOrgUpdateTime] 更新时间
+     * @param {number} [createOrgCreateUserId] 创建者Id
+     * @param {string} [createOrgCreateUserName] 创建者姓名
+     * @param {number} [createOrgUpdateUserId] 修改者Id
+     * @param {string} [createOrgUpdateUserName] 修改者姓名
+     * @param {boolean} [createOrgIsDelete] 软删除
+     * @param {number} [createOrgId] 雪花Id
+     * @param {string} [createOrgName] 创建者部门名称
+     * @param {Date} [createTime] 创建时间
+     * @param {Date} [updateTime] 更新时间
+     * @param {number} [createUserId] 创建者Id
+     * @param {string} [createUserName] 创建者姓名
+     * @param {number} [updateUserId] 修改者Id
+     * @param {string} [updateUserName] 修改者姓名
+     * @param {boolean} [isDelete] 软删除
+     * @param {number} [id] 雪花Id
+     * @param {string} [provider] 提供者
+     * @param {string} [bucketName] 仓储名称
+     * @param {string} [fileName] 文件名称（源文件名）
+     * @param {string} [suffix] 文件后缀
+     * @param {string} [filePath] 存储路径
+     * @param {number} [sizeKb] 文件大小KB
+     * @param {string} [sizeInfo] 文件大小信息-计算后的
+     * @param {string} [url] 外链地址-OSS上传后生成外链地址方便前端预览
+     * @param {string} [fileMd5] 文件MD5
+     * @param {string} [relationName] 关联对象名称（如子对象）
      * @param {number} [relationId] 关联对象Id
-     * @param {string} [relationName] 关联对象名称
+     * @param {number} [belongId] 所属Id（如主对象）
+     * @param {string} [fileType] 文件类别
+     * @param {boolean} [isPublic] 是否公开  若为true则所有人都可以查看，默认只有自己或有权限的可以查看
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      * @memberof SysFileApi
      */
-    public async apiSysFileFileGet(id: number, fileName?: string, fileType?: string, isPublic?: boolean, url?: string, belongId?: number, relationId?: number, relationName?: string, options?: AxiosRequestConfig) : Promise<AxiosResponse<AdminResultSysFile>> {
-        return SysFileApiFp(this.configuration).apiSysFileFileGet(id, fileName, fileType, isPublic, url, belongId, relationId, relationName, options).then((request) => request(this.axios, this.basePath));
+    public async apiSysFileFileGet(createOrgName: string, createOrgDirectorAccount: string, createOrgDirectorSysOrgName: string, createOrgDirectorManagerUserAccount: string, createOrgDirectorManagerUserSysOrgName: string, createOrgDirectorManagerUserSysPosName: string, createOrgDirectorSysPosName: string, tenantId?: number, createOrgId?: number, createOrgPid?: number, createOrgCode?: string, createOrgLevel?: number, createOrgType?: string, createOrgDirectorId?: number, createOrgDirectorPassword?: string, createOrgDirectorRealName?: string, createOrgDirectorNickName?: string, createOrgDirectorAvatar?: string, createOrgDirectorSex?: GenderEnum, createOrgDirectorAge?: number, createOrgDirectorBirthday?: Date, createOrgDirectorNation?: string, createOrgDirectorPhone?: string, createOrgDirectorCardType?: CardTypeEnum, createOrgDirectorIdCardNum?: string, createOrgDirectorEmail?: string, createOrgDirectorAddress?: string, createOrgDirectorCultureLevel?: CultureLevelEnum, createOrgDirectorPoliticalOutlook?: string, createOrgDirectorCollege?: string, createOrgDirectorOfficePhone?: string, createOrgDirectorEmergencyContact?: string, createOrgDirectorEmergencyPhone?: string, createOrgDirectorEmergencyAddress?: string, createOrgDirectorIntroduction?: string, createOrgDirectorOrderNo?: number, createOrgDirectorStatus?: StatusEnum, createOrgDirectorRemark?: string, createOrgDirectorAccountType?: AccountTypeEnum, createOrgDirectorOrgId?: number, createOrgDirectorSysOrgPid?: number, createOrgDirectorSysOrgCode?: string, createOrgDirectorSysOrgLevel?: number, createOrgDirectorSysOrgType?: string, createOrgDirectorSysOrgDirectorId?: number, createOrgDirectorSysOrgDirector?: SysUser, createOrgDirectorSysOrgLongitude?: number, createOrgDirectorSysOrgLatitude?: number, createOrgDirectorSysOrgOrderNo?: number, createOrgDirectorSysOrgStatus?: StatusEnum, createOrgDirectorSysOrgRemark?: string, createOrgDirectorSysOrgChildren?: Array<SysOrg>, createOrgDirectorSysOrgDisabled?: boolean, createOrgDirectorSysOrgTenantId?: number, createOrgDirectorSysOrgCreateTime?: Date, createOrgDirectorSysOrgUpdateTime?: Date, createOrgDirectorSysOrgCreateUserId?: number, createOrgDirectorSysOrgCreateUserName?: string, createOrgDirectorSysOrgUpdateUserId?: number, createOrgDirectorSysOrgUpdateUserName?: string, createOrgDirectorSysOrgIsDelete?: boolean, createOrgDirectorSysOrgId?: number, createOrgDirectorManagerUserId?: number, createOrgDirectorManagerUserPassword?: string, createOrgDirectorManagerUserRealName?: string, createOrgDirectorManagerUserNickName?: string, createOrgDirectorManagerUserAvatar?: string, createOrgDirectorManagerUserSex?: GenderEnum, createOrgDirectorManagerUserAge?: number, createOrgDirectorManagerUserBirthday?: Date, createOrgDirectorManagerUserNation?: string, createOrgDirectorManagerUserPhone?: string, createOrgDirectorManagerUserCardType?: CardTypeEnum, createOrgDirectorManagerUserIdCardNum?: string, createOrgDirectorManagerUserEmail?: string, createOrgDirectorManagerUserAddress?: string, createOrgDirectorManagerUserCultureLevel?: CultureLevelEnum, createOrgDirectorManagerUserPoliticalOutlook?: string, createOrgDirectorManagerUserCollege?: string, createOrgDirectorManagerUserOfficePhone?: string, createOrgDirectorManagerUserEmergencyContact?: string, createOrgDirectorManagerUserEmergencyPhone?: string, createOrgDirectorManagerUserEmergencyAddress?: string, createOrgDirectorManagerUserIntroduction?: string, createOrgDirectorManagerUserOrderNo?: number, createOrgDirectorManagerUserStatus?: StatusEnum, createOrgDirectorManagerUserRemark?: string, createOrgDirectorManagerUserAccountType?: AccountTypeEnum, createOrgDirectorManagerUserOrgId?: number, createOrgDirectorManagerUserSysOrgPid?: number, createOrgDirectorManagerUserSysOrgCode?: string, createOrgDirectorManagerUserSysOrgLevel?: number, createOrgDirectorManagerUserSysOrgType?: string, createOrgDirectorManagerUserSysOrgDirectorId?: number, createOrgDirectorManagerUserSysOrgDirector?: SysUser, createOrgDirectorManagerUserSysOrgLongitude?: number, createOrgDirectorManagerUserSysOrgLatitude?: number, createOrgDirectorManagerUserSysOrgOrderNo?: number, createOrgDirectorManagerUserSysOrgStatus?: StatusEnum, createOrgDirectorManagerUserSysOrgRemark?: string, createOrgDirectorManagerUserSysOrgChildren?: Array<SysOrg>, createOrgDirectorManagerUserSysOrgDisabled?: boolean, createOrgDirectorManagerUserSysOrgTenantId?: number, createOrgDirectorManagerUserSysOrgCreateTime?: Date, createOrgDirectorManagerUserSysOrgUpdateTime?: Date, createOrgDirectorManagerUserSysOrgCreateUserId?: number, createOrgDirectorManagerUserSysOrgCreateUserName?: string, createOrgDirectorManagerUserSysOrgUpdateUserId?: number, createOrgDirectorManagerUserSysOrgUpdateUserName?: string, createOrgDirectorManagerUserSysOrgIsDelete?: boolean, createOrgDirectorManagerUserSysOrgId?: number, createOrgDirectorManagerUserManagerUserId?: number, createOrgDirectorManagerUserManagerUser?: SysUser, createOrgDirectorManagerUserPosId?: number, createOrgDirectorManagerUserSysPosCode?: string, createOrgDirectorManagerUserSysPosOrderNo?: number, createOrgDirectorManagerUserSysPosRemark?: string, createOrgDirectorManagerUserSysPosStatus?: StatusEnum, createOrgDirectorManagerUserSysPosTenantId?: number, createOrgDirectorManagerUserSysPosCreateTime?: Date, createOrgDirectorManagerUserSysPosUpdateTime?: Date, createOrgDirectorManagerUserSysPosCreateUserId?: number, createOrgDirectorManagerUserSysPosCreateUserName?: string, createOrgDirectorManagerUserSysPosUpdateUserId?: number, createOrgDirectorManagerUserSysPosUpdateUserName?: string, createOrgDirectorManagerUserSysPosIsDelete?: boolean, createOrgDirectorManagerUserSysPosId?: number, createOrgDirectorManagerUserJobNum?: string, createOrgDirectorManagerUserPosLevel?: string, createOrgDirectorManagerUserPosTitle?: string, createOrgDirectorManagerUserExpertise?: string, createOrgDirectorManagerUserOfficeZone?: string, createOrgDirectorManagerUserOffice?: string, createOrgDirectorManagerUserJoinDate?: Date, createOrgDirectorManagerUserLastLoginIp?: string, createOrgDirectorManagerUserLastLoginAddress?: string, createOrgDirectorManagerUserLastLoginTime?: Date, createOrgDirectorManagerUserLastLoginDevice?: string, createOrgDirectorManagerUserSignature?: string, createOrgDirectorManagerUserTokenVersion?: number, createOrgDirectorManagerUserLastChangePasswordTime?: Date, createOrgDirectorManagerUserTenantId?: number, createOrgDirectorManagerUserCreateTime?: Date, createOrgDirectorManagerUserUpdateTime?: Date, createOrgDirectorManagerUserCreateUserId?: number, createOrgDirectorManagerUserCreateUserName?: string, createOrgDirectorManagerUserUpdateUserId?: number, createOrgDirectorManagerUserUpdateUserName?: string, createOrgDirectorManagerUserIsDelete?: boolean, createOrgDirectorManagerUserId?: number, createOrgDirectorPosId?: number, createOrgDirectorSysPosCode?: string, createOrgDirectorSysPosOrderNo?: number, createOrgDirectorSysPosRemark?: string, createOrgDirectorSysPosStatus?: StatusEnum, createOrgDirectorSysPosTenantId?: number, createOrgDirectorSysPosCreateTime?: Date, createOrgDirectorSysPosUpdateTime?: Date, createOrgDirectorSysPosCreateUserId?: number, createOrgDirectorSysPosCreateUserName?: string, createOrgDirectorSysPosUpdateUserId?: number, createOrgDirectorSysPosUpdateUserName?: string, createOrgDirectorSysPosIsDelete?: boolean, createOrgDirectorSysPosId?: number, createOrgDirectorJobNum?: string, createOrgDirectorPosLevel?: string, createOrgDirectorPosTitle?: string, createOrgDirectorExpertise?: string, createOrgDirectorOfficeZone?: string, createOrgDirectorOffice?: string, createOrgDirectorJoinDate?: Date, createOrgDirectorLastLoginIp?: string, createOrgDirectorLastLoginAddress?: string, createOrgDirectorLastLoginTime?: Date, createOrgDirectorLastLoginDevice?: string, createOrgDirectorSignature?: string, createOrgDirectorTokenVersion?: number, createOrgDirectorLastChangePasswordTime?: Date, createOrgDirectorTenantId?: number, createOrgDirectorCreateTime?: Date, createOrgDirectorUpdateTime?: Date, createOrgDirectorCreateUserId?: number, createOrgDirectorCreateUserName?: string, createOrgDirectorUpdateUserId?: number, createOrgDirectorUpdateUserName?: string, createOrgDirectorIsDelete?: boolean, createOrgDirectorId?: number, createOrgLongitude?: number, createOrgLatitude?: number, createOrgOrderNo?: number, createOrgStatus?: StatusEnum, createOrgRemark?: string, createOrgChildren?: Array<SysOrg>, createOrgDisabled?: boolean, createOrgTenantId?: number, createOrgCreateTime?: Date, createOrgUpdateTime?: Date, createOrgCreateUserId?: number, createOrgCreateUserName?: string, createOrgUpdateUserId?: number, createOrgUpdateUserName?: string, createOrgIsDelete?: boolean, createOrgId?: number, createOrgName?: string, createTime?: Date, updateTime?: Date, createUserId?: number, createUserName?: string, updateUserId?: number, updateUserName?: string, isDelete?: boolean, id?: number, provider?: string, bucketName?: string, fileName?: string, suffix?: string, filePath?: string, sizeKb?: number, sizeInfo?: string, url?: string, fileMd5?: string, relationName?: string, relationId?: number, belongId?: number, fileType?: string, isPublic?: boolean, options?: AxiosRequestConfig) : Promise<AxiosResponse<AdminResultSysFile>> {
+        return SysFileApiFp(this.configuration).apiSysFileFileGet(createOrgName, createOrgDirectorAccount, createOrgDirectorSysOrgName, createOrgDirectorManagerUserAccount, createOrgDirectorManagerUserSysOrgName, createOrgDirectorManagerUserSysPosName, createOrgDirectorSysPosName, tenantId, createOrgId, createOrgPid, createOrgCode, createOrgLevel, createOrgType, createOrgDirectorId, createOrgDirectorPassword, createOrgDirectorRealName, createOrgDirectorNickName, createOrgDirectorAvatar, createOrgDirectorSex, createOrgDirectorAge, createOrgDirectorBirthday, createOrgDirectorNation, createOrgDirectorPhone, createOrgDirectorCardType, createOrgDirectorIdCardNum, createOrgDirectorEmail, createOrgDirectorAddress, createOrgDirectorCultureLevel, createOrgDirectorPoliticalOutlook, createOrgDirectorCollege, createOrgDirectorOfficePhone, createOrgDirectorEmergencyContact, createOrgDirectorEmergencyPhone, createOrgDirectorEmergencyAddress, createOrgDirectorIntroduction, createOrgDirectorOrderNo, createOrgDirectorStatus, createOrgDirectorRemark, createOrgDirectorAccountType, createOrgDirectorOrgId, createOrgDirectorSysOrgPid, createOrgDirectorSysOrgCode, createOrgDirectorSysOrgLevel, createOrgDirectorSysOrgType, createOrgDirectorSysOrgDirectorId, createOrgDirectorSysOrgDirector, createOrgDirectorSysOrgLongitude, createOrgDirectorSysOrgLatitude, createOrgDirectorSysOrgOrderNo, createOrgDirectorSysOrgStatus, createOrgDirectorSysOrgRemark, createOrgDirectorSysOrgChildren, createOrgDirectorSysOrgDisabled, createOrgDirectorSysOrgTenantId, createOrgDirectorSysOrgCreateTime, createOrgDirectorSysOrgUpdateTime, createOrgDirectorSysOrgCreateUserId, createOrgDirectorSysOrgCreateUserName, createOrgDirectorSysOrgUpdateUserId, createOrgDirectorSysOrgUpdateUserName, createOrgDirectorSysOrgIsDelete, createOrgDirectorSysOrgId, createOrgDirectorManagerUserId, createOrgDirectorManagerUserPassword, createOrgDirectorManagerUserRealName, createOrgDirectorManagerUserNickName, createOrgDirectorManagerUserAvatar, createOrgDirectorManagerUserSex, createOrgDirectorManagerUserAge, createOrgDirectorManagerUserBirthday, createOrgDirectorManagerUserNation, createOrgDirectorManagerUserPhone, createOrgDirectorManagerUserCardType, createOrgDirectorManagerUserIdCardNum, createOrgDirectorManagerUserEmail, createOrgDirectorManagerUserAddress, createOrgDirectorManagerUserCultureLevel, createOrgDirectorManagerUserPoliticalOutlook, createOrgDirectorManagerUserCollege, createOrgDirectorManagerUserOfficePhone, createOrgDirectorManagerUserEmergencyContact, createOrgDirectorManagerUserEmergencyPhone, createOrgDirectorManagerUserEmergencyAddress, createOrgDirectorManagerUserIntroduction, createOrgDirectorManagerUserOrderNo, createOrgDirectorManagerUserStatus, createOrgDirectorManagerUserRemark, createOrgDirectorManagerUserAccountType, createOrgDirectorManagerUserOrgId, createOrgDirectorManagerUserSysOrgPid, createOrgDirectorManagerUserSysOrgCode, createOrgDirectorManagerUserSysOrgLevel, createOrgDirectorManagerUserSysOrgType, createOrgDirectorManagerUserSysOrgDirectorId, createOrgDirectorManagerUserSysOrgDirector, createOrgDirectorManagerUserSysOrgLongitude, createOrgDirectorManagerUserSysOrgLatitude, createOrgDirectorManagerUserSysOrgOrderNo, createOrgDirectorManagerUserSysOrgStatus, createOrgDirectorManagerUserSysOrgRemark, createOrgDirectorManagerUserSysOrgChildren, createOrgDirectorManagerUserSysOrgDisabled, createOrgDirectorManagerUserSysOrgTenantId, createOrgDirectorManagerUserSysOrgCreateTime, createOrgDirectorManagerUserSysOrgUpdateTime, createOrgDirectorManagerUserSysOrgCreateUserId, createOrgDirectorManagerUserSysOrgCreateUserName, createOrgDirectorManagerUserSysOrgUpdateUserId, createOrgDirectorManagerUserSysOrgUpdateUserName, createOrgDirectorManagerUserSysOrgIsDelete, createOrgDirectorManagerUserSysOrgId, createOrgDirectorManagerUserManagerUserId, createOrgDirectorManagerUserManagerUser, createOrgDirectorManagerUserPosId, createOrgDirectorManagerUserSysPosCode, createOrgDirectorManagerUserSysPosOrderNo, createOrgDirectorManagerUserSysPosRemark, createOrgDirectorManagerUserSysPosStatus, createOrgDirectorManagerUserSysPosTenantId, createOrgDirectorManagerUserSysPosCreateTime, createOrgDirectorManagerUserSysPosUpdateTime, createOrgDirectorManagerUserSysPosCreateUserId, createOrgDirectorManagerUserSysPosCreateUserName, createOrgDirectorManagerUserSysPosUpdateUserId, createOrgDirectorManagerUserSysPosUpdateUserName, createOrgDirectorManagerUserSysPosIsDelete, createOrgDirectorManagerUserSysPosId, createOrgDirectorManagerUserJobNum, createOrgDirectorManagerUserPosLevel, createOrgDirectorManagerUserPosTitle, createOrgDirectorManagerUserExpertise, createOrgDirectorManagerUserOfficeZone, createOrgDirectorManagerUserOffice, createOrgDirectorManagerUserJoinDate, createOrgDirectorManagerUserLastLoginIp, createOrgDirectorManagerUserLastLoginAddress, createOrgDirectorManagerUserLastLoginTime, createOrgDirectorManagerUserLastLoginDevice, createOrgDirectorManagerUserSignature, createOrgDirectorManagerUserTokenVersion, createOrgDirectorManagerUserLastChangePasswordTime, createOrgDirectorManagerUserTenantId, createOrgDirectorManagerUserCreateTime, createOrgDirectorManagerUserUpdateTime, createOrgDirectorManagerUserCreateUserId, createOrgDirectorManagerUserCreateUserName, createOrgDirectorManagerUserUpdateUserId, createOrgDirectorManagerUserUpdateUserName, createOrgDirectorManagerUserIsDelete, createOrgDirectorManagerUserId, createOrgDirectorPosId, createOrgDirectorSysPosCode, createOrgDirectorSysPosOrderNo, createOrgDirectorSysPosRemark, createOrgDirectorSysPosStatus, createOrgDirectorSysPosTenantId, createOrgDirectorSysPosCreateTime, createOrgDirectorSysPosUpdateTime, createOrgDirectorSysPosCreateUserId, createOrgDirectorSysPosCreateUserName, createOrgDirectorSysPosUpdateUserId, createOrgDirectorSysPosUpdateUserName, createOrgDirectorSysPosIsDelete, createOrgDirectorSysPosId, createOrgDirectorJobNum, createOrgDirectorPosLevel, createOrgDirectorPosTitle, createOrgDirectorExpertise, createOrgDirectorOfficeZone, createOrgDirectorOffice, createOrgDirectorJoinDate, createOrgDirectorLastLoginIp, createOrgDirectorLastLoginAddress, createOrgDirectorLastLoginTime, createOrgDirectorLastLoginDevice, createOrgDirectorSignature, createOrgDirectorTokenVersion, createOrgDirectorLastChangePasswordTime, createOrgDirectorTenantId, createOrgDirectorCreateTime, createOrgDirectorUpdateTime, createOrgDirectorCreateUserId, createOrgDirectorCreateUserName, createOrgDirectorUpdateUserId, createOrgDirectorUpdateUserName, createOrgDirectorIsDelete, createOrgDirectorId, createOrgLongitude, createOrgLatitude, createOrgOrderNo, createOrgStatus, createOrgRemark, createOrgChildren, createOrgDisabled, createOrgTenantId, createOrgCreateTime, createOrgUpdateTime, createOrgCreateUserId, createOrgCreateUserName, createOrgUpdateUserId, createOrgUpdateUserName, createOrgIsDelete, createOrgId, createOrgName, createTime, updateTime, createUserId, createUserName, updateUserId, updateUserName, isDelete, id, provider, bucketName, fileName, suffix, filePath, sizeKb, sizeInfo, url, fileMd5, relationName, relationId, belongId, fileType, isPublic, options).then((request) => request(this.axios, this.basePath));
     }
     /**
      * 
@@ -1209,24 +4595,24 @@ export class SysFileApi extends BaseAPI {
      * @summary 根据关联查询附件
      * @param {string} [relationName] 关联对象名称
      * @param {number} [relationId] 关联对象Id
-     * @param {string} [fileTypes] 文件，多个以\&quot;,\&quot;分割
+     * @param {string} [fileTypes] 文件类型：多个以\&quot;,\&quot;分割
      * @param {number} [belongId] 所属Id
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      * @memberof SysFileApi
      */
-    public async apiSysFileRelationFilesGet(relationName?: string, relationId?: number, fileTypes?: string, belongId?: number, options?: AxiosRequestConfig) : Promise<AxiosResponse<AdminResultListFileOutput>> {
+    public async apiSysFileRelationFilesGet(relationName?: string, relationId?: number, fileTypes?: string, belongId?: number, options?: AxiosRequestConfig) : Promise<AxiosResponse<AdminResultListSysFile>> {
         return SysFileApiFp(this.configuration).apiSysFileRelationFilesGet(relationName, relationId, fileTypes, belongId, options).then((request) => request(this.axios, this.basePath));
     }
     /**
      * 
      * @summary 更新文件 🔖
-     * @param {FileInput} [body] 
+     * @param {SysFile} [body] 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      * @memberof SysFileApi
      */
-    public async apiSysFileUpdatePost(body?: FileInput, options?: AxiosRequestConfig) : Promise<AxiosResponse<void>> {
+    public async apiSysFileUpdatePost(body?: SysFile, options?: AxiosRequestConfig) : Promise<AxiosResponse<void>> {
         return SysFileApiFp(this.configuration).apiSysFileUpdatePost(body, options).then((request) => request(this.axios, this.basePath));
     }
     /**
@@ -1255,18 +4641,241 @@ export class SysFileApi extends BaseAPI {
      * 
      * @summary 上传文件 🔖
      * @param {Blob} [file] 
+     * @param {string} [path] 
+     * @param {string} [savePath] 
+     * @param {string} [allowSuffix] 
+     * @param {string} [provider] 
+     * @param {string} [bucketName] 
+     * @param {string} [fileName] 
+     * @param {string} [suffix] 
+     * @param {string} [filePath] 
+     * @param {number} [sizeKb] 
+     * @param {string} [sizeInfo] 
+     * @param {string} [url] 
+     * @param {string} [fileMd5] 
+     * @param {string} [relationName] 
+     * @param {number} [relationId] 
+     * @param {number} [belongId] 
      * @param {string} [fileType] 
      * @param {boolean} [isPublic] 
-     * @param {string} [path] 
-     * @param {number} [belongId] 
-     * @param {number} [relationId] 
-     * @param {string} [relationName] 
+     * @param {number} [tenantId] 
+     * @param {number} [createOrgId2] 
+     * @param {number} [createOrgPid] 
+     * @param {string} [createOrgName2] 
+     * @param {string} [createOrgCode] 
+     * @param {number} [createOrgLevel] 
+     * @param {string} [createOrgType] 
+     * @param {number} [createOrgDirectorId2] 
+     * @param {string} [createOrgDirectorAccount] 
+     * @param {string} [createOrgDirectorPassword] 
+     * @param {string} [createOrgDirectorRealName] 
+     * @param {string} [createOrgDirectorNickName] 
+     * @param {string} [createOrgDirectorAvatar] 
+     * @param {GenderEnum} [createOrgDirectorSex] 
+     * @param {number} [createOrgDirectorAge] 
+     * @param {Date} [createOrgDirectorBirthday] 
+     * @param {string} [createOrgDirectorNation] 
+     * @param {string} [createOrgDirectorPhone] 
+     * @param {CardTypeEnum} [createOrgDirectorCardType] 
+     * @param {string} [createOrgDirectorIdCardNum] 
+     * @param {string} [createOrgDirectorEmail] 
+     * @param {string} [createOrgDirectorAddress] 
+     * @param {CultureLevelEnum} [createOrgDirectorCultureLevel] 
+     * @param {string} [createOrgDirectorPoliticalOutlook] 
+     * @param {string} [createOrgDirectorCollege] 
+     * @param {string} [createOrgDirectorOfficePhone] 
+     * @param {string} [createOrgDirectorEmergencyContact] 
+     * @param {string} [createOrgDirectorEmergencyPhone] 
+     * @param {string} [createOrgDirectorEmergencyAddress] 
+     * @param {string} [createOrgDirectorIntroduction] 
+     * @param {number} [createOrgDirectorOrderNo] 
+     * @param {StatusEnum} [createOrgDirectorStatus] 
+     * @param {string} [createOrgDirectorRemark] 
+     * @param {AccountTypeEnum} [createOrgDirectorAccountType] 
+     * @param {number} [createOrgDirectorOrgId] 
+     * @param {number} [createOrgDirectorSysOrgPid] 
+     * @param {string} [createOrgDirectorSysOrgName] 
+     * @param {string} [createOrgDirectorSysOrgCode] 
+     * @param {number} [createOrgDirectorSysOrgLevel] 
+     * @param {string} [createOrgDirectorSysOrgType] 
+     * @param {number} [createOrgDirectorSysOrgDirectorId] 
+     * @param {SysUser} [createOrgDirectorSysOrgDirector] 
+     * @param {number} [createOrgDirectorSysOrgLongitude] 
+     * @param {number} [createOrgDirectorSysOrgLatitude] 
+     * @param {number} [createOrgDirectorSysOrgOrderNo] 
+     * @param {StatusEnum} [createOrgDirectorSysOrgStatus] 
+     * @param {string} [createOrgDirectorSysOrgRemark] 
+     * @param {Array<SysOrg>} [createOrgDirectorSysOrgChildren] 
+     * @param {boolean} [createOrgDirectorSysOrgDisabled] 
+     * @param {number} [createOrgDirectorSysOrgTenantId] 
+     * @param {Date} [createOrgDirectorSysOrgCreateTime] 
+     * @param {Date} [createOrgDirectorSysOrgUpdateTime] 
+     * @param {number} [createOrgDirectorSysOrgCreateUserId] 
+     * @param {string} [createOrgDirectorSysOrgCreateUserName] 
+     * @param {number} [createOrgDirectorSysOrgUpdateUserId] 
+     * @param {string} [createOrgDirectorSysOrgUpdateUserName] 
+     * @param {boolean} [createOrgDirectorSysOrgIsDelete] 
+     * @param {number} [createOrgDirectorSysOrgId] 
+     * @param {number} [createOrgDirectorManagerUserId2] 
+     * @param {string} [createOrgDirectorManagerUserAccount] 
+     * @param {string} [createOrgDirectorManagerUserPassword] 
+     * @param {string} [createOrgDirectorManagerUserRealName] 
+     * @param {string} [createOrgDirectorManagerUserNickName] 
+     * @param {string} [createOrgDirectorManagerUserAvatar] 
+     * @param {GenderEnum} [createOrgDirectorManagerUserSex] 
+     * @param {number} [createOrgDirectorManagerUserAge] 
+     * @param {Date} [createOrgDirectorManagerUserBirthday] 
+     * @param {string} [createOrgDirectorManagerUserNation] 
+     * @param {string} [createOrgDirectorManagerUserPhone] 
+     * @param {CardTypeEnum} [createOrgDirectorManagerUserCardType] 
+     * @param {string} [createOrgDirectorManagerUserIdCardNum] 
+     * @param {string} [createOrgDirectorManagerUserEmail] 
+     * @param {string} [createOrgDirectorManagerUserAddress] 
+     * @param {CultureLevelEnum} [createOrgDirectorManagerUserCultureLevel] 
+     * @param {string} [createOrgDirectorManagerUserPoliticalOutlook] 
+     * @param {string} [createOrgDirectorManagerUserCollege] 
+     * @param {string} [createOrgDirectorManagerUserOfficePhone] 
+     * @param {string} [createOrgDirectorManagerUserEmergencyContact] 
+     * @param {string} [createOrgDirectorManagerUserEmergencyPhone] 
+     * @param {string} [createOrgDirectorManagerUserEmergencyAddress] 
+     * @param {string} [createOrgDirectorManagerUserIntroduction] 
+     * @param {number} [createOrgDirectorManagerUserOrderNo] 
+     * @param {StatusEnum} [createOrgDirectorManagerUserStatus] 
+     * @param {string} [createOrgDirectorManagerUserRemark] 
+     * @param {AccountTypeEnum} [createOrgDirectorManagerUserAccountType] 
+     * @param {number} [createOrgDirectorManagerUserOrgId] 
+     * @param {number} [createOrgDirectorManagerUserSysOrgPid] 
+     * @param {string} [createOrgDirectorManagerUserSysOrgName] 
+     * @param {string} [createOrgDirectorManagerUserSysOrgCode] 
+     * @param {number} [createOrgDirectorManagerUserSysOrgLevel] 
+     * @param {string} [createOrgDirectorManagerUserSysOrgType] 
+     * @param {number} [createOrgDirectorManagerUserSysOrgDirectorId] 
+     * @param {SysUser} [createOrgDirectorManagerUserSysOrgDirector] 
+     * @param {number} [createOrgDirectorManagerUserSysOrgLongitude] 
+     * @param {number} [createOrgDirectorManagerUserSysOrgLatitude] 
+     * @param {number} [createOrgDirectorManagerUserSysOrgOrderNo] 
+     * @param {StatusEnum} [createOrgDirectorManagerUserSysOrgStatus] 
+     * @param {string} [createOrgDirectorManagerUserSysOrgRemark] 
+     * @param {Array<SysOrg>} [createOrgDirectorManagerUserSysOrgChildren] 
+     * @param {boolean} [createOrgDirectorManagerUserSysOrgDisabled] 
+     * @param {number} [createOrgDirectorManagerUserSysOrgTenantId] 
+     * @param {Date} [createOrgDirectorManagerUserSysOrgCreateTime] 
+     * @param {Date} [createOrgDirectorManagerUserSysOrgUpdateTime] 
+     * @param {number} [createOrgDirectorManagerUserSysOrgCreateUserId] 
+     * @param {string} [createOrgDirectorManagerUserSysOrgCreateUserName] 
+     * @param {number} [createOrgDirectorManagerUserSysOrgUpdateUserId] 
+     * @param {string} [createOrgDirectorManagerUserSysOrgUpdateUserName] 
+     * @param {boolean} [createOrgDirectorManagerUserSysOrgIsDelete] 
+     * @param {number} [createOrgDirectorManagerUserSysOrgId] 
+     * @param {number} [createOrgDirectorManagerUserManagerUserId] 
+     * @param {SysUser} [createOrgDirectorManagerUserManagerUser] 
+     * @param {number} [createOrgDirectorManagerUserPosId] 
+     * @param {string} [createOrgDirectorManagerUserSysPosName] 
+     * @param {string} [createOrgDirectorManagerUserSysPosCode] 
+     * @param {number} [createOrgDirectorManagerUserSysPosOrderNo] 
+     * @param {string} [createOrgDirectorManagerUserSysPosRemark] 
+     * @param {StatusEnum} [createOrgDirectorManagerUserSysPosStatus] 
+     * @param {number} [createOrgDirectorManagerUserSysPosTenantId] 
+     * @param {Date} [createOrgDirectorManagerUserSysPosCreateTime] 
+     * @param {Date} [createOrgDirectorManagerUserSysPosUpdateTime] 
+     * @param {number} [createOrgDirectorManagerUserSysPosCreateUserId] 
+     * @param {string} [createOrgDirectorManagerUserSysPosCreateUserName] 
+     * @param {number} [createOrgDirectorManagerUserSysPosUpdateUserId] 
+     * @param {string} [createOrgDirectorManagerUserSysPosUpdateUserName] 
+     * @param {boolean} [createOrgDirectorManagerUserSysPosIsDelete] 
+     * @param {number} [createOrgDirectorManagerUserSysPosId] 
+     * @param {string} [createOrgDirectorManagerUserJobNum] 
+     * @param {string} [createOrgDirectorManagerUserPosLevel] 
+     * @param {string} [createOrgDirectorManagerUserPosTitle] 
+     * @param {string} [createOrgDirectorManagerUserExpertise] 
+     * @param {string} [createOrgDirectorManagerUserOfficeZone] 
+     * @param {string} [createOrgDirectorManagerUserOffice] 
+     * @param {Date} [createOrgDirectorManagerUserJoinDate] 
+     * @param {string} [createOrgDirectorManagerUserLastLoginIp] 
+     * @param {string} [createOrgDirectorManagerUserLastLoginAddress] 
+     * @param {Date} [createOrgDirectorManagerUserLastLoginTime] 
+     * @param {string} [createOrgDirectorManagerUserLastLoginDevice] 
+     * @param {string} [createOrgDirectorManagerUserSignature] 
+     * @param {number} [createOrgDirectorManagerUserTokenVersion] 
+     * @param {Date} [createOrgDirectorManagerUserLastChangePasswordTime] 
+     * @param {number} [createOrgDirectorManagerUserTenantId] 
+     * @param {Date} [createOrgDirectorManagerUserCreateTime] 
+     * @param {Date} [createOrgDirectorManagerUserUpdateTime] 
+     * @param {number} [createOrgDirectorManagerUserCreateUserId] 
+     * @param {string} [createOrgDirectorManagerUserCreateUserName] 
+     * @param {number} [createOrgDirectorManagerUserUpdateUserId] 
+     * @param {string} [createOrgDirectorManagerUserUpdateUserName] 
+     * @param {boolean} [createOrgDirectorManagerUserIsDelete] 
+     * @param {number} [createOrgDirectorManagerUserId] 
+     * @param {number} [createOrgDirectorPosId] 
+     * @param {string} [createOrgDirectorSysPosName] 
+     * @param {string} [createOrgDirectorSysPosCode] 
+     * @param {number} [createOrgDirectorSysPosOrderNo] 
+     * @param {string} [createOrgDirectorSysPosRemark] 
+     * @param {StatusEnum} [createOrgDirectorSysPosStatus] 
+     * @param {number} [createOrgDirectorSysPosTenantId] 
+     * @param {Date} [createOrgDirectorSysPosCreateTime] 
+     * @param {Date} [createOrgDirectorSysPosUpdateTime] 
+     * @param {number} [createOrgDirectorSysPosCreateUserId] 
+     * @param {string} [createOrgDirectorSysPosCreateUserName] 
+     * @param {number} [createOrgDirectorSysPosUpdateUserId] 
+     * @param {string} [createOrgDirectorSysPosUpdateUserName] 
+     * @param {boolean} [createOrgDirectorSysPosIsDelete] 
+     * @param {number} [createOrgDirectorSysPosId] 
+     * @param {string} [createOrgDirectorJobNum] 
+     * @param {string} [createOrgDirectorPosLevel] 
+     * @param {string} [createOrgDirectorPosTitle] 
+     * @param {string} [createOrgDirectorExpertise] 
+     * @param {string} [createOrgDirectorOfficeZone] 
+     * @param {string} [createOrgDirectorOffice] 
+     * @param {Date} [createOrgDirectorJoinDate] 
+     * @param {string} [createOrgDirectorLastLoginIp] 
+     * @param {string} [createOrgDirectorLastLoginAddress] 
+     * @param {Date} [createOrgDirectorLastLoginTime] 
+     * @param {string} [createOrgDirectorLastLoginDevice] 
+     * @param {string} [createOrgDirectorSignature] 
+     * @param {number} [createOrgDirectorTokenVersion] 
+     * @param {Date} [createOrgDirectorLastChangePasswordTime] 
+     * @param {number} [createOrgDirectorTenantId] 
+     * @param {Date} [createOrgDirectorCreateTime] 
+     * @param {Date} [createOrgDirectorUpdateTime] 
+     * @param {number} [createOrgDirectorCreateUserId] 
+     * @param {string} [createOrgDirectorCreateUserName] 
+     * @param {number} [createOrgDirectorUpdateUserId] 
+     * @param {string} [createOrgDirectorUpdateUserName] 
+     * @param {boolean} [createOrgDirectorIsDelete] 
+     * @param {number} [createOrgDirectorId] 
+     * @param {number} [createOrgLongitude] 
+     * @param {number} [createOrgLatitude] 
+     * @param {number} [createOrgOrderNo] 
+     * @param {StatusEnum} [createOrgStatus] 
+     * @param {string} [createOrgRemark] 
+     * @param {Array<SysOrg>} [createOrgChildren] 
+     * @param {boolean} [createOrgDisabled] 
+     * @param {number} [createOrgTenantId] 
+     * @param {Date} [createOrgCreateTime] 
+     * @param {Date} [createOrgUpdateTime] 
+     * @param {number} [createOrgCreateUserId] 
+     * @param {string} [createOrgCreateUserName] 
+     * @param {number} [createOrgUpdateUserId] 
+     * @param {string} [createOrgUpdateUserName] 
+     * @param {boolean} [createOrgIsDelete] 
+     * @param {number} [createOrgId] 
+     * @param {string} [createOrgName] 
+     * @param {Date} [createTime] 
+     * @param {Date} [updateTime] 
+     * @param {number} [createUserId] 
+     * @param {string} [createUserName] 
+     * @param {number} [updateUserId] 
+     * @param {string} [updateUserName] 
+     * @param {boolean} [isDelete] 
+     * @param {number} [id] 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      * @memberof SysFileApi
      */
-    public async apiSysFileUploadFilePostForm(file?: Blob, fileType?: string, isPublic?: boolean, path?: string, belongId?: number, relationId?: number, relationName?: string, options?: AxiosRequestConfig) : Promise<AxiosResponse<AdminResultSysFile>> {
-        return SysFileApiFp(this.configuration).apiSysFileUploadFilePostForm(file, fileType, isPublic, path, belongId, relationId, relationName, options).then((request) => request(this.axios, this.basePath));
+    public async apiSysFileUploadFilePostForm(file?: Blob, path?: string, savePath?: string, allowSuffix?: string, provider?: string, bucketName?: string, fileName?: string, suffix?: string, filePath?: string, sizeKb?: number, sizeInfo?: string, url?: string, fileMd5?: string, relationName?: string, relationId?: number, belongId?: number, fileType?: string, isPublic?: boolean, tenantId?: number, createOrgId2?: number, createOrgPid?: number, createOrgName2?: string, createOrgCode?: string, createOrgLevel?: number, createOrgType?: string, createOrgDirectorId2?: number, createOrgDirectorAccount?: string, createOrgDirectorPassword?: string, createOrgDirectorRealName?: string, createOrgDirectorNickName?: string, createOrgDirectorAvatar?: string, createOrgDirectorSex?: GenderEnum, createOrgDirectorAge?: number, createOrgDirectorBirthday?: Date, createOrgDirectorNation?: string, createOrgDirectorPhone?: string, createOrgDirectorCardType?: CardTypeEnum, createOrgDirectorIdCardNum?: string, createOrgDirectorEmail?: string, createOrgDirectorAddress?: string, createOrgDirectorCultureLevel?: CultureLevelEnum, createOrgDirectorPoliticalOutlook?: string, createOrgDirectorCollege?: string, createOrgDirectorOfficePhone?: string, createOrgDirectorEmergencyContact?: string, createOrgDirectorEmergencyPhone?: string, createOrgDirectorEmergencyAddress?: string, createOrgDirectorIntroduction?: string, createOrgDirectorOrderNo?: number, createOrgDirectorStatus?: StatusEnum, createOrgDirectorRemark?: string, createOrgDirectorAccountType?: AccountTypeEnum, createOrgDirectorOrgId?: number, createOrgDirectorSysOrgPid?: number, createOrgDirectorSysOrgName?: string, createOrgDirectorSysOrgCode?: string, createOrgDirectorSysOrgLevel?: number, createOrgDirectorSysOrgType?: string, createOrgDirectorSysOrgDirectorId?: number, createOrgDirectorSysOrgDirector?: SysUser, createOrgDirectorSysOrgLongitude?: number, createOrgDirectorSysOrgLatitude?: number, createOrgDirectorSysOrgOrderNo?: number, createOrgDirectorSysOrgStatus?: StatusEnum, createOrgDirectorSysOrgRemark?: string, createOrgDirectorSysOrgChildren?: Array<SysOrg>, createOrgDirectorSysOrgDisabled?: boolean, createOrgDirectorSysOrgTenantId?: number, createOrgDirectorSysOrgCreateTime?: Date, createOrgDirectorSysOrgUpdateTime?: Date, createOrgDirectorSysOrgCreateUserId?: number, createOrgDirectorSysOrgCreateUserName?: string, createOrgDirectorSysOrgUpdateUserId?: number, createOrgDirectorSysOrgUpdateUserName?: string, createOrgDirectorSysOrgIsDelete?: boolean, createOrgDirectorSysOrgId?: number, createOrgDirectorManagerUserId2?: number, createOrgDirectorManagerUserAccount?: string, createOrgDirectorManagerUserPassword?: string, createOrgDirectorManagerUserRealName?: string, createOrgDirectorManagerUserNickName?: string, createOrgDirectorManagerUserAvatar?: string, createOrgDirectorManagerUserSex?: GenderEnum, createOrgDirectorManagerUserAge?: number, createOrgDirectorManagerUserBirthday?: Date, createOrgDirectorManagerUserNation?: string, createOrgDirectorManagerUserPhone?: string, createOrgDirectorManagerUserCardType?: CardTypeEnum, createOrgDirectorManagerUserIdCardNum?: string, createOrgDirectorManagerUserEmail?: string, createOrgDirectorManagerUserAddress?: string, createOrgDirectorManagerUserCultureLevel?: CultureLevelEnum, createOrgDirectorManagerUserPoliticalOutlook?: string, createOrgDirectorManagerUserCollege?: string, createOrgDirectorManagerUserOfficePhone?: string, createOrgDirectorManagerUserEmergencyContact?: string, createOrgDirectorManagerUserEmergencyPhone?: string, createOrgDirectorManagerUserEmergencyAddress?: string, createOrgDirectorManagerUserIntroduction?: string, createOrgDirectorManagerUserOrderNo?: number, createOrgDirectorManagerUserStatus?: StatusEnum, createOrgDirectorManagerUserRemark?: string, createOrgDirectorManagerUserAccountType?: AccountTypeEnum, createOrgDirectorManagerUserOrgId?: number, createOrgDirectorManagerUserSysOrgPid?: number, createOrgDirectorManagerUserSysOrgName?: string, createOrgDirectorManagerUserSysOrgCode?: string, createOrgDirectorManagerUserSysOrgLevel?: number, createOrgDirectorManagerUserSysOrgType?: string, createOrgDirectorManagerUserSysOrgDirectorId?: number, createOrgDirectorManagerUserSysOrgDirector?: SysUser, createOrgDirectorManagerUserSysOrgLongitude?: number, createOrgDirectorManagerUserSysOrgLatitude?: number, createOrgDirectorManagerUserSysOrgOrderNo?: number, createOrgDirectorManagerUserSysOrgStatus?: StatusEnum, createOrgDirectorManagerUserSysOrgRemark?: string, createOrgDirectorManagerUserSysOrgChildren?: Array<SysOrg>, createOrgDirectorManagerUserSysOrgDisabled?: boolean, createOrgDirectorManagerUserSysOrgTenantId?: number, createOrgDirectorManagerUserSysOrgCreateTime?: Date, createOrgDirectorManagerUserSysOrgUpdateTime?: Date, createOrgDirectorManagerUserSysOrgCreateUserId?: number, createOrgDirectorManagerUserSysOrgCreateUserName?: string, createOrgDirectorManagerUserSysOrgUpdateUserId?: number, createOrgDirectorManagerUserSysOrgUpdateUserName?: string, createOrgDirectorManagerUserSysOrgIsDelete?: boolean, createOrgDirectorManagerUserSysOrgId?: number, createOrgDirectorManagerUserManagerUserId?: number, createOrgDirectorManagerUserManagerUser?: SysUser, createOrgDirectorManagerUserPosId?: number, createOrgDirectorManagerUserSysPosName?: string, createOrgDirectorManagerUserSysPosCode?: string, createOrgDirectorManagerUserSysPosOrderNo?: number, createOrgDirectorManagerUserSysPosRemark?: string, createOrgDirectorManagerUserSysPosStatus?: StatusEnum, createOrgDirectorManagerUserSysPosTenantId?: number, createOrgDirectorManagerUserSysPosCreateTime?: Date, createOrgDirectorManagerUserSysPosUpdateTime?: Date, createOrgDirectorManagerUserSysPosCreateUserId?: number, createOrgDirectorManagerUserSysPosCreateUserName?: string, createOrgDirectorManagerUserSysPosUpdateUserId?: number, createOrgDirectorManagerUserSysPosUpdateUserName?: string, createOrgDirectorManagerUserSysPosIsDelete?: boolean, createOrgDirectorManagerUserSysPosId?: number, createOrgDirectorManagerUserJobNum?: string, createOrgDirectorManagerUserPosLevel?: string, createOrgDirectorManagerUserPosTitle?: string, createOrgDirectorManagerUserExpertise?: string, createOrgDirectorManagerUserOfficeZone?: string, createOrgDirectorManagerUserOffice?: string, createOrgDirectorManagerUserJoinDate?: Date, createOrgDirectorManagerUserLastLoginIp?: string, createOrgDirectorManagerUserLastLoginAddress?: string, createOrgDirectorManagerUserLastLoginTime?: Date, createOrgDirectorManagerUserLastLoginDevice?: string, createOrgDirectorManagerUserSignature?: string, createOrgDirectorManagerUserTokenVersion?: number, createOrgDirectorManagerUserLastChangePasswordTime?: Date, createOrgDirectorManagerUserTenantId?: number, createOrgDirectorManagerUserCreateTime?: Date, createOrgDirectorManagerUserUpdateTime?: Date, createOrgDirectorManagerUserCreateUserId?: number, createOrgDirectorManagerUserCreateUserName?: string, createOrgDirectorManagerUserUpdateUserId?: number, createOrgDirectorManagerUserUpdateUserName?: string, createOrgDirectorManagerUserIsDelete?: boolean, createOrgDirectorManagerUserId?: number, createOrgDirectorPosId?: number, createOrgDirectorSysPosName?: string, createOrgDirectorSysPosCode?: string, createOrgDirectorSysPosOrderNo?: number, createOrgDirectorSysPosRemark?: string, createOrgDirectorSysPosStatus?: StatusEnum, createOrgDirectorSysPosTenantId?: number, createOrgDirectorSysPosCreateTime?: Date, createOrgDirectorSysPosUpdateTime?: Date, createOrgDirectorSysPosCreateUserId?: number, createOrgDirectorSysPosCreateUserName?: string, createOrgDirectorSysPosUpdateUserId?: number, createOrgDirectorSysPosUpdateUserName?: string, createOrgDirectorSysPosIsDelete?: boolean, createOrgDirectorSysPosId?: number, createOrgDirectorJobNum?: string, createOrgDirectorPosLevel?: string, createOrgDirectorPosTitle?: string, createOrgDirectorExpertise?: string, createOrgDirectorOfficeZone?: string, createOrgDirectorOffice?: string, createOrgDirectorJoinDate?: Date, createOrgDirectorLastLoginIp?: string, createOrgDirectorLastLoginAddress?: string, createOrgDirectorLastLoginTime?: Date, createOrgDirectorLastLoginDevice?: string, createOrgDirectorSignature?: string, createOrgDirectorTokenVersion?: number, createOrgDirectorLastChangePasswordTime?: Date, createOrgDirectorTenantId?: number, createOrgDirectorCreateTime?: Date, createOrgDirectorUpdateTime?: Date, createOrgDirectorCreateUserId?: number, createOrgDirectorCreateUserName?: string, createOrgDirectorUpdateUserId?: number, createOrgDirectorUpdateUserName?: string, createOrgDirectorIsDelete?: boolean, createOrgDirectorId?: number, createOrgLongitude?: number, createOrgLatitude?: number, createOrgOrderNo?: number, createOrgStatus?: StatusEnum, createOrgRemark?: string, createOrgChildren?: Array<SysOrg>, createOrgDisabled?: boolean, createOrgTenantId?: number, createOrgCreateTime?: Date, createOrgUpdateTime?: Date, createOrgCreateUserId?: number, createOrgCreateUserName?: string, createOrgUpdateUserId?: number, createOrgUpdateUserName?: string, createOrgIsDelete?: boolean, createOrgId?: number, createOrgName?: string, createTime?: Date, updateTime?: Date, createUserId?: number, createUserName?: string, updateUserId?: number, updateUserName?: string, isDelete?: boolean, id?: number, options?: AxiosRequestConfig) : Promise<AxiosResponse<AdminResultSysFile>> {
+        return SysFileApiFp(this.configuration).apiSysFileUploadFilePostForm(file, path, savePath, allowSuffix, provider, bucketName, fileName, suffix, filePath, sizeKb, sizeInfo, url, fileMd5, relationName, relationId, belongId, fileType, isPublic, tenantId, createOrgId2, createOrgPid, createOrgName2, createOrgCode, createOrgLevel, createOrgType, createOrgDirectorId2, createOrgDirectorAccount, createOrgDirectorPassword, createOrgDirectorRealName, createOrgDirectorNickName, createOrgDirectorAvatar, createOrgDirectorSex, createOrgDirectorAge, createOrgDirectorBirthday, createOrgDirectorNation, createOrgDirectorPhone, createOrgDirectorCardType, createOrgDirectorIdCardNum, createOrgDirectorEmail, createOrgDirectorAddress, createOrgDirectorCultureLevel, createOrgDirectorPoliticalOutlook, createOrgDirectorCollege, createOrgDirectorOfficePhone, createOrgDirectorEmergencyContact, createOrgDirectorEmergencyPhone, createOrgDirectorEmergencyAddress, createOrgDirectorIntroduction, createOrgDirectorOrderNo, createOrgDirectorStatus, createOrgDirectorRemark, createOrgDirectorAccountType, createOrgDirectorOrgId, createOrgDirectorSysOrgPid, createOrgDirectorSysOrgName, createOrgDirectorSysOrgCode, createOrgDirectorSysOrgLevel, createOrgDirectorSysOrgType, createOrgDirectorSysOrgDirectorId, createOrgDirectorSysOrgDirector, createOrgDirectorSysOrgLongitude, createOrgDirectorSysOrgLatitude, createOrgDirectorSysOrgOrderNo, createOrgDirectorSysOrgStatus, createOrgDirectorSysOrgRemark, createOrgDirectorSysOrgChildren, createOrgDirectorSysOrgDisabled, createOrgDirectorSysOrgTenantId, createOrgDirectorSysOrgCreateTime, createOrgDirectorSysOrgUpdateTime, createOrgDirectorSysOrgCreateUserId, createOrgDirectorSysOrgCreateUserName, createOrgDirectorSysOrgUpdateUserId, createOrgDirectorSysOrgUpdateUserName, createOrgDirectorSysOrgIsDelete, createOrgDirectorSysOrgId, createOrgDirectorManagerUserId2, createOrgDirectorManagerUserAccount, createOrgDirectorManagerUserPassword, createOrgDirectorManagerUserRealName, createOrgDirectorManagerUserNickName, createOrgDirectorManagerUserAvatar, createOrgDirectorManagerUserSex, createOrgDirectorManagerUserAge, createOrgDirectorManagerUserBirthday, createOrgDirectorManagerUserNation, createOrgDirectorManagerUserPhone, createOrgDirectorManagerUserCardType, createOrgDirectorManagerUserIdCardNum, createOrgDirectorManagerUserEmail, createOrgDirectorManagerUserAddress, createOrgDirectorManagerUserCultureLevel, createOrgDirectorManagerUserPoliticalOutlook, createOrgDirectorManagerUserCollege, createOrgDirectorManagerUserOfficePhone, createOrgDirectorManagerUserEmergencyContact, createOrgDirectorManagerUserEmergencyPhone, createOrgDirectorManagerUserEmergencyAddress, createOrgDirectorManagerUserIntroduction, createOrgDirectorManagerUserOrderNo, createOrgDirectorManagerUserStatus, createOrgDirectorManagerUserRemark, createOrgDirectorManagerUserAccountType, createOrgDirectorManagerUserOrgId, createOrgDirectorManagerUserSysOrgPid, createOrgDirectorManagerUserSysOrgName, createOrgDirectorManagerUserSysOrgCode, createOrgDirectorManagerUserSysOrgLevel, createOrgDirectorManagerUserSysOrgType, createOrgDirectorManagerUserSysOrgDirectorId, createOrgDirectorManagerUserSysOrgDirector, createOrgDirectorManagerUserSysOrgLongitude, createOrgDirectorManagerUserSysOrgLatitude, createOrgDirectorManagerUserSysOrgOrderNo, createOrgDirectorManagerUserSysOrgStatus, createOrgDirectorManagerUserSysOrgRemark, createOrgDirectorManagerUserSysOrgChildren, createOrgDirectorManagerUserSysOrgDisabled, createOrgDirectorManagerUserSysOrgTenantId, createOrgDirectorManagerUserSysOrgCreateTime, createOrgDirectorManagerUserSysOrgUpdateTime, createOrgDirectorManagerUserSysOrgCreateUserId, createOrgDirectorManagerUserSysOrgCreateUserName, createOrgDirectorManagerUserSysOrgUpdateUserId, createOrgDirectorManagerUserSysOrgUpdateUserName, createOrgDirectorManagerUserSysOrgIsDelete, createOrgDirectorManagerUserSysOrgId, createOrgDirectorManagerUserManagerUserId, createOrgDirectorManagerUserManagerUser, createOrgDirectorManagerUserPosId, createOrgDirectorManagerUserSysPosName, createOrgDirectorManagerUserSysPosCode, createOrgDirectorManagerUserSysPosOrderNo, createOrgDirectorManagerUserSysPosRemark, createOrgDirectorManagerUserSysPosStatus, createOrgDirectorManagerUserSysPosTenantId, createOrgDirectorManagerUserSysPosCreateTime, createOrgDirectorManagerUserSysPosUpdateTime, createOrgDirectorManagerUserSysPosCreateUserId, createOrgDirectorManagerUserSysPosCreateUserName, createOrgDirectorManagerUserSysPosUpdateUserId, createOrgDirectorManagerUserSysPosUpdateUserName, createOrgDirectorManagerUserSysPosIsDelete, createOrgDirectorManagerUserSysPosId, createOrgDirectorManagerUserJobNum, createOrgDirectorManagerUserPosLevel, createOrgDirectorManagerUserPosTitle, createOrgDirectorManagerUserExpertise, createOrgDirectorManagerUserOfficeZone, createOrgDirectorManagerUserOffice, createOrgDirectorManagerUserJoinDate, createOrgDirectorManagerUserLastLoginIp, createOrgDirectorManagerUserLastLoginAddress, createOrgDirectorManagerUserLastLoginTime, createOrgDirectorManagerUserLastLoginDevice, createOrgDirectorManagerUserSignature, createOrgDirectorManagerUserTokenVersion, createOrgDirectorManagerUserLastChangePasswordTime, createOrgDirectorManagerUserTenantId, createOrgDirectorManagerUserCreateTime, createOrgDirectorManagerUserUpdateTime, createOrgDirectorManagerUserCreateUserId, createOrgDirectorManagerUserCreateUserName, createOrgDirectorManagerUserUpdateUserId, createOrgDirectorManagerUserUpdateUserName, createOrgDirectorManagerUserIsDelete, createOrgDirectorManagerUserId, createOrgDirectorPosId, createOrgDirectorSysPosName, createOrgDirectorSysPosCode, createOrgDirectorSysPosOrderNo, createOrgDirectorSysPosRemark, createOrgDirectorSysPosStatus, createOrgDirectorSysPosTenantId, createOrgDirectorSysPosCreateTime, createOrgDirectorSysPosUpdateTime, createOrgDirectorSysPosCreateUserId, createOrgDirectorSysPosCreateUserName, createOrgDirectorSysPosUpdateUserId, createOrgDirectorSysPosUpdateUserName, createOrgDirectorSysPosIsDelete, createOrgDirectorSysPosId, createOrgDirectorJobNum, createOrgDirectorPosLevel, createOrgDirectorPosTitle, createOrgDirectorExpertise, createOrgDirectorOfficeZone, createOrgDirectorOffice, createOrgDirectorJoinDate, createOrgDirectorLastLoginIp, createOrgDirectorLastLoginAddress, createOrgDirectorLastLoginTime, createOrgDirectorLastLoginDevice, createOrgDirectorSignature, createOrgDirectorTokenVersion, createOrgDirectorLastChangePasswordTime, createOrgDirectorTenantId, createOrgDirectorCreateTime, createOrgDirectorUpdateTime, createOrgDirectorCreateUserId, createOrgDirectorCreateUserName, createOrgDirectorUpdateUserId, createOrgDirectorUpdateUserName, createOrgDirectorIsDelete, createOrgDirectorId, createOrgLongitude, createOrgLatitude, createOrgOrderNo, createOrgStatus, createOrgRemark, createOrgChildren, createOrgDisabled, createOrgTenantId, createOrgCreateTime, createOrgUpdateTime, createOrgCreateUserId, createOrgCreateUserName, createOrgUpdateUserId, createOrgUpdateUserName, createOrgIsDelete, createOrgId, createOrgName, createTime, updateTime, createUserId, createUserName, updateUserId, updateUserName, isDelete, id, options).then((request) => request(this.axios, this.basePath));
     }
     /**
      * 
