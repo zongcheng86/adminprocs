@@ -32,6 +32,10 @@ public class PageFileInput : BasePageInput
     public DateTime? EndTime { get; set; }
 }
 
+public class FileInput : BaseIdInput
+{
+}
+
 public class DeleteFileInput : BaseIdInput
 {
 }

@@ -92,7 +92,7 @@
 					<el-option label="归档文件" value="归档文件" />
 				</el-select>
 				是否公开：
-				<el-radio-group v-model="state.isPublic">
+				<el-radio-group v-model="state.isPublic" style="margin-bottom: 10px">
 					<el-radio :value="false">否</el-radio>
 					<el-radio :value="true">是</el-radio>
 				</el-radio-group>
