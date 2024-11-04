@@ -128,6 +128,8 @@ const loadSysInfo = () => {
 			themeConfig.value.captcha = data.sysCaptcha;
 			// 开启强制修改密码
 			themeConfig.value.sysForceChangePassword = data.sysForceChangePassword;
+			// 密码加解密公匙
+			window.__env__.VITE_SM_PUBLIC_KEY = data.publicKey;
 
 			// 更新 favicon
 			updateFavicon(data.sysLogo);

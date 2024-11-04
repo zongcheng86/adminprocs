@@ -160,10 +160,6 @@ public class AppAuthService : IDynamicApiController, ITransient
     [NonAction]
     public virtual async Task<LoginOutput> CreateToken(SysUser user, LoginModeEnum loginMode)
     {
-        // 默认PC端登录模式
-        if (loginMode == 0) 
-            loginMode = LoginModeEnum.PC;
-
         // 单用户登录
         await _sysOnlineUserService.SingleLogin(user.Id, loginMode);
 
@@ -188,9 +184,6 @@ public class AppAuthService : IDynamicApiController, ITransient
 
         // 设置响应报文头
         _httpContextAccessor.HttpContext.SetTokensOfResponseHeaders(accessToken, refreshToken);
-
-        // Swagger Knife4UI-AfterScript登录脚本
-        // ke.global.setAllHeader('Authorization', 'Bearer ' + ke.response.headers['access-token']);
 
         return new LoginOutput
         {

@@ -447,6 +447,7 @@ public class ShellUtil
     /// <returns></returns>
     public static string PowerShell(string script)
     {
+#if NET8_0 || NET9_0
         // net 8.0 可用
         using var PowerShellInstance = System.Management.Automation.PowerShell.Create();
         PowerShellInstance.AddScript(script);
@@ -519,7 +520,6 @@ public class ShellHelper
     /// <returns></returns>
     public static string PowerShell(string script)
     {
-        // net 8.0 可用
         using var PowerShellInstance = System.Management.Automation.PowerShell.Create();
         PowerShellInstance.AddScript(script);
         var PSOutput = PowerShellInstance.Invoke();

@@ -170,6 +170,22 @@ export interface TenantOutput {
     status?: StatusEnum;
 
     /**
+     * 过期时间
+     *
+     * @type {Date}
+     * @memberof TenantOutput
+     */
+    expirationTime?: Date | null;
+
+    /**
+     * 机构父Id
+     *
+     * @type {number}
+     * @memberof TenantOutput
+     */
+    orgPid?: number;
+
+    /**
      * 租户名称
      *
      * @type {string}

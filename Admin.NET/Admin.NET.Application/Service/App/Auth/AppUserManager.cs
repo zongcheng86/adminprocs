@@ -18,5 +18,4 @@ public class AppUserManager : UserManager
     }
 
     // 扩展属性
-
 }

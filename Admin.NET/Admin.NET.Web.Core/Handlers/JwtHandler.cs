@@ -13,6 +13,8 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.Extensions.DependencyInjection;
 using System;
+using System.Collections.Generic;
+using System.Linq;
 using System.Threading.Tasks;
 
 namespace Admin.NET.Web.Core
@@ -47,6 +49,19 @@ namespace Admin.NET.Web.Core
             }
 
             // 验证Token版本号
+
+            // 验证租户有效期
+            var tenantId = context.User.FindFirst(ClaimConst.TenantId)?.Value;
+            if (!string.IsNullOrWhiteSpace(tenantId))
+            {
+                var tenant = sysCacheService.Get<List<SysTenant>>(CacheConst.KeyTenant)?.FirstOrDefault(u => u.Id == long.Parse(tenantId));
+                if (tenant != null && tenant.ExpirationTime != null && DateTime.Now > tenant.ExpirationTime)
+                {
+                    context.Fail();
+                    context.GetCurrentHttpContext().SignoutToSwagger();
+                    return;
+                }
+            }
 
             var sysConfigService = serviceScope.ServiceProvider.GetRequiredService<SysConfigService>();
             var tokenExpire = await sysConfigService.GetTokenExpire();

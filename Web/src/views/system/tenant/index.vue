@@ -5,12 +5,12 @@
 				<el-row :gutter="10">
 					<el-col class="mb5" :xs="24" :sm="12" :md="8" :lg="6" :xl="6">
 						<el-form-item label="租户名称" prop="name">
-							<el-input v-model="state.queryParams.name" placeholder="租户名称" clearable @keyup.enter.native="handleQuery" />
+							<el-input v-model="state.queryParams.name" placeholder="租户名称" clearable @keyup.enter.native="handleQuery(true)" />
 						</el-form-item>
 					</el-col>
 					<el-col class="mb5" :xs="24" :sm="12" :md="8" :lg="6" :xl="6">
 						<el-form-item label="联系电话" prop="code">
-							<el-input v-model="state.queryParams.phone" placeholder="联系电话" clearable @keyup.enter.native="handleQuery" />
+							<el-input v-model="state.queryParams.phone" placeholder="联系电话" clearable @keyup.enter.native="handleQuery(true)" />
 						</el-form-item>
 					</el-col>
 				</el-row>
@@ -21,7 +21,7 @@
 			<el-row>
 				<el-col>
 					<el-button-group>
-						<el-button type="primary" icon="ele-Search" @click="handleQuery" v-auth="'sysTenant/page'" :loading="options.loading"> 查询 </el-button>
+						<el-button type="primary" icon="ele-Search" @click="handleQuery(true)" v-auth="'sysTenant/page'" :loading="options.loading"> 查询 </el-button>
 						<el-button icon="ele-Refresh" @click="resetQuery" :loading="options.loading"> 重置 </el-button>
 					</el-button-group>
 				</el-col>
@@ -145,8 +145,9 @@ const options = useVxeTable<TenantOutput>(
 			{ field: 'name', title: '租户名称', minWidth: 160, showOverflow: 'tooltip' },
 			{ field: 'adminAccount', title: '租管账号', minWidth: 120, showOverflow: 'tooltip' },
 			{ field: 'phone', title: '电话', minWidth: 120, showOverflow: 'tooltip' },
-			{ field: 'host', title: '主机', showOverflow: 'tooltip' },
+			// { field: 'host', title: '主机', showOverflow: 'tooltip' },
 			{ field: 'email', title: '邮箱', minWidth: 150, showOverflow: 'tooltip' },
+			{ field: 'expirationTime', title: '过期时间', minWidth: 150, showOverflow: 'tooltip' },
 			{ field: 'tenantType', title: '租户类型', minWidth: 100, showOverflow: 'tooltip', slots: { default: 'row_tenantType' } },
 			{ field: 'status', title: '状态', minWidth: 100, slots: { default: 'row_status' } },
 			{ field: 'dbType', title: '数据库类型', minWidth: 120, showOverflow: 'tooltip', slots: { default: 'row_dbType' } },
@@ -183,9 +184,9 @@ const handleQueryApi = async (page: VxeGridPropTypes.ProxyAjaxQueryPageParams, s
 };
 
 // 查询操作
-const handleQuery = async () => {
+const handleQuery = async (reset = false) => {
 	options.loading = true;
-	await xGrid.value?.commitProxy('query');
+	reset ? await xGrid.value?.commitProxy('reload') : await xGrid.value?.commitProxy('query');
 	options.loading = false;
 };
 

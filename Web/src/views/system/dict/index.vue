@@ -7,12 +7,12 @@
 						<el-row :gutter="10">
 							<el-col class="mb5" :xs="24" :sm="24" :md="24" :lg="12" :xl="12">
 								<el-form-item label="字典名称" prop="name">
-									<el-input v-model="state.queryParamsDictType.name" placeholder="字典名称" clearable @keyup.enter.native="handleQuery" />
+									<el-input v-model="state.queryParamsDictType.name" placeholder="字典名称" clearable @keyup.enter.native="handleQuery(true)" />
 								</el-form-item>
 							</el-col>
 							<el-col class="mb5" :xs="24" :sm="24" :md="24" :lg="12" :xl="12">
 								<el-form-item label="字典编码" prop="code">
-									<el-input v-model="state.queryParamsDictType.code" placeholder="字典编码" clearable @keyup.enter.native="handleQuery" />
+									<el-input v-model="state.queryParamsDictType.code" placeholder="字典编码" clearable @keyup.enter.native="handleQuery(true)" />
 								</el-form-item>
 							</el-col>
 						</el-row>
@@ -21,7 +21,7 @@
 					<el-row>
 						<el-col>
 							<el-button-group>
-								<el-button type="primary" icon="ele-Search" @click="handleQuery" v-auth="'sysDictType/page'" :loading="optionsDictType.loading"> 查询 </el-button>
+								<el-button type="primary" icon="ele-Search" @click="handleQuery(true)" v-auth="'sysDictType/page'" :loading="optionsDictType.loading"> 查询 </el-button>
 								<el-button icon="ele-Refresh" @click="resetQuery" :loading="optionsDictType.loading"> 重置 </el-button>
 							</el-button-group>
 						</el-col>
@@ -63,12 +63,12 @@
 						<el-row :gutter="10">
 							<el-col class="mb5" :xs="24" :sm="24" :md="24" :lg="12" :xl="12">
 								<el-form-item label="字典值" prop="value">
-									<el-input v-model="state.queryParamsDictData.value" placeholder="字典值" clearable @keyup.enter.native="handleQueryDictData" />
+									<el-input v-model="state.queryParamsDictData.value" placeholder="字典值" clearable @keyup.enter.native="handleQueryDictData(true)" />
 								</el-form-item>
 							</el-col>
 							<el-col class="mb5" :xs="24" :sm="24" :md="24" :lg="12" :xl="12">
 								<el-form-item label="编码" prop="code">
-									<el-input v-model="state.queryParamsDictData.code" placeholder="编码" clearable @keyup.enter.native="handleQueryDictData" />
+									<el-input v-model="state.queryParamsDictData.code" placeholder="编码" clearable @keyup.enter.native="handleQueryDictData(true)" />
 								</el-form-item>
 							</el-col>
 						</el-row>
@@ -216,8 +216,8 @@ const handleQueryApi = async (page: VxeGridPropTypes.ProxyAjaxQueryPageParams, s
 };
 
 // 查询操作
-const handleQuery = async () => {
-	await xGridDictType.value?.commitProxy('query');
+const handleQuery = async (reset = false) => {
+	reset ? await xGridDictType.value?.commitProxy('reload') : await xGridDictType.value?.commitProxy('query');
 };
 
 // 重置操作
@@ -320,8 +320,8 @@ const handleQueryDictDataApi = async (page: VxeGridPropTypes.ProxyAjaxQueryPageP
 };
 
 // 查询操作
-const handleQueryDictData = async () => {
-	await xGridDictData.value?.commitProxy('query');
+const handleQueryDictData = async (reset = false) => {
+	reset ? await xGridDictData.value?.commitProxy('reload') : await xGridDictData.value?.commitProxy('query');
 };
 
 // 重置操作
