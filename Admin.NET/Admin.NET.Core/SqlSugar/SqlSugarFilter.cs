@@ -60,8 +60,7 @@ public static class SqlSugarFilter
             if (orgIds == null || orgIds.Count == 0) return;
 
             // 获取业务实体数据表
-            var entityTypes = App.EffectiveTypes.Where(u => !u.IsInterface && !u.IsAbstract && u.IsClass
-                && u.IsSubclassOf(typeof(EntityBaseData)));
+            var entityTypes = App.EffectiveTypes.Where(u => !u.IsInterface && !u.IsAbstract && u.IsClass && u.IsSubclassOf(typeof(EntityBaseData)));
             if (!entityTypes.Any()) return;
 
             orgFilter = new ConcurrentDictionary<Type, LambdaExpression>();
