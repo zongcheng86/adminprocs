@@ -368,7 +368,7 @@ public class SysWechatPayService : IDynamicApiController, ITransient
             {
                 TransactionId = input.OutTradeNumber,
                 OutTradeNumber = request.OutTradeNumber,
-                OutRefundNo = request.OutTradeNumber, //每笔付款只退一次，所以这里直接用付款单号
+                OutRefundNo = request.OutTradeNumber, // 每笔付款只退一次，所以这里直接用付款单号
                 Reason = request.Reason,
                 Refund = input.Refund,
                 Total = input.Total,
@@ -422,7 +422,7 @@ public class SysWechatPayService : IDynamicApiController, ITransient
         {
             MerchantId = _wechatPayOptions.MerchantId,
             TransactionId = transactionId,
-            WechatpayCertificateSerialNumber = _wechatPayOptions.MerchantCertificateSerialNumber
+            WechatpaySerialNumber = _wechatPayOptions.MerchantCertificateSerialNumber
         };
         var response = await _wechatTenpayClient.ExecuteGetPayTransactionByIdAsync(request);
         if (response.TradeState == "SUCCESS" || response.TradeState == "CLOSED")
@@ -463,7 +463,7 @@ public class SysWechatPayService : IDynamicApiController, ITransient
         {
             MerchantId = _wechatPayOptions.MerchantId,
             OutTradeNumber = outTradeNumber,
-            WechatpayCertificateSerialNumber = _wechatPayOptions.MerchantCertificateSerialNumber
+            WechatpaySerialNumber = _wechatPayOptions.MerchantCertificateSerialNumber,
         };
         var response = await _wechatTenpayClient.ExecuteGetPayTransactionByOutTradeNumberAsync(request);
         if (response.TradeState == "SUCCESS" || response.TradeState == "CLOSED")
