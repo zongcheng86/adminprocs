@@ -110,7 +110,7 @@ public enum ErrorCodeEnum
     D1012,
 
     /// <summary>
-    /// 所属机构不在自己的数据范围内
+    /// 没有权限操作该数据
     /// </summary>
     [ErrorCodeItemMetadata("没有权限操作该数据")]
     D1013,
