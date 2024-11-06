@@ -57,7 +57,7 @@ namespace Admin.NET.Web.Core
                 var tenant = sysCacheService.Get<List<SysTenant>>(CacheConst.KeyTenant)?.FirstOrDefault(u => u.Id == long.Parse(tenantId));
                 if (tenant != null && tenant.ExpirationTime != null && DateTime.Now > tenant.ExpirationTime)
                 {
-                    context.Fail();
+                    context.Fail(new AuthorizationFailureReason(this, "租户已过期，请联系相关管理人员。"));
                     context.GetCurrentHttpContext().SignoutToSwagger();
                     return;
                 }
