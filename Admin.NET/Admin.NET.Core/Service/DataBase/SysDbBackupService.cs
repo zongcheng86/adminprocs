@@ -30,6 +30,8 @@ public class SysDbBackupService : IDynamicApiController, ITransient
     {
         try
         {
+            if (!Directory.Exists(backupDir))
+                Directory.CreateDirectory(backupDir);
             var fileList = Directory.GetFiles(backupDir);
 
             var dbBackupList = new List<DbBackupOutput>();
