@@ -174,14 +174,14 @@ const options = useVxeTable<UserOutput>(
 );
 
 // 页面初始化
-onMounted(() => {
+onMounted(async () => {
 	state.localPageParam = Local.get(localPageParamKey) || state.localPageParam;
-	// fetchOrgData();
+	await fetchOrgData();
 });
 
 // 组织架构节点切换
 onActivated(async () => {
-	await fetchOrgData();
+	// await fetchOrgData();
 });
 
 // 查询api
