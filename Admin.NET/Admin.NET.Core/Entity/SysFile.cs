@@ -100,12 +100,12 @@ public partial class SysFile : EntityTenantBaseData
     /// </summary>
     [SugarColumn(ColumnDescription = "文件类别", Length = 128)]
     [MaxLength(128)]
-    public string? FileType { get; set; }
+    public virtual string? FileType { get; set; }
 
     /// <summary>
     /// 是否公开
     /// 若为true则所有人都可以查看，默认只有自己或有权限的可以查看
     /// </summary>
     [SugarColumn(ColumnDescription = "是否公开")]
-    public bool IsPublic { get; set; } = false;
+    public virtual bool IsPublic { get; set; } = false;
 }

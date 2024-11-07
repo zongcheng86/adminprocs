@@ -1,6 +1,6 @@
 <template lang="">
 	<el-card class="box-card" shadow="hover" body-style="height:100%; overflow:auto;padding:5px;">
-        <template #header>
+		<template #header>
 			<div class="card-header">
 				<div class="tree-h-flex">
 					<div class="tree-h-left">
@@ -42,7 +42,7 @@
 				:load="loadNode"
 			/>
 		</div>
-    </el-card>
+	</el-card>
 </template>
 
 <script lang="ts" setup>
@@ -79,13 +79,11 @@ const loadNode = async (node: any, resolve: any) => {
 	console.log(node);
 	if (node.data == undefined || Array.isArray(node.data)) return;
 	state.loading = true;
-	var data = state.folderData.find(u => u.id == node.data.id);
+	var data = state.folderData.find((u) => u.id == node.data.id);
 	state.loading = false;
 	console.log(data);
-	if (data)
-		resolve(data.children);
-	else
-		resolve([]);
+	if (data) resolve(data.children);
+	else resolve([]);
 };
 
 // 获取已经选择

@@ -274,7 +274,6 @@ public class SysFileService : IDynamicApiController, ITransient
     /// </summary>
     /// <param name="id"></param>
     /// <returns></returns>
-    [ApiDescriptionSettings(Name = "File"), HttpGet]
     [DisplayName("获取文件")]
     public async Task<SysFile> GetFile([FromQuery] long id)
     {
@@ -286,29 +285,26 @@ public class SysFileService : IDynamicApiController, ITransient
     /// 获取文件路径 🔖
     /// </summary>
     /// <returns></returns>
-    [ApiDescriptionSettings(Name = "Folder"), HttpGet]
     [DisplayName("获取文件路径")]
     public async Task<dynamic> GetFolder()
     {
         var files = await _sysFileRep.AsQueryable().ToListAsync();
-        var folders = files.GroupBy(x => x.FilePath).Select(g => g.First().FilePath).ToList();
+        var folders = files.GroupBy(u => u.FilePath).Select(u => u.First().FilePath).ToList();
         var result = folders
-            .GroupBy(p => p.Split('/').First())
-            .Select((g, index) => new
+            .GroupBy(u => u.Split('/').First())
+            .Select((u, index) => new
             {
-                id = index + 1, // 组的索引加1作为id
-                pid = 0,
-                name = g.Key,
-                children = g.Select((item, subIndex) => new
+                Id = index + 1, // 组的索引加1作为Id
+                Pid = 0,
+                Name = u.Key,
+                Children = u.Select((item, subIndex) => new
                 {
-                    id = (index + 1 * 100) + subIndex + 1, // 子项的索引加1作为id
-                    pid = index + 1,
-                    name = item.Split('/').Last(),
-                    children = new List<string>()
-                })
-                .ToList()
-            })
-            .ToList();
+                    Id = (index + 1 * 100) + subIndex + 1, // 子项的索引加1作为Id
+                    Pid = index + 1,
+                    Name = item.Split('/').Last(),
+                    Children = new List<string>()
+                }).ToList()
+            }).ToList();
         return result;
     }
 

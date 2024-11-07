@@ -86,6 +86,14 @@ export interface SysOAuthUser {
     isDelete?: boolean;
 
     /**
+     * 邮箱
+     *
+     * @type {string}
+     * @memberof SysOAuthUser
+     */
+    email?: string | null;
+
+    /**
      * 系统用户Id
      *
      * @type {number}
@@ -146,14 +154,6 @@ export interface SysOAuthUser {
      * @memberof SysOAuthUser
      */
     avatar?: string | null;
-
-    /**
-     * 邮箱
-     *
-     * @type {string}
-     * @memberof SysOAuthUser
-     */
-    email?: string | null;
 
     /**
      * 手机号码

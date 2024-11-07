@@ -36,6 +36,22 @@ export interface SysFileUploadFileBody {
     file: Blob;
 
     /**
+     * 文件类别
+     *
+     * @type {string}
+     * @memberof SysFileUploadFileBody
+     */
+    fileType?: string;
+
+    /**
+     * 是否公开
+     *
+     * @type {boolean}
+     * @memberof SysFileUploadFileBody
+     */
+    isPublic?: boolean;
+
+    /**
      * 文件路径
      *
      * @type {string}
@@ -154,22 +170,6 @@ export interface SysFileUploadFileBody {
      * @memberof SysFileUploadFileBody
      */
     belongId?: number;
-
-    /**
-     * 文件类别
-     *
-     * @type {string}
-     * @memberof SysFileUploadFileBody
-     */
-    fileType?: string;
-
-    /**
-     * 是否公开  若为true则所有人都可以查看，默认只有自己或有权限的可以查看
-     *
-     * @type {boolean}
-     * @memberof SysFileUploadFileBody
-     */
-    isPublic?: boolean;
 
     /**
      * 租户Id

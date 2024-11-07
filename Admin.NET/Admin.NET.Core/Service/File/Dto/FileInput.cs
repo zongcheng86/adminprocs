@@ -57,6 +57,16 @@ public class UploadFileInput : SysFile
     public IFormFile File { get; set; }
 
     /// <summary>
+    /// 文件类别
+    /// </summary>
+    public override string FileType { get; set; }
+
+    /// <summary>
+    /// 是否公开
+    /// </summary>
+    public override bool IsPublic { get; set; } = false;
+
+    /// <summary>
     /// 文件路径
     /// </summary>
     public string Path { get; set; }

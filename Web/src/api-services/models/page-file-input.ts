@@ -97,7 +97,7 @@ export interface PageFileInput {
      * @memberof PageFileInput
      */
     filePath?: string | null;
-    
+
     /**
      * 文件后缀
      *
