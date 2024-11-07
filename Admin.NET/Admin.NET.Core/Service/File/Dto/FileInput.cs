@@ -17,6 +17,11 @@ public class PageFileInput : BasePageInput
     public string FileName { get; set; }
 
     /// <summary>
+    /// 文件路径
+    /// </summary>
+    public string FilePath { get; set; }
+
+    /// <summary>
     /// 文件后缀
     /// </summary>
     public string? Suffix { get; set; }
