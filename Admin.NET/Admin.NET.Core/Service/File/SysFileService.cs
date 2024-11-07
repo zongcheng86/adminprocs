@@ -51,6 +51,7 @@ public class SysFileService : IDynamicApiController, ITransient
         // 合并公开和私有附件并分页
         return await _sysFileRep.Context.UnionAll(publicList, privateList)
             .WhereIF(!string.IsNullOrWhiteSpace(input.FileName), u => u.FileName.Contains(input.FileName.Trim()))
+            .WhereIF(!string.IsNullOrWhiteSpace(input.FilePath), u => u.FilePath.Contains(input.FilePath.Trim()))
             .WhereIF(!string.IsNullOrWhiteSpace(input.StartTime.ToString()) && !string.IsNullOrWhiteSpace(input.EndTime.ToString()),
                 u => u.CreateTime >= input.StartTime && u.CreateTime <= input.EndTime)
             .OrderBy(u => u.CreateTime, OrderByType.Desc)
@@ -273,11 +274,42 @@ public class SysFileService : IDynamicApiController, ITransient
     /// </summary>
     /// <param name="id"></param>
     /// <returns></returns>
+    [ApiDescriptionSettings(Name = "File"), HttpGet]
     [DisplayName("获取文件")]
     public async Task<SysFile> GetFile([FromQuery] long id)
     {
         var file = await _sysFileRep.CopyNew().GetByIdAsync(id);
         return file ?? throw Oops.Oh(ErrorCodeEnum.D8000);
+    }
+
+    /// <summary>
+    /// 获取文件路径 🔖
+    /// </summary>
+    /// <returns></returns>
+    [ApiDescriptionSettings(Name = "Folder"), HttpGet]
+    [DisplayName("获取文件路径")]
+    public async Task<dynamic> GetFolder()
+    {
+        var files = await _sysFileRep.AsQueryable().ToListAsync();
+        var folders = files.GroupBy(x => x.FilePath).Select(g => g.First().FilePath).ToList();
+        var result = folders
+            .GroupBy(p => p.Split('/').First())
+            .Select((g, index) => new
+            {
+                id = index + 1, // 组的索引加1作为id
+                pid = 0,
+                name = g.Key,
+                children = g.Select((item, subIndex) => new
+                {
+                    id = (index + 1 * 100) + subIndex + 1, // 子项的索引加1作为id
+                    pid = index + 1,
+                    name = item.Split('/').Last(),
+                    children = new List<string>()
+                })
+                .ToList()
+            })
+            .ToList();
+        return result;
     }
 
     /// <summary>

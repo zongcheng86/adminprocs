@@ -1,119 +1,127 @@
 <template>
 	<div class="sys-file-container">
-		<el-card shadow="hover" :body-style="{ padding: '5px 5px 0 5px', display: 'flex', width: '100%', height: '100%', alignItems: 'start' }">
-			<el-form :model="state.queryParams" ref="queryForm" :show-message="false" :inlineMessage="true" label-width="auto" style="flex: 1 1 0%">
-				<el-row :gutter="10">
-					<el-col class="mb5" :xs="24" :sm="12" :md="8" :lg="6" :xl="6">
-						<el-form-item label="文件名称" prop="fileName">
-							<el-input v-model="state.queryParams.fileName" placeholder="文件名称" clearable @keyup.enter.native="handleQuery(true)" />
-						</el-form-item>
-					</el-col>
-					<el-col class="mb5" :xs="24" :sm="12" :md="8" :lg="6" :xl="6">
-						<el-form-item label="开始时间" prop="name">
-							<el-date-picker v-model="state.queryParams.startTime" type="datetime" placeholder="开始时间" value-format="YYYY-MM-DD HH:mm:ss" class="w100" />
-						</el-form-item>
-					</el-col>
-					<el-col class="mb5" :xs="24" :sm="12" :md="8" :lg="6" :xl="6">
-						<el-form-item label="结束时间" prop="code">
-							<el-date-picker v-model="state.queryParams.endTime" type="datetime" placeholder="结束时间" value-format="YYYY-MM-DD HH:mm:ss" class="w100" />
-						</el-form-item>
-					</el-col>
-				</el-row>
-			</el-form>
+		<splitpanes class="default-theme">
+			<pane size="20" style="display: flex">
+				<FolderTree ref="folderTreeRef" @node-click="handleNodeChange" />
+			</pane>
 
-			<el-divider style="height: calc(100% - 5px); margin: 0 10px" direction="vertical" />
+			<pane size="80" style="display: flex; flex-direction: column">
+				<el-card shadow="hover" :body-style="{ padding: '5px 5px 0 5px', display: 'flex', width: '100%', height: '100%', alignItems: 'start' }">
+					<el-form :model="state.queryParams" ref="queryForm" :show-message="false" :inlineMessage="true" label-width="auto" style="flex: 1 1 0%">
+						<el-row :gutter="10">
+							<el-col class="mb5" :xs="24" :sm="12" :md="8" :lg="6" :xl="6">
+								<el-form-item label="文件名称" prop="fileName">
+									<el-input v-model="state.queryParams.fileName" placeholder="文件名称" clearable @keyup.enter.native="handleQuery(true)" />
+								</el-form-item>
+							</el-col>
+							<el-col class="mb5" :xs="24" :sm="12" :md="8" :lg="6" :xl="6">
+								<el-form-item label="开始时间" prop="name">
+									<el-date-picker v-model="state.queryParams.startTime" type="datetime" placeholder="开始时间" value-format="YYYY-MM-DD HH:mm:ss" class="w100" />
+								</el-form-item>
+							</el-col>
+							<el-col class="mb5" :xs="24" :sm="12" :md="8" :lg="6" :xl="6">
+								<el-form-item label="结束时间" prop="code">
+									<el-date-picker v-model="state.queryParams.endTime" type="datetime" placeholder="结束时间" value-format="YYYY-MM-DD HH:mm:ss" class="w100" />
+								</el-form-item>
+							</el-col>
+						</el-row>
+					</el-form>
 
-			<el-row>
-				<el-col>
-					<el-button-group>
-						<el-button type="primary" icon="ele-Search" @click="handleQuery(true)" v-auth="'sysFile/page'" :loading="options.loading"> 查询 </el-button>
-						<el-button icon="ele-Refresh" @click="resetQuery" :loading="options.loading"> 重置 </el-button>
-					</el-button-group>
-				</el-col>
-			</el-row>
-		</el-card>
+					<el-divider style="height: calc(100% - 5px); margin: 0 10px" direction="vertical" />
 
-		<el-card class="full-table" shadow="hover" style="margin-top: 5px">
-			<vxe-grid ref="xGrid" class="xGrid-style" v-bind="options" v-on="gridEvents">
-				<template #toolbar_buttons>
-					<el-button type="primary" icon="ele-Plus" @click="showUpload" v-auth="'sysFile/uploadFile'"> 上传 </el-button>
-				</template>
-				<template #toolbar_tools> </template>
-				<template #empty>
-					<el-empty :image-size="200" />
-				</template>
-				<template #row_suffix="{ row }">
-					<el-tag round>{{ row.suffix }}</el-tag>
-				</template>
-				<template #row_isPublic="{ row }">
-					<el-tag v-if="row.isPublic === true" type="success">是</el-tag>
-					<el-tag v-else type="danger">否</el-tag>
-				</template>
-				<template #row_url="{ row }">
-					<el-image
-						style="width: 60px; height: 60px"
-						:src="fetchFileUrl(row)"
-						alt="无法预览"
-						lazy
-						hide-on-click-modal
-						:preview-src-list="[fetchFileUrl(row)]"
-						:initial-index="0"
-						fit="scale-down"
-						preview-teleported
-					></el-image>
-				</template>
-				<template #row_buttons="{ row }">
-					<el-tooltip content="编辑" placement="top">
-						<el-button icon="ele-Edit" size="small" text type="primary" @click="handleEdit(row)" v-auth="'sysFile/update'" />
-					</el-tooltip>
-					<el-tooltip content="删除" placement="top">
-						<el-button icon="ele-Delete" size="small" text type="danger" @click="handleDelete(row)" v-auth="'sysFile/delete'" />
-					</el-tooltip>
-					<el-tooltip content="预览" placement="top">
-						<el-button icon="ele-View" size="small" text type="primary" @click="showPreviewDialog(row)" v-auth="'sysFile/preview'" />
-					</el-tooltip>
-					<el-tooltip content="下载" placement="top">
-						<el-button icon="ele-Download" size="small" text type="primary" @click="handleDownload(row)" v-auth="'sysFile/downloadFile'" />
-					</el-tooltip>
-				</template>
-			</vxe-grid>
-		</el-card>
+					<el-row>
+						<el-col>
+							<el-button-group>
+								<el-button type="primary" icon="ele-Search" @click="handleQuery(true)" v-auth="'sysFile/page'" :loading="options.loading"> 查询 </el-button>
+								<el-button icon="ele-Refresh" @click="resetQuery" :loading="options.loading"> 重置 </el-button>
+							</el-button-group>
+						</el-col>
+					</el-row>
+				</el-card>
 
-		<el-dialog v-model="state.visible" :lock-scroll="false" draggable overflow destroy-on-close width="400px">
-			<template #header>
-				<div style="color: #fff">
-					<el-icon size="16" style="margin-right: 3px; display: inline; vertical-align: middle"> <ele-UploadFilled /> </el-icon>
-					<span> 上传文件 </span>
-				</div>
-			</template>
-			<div>
-				<el-select v-model="state.fileType" placeholder="请选择文件类型" style="margin-bottom: 10px">
-					<el-option label="相关文件" value="相关文件" />
-					<el-option label="归档文件" value="归档文件" />
-				</el-select>
-				是否公开：
-				<el-radio-group v-model="state.isPublic" style="margin-bottom: 10px">
-					<el-radio :value="false">否</el-radio>
-					<el-radio :value="true">是</el-radio>
-				</el-radio-group>
+				<el-card class="full-table" shadow="hover" style="margin-top: 5px">
+					<vxe-grid ref="xGrid" class="xGrid-style" v-bind="options" v-on="gridEvents">
+						<template #toolbar_buttons>
+							<el-button type="primary" icon="ele-Plus" @click="showUpload" v-auth="'sysFile/uploadFile'"> 上传 </el-button>
+						</template>
+						<template #toolbar_tools> </template>
+						<template #empty>
+							<el-empty :image-size="200" />
+						</template>
+						<template #row_suffix="{ row }">
+							<el-tag round>{{ row.suffix }}</el-tag>
+						</template>
+						<template #row_isPublic="{ row }">
+							<el-tag v-if="row.isPublic === true" type="success">是</el-tag>
+							<el-tag v-else type="danger">否</el-tag>
+						</template>
+						<template #row_url="{ row }">
+							<el-image
+								style="width: 60px; height: 60px"
+								:src="fetchFileUrl(row)"
+								alt="无法预览"
+								lazy
+								hide-on-click-modal
+								:preview-src-list="[fetchFileUrl(row)]"
+								:initial-index="0"
+								fit="scale-down"
+								preview-teleported
+							></el-image>
+						</template>
+						<template #row_buttons="{ row }">
+							<el-tooltip content="编辑" placement="top">
+								<el-button icon="ele-Edit" size="small" text type="primary" @click="handleEdit(row)" v-auth="'sysFile/update'" />
+							</el-tooltip>
+							<el-tooltip content="删除" placement="top">
+								<el-button icon="ele-Delete" size="small" text type="danger" @click="handleDelete(row)" v-auth="'sysFile/delete'" />
+							</el-tooltip>
+							<el-tooltip content="预览" placement="top">
+								<el-button icon="ele-View" size="small" text type="primary" @click="showPreviewDialog(row)" v-auth="'sysFile/preview'" />
+							</el-tooltip>
+							<el-tooltip content="下载" placement="top">
+								<el-button icon="ele-Download" size="small" text type="primary" @click="handleDownload(row)" v-auth="'sysFile/downloadFile'" />
+							</el-tooltip>
+						</template>
+					</vxe-grid>
+				</el-card>
 
-				<el-upload ref="uploadRef" drag :auto-upload="false" :limit="1" :file-list="state.fileList" action="" :on-change="handleChange" accept=".jpg,.png,.bmp,.gif,.txt,.pdf,.xlsx,.docx">
-					<el-icon class="el-icon--upload">
-						<ele-UploadFilled />
-					</el-icon>
-					<div class="el-upload__text">将文件拖到此处，或<em>点击上传</em></div>
-					<template #tip>
-						<div class="el-upload__tip">请上传大小不超过 10MB 的文件</div>
+				<el-dialog v-model="state.visible" :lock-scroll="false" draggable overflow destroy-on-close width="400px">
+					<template #header>
+						<div style="color: #fff">
+							<el-icon size="16" style="margin-right: 3px; display: inline; vertical-align: middle"> <ele-UploadFilled /> </el-icon>
+							<span> 上传文件 </span>
+						</div>
 					</template>
-				</el-upload>
-			</div>
-			<template #footer>
-				<span class="dialog-footer">
-					<el-button @click="state.visible = false">取消</el-button>
-					<el-button type="primary" @click="handleUpload">确定</el-button>
-				</span>
-			</template>
-		</el-dialog>
+					<div>
+						<el-select v-model="state.fileType" placeholder="请选择文件类型" style="margin-bottom: 10px">
+							<el-option label="相关文件" value="相关文件" />
+							<el-option label="归档文件" value="归档文件" />
+						</el-select>
+						是否公开：
+						<el-radio-group v-model="state.isPublic" style="margin-bottom: 10px">
+							<el-radio :value="false">否</el-radio>
+							<el-radio :value="true">是</el-radio>
+						</el-radio-group>
+
+						<el-upload ref="uploadRef" drag :auto-upload="false" :limit="1" :file-list="state.fileList" action="" :on-change="handleChange" accept=".jpg,.png,.bmp,.gif,.txt,.pdf,.xlsx,.docx">
+							<el-icon class="el-icon--upload">
+								<ele-UploadFilled />
+							</el-icon>
+							<div class="el-upload__text">将文件拖到此处，或<em>点击上传</em></div>
+							<template #tip>
+								<div class="el-upload__tip">请上传大小不超过 10MB 的文件</div>
+							</template>
+						</el-upload>
+					</div>
+					<template #footer>
+						<span class="dialog-footer">
+							<el-button @click="state.visible = false">取消</el-button>
+							<el-button type="primary" @click="handleUpload">确定</el-button>
+						</span>
+					</template>
+				</el-dialog>
+			</pane>
+		</splitpanes>
 
 		<el-drawer :title="state.fileName" v-model="state.docxVisible" size="70%" destroy-on-close>
 			<vue-office-docx :src="state.docxUrl" style="height: calc(100vh - 37px)" @rendered="handleRendered" @error="handleError" />
@@ -135,13 +143,19 @@ import { ElMessageBox, ElMessage, UploadInstance } from 'element-plus';
 import { VxeGridInstance, VxeGridListeners, VxeGridPropTypes } from 'vxe-table';
 import { useVxeTable } from '/@/hooks/useVxeTableOptionsHook';
 import { Local } from '/@/utils/storage';
+
+import { Splitpanes, Pane } from 'splitpanes';
+import 'splitpanes/dist/splitpanes.css';
+
 import { downloadByUrl } from '/@/utils/download';
+
 import VueOfficeDocx from '@vue-office/docx';
 import VueOfficeExcel from '@vue-office/excel';
 import VueOfficePdf from '@vue-office/pdf';
 import '@vue-office/docx/lib/index.css';
 import '@vue-office/excel/lib/index.css';
 
+import FolderTree from '/@/views/system/file/component/folderTree.vue';
 import EditFile from '/@/views/system/file/component/editFile.vue';
 
 import { getAPI } from '/@/utils/axios-utils';
@@ -152,9 +166,12 @@ const xGrid = ref<VxeGridInstance>();
 // const baseUrl = window.__env__.VITE_API_URL;
 const uploadRef = ref<UploadInstance>();
 const editRef = ref<InstanceType<typeof EditFile>>();
+const folderTreeRef = ref<InstanceType<typeof FolderTree>>();
+
 const state = reactive({
 	queryParams: {
 		fileName: undefined,
+		filePath: undefined,
 		startTime: undefined,
 		endTime: undefined,
 	},
@@ -239,6 +256,7 @@ const handleQuery = async (reset = false) => {
 // 重置操作
 const resetQuery = async () => {
 	state.queryParams.fileName = undefined;
+	state.queryParams.filePath = undefined;
 	state.queryParams.startTime = undefined;
 	state.queryParams.endTime = undefined;
 	await xGrid.value?.commitProxy('reload');
@@ -299,6 +317,15 @@ const gridEvents: VxeGridListeners<SysFile> = {
 		state.localPageParam.defaultSort = { field: field, order: order!, descStr: 'desc' };
 		Local.set(localPageParamKey, state.localPageParam);
 	},
+};
+
+// 树组件点击
+const handleNodeChange = async (node: any) => {
+	state.queryParams.fileName = undefined;
+	state.queryParams.filePath = node.name;
+	state.queryParams.startTime = undefined;
+	state.queryParams.endTime = undefined;
+	await handleQuery();
 };
 
 // 打开Pdf预览页面
