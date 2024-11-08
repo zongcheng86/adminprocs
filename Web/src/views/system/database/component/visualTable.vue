@@ -39,22 +39,24 @@
 				<div style="width: 500px; background-color: #f39930">
 					<div style="height: 30px; display: flex; align-items: center; justify-content: center">{{ node.text }} - 【{{ node.data.columns.length }}列】</div>
 					<table class="c-data-table">
-						<tr>
-							<th>列名</th>
-							<th>类型</th>
-							<th>长度</th>
-							<th>描述</th>
-						</tr>
-						<template v-for="column of node.data.columns" :key="column.columnName">
+						<tbody>
 							<tr>
-								<td>
-									<div :id="`${node.id}-${column.columnName}`">{{ column.columnName }}</div>
-								</td>
-								<td>{{ column.dataType }}</td>
-								<td>{{ column.dataLength }}</td>
-								<td>{{ column.columnDescription }}</td>
+								<th>列名</th>
+								<th>类型</th>
+								<th>长度</th>
+								<th>描述</th>
 							</tr>
-						</template>
+							<template v-for="column of node.data.columns" :key="column.columnName">
+								<tr>
+									<td>
+										<div :id="`${node.id}-${column.columnName}`">{{ column.columnName }}</div>
+									</td>
+									<td>{{ column.dataType }}</td>
+									<td>{{ column.dataLength }}</td>
+									<td>{{ column.columnDescription }}</td>
+								</tr>
+							</template>
+						</tbody>
 					</table>
 				</div>
 			</template>

@@ -14,6 +14,7 @@
 
 import { StatusEnum } from './status-enum';
 import { SysDictData } from './sys-dict-data';
+import { YesNoEnum } from './yes-no-enum';
  /**
  * 系统字典类型表
  *
@@ -123,6 +124,12 @@ export interface SysDictType {
      * @memberof SysDictType
      */
     status?: StatusEnum;
+
+    /**
+     * @type {YesNoEnum}
+     * @memberof SysDictType
+     */
+    sysFlag?: YesNoEnum;
 
     /**
      * 字典值集合
