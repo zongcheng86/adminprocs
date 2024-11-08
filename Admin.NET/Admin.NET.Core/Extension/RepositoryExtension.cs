@@ -426,7 +426,7 @@ public static class RepositoryExtension
         try
         {
             var type = queryable.Context.DynamicBuilder().CreateClass(tableName, new SugarTable())
-                .CreateProperty("ColumnName", typeof(string), new SugarColumn() { IsPrimaryKey = true }) // 主键不要自增
+                .CreateProperty("ColumnName", typeof(string), new SugarColumn() { IsPrimaryKey = true, ColumnName = "columnName" }) // 主键不要自增
                 .BuilderType();
             // 创建表
             queryable.Context.CodeFirst.InitTables(type);
