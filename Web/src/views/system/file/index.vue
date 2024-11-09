@@ -1,7 +1,7 @@
 <template>
 	<div class="sys-file-container">
 		<splitpanes class="default-theme">
-			<pane size="20" style="display: flex">
+			<pane size="15" style="display: flex">
 				<FolderTree ref="folderTreeRef" @node-click="handleNodeChange" />
 			</pane>
 

@@ -286,26 +286,14 @@ public class SysFileService : IDynamicApiController, ITransient
     /// </summary>
     /// <returns></returns>
     [DisplayName("获取文件路径")]
-    public async Task<dynamic> GetFolder()
+    public async Task<List<TreeNode>> GetFolder()
     {
         var files = await _sysFileRep.AsQueryable().ToListAsync();
         var folders = files.GroupBy(u => u.FilePath).Select(u => u.First().FilePath).ToList();
-        var result = folders
-            .GroupBy(u => u.Split('/').First())
-            .Select((u, index) => new
-            {
-                Id = index + 1, // 组的索引加1作为Id
-                Pid = 0,
-                Name = u.Key,
-                Children = u.Select((item, subIndex) => new
-                {
-                    Id = (index + 1 * 100) + subIndex + 1, // 子项的索引加1作为Id
-                    Pid = index + 1,
-                    Name = item.Split('/').Last(),
-                    Children = new List<string>()
-                }).ToList()
-            }).ToList();
-        return result;
+
+        var pathTreeBuilder = new PathTreeBuilder();
+        var tree = pathTreeBuilder.BuildTree(folders);
+        return tree.Children;
     }
 
     /// <summary>

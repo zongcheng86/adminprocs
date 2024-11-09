@@ -1,16 +1,16 @@
-<template lang="">
-	<el-card class="box-card" shadow="hover" body-style="height:100%; overflow:auto;padding:5px;">
+<template>
+	<el-card class="box-card" shadow="hover" body-style="height:100%;overflow:auto;padding:5px;width:100%;">
 		<template #header>
 			<div class="card-header">
 				<div class="tree-h-flex">
 					<div class="tree-h-left">
-						<el-input :prefix-icon="Search" v-model="filterText" placeholder="文件夹名称" />
+						<el-input :prefix-icon="Search" v-model.lazy="filterText" clearable placeholder="机构名称" />
 					</div>
 					<div class="tree-h-right">
 						<el-dropdown @command="handleCommand">
 							<el-button style="margin-left: 8px; width: 34px">
 								<el-icon class="el-icon--center">
-									<MoreFilled />
+									<more-filled />
 								</el-icon>
 							</el-button>
 							<template #dropdown>
@@ -23,24 +23,32 @@
 							</template>
 						</el-dropdown>
 					</div>
+					<el-checkbox v-if="!props.checkStrictly && state.isShowCheckbox" v-model="state.strictly" label="联动" style="margin-left: 8px" border />
 				</div>
 			</div>
 		</template>
 		<div style="margin-bottom: 45px" v-loading="state.loading">
-			<el-tree
-				ref="treeRef"
-				class="filter-tree"
-				:data="state.folderData"
-				node-key="id"
-				:props="{ children: 'children', label: 'name' }"
-				:filter-node-method="filterNode"
-				@node-click="nodeClick"
-				highlight-current
-				check-strictly
-				accordion
-				lazy
-				:load="loadNode"
-			/>
+			<el-scrollbar>
+				<el-tree
+					ref="treeRef"
+					class="filter-tree"
+					:data="state.folderData"
+					node-key="id"
+					:props="{ children: 'children', label: 'name' }"
+					:filter-node-method="filterNode"
+					@node-click="nodeClick"
+					:show-checkbox="state.isShowCheckbox"
+					default-expand-all
+					highlight-current
+					:check-strictly="!state.strictly"
+				>
+					<template #default="{ node }">
+						<el-icon v-if="node.level < 4" size="16" style="margin-right: 3px; display: inline; vertical-align: middle"><ele-FolderOpened /></el-icon>
+						<el-icon v-else size="16" style="margin-right: 3px; display: inline; vertical-align: middle"><ele-Folder /></el-icon>
+						{{ node.label }}
+					</template>
+				</el-tree>
+			</el-scrollbar>
 		</div>
 	</el-card>
 </template>
@@ -52,38 +60,38 @@ import { Search, MoreFilled } from '@element-plus/icons-vue';
 
 import { getAPI } from '/@/utils/axios-utils';
 import { SysFileApi } from '/@/api-services/api';
+import { TreeKey } from 'element-plus/es/components/tree/src/tree.type';
+
+const props = defineProps({
+	checkStrictly: { type: Boolean, defaul: true },
+});
 
 const filterText = ref('');
 const treeRef = ref<InstanceType<typeof ElTree>>();
 const state = reactive({
 	loading: false,
 	folderData: [] as any,
+	isShowCheckbox: false,
+	strictly: false,
 });
 
-onMounted(() => {
-	initTreeData();
+// 页面初始化
+onMounted(async () => {
+	await fetchTreeData();
 });
 
+// 查询监听
 watch(filterText, (val) => {
 	treeRef.value!.filter(val);
 });
 
-const initTreeData = async () => {
-	state.loading = true;
+// 获取树数据
+const fetchTreeData = async (showLoading: boolean = true) => {
+	if (showLoading) state.loading = true;
 	var res = await getAPI(SysFileApi).apiSysFileFolderGet();
 	state.folderData = res.data.result ?? [];
-	state.loading = false;
-};
-
-const loadNode = async (node: any, resolve: any) => {
-	console.log(node);
-	if (node.data == undefined || Array.isArray(node.data)) return;
-	state.loading = true;
-	var data = state.folderData.find((u) => u.id == node.data.id);
-	state.loading = false;
-	console.log(data);
-	if (data) resolve(data.children);
-	else resolve([]);
+	if (showLoading) state.loading = false;
+	return res.data.result ?? [];
 };
 
 // 获取已经选择
@@ -91,11 +99,13 @@ const getCheckedKeys = () => {
 	return treeRef.value!.getCheckedKeys();
 };
 
+// 节点过滤
 const filterNode = (value: string, data: any) => {
 	if (!value) return true;
 	return data.name.includes(value);
 };
 
+// 节点操作
 const handleCommand = async (command: string | number | object) => {
 	if ('expandAll' == command) {
 		for (let i = 0; i < treeRef.value!.store._getAllNodes().length; i++) {
@@ -106,21 +116,26 @@ const handleCommand = async (command: string | number | object) => {
 			treeRef.value!.store._getAllNodes()[i].expanded = false;
 		}
 	} else if ('refresh' == command) {
-		initTreeData();
+		fetchTreeData();
 	} else if ('rootNode' == command) {
+		treeRef.value?.setCurrentKey();
 		emits('node-click', { id: 0, name: '' });
 	}
 };
 
 // 与父组件的交互逻辑
 const emits = defineEmits(['node-click']);
-
 const nodeClick = (node: any) => {
 	emits('node-click', { id: node.id, name: node.name });
 };
 
+//设置当前选中节点
+const setCurrentKey = (key?: TreeKey | undefined, shouldAutoExpandParent?: boolean | undefined) => {
+	treeRef.value?.setCurrentKey(key, shouldAutoExpandParent);
+};
+
 // 导出对象
-defineExpose({ initTreeData, getCheckedKeys });
+defineExpose({ fetchTreeData, getCheckedKeys, setCurrentKey });
 </script>
 
 <style lang="scss" scoped>
