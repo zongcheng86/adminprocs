@@ -60,6 +60,7 @@ import { Search, MoreFilled } from '@element-plus/icons-vue';
 
 import { getAPI } from '/@/utils/axios-utils';
 import { SysFileApi } from '/@/api-services/api';
+import { TreeNode } from '/@/api-services/models';
 import { TreeKey } from 'element-plus/es/components/tree/src/tree.type';
 
 const props = defineProps({
@@ -70,7 +71,7 @@ const filterText = ref('');
 const treeRef = ref<InstanceType<typeof ElTree>>();
 const state = reactive({
 	loading: false,
-	folderData: [] as any,
+	folderData: [] as Array<TreeNode>,
 	isShowCheckbox: false,
 	strictly: false,
 });
