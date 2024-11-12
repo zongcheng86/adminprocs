@@ -132,12 +132,13 @@ export const useUserInfo = defineStore('userInfo', {
 		},
 
 		// 根据字典类型和代码取字典项
-		getDictItemByCode(typePCode: string, val: string) {
-			if (val != undefined && val !== '') {
-				const _val = val.toString();
-				const ds = this.getDictDatasByCode(typePCode);
+		getDictItemByCode(typePCode: string, code: string) {
+			if (code != undefined && code !== '') {
+				const _code = code.toString();
+				console.log(ds);
 				for (const element of ds) {
-					if (element.code === _val) {
+					if (element.code === _code) {
+						console.log(element);
 						return element;
 					}
 				}

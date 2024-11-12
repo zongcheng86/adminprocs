@@ -148,7 +148,7 @@
 				@:</template>
 						} else if(@column.EffectType == "Select") {
 				@:<template #row_@(@column.LowerPropertyName)="{ row }">
-					@:<el-tag :type="di('@(@column.DictTypeCode)', row.@(@column.LowerPropertyName))?.tagType"> {{di('@(@column.DictTypeCode)', row.@column.LowerPropertyName)?.name}}</el-tag>
+					@:<el-tag :type="dc('@(@column.DictTypeCode)', row.@(@column.LowerPropertyName))?.tagType"> {{dc('@(@column.DictTypeCode)', row.@column.LowerPropertyName)?.name||row.@column.LowerPropertyName)?.value}}</el-tag>
 				@:</template>
 						} else if(@column.EffectType == "EnumSelector") {
 				@:<template #row_@(@column.LowerPropertyName)="{ row }">
@@ -195,10 +195,7 @@ import { Local } from '/@@/utils/storage';
 @:import { codeToName, getConstType } from "/@@/utils/constHelper";
 }
 @if(@Model.TableField.Any(x=>x.EffectType == "Select") || @Model.TableField.Any(x=>x.EffectType == "EnumSelector")){
-@:import { getDictLabelByVal as di, getDictDataList as dl } from '/@@/utils/dict-utils';
-}
-@if(@Model.TableField.Any(x=>x.EffectType == "EnumSelector")){
-@:import { getDictLabelByVal as dv } from '/@@/utils/dict-utils';
+@:import { getDictLabelByCode as dc, getDictLabelByVal as dv, getDictDataList as dl } from '/@@/utils/dict-utils';
 }
 @if(@Model.TableField.Any(x=>x.EffectType == "DatePicker")){
 @:import { formatDate } from '/@@/utils/formatTime';

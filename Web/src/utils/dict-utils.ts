@@ -21,8 +21,12 @@ export function getDictValByLabel(dicName: string, dicItemCode: any): any {
 	return stores.getDictValByLabel(dicName, dicItemCode);
 }
 
-export function getDictLabelByVal(dicName: string, dicItemCode: any): any {
-	return stores.getDictLabelByVal(dicName, dicItemCode);
+export function getDictLabelByVal(dicName: string, dicItemValue: any): any {
+	return stores.getDictLabelByVal(dicName, dicItemValue);
+}
+
+export function getDictLabelByCode(dicName: string, dicItemCode: any): any {
+	return stores.getDictItemByCode(dicName, dicItemCode);
 }
 
 // select 控件使用，用于获取字典列表，示例如下：
