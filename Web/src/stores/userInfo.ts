@@ -135,7 +135,7 @@ export const useUserInfo = defineStore('userInfo', {
 		getDictItemByCode(typePCode: string, code: string) {
 			if (code != undefined && code !== '') {
 				const _code = code.toString();
-				console.log(ds);
+				const ds = this.getDictDatasByCode(typePCode);
 				for (const element of ds) {
 					if (element.code === _code) {
 						console.log(element);
