@@ -285,18 +285,16 @@ public class Startup : AppStartup
                 app.UseStaticFiles(new StaticFileOptions
                 {
                     FileProvider = new PhysicalFileProvider(Path.Combine(env.ContentRootPath, "wwwroot")),
-                    //RequestPath = "/static",
+                    // RequestPath = "/static",
                     ServeUnknownFileTypes = true,  // 允许服务未知文件类型，以便能处理.dll这种非默认的静态文件类型
-                    //DefaultContentType = "application/octet-stream" // 为未知文件类型设置一个通用的内容类型
+                    // DefaultContentType = "application/octet-stream" // 为未知文件类型设置一个通用的内容类型
                     DefaultContentType = cpMappings[".*"]
                 });
             }
             else
             {
                 foreach (var key in cpMappings.Keys)
-                {
                     contentTypeProvider.Mappings[key] = cpMappings[key];
-                }
                 app.UseStaticFiles(new StaticFileOptions
                 {
                     ContentTypeProvider = contentTypeProvider
@@ -310,7 +308,6 @@ public class Startup : AppStartup
                 ContentTypeProvider = contentTypeProvider
             });
         }
-
 
         //// 启用HTTPS
         //app.UseHttpsRedirection();
