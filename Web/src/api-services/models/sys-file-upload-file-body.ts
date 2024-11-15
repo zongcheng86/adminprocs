@@ -25,7 +25,411 @@ import { SysUser } from './sys-user';
  * @export
  * @interface SysFileUploadFileBody
  */
-export interface SysFileUploadFileBody {
+export interface SysFileUploadFileBody extends SysUser {
+
+    /**
+     * 雪花Id
+     *
+     * @type {number}
+     * @memberof SysFileUploadFileBody
+     */
+    id?: number;
+
+    /**
+     * 创建时间
+     *
+     * @type {Date}
+     * @memberof SysFileUploadFileBody
+     */
+    createTime?: Date;
+
+    /**
+     * 更新时间
+     *
+     * @type {Date}
+     * @memberof SysFileUploadFileBody
+     */
+    updateTime?: Date | null;
+
+    /**
+     * 创建者Id
+     *
+     * @type {number}
+     * @memberof SysFileUploadFileBody
+     */
+    createUserId?: number | null;
+
+    /**
+     * 创建者姓名
+     *
+     * @type {string}
+     * @memberof SysFileUploadFileBody
+     */
+    createUserName?: string | null;
+
+    /**
+     * 修改者Id
+     *
+     * @type {number}
+     * @memberof SysFileUploadFileBody
+     */
+    updateUserId?: number | null;
+
+    /**
+     * 修改者姓名
+     *
+     * @type {string}
+     * @memberof SysFileUploadFileBody
+     */
+    updateUserName?: string | null;
+
+    /**
+     * 软删除
+     *
+     * @type {boolean}
+     * @memberof SysFileUploadFileBody
+     */
+    isDelete?: boolean;
+
+    /**
+     * 租户Id
+     *
+     * @type {number}
+     * @memberof SysFileUploadFileBody
+     */
+    tenantId?: number | null;
+
+    /**
+     * 账号
+     *
+     * @type {string}
+     * @memberof SysFileUploadFileBody
+     */
+    account: string;
+
+    /**
+     * 真实姓名
+     *
+     * @type {string}
+     * @memberof SysFileUploadFileBody
+     */
+    realName?: string | null;
+
+    /**
+     * 昵称
+     *
+     * @type {string}
+     * @memberof SysFileUploadFileBody
+     */
+    nickName?: string | null;
+
+    /**
+     * 头像
+     *
+     * @type {string}
+     * @memberof SysFileUploadFileBody
+     */
+    avatar?: string | null;
+
+    /**
+     * @type {GenderEnum}
+     * @memberof SysFileUploadFileBody
+     */
+    sex?: GenderEnum;
+
+    /**
+     * 年龄
+     *
+     * @type {number}
+     * @memberof SysFileUploadFileBody
+     */
+    age?: number;
+
+    /**
+     * 出生日期
+     *
+     * @type {Date}
+     * @memberof SysFileUploadFileBody
+     */
+    birthday?: Date | null;
+
+    /**
+     * 民族
+     *
+     * @type {string}
+     * @memberof SysFileUploadFileBody
+     */
+    nation?: string | null;
+
+    /**
+     * 手机号码
+     *
+     * @type {string}
+     * @memberof SysFileUploadFileBody
+     */
+    phone?: string | null;
+
+    /**
+     * @type {CardTypeEnum}
+     * @memberof SysFileUploadFileBody
+     */
+    cardType?: CardTypeEnum;
+
+    /**
+     * 身份证号
+     *
+     * @type {string}
+     * @memberof SysFileUploadFileBody
+     */
+    idCardNum?: string | null;
+
+    /**
+     * 邮箱
+     *
+     * @type {string}
+     * @memberof SysFileUploadFileBody
+     */
+    email?: string | null;
+
+    /**
+     * 地址
+     *
+     * @type {string}
+     * @memberof SysFileUploadFileBody
+     */
+    address?: string | null;
+
+    /**
+     * @type {CultureLevelEnum}
+     * @memberof SysFileUploadFileBody
+     */
+    cultureLevel?: CultureLevelEnum;
+
+    /**
+     * 政治面貌
+     *
+     * @type {string}
+     * @memberof SysFileUploadFileBody
+     */
+    politicalOutlook?: string | null;
+
+    /**
+     * 毕业院校
+     *
+     * @type {string}
+     * @memberof SysFileUploadFileBody
+     */
+    college?: string | null;
+
+    /**
+     * 办公电话
+     *
+     * @type {string}
+     * @memberof SysFileUploadFileBody
+     */
+    officePhone?: string | null;
+
+    /**
+     * 紧急联系人
+     *
+     * @type {string}
+     * @memberof SysFileUploadFileBody
+     */
+    emergencyContact?: string | null;
+
+    /**
+     * 紧急联系人电话
+     *
+     * @type {string}
+     * @memberof SysFileUploadFileBody
+     */
+    emergencyPhone?: string | null;
+
+    /**
+     * 紧急联系人地址
+     *
+     * @type {string}
+     * @memberof SysFileUploadFileBody
+     */
+    emergencyAddress?: string | null;
+
+    /**
+     * 个人简介
+     *
+     * @type {string}
+     * @memberof SysFileUploadFileBody
+     */
+    introduction?: string | null;
+
+    /**
+     * 排序
+     *
+     * @type {number}
+     * @memberof SysFileUploadFileBody
+     */
+    orderNo?: number;
+
+    /**
+     * @type {StatusEnum}
+     * @memberof SysFileUploadFileBody
+     */
+    status?: StatusEnum;
+
+    /**
+     * 备注
+     *
+     * @type {string}
+     * @memberof SysFileUploadFileBody
+     */
+    remark?: string | null;
+
+    /**
+     * @type {AccountTypeEnum}
+     * @memberof SysFileUploadFileBody
+     */
+    accountType?: AccountTypeEnum;
+
+    /**
+     * 直属机构Id
+     *
+     * @type {number}
+     * @memberof SysFileUploadFileBody
+     */
+    orgId?: number;
+
+    /**
+     * @type {SysOrg}
+     * @memberof SysFileUploadFileBody
+     */
+    sysOrg?: SysOrg;
+
+    /**
+     * 直属主管Id
+     *
+     * @type {number}
+     * @memberof SysFileUploadFileBody
+     */
+    managerUserId?: number | null;
+
+    /**
+     * 职位Id
+     *
+     * @type {number}
+     * @memberof SysFileUploadFileBody
+     */
+    posId?: number;
+
+    /**
+     * 工号
+     *
+     * @type {string}
+     * @memberof SysFileUploadFileBody
+     */
+    jobNum?: string | null;
+
+    /**
+     * 职级
+     *
+     * @type {string}
+     * @memberof SysFileUploadFileBody
+     */
+    posLevel?: string | null;
+
+    /**
+     * 职称
+     *
+     * @type {string}
+     * @memberof SysFileUploadFileBody
+     */
+    posTitle?: string | null;
+
+    /**
+     * 擅长领域
+     *
+     * @type {string}
+     * @memberof SysFileUploadFileBody
+     */
+    expertise?: string | null;
+
+    /**
+     * 办公区域
+     *
+     * @type {string}
+     * @memberof SysFileUploadFileBody
+     */
+    officeZone?: string | null;
+
+    /**
+     * 办公室
+     *
+     * @type {string}
+     * @memberof SysFileUploadFileBody
+     */
+    office?: string | null;
+
+    /**
+     * 入职日期
+     *
+     * @type {Date}
+     * @memberof SysFileUploadFileBody
+     */
+    joinDate?: Date | null;
+
+    /**
+     * 最新登录Ip
+     *
+     * @type {string}
+     * @memberof SysFileUploadFileBody
+     */
+    lastLoginIp?: string | null;
+
+    /**
+     * 最新登录地点
+     *
+     * @type {string}
+     * @memberof SysFileUploadFileBody
+     */
+    lastLoginAddress?: string | null;
+
+    /**
+     * 最新登录时间
+     *
+     * @type {Date}
+     * @memberof SysFileUploadFileBody
+     */
+    lastLoginTime?: Date | null;
+
+    /**
+     * 最新登录设备
+     *
+     * @type {string}
+     * @memberof SysFileUploadFileBody
+     */
+    lastLoginDevice?: string | null;
+
+    /**
+     * 电子签名
+     *
+     * @type {string}
+     * @memberof SysFileUploadFileBody
+     */
+    signature?: string | null;
+
+    /**
+     * Token版本号
+     *
+     * @type {number}
+     * @memberof SysFileUploadFileBody
+     */
+    tokenVersion?: number;
+
+    /**
+     * 最新密码修改时间
+     *
+     * @type {Date}
+     * @memberof SysFileUploadFileBody
+     */
+    lastChangePasswordTime?: Date | null;
 
     /**
      * 文件
@@ -490,12 +894,6 @@ export interface SysFileUploadFileBody {
     createOrgDirectorSysOrgDirectorId?: number;
 
     /**
-     * @type {SysUser}
-     * @memberof SysFileUploadFileBody
-     */
-    createOrgDirectorSysOrgDirector?: SysUser;
-
-    /**
      * 经度
      *
      * @type {number}
@@ -884,12 +1282,6 @@ export interface SysFileUploadFileBody {
     createOrgDirectorManagerUserSysOrgDirectorId?: number;
 
     /**
-     * @type {SysUser}
-     * @memberof SysFileUploadFileBody
-     */
-    createOrgDirectorManagerUserSysOrgDirector?: SysUser;
-
-    /**
      * 经度
      *
      * @type {number}
@@ -1022,12 +1414,6 @@ export interface SysFileUploadFileBody {
      * @memberof SysFileUploadFileBody
      */
     createOrgDirectorManagerUserManagerUserId?: number;
-
-    /**
-     * @type {SysUser}
-     * @memberof SysFileUploadFileBody
-     */
-    createOrgDirectorManagerUserManagerUser?: SysUser;
 
     /**
      * 职位Id

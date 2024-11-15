@@ -33,7 +33,6 @@ export interface CreateSeedDataInput {
      *
      * @type {string}
      * @memberof CreateSeedDataInput
-     * @example student
      */
     tableName?: string | null;
 
@@ -42,7 +41,6 @@ export interface CreateSeedDataInput {
      *
      * @type {string}
      * @memberof CreateSeedDataInput
-     * @example Student
      */
     entityName?: string | null;
 
@@ -51,7 +49,6 @@ export interface CreateSeedDataInput {
      *
      * @type {string}
      * @memberof CreateSeedDataInput
-     * @example Student
      */
     seedDataName?: string | null;
 
@@ -60,7 +57,6 @@ export interface CreateSeedDataInput {
      *
      * @type {string}
      * @memberof CreateSeedDataInput
-     * @example Web.Application
      */
     position?: string | null;
 
@@ -69,7 +65,6 @@ export interface CreateSeedDataInput {
      *
      * @type {string}
      * @memberof CreateSeedDataInput
-     * @example Web.Application
      */
     suffix?: string | null;
 

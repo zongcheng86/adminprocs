@@ -25,7 +25,6 @@ export interface CreateEntityInput {
      *
      * @type {string}
      * @memberof CreateEntityInput
-     * @example student
      */
     tableName?: string | null;
 
@@ -34,7 +33,6 @@ export interface CreateEntityInput {
      *
      * @type {string}
      * @memberof CreateEntityInput
-     * @example Student
      */
     entityName?: string | null;
 
@@ -43,7 +41,6 @@ export interface CreateEntityInput {
      *
      * @type {string}
      * @memberof CreateEntityInput
-     * @example AutoIncrementEntity
      */
     baseClassName?: string | null;
 
@@ -52,7 +49,6 @@ export interface CreateEntityInput {
      *
      * @type {string}
      * @memberof CreateEntityInput
-     * @example Web.Application
      */
     position?: string | null;
 

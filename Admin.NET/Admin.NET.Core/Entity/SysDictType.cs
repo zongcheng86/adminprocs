@@ -52,7 +52,7 @@ public partial class SysDictType : EntityBase
     /// 是否是内置字典（Y-是，N-否）
     /// </summary>
     [SugarColumn(ColumnDescription = "是否是内置字典", DefaultValue = "1")]
-    public YesNoEnum SysFlag { get; set; } = YesNoEnum.Y;
+    public virtual YesNoEnum SysFlag { get; set; } = YesNoEnum.Y;
 
     /// <summary>
     /// 字典值集合
