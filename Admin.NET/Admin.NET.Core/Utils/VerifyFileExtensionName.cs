@@ -110,7 +110,7 @@ public static class VerifyFileExtensionName
             foreach (var Len in ext_dics[suffix])
             {
                 byte[] b = new byte[Len];
-                stream.Read(b, 0, b.Length);
+                _ = stream.Read(b, 0, b.Length);
                 // string fileType = System.Text.Encoding.UTF8.GetString(b);
                 string fileKey = GetFileHeader(b);
                 if (dics_ext.ContainsKey(fileKey))
