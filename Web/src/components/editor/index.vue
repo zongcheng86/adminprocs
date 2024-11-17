@@ -56,12 +56,11 @@ const state = reactive({
 		MENU_CONF: {
 			uploadImage: {
 				fieldName: 'file',
-				customUpload(file, insertFn) {
-					// console.log('customUpload', file);
+				customUpload(file: any, insertFn: any) {
 					const uploadFun = async () => {
-						const rps = await getAPI(SysFileApi).apiSysFileUploadFilePostForm(file);
+						const rps = await getAPI(SysFileApi).apiSysFileUploadFilesPostForm([file]);
 						if (rps.data.type == 'success' && rps.data.result != null) {
-							insertFn(rps.data.result.url, rps.data.result.name, rps.data.result.url);
+							insertFn(rps.data.result[0].url, rps.data.result[0].fileName, rps.data.result[0].url);
 						} else {
 							ElMessage.error('上传失败！');
 						}
