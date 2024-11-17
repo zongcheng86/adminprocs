@@ -47,8 +47,8 @@ public partial class SysTenant : EntityBase
     /// <summary>
     /// 数据库连接
     /// </summary>
-    [SugarColumn(ColumnDescription = "数据库连接", Length = 256)]
-    [MaxLength(256)]
+    [SugarColumn(ColumnDescription = "数据库连接", Length = 512)]
+    [MaxLength(512)]
     public string? Connection { get; set; }
 
     /// <summary>
