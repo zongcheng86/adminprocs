@@ -48,7 +48,7 @@ public class DeleteFileInput : BaseIdInput
 /// <summary>
 /// 上传文件
 /// </summary>
-public class UploadFileInput : SysFile
+public class UploadFileInput
 {
     /// <summary>
     /// 文件
@@ -59,12 +59,12 @@ public class UploadFileInput : SysFile
     /// <summary>
     /// 文件类别
     /// </summary>
-    public override string FileType { get; set; }
+    public string FileType { get; set; }
 
     /// <summary>
     /// 是否公开
     /// </summary>
-    public override bool IsPublic { get; set; } = false;
+    public bool IsPublic { get; set; } = false;
 
     /// <summary>
     /// 文件路径
