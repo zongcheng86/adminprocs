@@ -22,9 +22,7 @@ export const useKeepALiveNames = defineStore('keepALiveNames', {
 		},
 		async delCachedView(view: any) {
 			const index = this.cachedViews.indexOf(view.name);
-			setTimeout(() => {
-				index > -1 && this.cachedViews.splice(index, 1);
-			}, 20);
+			if (index > -1) this.cachedViews.splice(index, 1);
 		},
 		async delOthersCachedViews(view: any) {
 			if (view.meta.isKeepAlive) this.cachedViews = [view.name];

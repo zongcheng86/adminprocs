@@ -334,7 +334,7 @@ const onCurrentContextmenuClick = async (item: RouteItem) => {
 			// 刷新当前
 			if (meta.isDynamic) await router.push({ name, params });
 			else await router.push({ path, query });
-			refreshCurrentTagsView(route.fullPath);
+			await refreshCurrentTagsView(route.fullPath);
 			break;
 		case 1:
 			// 关闭当前
@@ -352,7 +352,7 @@ const onCurrentContextmenuClick = async (item: RouteItem) => {
 			break;
 		case 4:
 			// 开启当前页面全屏
-			openCurrenFullscreen(getThemeConfig.value.isShareTagsView ? path : url);
+			await openCurrenFullscreen(getThemeConfig.value.isShareTagsView ? path : url);
 			break;
 	}
 };
