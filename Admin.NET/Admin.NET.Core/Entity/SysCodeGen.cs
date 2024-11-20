@@ -60,8 +60,8 @@ public partial class SysCodeGen : EntityBase
     /// <summary>
     /// 数据库链接
     /// </summary>
-    [SugarColumn(ColumnDescription = "数据库链接", Length = 256)]
-    [MaxLength(256)]
+    [SugarColumn(ColumnDescription = "数据库链接", Length = 512)]
+    [MaxLength(512)]
     public string? ConnectionString { get; set; }
 
     /// <summary>
