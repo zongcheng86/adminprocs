@@ -27,7 +27,7 @@ public class AppEventSubscriber : IEventSubscriber, ISingleton, IDisposable
     public async Task CreateExLog(EventHandlerExecutingContext context)
     {
         var db = _serviceScope.ServiceProvider.GetRequiredService<ISqlSugarClient>();
-        await db.CopyNew().Insertable((SysLogEx)context.Source.Payload).ExecuteCommandAsync();
+        await db.CopyNew().Insertable(context.GetPayload<SysLogEx>()).ExecuteCommandAsync();
     }
 
     /// <summary>
@@ -44,7 +44,7 @@ public class AppEventSubscriber : IEventSubscriber, ISingleton, IDisposable
 
         var webTitle = await _serviceScope.ServiceProvider.GetRequiredService<SysConfigService>().GetConfigValueByCode<string>(ConfigConst.SysWebTitle);
         var title = $"{webTitle} 系统异常";
-        await _serviceScope.ServiceProvider.GetRequiredService<SysEmailService>().SendEmail(JSON.Serialize(context.Source.Payload), title);
+        await _serviceScope.ServiceProvider.GetRequiredService<SysEmailService>().SendEmail(JSON.Serialize(context.GetPayload<string>()), title);
     }
 
     /// <summary>
