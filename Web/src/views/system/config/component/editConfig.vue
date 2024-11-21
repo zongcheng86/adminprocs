@@ -11,7 +11,7 @@
 				<el-row :gutter="10">
 					<el-col :xs="24" :sm="24" :md="24" :lg="24" :xl="24" class="mb20">
 						<el-form-item label="配置名称" prop="name" :rules="[{ required: true, message: '配置名称不能为空', trigger: 'blur' }]">
-							<el-input v-model="state.ruleForm.name" placeholder="配置名称" clearable />
+							<el-input v-model="state.ruleForm.name" placeholder="配置名称" clearable :disabled="state.ruleForm.sysFlag == 1" />
 						</el-form-item>
 					</el-col>
 					<el-col :xs="24" :sm="24" :md="24" :lg="24" :xl="24" class="mb20">
@@ -21,8 +21,16 @@
 					</el-col>
 					<el-col :xs="24" :sm="24" :md="24" :lg="24" :xl="24" class="mb20">
 						<el-form-item label="值" prop="value" :rules="[{ required: true, message: '值不能为空', trigger: 'blur' }]">
-							<el-input v-model="state.ruleForm.value" placeholder="值">
-								<template #append>
+							<template v-slot:label v-if="state.ruleForm.code == 'sys_sm2_key'">
+								<div>
+									值
+									<el-tooltip raw-content content="国密SM2的公匙和私匙之间用英文符号分号';'分隔" placement="top">
+										<el-icon size="16" style="margin-right: 3px; display: inline; vertical-align: middle"><ele-QuestionFilled /></el-icon>
+									</el-tooltip>
+								</div>
+							</template>
+							<el-input v-model="state.ruleForm.value" placeholder="值" clearable type="textarea" :rows="5">
+								<!-- <template #append>
 									<el-space :size="10" spacer="|">
 										<el-dropdown
 											style="color: inherit"
@@ -42,7 +50,7 @@
 											</template>
 										</el-dropdown>
 									</el-space>
-								</template>
+								</template> -->
 							</el-input>
 						</el-form-item>
 					</el-col>

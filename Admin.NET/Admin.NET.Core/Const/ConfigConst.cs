@@ -92,6 +92,16 @@ public class ConfigConst
     public const string SysSM2Key = "sys_sm2_key";
 
     /// <summary>
+    /// 开启密码强度验证
+    /// </summary>
+    public const string SysPasswordStrength = "sys_password_strength";
+
+    /// <summary>
+    /// 密码强度验证正则表达式
+    /// </summary>
+    public const string SysPasswordStrengthExpression = "sys_password_strength_expression";
+
+    /// <summary>
     /// Default 分组
     /// </summary>
     public const string SysDefaultGroup = "Default";

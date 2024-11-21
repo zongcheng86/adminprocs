@@ -330,11 +330,12 @@ public class SysUserService : IDynamicApiController, ITransient
             throw Oops.Oh(ErrorCodeEnum.D1028);
 
         // 验证密码强度
-        if (CryptogramUtil.StrongPassword)
+        if (await _sysConfigService.GetConfigValueByCode<bool>(ConfigConst.SysPasswordStrength))
         {
-            user.Password = input.PasswordNew.TryValidate(CryptogramUtil.PasswordStrengthValidation)
+            var sysConfig = await _sysConfigService.GetConfig(ConfigConst.SysPasswordStrengthExpression);
+            user.Password = input.PasswordNew.TryValidate(sysConfig.Value)
                 ? CryptogramUtil.Encrypt(input.PasswordNew)
-                : throw Oops.Oh(CryptogramUtil.PasswordStrengthValidationMsg);
+                : throw Oops.Oh(sysConfig.Remark);
         }
         else
         {

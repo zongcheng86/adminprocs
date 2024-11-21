@@ -7,8 +7,6 @@
 using Hardware.Info;
 using Microsoft.AspNetCore.Mvc.ApiExplorer;
 using Microsoft.AspNetCore.Mvc.Controllers;
-using Org.BouncyCastle.Crypto.Parameters;
-using Org.BouncyCastle.Utilities.Encoders;
 
 namespace Admin.NET.Core.Service;
 
@@ -36,15 +34,7 @@ public class SysCommonService : IDynamicApiController, ITransient
     [DisplayName("获取国密公钥私钥对")]
     public SmKeyPairOutput GetSmKeyPair()
     {
-        var kp = GM.GenerateKeyPair();
-        var privateKey = Hex.ToHexString(((ECPrivateKeyParameters)kp.Private).D.ToByteArray()).ToUpper();
-        var publicKey = Hex.ToHexString(((ECPublicKeyParameters)kp.Public).Q.GetEncoded()).ToUpper();
-
-        return new SmKeyPairOutput
-        {
-            PrivateKey = privateKey,
-            PublicKey = publicKey,
-        };
+        return CryptogramUtil.GetSmKeyPair();
     }
 
     /// <summary>

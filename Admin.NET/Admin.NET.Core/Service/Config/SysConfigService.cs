@@ -74,11 +74,24 @@ public class SysConfigService : IDynamicApiController, ITransient
     /// <returns></returns>
     [ApiDescriptionSettings(Name = "Update"), HttpPost]
     [DisplayName("更新参数配置")]
+    [UnitOfWork]
     public async Task UpdateConfig(UpdateConfigInput input)
     {
         var isExist = await _sysConfigRep.IsAnyAsync(u => (u.Name == input.Name || u.Code == input.Code) && u.Id != input.Id);
         if (isExist)
             throw Oops.Oh(ErrorCodeEnum.D9000);
+
+        //// 若修改国密SM2密匙则密码重新加密
+        //if (input.Code == ConfigConst.SysSM2Key && CryptogramUtil.CryptoType == CryptogramEnum.SM2.ToString())
+        //{
+        //    var sysUserRep = _sysConfigRep.ChangeRepository<SqlSugarRepository<SysUser>>();
+        //    var sysUsers = await sysUserRep.AsQueryable().Select(u => new { u.Id, u.Password }).ToListAsync();
+        //    foreach(var user in sysUsers)
+        //    {
+        //        user.Password = CryptogramUtil.Encrypt(CryptogramUtil.Decrypt(user.Password));
+        //    }
+        //    await sysUserRep.AsUpdateable(sysUsers).UpdateColumns(u => new { u.Password }).ExecuteCommandAsync();
+        //}
 
         var config = input.Adapt<SysConfig>();
         await _sysConfigRep.AsUpdateable(config).IgnoreColumns(true).ExecuteCommandAsync();
@@ -134,6 +147,17 @@ public class SysConfigService : IDynamicApiController, ITransient
     public async Task<SysConfig> GetDetail([FromQuery] ConfigInput input)
     {
         return await _sysConfigRep.GetByIdAsync(input.Id);
+    }
+
+    /// <summary>
+    /// 根据Code获取参数配置
+    /// </summary>
+    /// <param name="code"></param>
+    /// <returns></returns>
+    [NonAction]
+    public async Task<SysConfig> GetConfig(string code)
+    {
+        return await _sysConfigRep.GetFirstAsync(u => u.Code == code);
     }
 
     /// <summary>

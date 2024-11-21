@@ -38,15 +38,13 @@ public class DatabaseLoggingWriter : IDatabaseLoggingWriter, IDisposable
     {
         try
         {
-            // 获取第二行
-            var targetLine = logText.Split('\n')[1];
-            // 按点号分割字符串
-            var parts = targetLine.Split('.');
+            var targetLine = logText.Split('\n')[1]; // 获取第二行
+            var parts = targetLine.Split('.'); // 按点号分割字符串
             // 获取最后两个部分
             if (parts.Length >= 2)
             {
-                var actionName = parts[^1].Split('(')[0].Trim();      // 去除方法参数部分
-                var controllerName = parts[^2].Trim();                // 获取Controller名称
+                var actionName = parts[^1].Split('(')[0].Trim(); // 移除方法参数部分
+                var controllerName = parts[^2].Trim(); // 获取Controller名称
                 return (actionName, controllerName);
             }
             return (string.Empty, string.Empty);
@@ -66,7 +64,7 @@ public class DatabaseLoggingWriter : IDatabaseLoggingWriter, IDisposable
             await _db.Insertable(new SysLogOp
             {
                 DisplayTitle = "自定义操作日志",
-                LogDateTime = logMsg.LogDateTime,                
+                LogDateTime = logMsg.LogDateTime,
                 ActionName = actionName,
                 ControllerName = controllerName,
                 EventId = logMsg.EventId.Id,
