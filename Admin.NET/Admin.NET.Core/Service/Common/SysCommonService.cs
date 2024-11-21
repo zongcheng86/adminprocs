@@ -60,6 +60,28 @@ public class SysCommonService : IDynamicApiController, ITransient
     }
 
     /// <summary>
+    /// 国密SM2加密字符串 🔖
+    /// </summary>
+    /// <param name="plainText"></param>
+    /// <returns></returns>
+    [DisplayName("国密SM2加密字符串")]
+    public string SM2Encrypt([Required] string plainText)
+    {
+        return CryptogramUtil.SM2Encrypt(plainText);
+    }
+
+    /// <summary>
+    /// 国密SM2解密字符串 🔖
+    /// </summary>
+    /// <param name="cipherText"></param>
+    /// <returns></returns>
+    [DisplayName("国密SM2解密字符串")]
+    public string SM2Decrypt([Required] string cipherText)
+    {
+        return CryptogramUtil.SM2Decrypt(cipherText);
+    }
+
+    /// <summary>
     /// 获取所有接口/动态API 🔖
     /// </summary>
     /// <param name="groupName"></param>

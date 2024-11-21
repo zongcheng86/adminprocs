@@ -87,6 +87,11 @@ public class ConfigConst
     public const string SysForceChangePassword = "sys_force_change_password";
 
     /// <summary>
+    /// 国密SM2密匙
+    /// </summary>
+    public const string SysSM2Key = "sys_sm2_key";
+
+    /// <summary>
     /// Default 分组
     /// </summary>
     public const string SysDefaultGroup = "Default";

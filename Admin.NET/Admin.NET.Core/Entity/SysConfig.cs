@@ -32,8 +32,8 @@ public partial class SysConfig : EntityBase
     /// <summary>
     /// 属性值
     /// </summary>
-    [SugarColumn(ColumnDescription = "属性值", Length = 64)]
-    [MaxLength(64)]
+    [SugarColumn(ColumnDescription = "属性值", Length = 256)]
+    [MaxLength(256)]
     public string? Value { get; set; }
 
     /// <summary>
