@@ -118,7 +118,7 @@ public class SysRoleMenuSeedData : ISqlSugarEntitySeedData<SysRoleMenu>
             new SysRoleMenu{ Id=1300000000272, RoleId=1300000000101, MenuId=1310000000372 },
             new SysRoleMenu{ Id=1300000000273, RoleId=1300000000101, MenuId=1310000000373 },
             new SysRoleMenu{ Id=1300000000274, RoleId=1300000000101, MenuId=1310000000374 },
-            // 行政区域
+            // 行政区划
             new SysRoleMenu{ Id=1300000000281, RoleId=1300000000101, MenuId=1310000000381 },
             new SysRoleMenu{ Id=1300000000282, RoleId=1300000000101, MenuId=1310000000382 },
             new SysRoleMenu{ Id=1300000000283, RoleId=1300000000101, MenuId=1310000000383 },

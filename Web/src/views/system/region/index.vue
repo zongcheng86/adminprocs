@@ -42,9 +42,9 @@
 								<el-button type="primary" icon="ele-Fold" @click="handleFold"> 全部折叠 </el-button>
 							</el-button-group>
 
-							<el-button type="danger" icon="ele-Lightning" @click="syncRegionStats" v-auth="'sysRegion/add'"> 同步国家统计局 </el-button>
-							<el-button type="danger" icon="ele-Lightning" @click="syncRegionMca" v-auth="'sysRegion/add'"> 同步国家地名信息库 </el-button>
+							<el-button type="danger" icon="ele-Lightning" @click="syncRegionGD" v-auth="'sysRegion/add'"> 同步高德地图 </el-button>
 							<el-button type="danger" icon="ele-Lightning" @click="syncRegionTianditu" v-auth="'sysRegion/add'"> 同步天地图 </el-button>
+							<el-button type="danger" icon="ele-Lightning" @click="syncRegionMca" v-auth="'sysRegion/add'"> 同步国家地名信息库 </el-button>
 						</template>
 						<template #toolbar_tools> </template>
 						<template #empty>
@@ -65,7 +65,7 @@
 		</splitpanes>
 
 		<EditRegion ref="editRegionRef" :title="state.title" @handleQuery="handleQuery" />
-		<SyncStatsParam ref="syncStatsParamRef" :title="state.title" @handleQuery="handleQuery" />
+		<SyncGdParam ref="syncGdParamRef" :title="state.title" @handleQuery="handleQuery" />
 		<SyncMcaParam ref="syncMcaParamRef" :title="state.title" @handleQuery="handleQuery" />
 		<SyncTdtParam ref="syncTdtParamRef" :title="state.title" @handleQuery="handleQuery" />
 		<GenOrgLevel ref="genOrgLevelRef" :title="state.title" @handleQuery="handleQuery" />
@@ -81,12 +81,12 @@ import { Local } from '/@/utils/storage';
 import { Splitpanes, Pane } from 'splitpanes';
 import 'splitpanes/dist/splitpanes.css';
 
-import RegionTree from '/@/views/system/region/component/regionTree.vue';
-import EditRegion from '/@/views/system/region/component/editRegion.vue';
-import SyncStatsParam from '/@/views/system/region/component/syncStatsParam.vue';
-import SyncMcaParam from '/@/views/system/region/component/syncMcaParam.vue';
-import SyncTdtParam from '/@/views/system/region/component/syncTdtParam.vue';
-import GenOrgLevel from '/@/views/system/region/component/genOrgLevel.vue';
+import RegionTree from './component/regionTree.vue';
+import EditRegion from './component/editRegion.vue';
+import SyncGdParam from './component/syncGdParam.vue';
+import SyncMcaParam from './component/syncMcaParam.vue';
+import SyncTdtParam from './component/syncTdtParam.vue';
+import GenOrgLevel from './component/genOrgLevel.vue';
 
 import { getAPI } from '/@/utils/axios-utils';
 import { SysRegionApi } from '/@/api-services/api';
@@ -94,7 +94,7 @@ import { SysRegion, PageRegionInput } from '/@/api-services/models';
 
 const xGrid = ref<VxeGridInstance>();
 const editRegionRef = ref<InstanceType<typeof EditRegion>>();
-const syncStatsParamRef = ref<InstanceType<typeof SyncStatsParam>>();
+const syncGdParamRef = ref<InstanceType<typeof SyncGdParam>>();
 const syncMcaParamRef = ref<InstanceType<typeof SyncMcaParam>>();
 const syncTdtParamRef = ref<InstanceType<typeof SyncTdtParam>>();
 const genOrgLevelRef = ref<InstanceType<typeof GenOrgLevel>>();
@@ -234,10 +234,10 @@ const handleNodeChange = async (node: any) => {
 	await handleQuery();
 };
 
-// 同步国家统计局
-const syncRegionStats = async () => {
-	state.title = '同步国家统计局';
-	syncStatsParamRef.value?.openDialog();
+// 同步高德地图
+const syncRegionGD = async () => {
+	state.title = '同步高德地图';
+	syncGdParamRef.value?.openDialog();
 };
 
 // 同步国家地名信息库

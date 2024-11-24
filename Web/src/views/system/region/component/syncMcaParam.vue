@@ -18,7 +18,7 @@
 			</el-form>
 			<template #footer>
 				<span class="dialog-footer">
-					<a href="https://www.stats.gov.cn/sj/tjbz/tjyqhdmhcxhfdm/2023/index.html" target="_blank" style="float: left">查看区划代码：国家统计局</a>
+					<a href="https://dmfw.mca.gov.cn/interface.html" target="_blank" style="float: left">中国·国家地名信息库</a>
 					<el-button @click="cancel">取 消</el-button>
 					<el-button type="primary" :loading="state.loading" @click="submit">确 定</el-button>
 				</span>

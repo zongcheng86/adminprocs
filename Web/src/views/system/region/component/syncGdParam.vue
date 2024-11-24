@@ -9,25 +9,20 @@
 			</template>
 			<div style="color: red; padding: 10px 10px; background: #faecd8; margin-bottom: 10px">
 				<el-icon style="transform: translateY(2px)"><ele-Bell /></el-icon>
-				<span> 不建议不指定任何省市名称直接生成全国区划数据，数据超大！ </span>
+				<span> 此操作会更新行政区划表所有数据，请慎重操作！！！ </span>
 			</div>
 			<el-form :model="state.ruleForm" ref="ruleFormRef" label-width="auto" label-position="top">
 				<el-row :gutter="10">
 					<el-col :xs="24" :sm="24" :md="24" :lg="24" :xl="24" class="mb20">
-						<el-form-item label="省级名称">
-							<el-input v-model="state.ruleForm.province" placeholder="指定省级名称" clearable />
-						</el-form-item>
-					</el-col>
-					<el-col :xs="24" :sm="24" :md="24" :lg="24" :xl="24" class="mb20">
-						<el-form-item label="市级名称">
-							<el-input v-model="state.ruleForm.city" placeholder="指定市级名称" clearable />
+						<el-form-item label="高德地图开发者Key" prop="key" :rules="[{ required: true, message: '高德地图开发者Key不能为空', trigger: 'blur' }]">
+							<el-input v-model="state.ruleForm.key" placeholder="高德地图开发者Key" clearable />
 						</el-form-item>
 					</el-col>
 				</el-row>
 			</el-form>
 			<template #footer>
 				<span class="dialog-footer">
-					<a href="https://www.stats.gov.cn/sj/tjbz/tjyqhdmhcxhfdm/2023/index.html" target="_blank" style="float: left">查看区划名称：国家统计局</a>
+					<a href="https://lbs.amap.com/" target="_blank" style="float: left">高德开发平台</a>
 					<el-button @click="cancel">取 消</el-button>
 					<el-button type="primary" :loading="state.loading" @click="submit">确 定</el-button>
 				</span>
@@ -76,10 +71,11 @@ const submit = () => {
 	ruleFormRef.value.validate(async (valid: boolean) => {
 		if (!valid) return;
 
-		if (state.ruleForm.city && !state.ruleForm.province) {
-			ElMessage.error('不能单独指定市级！');
+		if (state.ruleForm.key == null || state.ruleForm.key == '' || state.ruleForm.key.length < 30) {
+			ElMessage.error('请正确输入高德地图开发者 Key 值');
 			return;
 		}
+
 		ElNotification({
 			title: '提示',
 			message: '努力同步中...',
@@ -87,7 +83,7 @@ const submit = () => {
 			position: 'bottom-right',
 		});
 		state.loading = true;
-		await getAPI(SysRegionApi).apiSysRegionSyncRegionStatsPost(state.ruleForm);
+		await getAPI(SysRegionApi).apiSysRegionSyncRegionGDKeyPost(state.ruleForm.key);
 		closeDialog();
 
 		ElMessage.success('生成成功');

@@ -346,7 +346,6 @@ export * from './sql-sugar-paged-list-user-output';
 export * from './status-enum';
 export * from './struct-layout-attribute';
 export * from './swagger-submit-url-body';
-export * from './sync-input';
 export * from './sync-sys-ldap-input';
 export * from './sys-code-gen';
 export * from './sys-code-gen-config';

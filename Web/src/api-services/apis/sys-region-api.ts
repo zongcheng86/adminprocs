@@ -26,7 +26,6 @@ import { DeleteRegionInput } from '../models';
 import { GenOrgInput } from '../models';
 import { PageRegionInput } from '../models';
 import { QueryRegionInput } from '../models';
-import { SyncInput } from '../models';
 import { TiandituInput } from '../models';
 import { UpdateRegionInput } from '../models';
 /**
@@ -37,7 +36,7 @@ export const SysRegionApiAxiosParamCreator = function (configuration?: Configura
     return {
         /**
          * 
-         * @summary 增加行政区域 🔖
+         * @summary 增加行政区划 🔖
          * @param {AddRegionInput} [body] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -85,7 +84,7 @@ export const SysRegionApiAxiosParamCreator = function (configuration?: Configura
         },
         /**
          * 
-         * @summary 删除行政区域 🔖
+         * @summary 删除行政区划 🔖
          * @param {DeleteRegionInput} [body] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -181,7 +180,7 @@ export const SysRegionApiAxiosParamCreator = function (configuration?: Configura
         },
         /**
          * 
-         * @summary 获取行政区域列表 🔖
+         * @summary 获取行政区划列表 🔖
          * @param {number} id 主键Id
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -233,7 +232,7 @@ export const SysRegionApiAxiosParamCreator = function (configuration?: Configura
         },
         /**
          * 
-         * @summary 获取行政区域分页列表 🔖
+         * @summary 获取行政区划分页列表 🔖
          * @param {PageRegionInput} [body] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -281,7 +280,7 @@ export const SysRegionApiAxiosParamCreator = function (configuration?: Configura
         },
         /**
          * 
-         * @summary 查询行政区域列表 🔖  post参数方便参数扩展，调用api不用大浮动修复，参数如果是对象不建议用[FromQuery]方式传参
+         * @summary 查询行政区划列表 🔖  post参数方便参数扩展，调用api不用大浮动修复，参数如果是对象不建议用[FromQuery]方式传参
          * @param {QueryRegionInput} [body] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -321,6 +320,55 @@ export const SysRegionApiAxiosParamCreator = function (configuration?: Configura
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
             const needsSerialization = (typeof body !== "string") || localVarRequestOptions.headers['Content-Type'] === 'application/json';
             localVarRequestOptions.data =  needsSerialization ? JSON.stringify(body !== undefined ? body : {}) : (body || "");
+
+            return {
+                url: localVarUrlObj.pathname + localVarUrlObj.search + localVarUrlObj.hash,
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
+         * @summary 同步行政区划（高德） 🔖
+         * @param {string} key 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        apiSysRegionSyncRegionGDKeyPost: async (key: string, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'key' is not null or undefined
+            if (key === null || key === undefined) {
+                throw new RequiredError('key','Required parameter key was null or undefined when calling apiSysRegionSyncRegionGDKeyPost.');
+            }
+            const localVarPath = `/api/sysRegion/syncRegionGD/{key}`
+                .replace(`{${"key"}}`, encodeURIComponent(String(key)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, 'https://example.com');
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+            const localVarRequestOptions :AxiosRequestConfig = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication Bearer required
+            // http bearer authentication required
+            if (configuration && configuration.accessToken) {
+                const accessToken = typeof configuration.accessToken === 'function'
+                    ? await configuration.accessToken()
+                    : await configuration.accessToken;
+                localVarHeaderParameter["Authorization"] = "Bearer " + accessToken;
+            }
+
+            const query = new URLSearchParams(localVarUrlObj.search);
+            for (const key in localVarQueryParameter) {
+                query.set(key, localVarQueryParameter[key]);
+            }
+            for (const key in options.params) {
+                query.set(key, options.params[key]);
+            }
+            localVarUrlObj.search = (new URLSearchParams(query)).toString();
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
 
             return {
                 url: localVarUrlObj.pathname + localVarUrlObj.search + localVarUrlObj.hash,
@@ -378,54 +426,6 @@ export const SysRegionApiAxiosParamCreator = function (configuration?: Configura
         },
         /**
          * 
-         * @summary 同步行政区域（国家统计局） 🔖
-         * @param {SyncInput} [body] 
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        apiSysRegionSyncRegionStatsPost: async (body?: SyncInput, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
-            const localVarPath = `/api/sysRegion/syncRegionStats`;
-            // use dummy base URL string because the URL constructor only accepts absolute URLs.
-            const localVarUrlObj = new URL(localVarPath, 'https://example.com');
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
-            }
-            const localVarRequestOptions :AxiosRequestConfig = { method: 'POST', ...baseOptions, ...options};
-            const localVarHeaderParameter = {} as any;
-            const localVarQueryParameter = {} as any;
-
-            // authentication Bearer required
-            // http bearer authentication required
-            if (configuration && configuration.accessToken) {
-                const accessToken = typeof configuration.accessToken === 'function'
-                    ? await configuration.accessToken()
-                    : await configuration.accessToken;
-                localVarHeaderParameter["Authorization"] = "Bearer " + accessToken;
-            }
-
-            localVarHeaderParameter['Content-Type'] = 'application/json-patch+json';
-
-            const query = new URLSearchParams(localVarUrlObj.search);
-            for (const key in localVarQueryParameter) {
-                query.set(key, localVarQueryParameter[key]);
-            }
-            for (const key in options.params) {
-                query.set(key, options.params[key]);
-            }
-            localVarUrlObj.search = (new URLSearchParams(query)).toString();
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-            const needsSerialization = (typeof body !== "string") || localVarRequestOptions.headers['Content-Type'] === 'application/json';
-            localVarRequestOptions.data =  needsSerialization ? JSON.stringify(body !== undefined ? body : {}) : (body || "");
-
-            return {
-                url: localVarUrlObj.pathname + localVarUrlObj.search + localVarUrlObj.hash,
-                options: localVarRequestOptions,
-            };
-        },
-        /**
-         * 
          * @summary 同步行政区划数据（天地图行政区划） 🔖
          * @param {TiandituInput} [body] 
          * @param {*} [options] Override http request option.
@@ -474,7 +474,7 @@ export const SysRegionApiAxiosParamCreator = function (configuration?: Configura
         },
         /**
          * 
-         * @summary 更新行政区域 🔖
+         * @summary 更新行政区划 🔖
          * @param {UpdateRegionInput} [body] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -531,7 +531,7 @@ export const SysRegionApiFp = function(configuration?: Configuration) {
     return {
         /**
          * 
-         * @summary 增加行政区域 🔖
+         * @summary 增加行政区划 🔖
          * @param {AddRegionInput} [body] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -545,7 +545,7 @@ export const SysRegionApiFp = function(configuration?: Configuration) {
         },
         /**
          * 
-         * @summary 删除行政区域 🔖
+         * @summary 删除行政区划 🔖
          * @param {DeleteRegionInput} [body] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -573,7 +573,7 @@ export const SysRegionApiFp = function(configuration?: Configuration) {
         },
         /**
          * 
-         * @summary 获取行政区域列表 🔖
+         * @summary 获取行政区划列表 🔖
          * @param {number} id 主键Id
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -587,7 +587,7 @@ export const SysRegionApiFp = function(configuration?: Configuration) {
         },
         /**
          * 
-         * @summary 获取行政区域分页列表 🔖
+         * @summary 获取行政区划分页列表 🔖
          * @param {PageRegionInput} [body] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -601,13 +601,27 @@ export const SysRegionApiFp = function(configuration?: Configuration) {
         },
         /**
          * 
-         * @summary 查询行政区域列表 🔖  post参数方便参数扩展，调用api不用大浮动修复，参数如果是对象不建议用[FromQuery]方式传参
+         * @summary 查询行政区划列表 🔖  post参数方便参数扩展，调用api不用大浮动修复，参数如果是对象不建议用[FromQuery]方式传参
          * @param {QueryRegionInput} [body] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
         async apiSysRegionQueryPost(body?: QueryRegionInput, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => Promise<AxiosResponse<AdminResultListSysRegion>>> {
             const localVarAxiosArgs = await SysRegionApiAxiosParamCreator(configuration).apiSysRegionQueryPost(body, options);
+            return (axios: AxiosInstance = globalAxios, basePath: string = BASE_PATH) => {
+                const axiosRequestArgs :AxiosRequestConfig = {...localVarAxiosArgs.options, url: basePath + localVarAxiosArgs.url};
+                return axios.request(axiosRequestArgs);
+            };
+        },
+        /**
+         * 
+         * @summary 同步行政区划（高德） 🔖
+         * @param {string} key 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async apiSysRegionSyncRegionGDKeyPost(key: string, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => Promise<AxiosResponse<void>>> {
+            const localVarAxiosArgs = await SysRegionApiAxiosParamCreator(configuration).apiSysRegionSyncRegionGDKeyPost(key, options);
             return (axios: AxiosInstance = globalAxios, basePath: string = BASE_PATH) => {
                 const axiosRequestArgs :AxiosRequestConfig = {...localVarAxiosArgs.options, url: basePath + localVarAxiosArgs.url};
                 return axios.request(axiosRequestArgs);
@@ -629,20 +643,6 @@ export const SysRegionApiFp = function(configuration?: Configuration) {
         },
         /**
          * 
-         * @summary 同步行政区域（国家统计局） 🔖
-         * @param {SyncInput} [body] 
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        async apiSysRegionSyncRegionStatsPost(body?: SyncInput, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => Promise<AxiosResponse<void>>> {
-            const localVarAxiosArgs = await SysRegionApiAxiosParamCreator(configuration).apiSysRegionSyncRegionStatsPost(body, options);
-            return (axios: AxiosInstance = globalAxios, basePath: string = BASE_PATH) => {
-                const axiosRequestArgs :AxiosRequestConfig = {...localVarAxiosArgs.options, url: basePath + localVarAxiosArgs.url};
-                return axios.request(axiosRequestArgs);
-            };
-        },
-        /**
-         * 
          * @summary 同步行政区划数据（天地图行政区划） 🔖
          * @param {TiandituInput} [body] 
          * @param {*} [options] Override http request option.
@@ -657,7 +657,7 @@ export const SysRegionApiFp = function(configuration?: Configuration) {
         },
         /**
          * 
-         * @summary 更新行政区域 🔖
+         * @summary 更新行政区划 🔖
          * @param {UpdateRegionInput} [body] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -680,7 +680,7 @@ export const SysRegionApiFactory = function (configuration?: Configuration, base
     return {
         /**
          * 
-         * @summary 增加行政区域 🔖
+         * @summary 增加行政区划 🔖
          * @param {AddRegionInput} [body] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -690,7 +690,7 @@ export const SysRegionApiFactory = function (configuration?: Configuration, base
         },
         /**
          * 
-         * @summary 删除行政区域 🔖
+         * @summary 删除行政区划 🔖
          * @param {DeleteRegionInput} [body] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -710,7 +710,7 @@ export const SysRegionApiFactory = function (configuration?: Configuration, base
         },
         /**
          * 
-         * @summary 获取行政区域列表 🔖
+         * @summary 获取行政区划列表 🔖
          * @param {number} id 主键Id
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -720,7 +720,7 @@ export const SysRegionApiFactory = function (configuration?: Configuration, base
         },
         /**
          * 
-         * @summary 获取行政区域分页列表 🔖
+         * @summary 获取行政区划分页列表 🔖
          * @param {PageRegionInput} [body] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -730,13 +730,23 @@ export const SysRegionApiFactory = function (configuration?: Configuration, base
         },
         /**
          * 
-         * @summary 查询行政区域列表 🔖  post参数方便参数扩展，调用api不用大浮动修复，参数如果是对象不建议用[FromQuery]方式传参
+         * @summary 查询行政区划列表 🔖  post参数方便参数扩展，调用api不用大浮动修复，参数如果是对象不建议用[FromQuery]方式传参
          * @param {QueryRegionInput} [body] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
         async apiSysRegionQueryPost(body?: QueryRegionInput, options?: AxiosRequestConfig): Promise<AxiosResponse<AdminResultListSysRegion>> {
             return SysRegionApiFp(configuration).apiSysRegionQueryPost(body, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
+         * @summary 同步行政区划（高德） 🔖
+         * @param {string} key 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async apiSysRegionSyncRegionGDKeyPost(key: string, options?: AxiosRequestConfig): Promise<AxiosResponse<void>> {
+            return SysRegionApiFp(configuration).apiSysRegionSyncRegionGDKeyPost(key, options).then((request) => request(axios, basePath));
         },
         /**
          * 
@@ -750,16 +760,6 @@ export const SysRegionApiFactory = function (configuration?: Configuration, base
         },
         /**
          * 
-         * @summary 同步行政区域（国家统计局） 🔖
-         * @param {SyncInput} [body] 
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        async apiSysRegionSyncRegionStatsPost(body?: SyncInput, options?: AxiosRequestConfig): Promise<AxiosResponse<void>> {
-            return SysRegionApiFp(configuration).apiSysRegionSyncRegionStatsPost(body, options).then((request) => request(axios, basePath));
-        },
-        /**
-         * 
          * @summary 同步行政区划数据（天地图行政区划） 🔖
          * @param {TiandituInput} [body] 
          * @param {*} [options] Override http request option.
@@ -770,7 +770,7 @@ export const SysRegionApiFactory = function (configuration?: Configuration, base
         },
         /**
          * 
-         * @summary 更新行政区域 🔖
+         * @summary 更新行政区划 🔖
          * @param {UpdateRegionInput} [body] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -790,7 +790,7 @@ export const SysRegionApiFactory = function (configuration?: Configuration, base
 export class SysRegionApi extends BaseAPI {
     /**
      * 
-     * @summary 增加行政区域 🔖
+     * @summary 增加行政区划 🔖
      * @param {AddRegionInput} [body] 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
@@ -801,7 +801,7 @@ export class SysRegionApi extends BaseAPI {
     }
     /**
      * 
-     * @summary 删除行政区域 🔖
+     * @summary 删除行政区划 🔖
      * @param {DeleteRegionInput} [body] 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
@@ -823,7 +823,7 @@ export class SysRegionApi extends BaseAPI {
     }
     /**
      * 
-     * @summary 获取行政区域列表 🔖
+     * @summary 获取行政区划列表 🔖
      * @param {number} id 主键Id
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
@@ -834,7 +834,7 @@ export class SysRegionApi extends BaseAPI {
     }
     /**
      * 
-     * @summary 获取行政区域分页列表 🔖
+     * @summary 获取行政区划分页列表 🔖
      * @param {PageRegionInput} [body] 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
@@ -845,7 +845,7 @@ export class SysRegionApi extends BaseAPI {
     }
     /**
      * 
-     * @summary 查询行政区域列表 🔖  post参数方便参数扩展，调用api不用大浮动修复，参数如果是对象不建议用[FromQuery]方式传参
+     * @summary 查询行政区划列表 🔖  post参数方便参数扩展，调用api不用大浮动修复，参数如果是对象不建议用[FromQuery]方式传参
      * @param {QueryRegionInput} [body] 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
@@ -853,6 +853,17 @@ export class SysRegionApi extends BaseAPI {
      */
     public async apiSysRegionQueryPost(body?: QueryRegionInput, options?: AxiosRequestConfig) : Promise<AxiosResponse<AdminResultListSysRegion>> {
         return SysRegionApiFp(this.configuration).apiSysRegionQueryPost(body, options).then((request) => request(this.axios, this.basePath));
+    }
+    /**
+     * 
+     * @summary 同步行政区划（高德） 🔖
+     * @param {string} key 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof SysRegionApi
+     */
+    public async apiSysRegionSyncRegionGDKeyPost(key: string, options?: AxiosRequestConfig) : Promise<AxiosResponse<void>> {
+        return SysRegionApiFp(this.configuration).apiSysRegionSyncRegionGDKeyPost(key, options).then((request) => request(this.axios, this.basePath));
     }
     /**
      * 
@@ -867,17 +878,6 @@ export class SysRegionApi extends BaseAPI {
     }
     /**
      * 
-     * @summary 同步行政区域（国家统计局） 🔖
-     * @param {SyncInput} [body] 
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     * @memberof SysRegionApi
-     */
-    public async apiSysRegionSyncRegionStatsPost(body?: SyncInput, options?: AxiosRequestConfig) : Promise<AxiosResponse<void>> {
-        return SysRegionApiFp(this.configuration).apiSysRegionSyncRegionStatsPost(body, options).then((request) => request(this.axios, this.basePath));
-    }
-    /**
-     * 
      * @summary 同步行政区划数据（天地图行政区划） 🔖
      * @param {TiandituInput} [body] 
      * @param {*} [options] Override http request option.
@@ -889,7 +889,7 @@ export class SysRegionApi extends BaseAPI {
     }
     /**
      * 
-     * @summary 更新行政区域 🔖
+     * @summary 更新行政区划 🔖
      * @param {UpdateRegionInput} [body] 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
