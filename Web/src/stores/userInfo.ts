@@ -4,7 +4,7 @@ import Watermark from '/@/utils/watermark';
 import { useThemeConfig } from '/@/stores/themeConfig';
 
 import { getAPI } from '/@/utils/axios-utils';
-import { SysAuthApi, SysConstApi, SysDictTypeApi } from '/@/api-services/api';
+import { SysAuthApi, SysConstApi, SysDictTypeApi, SysRoleApi } from '/@/api-services/api';
 
 /**
  * 用户信息
@@ -16,6 +16,7 @@ export const useUserInfo = defineStore('userInfo', {
 		constList: [] as any,
 		dictList: {} as any,
 		dictListInt: {} as any,
+		userTableList: [] as any, // 用户表格字段数据
 	}),
 	getters: {
 		// // 获取系统常量列表
@@ -58,6 +59,27 @@ export const useUserInfo = defineStore('userInfo', {
 			//	Session.set('dictList', dictList);
 			//	this.dictList = dictList;
 			// }
+		},
+
+		// 存储用户表格列到浏览器缓存
+		async setUserTables() {
+			if (Session.get('userTable')) {
+				this.userTableList = Session.get('userTable');
+			} else {
+				this.userTableList = await this.getUserTableList();
+				Session.set('userTable', this.userTableList);
+			}
+		},
+
+		// 获取当前用户表格列集合
+		getUserTableList() {
+			return new Promise((resolve) => {
+				getAPI(SysRoleApi)
+					.apiSysRoleUserRoleTableListGet()
+					.then(async (res: any) => {
+						resolve(res.data.result ?? []);
+					});
+			});
 		},
 
 		// 获取当前用户信息

@@ -16,6 +16,7 @@ public class SysRoleService : IDynamicApiController, ITransient
     private readonly SqlSugarRepository<SysRole> _sysRoleRep;
     private readonly SysRoleOrgService _sysRoleOrgService;
     private readonly SysRoleMenuService _sysRoleMenuService;
+    private readonly SysRoleTableService _sysRoleTableService;
     private readonly SysRoleApiService _sysRoleApiService;
     private readonly SysOrgService _sysOrgService;
     private readonly SysUserRoleService _sysUserRoleService;
@@ -26,6 +27,7 @@ public class SysRoleService : IDynamicApiController, ITransient
         SqlSugarRepository<SysRole> sysRoleRep,
         SysRoleOrgService sysRoleOrgService,
         SysRoleMenuService sysRoleMenuService,
+        SysRoleTableService sysRoleTableService,
         SysRoleApiService sysRoleApiService,
         SysOrgService sysOrgService,
         SysUserRoleService sysUserRoleService,
@@ -36,6 +38,7 @@ public class SysRoleService : IDynamicApiController, ITransient
         _sysRoleRep = sysRoleRep;
         _sysRoleOrgService = sysRoleOrgService;
         _sysRoleMenuService = sysRoleMenuService;
+        _sysRoleTableService = sysRoleTableService;
         _sysRoleApiService = sysRoleApiService;
         _sysOrgService = sysOrgService;
         _sysUserRoleService = sysUserRoleService;
@@ -181,6 +184,21 @@ public class SysRoleService : IDynamicApiController, ITransient
     }
 
     /// <summary>
+    /// 授权角色表格 🔖
+    /// </summary>
+    /// <param name="input"></param>
+    /// <returns></returns>
+    [UnitOfWork]
+    [DisplayName("授权角色表格")]
+    public async Task GrantRoleTable(RoleTableInput input)
+    {
+        if (input.TableColumnList == null || input.TableColumnList.Count < 1)
+            return;
+
+        await _sysRoleTableService.GrantRoleTable(input);
+    }
+
+    /// <summary>
     /// 授权角色数据范围 🔖
     /// </summary>
     /// <param name="input"></param>
@@ -251,6 +269,37 @@ public class SysRoleService : IDynamicApiController, ITransient
             .SetColumns(u => u.Status == input.Status)
             .Where(u => u.Id == input.Id)
             .ExecuteCommandAsync();
+    }
+
+    /// <summary>
+    /// 获取所有表格字段 🔖
+    /// </summary>
+    /// <returns></returns>
+    [DisplayName("获取所有表格字段")]
+    public List<RoleTableOutput> GetAllTableColumnList()
+    {
+        return _sysRoleTableService.HandleTableColumn();
+    }
+
+    /// <summary>
+    /// 获取角色表格字段集合 🔖
+    /// </summary>
+    /// <param name="roleId"></param>
+    /// <returns></returns>
+    [DisplayName("获取角色表格字段集合")]
+    public async Task<List<string>> GetRoleTable(long roleId)
+    {
+        return await _sysRoleTableService.GetRoleTable(roleId);
+    }
+
+    /// <summary>
+    /// 获取当前用户表格字段集合 🔖
+    /// </summary>
+    /// <returns></returns>
+    [DisplayName("获取当前用户表格字段集合")]
+    public async Task<List<string>> GetUserRoleTableList()
+    {
+        return await _sysRoleTableService.GetUserRoleTableList(_userManager, _sysUserRoleService);
     }
 
     /// <summary>

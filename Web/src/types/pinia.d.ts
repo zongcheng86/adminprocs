@@ -16,6 +16,7 @@ declare interface UserInfosState {
 	constList: T[];
 	dictList: T;
 	dictListInt: T;
+	userTableList: T[];
 }
 
 // 路由缓存列表

@@ -69,7 +69,7 @@ const state = reactive({
 	ruleForm: {} as any,
 	dbData: [] as Array<DatabaseOutput>,
 	tableData: [] as Array<TableOutput>,
-	tableName: "",
+	tableName: '',
 	typeData: [
 		{
 			name: 'Add',

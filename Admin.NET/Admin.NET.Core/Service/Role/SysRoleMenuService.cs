@@ -12,13 +12,10 @@ namespace Admin.NET.Core.Service;
 public class SysRoleMenuService : ITransient
 {
     private readonly SqlSugarRepository<SysRoleMenu> _sysRoleMenuRep;
-    private readonly SysCacheService _sysCacheService;
 
-    public SysRoleMenuService(SqlSugarRepository<SysRoleMenu> sysRoleMenuRep,
-        SysCacheService sysCacheService)
+    public SysRoleMenuService(SqlSugarRepository<SysRoleMenu> sysRoleMenuRep)
     {
         _sysRoleMenuRep = sysRoleMenuRep;
-        _sysCacheService = sysCacheService;
     }
 
     /// <summary>
