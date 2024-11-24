@@ -40,17 +40,15 @@ import NoticeBar from '/@/components/noticeBar/index.vue';
 
 import { getAPI } from '/@/utils/axios-utils';
 import { SysRoleApi } from '/@/api-services/api';
-import { RoleTableOutput, UpdateRoleInput } from '/@/api-services/models';
+import { RoleTableOutput } from '/@/api-services/models';
 
-const ruleFormRef = ref();
 const treeRef = ref<InstanceType<typeof ElTree>>();
 const state = reactive({
 	loading: false,
 	isVisible: false,
 	drawerTitle: '',
-	menuIdList: [] as any,
+	tableColumnList: [] as any,
 	roleId: 0,
-	ruleForm: {} as UpdateRoleInput,
 	roleTableData: [] as Array<RoleTableOutput>, // 表格字段数据
 });
 
@@ -68,9 +66,7 @@ const openDrawer = async (row: any) => {
 	state.drawerTitle = '设置角色字段黑名单【' + row.name + '】';
 
 	state.loading = true;
-	ruleFormRef.value?.resetFields();
 	treeRef.value?.setCheckedKeys([]); // 清空选中值
-	state.ruleForm = JSON.parse(JSON.stringify(row));
 	if (row.id != undefined) {
 		var res = await getAPI(SysRoleApi).apiSysRoleRoleTableRoleIdGet(row.id);
 		setTimeout(() => {
@@ -88,8 +84,8 @@ const cancel = () => {
 
 // 提交
 const submit = async () => {
-	state.menuIdList = treeRef.value?.getCheckedKeys() as Array<number>; //.concat(treeRef.value?.getHalfCheckedKeys());
-	await getAPI(SysRoleApi).apiSysRoleGrantRoleTablePost({ id: state.roleId, tableColumnList: state.menuIdList });
+	state.tableColumnList = treeRef.value?.getCheckedKeys() as Array<number>; //.concat(treeRef.value?.getHalfCheckedKeys());
+	await getAPI(SysRoleApi).apiSysRoleGrantRoleTablePost({ id: state.roleId, tableColumnList: state.tableColumnList });
 	cancel();
 };
 

@@ -27,6 +27,9 @@ public class SysRoleApiService : ITransient
     {
         await _sysRoleApiRep.DeleteAsync(u => u.RoleId == input.Id);
 
+        if (input.ApiList == null || input.ApiList.Count < 1)
+            return;
+
         var roleApis = input.ApiList.Where(u => !string.IsNullOrWhiteSpace(u)).Select(u => new SysRoleApi
         {
             RoleId = input.Id,

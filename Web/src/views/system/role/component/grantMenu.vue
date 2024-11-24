@@ -40,9 +40,8 @@ import NoticeBar from '/@/components/noticeBar/index.vue';
 
 import { getAPI } from '/@/utils/axios-utils';
 import { SysMenuApi, SysRoleApi } from '/@/api-services/api';
-import { SysMenu, UpdateRoleInput } from '/@/api-services/models';
+import { SysMenu } from '/@/api-services/models';
 
-const ruleFormRef = ref();
 const treeRef = ref<InstanceType<typeof ElTree>>();
 const state = reactive({
 	loading: false,
@@ -50,7 +49,6 @@ const state = reactive({
 	drawerTitle: '',
 	menuIdList: [] as any,
 	roleId: 0,
-	ruleForm: {} as UpdateRoleInput,
 	menuData: [] as Array<SysMenu>, // 菜单数据
 });
 
@@ -68,9 +66,7 @@ const openDrawer = async (row: any) => {
 	state.drawerTitle = '授权角色菜单【' + row.name + '】';
 
 	state.loading = true;
-	ruleFormRef.value?.resetFields();
 	treeRef.value?.setCheckedKeys([]); // 清空选中值
-	state.ruleForm = JSON.parse(JSON.stringify(row));
 	if (row.id != undefined) {
 		var res = await getAPI(SysRoleApi).apiSysRoleOwnMenuListGet(row.id);
 		setTimeout(() => {
@@ -98,7 +94,7 @@ const treeNodeClass = (node: SysMenu) => {
 	let addClass = true; // 添加叶子节点同行显示样式
 	for (var key in node.children) {
 		// 如果存在子节点非叶子节点，不添加样式
-		if (node.children[key].children?.length ?? 0 > 0) {
+		if (node.children[key as any].children?.length ?? 0 > 0) {
 			addClass = false;
 			break;
 		}

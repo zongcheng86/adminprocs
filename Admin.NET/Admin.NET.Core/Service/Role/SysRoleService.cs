@@ -192,9 +192,6 @@ public class SysRoleService : IDynamicApiController, ITransient
     [DisplayName("授权角色表格")]
     public async Task GrantRoleTable(RoleTableInput input)
     {
-        if (input.TableColumnList == null || input.TableColumnList.Count < 1)
-            return;
-
         await _sysRoleTableService.GrantRoleTable(input);
     }
 

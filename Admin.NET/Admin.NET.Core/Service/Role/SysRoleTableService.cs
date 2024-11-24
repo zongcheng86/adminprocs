@@ -41,6 +41,9 @@ public class SysRoleTableService : ITransient
     {
         await _sysRoleTableRep.AsDeleteable().Where(u => u.RoleId == input.Id).ExecuteCommandAsync();
 
+        if (input.TableColumnList == null || input.TableColumnList.Count < 1)
+            return;
+
         var sysRoleTableList = new List<SysRoleTable>();
         foreach (var item in input.TableColumnList)
         {
@@ -87,11 +90,11 @@ public class SysRoleTableService : ITransient
         // 排除特定表格
         var ignoreTables = new List<string>
         {
-            "DingTalkUser",
-            "ApprovalFlow",
-            "GoViewPro",
-            "GoViewPro",
-            "GoViewProData"
+            //"DingTalkUser",
+            //"ApprovalFlow",
+            //"GoViewPro",
+            //"GoViewPro",
+            //"GoViewProData"
         };
         // 排除特定字段
         var ignoreColumns = new List<string>
