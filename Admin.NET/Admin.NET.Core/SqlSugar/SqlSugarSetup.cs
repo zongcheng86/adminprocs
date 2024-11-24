@@ -30,7 +30,14 @@ public static class SqlSugarSetup
         {
             return YitIdHelper.NextId();
         };
+        // 配置字符串表达式
+        StaticConfig.DynamicExpressionParserType = typeof(DynamicExpressionParser);
+        StaticConfig.DynamicExpressionParsingConfig = new ParsingConfig
+        {
+            CustomTypeProvider = new SqlSugarTypeProvider()
+        };
 
+        // 初始化所有库连接
         var dbOptions = App.GetConfig<DbConnectionOptions>("DbConnection", true);
         dbOptions.ConnectionConfigs.ForEach(SetDbConfig);
 
