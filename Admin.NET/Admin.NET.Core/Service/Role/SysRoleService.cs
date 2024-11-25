@@ -341,7 +341,7 @@ public class SysRoleService : IDynamicApiController, ITransient
         var userId = _userManager.UserId;
         var apiList = _sysCacheService.Get<List<List<string>>>(CacheConst.KeyUserApi + userId);
         if (apiList != null) return apiList;
-        
+
         apiList = new List<List<string>>() { new(), new() };
         // 超管账号获取所有接口
         if (_userManager.SuperAdmin)

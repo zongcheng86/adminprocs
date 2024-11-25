@@ -208,7 +208,7 @@ public static class CodeGenUtil
         }
     }
 
-    // 
+    // 默认数据类型
     public static string ConvertDataType_Default(string dataType)
     {
         return dataType.ToLower() switch
@@ -217,7 +217,7 @@ public static class CodeGenUtil
             "int" or "integer" => "int",
             "smallint" => "Int16",
             //"tinyint" => "byte",
-            "tinyint" => "bool",    // MYSQL
+            "tinyint" => "bool", // MYSQL
             "bigint" => "long",
             "bit" => "bool",
             "money" or "smallmoney" or "numeric" or "decimal" => "decimal",
