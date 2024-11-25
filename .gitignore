@@ -43,3 +43,4 @@ node_modules/
 /Admin.NET/.vs
 /Admin.NET.App/unpackage
 /App/unpackage
+.history
