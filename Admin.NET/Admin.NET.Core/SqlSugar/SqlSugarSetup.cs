@@ -170,7 +170,7 @@ public static class SqlSugarSetup
 
                 // 执行时间超过5秒时
                 if (db.Ado.SqlExecutionTime.TotalSeconds <= 5) return;
-                
+
                 var fileName = db.Ado.SqlStackTrace.FirstFileName; // 文件名
                 var fileLine = db.Ado.SqlStackTrace.FirstLine; // 行号
                 var firstMethodName = db.Ado.SqlStackTrace.FirstMethodName; // 方法名
@@ -180,7 +180,7 @@ public static class SqlSugarSetup
             };
         }
         // 数据审计
-        db.Aop.DataExecuting = (_, entityInfo) =>
+        db.Aop.DataExecuting = (oldValue, entityInfo) =>
         {
             // 若正在处理种子数据则直接返回
             if (_isHandlingSeedData) return;
@@ -204,7 +204,7 @@ public static class SqlSugarSetup
                 }
                 // 若当前用户非空（web线程时）
                 if (App.User == null) return;
-                
+
                 dynamic entityValue = entityInfo.EntityValue;
                 if (entityInfo.PropertyName == nameof(EntityTenantId.TenantId))
                 {
@@ -242,6 +242,9 @@ public static class SqlSugarSetup
                 else if (entityInfo.PropertyName == nameof(EntityBase.UpdateUserName))
                     entityInfo.SetValue(App.User?.FindFirst(ClaimConst.RealName)?.Value);
             }
+
+            //// 自定义数据审计
+            //SqlSugarDataExecuting.Execute(oldValue, entityInfo);
         };
 
         // 超管排除其他过滤器
@@ -282,7 +285,7 @@ public static class SqlSugarSetup
                 for (int j = 0; j < afterColumns.Count; j++)
                 {
                     if (!afterColumns[j].Value.Equals(beforeColumns[j].Value)) continue;
-                    
+
                     beforeColumns.Remove(beforeColumns[j]);
                     afterColumns.Remove(afterColumns[j]);
                     j--;
@@ -445,7 +448,7 @@ public static class SqlSugarSetup
             }
         }
 
-        _isHandlingSeedData = false;    
+        _isHandlingSeedData = false;
     }
 
     /// <summary>
