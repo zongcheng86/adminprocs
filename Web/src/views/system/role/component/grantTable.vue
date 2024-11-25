@@ -102,6 +102,7 @@ defineExpose({ openDrawer });
 
 		.el-tree-node {
 			display: inline-block;
+			min-width: 160px;
 		}
 
 		.el-tree-node__content {
