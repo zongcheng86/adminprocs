@@ -5,7 +5,7 @@
 				<el-row :gutter="10">
 					<el-col class="mb5" :xs="24" :sm="12" :md="8" :lg="6" :xl="6">
 						<el-form-item label="关键字">
-							<el-input v-model="state.queryParams.searchKey" placeholder="请输入模糊查询关键字" clearable @keyup.enter.native="handleQuery(true)" />
+							<el-input v-model="state.queryParams.keyword" placeholder="请输入模糊查询关键字" clearable @keyup.enter.native="handleQuery(true)" />
 						</el-form-item>
 					</el-col>
 				</el-row>
@@ -106,7 +106,7 @@ const editRef = ref<InstanceType<typeof EditDialog>>();
 const printRef = ref<InstanceType<typeof PrintDialog>>();
 const state = reactive({
 	queryParams: {
-		searchKey: '',
+		keyword: '',
 		host: '',
 	},
 	localPageParam: {
@@ -171,7 +171,7 @@ const handleQuery = async (reset = false) => {
 
 // 重置操作
 const resetQuery = async () => {
-	state.queryParams.searchKey = '';
+	state.queryParams.keyword = '';
 	await xGrid.value?.commitProxy('reload');
 };
 

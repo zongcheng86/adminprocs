@@ -9,15 +9,10 @@ namespace Admin.NET.Core.Service;
 /// <summary>
 /// 系统域登录信息配置输入参数
 /// </summary>
-public class PageSysLdapInput : BasePageInput
+public class SysLdapInput : BasePageInput
 {
     /// <summary>
-    /// 关键字查询
-    /// </summary>
-    public string? SearchKey { get; set; }
-
-    /// <summary>
-    /// 主机
+    /// 域名
     /// </summary>
     public string? Host { get; set; }
 }

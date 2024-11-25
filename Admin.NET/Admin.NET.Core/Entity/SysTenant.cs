@@ -14,6 +14,20 @@ namespace Admin.NET.Core;
 public partial class SysTenant : EntityBase
 {
     /// <summary>
+    /// 应用Id
+    /// </summary>
+    [SugarColumn(ColumnDescription = "应用Id", DefaultValue = "1300000000001")]
+    public long? AppId { get; set; }
+
+    /// <summary>
+    /// 应用
+    /// </summary>
+    [Newtonsoft.Json.JsonIgnore]
+    [System.Text.Json.Serialization.JsonIgnore]
+    [Navigate(NavigateType.OneToOne, nameof(AppId))]
+    public SysApp SysApp { get; set; }
+
+    /// <summary>
     /// 用户Id
     /// </summary>
     [SugarColumn(ColumnDescription = "用户Id")]
@@ -26,9 +40,9 @@ public partial class SysTenant : EntityBase
     public long OrgId { get; set; }
 
     /// <summary>
-    /// 主机
+    /// 域名
     /// </summary>
-    [SugarColumn(ColumnDescription = "主机", Length = 128)]
+    [SugarColumn(ColumnDescription = "域名", Length = 128)]
     [MaxLength(128)]
     public string? Host { get; set; }
 

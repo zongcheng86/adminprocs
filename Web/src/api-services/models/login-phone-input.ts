@@ -40,6 +40,14 @@ export interface LoginPhoneInput {
     code: string;
 
     /**
+     * 租户域名
+     *
+     * @type {string}
+     * @memberof LoginPhoneInput
+     */
+    host: string;
+
+    /**
      * @type {LoginModeEnum}
      * @memberof LoginPhoneInput
      */

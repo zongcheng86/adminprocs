@@ -4,7 +4,6 @@
 //
 // 不得利用本项目从事危害国家安全、扰乱社会秩序、侵犯他人合法权益等法律法规禁止的活动！任何基于本项目二次开发而产生的一切法律纠纷和责任，我们不承担任何责任！
 
-using NewLife.Reflection;
 using Newtonsoft.Json;
 
 namespace Admin.NET.Core.Service;
@@ -66,8 +65,7 @@ public class SysCacheService : IDynamicApiController, ISingleton
     [NonAction]
     public bool Set(string key, object value)
     {
-        if (string.IsNullOrWhiteSpace(key)) return false;
-        return _cacheProvider.Cache.Set($"{_cacheOptions.Prefix}{key}", value);
+        return !string.IsNullOrWhiteSpace(key) && _cacheProvider.Cache.Set($"{_cacheOptions.Prefix}{key}", value);
     }
 
     /// <summary>
@@ -80,8 +78,7 @@ public class SysCacheService : IDynamicApiController, ISingleton
     [NonAction]
     public bool Set(string key, object value, TimeSpan expire)
     {
-        if (string.IsNullOrWhiteSpace(key)) return false;
-        return _cacheProvider.Cache.Set($"{_cacheOptions.Prefix}{key}", value, expire);
+        return !string.IsNullOrWhiteSpace(key) && _cacheProvider.Cache.Set($"{_cacheOptions.Prefix}{key}", value, expire);
     }
 
     public async Task<TR> AdGetAsync<TR>(String cacheName, Func<Task<TR>> del, TimeSpan? expiry = default(TimeSpan?)) where TR : class
@@ -140,28 +137,15 @@ public class SysCacheService : IDynamicApiController, ISingleton
 
     private static string Key(string cacheName, object[] obs)
     {
-        foreach (var obj in obs)
-        {
-            if (obj is TimeSpan)
-            {
-                throw new Exception("缓存参数类型不能能是:TimeSpan类型");
-            }
-        }
-        StringBuilder sb = new StringBuilder(cacheName + ":");
-        foreach (var a in obs)
-        {
-            sb.Append($@"<{KeySingle(a)}>");
-        }
+        if (obs.OfType<TimeSpan>().Any()) throw new Exception("缓存参数类型不能能是:TimeSpan类型");
+        StringBuilder sb = new(cacheName + ":");
+        foreach (var a in obs) sb.Append($"<{KeySingle(a)}>");
         return sb.ToString();
     }
 
-    public static string KeySingle(object t)
+    private static string KeySingle(object t)
     {
-        if (t.GetType().IsClass && !t.GetType().IsPrimitive)
-        {
-            return JsonConvert.SerializeObject(t);
-        }
-        return t?.ToString();
+        return t.GetType().IsClass && !t.GetType().IsPrimitive ? JsonConvert.SerializeObject(t) : t.ToString();
     }
 
     /// <summary>
@@ -328,6 +312,23 @@ public class SysCacheService : IDynamicApiController, ISingleton
     }
 
     /// <summary>
+    /// 添加或更新一条HASH
+    /// </summary>
+    /// <typeparam name="T"></typeparam>
+    /// <param name="key"></param>
+    /// <param name="hashKey"></param>
+    /// <param name="value"></param>
+    [NonAction]
+    public void HashAddOrUpdate<T>(string key, string hashKey, T value)
+    {
+        var hash = GetHashMap<T>(key);
+        if (hash.ContainsKey(hashKey))
+            hash[hashKey] = value;
+        else
+            hash.Add(hashKey, value);
+    }
+
+    /// <summary>
     /// 获取多条HASH
     /// </summary>
     /// <typeparam name="T"></typeparam>
@@ -352,12 +353,7 @@ public class SysCacheService : IDynamicApiController, ISingleton
     public T HashGetOne<T>(string key, string field)
     {
         var hash = GetHashMap<T>(key);
-        var value = hash.GetValue(field);
-        if (value == null)
-        {
-            return default(T);
-        }
-        return (T)hash.GetValue(field);
+        return hash.ContainsKey(field) ? hash[field] : default(T);
     }
 
     /// <summary>

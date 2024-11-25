@@ -85,10 +85,10 @@ if (@column.QueryWhether == "Y"){
 @if(Model.IsJoinTable){
             @://处理外键和TreeSelector相关字段的连接
     @foreach (var column in Model.TableField){
-        if(@column.EffectType == "fk"){
+        if(@column.EffectType == "ForeignKey"){
             joinTableName += ", " + column.PropertyName.ToLower();
             @:.LeftJoin<@(@column.FkEntityName)>((@(@joinTableName)) => u.@(@column.PropertyName) == @(@column.PropertyName.ToLower()).@(@column.FkLinkColumnName) )
-        } else if(@column.EffectType == "ApiTreeSelect"){
+        } else if(@column.EffectType == "ApiTreeSelector"){
             joinTableName += ", " + column.PropertyName.ToLower();
             @:.LeftJoin<@(@column.FkEntityName)>((@(@joinTableName)) => u.@(@column.PropertyName) == @(@column.PropertyName.ToLower()).@(@column.ValueColumn) )
         }
@@ -96,10 +96,10 @@ if (@column.QueryWhether == "Y"){
             @:.Select((@(@joinTableName)) => new @(@Model.ClassName)Output
             @:{
 @foreach (var column in Model.TableField){
-                if(@column.EffectType == "fk"){   
+                if(@column.EffectType == "ForeignKey"){   
                 @:@(@column.PropertyName) = u.@(@column.PropertyName), 
                 @:@(@column.PropertyName)@(@column.FkColumnName) = @(@column.PropertyName.ToLower()).@(@column.FkColumnName),
-                } else if(@column.EffectType == "ApiTreeSelect"){  
+                } else if(@column.EffectType == "ApiTreeSelector"){  
                 @:@(@column.PropertyName) = u.@(@column.PropertyName),  
                 @:@(@column.PropertyName)@(@column.DisplayColumn) = @(@column.PropertyName.ToLower()).@(@column.DisplayColumn),
                 } else if(@column.NetType?.TrimEnd('?').EndsWith("Enum") == true){
@@ -110,7 +110,7 @@ if (@column.QueryWhether == "Y"){
 }
             @:});
 @foreach (var column in Model.TableField){
-    if(@column.EffectType == "fk"){   
+    if(@column.EffectType == "ForeignKey"){   
  
     }else if(@column.EffectType == "Upload"){
             @://.Mapper(c => c.@(@column.PropertyName)Attachment, c => c.@(@column.PropertyName))
@@ -119,7 +119,7 @@ if (@column.QueryWhether == "Y"){
 } else {
             @:.Select<@(@Model.ClassName)Output>();
 }
-		@if(@Model.TableField.Any(x=>x.EffectType == "fk")){
+		@if(@Model.TableField.Any(x=>x.EffectType == "ForeignKey")){
         @:return await query.OrderBuilder(input,"[u].","[@(PKName)]").ToPagedListAsync(input.Page, input.PageSize);
         } else {
 		@:return await query.OrderBuilder(input).ToPagedListAsync(input.Page, input.PageSize);
@@ -216,7 +216,7 @@ if (@column.ColumnKey == "True"){
     }
 
 @foreach (var column in Model.TableField){
-if(@column.EffectType == "fk" && (@column.WhetherAddUpdate == "Y" || column.QueryWhether == "Y")){  
+if(@column.EffectType == "ForeignKey" && (@column.WhetherAddUpdate == "Y" || column.QueryWhether == "Y")){  
     @:/// <summary>
     @:/// 获取@(@column.ColumnComment)列表
     @:/// </summary>
@@ -254,7 +254,7 @@ if(@column.EffectType == "Upload"){
 }
 
 @foreach (var column in Model.TableField){
-if(@column.EffectType == "ApiTreeSelect" && !definedObjects.ContainsKey("@(@column.FkEntityName)Tree")){
+if(@column.EffectType == "ApiTreeSelector" && !definedObjects.ContainsKey("@(@column.FkEntityName)Tree")){
     @{definedObjects.Add("@(@column.FkEntityName)Tree", 1);}    
     @:[ApiDescriptionSettings(Name = "@(LowerFirstLetter(@column.FkEntityName))Tree", Description = "获取@(@column.ColumnComment)列表", Order = 920), HttpGet]
     @:[DisplayName("获取@(@column.FkEntityName)Tree")]

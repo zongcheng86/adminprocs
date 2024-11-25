@@ -6,6 +6,9 @@
 
 namespace Admin.NET.Core.Service;
 
+/// <summary>
+/// 自定义模板引擎
+/// </summary>
 public class CustomViewEngine : ViewEngineModel
 {
     private readonly ISqlSugarClient _db;

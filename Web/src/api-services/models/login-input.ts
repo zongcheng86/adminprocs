@@ -40,6 +40,14 @@ export interface LoginInput {
     password: string;
 
     /**
+     * 租户域名
+     *
+     * @type {string}
+     * @memberof LoginInput
+     */
+    host: string;
+
+    /**
      * 验证码Id
      *
      * @type {number}

@@ -2,7 +2,7 @@
 	"name": "admin.net.pro",
 	"type": "module",
 	"version": "2.4.33",
-	"lastBuildTime": "2024.11.24",
+	"lastBuildTime": "2024.11.25",
 	"description": "Admin.NET 站在巨人肩膀上的 .NET 通用权限开发框架",
 	"author": "zuohuaijun",
 	"license": "MIT",
@@ -11,7 +11,10 @@
 		"build": "node --max-old-space-size=8192 ./node_modules/vite/bin/vite build",
 		"lint-fix": "eslint --fix src/",
 		"format": "prettier --write .",
-		"build-api": "cd api_build/ && build.bat"
+		"build-api": "cd api_build/ && build.bat",
+		"build-approvalFlow-api": "cd api_build/ && build.bat approvalFlow",
+		"build-dingTalk-api": "cd api_build/ && build.bat dingTalk",
+		"build-goView-api": "cd api_build/ && build.bat goView"
 	},
 	"dependencies": {
 		"@element-plus/icons-vue": "^2.3.1",
@@ -71,7 +74,7 @@
 		"vue-router": "^4.4.5",
 		"vue-signature-pad": "^3.0.2",
 		"vue3-tree-org": "^4.2.2",
-		"vxe-pc-ui": "^4.3.3",
+		"vxe-pc-ui": "^4.3.5",
 		"vxe-table": "^4.8.10",
 		"vxe-table-plugin-element": "^4.0.4",
 		"vxe-table-plugin-export-xlsx": "^4.0.7",

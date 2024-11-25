@@ -14,16 +14,16 @@ namespace Admin.NET.Core;
 /// </summary>
 public class ChinaDateTimeConverter : DateTimeConverterBase
 {
-    private static readonly IsoDateTimeConverter dtConverter = new() { DateTimeFormat = "yyyy-MM-dd HH:mm:ss" };
+    private static readonly IsoDateTimeConverter DtConverter = new() { DateTimeFormat = "yyyy-MM-dd HH:mm:ss" };
 
     public override object ReadJson(JsonReader reader, Type objectType, object existingValue, JsonSerializer serializer)
     {
-        return dtConverter.ReadJson(reader, objectType, existingValue, serializer);
+        return DtConverter.ReadJson(reader, objectType, existingValue, serializer);
     }
 
     public override void WriteJson(JsonWriter writer, object value, JsonSerializer serializer)
     {
-        dtConverter.WriteJson(writer, value, serializer);
+        DtConverter.WriteJson(writer, value, serializer);
     }
 }
 

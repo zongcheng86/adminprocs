@@ -41,7 +41,7 @@
 							<el-input-number v-model="state.queryParams.@(@column.LowerPropertyName)" placeholder="请输入@(@column.ColumnComment)" clearable @@keyup.enter.native="handleQuery(true)" />
 					</el-form-item>
 					</el-col>
-						} else if(@column.EffectType == "fk") {
+						} else if(@column.EffectType == "ForeignKey") {
 					<el-col :xs="24" :sm="12" :md="8" :lg="6" :xl="6" class="mb5" v-if="state.showAdvanceQueryUI">
 						<el-form-item label="@column.ColumnComment">
 							<el-select filterable="" v-model="state.queryParams.@(@column.LowerPropertyName)" placeholder="请选择@(@column.ColumnComment)" clearable>
@@ -49,7 +49,7 @@
 							</el-select>
 						</el-form-item>
 					</el-col>
-						} else if(@column.EffectType == "Select") {
+						} else if(@column.EffectType == "DictSelector") {
 					<el-col :xs="24" :sm="12" :md="8" :lg="6" :xl="6" class="mb5" v-if="state.showAdvanceQueryUI">
 						<el-form-item label="@column.ColumnComment" prop="@(@column.LowerPropertyName)">
 							<el-select v-model="state.queryParams.@(@column.LowerPropertyName)" filterable placeholder="请选择@(@column.ColumnComment)" clearable @@keyup.enter.native="handleQuery(true)" >
@@ -129,11 +129,11 @@
 					@:</el-popover>
 					@:<el-tag v-else type="info">暂无文件</el-tag>
 				@:</template>
-						} else if(@column.EffectType == "fk") {
+						} else if(@column.EffectType == "ForeignKey") {
 				@:<template #row_@(@column.LowerPropertyName)="{ row }">
 					@:<span>{{ row.@LowerFirstLetter(@column.PropertyName)@(@column.FkColumnName) }}</span>
 				@:</template>
-						} else if(@column.EffectType == "ApiTreeSelect") {
+						} else if(@column.EffectType == "ApiTreeSelector") {
 				@:<template #row_@(@column.LowerPropertyName)="{ row }">
 					@:<span>{{ row.@LowerFirstLetter(@column.PropertyName)@(column.DisplayColumn) }}</span>
 				@:</template>
@@ -146,7 +146,7 @@
 				@:<template #row_@(@column.LowerPropertyName)="{ row }">
 					@:<span>{{codeToName(row.@(@column.LowerPropertyName), '@(@column.DictTypeCode)')}}</span>
 				@:</template>
-						} else if(@column.EffectType == "Select") {
+						} else if(@column.EffectType == "DictSelector") {
 				@:<template #row_@(@column.LowerPropertyName)="{ row }">
 					@:<el-tag  v-if="row.@(@column.LowerPropertyName)" :type="dc('@(@column.DictTypeCode)', row.@(@column.LowerPropertyName))?.tagType"> {{dc('@(@column.DictTypeCode)', row.@column.LowerPropertyName)?.value}}</el-tag>
 				@:</template>
@@ -195,7 +195,7 @@ import { Local } from '/@@/utils/storage';
 @if(@Model.TableField.Any(x=>x.EffectType == "ConstSelector")){
 @:import { codeToName, getConstType } from "/@@/utils/constHelper";
 }
-@if(@Model.TableField.Any(x=>x.EffectType == "Select") || @Model.TableField.Any(x=>x.EffectType == "EnumSelector")){
+@if(@Model.TableField.Any(x=>x.EffectType == "DictSelector") || @Model.TableField.Any(x=>x.EffectType == "EnumSelector")){
 @:import { getDictLabelByCode as dc, getDictLabelByVal as dv, getDictDataList as dl } from '/@@/utils/dict-utils';
 }
 @if(@Model.TableField.Any(x=>x.EffectType == "DatePicker")){
@@ -228,7 +228,7 @@ import ModifyRecord from '/@@/components/table/modifyRecord.vue';
 } else {
 @:import { page@(@Model.ClassName), delete@(@Model.ClassName) } from '/@@/api/@(@Model.PagePath)/@(@Model.LowerClassName)';
 foreach (var column in Model.QueryWhetherList){
-	if(@column.EffectType == "fk"){
+	if(@column.EffectType == "ForeignKey"){
 @:import { get@(@column.FkEntityName)@(@column.PropertyName)Dropdown } from '/@@/api/@(@Model.PagePath)/@(@Model.LowerClassName)';
 	}
 }
@@ -288,19 +288,19 @@ const checkTableColumnVisible = (tableColumnName: any) => {
 			@foreach (var column in Model.TableField) {
 				var whethersortable =column.WhetherSortable == "Y" ? "sortable: true" : "sortable: false";
 				if(@column.WhetherTable == "Y") {
-					if(@column.EffectType == "Upload" || @column.EffectType == "fk" || @column.EffectType == "ApiTreeSelect" || @column.EffectType == "Switch" || @column.EffectType == "ConstSelector") {
+					if(@column.EffectType == "Upload" || @column.EffectType == "ForeignKey" || @column.EffectType == "ApiTreeSelector" || @column.EffectType == "Switch" || @column.EffectType == "ConstSelector") {
 						if(@column.EffectType == "Upload") {
 			@:{ visible: checkTableColumnVisible('@(@Model.LowerClassName):@(@column.LowerPropertyName)'), field: '@column.LowerPropertyName', title: '@column.ColumnComment', minWidth: 100, showOverflow: 'tooltip', slots: { default: 'row_@column.LowerPropertyName' }, @whethersortable },
-						} else if(@column.EffectType == "fk") {
+						} else if(@column.EffectType == "ForeignKey") {
 			@:{ visible: checkTableColumnVisible('@(@Model.LowerClassName):@(@column.LowerPropertyName)'), field: '@column.LowerPropertyName', title: '@column.ColumnComment', minWidth: 100, showOverflow: 'tooltip', slots: { default: 'row_@column.LowerPropertyName' }, @whethersortable },
-						} else if(@column.EffectType == "ApiTreeSelect") {
+						} else if(@column.EffectType == "ApiTreeSelector") {
 			@:{ visible: checkTableColumnVisible('@(@Model.LowerClassName):@(@column.LowerPropertyName)'), field: '@column.LowerPropertyName', title: '@column.ColumnComment', minWidth: 100, showOverflow: 'tooltip', slots: { default: 'row_@column.LowerPropertyName' }, @whethersortable },
 						} else if(@column.EffectType == "Switch") {
 			@:{ visible: checkTableColumnVisible('@(@Model.LowerClassName):@(@column.LowerPropertyName)'), field: '@column.LowerPropertyName', title: '@column.ColumnComment', minWidth: 100, showOverflow: 'tooltip', slots: { default: 'row_@column.LowerPropertyName' }, @whethersortable },
 						} else if(@column.EffectType == "ConstSelector") {
 			@:{ visible: checkTableColumnVisible('@(@Model.LowerClassName):@(@column.LowerPropertyName)'), field: '@column.LowerPropertyName', title: '@column.ColumnComment', minWidth: 100, showOverflow: 'tooltip', slots: { default: 'row_@column.LowerPropertyName' }, @whethersortable },
 						}
-					} else if(@column.EffectType == "Select") {
+					} else if(@column.EffectType == "DictSelector") {
 			@:{ visible: checkTableColumnVisible('@(@Model.LowerClassName):@(@column.LowerPropertyName)'), field: '@column.LowerPropertyName', title: '@column.ColumnComment', minWidth: 100, showOverflow: 'tooltip', slots: { default: 'row_@column.LowerPropertyName' }, @whethersortable },
 					} else if(@column.EffectType == "EnumSelector") {
 			@:{ visible: checkTableColumnVisible('@(@Model.LowerClassName):@(@column.LowerPropertyName)'), field: '@column.LowerPropertyName', title: '@column.ColumnComment', minWidth: 100, showOverflow: 'tooltip', slots: { default: 'row_@column.LowerPropertyName' }, @whethersortable },
@@ -452,7 +452,7 @@ const handleDelete = (row: any) => {
 };
 
 @foreach (var column in Model.QueryWhetherList) {
-	@if(@column.EffectType == "fk") {
+	@if(@column.EffectType == "ForeignKey") {
 @:const @LowerFirstLetter(@column.FkEntityName)@(@column.PropertyName)DropdownList = ref<any>([]); 
 @:const get@(@column.FkEntityName)@(@column.PropertyName)DropdownList = async () => {
 	@if (@Model.IsApiService) {

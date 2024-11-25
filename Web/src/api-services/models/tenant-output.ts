@@ -88,6 +88,14 @@ export interface TenantOutput {
     isDelete?: boolean;
 
     /**
+     * 应用Id
+     *
+     * @type {number}
+     * @memberof TenantOutput
+     */
+    appId?: number | null;
+
+    /**
      * 用户Id
      *
      * @type {number}
@@ -104,7 +112,7 @@ export interface TenantOutput {
     orgId?: number;
 
     /**
-     * 主机
+     * 域名
      *
      * @type {string}
      * @memberof TenantOutput

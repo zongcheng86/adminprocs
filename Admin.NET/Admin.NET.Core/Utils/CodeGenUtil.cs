@@ -62,56 +62,35 @@ public static class CodeGenUtil
         return dataType + (dbColumnInfo.IsNullable ? "?" : "");
     }
 
+    // OracleSQL数据类型对应的字段类型
     public static string ConvertDataType_OracleSQL(string dataType, int? length, int? scale)
     {
         switch (dataType.ToLower())
         {
-            case "interval year to month":
-                return "int";
+            case "interval year to month": return "int";
 
-            case "interval day to second":
-                return "TimeSpan";
+            case "interval day to second": return "TimeSpan";
 
-            case "smallint":
-                return "Int16";
+            case "smallint": return "Int16";
 
             case "int":
-            case "integer":
-                return "int";
+            case "integer": return "int";
 
-            case "long":
-                return "long";
+            case "long": return "long";
 
-            case "float":
-                return "float";
+            case "float": return "float";
 
-            case "decimal":
-                return "decimal";
+            case "decimal": return "decimal";
 
             case "number":
-                if (length != null)
+                if (length == null) return "decimal";
+                return scale switch
                 {
-                    if (scale != null && scale > 0)
-                    {
-                        return "decimal";
-                    }
-                    else if ((scale != null && scale == 0) || scale == null)
-                    {
-                        if (length > 1 && length < 12)
-                        {
-                            return "int";
-                        }
-                        else if (length > 11)
-                        {
-                            return "long";
-                        }
-                    }
-                    if (length == 1)
-                    {
-                        return "bool";
-                    }
-                }
-                return "decimal";
+                    > 0 => "decimal",
+                    0 or null when length is > 1 and < 12 => "int",
+                    0 or null when length > 11 => "long",
+                    _ => length == 1 ? "bool" : "decimal"
+                };
 
             case "char":
             case "clob":
@@ -145,7 +124,7 @@ public static class CodeGenUtil
         }
     }
 
-    //PostgreSQL数据类型对应的字段类型
+    // PostgreSQL数据类型对应的字段类型
     public static string ConvertDataType_PostgreSQL(string dataType)
     {
         switch (dataType)
@@ -229,6 +208,7 @@ public static class CodeGenUtil
         }
     }
 
+    // 
     public static string ConvertDataType_Default(string dataType)
     {
         return dataType.ToLower() switch
@@ -262,10 +242,10 @@ public static class CodeGenUtil
         {
             "string" => "Input",
             "int" => "InputNumber",
-            "long" => "Input",
-            "float" => "Input",
-            "double" => "Input",
-            "decimal" => "Input",
+            "long" => "InputNumber",
+            "float" => "InputNumber",
+            "double" => "InputNumber",
+            "decimal" => "InputNumber",
             "bool" => "Switch",
             "Guid" => "Input",
             "DateTime" => "DatePicker",

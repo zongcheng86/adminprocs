@@ -13,6 +13,7 @@
  */
 
 import { SysCodeGenTemplateRelation } from './sys-code-gen-template-relation';
+import { TableUniqueConfigItem } from './table-unique-config-item';
  /**
  * 代码生成表
  *
@@ -166,6 +167,14 @@ export interface SysCodeGen {
     busName?: string | null;
 
     /**
+     * 表唯一字段配置
+     *
+     * @type {string}
+     * @memberof SysCodeGen
+     */
+    tableUniqueConfig?: string | null;
+
+    /**
      * 是否生成菜单
      *
      * @type {boolean}
@@ -228,4 +237,12 @@ export interface SysCodeGen {
      * @memberof SysCodeGen
      */
     codeGenTemplateRelations?: Array<SysCodeGenTemplateRelation> | null;
+
+    /**
+     * 表唯一字段列表
+     *
+     * @type {Array<TableUniqueConfigItem>}
+     * @memberof SysCodeGen
+     */
+    tableUniqueList?: Array<TableUniqueConfigItem> | null;
 }

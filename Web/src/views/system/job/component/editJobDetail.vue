@@ -191,7 +191,7 @@ const openDialog = (row: any) => {
 	// 延迟拿值防止取不到
 	setTimeout(() => {
 		if (monacoEditor == null || monacoEditor == undefined) initMonacoEditor();
-		monacoEditor.setValue(row.id == undefined ? JobScriptCode : state.ruleForm.scriptCode ?? '');
+		monacoEditor.setValue(row.id == undefined ? JobScriptCode : (state.ruleForm.scriptCode ?? ''));
 	}, 1);
 };
 

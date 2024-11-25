@@ -76,22 +76,19 @@ public class SysRegionService : IDynamicApiController, ITransient
     [DisplayName("增加行政区划")]
     public async Task<long> AddRegion(AddRegionInput input)
     {
-        input.Code = input.Code.Trim();
-        if (input.Code.Length != 12 && input.Code.Length != 9 && input.Code.Length != 6)
-            throw Oops.Oh(ErrorCodeEnum.R2003);
+        input.Code = input.Code?.Trim() ?? "";
+        if (input.Code.Length != 12 && input.Code.Length != 9 && input.Code.Length != 6) throw Oops.Oh(ErrorCodeEnum.R2003);
 
         if (input.Pid != 0)
         {
             var pRegion = await _sysRegionRep.GetByIdAsync(input.Pid);
             pRegion ??= await _sysRegionRep.GetFirstAsync(u => u.Code == input.Pid.ToString());
-            if (pRegion == null)
-                throw Oops.Oh(ErrorCodeEnum.D2000);
+            if (pRegion == null) throw Oops.Oh(ErrorCodeEnum.D2000);
             input.Pid = pRegion.Id;
         }
 
         var isExist = await _sysRegionRep.IsAnyAsync(u => u.Name == input.Name && u.Code == input.Code);
-        if (isExist)
-            throw Oops.Oh(ErrorCodeEnum.R2002);
+        if (isExist) throw Oops.Oh(ErrorCodeEnum.R2002);
 
         var sysRegion = input.Adapt<SysRegion>();
         var newRegion = await _sysRegionRep.AsInsertable(sysRegion).ExecuteReturnEntityAsync();
@@ -107,34 +104,28 @@ public class SysRegionService : IDynamicApiController, ITransient
     [DisplayName("更新行政区划")]
     public async Task UpdateRegion(UpdateRegionInput input)
     {
-        input.Code = input.Code.Trim();
-        if (input.Code.Length != 12 && input.Code.Length != 9 && input.Code.Length != 6)
-            throw Oops.Oh(ErrorCodeEnum.R2003);
+        input.Code = input.Code?.Trim() ?? "";
+        if (input.Code.Length != 12 && input.Code.Length != 9 && input.Code.Length != 6) throw Oops.Oh(ErrorCodeEnum.R2003);
 
         var sysRegion = await _sysRegionRep.GetByIdAsync(input.Id);
-        if (sysRegion == null)
-            throw Oops.Oh(ErrorCodeEnum.D1002);
+        if (sysRegion == null) throw Oops.Oh(ErrorCodeEnum.D1002);
 
         if (sysRegion.Pid != input.Pid && input.Pid != 0)
         {
             var pRegion = await _sysRegionRep.GetByIdAsync(input.Pid);
             pRegion ??= await _sysRegionRep.GetFirstAsync(u => u.Code == input.Pid.ToString());
-            if (pRegion == null)
-                throw Oops.Oh(ErrorCodeEnum.D2000);
+            if (pRegion == null) throw Oops.Oh(ErrorCodeEnum.D2000);
 
             input.Pid = pRegion.Id;
             var regionTreeList = await _sysRegionRep.AsQueryable().ToChildListAsync(u => u.Pid, input.Id, true);
             var childIdList = regionTreeList.Select(u => u.Id).ToList();
-            if (childIdList.Contains(input.Pid))
-                throw Oops.Oh(ErrorCodeEnum.R2004);
+            if (childIdList.Contains(input.Pid)) throw Oops.Oh(ErrorCodeEnum.R2004);
         }
 
-        if (input.Id == input.Pid)
-            throw Oops.Oh(ErrorCodeEnum.R2001);
+        if (input.Id == input.Pid) throw Oops.Oh(ErrorCodeEnum.R2001);
 
         var isExist = await _sysRegionRep.IsAnyAsync(u => (u.Name == input.Name && u.Code == input.Code) && u.Id != sysRegion.Id);
-        if (isExist)
-            throw Oops.Oh(ErrorCodeEnum.R2002);
+        if (isExist) throw Oops.Oh(ErrorCodeEnum.R2002);
 
         //// 父Id不能为自己的子节点
         //var regionTreeList = await _sysRegionRep.AsQueryable().ToChildListAsync(u => u.Pid, input.Id, true);
@@ -171,8 +162,7 @@ public class SysRegionService : IDynamicApiController, ITransient
             throw Oops.Oh("请正确输入高德地图开发者 Key 值");
 
         var syncLevel = await _sysConfigService.GetConfigValueByCode<int>(ConfigConst.SysRegionSyncLevel);
-        if (syncLevel < 1 || syncLevel > 5)
-            syncLevel = 3; // 默认区县级
+        if (syncLevel is < 1 or > 5) syncLevel = 3; // 默认区县级
 
         var res = await $"https://restapi.amap.com/v3/config/district?subdistrict={syncLevel}&key={key}".GetAsync();
         if (!res.IsSuccessStatusCode) return;
@@ -187,7 +177,7 @@ public class SysRegionService : IDynamicApiController, ITransient
         }
 
         await _sysRegionRep.AsDeleteable().ExecuteCommandAsync();
-        _sysRegionRep.Context.Fastest<SysRegion>().BulkCopy(regionList);
+        await _sysRegionRep.Context.Fastest<SysRegion>().BulkCopyAsync(regionList);
     }
 
     private void GetChildren(List<SysRegion> regionList, List<GDRegionResponse> responses, int level, long pid)

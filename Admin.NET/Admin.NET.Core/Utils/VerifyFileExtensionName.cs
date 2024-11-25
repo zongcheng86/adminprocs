@@ -11,81 +11,81 @@ namespace Admin.NET.Core;
 /// </summary>
 public static class VerifyFileExtensionName
 {
-    private static readonly IDictionary<string, string> dics_ext = new Dictionary<string, string>();
-    private static readonly IDictionary<string, HashSet<int>> ext_dics = new Dictionary<string, HashSet<int>>();
+    private static readonly IDictionary<string, string> DicsExt = new Dictionary<string, string>();
+    private static readonly IDictionary<string, HashSet<int>> ExtDics = new Dictionary<string, HashSet<int>>();
 
     static VerifyFileExtensionName()
     {
-        dics_ext.Add("FFD8FFE0", ".jpg");
-        dics_ext.Add("FFD8FFE1", ".jpg");
-        dics_ext.Add("89504E47", ".png");
-        dics_ext.Add("47494638", ".gif");
-        dics_ext.Add("49492A00", ".tif");
-        dics_ext.Add("424D", ".bmp");
+        DicsExt.Add("FFD8FFE0", ".jpg");
+        DicsExt.Add("FFD8FFE1", ".jpg");
+        DicsExt.Add("89504E47", ".png");
+        DicsExt.Add("47494638", ".gif");
+        DicsExt.Add("49492A00", ".tif");
+        DicsExt.Add("424D", ".bmp");
 
         // PS和CAD
-        dics_ext.Add("38425053", ".psd");
-        dics_ext.Add("41433130", ".dwg"); // CAD
-        dics_ext.Add("252150532D41646F6265", ".ps");
+        DicsExt.Add("38425053", ".psd");
+        DicsExt.Add("41433130", ".dwg"); // CAD
+        DicsExt.Add("252150532D41646F6265", ".ps");
 
         // 办公文档类
-        dics_ext.Add("D0CF11E0", ".ppt,.doc,.xls"); // ppt、doc、xls
-        dics_ext.Add("504B0304", ".pptx,.docx,.xlsx"); // pptx、docx、xlsx
+        DicsExt.Add("D0CF11E0", ".ppt,.doc,.xls"); // ppt、doc、xls
+        DicsExt.Add("504B0304", ".pptx,.docx,.xlsx"); // pptx、docx、xlsx
 
         /* 注意由于文本文档录入内容过多，则读取文件头时较为多变-START */
-        dics_ext.Add("0D0A0D0A", ".txt"); // txt
-        dics_ext.Add("0D0A2D2D", ".txt"); // txt
-        dics_ext.Add("0D0AB4B4", ".txt"); // txt
-        dics_ext.Add("B4B4BDA8", ".txt"); // 文件头部为汉字
-        dics_ext.Add("73646673", ".txt"); // txt,文件头部为英文字母
-        dics_ext.Add("32323232", ".txt"); // txt,文件头部内容为数字
-        dics_ext.Add("0D0A09B4", ".txt"); // txt,文件头部内容为数字
-        dics_ext.Add("3132330D", ".txt"); // txt,文件头部内容为数字
+        DicsExt.Add("0D0A0D0A", ".txt"); // txt
+        DicsExt.Add("0D0A2D2D", ".txt"); // txt
+        DicsExt.Add("0D0AB4B4", ".txt"); // txt
+        DicsExt.Add("B4B4BDA8", ".txt"); // 文件头部为汉字
+        DicsExt.Add("73646673", ".txt"); // txt,文件头部为英文字母
+        DicsExt.Add("32323232", ".txt"); // txt,文件头部内容为数字
+        DicsExt.Add("0D0A09B4", ".txt"); // txt,文件头部内容为数字
+        DicsExt.Add("3132330D", ".txt"); // txt,文件头部内容为数字
         /* 注意由于文本文档录入内容过多，则读取文件头时较为多变-END */
 
-        dics_ext.Add("7B5C727466", ".rtf"); // 日记本
+        DicsExt.Add("7B5C727466", ".rtf"); // 日记本
 
-        dics_ext.Add("255044462D312E", ".pdf");
+        DicsExt.Add("255044462D312E", ".pdf");
 
         // 视频或音频类
-        dics_ext.Add("3026B275", ".wma");
-        dics_ext.Add("57415645", ".wav");
-        dics_ext.Add("41564920", ".avi");
-        dics_ext.Add("4D546864", ".mid");
-        dics_ext.Add("2E524D46", ".rm");
-        dics_ext.Add("000001BA", ".mpg");
-        dics_ext.Add("000001B3", ".mpg");
-        dics_ext.Add("6D6F6F76", ".mov");
-        dics_ext.Add("3026B2758E66CF11", ".asf");
+        DicsExt.Add("3026B275", ".wma");
+        DicsExt.Add("57415645", ".wav");
+        DicsExt.Add("41564920", ".avi");
+        DicsExt.Add("4D546864", ".mid");
+        DicsExt.Add("2E524D46", ".rm");
+        DicsExt.Add("000001BA", ".mpg");
+        DicsExt.Add("000001B3", ".mpg");
+        DicsExt.Add("6D6F6F76", ".mov");
+        DicsExt.Add("3026B2758E66CF11", ".asf");
 
         // 压缩包
-        dics_ext.Add("52617221", ".rar");
-        dics_ext.Add("504B03040A000000", ".zip");
-        dics_ext.Add("504B030414000000", ".zip");
-        dics_ext.Add("1F8B08", ".gz");
+        DicsExt.Add("52617221", ".rar");
+        DicsExt.Add("504B03040A000000", ".zip");
+        DicsExt.Add("504B030414000000", ".zip");
+        DicsExt.Add("1F8B08", ".gz");
 
         // 程序文件
-        dics_ext.Add("3C3F786D6C", ".xml");
-        dics_ext.Add("68746D6C3E", ".html");
-        dics_ext.Add("04034b50", ".apk");
+        DicsExt.Add("3C3F786D6C", ".xml");
+        DicsExt.Add("68746D6C3E", ".html");
+        DicsExt.Add("04034b50", ".apk");
         //dics_ext.Add("7061636B", ".java");
         //dics_ext.Add("3C254020", ".jsp");
         //dics_ext.Add("4D5A9000", ".exe");
 
-        dics_ext.Add("44656C69766572792D646174653A", ".eml"); // 邮件
-        dics_ext.Add("5374616E64617264204A", ".mdb"); // Access数据库文件
+        DicsExt.Add("44656C69766572792D646174653A", ".eml"); // 邮件
+        DicsExt.Add("5374616E64617264204A", ".mdb"); // Access数据库文件
 
-        dics_ext.Add("46726F6D", ".mht");
-        dics_ext.Add("4D494D45", ".mhtml");
+        DicsExt.Add("46726F6D", ".mht");
+        DicsExt.Add("4D494D45", ".mhtml");
 
-        foreach (var dics in dics_ext)
+        foreach (var dics in DicsExt)
         {
             foreach (var ext in dics.Value.Split(","))
             {
-                if (!ext_dics.ContainsKey(ext))
-                    ext_dics.Add(ext, new HashSet<int> { dics.Key.Length / 2 });
+                if (!ExtDics.ContainsKey(ext))
+                    ExtDics.Add(ext, new HashSet<int> { dics.Key.Length / 2 });
                 else
-                    ext_dics[ext].Add(dics.Key.Length / 2);
+                    ExtDics[ext].Add(dics.Key.Length / 2);
             }
         }
     }
@@ -102,18 +102,17 @@ public static class VerifyFileExtensionName
             return false;
 
         suffix = suffix.ToLower();
-        if (!ext_dics.ContainsKey(suffix))
-            return false;
+        if (!ExtDics.TryGetValue(suffix, out HashSet<int> dic)) return false;
 
         try
         {
-            foreach (var Len in ext_dics[suffix])
+            foreach (var len in dic)
             {
-                byte[] b = new byte[Len];
+                byte[] b = new byte[len];
                 _ = stream.Read(b, 0, b.Length);
                 // string fileType = System.Text.Encoding.UTF8.GetString(b);
                 string fileKey = GetFileHeader(b);
-                if (dics_ext.ContainsKey(fileKey))
+                if (DicsExt.ContainsKey(fileKey))
                     return true;
             }
         }
@@ -152,14 +151,12 @@ public static class VerifyFileExtensionName
         if (src == null || src.Length <= 0)
             return null;
 
-        string hv;
         for (int i = 0; i < src.Length; i++)
         {
             // 以十六进制（基数 16）无符号整数形式返回一个整数参数的字符串表示形式，并转换为大写
-            hv = Convert.ToString(src[i] & 0xFF, 16).ToUpper();
-            if (hv.Length < 2)
-                builder.Append(0);
-            builder.Append(hv);
+            string hVal = Convert.ToString(src[i] & 0xFF, 16).ToUpper();
+            if (hVal.Length < 2) builder.Append(0);
+            builder.Append(hVal);
         }
         return builder.ToString();
     }

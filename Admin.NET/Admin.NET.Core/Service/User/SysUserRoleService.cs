@@ -11,13 +11,10 @@ namespace Admin.NET.Core.Service;
 /// </summary>
 public class SysUserRoleService : ITransient
 {
-    private readonly SysCacheService _sysCacheService;
     private readonly SqlSugarRepository<SysUserRole> _sysUserRoleRep;
 
-    public SysUserRoleService(SysCacheService sysCacheService,
-        SqlSugarRepository<SysUserRole> sysUserRoleRep)
+    public SysUserRoleService(SqlSugarRepository<SysUserRole> sysUserRoleRep)
     {
-        _sysCacheService = sysCacheService;
         _sysUserRoleRep = sysUserRoleRep;
     }
 

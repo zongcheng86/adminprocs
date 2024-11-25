@@ -126,7 +126,7 @@ const state = reactive({
 		phone: undefined,
 	},
 	localPageParam: {
-		pageSize: 20 as number,
+		pageSize: 50 as number,
 		defaultSort: { field: 'orderNo', order: 'asc', descStr: 'desc' },
 	},
 	title: '',
@@ -145,7 +145,7 @@ const options = useVxeTable<TenantOutput>(
 			{ field: 'name', title: '租户名称', minWidth: 160, showOverflow: 'tooltip' },
 			{ field: 'adminAccount', title: '租管账号', minWidth: 120, showOverflow: 'tooltip' },
 			{ field: 'phone', title: '电话', minWidth: 120, showOverflow: 'tooltip' },
-			// { field: 'host', title: '主机', showOverflow: 'tooltip' },
+			{ field: 'host', title: '域名', showOverflow: 'tooltip' },
 			{ field: 'email', title: '邮箱', minWidth: 150, showOverflow: 'tooltip' },
 			{ field: 'expirationTime', title: '过期时间', minWidth: 150, showOverflow: 'tooltip' },
 			{ field: 'tenantType', title: '租户类型', minWidth: 100, showOverflow: 'tooltip', slots: { default: 'row_tenantType' } },

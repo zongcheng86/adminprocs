@@ -3,7 +3,7 @@
 		<el-card shadow="hover" :body-style="{ paddingBottom: '0' }">
 			<el-form :model="state.queryParams" ref="queryForm" :inline="true">
 				<el-form-item label="订单号">
-					<el-input v-model="state.queryParams.searchKey" clearable="" placeholder="请输入订单号" />
+					<el-input v-model="state.queryParams.keyword" clearable="" placeholder="请输入订单号" />
 				</el-form-item>
 				<el-form-item label="创建时间">
 					<el-date-picker placeholder="请选择创建时间" value-format="YYYY/MM/DD" type="daterange" v-model="state.queryParams.createTimeRange" />
@@ -21,7 +21,7 @@
 		</el-card>
 
 		<el-card class="full-table" shadow="hover" style="margin-top: 5px">
-			<el-table :data="state.tableData" style="width: 100%" v-loading="state.loading" border="">
+			<el-table :data="state.tableData" style="width: 100%" v-loading="state.loading" border>
 				<el-table-column type="index" label="序号" width="55" align="center" />
 				<el-table-column prop="outTradeNumber" label="商户订单号" width="180"></el-table-column>
 				<el-table-column prop="transactionId" label="支付订单号" width="220"></el-table-column>
@@ -111,7 +111,7 @@
 					<span> 退款信息 </span>
 				</div>
 			</template>
-			<el-table :data="subTableData" style="width: 100%" tooltip-effect="light" row-key="id" border="">
+			<el-table :data="subTableData" style="width: 100%" tooltip-effect="light" row-key="id" border>
 				<el-table-column type="index" label="序号" width="55" align="center" />
 				<el-table-column prop="outRefundNumber" label="商户退款号" width="180"></el-table-column>
 				<el-table-column prop="transactionId" label="支付订单号" width="220"></el-table-column>
@@ -153,12 +153,12 @@ const state = reactive({
 	loading: false,
 	tableData: [] as Array<SysWechatPay>,
 	queryParams: {
-		searchKey: undefined,
+		keyword: undefined,
 		createTimeRange: undefined,
 	},
 	tableParams: {
 		page: 1,
-		pageSize: 10,
+		pageSize: 50,
 		total: 0 as any,
 	},
 });
@@ -181,7 +181,7 @@ const handleQuery = async () => {
 
 // 重置操作
 const resetQuery = async () => {
-	state.queryParams.searchKey = undefined;
+	state.queryParams.keyword = undefined;
 	state.queryParams.createTimeRange = undefined;
 	await handleQuery();
 };

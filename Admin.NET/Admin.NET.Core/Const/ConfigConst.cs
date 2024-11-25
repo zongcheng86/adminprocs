@@ -72,6 +72,11 @@ public class ConfigConst
     public const string SysDomainLogin = "sys_domain_login";
 
     /// <summary>
+    /// 租户域名隔离登录验证
+    /// </summary>
+    public const string SysTenantHostLogin = "sys_tenant_host_login";
+
+    /// <summary>
     /// 数据校验日志
     /// </summary>
     public const string SysValidationLog = "sys_validation_log";

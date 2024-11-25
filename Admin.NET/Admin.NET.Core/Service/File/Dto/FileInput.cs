@@ -85,8 +85,13 @@ public class UploadFileInput
 /// <summary>
 /// 上传文件Base64
 /// </summary>
-public class UploadFileFromBase64Input : SysFile
+public class UploadFileFromBase64Input
 {
+    /// <summary>
+    /// 文件名
+    /// </summary>
+    public string FileName { get; set; }
+
     /// <summary>
     /// 文件内容
     /// </summary>

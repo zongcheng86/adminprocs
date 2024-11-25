@@ -89,15 +89,9 @@ public class XlsxFileResultBase : ActionResult
         var response = context.HttpContext.Response;
         response.ContentType = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";
 
-        if (downloadFileName == null)
-        {
-            downloadFileName = Guid.NewGuid().ToString("N") + ".xlsx";
-        }
+        downloadFileName ??= Guid.NewGuid().ToString("N") + ".xlsx";
 
-        if (string.IsNullOrEmpty(Path.GetExtension(downloadFileName)))
-        {
-            downloadFileName += ".xlsx";
-        }
+        if (string.IsNullOrEmpty(Path.GetExtension(downloadFileName))) downloadFileName += ".xlsx";
 
         context.HttpContext.Response.Headers.Append("Content-Disposition", new[] { "attachment; filename=" + HttpUtility.UrlEncode(downloadFileName) });
         await stream.CopyToAsync(context.HttpContext.Response.Body);
