@@ -2,7 +2,7 @@
 	<div class="sys-file-container">
 		<splitpanes class="default-theme">
 			<pane size="15" style="display: flex">
-				<FolderTree ref="folderTreeRef" @node-click="handleNodeChange" />
+				<FileTree ref="fileTreeRef" @node-click="handleNodeChange" />
 			</pane>
 
 			<pane size="80" style="display: flex; flex-direction: column">
@@ -155,8 +155,8 @@ import VueOfficePdf from '@vue-office/pdf';
 import '@vue-office/docx/lib/index.css';
 import '@vue-office/excel/lib/index.css';
 
-import FolderTree from '/@/views/system/file/component/folderTree.vue';
-import EditFile from '/@/views/system/file/component/editFile.vue';
+import FileTree from './component/fileTree.vue';
+import EditFile from './component/editFile.vue';
 
 import { getAPI } from '/@/utils/axios-utils';
 import { SysFileApi } from '/@/api-services/api';
@@ -166,7 +166,7 @@ const xGrid = ref<VxeGridInstance>();
 // const baseUrl = window.__env__.VITE_API_URL;
 const uploadRef = ref<UploadInstance>();
 const editRef = ref<InstanceType<typeof EditFile>>();
-const folderTreeRef = ref<InstanceType<typeof FolderTree>>();
+const fileTreeRef = ref<InstanceType<typeof FileTree>>();
 
 const state = reactive({
 	queryParams: {
@@ -206,9 +206,9 @@ const options = useVxeTable<SysFile>(
 			// { type: 'checkbox', width: 40, fixed: 'left' },
 			{ type: 'seq', title: '序号', width: 60, fixed: 'left' },
 			{ field: 'fileName', title: '名称', minWidth: 200, showOverflow: 'tooltip' },
-			{ field: 'suffix', title: '后缀', minWidth: 80, showOverflow: 'tooltip', slots: { default: 'row_suffix' } },
-			{ field: 'sizeKb', title: '大小(KB)', minWidth: 100, showOverflow: 'tooltip' },
 			{ field: 'url', title: '预览', minWidth: 100, slots: { default: 'row_url' } },
+			{ field: 'sizeKb', title: '大小(KB)', minWidth: 100, showOverflow: 'tooltip' },
+			{ field: 'suffix', title: '后缀', minWidth: 80, showOverflow: 'tooltip', slots: { default: 'row_suffix' } },
 			{ field: 'bucketName', title: '存储位置', minWidth: 180, showOverflow: 'tooltip' },
 			{ field: 'id', title: '存储标识', minWidth: 120, showOverflow: 'tooltip' },
 			{ field: 'isPublic', title: '是否公开', minWidth: 140, showOverflow: 'tooltip', slots: { default: 'row_isPublic' } },

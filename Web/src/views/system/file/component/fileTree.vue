@@ -4,7 +4,7 @@
 			<div class="card-header">
 				<div class="tree-h-flex">
 					<div class="tree-h-left">
-						<el-input :prefix-icon="Search" v-model.lazy="filterText" clearable placeholder="机构名称" />
+						<el-input :prefix-icon="Search" v-model.lazy="filterText" clearable placeholder="文件名称" />
 					</div>
 					<div class="tree-h-right">
 						<el-dropdown @command="handleCommand">
