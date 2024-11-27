@@ -28,7 +28,7 @@ public class LoginInput
     /// <summary>
     /// 租户域名
     /// </summary>
-    [Required(ErrorMessage = "租户域名不能为空")]
+    //[Required(ErrorMessage = "租户域名不能为空")]
     public string Host { get; set; }
 
     /// <summary>
@@ -67,8 +67,8 @@ public class LoginPhoneInput
     /// <summary>
     /// 租户域名
     /// </summary>
-    [Required(ErrorMessage = "租户域名不能为空")]
-    public string? Host { get; set; }
+    //[Required(ErrorMessage = "租户域名不能为空")]
+    public string Host { get; set; }
 
     /// <summary>
     /// 登录模式

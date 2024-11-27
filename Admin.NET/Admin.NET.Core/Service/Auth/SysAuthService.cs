@@ -153,26 +153,24 @@ public class SysAuthService : IDynamicApiController, ITransient
     /// <param name="user"></param>
     private void VerifyPassword(string password, string keyPasswordErrorTimes, int passwordErrorTimes, SysUser user)
     {
-        if (CryptogramUtil.CryptoType == CryptogramEnum.MD5.ToString())
+        // 国密SM2解密（前端密码传输SM2加密后的）
+        try
         {
-            // 国密SM2解密（前端密码传输SM2加密后的）
-            try
-            {
-                password = CryptogramUtil.SM2Decrypt(password);
-            }
-            catch
-            {
-                throw Oops.Oh(ErrorCodeEnum.D0010);
-            }
-            if (user.Password.Equals(MD5Encryption.Encrypt(password))) return;
-
-            _sysCacheService.Set(keyPasswordErrorTimes, ++passwordErrorTimes, TimeSpan.FromMinutes(30));
-            throw Oops.Oh(ErrorCodeEnum.D1000);
+            password = CryptogramUtil.SM2Decrypt(password);
+        }
+        catch
+        {
+            throw Oops.Oh(ErrorCodeEnum.D0010);
         }
 
-        // 国密SM2解密（前端密码传输SM2加密后的）
-        password = CryptogramUtil.SM2Decrypt(password);
-        if (CryptogramUtil.Decrypt(user.Password).Equals(password)) return;
+        if (CryptogramUtil.CryptoType == CryptogramEnum.MD5.ToString())
+        {
+            if (user.Password.Equals(MD5Encryption.Encrypt(password))) return;
+        }
+        else
+        {
+            if (CryptogramUtil.Decrypt(user.Password).Equals(password)) return;
+        }
 
         _sysCacheService.Set(keyPasswordErrorTimes, ++passwordErrorTimes, TimeSpan.FromMinutes(30));
         throw Oops.Oh(ErrorCodeEnum.D1000);

@@ -60,8 +60,8 @@ public class EnumToDictJob : IJob
 
             if (newSysDictDatas.Count > 0)
             {
-                //达梦 下用db.Insertable(newDictTypes).ExecuteCommandAsync(stoppingToken);插入400条以上会内容溢出错误，所以改用逐条插入
-                //达梦 下不支持storageable2.BulkUpdateAsync 功能，注意使用
+                // 达梦：用db.Insertable(newDictTypes).ExecuteCommandAsync(stoppingToken)；插入400条以上会内容溢出错误，所以改用逐条插入
+                // 达梦：不支持storageable2.BulkUpdateAsync 功能
                 foreach (var dd in newSysDictDatas)
                     await db.Insertable(dd).ExecuteCommandAsync(stoppingToken);
             }
@@ -71,8 +71,8 @@ public class EnumToDictJob : IJob
 
             if (newDictDatas.Count > 0)
             {
-                //达梦 下用db.Insertable(newDictTypes).ExecuteCommandAsync(stoppingToken);插入400条以上会内容溢出错误，所以改用逐条插入
-                //达梦 下不支持storageable2.BulkUpdateAsync 功能，注意使用
+                // 达梦：用db.Insertable(newDictTypes).ExecuteCommandAsync(stoppingToken)；插入400条以上会内容溢出错误，所以改用逐条插入
+                // 达梦：不支持storageable2.BulkUpdateAsync 功能
                 foreach (var dd in newDictDatas)
                     await db.Insertable(dd).ExecuteCommandAsync(stoppingToken);
             }

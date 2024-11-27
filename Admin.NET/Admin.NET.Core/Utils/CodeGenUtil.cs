@@ -68,6 +68,7 @@ public static class CodeGenUtil
     {
         return ConvertDataType_OracleSQL(dataType, length, scale); //达梦兼容Oracle，目前先这样实现
     }
+
     // OracleSQL数据类型对应的字段类型
     public static string ConvertDataType_OracleSQL(string dataType, int? length, int? scale)
     {
