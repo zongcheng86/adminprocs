@@ -88,6 +88,12 @@ public static class LoggingSetup
                 options.WithTraceId = true; // 显示线程Id
                 options.WithStackFrame = true; // 显示程序集
                 options.IgnoreReferenceLoop = false; // 忽略循环检测
+                options.MessageFormat = (logMsg) =>
+                {
+                    var stringBuilder = new StringBuilder();
+                    stringBuilder.AppendLine(logMsg.Message);
+                    return stringBuilder.ToString();
+                };
                 options.WriteFilter = (logMsg) =>
                 {
                     return logMsg.LogName == CommonConst.SysLogCategoryName; // 只写LoggingMonitor日志
