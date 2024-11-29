@@ -45,7 +45,7 @@ export interface LoginPhoneInput {
      * @type {string}
      * @memberof LoginPhoneInput
      */
-    host: string;
+    host?: string | null;
 
     /**
      * @type {LoginModeEnum}

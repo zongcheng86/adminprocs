@@ -45,7 +45,7 @@ export interface LoginInput {
      * @type {string}
      * @memberof LoginInput
      */
-    host: string;
+    host?: string | null;
 
     /**
      * 验证码Id

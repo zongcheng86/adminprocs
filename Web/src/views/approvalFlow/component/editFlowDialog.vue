@@ -39,7 +39,7 @@ import { ElMessageBox } from 'element-plus';
 import LogicFlow from '@logicflow/core';
 import { BpmnElement, InsertNodeInPolyline, Menu, MiniMap, SelectionSelect, Snapshot } from '@logicflow/extension';
 import '@logicflow/core/dist/index.css';
-import '@logicflow/extension/lib/index.css';
+import '@logicflow/extension/lib/style/index.css';
 
 import RegisterEdge from './LogicFlow/Register/RegisterEdge';
 import RegisterNode from './LogicFlow/Register/RegisterNode';
