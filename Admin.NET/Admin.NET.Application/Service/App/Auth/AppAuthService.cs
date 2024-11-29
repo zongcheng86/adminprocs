@@ -175,6 +175,7 @@ public class AppAuthService : IDynamicApiController, ITransient
             { AppClaimConst.OrgId, user.OrgId },
             { AppClaimConst.OrgName, user.SysOrg?.Name },
             { AppClaimConst.OrgType, user.SysOrg?.Type },
+            { AppClaimConst.OrgLevel, user.SysOrg?.Level },
             { ClaimConst.LoginMode, loginMode },
         }, tokenExpire);
 

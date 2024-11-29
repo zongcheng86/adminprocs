@@ -14,19 +14,19 @@ public class UserManager : IScoped
     private readonly IHttpContextAccessor _httpContextAccessor;
 
     /// <summary>
-    /// 应用ID
+    /// 应用Id
     /// </summary>
     public long AppId => (_httpContextAccessor.HttpContext?.User.FindFirst(ClaimConst.AppId)?.Value).ToLong();
 
     /// <summary>
-    /// 用户ID
-    /// </summary>
-    public long UserId => (_httpContextAccessor.HttpContext?.User.FindFirst(ClaimConst.UserId)?.Value).ToLong();
-
-    /// <summary>
-    /// 租户ID
+    /// 租户Id
     /// </summary>
     public long TenantId => (_httpContextAccessor.HttpContext?.User.FindFirst(ClaimConst.TenantId)?.Value).ToLong();
+
+    /// <summary>
+    /// 用户Id
+    /// </summary>
+    public long UserId => (_httpContextAccessor.HttpContext?.User.FindFirst(ClaimConst.UserId)?.Value).ToLong();
 
     /// <summary>
     /// 用户账号
@@ -37,6 +37,11 @@ public class UserManager : IScoped
     /// 真实姓名
     /// </summary>
     public string RealName => _httpContextAccessor.HttpContext?.User.FindFirst(ClaimConst.RealName)?.Value;
+
+    /// <summary>
+    /// 昵称
+    /// </summary>
+    public string NickName => _httpContextAccessor.HttpContext?.User.FindFirst(ClaimConst.NickName)?.Value;
 
     /// <summary>
     /// 是否超级管理员
@@ -52,6 +57,31 @@ public class UserManager : IScoped
     /// 组织机构Id
     /// </summary>
     public long OrgId => (_httpContextAccessor.HttpContext?.User.FindFirst(ClaimConst.OrgId)?.Value).ToLong();
+
+    /// <summary>
+    /// 组织机构名称
+    /// </summary>
+    public string OrgName => (_httpContextAccessor.HttpContext?.User.FindFirst(ClaimConst.OrgName)?.Value);
+
+    /// <summary>
+    /// 组织机构Id
+    /// </summary>
+    public string OrgType => (_httpContextAccessor.HttpContext?.User.FindFirst(ClaimConst.OrgType)?.Value);
+
+    /// <summary>
+    /// 组织机构级别
+    /// </summary>
+    public int OrgLevel => (_httpContextAccessor.HttpContext?.User.FindFirst(ClaimConst.OrgLevel)?.Value).ToInt();
+
+    /// <summary>
+    /// 登录模式
+    /// </summary>
+    public int LoginMode => (_httpContextAccessor.HttpContext?.User.FindFirst(ClaimConst.LoginMode)?.Value).ToInt();
+
+    /// <summary>
+    /// Token版本号
+    /// </summary>
+    public int TokenVersion => (_httpContextAccessor.HttpContext?.User.FindFirst(ClaimConst.TokenVersion)?.Value).ToInt();
 
     /// <summary>
     /// 微信OpenId

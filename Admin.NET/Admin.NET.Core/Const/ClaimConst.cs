@@ -17,6 +17,11 @@ public class ClaimConst
     public const string AppId = "AppId";
 
     /// <summary>
+    /// 租户Id
+    /// </summary>
+    public const string TenantId = "TenantId";
+
+    /// <summary>
     /// 用户Id
     /// </summary>
     public const string UserId = "UserId";
@@ -42,11 +47,6 @@ public class ClaimConst
     public const string AccountType = "AccountType";
 
     /// <summary>
-    /// 租户Id
-    /// </summary>
-    public const string TenantId = "TenantId";
-
-    /// <summary>
     /// 组织机构Id
     /// </summary>
     public const string OrgId = "OrgId";
@@ -62,9 +62,9 @@ public class ClaimConst
     public const string OrgType = "OrgType";
 
     /// <summary>
-    /// 微信OpenId
+    /// 组织机构级别
     /// </summary>
-    public const string OpenId = "OpenId";
+    public const string OrgLevel = "OrgLevel";
 
     /// <summary>
     /// 登录模式PC、APP
@@ -75,4 +75,9 @@ public class ClaimConst
     /// Token版本号
     /// </summary>
     public const string TokenVersion = "TokenVersion";
+
+    /// <summary>
+    /// 微信OpenId
+    /// </summary>
+    public const string OpenId = "OpenId";
 }
