@@ -54,7 +54,8 @@ public class SysMenuService : IDynamicApiController, ITransient
         {
             var menuIdList = await GetMenuIdList();
             var menuTree = await _sysMenuRep.AsQueryable()
-                .Where(u => u.Type != MenuTypeEnum.Btn && u.Status == StatusEnum.Enable)
+                .Where(u => u.Status == StatusEnum.Enable &&
+                            (u.Type != MenuTypeEnum.Btn || menuIdList.Contains(u.Id))) 
                 .OrderBy(u => new { u.OrderNo, u.Id })
                 .Distinct().ToTreeAsync(u => u.Children, u => u.Pid, 0, menuIdList.Select(d => (object)d).ToArray());
             return menuTree.Adapt<List<MenuOutput>>();
