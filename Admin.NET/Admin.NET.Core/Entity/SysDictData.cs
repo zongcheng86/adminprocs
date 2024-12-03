@@ -31,8 +31,8 @@ public partial class SysDictData : EntityBase
     /// <summary>
     /// 值
     /// </summary>
-    [SugarColumn(ColumnDescription = "值", Length = 128)]
-    [Required, MaxLength(128)]
+    [SugarColumn(ColumnDescription = "值", Length = 256)]
+    [Required, MaxLength(256)]
     public virtual string Value { get; set; }
 
     /// <summary>
