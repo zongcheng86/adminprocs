@@ -175,7 +175,7 @@ public class CenterPoint
     public decimal Lng { get; set; }
 
     /// <summary>
-    /// 维度
+    /// 纬度
     /// </summary>
     public decimal Lat { get; set; }
 }

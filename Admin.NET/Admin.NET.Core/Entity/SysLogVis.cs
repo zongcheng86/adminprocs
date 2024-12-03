@@ -63,9 +63,9 @@ public partial class SysLogVis : EntityTenant
     public double? Longitude { get; set; }
 
     /// <summary>
-    /// 维度
+    /// 纬度
     /// </summary>
-    [SugarColumn(ColumnDescription = "维度")]
+    [SugarColumn(ColumnDescription = "纬度")]
     public double? Latitude { get; set; }
 
     /// <summary>

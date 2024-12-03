@@ -19,7 +19,7 @@ public class LogVisOutput
     public double? Longitude { get; set; }
 
     /// <summary>
-    /// 维度
+    /// 纬度
     /// </summary>
     public double? Latitude { get; set; }
 

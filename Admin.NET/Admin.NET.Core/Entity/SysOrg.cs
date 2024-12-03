@@ -70,9 +70,9 @@ public partial class SysOrg : EntityTenant
     public decimal Longitude { get; set; } = 0;
 
     /// <summary>
-    /// 维度
+    /// 纬度
     /// </summary>
-    [SugarColumn(ColumnDescription = "维度", DefaultValue = "0")]
+    [SugarColumn(ColumnDescription = "纬度", DefaultValue = "0")]
     public decimal Latitude { get; set; } = 0;
 
     /// <summary>
