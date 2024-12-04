@@ -135,7 +135,7 @@ export interface AddOrgInput {
     longitude?: number;
 
     /**
-     * 维度
+     * 纬度
      *
      * @type {number}
      * @memberof AddOrgInput

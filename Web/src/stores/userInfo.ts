@@ -15,10 +15,10 @@ const { t } = i18n.global;
  */
 export const useUserInfo = defineStore('userInfo', {
 	state: (): UserInfosState => ({
-		userInfos: {} as any,
-		constList: [] as any,
-		dictList: {} as any,
-		userTableList: [] as any, // 用户表格字段数据
+		userInfos: {} as any, // 用户信息
+		constList: [] as any, // 常量列表
+		dictList: {} as any, // 字典列表
+		userTableList: [] as any, // 用户表格字段列表
 	}),
 	getters: {},
 	actions: {
@@ -134,6 +134,39 @@ export const useUserInfo = defineStore('userInfo', {
 		// 根据字典类型获取字典数据
 		getDictDataByCode(dictTypeCode: string) {
 			return this.dictList[dictTypeCode] || [];
+		},
+
+		// 根据字典类型和代码取字典项
+		getDictItemByCode(typePCode: string, code: string) {
+			if (code != undefined && code !== '') {
+				const _code = code.toString();
+				const ds = this.getDictDataByCode(typePCode);
+				for (const element of ds) {
+					if (element.code === _code) {
+						return element;
+					}
+				}
+			}
+			return {};
+		},
+
+		// 根据字典类型和值取描述
+		getDictLabelByVal(typePCode: string, val: string) {
+			if (val != undefined && val !== '') {
+				const _val = val.toString();
+				const ds = this.getDictDataByCode(typePCode);
+				for (const element of ds) {
+					if (element.value === _val) {
+						return element;
+					}
+				}
+			}
+			return {};
+		},
+
+		// 常量编码和名称转换
+		codeToName(code: any, type: any) {
+			return this.constList.find((x: any) => x.code === type).data.result.find((x: any) => x.code === code)?.name;
 		},
 	},
 });

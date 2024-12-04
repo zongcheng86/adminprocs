@@ -150,7 +150,7 @@ export interface SysLogOp {
     longitude?: number | null;
 
     /**
-     * 维度
+     * 纬度
      *
      * @type {number}
      * @memberof SysLogOp

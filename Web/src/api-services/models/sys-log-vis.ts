@@ -150,7 +150,7 @@ export interface SysLogVis {
     longitude?: number | null;
 
     /**
-     * 维度
+     * 纬度
      *
      * @type {number}
      * @memberof SysLogVis

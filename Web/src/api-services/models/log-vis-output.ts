@@ -37,7 +37,7 @@ export interface LogVisOutput {
     longitude?: number | null;
 
     /**
-     * 维度
+     * 纬度
      *
      * @type {number}
      * @memberof LogVisOutput

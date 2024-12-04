@@ -186,18 +186,12 @@
 import { onMounted, reactive, ref } from 'vue';
 import { ElMessageBox, ElMessage } from "element-plus";
 import { auth } from '/@@/utils/authFunction';
-import { useUserInfo } from '/@/stores/userInfo';
+import { useUserInfo } from '/@@/stores/userInfo';
 
 import { VxeGridInstance, VxeGridListeners, VxeGridPropTypes } from 'vxe-table';
 import { useVxeTable } from '/@@/hooks/useVxeTableOptionsHook';
 import { Local } from '/@@/utils/storage';
 
-@if(@Model.TableField.Any(x=>x.EffectType == "ConstSelector")){
-@:import { codeToName, getConstType } from "/@@/utils/constHelper";
-}
-@if(@Model.TableField.Any(x=>x.EffectType == "DictSelector") || @Model.TableField.Any(x=>x.EffectType == "EnumSelector")){
-@:import { getDictLabelByCode as dc, getDictLabelByVal as dv, getDictDataList as dl } from '/@@/utils/dict-utils';
-}
 @if(@Model.TableField.Any(x=>x.EffectType == "DatePicker")){
 @:import { formatDate } from '/@@/utils/formatTime';
 }
@@ -241,6 +235,15 @@ const xGrid = ref<VxeGridInstance>();
 }
 const editDialogRef = ref<InstanceType<typeof EditDialog>>();
 const userStore = useUserInfo();
+
+@if(@Model.TableField.Any(x=>x.EffectType == "ConstSelector")){
+@:const codeToName = userStore.codeToName;
+}
+@if(@Model.TableField.Any(x=>x.EffectType == "DictSelector") || @Model.TableField.Any(x=>x.EffectType == "EnumSelector")){
+@:const dc = userStore.getDictItemByCode;
+@:const dv = userStore.getDictLabelByVal;
+@:const dl = userStore.getDictDataByCode;
+}
 
 // 变量
 const state = reactive({
