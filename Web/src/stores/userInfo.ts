@@ -42,7 +42,7 @@ export const useUserInfo = defineStore('userInfo', {
 				// 处理字典国际化
 				this.dictList[key].forEach((e: any) => setDictLangMessage(e));
 				if (key.endsWith('Enum')) {
-					this.dictList[key].forEach((e: any) => (e.code = Number(e.code)));
+					this.dictList[key].forEach((e: any) => (e.value = Number(e.value)));
 				}
 			}
 		},

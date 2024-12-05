@@ -333,7 +333,7 @@ const checkTableColumnVisible = (tableColumnName: any) => {
 		// 设置列显隐
 		customConfig: {
 			visibleMethod({ column }) {
-			  return useUserTableConfig().userTableList.includes(`@Model.LowerClassName:${column.field}`);
+			  return checkTableColumnVisible(`@Model.LowerClassName:${column.field}`);
 			},
 		},
 	}
