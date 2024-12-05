@@ -41,7 +41,7 @@ public class SysPosService : IDynamicApiController, ITransient
             .Select((u, a, b) => new PagePosOutput
             {
                 TenantName = b.Name,
-                UserList = SqlFunc.Subqueryable<SysUser>().Where(m => m.PosId == u.Id || 
+                UserList = SqlFunc.Subqueryable<SysUser>().Where(m => m.PosId == u.Id ||
                     SqlFunc.Subqueryable<SysUserExtOrg>().Where(m => m.Id == m.UserId && m.PosId == u.Id).Any()).ToList()
             }, true)
             .OrderBy(u => (new { u.OrderNo, u.Id }))
