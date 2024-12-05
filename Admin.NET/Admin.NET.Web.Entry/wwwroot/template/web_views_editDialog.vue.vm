@@ -177,13 +177,13 @@
 import { ref,onMounted, reactive } from "vue";
 import { ElMessage } from "element-plus";
 import type { FormRules } from "element-plus";
+import { useUserInfo } from '/@@/stores/userInfo';
+
 @if (@Model.IsApiService) {
 // 接口函数
 @:import { getAPI } from '/@@/utils/axios-utils';
-
 // 接口
 @:import { @(@Model.ClassName)Api } from '/@@/api-services/api';
-
 // 模型
 @:import { Update@(@Model.ClassName)Input } from '/@@/api-services/models';
 } else {
@@ -204,25 +204,26 @@ if(@Model.TableField.Any(x=>x.EffectType == "Upload")){
 @:import { @string.Join(",",Model.TableField.Where(x=>x.EffectType == "Upload").Select(x=>"upload"+x.PropertyName).ToList()) } from '/@@/api/@(@Model.PagePath)/@(@Model.LowerClassName)';
 }
 }
-@if(@Model.TableField.Any(x=>x.EffectType == "ConstSelector")){
-@:import { getConstType } from "/@@/utils/constHelper";
-} 
-@if(@Model.TableField.Any(x=>x.EffectType == "DictSelector") || @Model.TableField.Any(x=>x.EffectType == "EnumSelector")){
-@:import { getDictDataItem as di, getDictDataList as dl } from '/@@/utils/dict-utils';
-}
-@if(@Model.TableField.Any(x=>x.EffectType == "EnumSelector")){
-@:import { getDictLabelByVal as dv } from '/@@/utils/dict-utils';
-}
 @if(@Model.TableField.Any(x=>x.EffectType == "DatePicker")){
 @:import { formatDate } from '/@@/utils/formatTime';
 }
 @foreach (var column in Model.TableField){
 if(@column.EffectType == "ApiTreeSelector" && !definedObjects.ContainsKey("import__@(@column.FkEntityName)Tree")){
 @{definedObjects.Add("import__@(@column.FkEntityName)Tree", 1);}
-	}
+}
 }
 @if(@Model.TableField.Any(x=>x.EffectType == "EnumSelector")){
 @:import { SysEnumApi } from '/@@/api-services/api';
+}
+
+const userStore = useUserInfo();
+@if(@Model.TableField.Any(x=>x.EffectType == "ConstSelector")){
+@:const getConstType = userStore.getConstDataByTypeCode;
+}
+@if(@Model.TableField.Any(x=>x.EffectType == "DictSelector") || @Model.TableField.Any(x=>x.EffectType == "EnumSelector")){
+@:const dc = userStore.getDictItemByCode;
+@:const dv = userStore.getDictLabelByVal;
+@:const dl = userStore.getDictDataByCode;
 }
 
 //父级传递来的参数

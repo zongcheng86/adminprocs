@@ -1,5 +1,7 @@
 import { h } from 'vue';
 import { BasicColumn, FormSchema } from '/@@/components/Table';
+import { useUserInfo } from '/@@/stores/userInfo';
+
 @foreach (var column in Model.TableField){
 if(@column.EffectType == "Upload"){
 @:import { uploadFile } from '/@@/api/sys/admin';
@@ -9,12 +11,14 @@ if(@column.EffectType == "Upload"){
 @:import { getDataList } from '/@@/api/sys/admin';
 }else if(@column.EffectType == "ApiTreeSelector"){
 @:import { get@(@column.FkEntityName)Tree } from '/@@/api/main/@(@Model.ClassName)';
-}else if(@column.EffectType == "ConstSelector"){
-@:import { codeToName, getSelector } from '/@@/utils/helper/constSelectorHelper';
 }else if(@column.EffectType == "Switch"){
 @:import { Switch } from 'ant-design-vue';
+}else if(@column.EffectType == "ConstSelector"){
+@:const codeToName = useUserInfo().codeToName;
+@:const getConstType = useUserInfo().getConstDataByTypeCode;
 }
 }
+
 export const columns: BasicColumn[] = [
   @foreach (var column in Model.TableField){
   if(@column.WhetherTable == "Y"){
@@ -69,7 +73,7 @@ if(@column.EffectType == "ForeignKey"){
 }else if(@column.EffectType == "ConstSelector"){
     @:component: 'Select',
     @:componentProps: {
-      @:options: getSelector('@(@column.DictTypeCode)'),
+      @:options: getConstType('@(@column.DictTypeCode)'),
       @:fieldNames: {
         @:label: 'name',
         @:value: 'code',
@@ -120,7 +124,7 @@ if(@column.EffectType == "ForeignKey"){
 }else if(@column.EffectType == "ConstSelector"){
     @:component: 'Select',
     @:componentProps: {
-      @:options: getSelector('@(@column.DictTypeCode)'),
+      @:options: getConstType('@(@column.DictTypeCode)'),
       @:fieldNames: {
         @:label: 'name',
         @:value: 'code',
