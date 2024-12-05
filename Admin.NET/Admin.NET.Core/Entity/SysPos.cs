@@ -47,4 +47,10 @@ public partial class SysPos : EntityTenant
     /// </summary>
     [SugarColumn(ColumnDescription = "状态", DefaultValue = "1")]
     public StatusEnum Status { get; set; } = StatusEnum.Enable;
+
+    /// <summary>
+    /// 在职人数
+    /// </summary>
+    [SugarColumn(IsIgnore = true)]
+    public List<SysUser> UserList { get; set; }
 }

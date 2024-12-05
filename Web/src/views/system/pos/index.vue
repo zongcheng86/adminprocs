@@ -41,6 +41,23 @@
 					<el-tag v-if="row.status === 1" type="success">启用</el-tag>
 					<el-tag v-else type="danger">禁用</el-tag>
 				</template>
+				<template #row_userCount="{ row }">
+					{{ row.userList?.length }}
+				</template>
+				<template #row_userList="{ row }">
+					<el-popover placement="bottom" width="280" trigger="hover" v-if="row.userList?.length">
+						<template #reference>
+							<el-text type="primary" class="cursor-default">
+								<el-icon><ele-InfoFilled /></el-icon>人员明细
+							</el-text>
+						</template>
+						<el-table :data="row.userList" stripe border>
+							<el-table-column type="index" label="序号" width="55" align="center" />
+							<el-table-column prop="account" label="账号" />
+							<el-table-column prop="realName" label="姓名" />
+						</el-table>
+					</el-popover>
+				</template>
 				<template #row_record="{ row }">
 					<ModifyRecord :data="row" />
 				</template>
@@ -97,6 +114,8 @@ const options = useVxeTable<PagePosOutput>(
 			{ type: 'seq', title: '序号', width: 60, fixed: 'left' },
 			{ field: 'name', title: '职位名称', minWidth: 200, showOverflow: 'tooltip' },
 			{ field: 'code', title: '职位编码', minWidth: 200, showOverflow: 'tooltip' },
+			{ field: 'userCount', title: '在职人数', width: 100, showOverflow: 'tooltip', slots: { default: 'row_userCount' } },
+			{ field: 'userList', title: '人员明细', width: 100, showOverflow: 'tooltip', slots: { default: 'row_userList' } },
 			{ field: 'orderNo', title: '排序', width: 80, showOverflow: 'tooltip' },
 			{ field: 'status', title: '状态', width: 80, showOverflow: 'tooltip', slots: { default: 'row_status' } },
 			{ field: '', title: '修改记录', width: 100, showOverflow: 'tooltip', slots: { default: 'row_record' } },

@@ -40,9 +40,11 @@ public class SysPosService : IDynamicApiController, ITransient
             .WhereIF(!string.IsNullOrWhiteSpace(input.Code), u => u.Code.Contains(input.Code))
             .Select((u, a, b) => new PagePosOutput
             {
-                TenantName = b.Name
+                TenantName = b.Name,
+                UserList = SqlFunc.Subqueryable<SysUser>().Where(m => m.PosId == u.Id || 
+                    SqlFunc.Subqueryable<SysUserExtOrg>().Where(m => m.Id == m.UserId && m.PosId == u.Id).Any()).ToList()
             }, true)
-            .OrderBy(u => new { u.OrderNo, u.Id })
+            .OrderBy(u => (new { u.OrderNo, u.Id }))
             .ToPagedListAsync(input.Page, input.PageSize);
     }
 

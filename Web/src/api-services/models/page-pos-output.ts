@@ -13,6 +13,7 @@
  */
 
 import { StatusEnum } from './status-enum';
+import { SysUser } from './sys-user';
  /**
  * 职位分页列表输出参数
  *
@@ -130,6 +131,14 @@ export interface PagePosOutput {
      * @memberof PagePosOutput
      */
     status?: StatusEnum;
+
+    /**
+     * 在职人数
+     *
+     * @type {Array<SysUser>}
+     * @memberof PagePosOutput
+     */
+    userList?: Array<SysUser> | null;
 
     /**
      * 租户名称

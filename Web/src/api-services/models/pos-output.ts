@@ -13,6 +13,7 @@
  */
 
 import { StatusEnum } from './status-enum';
+import { SysUser } from './sys-user';
  /**
  * 
  *
@@ -130,6 +131,14 @@ export interface PosOutput {
      * @memberof PosOutput
      */
     status?: StatusEnum;
+
+    /**
+     * 在职人数
+     *
+     * @type {Array<SysUser>}
+     * @memberof PosOutput
+     */
+    userList?: Array<SysUser> | null;
 
     /**
      * 租户名称
