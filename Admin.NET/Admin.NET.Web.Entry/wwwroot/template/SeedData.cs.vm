@@ -24,7 +24,7 @@ public class @(Model.SeedDataName): ISqlSugarEntitySeedData<@(Model.EntityName)>
             @(Model.RecordList.Replace("\"","\"\"").Replace("\n", "\n\t\t\t"))
         ";
         List<@(Model.EntityName)> records = Newtonsoft.Json.JsonConvert.DeserializeObject<List<@(Model.EntityName)>>(recordList);
-        @if (Model.JsonIgnoreInfo.Count>0) {
+        @if (Model.JsonIgnoreInfo.Count > 0) {
         @:
         @:#region 处理 JsonIgnore 的Property
         @:
