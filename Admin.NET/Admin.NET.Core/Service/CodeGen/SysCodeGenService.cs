@@ -471,6 +471,7 @@ public class SysCodeGenService : IDynamicApiController, ITransient
                     ClassName = input.TableName!, // 类名称
                     input.ConfigId,
                     MenuList = menuList, // 菜单集合
+                    PrintType = input.PrintType!
                 };
                 tResult = await _viewEngine.RunCompileAsync(tContent, seedData, builderAction: builder =>
                 {
