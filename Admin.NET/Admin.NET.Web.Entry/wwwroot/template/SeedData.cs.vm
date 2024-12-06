@@ -20,10 +20,10 @@ public class @(Model.SeedDataName): ISqlSugarEntitySeedData<@(Model.EntityName)>
     /// <returns></returns>
     public IEnumerable<@(Model.EntityName)> HasData()
     {
-        string recordsJSON = @@"
-            @(Model.RecordsJSON.Replace("\"","\"\"").Replace("\n", "\n\t\t\t"))
+        string recordList = @@"
+            @(Model.RecordList.Replace("\"","\"\"").Replace("\n", "\n\t\t\t"))
         ";
-        List<@(Model.EntityName)> records = Newtonsoft.Json.JsonConvert.DeserializeObject<List<@(Model.EntityName)>>(recordsJSON);
+        List<@(Model.EntityName)> records = Newtonsoft.Json.JsonConvert.DeserializeObject<List<@(Model.EntityName)>>(recordList);
         @if (Model.JsonIgnoreInfo.Count>0) {
         @:
         @:#region 处理 JsonIgnore 的Property
