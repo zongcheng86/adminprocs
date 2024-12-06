@@ -18,7 +18,7 @@ public class SysUserSeedData : ISqlSugarEntitySeedData<SysUser>
     /// <returns></returns>
     public IEnumerable<SysUser> HasData()
     {
-        var encryptPassword = CryptogramUtil.Encrypt("123456");
+        var encryptPassword = CryptogramUtil.Encrypt("Admin.NET++010101");
 
         return new[]
         {

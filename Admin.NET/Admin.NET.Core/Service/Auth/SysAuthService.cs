@@ -41,7 +41,6 @@ public class SysAuthService : IDynamicApiController, ITransient
     /// 账号密码登录 🔖
     /// </summary>
     /// <param name="input"></param>
-    /// <remarks>用户名/密码：superadmin/123456</remarks>
     /// <returns></returns>
     [DisplayName("账号密码登录")]
     [AllowAnonymous]

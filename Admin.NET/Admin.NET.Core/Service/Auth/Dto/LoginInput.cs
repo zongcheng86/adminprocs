@@ -21,8 +21,8 @@ public class LoginInput
     /// <summary>
     /// 密码
     /// </summary>
-    /// <example>123456</example>
-    [Required(ErrorMessage = "密码不能为空"), MinLength(3, ErrorMessage = "密码不能少于3个字符")]
+    /// <example>12345678</example>
+    [Required(ErrorMessage = "密码不能为空"), MinLength(3, ErrorMessage = "密码不能少于8个字符")]
     public string Password { get; set; }
 
     /// <summary>
@@ -60,7 +60,7 @@ public class LoginPhoneInput
     /// <summary>
     /// 验证码
     /// </summary>
-    /// <example>123456</example>
+    /// <example>1234</example>
     [Required(ErrorMessage = "验证码不能为空"), MinLength(4, ErrorMessage = "验证码不能少于4个字符")]
     public string Code { get; set; }
 

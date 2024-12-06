@@ -476,7 +476,7 @@ public class SysDatabaseService : IDynamicApiController, ITransient
             input.ConfigId,
             tableInfo.Description,
             // JsonIgnoreInfo = jsonIgnoreInfo,
-            RecordList = recordList
+            RecordList = JSON.Serialize(recordList)
         };
         var tResult = await _viewEngine.RunCompileAsync(tContent, data, builderAction: builder =>
         {

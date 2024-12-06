@@ -837,7 +837,7 @@ public class SysCodeGenService : IDynamicApiController, ITransient
         };
         menuOrder += 10;
         menuList.Add(menuTypeUpdate);
-        
+
         // 加入ForeignKey、Upload、ApiTreeSelector 等接口的权限
         // 在生成表格时，有些字段只是查询时显示，不需要填写（WhetherAddUpdate），所以这些字段没必要生成相应接口
         var fkTableList = tableFieldList.Where(u => u.EffectType == "ForeignKey" && (u.WhetherAddUpdate == "Y" || u.QueryWhether == "Y")).ToList();
