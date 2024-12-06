@@ -609,6 +609,7 @@ public class SysCodeGenService : IDynamicApiController, ITransient
                     ClassName = input.TableName!, // 类名称
                     input.ConfigId,
                     MenuList = menuList, // 菜单集合
+                    PrintType = input.PrintType!
                 };
                 tResult = await _viewEngine.RunCompileAsync(tContent, seedData, builderAction: builder =>
                 {
@@ -725,6 +726,7 @@ public class SysCodeGenService : IDynamicApiController, ITransient
         // 若 pid=0 为顶级则创建菜单目录
         SysMenu menuType0 = null;
         long tempPid = pid;
+        List<SysMenu> menuList = new List<SysMenu>();
         if (pid == 0)
         {
             // 目录
@@ -777,6 +779,7 @@ public class SysCodeGenService : IDynamicApiController, ITransient
             CreateTime = DateTime.Now
         };
         menuOrder += 10;
+        menuList.Add(menuTypePage);
 
         // 按钮-detail
         var menuTypeDetail = new SysMenu
@@ -790,6 +793,7 @@ public class SysCodeGenService : IDynamicApiController, ITransient
             CreateTime = DateTime.Now
         };
         menuOrder += 10;
+        menuList.Add(menuTypeDetail);
 
         // 按钮-add
         var menuTypeAdd = new SysMenu
@@ -803,6 +807,7 @@ public class SysCodeGenService : IDynamicApiController, ITransient
             CreateTime = DateTime.Now
         };
         menuOrder += 10;
+        menuList.Add(menuTypeAdd);
 
         // 按钮-delete
         var menuTypeDelete = new SysMenu
@@ -816,6 +821,7 @@ public class SysCodeGenService : IDynamicApiController, ITransient
             CreateTime = DateTime.Now
         };
         menuOrder += 10;
+        menuList.Add(menuTypeDelete);
 
         // 按钮-update
         var menuTypeUpdate = new SysMenu
@@ -829,47 +835,8 @@ public class SysCodeGenService : IDynamicApiController, ITransient
             CreateTime = DateTime.Now
         };
         menuOrder += 10;
-
-        // 按钮-print
-        var menuTypePrint = new SysMenu
-        {
-            Id = YitIdHelper.NextId(),
-            Pid = menuPid,
-            Title = "打印",
-            Type = MenuTypeEnum.Btn,
-            Permission = className[..1].ToLower() + className[1..] + "/print",
-            OrderNo = menuOrder,
-            CreateTime = DateTime.Now
-        };
-        menuOrder += 10;
-
-        // 按钮-import
-        var menuTypeImport = new SysMenu
-        {
-            Id = YitIdHelper.NextId(),
-            Pid = menuPid,
-            Title = "导入",
-            Type = MenuTypeEnum.Btn,
-            Permission = className[..1].ToLower() + className[1..] + "/import",
-            OrderNo = menuOrder,
-            CreateTime = DateTime.Now
-        };
-        menuOrder += 10;
-
-        // 按钮-export
-        var menuTypeExport = new SysMenu
-        {
-            Id = YitIdHelper.NextId(),
-            Pid = menuPid,
-            Title = "导出",
-            Type = MenuTypeEnum.Btn,
-            Permission = className[..1].ToLower() + className[1..] + "/export",
-            OrderNo = menuOrder,
-            CreateTime = DateTime.Now
-        };
-        menuOrder += 10;
-
-        var menuList = new List<SysMenu>() { menuTypePage, menuTypeDetail, menuTypeAdd, menuTypeDelete, menuTypeUpdate, menuTypePrint, menuTypeImport, menuTypeExport };
+        menuList.Add(menuTypeUpdate);
+        
         // 加入ForeignKey、Upload、ApiTreeSelector 等接口的权限
         // 在生成表格时，有些字段只是查询时显示，不需要填写（WhetherAddUpdate），所以这些字段没必要生成相应接口
         var fkTableList = tableFieldList.Where(u => u.EffectType == "ForeignKey" && (u.WhetherAddUpdate == "Y" || u.QueryWhether == "Y")).ToList();
