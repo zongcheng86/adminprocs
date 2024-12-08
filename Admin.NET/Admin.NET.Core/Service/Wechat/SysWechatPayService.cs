@@ -290,7 +290,8 @@ public class SysWechatPayService : IDynamicApiController, ITransient
             {
                 Total = wechatPay.Total,
                 Attachment = wechatPay.Attachment,
-                GoodsTag = wechatPay.GoodsTag
+                GoodsTag = wechatPay.GoodsTag,
+                OrderId = long.Parse(wechatPay.OrderId)
             };
         }
 
