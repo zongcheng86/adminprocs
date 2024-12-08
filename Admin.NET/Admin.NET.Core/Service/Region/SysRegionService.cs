@@ -5,6 +5,7 @@
 // 不得利用本项目从事危害国家安全、扰乱社会秩序、侵犯他人合法权益等法律法规禁止的活动！任何基于本项目二次开发而产生的一切法律纠纷和责任，我们不承担任何责任！
 
 using NewLife.Remoting;
+using NewLife.Serialization;
 
 namespace Admin.NET.Core.Service;
 
@@ -148,6 +149,88 @@ public class SysRegionService : IDynamicApiController, ITransient
         var regionTreeList = await _sysRegionRep.AsQueryable().ToChildListAsync(u => u.Pid, input.Id, true);
         var regionIdList = regionTreeList.Select(u => u.Id).ToList();
         await _sysRegionRep.DeleteAsync(u => regionIdList.Contains(u.Id));
+    }
+
+    /// <summary>
+    /// 同步行政区划（民政部） 🔖
+    /// </summary>
+    /// <returns></returns>
+    [DisplayName("同步行政区划（民政部）")]
+    public async Task SyncRegionMzb()
+    {
+        var syncLevel = await _sysConfigService.GetConfigValueByCode<int>(ConfigConst.SysRegionSyncLevel);
+        if (syncLevel is < 1 or > 5) syncLevel = 3; // 默认区县级
+
+        var html = await "http://xzqh.mca.gov.cn/map".GetAsStringAsync();
+        var municipalityList = new List<string> { "北京", "天津", "上海", "重庆" };
+        var provList = Regex.Match(html, @"(?<=var json = )(\[\{.*?\}\])(?=;)").Value.ToJsonEntity<List<Dictionary<string, string>>>();
+        foreach (var dict1 in provList)
+        {
+            var list = new List<SysRegion>();
+            var provName = dict1.GetValueOrDefault("shengji");
+            var province = new SysRegion
+            {
+                Id = YitIdHelper.NextId(),
+                Name = Regex.Replace(provName, "[(（].*?[）)]", ""),
+                Code = dict1.GetValueOrDefault("quHuaDaiMa"),
+                CityCode = dict1.GetValueOrDefault("quhao"),
+                Level = 1,
+                Pid = 0,
+            };
+            if (municipalityList.Any(m => province.Name.StartsWith(m))) province.Name += "(省)";
+            list.Add(province);
+
+            if (syncLevel <= 1) continue;
+
+            var prefList = await GetSelectList(provName);
+            foreach (var dict2 in prefList)
+            {
+                var prefName = dict2.GetValueOrDefault("diji");
+                var city = new SysRegion
+                {
+                    Id = YitIdHelper.NextId(),
+                    Code = dict2.GetValueOrDefault("quHuaDaiMa"),
+                    CityCode = dict2.GetValueOrDefault("quhao"),
+                    Pid = province.Id,
+                    Name = prefName,
+                    Level = 2
+                };
+                if (municipalityList.Any(m => city.Name.StartsWith(m))) city.Name += "(地)";
+                list.Add(city);
+
+                if (syncLevel <= 2) continue;
+
+                var countyList = await GetSelectList(provName, prefName);
+                foreach (var dict3 in countyList)
+                {
+                    var countyName = dict3.GetValueOrDefault("xianji");
+                    var county = new SysRegion
+                    {
+                        Id = YitIdHelper.NextId(),
+                        Code = dict3.GetValueOrDefault("quHuaDaiMa"),
+                        CityCode = dict3.GetValueOrDefault("quhao"),
+                        Name = countyName,
+                        Pid = city.Id,
+                        Level = 3
+                    };
+                    list.Add(county);
+                }
+            }
+
+            await _sysRegionRep.AsDeleteable().ExecuteCommandAsync();
+            await _sysRegionRep.Context.Fastest<SysRegion>().BulkCopyAsync(list);
+        }
+
+        // 获取选择数据
+        async Task<List<Dictionary<string, string>>> GetSelectList(string prov, string prefecture = null)
+        {
+            var json = await "http://xzqh.mca.gov.cn/selectJson".SetQueries(new
+            {
+                shengji = prov,
+                diji = prefecture,
+            }).PostAsStringAsync();
+            return json.ToJsonEntity<List<Dictionary<string, string>>>();
+        }
     }
 
     /// <summary>
