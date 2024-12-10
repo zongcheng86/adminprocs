@@ -46,6 +46,8 @@ const props = defineProps({
 
 // 定义子组件向父组件传值/事件
 const emit = defineEmits(['update:getHtml', 'update:getText']);
+// 接口服务地址
+const baseUrl = reactive(window.__env__.VITE_API_URL) + '/';
 
 // 定义变量内容
 const editorRef = shallowRef();
@@ -60,7 +62,7 @@ const state = reactive({
 					const uploadFun = async () => {
 						const rps = await getAPI(SysFileApi).apiSysFileUploadFilesPostForm([file]);
 						if (rps.data.type == 'success' && rps.data.result != null) {
-							insertFn(rps.data.result[0].url, rps.data.result[0].fileName, rps.data.result[0].url);
+							insertFn(baseUrl + rps.data.result[0].url, rps.data.result[0].fileName, baseUrl + rps.data.result[0].url);
 						} else {
 							ElMessage.error('上传失败！');
 						}

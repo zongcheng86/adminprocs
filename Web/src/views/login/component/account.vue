@@ -45,7 +45,12 @@
 				<el-col :span="1"></el-col>
 				<el-col :span="8">
 					<div :class="[state.expirySeconds > 0 ? 'login-content-code' : 'login-content-code-expired']" @click="getCaptcha">
-						<img class="login-content-code-img" width="130px" height="38px" :src="state.captchaImage" style="cursor: pointer" />
+						<div style="width: 130px; height: 38px; text-align: center; cursor: pointer" v-if="state.captchaImage == ''">
+							<el-icon class="is-loading">
+								<ele-Loading />
+							</el-icon>
+						</div>
+						<img class="login-content-code-img" width="130px" height="38px" :src="state.captchaImage" style="cursor: pointer" v-else />
 					</div>
 				</el-col>
 			</el-form-item>
@@ -114,7 +119,7 @@ const state = reactive({
 		account: window.__env__.VITE_DEFAULT_USER,
 		password: window.__env__.VITE_DEFAULT_USER_PASSWORD,
 		code: '',
-		codeId: 0,
+		codeId: 0 as any,
 	},
 	rules: {
 		account: [{ required: true, message: '请输入用户名', trigger: 'blur' }],
@@ -132,7 +137,7 @@ const state = reactive({
 	captchaEnabled: false,
 	isPassRotate: false,
 	capsLockVisible: false,
-	expirySeconds: 60, // 验证码过期时间
+	expirySeconds: 60 as any, // 验证码过期时间
 });
 
 // 验证码过期计时器
@@ -187,6 +192,9 @@ const getCaptcha = async () => {
 	state.captchaImage = 'data:text/html;base64,' + res?.img;
 	state.expirySeconds = res?.expirySeconds;
 	state.ruleForm.codeId = res?.id;
+	if (state.captchaImage != '' && window.__env__.VITE_SM_PUBLIC_KEY == '') {
+		window.location.reload();
+	}
 };
 
 // 获取时间
@@ -208,7 +216,7 @@ const onSignIn = async () => {
 			const password = sm2.doEncrypt(state.ruleForm.password, publicKey, 1);
 
 			const host = route.query.host ?? location.host;
-			const [err, res] = await feature(getAPI(SysAuthApi).apiSysAuthLoginPost({ ...state.ruleForm, password: password, host: host }));
+			const [err, res] = await feature(getAPI(SysAuthApi).apiSysAuthLoginPost({ ...state.ruleForm, password: password, host: host.toString() }));
 			if (err) {
 				getCaptcha(); // 重新获取验证码
 				return;
