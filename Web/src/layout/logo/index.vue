@@ -36,11 +36,11 @@ const onThemeConfigChange = () => {
 
 <style scoped lang="scss">
 .layout-logo {
-	width: 300px;
+	width: 220px;
 	height: 50px;
 	display: flex;
 	align-items: center;
-	margin-left: 15px;
+	justify-content: center;
 	box-shadow: rgb(0 21 41 / 2%) 0px 1px 4px;
 	color: var(--el-color-primary);
 	font-size: 16px;
@@ -58,7 +58,7 @@ const onThemeConfigChange = () => {
 		}
 	}
 	&-medium-img {
-		width: 12%;
+		width: 15%;
 		margin-right: 5px;
 		padding: 3px;
 	}
