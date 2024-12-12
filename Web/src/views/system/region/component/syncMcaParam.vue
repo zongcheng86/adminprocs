@@ -18,8 +18,11 @@
 			</el-form>
 			<template #footer>
 				<span class="dialog-footer">
-					<a href="https://dmfw.mca.gov.cn/9095/xzqh/getList?code=&maxLevel=4" target="_blank" style="float: left">查看区划代码：国家地名信息库</a>|
-					<a href="https://dmfw.mca.gov.cn/interface.html" target="_blank" style="float: left">接口说明</a>
+					<div>
+						<a href="https://dmfw.mca.gov.cn/9095/xzqh/getList?code=&maxLevel=4" target="_blank" style="float: left">国家地名信息库数据</a>
+					
+						<a href="https://dmfw.mca.gov.cn/interface.html" target="_blank" style="float: left; margin-left: 15px">接口说明</a>
+					</div>
 					<el-button @click="cancel">取 消</el-button>
 					<el-button type="primary" :loading="state.loading" @click="submit">确 定</el-button>
 				</span>
