@@ -1,4 +1,4 @@
-// Admin.NET 项目的版权、商标、专利和其他相关权利均受相应法律法规的保护。使用本项目应遵守相关法律法规和许可证的要求。
+﻿// Admin.NET 项目的版权、商标、专利和其他相关权利均受相应法律法规的保护。使用本项目应遵守相关法律法规和许可证的要求。
 //
 // 本项目主要遵循 MIT 许可证和 Apache 许可证（版本 2.0）进行分发和使用。许可证位于源代码树根目录中的 LICENSE-MIT 和 LICENSE-APACHE 文件。
 //
@@ -282,56 +282,91 @@ public class SysRegionService : IDynamicApiController, ITransient
     [DisplayName("同步行政区划数据（国家地名信息库）")]
     public async Task<int> SyncRegionMca(long code)
     {
-        var url = $"https://dmfw.mca.gov.cn/9095/xzqh/getList?code={code}&maxLevel=2";
+        var url = $"https://dmfw.mca.gov.cn/9095/xzqh/getList?code={code}&maxLevel=4";
 
         var httpClient = new HttpClient();
-        var res = await httpClient.GetAsync<SysRegion>(url);
-        if (res == null) return 0;
+        var regionLevel0 = await httpClient.GetAsync<SysRegion>(url);
+        if (regionLevel0 == null) return 0;
 
-        var areaList = new List<SysRegion>()
+        var areaList = new List<SysRegion>();
+        if (regionLevel0.Code != "00" && regionLevel0.Level > 0 && !string.IsNullOrEmpty(regionLevel0.Name))
         {
-            new SysRegion
+            areaList.Add(new SysRegion
             {
-                Id = Convert.ToInt64(res.Code),
+                Id = Convert.ToInt64(regionLevel0.Code),
                 Pid = 0,
-                Code = res.Code,
-                Name = res.Name,
-                Type = res.Type,
-                Level = res.Level,
-            }
-        };
-
-        foreach (var item in res.Children)
+                Code = regionLevel0.Code,
+                Name = regionLevel0.Name,
+                Type = regionLevel0.Type,
+                Level = regionLevel0.Level,
+            });
+        }
+        foreach (var regionLevel1 in regionLevel0.Children)
         {
-            var region = new SysRegion
+            var region1 = new SysRegion
             {
-                Id = Convert.ToInt64(item.Code),
-                Pid = Convert.ToInt64(res.Code),
-                Code = item.Code,
-                Name = item.Name,
-                Type = item.Type,
-                Level = item.Level,
+                Id = Convert.ToInt64(regionLevel1.Code),
+                Pid = Convert.ToInt64(regionLevel0.Code),
+                Code = regionLevel1.Code,
+                Name = regionLevel1.Name,
+                Type = regionLevel1.Type,
+                Level = regionLevel1.Level,
             };
-            areaList.Add(region);
-
-            foreach (var child in item.Children)
+            if (areaList.Any(u => u.Id == region1.Id))
+                Console.WriteLine($"1 级：{region1.Id} - {region1.Name} 已存在");
+            else
+                areaList.Add(region1);
+            foreach (var regionLevel2 in regionLevel1.Children)
             {
-                areaList.Add(new SysRegion
+                var region2 = new SysRegion
                 {
-                    Id = Convert.ToInt64(child.Code),
-                    Pid = region.Id,
-                    Code = child.Code,
-                    Name = child.Name,
-                    Type = child.Type,
-                    Level = child.Level,
-                });
+                    Id = Convert.ToInt64(regionLevel2.Code),
+                    Pid = Convert.ToInt64(regionLevel1.Code),
+                    Code = regionLevel2.Code,
+                    Name = regionLevel2.Name,
+                    Type = regionLevel2.Type,
+                    Level = regionLevel2.Level,
+                };
+                if (areaList.Any(u => u.Id == region2.Id))
+                    Console.WriteLine($"2 级：{region2.Id} - {region2.Name} 已存在");
+                else
+                    areaList.Add(region2);
+                foreach (var regionLevel3 in regionLevel2.Children)
+                {
+                    var region3 = new SysRegion
+                    {
+                        Id = Convert.ToInt64(regionLevel3.Code),
+                        Pid = Convert.ToInt64(regionLevel2.Code),
+                        Code = regionLevel3.Code,
+                        Name = regionLevel3.Name,
+                        Type = regionLevel3.Type,
+                        Level = regionLevel3.Level,
+                    };
+                    if (areaList.Any(u => u.Id == region3.Id))
+                        Console.WriteLine($"3 级：{region3.Id} - {region3.Name}");
+                    else
+                        areaList.Add(region3);
+                    foreach (var regionLevel4 in regionLevel3.Children)
+                    {
+                        var region4 = new SysRegion
+                        {
+                            Id = Convert.ToInt64(regionLevel4.Code),
+                            Pid = Convert.ToInt64(regionLevel3.Code),
+                            Code = regionLevel4.Code,
+                            Name = regionLevel4.Name,
+                            Type = regionLevel4.Type,
+                            Level = regionLevel4.Level,
+                        };
+                        areaList.Add(region4);
+                    }
+                }
             }
         }
 
-        // 如果存在指定行政区划则删除
-        if (await _sysRegionRep.IsAnyAsync(u => u.Id == code))
+        if (code==0)
+            await _sysRegionRep.AsDeleteable().ExecuteCommandAsync();
+        else if (await _sysRegionRep.IsAnyAsync(u => u.Id == code)) // 如果存在指定行政区划则删除
             await DeleteRegion(new DeleteRegionInput { Id = code });
-
         return await _sysRegionRep.AsInsertable(areaList).ExecuteCommandAsync();
     }
 

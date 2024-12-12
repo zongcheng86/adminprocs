@@ -10,7 +10,7 @@
 			<el-form :model="state.ruleForm" ref="ruleFormRef" label-width="auto" label-position="top">
 				<el-row :gutter="10">
 					<el-col :xs="24" :sm="24" :md="24" :lg="24" :xl="24" class="mb20">
-						<el-form-item label="指定区划代码" prop="code" :rules="[{ required: true, message: '区划代码不能为空', trigger: 'blur' }]">
+						<el-form-item label="指定区划代码 (0或不输入，导入全部数据)" prop="code" >
 							<el-input v-model="state.ruleForm.code" placeholder="指定区划代码" clearable />
 						</el-form-item>
 					</el-col>
@@ -18,7 +18,11 @@
 			</el-form>
 			<template #footer>
 				<span class="dialog-footer">
-					<a href="https://dmfw.mca.gov.cn/interface.html" target="_blank" style="float: left">中国·国家地名信息库</a>
+					<div>
+						<a href="https://dmfw.mca.gov.cn/9095/xzqh/getList?code=&maxLevel=4" target="_blank" style="float: left">国家地名信息库数据</a>
+					
+						<a href="https://dmfw.mca.gov.cn/interface.html" target="_blank" style="float: left; margin-left: 15px">接口说明</a>
+					</div>
 					<el-button @click="cancel">取 消</el-button>
 					<el-button type="primary" :loading="state.loading" @click="submit">确 定</el-button>
 				</span>
@@ -75,10 +79,17 @@ const submit = () => {
 			position: 'bottom-right',
 		});
 		state.loading = true;
-		await getAPI(SysRegionApi).apiSysRegionSyncRegionMcaCodePost(state.ruleForm.code);
-		closeDialog();
-
-		ElMessage.success('生成成功');
+		try {
+			if (state.ruleForm.code == '') {
+				await getAPI(SysRegionApi).apiSysRegionSyncRegionMcaCodePost(0);	
+			} else {
+				await getAPI(SysRegionApi).apiSysRegionSyncRegionMcaCodePost(state.ruleForm.code);
+			}
+			closeDialog();
+			ElMessage.success('生成成功');
+		} finally {
+			state.loading = false;
+		}
 	});
 };
 
