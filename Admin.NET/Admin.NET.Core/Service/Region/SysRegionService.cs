@@ -363,7 +363,7 @@ public class SysRegionService : IDynamicApiController, ITransient
             }
         }
 
-        if (code==0)
+        if (code == 0)
             await _sysRegionRep.AsDeleteable().ExecuteCommandAsync();
         else if (await _sysRegionRep.IsAnyAsync(u => u.Id == code)) // 如果存在指定行政区划则删除
             await DeleteRegion(new DeleteRegionInput { Id = code });

@@ -10,7 +10,7 @@
 			<el-form :model="state.ruleForm" ref="ruleFormRef" label-width="auto" label-position="top">
 				<el-row :gutter="10">
 					<el-col :xs="24" :sm="24" :md="24" :lg="24" :xl="24" class="mb20">
-						<el-form-item label="指定区划代码 (0或不输入，导入全部数据)" prop="code" >
+						<el-form-item label="指定区划代码 (0或不输入，导入全部数据)" prop="code">
 							<el-input v-model="state.ruleForm.code" placeholder="指定区划代码" clearable />
 						</el-form-item>
 					</el-col>
@@ -20,7 +20,6 @@
 				<span class="dialog-footer">
 					<div>
 						<a href="https://dmfw.mca.gov.cn/9095/xzqh/getList?code=&maxLevel=4" target="_blank" style="float: left">国家地名信息库数据</a>
-					
 						<a href="https://dmfw.mca.gov.cn/interface.html" target="_blank" style="float: left; margin-left: 15px">接口说明</a>
 					</div>
 					<el-button @click="cancel">取 消</el-button>
@@ -81,7 +80,7 @@ const submit = () => {
 		state.loading = true;
 		try {
 			if (state.ruleForm.code == '') {
-				await getAPI(SysRegionApi).apiSysRegionSyncRegionMcaCodePost(0);	
+				await getAPI(SysRegionApi).apiSysRegionSyncRegionMcaCodePost(0);
 			} else {
 				await getAPI(SysRegionApi).apiSysRegionSyncRegionMcaCodePost(state.ruleForm.code);
 			}

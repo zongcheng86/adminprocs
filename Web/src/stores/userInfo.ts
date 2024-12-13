@@ -35,16 +35,23 @@ export const useUserInfo = defineStore('userInfo', {
 
 		// 存储字典信息到浏览器缓存
 		async setDictList() {
-			this.dictList = await getAPI(SysDictTypeApi)
+			var dictList = await getAPI(SysDictTypeApi)
 				.apiSysDictTypeAllDictListGet()
 				.then((res) => res.data.result ?? {});
-			for (const key in this.dictList) {
-				// 处理字典国际化
-				this.dictList[key].forEach((e: any) => setDictLangMessage(e));
-				if (key.endsWith('Enum')) {
-					this.dictList[key].forEach((e: any) => (e.value = Number(e.value)));
-				}
-			}
+			var dictListTemp = JSON.parse(JSON.stringify(dictList));
+
+			await Promise.all(
+				Object.keys(dictList).map(async (key) => {
+					dictList[key].forEach((da: any, index: any) => {
+						setDictLangMessageAsync(dictListTemp[key][index]);
+					});
+					// 如果 key 以 "Enum" 结尾，则转换 value 为数字
+					if (key.endsWith('Enum')) {
+						dictListTemp[key].forEach((e: any) => (e.value = Number(e.value)));
+					}
+				})
+			);
+			this.dictList = dictListTemp;
 		},
 
 		// 存储用户表格列到浏览器缓存
@@ -172,7 +179,7 @@ export const useUserInfo = defineStore('userInfo', {
 });
 
 // 处理字典国际化, 默认显示字典中的value值
-const setDictLangMessage = (dict: any) => {
+const setDictLangMessageAsync = async (dict: any) => {
 	dict.langMessage = `message.system.dictType.${dict.typeCode}.${dict.code}`;
 	const value = t(dict.langMessage);
 	dict.value = value !== dict.langMessage ? value : dict.value;
