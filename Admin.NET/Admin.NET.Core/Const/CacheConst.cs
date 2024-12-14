@@ -54,7 +54,7 @@ public class CacheConst
     /// <summary>
     /// 租户缓存
     /// </summary>
-    public const string KeyTenant = "sys_tenant";
+    public const string KeyTenant = "sys_tenant:";
 
     /// <summary>
     /// 常量下拉框
@@ -64,7 +64,7 @@ public class CacheConst
     /// <summary>
     /// 所有缓存关键字集合
     /// </summary>
-    public const string KeyAll = "sys_keys";
+    public const string KeyAll = "sys_keys:";
 
     /// <summary>
     /// SqlSugar二级缓存
