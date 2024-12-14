@@ -27,7 +27,7 @@ public class SysCodeGenService : IDynamicApiController, ITransient
         IOptions<CodeGenOptions> codeGenOptions)
     {
         _db = db;
-        this._codeGetTemplateRep = codeGetTemplateRep;
+        _codeGetTemplateRep = codeGetTemplateRep;
         _codeGenConfigService = codeGenConfigService;
         _viewEngine = viewEngine;
         _codeGenOptions = codeGenOptions.Value;
@@ -713,6 +713,9 @@ public class SysCodeGenService : IDynamicApiController, ITransient
         }
 
         await _db.Insertable(menus).ExecuteCommandAsync();
+
+        // 删除角色菜单按钮缓存
+        App.GetRequiredService<SysCacheService>().RemoveByPrefixKey(CacheConst.KeyUserApi);
     }
 
     /// <summary>

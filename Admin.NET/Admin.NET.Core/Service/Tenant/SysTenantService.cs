@@ -258,7 +258,7 @@ public class SysTenantService : IDynamicApiController, ITransient
         };
         await _sysRoleMenuService.GrantRoleMenu(new RoleMenuInput() { Id = newRole.Id, MenuIdList = menuIdList });
 
-        //发布新增租户事件
+        // 发布新增租户事件
         await _eventPublisher.PublishAsync(CommonConst.InitTenant, tenant);
     }
 
@@ -302,7 +302,7 @@ public class SysTenantService : IDynamicApiController, ITransient
 
         await _sysPosRep.AsDeleteable().Where(u => u.TenantId == input.Id).ExecuteCommandAsync();
 
-        //发布删除租户事件
+        // 发布删除租户事件
         await _eventPublisher.PublishAsync(CommonConst.DeleteTenant, input);
     }
 
