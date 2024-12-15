@@ -160,6 +160,7 @@ const options = useVxeTable<SysLogOp>(
 		columns: [
 			// { type: 'checkbox', width: 40 },
 			{ type: 'seq', title: '序号', width: 60, fixed: 'left' },
+			{ field: 'logDateTime', title: '日志时间', minWidth: 160, showOverflow: 'tooltip' },
 			{ field: 'controllerName', title: '模块名称', minWidth: 120, showOverflow: 'tooltip' },
 			{ field: 'displayTitle', title: '显示名称', minWidth: 150, showOverflow: 'tooltip' },
 			{ field: 'actionName', title: '方法名称', minWidth: 150, showOverflow: 'tooltip' },
@@ -181,7 +182,6 @@ const options = useVxeTable<SysLogOp>(
 			{ field: 'elapsed', title: '耗时(ms)', minWidth: 100, showOverflow: 'tooltip' },
 			// { field: 'exception', title: '异常对象', minWidth: 150, showOverflow: 'tooltip' },
 			// { field: 'message', title: '日志消息', minWidth: 160, showOverflow: 'tooltip' },
-			{ field: 'logDateTime', title: '日志时间', minWidth: 160, showOverflow: 'tooltip' },
 			{ title: '操作', fixed: 'right', width: 100, showOverflow: true, slots: { default: 'row_buttons' } },
 		],
 	},

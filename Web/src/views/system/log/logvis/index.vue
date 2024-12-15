@@ -121,6 +121,7 @@ const options = useVxeTable<SysLogVis>(
 		columns: [
 			// { type: 'checkbox', width: 40 },
 			{ type: 'seq', title: '序号', width: 60, fixed: 'left' },
+			{ field: 'logDateTime', title: '日志时间', minWidth: 150, showOverflow: 'tooltip' },
 			{ field: 'displayTitle', title: '显示名称', minWidth: 150, showOverflow: 'tooltip' },
 			{ field: 'actionName', title: '方法名称', minWidth: 150, showOverflow: 'tooltip' },
 			{ field: 'account', title: '账号名称', minWidth: 150, showOverflow: 'tooltip' },
@@ -133,7 +134,6 @@ const options = useVxeTable<SysLogVis>(
 			{ field: 'os', title: '操作系统', minWidth: 150, showOverflow: 'tooltip' },
 			{ field: 'status', title: '状态', minWidth: 70, showOverflow: 'tooltip', slots: { default: 'row_status' } },
 			{ field: 'elapsed', title: '耗时(ms)', minWidth: 100, showOverflow: 'tooltip' },
-			{ field: 'logDateTime', title: '日志时间', minWidth: 150, showOverflow: 'tooltip' },
 		],
 	},
 	// vxeGrid配置参数(此处可覆写任何参数)，参考vxe-table官方文档
