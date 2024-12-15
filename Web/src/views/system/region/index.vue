@@ -45,6 +45,7 @@
 							<el-button type="danger" icon="ele-Lightning" @click="syncRegionGD" v-auth="'sysRegion/add'"> 同步高德地图 </el-button>
 							<el-button type="danger" icon="ele-Lightning" @click="syncRegionTianditu" v-auth="'sysRegion/add'"> 同步天地图 </el-button>
 							<el-button type="danger" icon="ele-Lightning" @click="syncRegionMca" v-auth="'sysRegion/add'"> 同步国家地名信息库 </el-button>
+							<el-button type="danger" icon="ele-Lightning" @click="syncRegionMzb" v-auth="'sysRegion/add'"> 同步民政部行政区划 </el-button>
 						</template>
 						<template #toolbar_tools> </template>
 						<template #empty>
@@ -250,6 +251,11 @@ const syncRegionMca = async () => {
 const syncRegionTianditu = async () => {
 	state.title = '同步天地图行政区划';
 	syncTdtParamRef.value?.openDialog();
+};
+// 同步民政部行政区划
+const syncRegionMzb = async () => {
+	state.title = '同步民政部行政区划';
+	// syncTdtParamRef.value?.openDialog();
 };
 
 // 生成组织架构
