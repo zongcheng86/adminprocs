@@ -46,7 +46,7 @@
 								<template #dropdown>
 									<el-dropdown-menu>
 										<el-dropdown-item command="amap" icon="ele-Promotion">同步高德地图</el-dropdown-item>
-										<el-dropdown-item command="tianDiTu" divided icon="ele-MostlyCloudy">同步天地图</el-dropdown-item>
+										<el-dropdown-item command="tdt" divided icon="ele-MostlyCloudy">同步天地图</el-dropdown-item>
 										<el-dropdown-item command="mca" divided icon="ele-MapLocation">同步国家地名信息库</el-dropdown-item>
 										<el-dropdown-item command="mzb" divided icon="ele-Location">同步民政部行政区划</el-dropdown-item>
 									</el-dropdown-menu>
@@ -246,7 +246,7 @@ const handleCommand = (command: string) => {
 	if (command === 'amap') {
 		state.title = '同步高德地图';
 		syncGdParamRef.value?.openDialog();
-	} else if (command === 'tianDiTu') {
+	} else if (command === 'tdt') {
 		state.title = '同步天地图行政区划';
 		syncTdtParamRef.value?.openDialog();
 	} else if (command === 'mca') {
