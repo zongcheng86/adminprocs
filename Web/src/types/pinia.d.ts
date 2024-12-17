@@ -101,6 +101,6 @@ declare interface ThemeConfigState {
 		secondVer: boolean; // 是否开启二级验证
 		captcha: boolean; // 是否开启验证码
 		forceChangePassword: boolean; // 是否开启强制修改密码
-		passwordExpirationTime: boolean; // 是否验证密码有效期
+		passwordExpirationTime: number; // 是否验证密码有效期
 	};
 }

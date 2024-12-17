@@ -293,12 +293,13 @@ const changePassword = async () => {
 	if (enabledForceChangePassword) {
 		if (userInfos.value.lastChangePasswordTime == null || userInfos.value.lastChangePasswordTime == undefined) {
 			changePasswordRef.value?.openDialog();
+			return;
 		}
 	}
 
 	// 验证密码有效期
-	var enabledPasswordExpirationTime = themeConfig.value.passwordExpirationTime ?? true;
-	if (enabledPasswordExpirationTime) {
+	var passwordExpirationTime = themeConfig.value.passwordExpirationTime ?? 0;
+	if (passwordExpirationTime > 0) {
 		var res = await getAPI(SysUserApi).apiSysUserVerifyPwdExpirationTimePost();
 		if (!res.data.result) {
 			changePasswordRef.value?.openDialog();
