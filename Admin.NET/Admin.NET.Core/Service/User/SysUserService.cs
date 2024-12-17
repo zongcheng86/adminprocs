@@ -353,6 +353,18 @@ public class SysUserService : IDynamicApiController, ITransient
             user.Password = CryptogramUtil.Encrypt(input.PasswordNew);
         }
 
+        // 验证历史密码记录
+        var sysUserPasswordRecord = _sysUserRep.ChangeRepository<SqlSugarRepository<SysUserPasswordRecord>>();
+        if (await _sysConfigService.GetConfigValueByCode<bool>(ConfigConst.SysPasswordRecord))
+        {
+            var md5 = MD5Encryption.Encrypt(input.PasswordNew);
+            if (await sysUserPasswordRecord.IsAnyAsync(u => u.UserId == user.Id && u.Password == md5))
+                throw Oops.Oh(ErrorCodeEnum.D1104);
+        }
+        // 增加密码历史记录（统一MD5存储）
+        await sysUserPasswordRecord.InsertAsync(new SysUserPasswordRecord { UserId = user.Id, Password = MD5Encryption.Encrypt(input.PasswordNew) });
+
+        // 更新密码和最新修改时间
         user.LastChangePasswordTime = DateTime.Now;
         var rows = await _sysUserRep.AsUpdateable(user).UpdateColumns(u => new { u.Password, u.LastChangePasswordTime }).ExecuteCommandAsync();
 
@@ -384,6 +396,25 @@ public class SysUserService : IDynamicApiController, ITransient
         _sysUserEventHandler.OnEvent(this, SysUserEventTypeEnum.ResetPwd, input);
 
         return password;
+    }
+
+    /// <summary>
+    /// 验证密码有效期
+    /// </summary>
+    /// <returns></returns>
+    [DisplayName("验证密码有效期")]
+    public async Task<bool> VerifyPwdExpirationTime()
+    {
+        var sysConfig = await _sysConfigService.GetConfig(ConfigConst.SysPasswordExpirationTime);
+        if (int.TryParse(sysConfig.Value, out int expirationTime) && expirationTime > 0)
+        {
+            var user = await _sysUserRep.GetByIdAsync(_userManager.UserId);
+            if (user.LastChangePasswordTime == null)
+                return false;
+            if ((DateTime.Now - user.LastChangePasswordTime.Value).Days > expirationTime)
+                return false;
+        }
+        return true;
     }
 
     /// <summary>

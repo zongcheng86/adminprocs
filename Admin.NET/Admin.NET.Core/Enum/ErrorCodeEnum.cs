@@ -62,6 +62,12 @@ public enum ErrorCodeEnum
     D1004,
 
     /// <summary>
+    /// 密码已使用过，请更换其他密码
+    /// </summary>
+    [ErrorCodeItemMetadata("密码已使用过，请更换其他密码")]
+    D1104,
+
+    /// <summary>
     /// 测试数据禁止更改admin密码
     /// </summary>
     [ErrorCodeItemMetadata("测试数据禁止更改用户【admin】密码")]

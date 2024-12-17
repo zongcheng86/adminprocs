@@ -104,7 +104,7 @@ import { signalR } from '/@/views/system/onlineUser/signalR';
 import { Avatar, CircleCloseFilled, Loading, Lock } from '@element-plus/icons-vue';
 
 import { clearAccessTokens, getAPI } from '/@/utils/axios-utils';
-import { SysAuthApi, SysNoticeApi } from '/@/api-services/api';
+import { SysAuthApi, SysNoticeApi, SysUserApi } from '/@/api-services/api';
 
 // 引入组件
 const UserNews = defineAsyncComponent(() => import('/@/layout/navBars/topBar/userNews.vue'));
@@ -262,8 +262,8 @@ onMounted(async () => {
 	// 	notice.readStatus = 1;
 	// });
 
-	// 强制修改密码
-	forceChangePassword();
+	// 是否修改密码
+	await changePassword();
 });
 // // 页面卸载时
 // onUnmounted(() => {
@@ -281,18 +281,28 @@ const receiveNotice = (msg: any) => {
 	});
 	Push.create('提示', {
 		body: '你有一条新的消息',
-		icon: 'logo.png', //public目录下的
+		icon: 'logo.png', // public目录下的
 		timeout: 4500, // 通知显示时间，单位为毫秒
 	});
 };
 
-// 开启强制修改密码
-const forceChangePassword = () => {
-	var forceChangePasswordEnabled = themeConfig.value.sysForceChangePassword ?? true;
-	if (!forceChangePasswordEnabled) return;
+// 修改密码
+const changePassword = async () => {
+	// 开启强制修改密码
+	var enabledForceChangePassword = themeConfig.value.forceChangePassword ?? true;
+	if (enabledForceChangePassword) {
+		if (userInfos.value.lastChangePasswordTime == null || userInfos.value.lastChangePasswordTime == undefined) {
+			changePasswordRef.value?.openDialog();
+		}
+	}
 
-	if (userInfos.value.lastChangePasswordTime == null || userInfos.value.lastChangePasswordTime == undefined) {
-		changePasswordRef.value?.openDialog();
+	// 验证密码有效期
+	var enabledPasswordExpirationTime = themeConfig.value.passwordExpirationTime ?? true;
+	if (enabledPasswordExpirationTime) {
+		var res = await getAPI(SysUserApi).apiSysUserVerifyPwdExpirationTimePost();
+		if (!res.data.result) {
+			changePasswordRef.value?.openDialog();
+		}
 	}
 };
 </script>

@@ -43,18 +43,5 @@ public class LogJob : IJob
 
         // 自定义日志
         _logger.LogInformation(msg);
-
-        // 默认 3个月/90天 强制修改一次密码（将最新修改密码时间置空）
-        if (await sysConfigService.GetConfigValueByCode<bool>(ConfigConst.SysForceChangePassword))
-        {
-            var userIds = await db.Queryable<SysUser>()
-                .Where(u => SqlFunc.IsNullOrEmpty(u.LastChangePasswordTime) || (DateTime.Now - (DateTime)u.LastChangePasswordTime).Days > 90)
-                .Select(u => u.Id).ToListAsync(stoppingToken);
-
-            await db.Updateable<SysUser>()
-                .SetColumns(u => new SysUser() { LastChangePasswordTime = null })
-                .Where(u => userIds.Contains(u.Id))
-                .ExecuteCommandAsync(stoppingToken);
-        }
     }
 }

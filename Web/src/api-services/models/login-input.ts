@@ -35,7 +35,7 @@ export interface LoginInput {
      *
      * @type {string}
      * @memberof LoginInput
-     * @example 123456
+     * @example 12345678
      */
     password: string;
 

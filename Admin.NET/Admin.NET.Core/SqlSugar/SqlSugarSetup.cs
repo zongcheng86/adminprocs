@@ -73,6 +73,20 @@ public static class SqlSugarSetup
         if (config.DbSettings.EnableConnEncrypt)
             config.ConnectionString = CryptogramUtil.Decrypt(config.ConnectionString);
 
+        // SqlFunc 扩展函数
+        var sqlFuncServices = new List<SqlFuncExternal>
+        {
+            // 密码解密
+            new SqlFuncExternal()
+            {
+                UniqueMethodName = "SqlFuncDecrypt",
+                MethodValue = (expInfo, dbType, expContext) =>
+                {
+                    return CryptogramUtil.Decrypt(expInfo.Args[0].MemberName.ToString());
+                }
+            }
+        };
+
         var configureExternalServices = new ConfigureExternalServices
         {
             EntityNameService = (type, entity) => // 处理表
@@ -95,6 +109,7 @@ public static class SqlSugarSetup
                     column.DbColumnName = UtilMethods.ToUnderLine(column.DbColumnName); // 驼峰转下划线
             },
             DataInfoCacheService = new SqlSugarCache(),
+            SqlFuncServices = sqlFuncServices
         };
         config.ConfigureExternalServices = configureExternalServices;
         config.InitKeyType = InitKeyType.Attribute;
@@ -114,6 +129,18 @@ public static class SqlSugarSetup
         // 若库类型是Oracle则默认主键名字和参数名字最大长度
         if (config.DbType == SqlSugar.DbType.Oracle)
             config.MoreSettings.MaxParameterNameLength = 30;
+    }
+
+    /// <summary>
+    /// SqlFunc 扩展函数定义（密码解密）
+    /// </summary>
+    /// <typeparam name="T"></typeparam>
+    /// <param name="password"></param>
+    /// <returns></returns>
+    /// <exception cref="NotSupportedException"></exception>
+    public static string SqlFuncDecrypt<T>(T password)
+    {
+        throw new NotSupportedException("Can only be used in expressions");
     }
 
     /// <summary>

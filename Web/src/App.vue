@@ -127,7 +127,9 @@ const loadSysInfo = () => {
 			themeConfig.value.secondVer = data.sysSecondVer;
 			themeConfig.value.captcha = data.sysCaptcha;
 			// 开启强制修改密码
-			themeConfig.value.sysForceChangePassword = data.sysForceChangePassword;
+			themeConfig.value.forceChangePassword = data.sysForceChangePassword;
+			// 是否验证密码有效期
+			themeConfig.value.passwordExpirationTime = data.sysPasswordExpirationTime;
 			// 密码加解密公匙
 			window.__env__.VITE_SM_PUBLIC_KEY = data.publicKey;
 

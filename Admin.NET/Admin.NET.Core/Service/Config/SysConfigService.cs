@@ -284,6 +284,7 @@ public class SysConfigService : IDynamicApiController, ITransient
         var sysSecondVer = await GetConfigValueByCode<bool>(ConfigConst.SysSecondVer); // 登录二次验证
         var sysCaptcha = await GetConfigValueByCode<bool>(ConfigConst.SysCaptcha); // 图形验证码
         var sysForceChangePassword = await GetConfigValueByCode<bool>(ConfigConst.SysForceChangePassword); // 强制修改密码
+        var sysPasswordExpirationTime = await GetConfigValueByCode<bool>(ConfigConst.SysPasswordExpirationTime); // 密码有效期
         var publicKey = App.GetConfig<string>("Cryptogram:PublicKey", true); // 获取密码加解密公钥配置
 
         return new
@@ -299,6 +300,7 @@ public class SysConfigService : IDynamicApiController, ITransient
             SysSecondVer = sysSecondVer,
             SysCaptcha = sysCaptcha,
             SysForceChangePassword = sysForceChangePassword,
+            SysPasswordExpirationTime = sysPasswordExpirationTime,
             PublicKey = publicKey
         };
     }

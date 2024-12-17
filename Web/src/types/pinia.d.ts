@@ -100,6 +100,7 @@ declare interface ThemeConfigState {
 		icpUrl: string; // Icp地址
 		secondVer: boolean; // 是否开启二级验证
 		captcha: boolean; // 是否开启验证码
-		sysForceChangePassword: boolean; // 是否开启强制修改密码
+		forceChangePassword: boolean; // 是否开启强制修改密码
+		passwordExpirationTime: boolean; // 是否验证密码有效期
 	};
 }

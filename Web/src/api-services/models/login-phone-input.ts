@@ -35,7 +35,7 @@ export interface LoginPhoneInput {
      *
      * @type {string}
      * @memberof LoginPhoneInput
-     * @example 123456
+     * @example 1234
      */
     code: string;
 

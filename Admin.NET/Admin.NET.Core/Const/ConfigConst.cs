@@ -107,6 +107,16 @@ public class ConfigConst
     public const string SysPasswordStrengthExpression = "sys_password_strength_expression";
 
     /// <summary>
+    /// 密码有效期验证
+    /// </summary>
+    public const string SysPasswordExpirationTime = "sys_password_expiration_time";
+
+    /// <summary>
+    /// 密码历史记录验证
+    /// </summary>
+    public const string SysPasswordRecord = "sys_password_record";
+
+    /// <summary>
     /// Default 分组
     /// </summary>
     public const string SysDefaultGroup = "Default";

@@ -133,7 +133,7 @@ export interface PosOutput {
     status?: StatusEnum;
 
     /**
-     * 在职人数
+     * 在职人员
      *
      * @type {Array<SysUser>}
      * @memberof PosOutput
