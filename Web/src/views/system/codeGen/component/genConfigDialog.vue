@@ -12,7 +12,7 @@
 						<vxe-select v-model="row.effectType" class="m-2" style="width: 70%" placeholder="Select" transfer :disabled="judgeColumns(row)" @change="effectTypeChange(row, $index)" filterable>
 							<vxe-option v-for="item in state.effectTypeList" :key="item.code" :label="item.value" :value="item.code" />
 						</vxe-select>
-						<vxe-button v-if="row.effectType === 'ApiTreeSelect' || row.effectType === 'fk'" style="width: 30%" icon="vxe-icon-edit" @click="effectTypeChange(row, $index)">修改</vxe-button>
+						<vxe-button v-if="row.effectType === 'ApiTreeSelector' || row.effectType === 'ForeignKey'" style="width: 30%" icon="vxe-icon-edit" @click="effectTypeChange(row, $index)">修改</vxe-button>
 					</template>
 					<template #columnComment="{ row }">
 						<vxe-input v-model="row.columnComment" autocomplete="off" />
@@ -288,14 +288,14 @@ onUnmounted(() => {
 // 控件类型改变
 const effectTypeChange = (data: any, index: number) => {
 	let value = data.effectType;
-	if (value === 'fk') {
+	if (value === 'ForeignKey') {
 		openFkDialog(data, index);
 	} else if (value === 'ApiTreeSelect') {
 		openTreeDialog(data, index);
-	} else if (value === 'Select') {
+	} else if (value === 'DictSelector') {
 		data.dictTypeCode = '';
 		state.dictTypeCodeList = state.dictDataAll;
-	} else if (value === 'ConstSelector') {
+	} else if (value === 'ApiTreeSelector') {
 		data.dictTypeCode = '';
 		state.dictTypeCodeList = state.allConstSelector;
 	} else if (value == 'EnumSelector') {

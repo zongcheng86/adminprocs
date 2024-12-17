@@ -18,13 +18,13 @@ import { Search } from './search';
  * 代码生成参数类
  *
  * @export
- * @interface CodeGenInput
+ * @interface PageCodeGenInput
  */
-export interface CodeGenInput {
+export interface PageCodeGenInput {
 
     /**
      * @type {Search}
-     * @memberof CodeGenInput
+     * @memberof PageCodeGenInput
      */
     search?: Search;
 
@@ -32,13 +32,13 @@ export interface CodeGenInput {
      * 模糊查询关键字
      *
      * @type {string}
-     * @memberof CodeGenInput
+     * @memberof PageCodeGenInput
      */
     keyword?: string | null;
 
     /**
      * @type {Filter}
-     * @memberof CodeGenInput
+     * @memberof PageCodeGenInput
      */
     filter?: Filter;
 
@@ -46,7 +46,7 @@ export interface CodeGenInput {
      * 当前页码
      *
      * @type {number}
-     * @memberof CodeGenInput
+     * @memberof PageCodeGenInput
      */
     page?: number;
 
@@ -54,7 +54,7 @@ export interface CodeGenInput {
      * 页码容量
      *
      * @type {number}
-     * @memberof CodeGenInput
+     * @memberof PageCodeGenInput
      */
     pageSize?: number;
 
@@ -62,7 +62,7 @@ export interface CodeGenInput {
      * 排序字段
      *
      * @type {string}
-     * @memberof CodeGenInput
+     * @memberof PageCodeGenInput
      */
     field?: string | null;
 
@@ -70,7 +70,7 @@ export interface CodeGenInput {
      * 排序方向
      *
      * @type {string}
-     * @memberof CodeGenInput
+     * @memberof PageCodeGenInput
      */
     order?: string | null;
 
@@ -78,7 +78,7 @@ export interface CodeGenInput {
      * 降序排序
      *
      * @type {string}
-     * @memberof CodeGenInput
+     * @memberof PageCodeGenInput
      */
     descStr?: string | null;
 
@@ -86,7 +86,7 @@ export interface CodeGenInput {
      * 数据库表名
      *
      * @type {string}
-     * @memberof CodeGenInput
+     * @memberof PageCodeGenInput
      */
     tableName?: string | null;
 
@@ -94,7 +94,7 @@ export interface CodeGenInput {
      * 业务名（业务代码包名称）
      *
      * @type {string}
-     * @memberof CodeGenInput
+     * @memberof PageCodeGenInput
      */
     busName?: string | null;
 
@@ -102,7 +102,7 @@ export interface CodeGenInput {
      * 命名空间
      *
      * @type {string}
-     * @memberof CodeGenInput
+     * @memberof PageCodeGenInput
      */
     nameSpace?: string | null;
 
@@ -110,7 +110,7 @@ export interface CodeGenInput {
      * 作者姓名
      *
      * @type {string}
-     * @memberof CodeGenInput
+     * @memberof PageCodeGenInput
      */
     authorName?: string | null;
 
@@ -118,7 +118,7 @@ export interface CodeGenInput {
      * 生成方式
      *
      * @type {string}
-     * @memberof CodeGenInput
+     * @memberof PageCodeGenInput
      */
     generateType?: string | null;
 
@@ -126,7 +126,7 @@ export interface CodeGenInput {
      * 是否生成菜单
      *
      * @type {boolean}
-     * @memberof CodeGenInput
+     * @memberof PageCodeGenInput
      */
     generateMenu?: boolean;
 
@@ -134,7 +134,7 @@ export interface CodeGenInput {
      * 是否使用 Api Service
      *
      * @type {boolean}
-     * @memberof CodeGenInput
+     * @memberof PageCodeGenInput
      */
     isApiService?: boolean;
 
@@ -142,7 +142,7 @@ export interface CodeGenInput {
      * 类名
      *
      * @type {string}
-     * @memberof CodeGenInput
+     * @memberof PageCodeGenInput
      */
     className?: string | null;
 
@@ -150,7 +150,7 @@ export interface CodeGenInput {
      * 是否移除表前缀
      *
      * @type {string}
-     * @memberof CodeGenInput
+     * @memberof PageCodeGenInput
      */
     tablePrefix?: string | null;
 
@@ -158,7 +158,7 @@ export interface CodeGenInput {
      * 库定位器名
      *
      * @type {string}
-     * @memberof CodeGenInput
+     * @memberof PageCodeGenInput
      */
     configId?: string | null;
 
@@ -166,7 +166,7 @@ export interface CodeGenInput {
      * 数据库名(保留字段)
      *
      * @type {string}
-     * @memberof CodeGenInput
+     * @memberof PageCodeGenInput
      */
     dbName?: string | null;
 
@@ -174,7 +174,7 @@ export interface CodeGenInput {
      * 数据库类型
      *
      * @type {string}
-     * @memberof CodeGenInput
+     * @memberof PageCodeGenInput
      */
     dbType?: string | null;
 
@@ -182,7 +182,7 @@ export interface CodeGenInput {
      * 数据库链接
      *
      * @type {string}
-     * @memberof CodeGenInput
+     * @memberof PageCodeGenInput
      */
     connectionString?: string | null;
 
@@ -190,7 +190,7 @@ export interface CodeGenInput {
      * 功能名（数据库表名称）
      *
      * @type {string}
-     * @memberof CodeGenInput
+     * @memberof PageCodeGenInput
      */
     tableComment?: string | null;
 
@@ -198,7 +198,7 @@ export interface CodeGenInput {
      * 菜单应用分类（应用编码）
      *
      * @type {string}
-     * @memberof CodeGenInput
+     * @memberof PageCodeGenInput
      */
     menuApplication?: string | null;
 
@@ -206,7 +206,7 @@ export interface CodeGenInput {
      * 菜单父级
      *
      * @type {number}
-     * @memberof CodeGenInput
+     * @memberof PageCodeGenInput
      */
     menuPid?: number | null;
 
@@ -214,7 +214,7 @@ export interface CodeGenInput {
      * 菜单图标
      *
      * @type {string}
-     * @memberof CodeGenInput
+     * @memberof PageCodeGenInput
      */
     menuIcon?: string | null;
 
@@ -222,7 +222,7 @@ export interface CodeGenInput {
      * 页面目录
      *
      * @type {string}
-     * @memberof CodeGenInput
+     * @memberof PageCodeGenInput
      */
     pagePath?: string | null;
 
@@ -230,7 +230,7 @@ export interface CodeGenInput {
      * 支持打印类型
      *
      * @type {string}
-     * @memberof CodeGenInput
+     * @memberof PageCodeGenInput
      */
     printType?: string | null;
 
@@ -238,7 +238,7 @@ export interface CodeGenInput {
      * 打印模版名称
      *
      * @type {string}
-     * @memberof CodeGenInput
+     * @memberof PageCodeGenInput
      */
     printName?: string | null;
 }

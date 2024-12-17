@@ -89,7 +89,7 @@ const openDialog = async (row: any) => {
 	state.isShowDialog = true;
 	const { data } = await getAPI(SysCodeGenApi).apiSysCodeGenPreviewPost(row);
 	state.codes = data.result ?? [];
-	state.options = Object.keys(data.result).map((fileName: string) => ({
+	state.options = Object.keys(data.result as any).map((fileName: string) => ({
 		value: fileName,
 		icon: fileName?.endsWith('.cs') ? 'fa fa-hashtag' : fileName?.endsWith('.vue') ? 'fa fa-vimeo' : 'fa fa-file-code-o',
 	}));

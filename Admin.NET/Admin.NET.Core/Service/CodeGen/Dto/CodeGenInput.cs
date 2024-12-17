@@ -9,7 +9,7 @@ namespace Admin.NET.Core.Service;
 /// <summary>
 /// 代码生成参数类
 /// </summary>
-public class CodeGenInput : BasePageInput
+public class PageCodeGenInput : BasePageInput
 {
     /// <summary>
     /// 作者姓名
@@ -112,7 +112,7 @@ public class CodeGenInput : BasePageInput
     public virtual bool IsApiService { get; set; }
 }
 
-public class AddCodeGenInput : CodeGenInput
+public class AddCodeGenInput : PageCodeGenInput
 {
     /// <summary>
     /// 数据库表名

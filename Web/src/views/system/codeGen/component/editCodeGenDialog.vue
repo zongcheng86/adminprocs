@@ -245,7 +245,7 @@ const emits = defineEmits(['handleQuery']);
 const ruleFormRef = ref();
 const state = reactive({
 	isShowDialog: false,
-	ruleForm: {} as UpdateCodeGenInput,
+	ruleForm: {} as UpdateCodeGenInput | any,
 	tableData: [] as any,
 	dbData: [] as any,
 	columnData: [] as any,
