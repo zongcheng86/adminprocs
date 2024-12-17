@@ -42,7 +42,7 @@
 
 <script lang="ts" setup>
 import { reactive, ref } from 'vue';
-import { ElMessageBox } from 'element-plus';
+import { ElMessage } from 'element-plus';
 import { sm2 } from 'sm-crypto-v2';
 
 import { clearAccessTokens, getAPI } from '/@/utils/axios-utils';
@@ -79,15 +79,9 @@ const submit = () => {
 		cpwd.passwordNew = sm2.doEncrypt(state.ruleForm.passwordNew, publicKey, 1);
 		await getAPI(SysUserApi).apiSysUserChangePwdPost(cpwd);
 
-		// 退出系统
-		ElMessageBox.confirm('密码已修改，是否重新登录系统？', '提示', {
-			confirmButtonText: '确定',
-			cancelButtonText: '取消',
-			type: 'warning',
-		}).then(async () => {
-			state.isShowDialog = false;
-			clearAccessTokens();
-		});
+		ElMessage.success('密码已修改，请重新登录系统！');
+		state.isShowDialog = false;
+		clearAccessTokens();
 	});
 };
 
