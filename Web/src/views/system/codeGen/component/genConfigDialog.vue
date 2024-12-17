@@ -36,7 +36,7 @@
 						<vxe-tag v-else status="info">否</vxe-tag>
 					</template>
 					<template #queryWhether="{ row }">
-						<vxe-switch readonly v-model="row.queryWhether" open-label="是" close-label="否" :openValue="true" :closeValue="false"></vxe-switch>
+						<vxe-switch v-model="row.queryWhether" open-label="是" close-label="否" :openValue="true" :closeValue="false"></vxe-switch>
 					</template>
 					<template #queryType="{ row }">
 						<vxe-select v-model="row.queryType" class="m-2" placeholder="Select" :disabled="!row.queryWhether" filterable transfer>

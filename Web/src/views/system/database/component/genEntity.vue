@@ -48,7 +48,7 @@
 
 <script lang="ts" setup name="sysGenEntity">
 import { reactive, ref } from 'vue';
-import { ElMessage } from 'element-plus';
+import { ElNotification } from 'element-plus';
 import { camelCase, upperFirst } from 'lodash-es';
 import { useUserInfo } from '/@/stores/userInfo';
 
@@ -97,7 +97,13 @@ const submit = () => {
 		try {
 			await getAPI(SysDatabaseApi).apiSysDatabaseCreateEntityPost(state.ruleForm);
 			closeDialog();
-			ElMessage.success('生成成功');
+
+			ElNotification({
+				title: '提示',
+				message: '生成成功，请重启项目以加载最新代码',
+				type: 'success',
+				position: 'bottom-right',
+			});
 		} catch (e) {
 			/* empty */
 		}

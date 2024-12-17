@@ -473,7 +473,7 @@ public class SysCodeGenService : IDynamicApiController, ITransient
                     BusName = input.BusName!, // 业务名称
                     NameSpace = input.NameSpace!, // 命名空间
                     ClassName = input.TableName!, // 类名称
-                    input.ConfigId,
+                    ConfigId = input.ConfigId, // 库标识
                     MenuList = menuList, // 菜单集合
                     PrintType = input.PrintType!
                 };
@@ -487,7 +487,7 @@ public class SysCodeGenService : IDynamicApiController, ITransient
             }
             else
             {
-                tResult = await _viewEngine.RunCompileFromCachedAsync(tContent, data, builderAction: builder =>
+                tResult = await _viewEngine.RunCompileAsync(tContent, data, builderAction: builder =>
                 {
                     builder.AddAssemblyReferenceByName("System.Linq");
                     builder.AddAssemblyReferenceByName("System.Collections");
@@ -612,7 +612,7 @@ public class SysCodeGenService : IDynamicApiController, ITransient
                     BusName = input.BusName!, // 业务名称
                     NameSpace = input.NameSpace!, // 命名空间
                     ClassName = input.TableName!, // 类名称
-                    input.ConfigId,
+                    ConfigId = input.ConfigId, // 库标识
                     MenuList = menuList, // 菜单集合
                     PrintType = input.PrintType!
                 };
@@ -734,7 +734,7 @@ public class SysCodeGenService : IDynamicApiController, ITransient
         // 若 pid=0 为顶级则创建菜单目录
         SysMenu menuType0 = null;
         long tempPid = pid;
-        List<SysMenu> menuList = new List<SysMenu>();
+        var menuList = new List<SysMenu>();
         if (pid == 0)
         {
             // 目录
@@ -745,13 +745,14 @@ public class SysCodeGenService : IDynamicApiController, ITransient
                 Title = busName + "管理",
                 Type = MenuTypeEnum.Dir,
                 Icon = "robot",
-                Path = "/" + className.ToLower(),
-                Name = className[..1].ToLower() + className[1..],
+                Path = "/" + className.ToLower() + "Manage",
+                Name = className[..1].ToLower() + className[1..] + "Manage",
                 Component = "Layout",
                 OrderNo = 100,
                 CreateTime = DateTime.Now
             };
             pid = menuType0.Id;
+            pPath = menuType0.Path;
         }
         else
         {
@@ -942,10 +943,7 @@ public class SysCodeGenService : IDynamicApiController, ITransient
     public static string ToFirstLetterLowerCase(string input)
     {
         // 检查字符串是否为空或空格
-        if (string.IsNullOrWhiteSpace(input))
-        {
-            return input;
-        }
+        if (string.IsNullOrWhiteSpace(input)) return input;
 
         // 只转换首字母为小写
         return char.ToLower(input[0]) + input.Substring(1);

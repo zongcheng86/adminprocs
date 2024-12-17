@@ -16,8 +16,8 @@ namespace @(@Model.NameSpace).SeedData;
 /// <summary>
 /// @(@Model.BusName)系统菜单表种子数据
 /// </summary>
-[IncreSeed]
-public class @(@Model.ClassName)SeedData : ISqlSugarEntitySeedData<SysMenu>
+// [IncreSeed]
+public class @(@Model.ClassName)MenuSeedData : ISqlSugarEntitySeedData<SysMenu>
 {
     /// <summary>
     /// 种子数据

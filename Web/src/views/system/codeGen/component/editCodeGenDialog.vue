@@ -210,7 +210,7 @@
 				<el-tab-pane label="选择模板" name="template">
 					<el-table ref="templateTableRef" :data="templateTableData" @selection-change="handleSelectionChange" style="width: 100%">
 						<el-table-column type="selection" width="55" />
-						<el-table-column property="name" label="模板文件名" width="200" />
+						<el-table-column property="name" label="模板文件名" width="280" />
 						<el-table-column property="describe" label="描述" show-overflow-tooltip />
 					</el-table>
 				</el-tab-pane>
@@ -264,6 +264,7 @@ onMounted(async () => {
 	state.dbData = await getAPI(SysCodeGenApi)
 		.apiSysCodeGenDatabaseListGet()
 		.then((res) => res.data.result ?? []);
+
 	state.printList = await getAPI(SysPrintApi)
 		.apiSysPrintPagePost()
 		.then((res) => res.data.result?.items ?? []);
@@ -310,7 +311,7 @@ const handleSelectionChange = (val: any[]) => {
 
 // db改变
 const dbChanged = async () => {
-	if (state.ruleForm.configId === '') return;
+	if (state.ruleForm.configId === '' || state.ruleForm.configId == null) return;
 	state.tableData = await getAPI(SysCodeGenApi)
 		.apiSysCodeGenTableListConfigIdGet(state.ruleForm.configId as string)
 		.then((res) => res.data.result ?? []);
@@ -336,7 +337,7 @@ const changeTableUniqueColumn = (value: any, index: number) => {
 };
 
 const getColumnInfoList = async () => {
-	if (state.ruleForm.configId == '' || state.ruleForm.tableName == '') return;
+	if (state.ruleForm.configId == '' || state.ruleForm.configId == null || state.ruleForm.tableName == '' || state.ruleForm.tableName == null) return;
 	state.columnData =
 		(await getAPI(SysCodeGenApi)
 			.apiSysCodeGenColumnListByTableNameTableNameConfigIdGet(state.ruleForm.tableName, state.ruleForm.configId)

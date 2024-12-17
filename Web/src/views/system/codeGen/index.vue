@@ -73,7 +73,7 @@
 
 <script lang="ts" setup name="sysCodeGen">
 import { onMounted, reactive, ref, defineAsyncComponent } from 'vue';
-import { ElMessageBox, ElMessage } from 'element-plus';
+import { ElMessageBox, ElMessage, ElNotification } from 'element-plus';
 import { VxeGridInstance, VxeGridListeners, VxeGridPropTypes } from 'vxe-table';
 import { useVxeTable } from '/@/hooks/useVxeTableOptionsHook';
 import { Local } from '/@/utils/storage';
@@ -237,7 +237,13 @@ const handleGenerate = (row: any) => {
 			var res = await getAPI(SysCodeGenApi).apiSysCodeGenRunLocalPost(row);
 			if (res.data.result != null && res.data.result.url != null) downloadByUrl({ url: res.data.result.url });
 			await handleQuery();
-			ElMessage.success('操作成功');
+
+			ElNotification({
+				title: '提示',
+				message: '生成成功，请重启项目以加载最新代码',
+				type: 'success',
+				position: 'bottom-right',
+			});
 		})
 		.catch(() => {});
 };

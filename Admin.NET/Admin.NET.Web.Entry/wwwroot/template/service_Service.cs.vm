@@ -133,7 +133,7 @@ if (@column.QueryWhether == "Y"){
     /// <returns></returns>
     [ApiDescriptionSettings(Name = "add", Description = "增加@(@Model.BusName)", Order = 990), HttpPost]
     [DisplayName("增加@(@Model.BusName)")]
-    public async Task<long> Add(Add@(@Model.ClassName)Input input)
+    public async Task<bool> Add(Add@(@Model.ClassName)Input input)
     {
         var entity = input.Adapt<@(@Model.ClassName)>();
     	@if(Model.RemoteVerify){
@@ -144,8 +144,7 @@ if (@column.QueryWhether == "Y"){
             @:throw Oops.Oh(ErrorCodeEnum.D1006);
         @:}
         }
-        await _@(@Model.LowerClassName)Rep.InsertAsync(entity);
-        return entity.@(@PKName);
+        return await _@(@Model.LowerClassName)Rep.InsertAsync(entity);
     }
 
     /// <summary>
@@ -157,13 +156,7 @@ if (@column.QueryWhether == "Y"){
     [DisplayName("删除@(@Model.BusName)")]
     public async Task Delete(Delete@(@Model.ClassName)Input input)
     {
-@foreach (var column in Model.TableField){
-if (@column.ColumnKey == "True"){
-        @:var entity = await _@(@Model.LowerClassName)Rep.GetFirstAsync(u => u.@(@column.PropertyName) == input.@(@column.PropertyName)) ?? throw Oops.Oh(ErrorCodeEnum.D1002);
-}
-}
-        await _@(@Model.LowerClassName)Rep.FakeDeleteAsync(entity); // 假删除
-        //await _@(@Model.LowerClassName)Rep.DeleteAsync(entity); // 真删除
+        await _@(@Model.LowerClassName)Rep.DeleteByIdAsync(input.Id); // 真删除
     }
 
     /// <summary>

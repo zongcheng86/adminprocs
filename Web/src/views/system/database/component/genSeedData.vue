@@ -46,7 +46,7 @@
 
 <script lang="ts" setup name="sysGenEntity">
 import { onMounted, reactive, ref } from 'vue';
-import { ElMessage } from 'element-plus';
+import { ElMessage, ElNotification } from 'element-plus';
 
 import { getAPI } from '/@/utils/axios-utils';
 import { SysDatabaseApi, SysDictTypeApi } from '/@/api-services/api';
@@ -99,8 +99,14 @@ const submit = () => {
 		try {
 			await getAPI(SysDatabaseApi).apiSysDatabaseCreateSeedDataPost(state.ruleForm);
 			closeDialog();
-			ElMessage.success('生成成功');
-		} catch (e) {
+
+			ElNotification({
+				title: '提示',
+				message: '生成成功，请重启项目以加载最新代码',
+				type: 'success',
+				position: 'bottom-right',
+			});
+		} catch {
 			/* empty */
 		}
 		state.loading = false;

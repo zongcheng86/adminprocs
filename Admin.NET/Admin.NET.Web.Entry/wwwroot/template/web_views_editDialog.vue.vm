@@ -221,19 +221,19 @@ const userStore = useUserInfo();
 @:const getConstType = userStore.getConstDataByTypeCode;
 }
 @if(@Model.TableField.Any(x=>x.EffectType == "DictSelector") || @Model.TableField.Any(x=>x.EffectType == "EnumSelector")){
-@:const dc = userStore.getDictItemByCode;
-@:const dv = userStore.getDictLabelByVal;
+//@:const dc = userStore.getDictItemByCode;
+//@:const dv = userStore.getDictLabelByVal;
 @:const dl = userStore.getDictDataByCode;
 }
 
-//父级传递来的参数
+// 父级传递来的参数
 var props = defineProps({
 	title: {
 		type: String,
 		default: "",
 	},
 });
-//父级传递来的函数，用于回调
+// 父级传递来的函数，用于回调
 const emit = defineEmits(["reloadTable"]);
 const ruleFormRef = ref();
 const state = reactive({
@@ -260,7 +260,7 @@ const state = reactive({
 	}
 });
 
-//自行添加其他规则
+// 自行添加其他规则
 const rules = ref<FormRules>({
 	@foreach (var column in Model.TableField){
 	if(@column.WhetherAddUpdate == "Y"){
@@ -391,7 +391,7 @@ const submit = async () => {
 
 @foreach (var column in Model.TableField){
 if(@column.EffectType == "ForeignKey" && @column.WhetherAddUpdate == "Y"){
-@://下拉列表@(@column.ColumnComment)
+@:// 下拉列表@(@column.ColumnComment)
 @:const @LowerFirstLetter(@column.FkEntityName)@(@column.PropertyName)DropdownList = ref<any>([]); 
 @:const get@(@column.FkEntityName)@(@column.PropertyName)DropdownList = async () => {
 	@if (@Model.IsApiService) {
@@ -431,7 +431,7 @@ else if(@column.EffectType == "ConstSelector"){
 @foreach (var column in Model.TableField){ 
 if(column.WhetherAddUpdate=="N") continue;
 if(@column.EffectType == "Upload"){
-@://上传@(@column.ColumnComment)
+@:// 上传@(@column.ColumnComment)
 @:const upload@(@column.PropertyName)Handle = async (options: UploadRequestOptions) => {
 	@if (@Model.IsApiService) {
 	@:let res = await getAPI(@(@Model.ClassName)Api).api@(@Model.ClassName)Upload@(@column.FkEntityName)PostForm(options);
@@ -442,7 +442,7 @@ if(@column.EffectType == "Upload"){
 @:};
 	}
 }
-//将属性或者函数暴露给父组件
+// 将属性或者函数暴露给父组件
 defineExpose({ openDialog });
 </script>
 

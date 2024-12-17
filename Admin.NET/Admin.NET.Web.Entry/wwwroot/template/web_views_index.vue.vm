@@ -420,7 +420,7 @@ const handleEdit = (row: any) => {
 
 // 删除
 const handleDelete = (row: any) => {
-	ElMessageBox.confirm(`确定删除@(@Model.BusName)：【${row.title}】?`, '提示', {
+	ElMessageBox.confirm(`确定删除@(@Model.BusName)：【${row.id}】?`, '提示', {
 		confirmButtonText: '确定',
 		cancelButtonText: '取消',
 		type: 'warning',
