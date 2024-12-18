@@ -63,7 +63,7 @@ public class DictAttribute : ValidationAttribute, ITransient
         type = type != null ? Nullable.GetUnderlyingType(type) ?? type : null;
 
         // 使用HashSet来提高查找效率
-        var valueList = (type?.IsEnum ?? DictTypeCode.EndsWith("Enum")) ? dictDataList.Select(u => u.Name) : dictDataList.Select(u => u.Value);
+        var valueList = (type?.IsEnum ?? DictTypeCode.EndsWith("Enum")) ? dictDataList.Select(u => u.Code) : dictDataList.Select(u => u.Value);
         var dictHash = new HashSet<string>(valueList);
 
         if (!dictHash.Contains(valueAsString))
