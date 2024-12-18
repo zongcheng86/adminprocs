@@ -290,12 +290,12 @@ const effectTypeChange = (data: any, index: number) => {
 	let value = data.effectType;
 	if (value === 'ForeignKey') {
 		openFkDialog(data, index);
-	} else if (value === 'ApiTreeSelect') {
+	} else if (value === 'ApiTreeSelector') {
 		openTreeDialog(data, index);
 	} else if (value === 'DictSelector') {
 		data.dictTypeCode = '';
 		state.dictTypeCodeList = state.dictDataAll;
-	} else if (value === 'ApiTreeSelector') {
+	} else if (value === 'ConstSelector') {
 		data.dictTypeCode = '';
 		state.dictTypeCodeList = state.allConstSelector;
 	} else if (value == 'EnumSelector') {
@@ -336,8 +336,7 @@ function judgeColumns(data: any) {
 }
 
 function effectTypeEnable(data: any) {
-	var lst = ['Radio', 'Select', 'Checkbox', 'ConstSelector', 'EnumSelector'];
-	return lst.indexOf(data.effectType) === -1;
+	return !['Radio', 'Checkbox', 'DictSelector', 'ConstSelector', 'EnumSelector'].some((e: any) => e === data.effectType);
 }
 
 // 打开弹窗

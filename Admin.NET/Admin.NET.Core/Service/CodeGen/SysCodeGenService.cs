@@ -353,9 +353,9 @@ public class SysCodeGenService : IDynamicApiController, ITransient
         var entityInfos = new List<EntityInfo>();
         foreach (var ct in cosType)
         {
-            // 若实体贴[SysTable]特性，则禁止显示系统自带的
-            if (ct.IsDefined(typeof(SysTableAttribute), false))
-                continue;
+            //// 若实体贴[SysTable]特性，则禁止显示系统自带的
+            //if (ct.IsDefined(typeof(SysTableAttribute), false))
+            //    continue;
 
             var des = ct.GetCustomAttributes(typeof(DescriptionAttribute), false);
             var description = des.Length > 0 ? ((DescriptionAttribute)des[0]).Description : "";
