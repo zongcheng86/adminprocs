@@ -27,6 +27,7 @@ declare module 'vue-router' {
 		isIframe?: boolean;
 		roles?: string[];
 		icon?: string;
+		isPublic?: boolean;
 	}
 }
 
@@ -115,6 +116,7 @@ export const staticRoutes: Array<RouteRecordRaw> = [
 		component: () => import('/@/views/login/index.vue'),
 		meta: {
 			title: '登录',
+			isPublic: true,
 		},
 	},
 	/**
