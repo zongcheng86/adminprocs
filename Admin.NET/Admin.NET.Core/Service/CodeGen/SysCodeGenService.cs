@@ -1,4 +1,4 @@
-// Admin.NET 项目的版权、商标、专利和其他相关权利均受相应法律法规的保护。使用本项目应遵守相关法律法规和许可证的要求。
+﻿// Admin.NET 项目的版权、商标、专利和其他相关权利均受相应法律法规的保护。使用本项目应遵守相关法律法规和许可证的要求。
 //
 // 本项目主要遵循 MIT 许可证和 Apache 许可证（版本 2.0）进行分发和使用。许可证位于源代码树根目录中的 LICENSE-MIT 和 LICENSE-APACHE 文件。
 //
@@ -179,8 +179,8 @@ public class SysCodeGenService : IDynamicApiController, ITransient
 
         var config = App.GetOptions<DbConnectionOptions>().ConnectionConfigs.FirstOrDefault(u => configId.Equals(u.ConfigId));
 
-        IEnumerable<EntityInfo> entityInfos = await GetEntityInfos(); // 获取所有实体定义
-        //entityInfos = entityInfos.OrderBy(u => u.EntityName.StartsWith("Sys") ? 1 : 0).ThenBy(u => u.EntityName);
+        IEnumerable<EntityInfo> entityInfos = await GetEntityInfos(false); // 获取所有实体定义
+        entityInfos = entityInfos.OrderBy(u => u.EntityName.StartsWith("Sys") ? 1 : 0).ThenBy(u => u.EntityName);
 
         var tableOutputList = new List<TableOutput>();
         foreach (var item in entityInfos)
@@ -222,7 +222,7 @@ public class SysCodeGenService : IDynamicApiController, ITransient
         var entityType = provider.DbMaintenance.GetTableInfoList(false).FirstOrDefault(u => u.Name == tableName);
         if (entityType == null) return null;
         var entityBasePropertyNames = _codeGenOptions.EntityBaseColumn[nameof(EntityTenant)];
-        var properties = GetEntityInfos().Result.First(u => u.DbTableName == tableName).Type.GetProperties()
+        var properties = GetEntityInfos().Result.First(u => u.DbTableName.ToLower() == tableName.ToLower()).Type.GetProperties()
             .Where(e => e.GetCustomAttribute<SugarColumn>()?.IsIgnore == false).Select(u => new
             {
                 PropertyName = u.Name,
@@ -241,6 +241,8 @@ public class SysCodeGenService : IDynamicApiController, ITransient
         }).ToList();
         foreach (var column in columnList)
         {
+            if (!properties.Any(u => u.ColumnName == column.ColumnName))
+                continue;
             var property = properties.First(u => u.ColumnName == column.ColumnName);
             column.ColumnComment ??= property?.ColumnComment;
             column.PropertyName = property?.PropertyName;
@@ -318,7 +320,7 @@ public class SysCodeGenService : IDynamicApiController, ITransient
     /// 获取库表信息
     /// </summary>
     /// <returns></returns>
-    private async Task<IEnumerable<EntityInfo>> GetEntityInfos()
+    private async Task<IEnumerable<EntityInfo>> GetEntityInfos(bool filtSysTable = false)
     {
         var types = new List<Type>();
         if (_codeGenOptions.EntityAssemblyNames != null)
@@ -354,8 +356,8 @@ public class SysCodeGenService : IDynamicApiController, ITransient
         foreach (var ct in cosType)
         {
             //// 若实体贴[SysTable]特性，则禁止显示系统自带的
-            //if (ct.IsDefined(typeof(SysTableAttribute), false))
-            //    continue;
+            if (filtSysTable && ct.IsDefined(typeof(SysTableAttribute), false))
+                continue;
 
             var des = ct.GetCustomAttributes(typeof(DescriptionAttribute), false);
             var description = des.Length > 0 ? ((DescriptionAttribute)des[0]).Description : "";
