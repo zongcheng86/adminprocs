@@ -120,7 +120,7 @@ if (@column.QueryWhether == "Y"){
             @:.Select<@(@Model.ClassName)Output>();
 }
 		@if(@Model.TableField.Any(x=>x.EffectType == "ForeignKey")){
-        @:return await query.OrderBuilder(input,"[u].","[@(PKName)]").ToPagedListAsync(input.Page, input.PageSize);
+        @:return await query.OrderBuilder(input,"u.","@(PKName)").ToPagedListAsync(input.Page, input.PageSize);
         } else {
 		@:return await query.OrderBuilder(input).ToPagedListAsync(input.Page, input.PageSize);
         }
