@@ -29,7 +29,7 @@ public class TestCodeGenDemo : EntityBase
     /// 数值
     /// </summary>
     [SugarColumn(ColumnDescription = "数值")]
-    public int Age { get; set; }
+    public int? Age { get; set; }
 
     /// <summary>
     /// 时间选择
@@ -41,41 +41,47 @@ public class TestCodeGenDemo : EntityBase
     /// 开关
     /// </summary>
     [SugarColumn(ColumnDescription = "开关")]
-    public bool IsOk { get; set; }
+    public bool? IsOk { get; set; }
 
     /// <summary>
     /// 外键(sys_user)
     /// </summary>
     [SugarColumn(ColumnDescription = "外键(sys_user)")]
-    public long UserId { get; set; }
+    public long? UserId { get; set; }
 
     /// <summary>
-    /// 树选择框(sys_org)
+    /// 树选择框1(sys_org)
     /// </summary>
-    [SugarColumn(ColumnDescription = "树选择框(sys_org)")]
-    public long OrgId { get; set; }
+    [SugarColumn(ColumnDescription = "树选择框1(sys_org)")]
+    public long? OrgId { get; set; }
+
+    /// <summary>
+    /// 树选择框2(sys_menu)
+    /// </summary>
+    [SugarColumn(ColumnDescription = "树选择框2(sys_menu)")]
+    public long? MenuId { get; set; }
 
     /// <summary>
     /// 字典1
     /// </summary>
     [SugarColumn(ColumnDescription = "字典1")]
-    public string Dict1 { get; set; }
+    public string? Dict1 { get; set; }
 
     /// <summary>
     /// 枚举1
     /// </summary>
     [SugarColumn(ColumnDescription = "枚举1")]
-    public string Enum1 { get; set; }
+    public int? Enum1 { get; set; }
 
     /// <summary>
     /// 常量1
     /// </summary>
     [SugarColumn(ColumnDescription = "常量1")]
-    public int Const1 { get; set; }
+    public int? Const1 { get; set; }
 
     /// <summary>
     /// 上传控件
     /// </summary>
     [SugarColumn(ColumnDescription = "上传控件")]
-    public long UploadImage { get; set; }
+    public string? UploadImage { get; set; }
 }

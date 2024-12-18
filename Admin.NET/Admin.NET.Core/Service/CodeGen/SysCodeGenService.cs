@@ -319,9 +319,9 @@ public class SysCodeGenService : IDynamicApiController, ITransient
     /// <summary>
     /// 获取库表信息
     /// </summary>
-    /// <param name="containSysTable"></param>
+    /// <param name="excludeSysTable">是否排除带SysTable属性的表</param>
     /// <returns></returns>
-    private async Task<IEnumerable<EntityInfo>> GetEntityInfos(bool containSysTable = false)
+    private async Task<IEnumerable<EntityInfo>> GetEntityInfos(bool excludeSysTable = false)
     {
         var types = new List<Type>();
         if (_codeGenOptions.EntityAssemblyNames != null)
@@ -357,7 +357,7 @@ public class SysCodeGenService : IDynamicApiController, ITransient
         foreach (var ct in cosType)
         {
             // 若实体贴[SysTable]特性，则禁止显示系统自带的
-            if (containSysTable && ct.IsDefined(typeof(SysTableAttribute), false))
+            if (excludeSysTable && ct.IsDefined(typeof(SysTableAttribute), false))
                 continue;
 
             var des = ct.GetCustomAttributes(typeof(DescriptionAttribute), false);
