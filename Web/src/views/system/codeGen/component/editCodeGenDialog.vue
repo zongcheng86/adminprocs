@@ -166,7 +166,8 @@
 									</el-select>
 								</el-form-item>
 							</el-col>
-							<el-divider border-style="dashed" content-position="center">
+
+							<!-- <el-divider border-style="dashed" content-position="center">
 								<div style="color: #b1b3b8">数据唯一性配置</div>
 							</el-divider>
 							<el-col :xs="24" :sm="24" :md="24" :lg="24" :xl="24" class="mb20">
@@ -203,7 +204,7 @@
 										</el-col>
 									</el-row>
 								</template>
-							</el-col>
+							</el-col> -->
 						</el-row>
 					</el-form>
 				</el-tab-pane>
@@ -384,7 +385,7 @@ const cancel = () => {
 
 // 提交
 const submit = () => {
-	//检查是否选中有模板
+	// 检查是否选中有模板
 	if (multipleSelection.value.length == 0) {
 		ElMessage({
 			message: `请选择模板`,
@@ -393,6 +394,7 @@ const submit = () => {
 		activeTab.value = 'template';
 		return;
 	}
+
 	let codeGenTemplateIds: any[] = [];
 	multipleSelection.value.forEach((item: any) => {
 		codeGenTemplateIds.push(item.id);

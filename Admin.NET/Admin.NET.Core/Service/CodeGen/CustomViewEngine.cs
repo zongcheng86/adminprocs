@@ -68,6 +68,8 @@ public class CustomViewEngine : ViewEngineModel
 
     private List<ColumnOuput> ColumnList { get; set; }
 
+    public List<TableUniqueConfigItem> TableUniqueConfigList { get; set; }
+
     public string GetColumnNetType(object tbName, object colName)
     {
         if (tbName == null || colName == null) return null;

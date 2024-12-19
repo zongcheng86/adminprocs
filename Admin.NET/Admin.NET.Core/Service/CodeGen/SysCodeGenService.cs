@@ -582,6 +582,7 @@ public class SysCodeGenService : IDynamicApiController, ITransient
             ClassName = input.TableName!, // 类名称
             PagePath = input.PagePath!, // 页面目录
             ProjectLastName = input.NameSpace!.Split('.').Last(), // 项目最后个名称，生成的时候赋值
+            TableUniqueConfigList = input.TableUniqueList ?? new(), // 唯一字段列表
             QueryWhetherList = queryWhetherList, // 查询条件
             TableField = tableFieldList, // 表字段配置信息
             IsJoinTable = joinTableList.Count > 0,//是否联表
