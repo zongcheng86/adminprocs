@@ -21,8 +21,6 @@ import { Local, Session } from '/@/utils/storage';
 import mittBus from '/@/utils/mitt';
 import setIntroduction from '/@/utils/setIconfont';
 // import Watermark from '/@/utils/watermark';
-import { SysConfigApi } from '/@/api-services';
-import { getAPI } from '/@/utils/axios-utils';
 
 // 引入组件
 const LockScreen = defineAsyncComponent(() => import('/@/layout/lockScreen/index.vue'));
@@ -98,7 +96,6 @@ watch(
 		deep: true,
 	}
 );
-
 
 // 阻止火狐浏览器在拖动时打开新窗口
 document.body.ondrop = function (event) {

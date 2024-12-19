@@ -1,12 +1,15 @@
 import { Local } from '/@/utils/storage';
 import { storeToRefs } from 'pinia';
 import { useThemeConfig } from '/@/stores/themeConfig';
-const storesThemeConfig = useThemeConfig();
-const { themeConfig } = storeToRefs(storesThemeConfig);
+
 import { SysConfigApi } from '/@/api-services';
 import { feature, getAPI } from '/@/utils/axios-utils';
+
+const storesThemeConfig = useThemeConfig();
+const { themeConfig } = storeToRefs(storesThemeConfig);
+
 // 加载系统信息
-export async function loadSysInfo  ()  {
+export async function loadSysInfo() {
 	const [err, res] = await feature(getAPI(SysConfigApi).apiSysConfigSysInfoGet());
 	if (err) {
 		// 置空 logo 地址
@@ -39,9 +42,12 @@ export async function loadSysInfo  ()  {
 		themeConfig.value.secondVer = data.sysSecondVer;
 		themeConfig.value.captcha = data.sysCaptcha;
 		// 开启强制修改密码
-		themeConfig.value.sysForceChangePassword = data.sysForceChangePassword;
+		themeConfig.value.forceChangePassword = data.sysForceChangePassword;
+		// 是否验证密码有效期
+		themeConfig.value.passwordExpirationTime = data.sysPasswordExpirationTime;
 		// 密码加解密公匙
 		window.__env__.VITE_SM_PUBLIC_KEY = data.publicKey;
+
 		// 更新 favicon
 		updateFavicon(data.sysLogo);
 
@@ -49,7 +55,7 @@ export async function loadSysInfo  ()  {
 		Local.remove('themeConfig');
 		Local.set('themeConfig', storesThemeConfig.themeConfig);
 	}
-};
+}
 
 // 更新 favicon
 const updateFavicon = (url: string): void => {
