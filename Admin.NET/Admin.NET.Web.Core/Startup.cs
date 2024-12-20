@@ -32,6 +32,7 @@ using System.Linq;
 using System.Text.Encodings.Web;
 using System.Text.Unicode;
 using System.Threading.Tasks;
+using Microsoft.Extensions.Configuration;
 
 namespace Admin.NET.Web.Core;
 
@@ -210,6 +211,19 @@ public class Startup : AppStartup
 
         // 验证码
         services.AddCaptcha();
+
+        var captchaCacheType = App.GetService<IConfiguration>().GetSection("CaptchaOptions:CacheType")?.Value;
+        if (captchaCacheType == "Redis")
+        {
+            var connectionString = App.GetService<IConfiguration>().GetSection("CaptchaOptions:RedisCacheString")?.Value;
+            // 如果使用redis分布式缓存
+            services.AddStackExchangeRedisCache(options =>
+            {
+                options.Configuration = connectionString;
+                options.InstanceName = "captcha:";
+            });
+        }
+
 
         // 控制台logo
         services.AddConsoleLogo();
