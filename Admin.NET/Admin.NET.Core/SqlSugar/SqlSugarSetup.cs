@@ -4,6 +4,8 @@
 //
 // 不得利用本项目从事危害国家安全、扰乱社会秩序、侵犯他人合法权益等法律法规禁止的活动！任何基于本项目二次开发而产生的一切法律纠纷和责任，我们不承担任何责任！
 
+using Lazy.Captcha.Core;
+
 namespace Admin.NET.Core;
 
 public static class SqlSugarSetup
@@ -22,10 +24,17 @@ public static class SqlSugarSetup
     {
         // 注册雪花Id
         var snowIdOpt = App.GetConfig<SnowIdOptions>("SnowId", true);
-        YitIdHelper.SetIdGenerator(snowIdOpt);
+        var cacheOpt = App.GetConfig<CacheOptions>("Cache", true);
+        if(cacheOpt.CacheType == "Memory")
+        {
+            YitIdHelper.SetIdGenerator(snowIdOpt);
+            SnowFlakeSingle.WorkId = snowIdOpt.WorkerId;
+        }
+        else
+        {
+            services.AddYitIdHelper(snowIdOpt);
+        }
 
-        // 自定义 SqlSugar 雪花ID算法
-        SnowFlakeSingle.WorkId = snowIdOpt.WorkerId;
         StaticConfig.CustomSnowFlakeFunc = () =>
         {
             return YitIdHelper.NextId();
