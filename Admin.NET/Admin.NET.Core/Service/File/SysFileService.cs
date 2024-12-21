@@ -138,8 +138,9 @@ public class SysFileService : IDynamicApiController, ITransient
         var filePath = Path.Combine(file.FilePath ?? "", file.Id + file.Suffix);
         if (_OSSProviderOptions.Enabled)
         {
-            var stream = await (await _OSSService.PresignedGetObjectAsync(file.BucketName, filePath, 5)).GetAsStreamAsync();
-            return new FileStreamResult(stream.Stream, "application/octet-stream") { FileDownloadName = fileName + file.Suffix };
+            var httpRemoteService = App.GetRequiredService<IHttpRemoteService>();
+            var stream = await httpRemoteService.GetAsStreamAsync(await _OSSService.PresignedGetObjectAsync(file.BucketName, filePath, 5));
+            return new FileStreamResult(stream, "application/octet-stream") { FileDownloadName = fileName + file.Suffix };
         }
 
         if (App.Configuration["SSHProvider:Enabled"].ToBoolean())

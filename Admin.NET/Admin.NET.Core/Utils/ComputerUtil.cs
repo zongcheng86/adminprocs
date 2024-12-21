@@ -152,7 +152,8 @@ public static class ComputerUtil
         try
         {
             var url = "https://www.ip.cn/api/index?ip&type=0";
-            var str = url.GetAsStringAsync().GetAwaiter().GetResult();
+            var httpRemoteService = App.GetRequiredService<IHttpRemoteService>();
+            var str = httpRemoteService.GetAsStringAsync(url).GetAwaiter().GetResult();
             var resp = JSON.Deserialize<IpCnResp>(str);
             return resp.Ip + " " + resp.Address;
         }

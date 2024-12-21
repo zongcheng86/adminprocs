@@ -161,7 +161,8 @@ public class SysRegionService : IDynamicApiController, ITransient
         var syncLevel = await _sysConfigService.GetConfigValueByCode<int>(ConfigConst.SysRegionSyncLevel);
         if (syncLevel is < 1 or > 5) syncLevel = 3; // 默认区县级
 
-        var html = await "http://xzqh.mca.gov.cn/map".GetAsStringAsync();
+        var httpRemoteService = App.GetRequiredService<IHttpRemoteService>();
+        var html = await httpRemoteService.GetAsStringAsync("http://xzqh.mca.gov.cn/map");
         var municipalityList = new List<string> { "北京", "天津", "上海", "重庆" };
         var provList = Regex.Match(html, @"(?<=var json = )(\[\{.*?\}\])(?=;)").Value.ToJsonEntity<List<Dictionary<string, string>>>();
         foreach (var dict1 in provList)
@@ -224,11 +225,11 @@ public class SysRegionService : IDynamicApiController, ITransient
         // 获取选择数据
         async Task<List<Dictionary<string, string>>> GetSelectList(string prov, string prefecture = null)
         {
-            var json = await "http://xzqh.mca.gov.cn/selectJson".SetQueries(new
+            var json = await httpRemoteService.PostAsStringAsync("http://xzqh.mca.gov.cn/selectJson", builder => builder.SetJsonContent(new
             {
                 shengji = prov,
                 diji = prefecture,
-            }).PostAsStringAsync();
+            }));
             return json.ToJsonEntity<List<Dictionary<string, string>>>();
         }
     }
@@ -247,7 +248,8 @@ public class SysRegionService : IDynamicApiController, ITransient
         var syncLevel = await _sysConfigService.GetConfigValueByCode<int>(ConfigConst.SysRegionSyncLevel);
         if (syncLevel is < 1 or > 5) syncLevel = 3; // 默认区县级
 
-        var res = await $"https://restapi.amap.com/v3/config/district?subdistrict={syncLevel}&key={key}".GetAsync();
+        var httpRemoteService = App.GetRequiredService<IHttpRemoteService>();
+        var res = await httpRemoteService.GetAsync($"https://restapi.amap.com/v3/config/district?subdistrict={syncLevel}&key={key}");
         if (!res.IsSuccessStatusCode) return;
 
         var gdResponse = JSON.Deserialize<GDResponse<List<GDRegionResponse>>>(res.Content.ReadAsStringAsync().Result);
