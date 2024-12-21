@@ -227,4 +227,19 @@ public class SysCommonService : IDynamicApiController, ITransient
             throw Oops.Oh($"获取机器码失败：{ex.Message}");
         }
     }
+
+    /// <summary>
+    /// 性能压力测试 🔖
+    /// </summary>
+    /// <returns></returns>
+    [DisplayName("性能压力测试")]
+    public async Task<StressTestHarnessResult> StressTest(StressTestInput input)
+    {
+        var httpRemoteService = App.GetRequiredService<IHttpRemoteService>();
+        var stressTestHarnessResult = await httpRemoteService.SendAsync(HttpRequestBuilder.StressTestHarness(input.RequestUri)
+            .SetNumberOfRequests(input.NumberOfRequests) // 并发请求数量
+            .SetNumberOfRounds(input.NumberOfRounds) // 压测轮次
+            .SetMaxDegreeOfParallelism(input.MaxDegreeOfParallelism)); // 最大并发度
+        return stressTestHarnessResult;
+    }
 }
