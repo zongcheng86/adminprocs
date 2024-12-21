@@ -18,8 +18,7 @@ public class SysNoticeService : IDynamicApiController, ITransient
     private readonly SqlSugarRepository<SysNoticeUser> _sysNoticeUserRep;
     private readonly SysOnlineUserService _sysOnlineUserService;
 
-    public SysNoticeService(
-        UserManager userManager,
+    public SysNoticeService(UserManager userManager,
         SqlSugarRepository<SysUser> sysUserRep,
         SqlSugarRepository<SysNotice> sysNoticeRep,
         SqlSugarRepository<SysNoticeUser> sysNoticeUserRep,

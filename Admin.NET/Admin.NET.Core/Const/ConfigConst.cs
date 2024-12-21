@@ -117,6 +117,11 @@ public class ConfigConst
     public const string SysPasswordRecord = "sys_password_record";
 
     /// <summary>
+    /// 显示系统更新日志
+    /// </summary>
+    public const string SysUpgrade = "sys_upgrade";
+
+    /// <summary>
     /// Default 分组
     /// </summary>
     public const string SysDefaultGroup = "Default";

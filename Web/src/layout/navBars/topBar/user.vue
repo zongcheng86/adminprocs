@@ -84,6 +84,7 @@
 		<Search ref="searchRef" />
 		<OnlineUser ref="onlineUserRef" />
 		<ChangePassword ref="changePasswordRef" />
+		<UpgradeInfo ref="upgradeInfoRef" />
 	</div>
 </template>
 
@@ -105,13 +106,14 @@ import { signalR } from '/@/views/system/onlineUser/signalR';
 import { Avatar, CircleCloseFilled, Loading, Lock } from '@element-plus/icons-vue';
 
 import { clearAccessTokens, getAPI } from '/@/utils/axios-utils';
-import { SysAuthApi, SysNoticeApi, SysUserApi } from '/@/api-services/api';
+import { SysAuthApi, SysNoticeApi, SysUpgradeApi, SysUserApi } from '/@/api-services/api';
 
 // 引入组件
 const UserNews = defineAsyncComponent(() => import('/@/layout/navBars/topBar/userNews.vue'));
 const Search = defineAsyncComponent(() => import('/@/layout/navBars/topBar/search.vue'));
 const OnlineUser = defineAsyncComponent(() => import('/@/views/system/onlineUser/index.vue'));
 const ChangePassword = defineAsyncComponent(() => import('/@/views/system/user/component/changePassword.vue'));
+const UpgradeInfo = defineAsyncComponent(() => import('/@/views/system/upgrade/component/upgradeInfo.vue'));
 
 // 定义变量内容
 const { locale, t } = useI18n();
@@ -123,6 +125,7 @@ const { themeConfig } = storeToRefs(storesThemeConfig);
 const searchRef = ref();
 const onlineUserRef = ref();
 const changePasswordRef = ref();
+const upgradeInfoRef = ref();
 const state = reactive({
 	isScreenfull: false,
 	disabledI18n: 'zh-cn',
@@ -262,6 +265,12 @@ onMounted(async () => {
 	// 	// 设置已读
 	// 	notice.readStatus = 1;
 	// });
+
+	// 加载系统更新日志
+	var res1 = await getAPI(SysUpgradeApi).apiSysUpgradeLastUnReadGet();
+	if (res1.data.result != null) {
+		upgradeInfoRef.value?.openDialog(res1.data.result);
+	}
 
 	// 是否修改密码
 	await changePassword();
