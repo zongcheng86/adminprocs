@@ -101,6 +101,9 @@
 						<template #row_value="{ row }">
 							<el-tag :type="row.tagType" :style="row.styleSetting" :class="row.classSetting">{{ row.value }}</el-tag>
 						</template>
+						<template #row_name="{ row }">
+							{{ row.name == null ? row.value : row.name }}
+						</template>
 						<template #row_extData="{ row }">
 							<el-tag type="warning" v-if="row.extData == null || row.extData == ''">空</el-tag>
 							<el-tag type="success" v-else>有值</el-tag>
@@ -290,7 +293,7 @@ const optionsDictData = useVxeTable<SysDictData>(
 			{ type: 'seq', title: '序号', width: 60, fixed: 'left' },
 			{ field: 'value', title: '字典值', minWidth: 90, showOverflow: 'tooltip', slots: { default: 'row_value' } },
 			{ field: 'code', title: '编码', minWidth: 120, showOverflow: 'tooltip' },
-			{ field: 'name', title: '名称', minWidth: 120, showOverflow: 'tooltip' },
+			{ field: 'name', title: '名称', minWidth: 120, showOverflow: 'tooltip', slots: { default: 'row_name' } },
 			{ field: 'extData', title: '拓展数据', showOverflow: 'tooltip', slots: { default: 'row_extData' } },
 			{ field: 'orderNo', title: '排序', width: 80, showOverflow: 'tooltip' },
 			{ field: 'status', title: '状态', width: 80, showOverflow: 'tooltip', slots: { default: 'row_status' } },

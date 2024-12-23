@@ -63,6 +63,9 @@ public class SysOrgService : IDynamicApiController, ITransient
         }
         else
         {
+            // 当前用户所属机构Id（权限控制）
+            input.Id = input.Id == 0 ? _userManager.OrgId : input.Id;
+
             orgTree = await iSugarQueryable.ToTreeAsync(u => u.Children, u => u.Pid, input.Id, userOrgIdList.Select(d => (object)d).ToArray());
             // 递归禁用没权限的机构（防止用户修改或创建无权的机构和用户）
             HandlerOrgTree(orgTree, userOrgIdList);
@@ -72,7 +75,7 @@ public class SysOrgService : IDynamicApiController, ITransient
         if (sysOrg == null) return orgTree;
 
         sysOrg.Children = orgTree;
-        orgTree = new List<SysOrg> { sysOrg };
+        orgTree = [sysOrg];
         return orgTree;
     }
 
