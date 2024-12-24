@@ -262,6 +262,7 @@ const close = () => {
 	overflow: auto;
 	overflow-x: hidden;
 	padding: 4px;
+	margin-bottom: 50px;
 }
 .widgets-aside {
 	width: 360px;
