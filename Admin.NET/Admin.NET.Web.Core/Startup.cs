@@ -19,7 +19,9 @@ using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.HttpOverrides;
 using Microsoft.AspNetCore.ResponseCompression;
+using Microsoft.Extensions.Caching.Distributed;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.DependencyInjection.Extensions;
 using Microsoft.Extensions.FileProviders;
 using Microsoft.Extensions.Hosting;
 using Newtonsoft.Json;
@@ -208,8 +210,11 @@ public class Startup : AppStartup
         // 系统日志
         services.AddLoggingSetup();
 
+        services.AddSingleton<IDistributedCache, DistributedCache>();
         // 验证码
         services.AddCaptcha();
+        
+
 
         // 控制台logo
         services.AddConsoleLogo();
