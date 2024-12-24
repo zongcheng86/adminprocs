@@ -239,7 +239,11 @@ public class SysCommonService : IDynamicApiController, ITransient
         var stressTestHarnessResult = await httpRemoteService.SendAsync(HttpRequestBuilder.StressTestHarness(input.RequestUri)
             .SetNumberOfRequests(input.NumberOfRequests) // 并发请求数量
             .SetNumberOfRounds(input.NumberOfRounds) // 压测轮次
-            .SetMaxDegreeOfParallelism(input.MaxDegreeOfParallelism)); // 最大并发度
+            .SetMaxDegreeOfParallelism(input.MaxDegreeOfParallelism), // 最大并发度
+            builder => builder.WithHeaders(input.Headers)
+                              .WithQueryParameters(input.QueryParameters)
+                              .WithPathParameters(input.PathParameters)
+                              .SetJsonContent(input.JsonContent));
         return stressTestHarnessResult;
     }
 }
