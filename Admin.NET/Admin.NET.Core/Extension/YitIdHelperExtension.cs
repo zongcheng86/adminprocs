@@ -14,7 +14,7 @@ public static class YitIdHelperExtension
     private const string MainLockName = "IdGen:WorkerId:Lock";
     private const string MainValueKey = "IdGen:WorkerId:Value";
 
-    private static readonly List<string> _workIds = new();
+    private static readonly List<string> _workIds = [];
     private static SnowIdOptions _options;
 
     public static void AddYitIdHelper(this IServiceCollection services, SnowIdOptions options)
@@ -84,7 +84,7 @@ public static class YitIdHelperExtension
                     continue;
                 }
 
-                Console.WriteLine($"###########当前应用WorkId:【{workIdStr}】###########");
+                Console.WriteLine($"############ 当前应用雪花WorkId:【{workIdStr}】############");
 
                 long workId = workIdStr.ParseToLong();
                 if (workId < minWorkId || workId > maxWorkId)
@@ -102,7 +102,7 @@ public static class YitIdHelperExtension
                 break;
             }
 
-            if (string.IsNullOrWhiteSpace(workIdKey)) throw Oops.Oh("未设置有效的机器码,启动失败");
+            if (string.IsNullOrWhiteSpace(workIdKey)) throw Oops.Oh("未设置有效的机器码，启动失败");
 
             // 开一个任务设置当前workId过期时间
             Task.Run(() =>

@@ -14,6 +14,12 @@ namespace Admin.NET.Application.Entity;
 public class TestCodeGenDemo : EntityBase
 {
     /// <summary>
+    /// 重写主键类型
+    /// </summary>
+    [SugarColumn(ColumnName = "Id", ColumnDescription = "主键Id", IsPrimaryKey = true, IsIdentity = false)]
+    public new Guid Id { get; set; }
+
+    /// <summary>
     /// 文本
     /// </summary>
     [SugarColumn(ColumnDescription = "文本", Length = 128)]

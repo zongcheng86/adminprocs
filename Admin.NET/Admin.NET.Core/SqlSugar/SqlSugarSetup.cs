@@ -209,15 +209,26 @@ public static class SqlSugarSetup
             // 若正在处理种子数据则直接返回
             if (_isHandlingSeedData) return;
 
-            // 新增/插入
+            // 新增/插入 操作
             if (entityInfo.OperationType == DataFilterType.InsertByObject)
             {
-                // 若主键是长整型且空且不是自增类型则赋值雪花Id
-                if (entityInfo.EntityColumnInfo.IsPrimarykey && !entityInfo.EntityColumnInfo.IsIdentity && entityInfo.EntityColumnInfo.PropertyInfo.PropertyType == typeof(long))
+                // 若是主键且非自增类型
+                if (entityInfo.EntityColumnInfo.IsPrimarykey && !entityInfo.EntityColumnInfo.IsIdentity)
                 {
-                    var id = entityInfo.EntityColumnInfo.PropertyInfo.GetValue(entityInfo.EntityValue);
-                    if (id == null || (long)id == 0)
-                        entityInfo.SetValue(YitIdHelper.NextId());
+                    // 雪花Id类型（长整型且空则赋值）
+                    if (entityInfo.EntityColumnInfo.PropertyInfo.PropertyType == typeof(long))
+                    {
+                        var id = entityInfo.EntityColumnInfo.PropertyInfo.GetValue(entityInfo.EntityValue);
+                        if (id == null || (long)id == 0)
+                            entityInfo.SetValue(YitIdHelper.NextId());
+                    }
+                    // Guid类型（空则赋值）
+                    else if (entityInfo.EntityColumnInfo.PropertyInfo.PropertyType == typeof(Guid))
+                    {
+                        var id = entityInfo.EntityColumnInfo.PropertyInfo.GetValue(entityInfo.EntityValue);
+                        if (id == null)
+                            entityInfo.SetValue(Guid.NewGuid());
+                    }
                 }
                 // 若创建时间为空则赋值当前时间
                 else if (entityInfo.PropertyName == nameof(EntityBase.CreateTime))
@@ -256,7 +267,7 @@ public static class SqlSugarSetup
                         entityInfo.SetValue(App.User.FindFirst(ClaimConst.OrgName)?.Value);
                 }
             }
-            // 编辑/更新
+            // 编辑/更新 操作
             else if (entityInfo.OperationType == DataFilterType.UpdateByObject)
             {
                 if (entityInfo.PropertyName == nameof(EntityBase.UpdateTime))
