@@ -22,15 +22,8 @@ public static class SqlSugarSetup
     {
         // 注册雪花Id
         var snowIdOpt = App.GetConfig<SnowIdOptions>("SnowId", true);
-        if (App.GetConfig<CacheOptions>("Cache", true).CacheType == CacheTypeEnum.Memory.ToString())
-        {
-            YitIdHelper.SetIdGenerator(snowIdOpt);
-            SnowFlakeSingle.WorkId = snowIdOpt.WorkerId;
-        }
-        else
-        {
-            services.AddYitIdHelper(snowIdOpt);
-        }
+
+        services.AddYitIdHelper(snowIdOpt);
 
         StaticConfig.CustomSnowFlakeFunc = () =>
         {

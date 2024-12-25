@@ -19,6 +19,14 @@ public static class YitIdHelperExtension
 
     public static void AddYitIdHelper(this IServiceCollection services, SnowIdOptions options)
     {
+        if (App.GetConfig<CacheOptions>("Cache", true).CacheType == CacheTypeEnum.Memory.ToString())
+        {
+            YitIdHelper.SetIdGenerator(options);
+            SnowFlakeSingle.WorkId = options.WorkerId;
+            Console.WriteLine($"###########当前应用WorkId:【{options.WorkerId}】###########");
+            return;
+        }
+
         _options = options;
 
         // 排除开发环境和Windows服务器
