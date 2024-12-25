@@ -1,5 +1,9 @@
 <template>
 	<div class="syslogvis-container">
+		<el-card shadow="hover" :body-style="{ padding: '5px 5px 0 5px' }">
+			<scEcharts v-if="echartsOption.series.data" height="200px" :option="echartsOption" @clickData="clickData"></scEcharts>
+		</el-card>
+
 		<el-card shadow="hover" :body-style="{ padding: '5px 5px 0 5px', display: 'flex', width: '100%', height: '100%', alignItems: 'start' }">
 			<el-form :model="state.queryParams" ref="queryForm" :show-message="false" :inlineMessage="true" label-width="auto" style="flex: 1 1 0%">
 				<el-row :gutter="10">
@@ -84,20 +88,22 @@ import { useDateTimeShortCust } from '/@/hooks/dateTimeShortCust';
 import { VxeGridInstance, VxeGridListeners, VxeGridPropTypes } from 'vxe-table';
 import { useVxeTable } from '/@/hooks/useVxeTableOptionsHook';
 import { Local } from '/@/utils/storage';
+import { formatDate } from '/@/utils/formatTime';
 
 import { getAPI } from '/@/utils/axios-utils';
 import { SysLogVisApi } from '/@/api-services';
 import { SysLogVis, PageLogInput } from '/@/api-services/models';
 
 const VisMap = defineAsyncComponent(() => import('./component/visMap.vue'));
+const scEcharts = defineAsyncComponent(() => import('/@/components/scEcharts/index.vue'));
 
 const xGrid = ref<VxeGridInstance>();
 const mapRef = ref<InstanceType<typeof VisMap>>();
 const shortcuts = useDateTimeShortCust();
 const state = reactive({
 	queryParams: {
-		startTime: undefined,
-		endTime: undefined,
+		startTime: undefined as any,
+		endTime: undefined as any,
 		status: undefined,
 		actionName: undefined,
 		account: undefined,
@@ -109,6 +115,64 @@ const state = reactive({
 		defaultSort: { field: 'id', order: 'desc', descStr: 'desc' },
 	},
 	title: '',
+	logMaxValue: 1,
+});
+
+const echartsOption = ref({
+	title: {
+		top: 30,
+		left: 'center',
+		text: '日志统计',
+		show: false,
+	},
+	tooltip: {
+		formatter: function (p: any) {
+			return p.data[1] + ' 数据量：' + p.data[0];
+		},
+	},
+	visualMap: {
+		show: true,
+		// inRange: {
+		// 	color: ['#fbeee2', '#f2cac9', '#efafad', '#f19790', '#f1908c', '#f17666', '#f05a46', '#ed3b2f', '#ec2b24', '#de2a18'],
+		// },
+		min: 0,
+		max: 1000,
+		maxOpen: {
+			type: 'piecewise',
+		},
+		type: 'piecewise',
+		orient: 'horizontal',
+		left: 'right',
+	},
+	calendar: {
+		top: 30,
+		left: 30,
+		right: 30,
+		bottom: 30,
+		cellSize: ['auto', 20],
+		range: ['', ''],
+		splitLine: true,
+		dayLabel: {
+			firstDay: 1,
+			nameMap: 'ZH',
+		},
+		itemStyle: {
+			color: '#ccc',
+			borderWidth: 3,
+			borderColor: '#fff',
+		},
+		monthLabel: {
+			nameMap: ['一月', '二月', '三月', '四月', '五月', '六月', '七月', '八月', '九月', '十月', '十一月', '十二月'],
+		},
+		yearLabel: {
+			show: false,
+		},
+	},
+	series: {
+		type: 'heatmap',
+		coordinateSystem: 'calendar',
+		data: [],
+	},
 });
 
 // 本地存储参数
@@ -150,9 +214,35 @@ const options = useVxeTable<SysLogVis>(
 );
 
 // 页面初始化
-onMounted(() => {
+onMounted(async () => {
 	state.localPageParam = Local.get(localPageParamKey) || state.localPageParam;
+
+	await getYearDayStatsData();
 });
+
+// 获取统计日志数据
+const getYearDayStatsData = async () => {
+	let data = [] as any;
+	var res = await getAPI(SysLogVisApi).apiSysLogVisYearDayStatsGet();
+	res.data.result?.forEach((item: any) => {
+		data.push([item.date, item.count]);
+
+		if (item.count > state.logMaxValue) state.logMaxValue = item.count; // 计算最大值
+	});
+	echartsOption.value.visualMap.max = state.logMaxValue;
+	echartsOption.value.series.data = data;
+	echartsOption.value.calendar.range = [data[0][0], data[data.length - 1][0]];
+};
+
+// 点击统计日志返回的数据
+const clickData = (e: any) => {
+	if (e[1] < 1) return ElMessage.warning('没有日志数据');
+	state.queryParams.startTime = e[0];
+	var today = new Date(state.queryParams.startTime);
+	let endTime = today.setDate(today.getDate() + 1);
+	state.queryParams.endTime = formatDate(new Date(endTime), 'YYYY-mm-dd');
+	xGrid.value?.commitProxy('query');
+};
 
 // 查询api
 const handleQueryApi = async (page: VxeGridPropTypes.ProxyAjaxQueryPageParams, sort: VxeGridPropTypes.ProxyAjaxQuerySortCheckedParams) => {

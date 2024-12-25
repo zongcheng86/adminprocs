@@ -63,6 +63,11 @@ export default {
 			let myChart = echarts.init(this.$refs.scEcharts, 'T');
 			myChart.setOption(this.myOptions);
 			this.myChart = myChart;
+
+			myChart.on('click', (evt) => {
+				this.$emit('clickData', evt.value);
+			});
+
 			window.addEventListener('resize', () => myChart.resize());
 		},
 	},

@@ -69,4 +69,34 @@ public class SysLogVisService : IDynamicApiController, ITransient
                 LogDateTime = u.LogDateTime
             }).ToListAsync();
     }
+
+    /// <summary>
+    /// 按天数统计操作日志 🔖
+    /// </summary>
+    /// <returns></returns>
+    [DisplayName("按天数统计操作日志")]
+    public async Task<List<StatLogOutput>> GetYearDayStats()
+    {
+        var _db = _sysLogVisRep.AsSugarClient();
+
+        var now = DateTime.Now;
+        var days = (now - now.AddYears(-1)).Days + 1;
+        var day365 = Enumerable.Range(0, days).Select(u => now.AddDays(-u)).ToList();
+        var queryableLeft = _db.Reportable(day365).ToQueryable<DateTime>();
+
+        var queryableRight = _db.Queryable<SysLogVis>(); //.SplitTable(tab => tab);
+        var list = await _db.Queryable(queryableLeft, queryableRight, JoinType.Left,
+            (x1, x2) => x1.ColumnName.Date == x2.CreateTime.Date)
+            .GroupBy((x1, x2) => x1.ColumnName)
+            .Select((x1, x2) => new StatLogOutput
+            {
+                Count = SqlFunc.AggregateSum(SqlFunc.IIF(x2.Id > 0, 1, 0)),
+                Date = x1.ColumnName.ToString("yyyy-MM-dd")
+            })
+            .MergeTable()
+            .OrderBy(x => x.Date)
+            .ToListAsync();
+
+        return list;
+    }
 }

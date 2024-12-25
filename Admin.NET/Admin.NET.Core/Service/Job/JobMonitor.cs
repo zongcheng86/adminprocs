@@ -20,7 +20,7 @@ public class JobMonitor : IJobMonitor
         var serviceScope = scopeFactory.CreateScope();
         _sysConfigService = serviceScope.ServiceProvider.GetRequiredService<SysConfigService>();
         _eventPublisher = serviceScope.ServiceProvider.GetRequiredService<IEventPublisher>();
-        _logger = serviceScope.ServiceProvider.GetRequiredService<ILogger<JobMonitor>>(); ;
+        _logger = serviceScope.ServiceProvider.GetRequiredService<ILogger<JobMonitor>>();
     }
 
     public Task OnExecutingAsync(JobExecutingContext context, CancellationToken stoppingToken)
@@ -30,19 +30,18 @@ public class JobMonitor : IJobMonitor
 
     public async Task OnExecutedAsync(JobExecutedContext context, CancellationToken stoppingToken)
     {
-        if (context.Exception != null)
+        if (context.Exception == null) return;
+
+        var errorInfo = $"【{context.Trigger.Description}】定时任务错误：{context.Exception}";
+        if (await _sysConfigService.GetConfigValueByCode<bool>(ConfigConst.SysErrorMail))
         {
-            var errorInfo = $"【{context.Trigger.Description}】定时任务错误：{context.Exception}";
-            if (await _sysConfigService.GetConfigValueByCode<bool>(ConfigConst.SysErrorMail))
-            {
-                // 将异常作业发送到邮件
-                await _eventPublisher.PublishAsync(CommonConst.SendErrorMail, errorInfo, stoppingToken);
-            }
-            else
-            {
-                //将异常信息存储本地记录
-                _logger.LogError(errorInfo);
-            }
+            // 将异常作业发送到邮件
+            await _eventPublisher.PublishAsync(CommonConst.SendErrorMail, errorInfo, stoppingToken);
+        }
+        else
+        {
+            // 将异常信息存储本地记录
+            _logger.LogError(errorInfo);
         }
     }
 }
