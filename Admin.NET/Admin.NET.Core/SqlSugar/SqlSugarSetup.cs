@@ -22,13 +22,10 @@ public static class SqlSugarSetup
     {
         // 注册雪花Id
         var snowIdOpt = App.GetConfig<SnowIdOptions>("SnowId", true);
-
         services.AddYitIdHelper(snowIdOpt);
 
-        StaticConfig.CustomSnowFlakeFunc = () =>
-        {
-            return YitIdHelper.NextId();
-        };
+        // 自定义雪花Id算法
+        StaticConfig.CustomSnowFlakeFunc = YitIdHelper.NextId;
         // 配置字符串表达式
         StaticConfig.DynamicExpressionParserType = typeof(DynamicExpressionParser);
         StaticConfig.DynamicExpressionParsingConfig = new ParsingConfig

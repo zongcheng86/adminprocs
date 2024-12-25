@@ -23,7 +23,7 @@ public static class YitIdHelperExtension
         {
             YitIdHelper.SetIdGenerator(options);
             SnowFlakeSingle.WorkId = options.WorkerId;
-            Console.WriteLine($"###########当前应用WorkId:【{options.WorkerId}】###########");
+            Console.WriteLine($"############ 当前应用雪花WorkId:【{options.WorkerId}】############");
             return;
         }
 
