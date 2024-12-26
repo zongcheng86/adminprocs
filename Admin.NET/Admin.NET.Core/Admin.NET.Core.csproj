@@ -18,9 +18,9 @@
     <PackageReference Include="AspectCore.Extensions.Reflection" Version="2.4.0" />
     <PackageReference Include="AspNetCoreRateLimit" Version="5.0.0" />
     <PackageReference Include="Elastic.Clients.Elasticsearch" Version="8.16.3" />
-    <PackageReference Include="Furion.Extras.Authentication.JwtBearer" Version="4.9.6.18" />
-    <PackageReference Include="Furion.Extras.ObjectMapper.Mapster" Version="4.9.6.18" />
-    <PackageReference Include="Furion.Pure" Version="4.9.6.18" />
+    <PackageReference Include="Furion.Extras.Authentication.JwtBearer" Version="4.9.6.19" />
+    <PackageReference Include="Furion.Extras.ObjectMapper.Mapster" Version="4.9.6.19" />
+    <PackageReference Include="Furion.Pure" Version="4.9.6.19" />
     <PackageReference Include="Hardware.Info" Version="101.0.0" />
     <PackageReference Include="Hashids.net" Version="1.7.0" />
     <PackageReference Include="IPTools.China" Version="1.6.0" />
