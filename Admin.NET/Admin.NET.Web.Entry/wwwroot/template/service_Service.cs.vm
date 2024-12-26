@@ -122,8 +122,8 @@ if (@column.QueryWhether == "Y"){
 } else {
             @:.Select<@(@Model.ClassName)Output>();
 }
-		@if(@Model.TableField.Any(x=>x.EffectType == "ForeignKey")){
-        @:return await query.OrderBuilder(input,"[u].","[@(PKName)]").ToPagedListAsync(input.Page, input.PageSize);
+		@if(@Model.TableField.Any(x=>x.EffectType == "ForeignKey"||x.EffectType == "ApiTreeSelector")){
+        @:return await query.MergeTable().OrderBuilder(input).ToPagedListAsync(input.Page, input.PageSize);
         } else {
 		@:return await query.OrderBuilder(input).ToPagedListAsync(input.Page, input.PageSize);
         }
