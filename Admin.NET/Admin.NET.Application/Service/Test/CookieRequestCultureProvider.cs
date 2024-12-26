@@ -4,32 +4,14 @@
 //
 // 不得利用本项目从事危害国家安全、扰乱社会秩序、侵犯他人合法权益等法律法规禁止的活动！任何基于本项目二次开发而产生的一切法律纠纷和责任，我们不承担任何责任！
 
-namespace Admin.NET.Core.Service;
+using Microsoft.AspNetCore.Localization;
 
-public class LogVisOutput
+namespace Admin.NET.Application.Service.Test;
+
+public class CookieNameCultureProvider : CookieRequestCultureProvider
 {
-    /// <summary>
-    /// 登录地点
-    /// </summary>
-    public string Location { get; set; }
-
-    /// <summary>
-    /// 经度
-    /// </summary>
-    public double? Longitude { get; set; }
-
-    /// <summary>
-    /// 纬度
-    /// </summary>
-    public double? Latitude { get; set; }
-
-    /// <summary>
-    /// 真实姓名
-    /// </summary>
-    public string RealName { get; set; }
-
-    /// <summary>
-    /// 日志时间
-    /// </summary>
-    public DateTime? LogDateTime { get; set; }
+    public CookieNameCultureProvider()
+    {
+        CookieName = "zuohuaijun";
+    }
 }

@@ -218,7 +218,7 @@ export const SysLogOpApiAxiosParamCreator = function (configuration?: Configurat
         },
         /**
          * 
-         * @summary 按天数统计操作日志 🔖
+         * @summary 按年按天数统计消息日志 🔖
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
@@ -325,7 +325,7 @@ export const SysLogOpApiFp = function(configuration?: Configuration) {
         },
         /**
          * 
-         * @summary 按天数统计操作日志 🔖
+         * @summary 按年按天数统计消息日志 🔖
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
@@ -386,7 +386,7 @@ export const SysLogOpApiFactory = function (configuration?: Configuration, baseP
         },
         /**
          * 
-         * @summary 按天数统计操作日志 🔖
+         * @summary 按年按天数统计消息日志 🔖
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
@@ -448,7 +448,7 @@ export class SysLogOpApi extends BaseAPI {
     }
     /**
      * 
-     * @summary 按天数统计操作日志 🔖
+     * @summary 按年按天数统计消息日志 🔖
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      * @memberof SysLogOpApi

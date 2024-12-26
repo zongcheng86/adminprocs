@@ -39,7 +39,6 @@
 import { reactive, ref } from 'vue';
 import { useUserInfo } from '/@/stores/userInfo';
 import { storeToRefs } from 'pinia';
-import { formatDate } from '/@/utils/formatTime';
 import Editor from '/@/components/editor/index.vue';
 
 import { signalR } from '../signalR';
@@ -49,7 +48,7 @@ const { userInfos } = storeToRefs(stores);
 const props = defineProps({
 	title: String,
 });
-const emits = defineEmits(['handleQuery']);
+// const emits = defineEmits(['handleQuery']);
 const ruleFormRef = ref();
 const state = reactive({
 	isShowDialog: false,
@@ -62,12 +61,10 @@ const openDialog = (row: any) => {
 
 	var receiveUser = JSON.parse(JSON.stringify(row));
 	state.ruleForm.receiveUserId = receiveUser.userId;
-	state.ruleForm.receiveUserName = receiveUser.realName;
+	state.ruleForm.receiveUserName = receiveUser.realName + '/' + receiveUser.userName;
 	state.ruleForm.connectionId = receiveUser.connectionId;
 
 	state.ruleForm.sendUserId = userInfos.value.id;
-	state.ruleForm.sendUserName = userInfos.value.realName;
-	state.ruleForm.sendTime = formatDate(new Date(), 'YYYY-mm-dd HH:MM:SS');
 	state.isShowDialog = true;
 };
 

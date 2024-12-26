@@ -28,6 +28,11 @@ public class CommonConst
     public const string AddExLog = "Add:ExLog";
 
     /// <summary>
+    /// 事件-增加消息日志
+    /// </summary>
+    public const string AddMsgLog = "Add:MsgLog";
+
+    /// <summary>
     /// 事件-发送异常邮件
     /// </summary>
     public const string SendErrorMail = "Send:ErrorMail";

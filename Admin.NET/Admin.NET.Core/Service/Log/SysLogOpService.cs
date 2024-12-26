@@ -83,10 +83,10 @@ public class SysLogOpService : IDynamicApiController, ITransient
     }
 
     /// <summary>
-    /// 按天数统计操作日志 🔖
+    /// 按年按天数统计消息日志 🔖
     /// </summary>
     /// <returns></returns>
-    [DisplayName("按天数统计操作日志")]
+    [DisplayName("按年按天数统计消息日志")]
     public async Task<List<StatLogOutput>> GetYearDayStats()
     {
         var _db = _sysLogOpRep.AsSugarClient();

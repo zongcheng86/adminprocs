@@ -12,7 +12,6 @@
  * Do not edit the class manually.
  */
 
-import { MessageTypeEnum } from './message-type-enum';
  /**
  * 
  *
@@ -22,42 +21,12 @@ import { MessageTypeEnum } from './message-type-enum';
 export interface MessageInput {
 
     /**
-     * 接收者用户Id
-     *
-     * @type {number}
-     * @memberof MessageInput
-     */
-    receiveUserId?: number;
-
-    /**
-     * 接收者名称
-     *
-     * @type {string}
-     * @memberof MessageInput
-     */
-    receiveUserName?: string | null;
-
-    /**
-     * 用户ID列表
-     *
-     * @type {Array<number>}
-     * @memberof MessageInput
-     */
-    userIds?: Array<number> | null;
-
-    /**
      * 消息标题
      *
      * @type {string}
      * @memberof MessageInput
      */
     title?: string | null;
-
-    /**
-     * @type {MessageTypeEnum}
-     * @memberof MessageInput
-     */
-    messageType?: MessageTypeEnum;
 
     /**
      * 消息内容
@@ -70,24 +39,24 @@ export interface MessageInput {
     /**
      * 发送者Id
      *
-     * @type {string}
+     * @type {number}
      * @memberof MessageInput
      */
-    sendUserId?: string | null;
+    sendUserId?: number;
 
     /**
-     * 发送者名称
+     * 接收者Id
      *
-     * @type {string}
+     * @type {number}
      * @memberof MessageInput
      */
-    sendUserName?: string | null;
+    receiveUserId?: number;
 
     /**
-     * 发送时间
+     * 接收者Id集合
      *
-     * @type {Date}
+     * @type {Array<number>}
      * @memberof MessageInput
      */
-    sendTime?: Date;
+    userIds?: Array<number> | null;
 }

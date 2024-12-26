@@ -15,12 +15,15 @@ namespace Admin.NET.Core.Service;
 public class SysMessageService : IDynamicApiController, ITransient
 {
     private readonly SysCacheService _sysCacheService;
+    private readonly IEventPublisher _eventPublisher;
     private readonly IHubContext<OnlineUserHub, IOnlineUserHub> _chatHubContext;
 
     public SysMessageService(SysCacheService sysCacheService,
+        IEventPublisher eventPublisher,
         IHubContext<OnlineUserHub, IOnlineUserHub> chatHubContext)
     {
         _sysCacheService = sysCacheService;
+        _eventPublisher = eventPublisher;
         _chatHubContext = chatHubContext;
     }
 
@@ -56,9 +59,11 @@ public class SysMessageService : IDynamicApiController, ITransient
     [DisplayName("发送消息给某个人")]
     public async Task SendUser(MessageInput input)
     {
+        var sysLogMsg = await SaveMsgLog(input);
+
         var hashKey = _sysCacheService.HashGetAll<SysOnlineUser>(CacheConst.KeyUserOnline);
-        var receiveUsers = hashKey.Where(u => u.Value.UserId == input.ReceiveUserId).Select(u => u.Value).ToList();
-        await receiveUsers.ForEachAsync(u => _chatHubContext.Clients.Client(u.ConnectionId ?? "").ReceiveMessage(input));
+        var receiveUser = hashKey.Where(u => u.Value.UserId == input.ReceiveUserId).Select(u => u.Value).FirstOrDefault();
+        await _chatHubContext.Clients.Client(receiveUser.ConnectionId ?? "").ReceiveMessage(sysLogMsg);
     }
 
     /// <summary>
@@ -72,5 +77,38 @@ public class SysMessageService : IDynamicApiController, ITransient
         var hashKey = _sysCacheService.HashGetAll<SysOnlineUser>(CacheConst.KeyUserOnline);
         var receiveUsers = hashKey.Where(u => input.UserIds.Any(a => a == u.Value.UserId)).Select(u => u.Value).ToList();
         await receiveUsers.ForEachAsync(u => _chatHubContext.Clients.Client(u.ConnectionId ?? "").ReceiveMessage(input));
+    }
+
+    /// <summary>
+    /// 记录消息日志
+    /// </summary>
+    /// <param name="input"></param>
+    /// <returns></returns>
+    private async Task<SysLogMsg> SaveMsgLog(MessageInput input)
+    {
+        var hashKey = _sysCacheService.HashGetAll<SysOnlineUser>(CacheConst.KeyUserOnline);
+        var receiveUser = hashKey.Where(u => u.Value.UserId == input.ReceiveUserId).Select(u => u.Value).FirstOrDefault();
+        var sendUser = hashKey.Where(u => u.Value.UserId == input.SendUserId).Select(u => u.Value).FirstOrDefault();
+
+        var sysLogMsg = new SysLogMsg
+        {
+            Title = input.Title,
+            Message = input.Message,
+            ReceiveUserId = receiveUser.UserId,
+            ReceiveUserName = receiveUser.RealName + "/" + receiveUser.UserName,
+            ReceiveIp = receiveUser.Ip,
+            ReceiveBrowser = receiveUser.Browser,
+            ReceiveOs = receiveUser.Os,
+            ReceiveDevice = receiveUser.Device,
+            SendUserId = sendUser.UserId,
+            SendUserName = sendUser.RealName + "/" + sendUser.UserName,
+            SendIp = sendUser.Ip,
+            SendBrowser = sendUser.Browser,
+            SendOs = sendUser.Os,
+            SendDevice = sendUser.Device,
+            SendTime = DateTime.Now
+        };
+        await _eventPublisher.PublishAsync(CommonConst.AddMsgLog, sysLogMsg);
+        return sysLogMsg;
     }
 }

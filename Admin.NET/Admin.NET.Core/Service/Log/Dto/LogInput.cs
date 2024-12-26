@@ -59,6 +59,29 @@ public class PageLogInput : BasePageInput
     public string? RemoteIp { get; set; }
 }
 
+public class PageMsgLogInput : BasePageInput
+{
+    /// <summary>
+    /// 接收者名称
+    /// </summary>
+    public string ReceiveUserName { get; set; }
+
+    /// <summary>
+    /// 发送者名称
+    /// </summary>
+    public string SendUserName { get; set; }
+
+    /// <summary>
+    /// 开始时间
+    /// </summary>
+    public DateTime? StartTime { get; set; }
+
+    /// <summary>
+    /// 结束时间
+    /// </summary>
+    public DateTime? EndTime { get; set; }
+}
+
 public class LogInput
 {
     /// <summary>

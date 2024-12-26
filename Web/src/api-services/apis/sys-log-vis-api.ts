@@ -163,7 +163,7 @@ export const SysLogVisApiAxiosParamCreator = function (configuration?: Configura
         },
         /**
          * 
-         * @summary 按天数统计操作日志 🔖
+         * @summary 按年按天数统计消息日志 🔖
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
@@ -255,7 +255,7 @@ export const SysLogVisApiFp = function(configuration?: Configuration) {
         },
         /**
          * 
-         * @summary 按天数统计操作日志 🔖
+         * @summary 按年按天数统计消息日志 🔖
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
@@ -305,7 +305,7 @@ export const SysLogVisApiFactory = function (configuration?: Configuration, base
         },
         /**
          * 
-         * @summary 按天数统计操作日志 🔖
+         * @summary 按年按天数统计消息日志 🔖
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
@@ -355,7 +355,7 @@ export class SysLogVisApi extends BaseAPI {
     }
     /**
      * 
-     * @summary 按天数统计操作日志 🔖
+     * @summary 按年按天数统计消息日志 🔖
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      * @memberof SysLogVisApi

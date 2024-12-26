@@ -31,6 +31,18 @@ public class AppEventSubscriber : IEventSubscriber, ISingleton, IDisposable
     }
 
     /// <summary>
+    /// 增加消息日志
+    /// </summary>
+    /// <param name="context"></param>
+    /// <returns></returns>
+    [EventSubscribe(CommonConst.AddMsgLog)]
+    public async Task CreateMsgLog(EventHandlerExecutingContext context)
+    {
+        var db = _serviceScope.ServiceProvider.GetRequiredService<ISqlSugarClient>();
+        await db.CopyNew().Insertable(context.GetPayload<SysLogMsg>()).ExecuteCommandAsync();
+    }
+
+    /// <summary>
     /// 发送异常邮件
     /// </summary>
     /// <param name="context"></param>
