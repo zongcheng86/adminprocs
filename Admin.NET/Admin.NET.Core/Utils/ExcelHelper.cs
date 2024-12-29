@@ -21,6 +21,7 @@ public class ExcelHelper
         try
         {
             var result = CommonUtil.ImportExcelDataAsync<IN>(file).Result ?? throw Oops.Oh("有效数据为空");
+            result.ForEach(u => u.Id = YitIdHelper.NextId());
 
             var tasks = new List<Task>();
             action.Invoke(result, (storageable, pageItems, rows) =>
@@ -28,12 +29,14 @@ public class ExcelHelper
                 // 标记校验信息
                 tasks.Add(Task.Run(() =>
                 {
-                    if (storageable.TotalList.Any())
-                    {
-                        for (int i = 0; i < rows.Count; i++) pageItems[i].Id = rows[i].Id;
+                    if (!storageable.TotalList.Any()) return;
 
-                        for (int i = 0; i < storageable.TotalList.Count; i++)
-                            pageItems[i].Error ??= storageable.TotalList[i].StorageMessage;
+                    // 通过Id标记校验信息
+                    var itemMap = pageItems.ToDictionary(u => u.Id, u => u);
+                    foreach (var item in storageable.TotalList)
+                    {
+                        var temp = itemMap.GetValueOrDefault(item.Item.Id);
+                        if (temp != null) temp.Error ??= item.StorageMessage;
                     }
                 }));
             });
@@ -41,7 +44,9 @@ public class ExcelHelper
             // 等待所有标记验证信息任务完成
             Task.WhenAll(tasks).GetAwaiter().GetResult();
 
-            return ExportData(result);
+            // 仅导出错误记录
+            var errorList = result.Where(u => !string.IsNullOrWhiteSpace(u.Error));
+            return ExportData(errorList.Any() ? errorList : new List<IN>());
         }
         catch (Exception ex)
         {
@@ -59,7 +64,7 @@ public class ExcelHelper
     }
 
     /// <summary>
-    /// 导出xlsx数据
+    /// 导出Xlsx数据
     /// </summary>
     /// <param name="list"></param>
     /// <param name="fileName"></param>
@@ -72,7 +77,7 @@ public class ExcelHelper
     }
 
     /// <summary>
-    /// 根据类型导出xlsx模板
+    /// 根据类型导出Xlsx模板
     /// </summary>
     /// <param name="list"></param>
     /// <param name="filename"></param>

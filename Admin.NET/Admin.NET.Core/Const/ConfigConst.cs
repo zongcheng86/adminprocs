@@ -122,6 +122,11 @@ public class ConfigConst
     public const string SysUpgrade = "sys_upgrade";
 
     /// <summary>
+    /// 支付宝授权页面地址
+    /// </summary>
+    public const string AlipayAuthPageUrl = "alipay_auth_page_url_";
+
+    /// <summary>
     /// Default 分组
     /// </summary>
     public const string SysDefaultGroup = "Default";
