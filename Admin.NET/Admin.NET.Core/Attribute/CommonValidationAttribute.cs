@@ -13,7 +13,7 @@ namespace Admin.NET.Core;
 public class CommonValidationAttribute : ValidationAttribute
 {
     private readonly Dictionary<string, string> _conditions;
-    private static readonly Dictionary<string, Delegate> CompiledConditions = new();
+    private static readonly Dictionary<string, Delegate> CompiledConditions = [];
 
     /// <summary>
     /// </summary>
@@ -76,7 +76,7 @@ public class CommonValidationAttribute : ValidationAttribute
             var parameter = Expression.Parameter(typeof(object), "x");
 
             // 构建 Lambda 表达式
-            var lambda = DynamicExpressionParser.ParseLambda(new[] { Expression.Parameter(modelType, "x") }, typeof(bool), expression);
+            var lambda = DynamicExpressionParser.ParseLambda([Expression.Parameter(modelType, "x")], typeof(bool), expression);
 
             // 创建新的 Lambda 表达式，接受 object 参数并调用编译后的表达式
             var invokeExpression = Expression.Invoke(lambda, Expression.Convert(parameter, modelType));

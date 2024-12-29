@@ -369,7 +369,7 @@ public static class RepositoryExtension
     /// <returns></returns>
     public static List<T> Where<T>(this T thisValue, Func<T, bool> whereExpression) where T : class, new()
     {
-        return new List<T>() { thisValue };
+        return [thisValue];
     }
 
     /// <summary>
@@ -382,7 +382,7 @@ public static class RepositoryExtension
     /// <returns></returns>
     public static List<T> WhereIF<T>(this T thisValue, bool isWhere, Func<T, bool> whereExpression) where T : class, new()
     {
-        return new List<T>() { thisValue };
+        return [thisValue];
     }
 
     /// <summary>
@@ -395,7 +395,7 @@ public static class RepositoryExtension
     public static IUpdateable<T> OnlyUpdateColumn<T, R>(this IUpdateable<T> updateable) where T : EntityBase, new() where R : class, new()
     {
         if (updateable.UpdateBuilder.UpdateColumns == null)
-            updateable.UpdateBuilder.UpdateColumns = new List<string>();
+            updateable.UpdateBuilder.UpdateColumns = [];
 
         foreach (PropertyInfo info in typeof(R).GetProperties())
         {

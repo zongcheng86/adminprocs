@@ -287,7 +287,7 @@ public class SysOrgService : IDynamicApiController, ITransient
     [NonAction]
     public async Task<List<long>> GetUserOrgIdList()
     {
-        if (_userManager.SuperAdmin) return new();
+        if (_userManager.SuperAdmin) return [];
         return await GetUserOrgIdList(_userManager.UserId, _userManager.OrgId);
     }
 
@@ -325,7 +325,7 @@ public class SysOrgService : IDynamicApiController, ITransient
     private async Task<List<long>> GetUserRoleOrgIdList(long userId, long userOrgId)
     {
         var roleList = await _sysUserRoleService.GetUserRoleList(userId);
-        if (roleList.Count < 1) return new(); // 空机构Id集合
+        if (roleList.Count < 1) return []; // 空机构Id集合
 
         return await GetUserOrgIdList(roleList, userId, userOrgId);
     }
@@ -345,7 +345,7 @@ public class SysOrgService : IDynamicApiController, ITransient
         var roleList = await _sysUserRoleService.GetUserRoleList(userId);
         if (roleList != null && roleList.Exists(r => r.Code == role.Code)) return true;
 
-        roleList = new List<SysRole> { role };
+        roleList = [role];
         var orgIds = await GetUserOrgIdList(roleList, userId, userOrgId);
         return orgIds.Contains(userOrgId);
     }

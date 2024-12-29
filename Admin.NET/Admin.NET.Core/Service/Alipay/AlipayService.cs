@@ -111,7 +111,7 @@ public class AlipayService : IDynamicApiController, ITransient
     [ApiDescriptionSettings(Name = "Notify"), HttpPost]
     public string Notify()
     {
-        SortedDictionary<string, string> sorted = new();
+        SortedDictionary<string, string> sorted = [];
         foreach (string key in _httpContext.HttpContext!.Request.Form.Keys)
             sorted.Add(key, _httpContext.HttpContext.Request.Form[key]);
 
@@ -141,7 +141,7 @@ public class AlipayService : IDynamicApiController, ITransient
         {
             // 约定交易码前四位为类型码，后面为订单号
             var tradeNo = long.Parse(outTradeNo);
-            var type = long.Parse(outTradeNo.Substring(0, 4));
+            var type = long.Parse(outTradeNo[..4]);
 
             // 循环执行业务逻辑，若都未处理(回调全部返回false)则交易失败
             var isError = true;
@@ -221,26 +221,30 @@ public class AlipayService : IDynamicApiController, ITransient
     {
         // 构造请求参数以调用接口
         AlipayFundTransUniTransferRequest request = new();
-        AlipayFundTransUniTransferModel model = new();
-        model.BizScene = AlipayConst.BizScene;
-        model.ProductCode = AlipayConst.ProductCode;
+        AlipayFundTransUniTransferModel model = new()
+        {
+            BizScene = AlipayConst.BizScene,
+            ProductCode = AlipayConst.ProductCode,
 
-        // 设置商家侧唯一订单号
-        model.OutBizNo = input.OutBizNo;
+            // 设置商家侧唯一订单号
+            OutBizNo = input.OutBizNo,
 
-        // 设置订单总金额
-        model.TransAmount = input.TransAmount.ToString();
+            // 设置订单总金额
+            TransAmount = input.TransAmount.ToString(),
 
-        // 设置转账业务的标题
-        model.OrderTitle = input.OrderTitle;
+            // 设置转账业务的标题
+            OrderTitle = input.OrderTitle
+        };
 
         // 设置收款方信息
-        Participant payeeInfo = new();
-        payeeInfo.CertType = input.CertType.ToString();
-        payeeInfo.CertNo = input.CertNo;
-        payeeInfo.Identity = input.Identity;
-        payeeInfo.Name = input.Name;
-        payeeInfo.IdentityType = input.IdentityType.ToString();
+        Participant payeeInfo = new()
+        {
+            CertType = input.CertType.ToString(),
+            CertNo = input.CertNo,
+            Identity = input.Identity,
+            Name = input.Name,
+            IdentityType = input.IdentityType.ToString()
+        };
         model.PayeeInfo = payeeInfo;
 
         // 设置业务备注

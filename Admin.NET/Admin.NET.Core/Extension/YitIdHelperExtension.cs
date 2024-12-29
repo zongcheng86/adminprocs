@@ -66,7 +66,7 @@ public static class YitIdHelperExtension
         var tempWorkIds = _workIds;
         foreach (var key in keys)
         {
-            var tempWorkId = key[key.LastIndexOf(":", StringComparison.Ordinal)..];
+            var tempWorkId = key[key.LastIndexOf(':')..];
             tempWorkIds.Remove(tempWorkId);
         }
 

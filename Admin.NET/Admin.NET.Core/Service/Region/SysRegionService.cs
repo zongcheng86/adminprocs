@@ -108,8 +108,7 @@ public class SysRegionService : IDynamicApiController, ITransient
         input.Code = input.Code?.Trim() ?? "";
         if (input.Code.Length != 12 && input.Code.Length != 9 && input.Code.Length != 6) throw Oops.Oh(ErrorCodeEnum.R2003);
 
-        var sysRegion = await _sysRegionRep.GetByIdAsync(input.Id);
-        if (sysRegion == null) throw Oops.Oh(ErrorCodeEnum.D1002);
+        var sysRegion = await _sysRegionRep.GetByIdAsync(input.Id) ?? throw Oops.Oh(ErrorCodeEnum.D1002);
 
         if (sysRegion.Pid != input.Pid && input.Pid != 0)
         {

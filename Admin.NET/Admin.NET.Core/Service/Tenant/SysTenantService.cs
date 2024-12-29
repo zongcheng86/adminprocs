@@ -164,7 +164,7 @@ public class SysTenantService : IDynamicApiController, ITransient
         if (tenant == null || tenant.ConfigId == SqlSugarConst.MainConfigId)
             throw Oops.Oh(ErrorCodeEnum.Z1001);
 
-        if (!Enum.IsDefined(typeof(StatusEnum), input.Status))
+        if (!Enum.IsDefined(input.Status))
             throw Oops.Oh(ErrorCodeEnum.D3005);
 
         tenant.Status = input.Status;
@@ -381,7 +381,7 @@ public class SysTenantService : IDynamicApiController, ITransient
     public async Task<List<long>> GetOwnMenuList([FromQuery] TenantUserInput input)
     {
         var roleIds = await _sysUserRoleService.GetUserRoleIdList(input.UserId);
-        return await _sysRoleMenuService.GetRoleMenuIdList(new List<long> { roleIds[0] });
+        return await _sysRoleMenuService.GetRoleMenuIdList([roleIds[0]]);
     }
 
     /// <summary>

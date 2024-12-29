@@ -29,7 +29,7 @@ public class ExcelHelper
                 // 标记校验信息
                 tasks.Add(Task.Run(() =>
                 {
-                    if (!storageable.TotalList.Any()) return;
+                    if (storageable.TotalList.Count == 0) return;
 
                     // 通过Id标记校验信息
                     var itemMap = pageItems.ToDictionary(u => u.Id, u => u);
@@ -46,11 +46,11 @@ public class ExcelHelper
 
             // 仅导出错误记录
             var errorList = result.Where(u => !string.IsNullOrWhiteSpace(u.Error));
-            return ExportData(errorList.Any() ? errorList : new List<IN>());
+            return ExportData(errorList.Any() ? errorList : []);
         }
         catch (Exception ex)
         {
-            App.HttpContext.Response.Headers["Content-Type"] = "application/json; charset=utf-8";
+            App.HttpContext.Response.Headers.ContentType = "application/json; charset=utf-8";
             throw Oops.Oh(new AdminResult<object>
             {
                 Code = 500,

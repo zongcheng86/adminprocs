@@ -18,13 +18,10 @@ namespace Admin.NET.Core.Service;
 public class SysCommonService : IDynamicApiController, ITransient
 {
     private readonly IApiDescriptionGroupCollectionProvider _apiProvider;
-    private readonly UserManager _userManager;
 
-    public SysCommonService(IApiDescriptionGroupCollectionProvider apiProvider,
-        UserManager userManager)
+    public SysCommonService(IApiDescriptionGroupCollectionProvider apiProvider)
     {
         _apiProvider = apiProvider;
-        _userManager = userManager;
     }
 
     /// <summary>
@@ -109,8 +106,7 @@ public class SysCommonService : IDynamicApiController, ITransient
                 route = route[(route.IndexOf('/') + 1)..]; // 去掉路由前缀
 
                 // 接口分组/控制器信息
-                var controllerActionDescriptor = action.ActionDescriptor as ControllerActionDescriptor;
-                if (controllerActionDescriptor == null)
+                if (action.ActionDescriptor is not ControllerActionDescriptor controllerActionDescriptor)
                     continue;
 
                 // 是否只获取所有的移动端/AppApi接口
@@ -150,7 +146,7 @@ public class SysCommonService : IDynamicApiController, ITransient
                 });
 
                 // 接口分组/控制器排序
-                apiOuput.Children = apiOuput.Children.OrderByDescending(u => u.Order).ToList();
+                apiOuput.Children = [.. apiOuput.Children.OrderByDescending(u => u.Order)];
             }
 
             apiList.Add(apiOuput);
@@ -169,8 +165,7 @@ public class SysCommonService : IDynamicApiController, ITransient
         var apiList = sysCacheService.Get<List<string>>(CacheConst.KeyAppApi);
         if (apiList == null)
         {
-            apiList = new List<string>();
-
+            apiList = [];
             var allApiList = GetApiList("", true);
             foreach (var apiOutput in allApiList)
             {
@@ -190,9 +185,7 @@ public class SysCommonService : IDynamicApiController, ITransient
     public async Task<IActionResult> DownloadErrorExcelTemp([FromQuery] string fileName = null)
     {
         var userId = App.User?.FindFirst(ClaimConst.UserId)?.Value;
-        var resultStream = App.GetRequiredService<SysCacheService>().Get<MemoryStream>(CacheConst.KeyExcelTemp + userId);
-
-        if (resultStream == null) throw Oops.Oh("错误标记文件已过期。");
+        var resultStream = App.GetRequiredService<SysCacheService>().Get<MemoryStream>(CacheConst.KeyExcelTemp + userId) ?? throw Oops.Oh("错误标记文件已过期。");
 
         return await Task.FromResult(new FileStreamResult(resultStream, "application/octet-stream")
         {

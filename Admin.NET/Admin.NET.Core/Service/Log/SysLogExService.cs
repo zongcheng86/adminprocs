@@ -79,8 +79,7 @@ public class SysLogExService : IDynamicApiController, ITransient
             .OrderBy(u => u.CreateTime, OrderByType.Desc)
             .Select<ExportLogDto>().ToListAsync();
 
-        IExcelExporter excelExporter = new ExcelExporter();
-        var res = await excelExporter.ExportAsByteArray(logExList);
+        var res = await ((IExcelExporter)new ExcelExporter()).ExportAsByteArray(logExList);
         return new FileStreamResult(new MemoryStream(res), "application/octet-stream") { FileDownloadName = DateTime.Now.ToString("yyyyMMddHHmm") + "异常日志.xlsx" };
     }
 }

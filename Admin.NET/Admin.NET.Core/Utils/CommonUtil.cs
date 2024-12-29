@@ -229,12 +229,10 @@ public static class CommonUtil
     /// <returns></returns>
     public static async Task<ICollection<T>> ImportExcelData<T>([Required] IFormFile file) where T : class, new()
     {
-        IImporter importer = new ExcelImporter();
-        var res = await importer.Import<T>(file.OpenReadStream());
-        var message = string.Empty;
-
+        var res = await ((IImporter)new ExcelImporter()).Import<T>(file.OpenReadStream());
         if (!res.HasError) return res.Data;
 
+        var message = string.Empty;
         if (res.Exception != null)
             message += $"\r\n{res.Exception.Message}";
         foreach (DataRowErrorInfo drErrorInfo in res.RowErrors)
@@ -256,20 +254,19 @@ public static class CommonUtil
     /// <returns></returns>
     public static async Task<ICollection<T>> ImportExcelData<T>([Required] IFormFile file, Func<ImportResult<T>, ImportResult<T>> importResultCallback = null) where T : class, new()
     {
-        IImporter importer = new ExcelImporter();
         var resultStream = new MemoryStream();
-        var res = await importer.Import<T>(file.OpenReadStream(), resultStream, importResultCallback);
+        var res = await ((IImporter)new ExcelImporter()).Import<T>(file.OpenReadStream(), resultStream, importResultCallback);
         resultStream.Seek(0, SeekOrigin.Begin);
-        var userId = App.User?.FindFirst(ClaimConst.UserId)?.Value;
+        if (!res.HasError) return res.Data;
 
+        var message = string.Empty;
+        if (res.Exception != null)
+            message += $"\r\n{res.Exception.Message}";
+
+        var userId = App.User?.FindFirst(ClaimConst.UserId)?.Value;
         App.GetRequiredService<SysCacheService>().Remove(CacheConst.KeyExcelTemp + userId);
         App.GetRequiredService<SysCacheService>().Set(CacheConst.KeyExcelTemp + userId, resultStream, TimeSpan.FromMinutes(5));
 
-        var message = string.Empty;
-        if (!res.HasError) return res.Data;
-
-        if (res.Exception != null)
-            message += $"\r\n{res.Exception.Message}";
         foreach (DataRowErrorInfo drErrorInfo in res.RowErrors)
         {
             message = drErrorInfo.FieldErrors.Aggregate(message, (current, item) => current + $"\r\n{item.Key}：{item.Value}（文件第{drErrorInfo.RowIndex}行）");
@@ -278,7 +275,7 @@ public static class CommonUtil
             message += "\r\n字段缺失：" + string.Join("，", res.TemplateErrors.Select(m => m.RequireColumnName).ToList());
 
         if (message.Length > 200)
-            message = message.Substring(0, 200) + "...\r\n异常过多，建议下载错误标记文件查看详细错误信息并重新导入。";
+            message = string.Concat(message.AsSpan(0, 200), "...\r\n异常过多，建议下载错误标记文件查看详细错误信息并重新导入。");
         throw Oops.Oh("导入异常:" + message);
     }
 
@@ -294,8 +291,7 @@ public static class CommonUtil
         var newFile = await sysFileService.UploadFile(new UploadFileInput { File = file });
         var filePath = Path.Combine(App.WebHostEnvironment.WebRootPath, newFile.FilePath!, newFile.Id + newFile.Suffix);
 
-        IImporter importer = new ExcelImporter();
-        var res = await importer.Import<T>(filePath);
+        var res = await ((IImporter)new ExcelImporter()).Import<T>(filePath);
 
         // 删除文件
         _ = sysFileService.DeleteFile(new DeleteFileInput { Id = newFile.Id });
@@ -307,7 +303,7 @@ public static class CommonUtil
         if (res.TemplateErrors?.Count > 0)
             throw Oops.Oh("模板异常:" + res.TemplateErrors.Select(x => $"[{x.RequireColumnName}]{x.Message}").Join("\n"));
 
-        return res.Data.ToList();
+        return [.. res.Data];
     }
 
     // 例：List<Dm_ApplyDemo> ls = CommonUtil.ParseList<Dm_ApplyDemoInport, Dm_ApplyDemo>(importResult.Data);

@@ -548,7 +548,7 @@ public static class SqlSugarSetup
         {
             var instance = Activator.CreateInstance(seedType);
             var hasDataMethod = seedType.GetMethod("HasData");
-            var seedData = ((IEnumerable)hasDataMethod?.Invoke(instance, null))?.Cast<object>().ToList() ?? new List<object>();
+            var seedData = ((IEnumerable)hasDataMethod?.Invoke(instance, null))?.Cast<object>().ToList() ?? [];
             if (seedData.Count == 0) continue;
 
             var entityType = seedType.GetInterfaces().First().GetGenericArguments().First();

@@ -77,7 +77,7 @@ public class CustomViewEngine : ViewEngineModel
         var config = App.GetOptions<DbConnectionOptions>().ConnectionConfigs.FirstOrDefault(u => u.ConfigId.ToString() == ConfigId);
         ColumnList = GetColumnListByTableName(tbName.ToString());
         var col = ColumnList.Where(c => (config.DbSettings.EnableUnderLine
-            ? CodeGenUtil.CamelColumnName(c.ColumnName, Array.Empty<string>())
+            ? CodeGenUtil.CamelColumnName(c.ColumnName, [])
             : c.ColumnName) == colName.ToString()).FirstOrDefault();
         return col.NetType;
     }

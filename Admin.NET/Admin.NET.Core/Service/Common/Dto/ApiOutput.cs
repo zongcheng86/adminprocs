@@ -39,5 +39,5 @@ public class ApiOutput
     /// <summary>
     /// 接口列表
     /// </summary>
-    public List<ApiOutput> Children { get; set; } = new List<ApiOutput>();
+    public List<ApiOutput> Children { get; set; } = [];
 }

@@ -95,7 +95,7 @@ public class SelectTable : ISingleton
             }
             else // 列表
             {
-                IList l = tb.ToList();
+                var l = tb.ToList();
                 return query == 0 ? new Tuple<dynamic, int>(l, 0) : new Tuple<dynamic, int>(l, l.Count);
             }
         }
@@ -248,8 +248,8 @@ public class SelectTable : ISingleton
         {
             if (item.Value.IsNullOrEmpty())
             {
-                var func = item.Value.ToString().Substring(0, item.Value.ToString().IndexOf("("));
-                var param = item.Value.ToString().Substring(item.Value.ToString().IndexOf("(") + 1).TrimEnd(')');
+                var func = item.Value.ToString()[..item.Value.ToString().IndexOf('(')];
+                var param = item.Value.ToString()[(item.Value.ToString().IndexOf('(') + 1)..].TrimEnd(')');
                 var types = new List<Type>();
                 var paramss = new List<object>();
                 foreach (var va in param.Split(','))
@@ -257,7 +257,7 @@ public class SelectTable : ISingleton
                     types.Add(typeof(object));
                     paramss.Add(tb.Where(it => it.Key.Equals(va)).Select(i => i.Value));
                 }
-                dic[item.Name] = ExecFunc(func, paramss.ToArray(), types.ToArray());
+                dic[item.Name] = ExecFunc(func, [.. paramss], [.. types]);
             }
         }
         return tb;
@@ -335,7 +335,7 @@ public class SelectTable : ISingleton
         var query = jb["query"] == null ? 2 : int.Parse(jb["query"].ToString()); // 默认输出数据和数量
         jb.Remove("page"); jb.Remove("count"); jb.Remove("query");
         var htt = new JArray();
-        List<string> tables = new List<string>(), where = new List<string>();
+        List<string> tables = [], where = [];
         foreach (var t in jb)
         {
             tables.Add(t.Key); where.Add(t.Value.ToString());
@@ -410,7 +410,7 @@ public class SelectTable : ISingleton
                 types.Add(typeof(object));
                 param.Add(va);
             }
-            dataJObj.Add(f.Key, JToken.FromObject(ExecFunc(f.Key, param.ToArray(), types.ToArray())));
+            dataJObj.Add(f.Key, JToken.FromObject(ExecFunc(f.Key, [.. param], [.. types])));
         }
         resultObj.Add("func", dataJObj);
     }
@@ -512,11 +512,11 @@ public class SelectTable : ISingleton
         {
             string key = va.Key.Trim();
             string fieldValue = va.Value.ToString();
-            if (key.StartsWith("@"))
+            if (key.StartsWith('@'))
             {
                 continue;
             }
-            if (key.EndsWith("$")) // 模糊查询
+            if (key.EndsWith('$')) // 模糊查询
             {
                 FuzzyQuery(subtable, conModels, va);
             }
@@ -524,11 +524,11 @@ public class SelectTable : ISingleton
             {
                 ConditionQuery(subtable, conModels, va);
             }
-            else if (key.EndsWith("%")) // bwtween查询
+            else if (key.EndsWith('%')) // bwtween查询
             {
                 ConditionBetween(subtable, conModels, va, tb);
             }
-            else if (key.EndsWith("@")) // 关联上一个table
+            else if (key.EndsWith('@')) // 关联上一个table
             {
                 if (dd == null)
                     continue;
@@ -541,7 +541,7 @@ public class SelectTable : ISingleton
                 var value = lastTableRecord[str[^1]].ToString();
                 conModels.Add(new ConditionalModel() { FieldName = key.TrimEnd('@'), ConditionalType = ConditionalType.Equal, FieldValue = value });
             }
-            else if (key.EndsWith("~")) // 不等于（应该是正则匹配）
+            else if (key.EndsWith('~')) // 不等于（应该是正则匹配）
             {
                 //conModels.Add(new ConditionalModel() { FieldName = key.TrimEnd('~'), ConditionalType = ConditionalType.NoEqual, FieldValue = fieldValue });
             }
@@ -550,7 +550,7 @@ public class SelectTable : ISingleton
                 ConditionEqual(subtable, conModels, va);
             }
         }
-        if (conModels.Any())
+        if (conModels.Count != 0)
             tb.Where(conModels);
     }
 
@@ -576,39 +576,39 @@ public class SelectTable : ISingleton
                 var model = new ConditionalModel();
                 if (and.Contains(">="))
                 {
-                    model.FieldName = and.Split(new string[] { ">=" }, StringSplitOptions.RemoveEmptyEntries)[0];
+                    model.FieldName = and.Split([">="], StringSplitOptions.RemoveEmptyEntries)[0];
                     model.ConditionalType = ConditionalType.GreaterThanOrEqual;
-                    model.FieldValue = and.Split(new string[] { ">=" }, StringSplitOptions.RemoveEmptyEntries)[1];
+                    model.FieldValue = and.Split([">="], StringSplitOptions.RemoveEmptyEntries)[1];
                 }
                 else if (and.Contains("<="))
                 {
-                    model.FieldName = and.Split(new string[] { "<=" }, StringSplitOptions.RemoveEmptyEntries)[0];
+                    model.FieldName = and.Split(["<="], StringSplitOptions.RemoveEmptyEntries)[0];
                     model.ConditionalType = ConditionalType.LessThanOrEqual;
-                    model.FieldValue = and.Split(new string[] { "<=" }, StringSplitOptions.RemoveEmptyEntries)[1];
+                    model.FieldValue = and.Split(["<="], StringSplitOptions.RemoveEmptyEntries)[1];
                 }
                 else if (and.Contains('>'))
                 {
-                    model.FieldName = and.Split(new string[] { ">" }, StringSplitOptions.RemoveEmptyEntries)[0];
+                    model.FieldName = and.Split([">"], StringSplitOptions.RemoveEmptyEntries)[0];
                     model.ConditionalType = ConditionalType.GreaterThan;
-                    model.FieldValue = and.Split(new string[] { ">" }, StringSplitOptions.RemoveEmptyEntries)[1];
+                    model.FieldValue = and.Split([">"], StringSplitOptions.RemoveEmptyEntries)[1];
                 }
                 else if (and.Contains('<'))
                 {
-                    model.FieldName = and.Split(new string[] { "<" }, StringSplitOptions.RemoveEmptyEntries)[0];
+                    model.FieldName = and.Split(["<"], StringSplitOptions.RemoveEmptyEntries)[0];
                     model.ConditionalType = ConditionalType.LessThan;
-                    model.FieldValue = and.Split(new string[] { "<" }, StringSplitOptions.RemoveEmptyEntries)[1];
+                    model.FieldValue = and.Split(["<"], StringSplitOptions.RemoveEmptyEntries)[1];
                 }
                 else if (and.Contains("!="))
                 {
-                    model.FieldName = and.Split(new string[] { "!=" }, StringSplitOptions.RemoveEmptyEntries)[0];
+                    model.FieldName = and.Split(["!="], StringSplitOptions.RemoveEmptyEntries)[0];
                     model.ConditionalType = ConditionalType.NoEqual;
-                    model.FieldValue = and.Split(new string[] { "!=" }, StringSplitOptions.RemoveEmptyEntries)[1];
+                    model.FieldValue = and.Split(["!="], StringSplitOptions.RemoveEmptyEntries)[1];
                 }
                 else if (and.Contains('='))
                 {
-                    model.FieldName = and.Split(new string[] { "=" }, StringSplitOptions.RemoveEmptyEntries)[0];
+                    model.FieldName = and.Split(["="], StringSplitOptions.RemoveEmptyEntries)[0];
                     model.ConditionalType = ConditionalType.Equal;
-                    model.FieldValue = and.Split(new string[] { "=" }, StringSplitOptions.RemoveEmptyEntries)[1];
+                    model.FieldValue = and.Split(["="], StringSplitOptions.RemoveEmptyEntries)[1];
                 }
                 hw.Add(model);
             }
@@ -634,7 +634,7 @@ public class SelectTable : ISingleton
                     groupList.Add(new GroupByModel() { FieldName = col });
                 }
             }
-            if (groupList.Any())
+            if (groupList.Count != 0)
                 tb.GroupBy(groupList);
         }
     }
@@ -653,12 +653,12 @@ public class SelectTable : ISingleton
                     orderList.Add(new OrderByModel()
                     {
                         FieldName = col,
-                        OrderByType = item.EndsWith("-") || item.EndsWith(" desc") ? OrderByType.Desc : OrderByType.Asc
+                        OrderByType = item.EndsWith('-') || item.EndsWith(" desc") ? OrderByType.Desc : OrderByType.Asc
                     });
                 }
             }
 
-            if (orderList.Any())
+            if (orderList.Count != 0)
                 tb.OrderBy(orderList);
         }
     }
@@ -687,7 +687,7 @@ public class SelectTable : ISingleton
     {
         var vakey = va.Key.Trim();
         var field = vakey.TrimEnd("{}".ToCharArray());
-        var columnName = field.TrimEnd(new char[] { '&', '|' });
+        var columnName = field.TrimEnd(['&', '|']);
         IsCol(subtable, columnName);
         var ddt = new List<KeyValuePair<WhereType, ConditionalModel>>();
         foreach (var and in va.Value.ToString().Split(','))
@@ -707,18 +707,18 @@ public class SelectTable : ISingleton
                 model.ConditionalType = ConditionalType.LessThanOrEqual;
                 model.FieldValue = and.TrimStart("<=".ToCharArray());
             }
-            else if (and.StartsWith(">"))
+            else if (and.StartsWith('>'))
             {
                 model.ConditionalType = ConditionalType.GreaterThan;
                 model.FieldValue = and.TrimStart('>');
             }
-            else if (and.StartsWith("<"))
+            else if (and.StartsWith('<'))
             {
                 model.ConditionalType = ConditionalType.LessThan;
                 model.FieldValue = and.TrimStart('<');
             }
             model.CSharpTypeName = FuncList.GetValueCSharpType(model.FieldValue);
-            ddt.Add(new KeyValuePair<WhereType, ConditionalModel>(field.EndsWith("!") ? WhereType.Or : WhereType.And, model));
+            ddt.Add(new KeyValuePair<WhereType, ConditionalModel>(field.EndsWith('!') ? WhereType.Or : WhereType.And, model));
         }
         conModels.Add(new ConditionalCollections() { ConditionalList = ddt });
     }
@@ -776,7 +776,7 @@ public class SelectTable : ISingleton
             conModels.Add(new ConditionalModel()
             {
                 FieldName = key.TrimEnd('!'),
-                ConditionalType = key.EndsWith("!") ? ConditionalType.NotIn : ConditionalType.In,
+                ConditionalType = key.EndsWith('!') ? ConditionalType.NotIn : ConditionalType.In,
                 FieldValue = va.Value.ToObject<string[]>().Aggregate((a, b) => a + "," + b)
             });
         }
@@ -785,7 +785,7 @@ public class SelectTable : ISingleton
             if (string.IsNullOrEmpty(fieldValue))
             {
                 // is not null or ''
-                if (key.EndsWith("!"))
+                if (key.EndsWith('!'))
                 {
                     conModels.Add(new ConditionalModel() { FieldName = key.TrimEnd('!'), ConditionalType = ConditionalType.IsNot, FieldValue = null });
                     conModels.Add(new ConditionalModel() { FieldName = key.TrimEnd('!'), ConditionalType = ConditionalType.IsNot, FieldValue = "" });
@@ -802,7 +802,7 @@ public class SelectTable : ISingleton
                 conModels.Add(new ConditionalModel()
                 {
                     FieldName = key.TrimEnd('!'),
-                    ConditionalType = key.EndsWith("!") ? ConditionalType.NoEqual : ConditionalType.Equal,
+                    ConditionalType = key.EndsWith('!') ? ConditionalType.NoEqual : ConditionalType.Equal,
                     FieldValue = fieldValue
                 });
             }
@@ -818,19 +818,19 @@ public class SelectTable : ISingleton
         if (IsCol(subtable, vakey.TrimEnd('$')))
         {
             // 支持三种like查询
-            if (fieldValue.StartsWith("%") && fieldValue.EndsWith("%"))
+            if (fieldValue.StartsWith('%') && fieldValue.EndsWith('%'))
             {
                 conditionalType = ConditionalType.Like;
             }
-            else if (fieldValue.StartsWith("%"))
+            else if (fieldValue.StartsWith('%'))
             {
                 conditionalType = ConditionalType.LikeRight;
             }
-            else if (fieldValue.EndsWith("%"))
+            else if (fieldValue.EndsWith('%'))
             {
                 conditionalType = ConditionalType.LikeLeft;
             }
-            conModels.Add(new ConditionalModel() { FieldName = vakey.TrimEnd('$'), ConditionalType = conditionalType, FieldValue = fieldValue.TrimEnd("%".ToArray()).TrimStart("%".ToArray()) });
+            conModels.Add(new ConditionalModel() { FieldName = vakey.TrimEnd('$'), ConditionalType = conditionalType, FieldValue = fieldValue.TrimEnd([.. "%"]).TrimStart([.. "%"]) });
         }
     }
 
@@ -885,23 +885,23 @@ public class SelectTable : ISingleton
 
         foreach (var f in cols) // 遍历字段
         {
-            if (//f.Key.ToLower() != "id" &&   //是否一定要传id
+            if (//f.Key.ToLower() != "id" &&   // 是否一定要传id
                 IsCol(tableName, f.Key) &&
                 (role.Insert.Column.Contains("*") || role.Insert.Column.Contains(f.Key, StringComparer.CurrentCultureIgnoreCase)))
                 dt.Add(f.Key, FuncList.TransJObjectToSugarPara(f.Value));
         }
         // 如果外部没传Id，就后端生成或使用数据库默认值，如果都没有会出错
         object id;
-        if (!dt.ContainsKey("id"))
+        if (!dt.TryGetValue("id", out object value))
         {
-            id = YitIdHelper.NextId();//自己生成id的方法，可以由外部传入
+            id = YitIdHelper.NextId(); // 自己生成id的方法，可以由外部传入
             dt.Add("id", id);
         }
         else
         {
-            id = dt["id"];
+            id = value;
         }
-        _db.Insertable(dt).AS(tableName).ExecuteCommand();//根据主键类型设置返回雪花或自增,目前返回条数
+        _db.Insertable(dt).AS(tableName).ExecuteCommand(); // 根据主键类型设置返回雪花或自增,目前返回条数
 
         return id;
     }
@@ -922,7 +922,7 @@ public class SelectTable : ISingleton
         var dt = new Dictionary<string, object>();
         var sb = new StringBuilder(100);
         object id = null;
-        foreach (var f in record)//遍历每个字段
+        foreach (var f in record) // 遍历每个字段
         {
             if (f.Key.Equals("id", StringComparison.OrdinalIgnoreCase))
             {

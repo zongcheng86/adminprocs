@@ -30,8 +30,8 @@ namespace Admin.NET.Core;
 
 public class GM
 {
-    private static X9ECParameters x9ECParameters = GMNamedCurves.GetByName("sm2p256v1");
-    private static ECDomainParameters ecDomainParameters = new(x9ECParameters.Curve, x9ECParameters.G, x9ECParameters.N);
+    private static readonly X9ECParameters x9ECParameters = GMNamedCurves.GetByName("sm2p256v1");
+    private static readonly ECDomainParameters ecDomainParameters = new(x9ECParameters.Curve, x9ECParameters.G, x9ECParameters.N);
 
     /**
      *
@@ -162,7 +162,7 @@ public class GM
 
     public static byte[] Sm2EncryptOld(byte[] data, AsymmetricKeyParameter pubkey)
     {
-        SM2Engine sm2Engine = new SM2Engine();
+        SM2Engine sm2Engine = new();
         sm2Engine.Init(true, new ParametersWithRandom(pubkey, new SecureRandom()));
         return sm2Engine.ProcessBlock(data, 0, data.Length);
     }
@@ -176,7 +176,7 @@ public class GM
 
     public static byte[] Sm2DecryptOld(byte[] data, AsymmetricKeyParameter key)
     {
-        SM2Engine sm2Engine = new SM2Engine();
+        SM2Engine sm2Engine = new();
         sm2Engine.Init(false, key);
         return sm2Engine.ProcessBlock(data, 0, data.Length);
     }
@@ -242,13 +242,13 @@ public class GM
     private static byte[] RsPlainByteArrayToAsn1(byte[] sign)
     {
         if (sign.Length != RS_LEN * 2) throw new ArgumentException("err rs. ");
-        BigInteger r = new BigInteger(1, Arrays.CopyOfRange(sign, 0, RS_LEN));
-        BigInteger s = new BigInteger(1, Arrays.CopyOfRange(sign, RS_LEN, RS_LEN * 2));
-        Asn1EncodableVector v = new Asn1EncodableVector
-        {
+        BigInteger r = new(1, Arrays.CopyOfRange(sign, 0, RS_LEN));
+        BigInteger s = new(1, Arrays.CopyOfRange(sign, RS_LEN, RS_LEN * 2));
+        Asn1EncodableVector v =
+        [
             new DerInteger(r),
             new DerInteger(s)
-        };
+        ];
 
         return new DerSequence(v).GetEncoded("DER");
     }
@@ -287,8 +287,7 @@ public class GM
         }
         finally
         {
-            if (fileStream != null)
-                fileStream.Close();
+            fileStream?.Close();
         }
         return null;
     }
@@ -302,11 +301,13 @@ public class GM
 
     private static byte[] ToByteArray(int i)
     {
-        byte[] byteArray = new byte[4];
-        byteArray[0] = (byte)(i >> 24);
-        byteArray[1] = (byte)((i & 0xFFFFFF) >> 16);
-        byteArray[2] = (byte)((i & 0xFFFF) >> 8);
-        byteArray[3] = (byte)(i & 0xFF);
+        byte[] byteArray =
+        [
+            (byte)(i >> 24),
+            (byte)((i & 0xFFFFFF) >> 16),
+            (byte)((i & 0xFFFF) >> 8),
+            (byte)(i & 0xFF),
+        ];
         return byteArray;
     }
 
@@ -319,12 +320,12 @@ public class GM
 
     private static byte[] Join(params byte[][] byteArrays)
     {
-        List<byte> byteSource = new();
+        List<byte> byteSource = [];
         for (int i = 0; i < byteArrays.Length; i++)
         {
             byteSource.AddRange(byteArrays[i]);
         }
-        byte[] data = byteSource.ToArray();
+        byte[] data = [.. byteSource];
         return data;
     }
 
@@ -341,7 +342,7 @@ public class GM
     {
         int ct = 1;
         int end = (int)Math.Ceiling(klen * 1.0 / 32);
-        List<byte> byteSource = new();
+        List<byte> byteSource = [];
 
         for (int i = 1; i < end; i++)
         {
@@ -355,7 +356,7 @@ public class GM
         }
         else
             byteSource.AddRange(Arrays.CopyOfRange(last, 0, klen % 32));
-        return byteSource.ToArray();
+        return [.. byteSource];
     }
 
     public static byte[] Sm4DecryptCBC(byte[] keyBytes, byte[] cipher, byte[] iv, string algo)
@@ -365,7 +366,7 @@ public class GM
 
         KeyParameter key = ParameterUtilities.CreateKeyParameter("SM4", keyBytes);
         IBufferedCipher c = CipherUtilities.GetCipher(algo);
-        if (iv == null) iv = ZeroIv(algo);
+        iv ??= ZeroIv(algo);
         c.Init(false, new ParametersWithIV(key, iv));
         return c.DoFinal(cipher);
     }
@@ -377,7 +378,7 @@ public class GM
 
         KeyParameter key = ParameterUtilities.CreateKeyParameter("SM4", keyBytes);
         IBufferedCipher c = CipherUtilities.GetCipher(algo);
-        if (iv == null) iv = ZeroIv(algo);
+        iv ??= ZeroIv(algo);
         c.Init(true, new ParametersWithIV(key, iv));
         return c.DoFinal(plain);
     }

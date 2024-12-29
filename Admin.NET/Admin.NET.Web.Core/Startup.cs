@@ -241,13 +241,13 @@ public class Startup : AppStartup
             options.EnableForHttps = true;
             options.Providers.Add<BrotliCompressionProvider>();
             options.Providers.Add<GzipCompressionProvider>();
-            options.MimeTypes = ResponseCompressionDefaults.MimeTypes.Concat(new[]
-            {
-                    "text/html; charset=utf-8",
-                    "application/xhtml+xml",
-                    "application/atom+xml",
-                    "image/svg+xml"
-             });
+            options.MimeTypes = ResponseCompressionDefaults.MimeTypes.Concat(
+            [
+                "text/html; charset=utf-8",
+                "application/xhtml+xml",
+                "application/atom+xml",
+                "image/svg+xml"
+             ]);
         });
 
         // 注册虚拟文件系统服务
@@ -286,7 +286,7 @@ public class Startup : AppStartup
         var cpMappings = App.GetConfig<Dictionary<string, string>>("StaticContentTypeMappings");
         if (cpMappings != null)
         {
-            if (cpMappings.Keys.Contains(".*"))
+            if (cpMappings.TryGetValue(".*", out string value))
             {
                 app.UseStaticFiles(new StaticFileOptions
                 {
@@ -294,7 +294,7 @@ public class Startup : AppStartup
                     // RequestPath = "/static",
                     ServeUnknownFileTypes = true,  // 允许服务未知文件类型，以便能处理.dll这种非默认的静态文件类型
                     // DefaultContentType = "application/octet-stream" // 为未知文件类型设置一个通用的内容类型
-                    DefaultContentType = cpMappings[".*"]
+                    DefaultContentType = value
                 });
             }
             else

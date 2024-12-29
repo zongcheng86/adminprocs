@@ -123,10 +123,10 @@ public class SysCodeGenConfigService : IDynamicApiController, ITransient
 
             #region 添加校验规则
 
-            //添加校验规则
+            // 添加校验规则
             codeGenConfig.Id = YitIdHelper.NextId();
-            //验证规则
-            List<VerifyRuleItem> ruleItems = new List<VerifyRuleItem>();
+            // 验证规则
+            List<VerifyRuleItem> ruleItems = [];
             if (!tableColumn.IsNullable && !tableColumn.IsPrimarykey)
             {
                 ruleItems.Add(new VerifyRuleItem()
@@ -184,7 +184,6 @@ public class SysCodeGenConfigService : IDynamicApiController, ITransient
     private static string? GetDefaultValue(string dataValue)
     {
         if (dataValue == null) return null;
-        string value = "";
         // 正则表达式模式
         // \( 和 \) 用来匹配字面量的括号
         // .+ 用来匹配一个或多个任意字符，但不包括换行符
@@ -193,6 +192,7 @@ public class SysCodeGenConfigService : IDynamicApiController, ITransient
         // 使用 Regex 类进行匹配
         Match match = Regex.Match(dataValue, pattern);
 
+        string value;
         // 如果找到了匹配项
         if (match.Success)
         {

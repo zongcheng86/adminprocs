@@ -15,9 +15,7 @@ public static class SqlSugarExtension
 {
     public static ISugarQueryable<T> SearchBy<T>(this ISugarQueryable<T> queryable, BaseFilter filter)
     {
-        return queryable.SearchByKeyword(filter.Keyword)
-                .AdvancedSearch(filter.Search)
-                .AdvancedFilter(filter.Filter);
+        return queryable.SearchByKeyword(filter.Keyword).AdvancedSearch(filter.Search).AdvancedFilter(filter.Filter);
     }
 
     public static ISugarQueryable<T> SearchByKeyword<T>(this ISugarQueryable<T> queryable, string keyword)
@@ -33,36 +31,30 @@ public static class SqlSugarExtension
 
             Expression right = Expression.Constant(false);
 
-            if (search.Fields?.Any() is true)
+            if (search.Fields?.Count != 0)
             {
                 foreach (string field in search.Fields)
                 {
                     MemberExpression propertyExpr = GetPropertyExpression(field, paramExpr);
-
                     var left = AddSearchPropertyByKeyword<T>(propertyExpr, search.Keyword);
-
                     right = Expression.Or(left, right);
                 }
             }
             else
             {
-                var properties = typeof(T).GetProperties()
-                         .Where(prop => Nullable.GetUnderlyingType(prop.PropertyType) == null
-                             && !prop.PropertyType.IsEnum
-                             && Type.GetTypeCode(prop.PropertyType) != TypeCode.Object);
+                var properties = typeof(T).GetProperties().Where(prop => Nullable.GetUnderlyingType(prop.PropertyType) == null
+                    && !prop.PropertyType.IsEnum
+                    && Type.GetTypeCode(prop.PropertyType) != TypeCode.Object);
 
                 foreach (var property in properties)
                 {
                     var propertyExpr = Expression.Property(paramExpr, property);
-
                     var left = AddSearchPropertyByKeyword<T>(propertyExpr, search.Keyword);
-
                     right = Expression.Or(left, right);
                 }
             }
 
             var lambda = Expression.Lambda<Func<T, bool>>(right, paramExpr);
-
             return queryable.Where(lambda);
         }
 
@@ -95,10 +87,7 @@ public static class SqlSugarExtension
         return queryable;
     }
 
-    private static Expression CombineFilter(
-           FilterLogicEnum filterLogic,
-           Expression bExpresionBase,
-           Expression bExpresion)
+    private static Expression CombineFilter(FilterLogicEnum filterLogic, Expression bExpresionBase, Expression bExpresion)
     {
         return filterLogic switch
         {
@@ -116,10 +105,7 @@ public static class SqlSugarExtension
         return filter;
     }
 
-    private static Expression CreateFilterExpression(
-        FilterLogicEnum filterLogic,
-        IEnumerable<Filter> filters,
-        ParameterExpression parameter)
+    private static Expression CreateFilterExpression(FilterLogicEnum filterLogic, IEnumerable<Filter> filters, ParameterExpression parameter)
     {
         Expression filterExpression = default!;
 
@@ -144,21 +130,14 @@ public static class SqlSugarExtension
         return filterExpression;
     }
 
-    private static Expression CreateFilterExpression(
-        string field,
-        FilterOperatorEnum filterOperator,
-        object? value,
-        ParameterExpression parameter)
+    private static Expression CreateFilterExpression(string field, FilterOperatorEnum filterOperator, object? value, ParameterExpression parameter)
     {
         var propertyExpresion = GetPropertyExpression(field, parameter);
         var valueExpresion = GeValuetExpression(field, value, propertyExpresion.Type);
         return CreateFilterExpression(propertyExpresion, valueExpresion, filterOperator);
     }
 
-    private static Expression CreateFilterExpression(
-        MemberExpression memberExpression,
-        ConstantExpression constantExpression,
-        FilterOperatorEnum filterOperator)
+    private static Expression CreateFilterExpression(MemberExpression memberExpression, ConstantExpression constantExpression, FilterOperatorEnum filterOperator)
     {
         return filterOperator switch
         {
@@ -177,15 +156,12 @@ public static class SqlSugarExtension
 
     private static string GetStringFromJsonElement(object value)
     {
-        if (value is JsonElement) return ((JsonElement)value).GetString()!;
-        if (value is string) return (string)value;
+        if (value is JsonElement element) return element.GetString()!;
+        if (value is string v) return v;
         return value?.ToString();
     }
 
-    private static ConstantExpression GeValuetExpression(
-          string field,
-          object? value,
-          Type propertyType)
+    private static ConstantExpression GeValuetExpression(string field, object? value, Type propertyType)
     {
         if (value == null) return Expression.Constant(null, propertyType);
 
@@ -234,13 +210,10 @@ public static class SqlSugarExtension
     private static dynamic? ChangeType(object value, Type conversion)
     {
         var t = conversion;
-
         if (t.IsGenericType && t.GetGenericTypeDefinition().Equals(typeof(Nullable<>)))
         {
             if (value == null)
-            {
                 return null;
-            }
 
             t = Nullable.GetUnderlyingType(t);
         }
@@ -248,9 +221,7 @@ public static class SqlSugarExtension
         return Convert.ChangeType(value, t!);
     }
 
-    private static MemberExpression GetPropertyExpression(
-            string propertyName,
-            ParameterExpression parameter)
+    private static MemberExpression GetPropertyExpression(string propertyName, ParameterExpression parameter)
     {
         Expression propertyExpression = parameter;
         foreach (string member in propertyName.Split('.'))
@@ -261,33 +232,24 @@ public static class SqlSugarExtension
         return (MemberExpression)propertyExpression;
     }
 
-    private static Expression AddSearchPropertyByKeyword<T>(
-          Expression propertyExpr,
-            string keyword,
-            FilterOperatorEnum operatorSearch = FilterOperatorEnum.Contains)
+    private static Expression AddSearchPropertyByKeyword<T>(Expression propertyExpr, string keyword, FilterOperatorEnum operatorSearch = FilterOperatorEnum.Contains)
     {
         if (propertyExpr is not MemberExpression memberExpr || memberExpr.Member is not PropertyInfo property)
-        {
             throw new ArgumentException("propertyExpr must be a property expression.", nameof(propertyExpr));
-        }
 
         ConstantExpression constant = Expression.Constant(keyword);
 
         MethodInfo method = operatorSearch switch
         {
-            FilterOperatorEnum.Contains => typeof(string).GetMethod(nameof(FilterOperatorEnum.Contains), new Type[] { typeof(string) }),
-            FilterOperatorEnum.StartsWith => typeof(string).GetMethod(nameof(FilterOperatorEnum.StartsWith), new Type[] { typeof(string) }),
-            FilterOperatorEnum.EndsWith => typeof(string).GetMethod(nameof(FilterOperatorEnum.EndsWith), new Type[] { typeof(string) }),
+            FilterOperatorEnum.Contains => typeof(string).GetMethod(nameof(FilterOperatorEnum.Contains), [typeof(string)]),
+            FilterOperatorEnum.StartsWith => typeof(string).GetMethod(nameof(FilterOperatorEnum.StartsWith), [typeof(string)]),
+            FilterOperatorEnum.EndsWith => typeof(string).GetMethod(nameof(FilterOperatorEnum.EndsWith), [typeof(string)]),
             _ => throw new ArgumentException("Filter Operator is not valid."),
         };
 
-        Expression selectorExpr =
-               property.PropertyType == typeof(string)
-                   ? propertyExpr
-                   : Expression.Condition(
-                       Expression.Equal(Expression.Convert(propertyExpr, typeof(object)), Expression.Constant(null, typeof(object))),
-                       Expression.Constant(null, typeof(string)),
-                       Expression.Call(propertyExpr, "ToString", null, null));
+        Expression selectorExpr = property.PropertyType == typeof(string)
+            ? propertyExpr
+            : Expression.Condition(Expression.Equal(Expression.Convert(propertyExpr, typeof(object)), Expression.Constant(null, typeof(object))), Expression.Constant(null, typeof(string)), Expression.Call(propertyExpr, "ToString", null, null));
 
         return Expression.Call(selectorExpr, method, constant);
     }

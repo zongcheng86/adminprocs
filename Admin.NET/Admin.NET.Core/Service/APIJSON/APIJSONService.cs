@@ -193,7 +193,7 @@ public class APIJSONService : IDynamicApiController, ITransient
                     parameters.Add(new SugarParameter($"@{f.Key}", FuncList.TransJObjectToSugarPara(f.Value)));
                 }
             }
-            if (!parameters.Any())
+            if (parameters.Count == 0)
                 throw Oops.Bah("请输入删除条件");
 
             var whereSql = sb.ToString().TrimEnd(" and ");

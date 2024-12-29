@@ -63,7 +63,7 @@ public class ExportProcInput2 : BaseProcInput
 /// </summary>
 public class ProcExporterHeaderFilter : IExporterHeaderFilter
 {
-    private Dictionary<string, Tuple<string, int>> _includeHeader;
+    private readonly Dictionary<string, Tuple<string, int>> _includeHeader;
 
     public ProcExporterHeaderFilter(Dictionary<string, Tuple<string, int>> includeHeader)
     {
@@ -75,9 +75,9 @@ public class ProcExporterHeaderFilter : IExporterHeaderFilter
         if (_includeHeader != null && _includeHeader.Count > 0)
         {
             var key = exporterHeaderInfo.PropertyName.ToUpper();
-            if (_includeHeader.ContainsKey(key))
+            if (_includeHeader.TryGetValue(key, out Tuple<string, int> value))
             {
-                exporterHeaderInfo.DisplayName = _includeHeader[key].Item1;
+                exporterHeaderInfo.DisplayName = value.Item1;
                 return exporterHeaderInfo;
             }
             else

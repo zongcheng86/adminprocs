@@ -172,29 +172,16 @@ public static partial class ObjectExtension
             else
             {
                 int length = str.Length;
-                switch (length)
+                return length switch
                 {
-                    case 4:
-                        return DateTime.ParseExact(str, "yyyy", System.Globalization.CultureInfo.CurrentCulture);
-
-                    case 6:
-                        return DateTime.ParseExact(str, "yyyyMM", System.Globalization.CultureInfo.CurrentCulture);
-
-                    case 8:
-                        return DateTime.ParseExact(str, "yyyyMMdd", System.Globalization.CultureInfo.CurrentCulture);
-
-                    case 10:
-                        return DateTime.ParseExact(str, "yyyyMMddHH", System.Globalization.CultureInfo.CurrentCulture);
-
-                    case 12:
-                        return DateTime.ParseExact(str, "yyyyMMddHHmm", System.Globalization.CultureInfo.CurrentCulture);
-
-                    case 14:
-                        return DateTime.ParseExact(str, "yyyyMMddHHmmss", System.Globalization.CultureInfo.CurrentCulture);
-
-                    default:
-                        return DateTime.ParseExact(str, "yyyyMMddHHmmss", System.Globalization.CultureInfo.CurrentCulture);
-                }
+                    4 => DateTime.ParseExact(str, "yyyy", System.Globalization.CultureInfo.CurrentCulture),
+                    6 => DateTime.ParseExact(str, "yyyyMM", System.Globalization.CultureInfo.CurrentCulture),
+                    8 => DateTime.ParseExact(str, "yyyyMMdd", System.Globalization.CultureInfo.CurrentCulture),
+                    10 => DateTime.ParseExact(str, "yyyyMMddHH", System.Globalization.CultureInfo.CurrentCulture),
+                    12 => DateTime.ParseExact(str, "yyyyMMddHHmm", System.Globalization.CultureInfo.CurrentCulture),
+                    14 => DateTime.ParseExact(str, "yyyyMMddHHmmss", System.Globalization.CultureInfo.CurrentCulture),
+                    _ => DateTime.ParseExact(str, "yyyyMMddHHmmss", System.Globalization.CultureInfo.CurrentCulture),
+                };
             }
         }
         catch
@@ -224,29 +211,16 @@ public static partial class ObjectExtension
             else
             {
                 int length = str.Length;
-                switch (length)
+                return length switch
                 {
-                    case 4:
-                        return DateTime.ParseExact(str, "yyyy", System.Globalization.CultureInfo.CurrentCulture);
-
-                    case 6:
-                        return DateTime.ParseExact(str, "yyyyMM", System.Globalization.CultureInfo.CurrentCulture);
-
-                    case 8:
-                        return DateTime.ParseExact(str, "yyyyMMdd", System.Globalization.CultureInfo.CurrentCulture);
-
-                    case 10:
-                        return DateTime.ParseExact(str, "yyyyMMddHH", System.Globalization.CultureInfo.CurrentCulture);
-
-                    case 12:
-                        return DateTime.ParseExact(str, "yyyyMMddHHmm", System.Globalization.CultureInfo.CurrentCulture);
-
-                    case 14:
-                        return DateTime.ParseExact(str, "yyyyMMddHHmmss", System.Globalization.CultureInfo.CurrentCulture);
-
-                    default:
-                        return DateTime.ParseExact(str, "yyyyMMddHHmmss", System.Globalization.CultureInfo.CurrentCulture);
-                }
+                    4 => DateTime.ParseExact(str, "yyyy", System.Globalization.CultureInfo.CurrentCulture),
+                    6 => DateTime.ParseExact(str, "yyyyMM", System.Globalization.CultureInfo.CurrentCulture),
+                    8 => DateTime.ParseExact(str, "yyyyMMdd", System.Globalization.CultureInfo.CurrentCulture),
+                    10 => DateTime.ParseExact(str, "yyyyMMddHH", System.Globalization.CultureInfo.CurrentCulture),
+                    12 => DateTime.ParseExact(str, "yyyyMMddHHmm", System.Globalization.CultureInfo.CurrentCulture),
+                    14 => DateTime.ParseExact(str, "yyyyMMddHHmmss", System.Globalization.CultureInfo.CurrentCulture),
+                    _ => DateTime.ParseExact(str, "yyyyMMddHHmmss", System.Globalization.CultureInfo.CurrentCulture),
+                };
             }
         }
         catch
@@ -335,7 +309,7 @@ public static partial class ObjectExtension
     {
         if (!email.TryValidate(ValidationTypes.EmailAddress).IsValid) return email;
 
-        var pos = email.IndexOf("@");
+        var pos = email.IndexOf('@');
         return Mask(email[..pos], mask) + email[pos..];
     }
 
@@ -351,10 +325,10 @@ public static partial class ObjectExtension
         {
             if (!string.IsNullOrWhiteSpace(str))
             {
-                MethodInfo method = typeof(T).GetMethod("Parse", new Type[] { typeof(string) });
+                MethodInfo method = typeof(T).GetMethod("Parse", [typeof(string)]);
                 if (method != null)
                 {
-                    T result = (T)method.Invoke(null, new string[] { str });
+                    T result = (T)method.Invoke(null, [str]);
                     return result;
                 }
             }
@@ -384,14 +358,13 @@ public static partial class ObjectExtension
                 if (type.Name.StartsWith("Nullable"))
                     _type = type.GetGenericArguments()[0];
 
-                MethodInfo method = _type.GetMethod("Parse", new Type[] { typeof(string) });
+                MethodInfo method = _type.GetMethod("Parse", [typeof(string)]);
                 if (method != null)
-                    return method.Invoke(null, new string[] { str });
+                    return method.Invoke(null, [str]);
             }
         }
         catch
-        {
-        }
+        { }
         return null;
     }
 
