@@ -26,7 +26,7 @@
 					<el-input v-model="state.formData.sysViceDesc" />
 				</el-descriptions-item>
 				<el-descriptions-item label="水印内容" :span="2">
-					<el-input v-model="state.formData.sysWatermark" />
+					<el-input v-model="state.formData.sysWatermark" placeholder="若此处留空，则不显示水印" />
 				</el-descriptions-item>
 				<el-descriptions-item label="版权说明" :span="2">
 					<el-input v-model="state.formData.sysCopyright" />

@@ -74,11 +74,11 @@
 		"vue-router": "^4.5.0",
 		"vue-signature-pad": "^3.0.2",
 		"vue3-tree-org": "^4.2.2",
-		"vxe-pc-ui": "^4.3.50",
+		"vxe-pc-ui": "^4.3.51",
 		"vxe-table": "^4.8.10",
 		"vxe-table-plugin-element": "^4.0.4",
 		"vxe-table-plugin-export-xlsx": "^4.0.7",
-		"xe-utils": "^3.5.32",
+		"xe-utils": "^3.6.0",
 		"xlsx-js-style": "^1.2.0"
 	},
 	"devDependencies": {
