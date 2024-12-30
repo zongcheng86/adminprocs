@@ -9,7 +9,6 @@ namespace Admin.NET.Core;
 /// <summary>
 /// 参与方的标识类型枚举
 /// </summary>
-[SuppressSniffer]
 [Description("参与方的标识类型枚举")]
 public enum AlipayIdentityTypeEnum
 {

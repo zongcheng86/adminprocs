@@ -52,7 +52,6 @@ public class SysRegionService : IDynamicApiController, ITransient
 
     /// <summary>
     /// 查询行政区划列表 🔖
-    /// post参数方便参数扩展，调用api不用大浮动修复，参数如果是对象不建议用[FromQuery]方式传参
     /// </summary>
     /// <param name="input"></param>
     /// <returns></returns>

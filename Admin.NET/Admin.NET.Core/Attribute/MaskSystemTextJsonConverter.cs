@@ -12,7 +12,6 @@ namespace Admin.NET.Core;
 /// <summary>
 /// 字符串掩码
 /// </summary>
-[SuppressSniffer]
 public class MaskSystemTextJsonConverter : JsonConverter<string>
 {
     public override string Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options)
@@ -29,7 +28,6 @@ public class MaskSystemTextJsonConverter : JsonConverter<string>
 /// <summary>
 /// 身份证掩码
 /// </summary>
-[SuppressSniffer]
 public class MaskIdCardSystemTextJsonConverter : JsonConverter<string>
 {
     public override string Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options)
@@ -46,7 +44,6 @@ public class MaskIdCardSystemTextJsonConverter : JsonConverter<string>
 /// <summary>
 /// 邮箱掩码
 /// </summary>
-[SuppressSniffer]
 public class MaskEmailSystemTextJsonConverter : JsonConverter<string>
 {
     public override string Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options)

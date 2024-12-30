@@ -131,7 +131,7 @@ public class SysWechatPayService : IDynamicApiController, ITransient
     }
 
     /// <summary>
-    /// 微信支付统一下单(商户直连)Native
+    /// 微信支付统一下单(商户直连)Native 🔖
     /// </summary>
     [DisplayName("微信支付统一下单(商户直连)Native")]
     public async Task<CreatePayTransactionNativeOutput> CreatePayTransactionNative([FromBody] WechatPayTransactionInput input)
@@ -527,7 +527,7 @@ public class SysWechatPayService : IDynamicApiController, ITransient
     }
 
     /// <summary>
-    /// 根据支付Id获取退款信息列表
+    /// 根据支付Id获取退款信息列表 🔖
     /// </summary>
     /// <param name="transactionId"></param>
     /// <returns></returns>

@@ -44,7 +44,7 @@ public class SysSmsService : IDynamicApiController, ITransient
     }
 
     /// <summary>
-    /// 校验短信验证码
+    /// 校验短信验证码 📨
     /// </summary>
     /// <param name="input"></param>
     /// <returns></returns>
@@ -104,7 +104,7 @@ public class SysSmsService : IDynamicApiController, ITransient
     }
 
     /// <summary>
-    /// 发送短信模板
+    /// 发送短信模板 📨
     /// </summary>
     /// <param name="input"></param>
     /// <returns></returns>

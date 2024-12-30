@@ -9,7 +9,6 @@ namespace Admin.NET.Core;
 /// <summary>
 /// 支付宝支付常量
 /// </summary>
-[SuppressSniffer]
 public class AlipayConst
 {
     /// <summary>

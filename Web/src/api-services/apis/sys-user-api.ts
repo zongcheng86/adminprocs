@@ -664,7 +664,7 @@ export const SysUserApiAxiosParamCreator = function (configuration?: Configurati
         },
         /**
          * 
-         * @summary 验证密码有效期
+         * @summary 验证密码有效期 🔖
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
@@ -897,7 +897,7 @@ export const SysUserApiFp = function(configuration?: Configuration) {
         },
         /**
          * 
-         * @summary 验证密码有效期
+         * @summary 验证密码有效期 🔖
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
@@ -1048,7 +1048,7 @@ export const SysUserApiFactory = function (configuration?: Configuration, basePa
         },
         /**
          * 
-         * @summary 验证密码有效期
+         * @summary 验证密码有效期 🔖
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
@@ -1209,7 +1209,7 @@ export class SysUserApi extends BaseAPI {
     }
     /**
      * 
-     * @summary 验证密码有效期
+     * @summary 验证密码有效期 🔖
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      * @memberof SysUserApi

@@ -11,7 +11,6 @@ namespace Admin.NET.Core;
 /// <summary>
 /// 字符串掩码
 /// </summary>
-[SuppressSniffer]
 public class MaskNewtonsoftJsonConverter : JsonConverter<string>
 {
     public override string ReadJson(JsonReader reader, Type objectType, string existingValue, bool hasExistingValue, JsonSerializer serializer)
@@ -28,7 +27,6 @@ public class MaskNewtonsoftJsonConverter : JsonConverter<string>
 /// <summary>
 /// 身份证掩码
 /// </summary>
-[SuppressSniffer]
 public class MaskIdCardNewtonsoftJsonConverter : JsonConverter<string>
 {
     public override string ReadJson(JsonReader reader, Type objectType, string existingValue, bool hasExistingValue, JsonSerializer serializer)
@@ -45,7 +43,6 @@ public class MaskIdCardNewtonsoftJsonConverter : JsonConverter<string>
 /// <summary>
 /// 邮箱掩码
 /// </summary>
-[SuppressSniffer]
 public class MaskEmailNewtonsoftJsonConverter : JsonConverter<string>
 {
     public override string ReadJson(JsonReader reader, Type objectType, string existingValue, bool hasExistingValue, JsonSerializer serializer)

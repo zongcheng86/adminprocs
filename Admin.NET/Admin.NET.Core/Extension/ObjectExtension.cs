@@ -11,7 +11,6 @@ namespace Admin.NET.Core;
 /// <summary>
 /// 对象拓展
 /// </summary>
-[SuppressSniffer]
 public static partial class ObjectExtension
 {
     /// <summary>

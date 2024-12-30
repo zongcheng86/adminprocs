@@ -135,7 +135,7 @@ public class SysWxOpenService : IDynamicApiController, ITransient
     }
 
     /// <summary>
-    /// 上传小程序头像
+    /// 上传小程序头像 🔖
     /// </summary>
     /// <param name="input"></param>
     /// <returns></returns>
@@ -155,7 +155,7 @@ public class SysWxOpenService : IDynamicApiController, ITransient
     }
 
     /// <summary>
-    /// 设置小程序用户昵称
+    /// 设置小程序用户昵称 🔖
     /// </summary>
     /// <param name="input"></param>
     /// <returns></returns>
@@ -172,7 +172,7 @@ public class SysWxOpenService : IDynamicApiController, ITransient
     }
 
     /// <summary>
-    /// 获取小程序用户信息
+    /// 获取小程序用户信息 🔖
     /// </summary>
     /// <param name="openid"></param>
     /// <returns></returns>

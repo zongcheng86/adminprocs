@@ -222,7 +222,7 @@ export const SysWxOpenApiAxiosParamCreator = function (configuration?: Configura
         },
         /**
          * 
-         * @summary 设置小程序用户昵称
+         * @summary 设置小程序用户昵称 🔖
          * @param {SetNickNameInput} [body] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -270,7 +270,7 @@ export const SysWxOpenApiAxiosParamCreator = function (configuration?: Configura
         },
         /**
          * 
-         * @summary 上传小程序头像
+         * @summary 上传小程序头像 🔖
          * @param {string} [openId] 
          * @param {Blob} [file] 
          * @param {string} [fileType] 
@@ -337,7 +337,7 @@ export const SysWxOpenApiAxiosParamCreator = function (configuration?: Configura
         },
         /**
          * 
-         * @summary 获取小程序用户信息
+         * @summary 获取小程序用户信息 🔖
          * @param {string} openid 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -674,7 +674,7 @@ export const SysWxOpenApiFp = function(configuration?: Configuration) {
         },
         /**
          * 
-         * @summary 设置小程序用户昵称
+         * @summary 设置小程序用户昵称 🔖
          * @param {SetNickNameInput} [body] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -688,7 +688,7 @@ export const SysWxOpenApiFp = function(configuration?: Configuration) {
         },
         /**
          * 
-         * @summary 上传小程序头像
+         * @summary 上传小程序头像 🔖
          * @param {string} [openId] 
          * @param {Blob} [file] 
          * @param {string} [fileType] 
@@ -705,7 +705,7 @@ export const SysWxOpenApiFp = function(configuration?: Configuration) {
         },
         /**
          * 
-         * @summary 获取小程序用户信息
+         * @summary 获取小程序用户信息 🔖
          * @param {string} openid 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -827,7 +827,7 @@ export const SysWxOpenApiFactory = function (configuration?: Configuration, base
         },
         /**
          * 
-         * @summary 设置小程序用户昵称
+         * @summary 设置小程序用户昵称 🔖
          * @param {SetNickNameInput} [body] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -837,7 +837,7 @@ export const SysWxOpenApiFactory = function (configuration?: Configuration, base
         },
         /**
          * 
-         * @summary 上传小程序头像
+         * @summary 上传小程序头像 🔖
          * @param {string} [openId] 
          * @param {Blob} [file] 
          * @param {string} [fileType] 
@@ -850,7 +850,7 @@ export const SysWxOpenApiFactory = function (configuration?: Configuration, base
         },
         /**
          * 
-         * @summary 获取小程序用户信息
+         * @summary 获取小程序用户信息 🔖
          * @param {string} openid 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -957,7 +957,7 @@ export class SysWxOpenApi extends BaseAPI {
     }
     /**
      * 
-     * @summary 设置小程序用户昵称
+     * @summary 设置小程序用户昵称 🔖
      * @param {SetNickNameInput} [body] 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
@@ -968,7 +968,7 @@ export class SysWxOpenApi extends BaseAPI {
     }
     /**
      * 
-     * @summary 上传小程序头像
+     * @summary 上传小程序头像 🔖
      * @param {string} [openId] 
      * @param {Blob} [file] 
      * @param {string} [fileType] 
@@ -982,7 +982,7 @@ export class SysWxOpenApi extends BaseAPI {
     }
     /**
      * 
-     * @summary 获取小程序用户信息
+     * @summary 获取小程序用户信息 🔖
      * @param {string} openid 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}

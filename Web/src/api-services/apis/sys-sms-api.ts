@@ -77,7 +77,7 @@ export const SysSmsApiAxiosParamCreator = function (configuration?: Configuratio
         },
         /**
          * 
-         * @summary 发送短信模板
+         * @summary 发送短信模板 📨
          * @param {AliyunSendSmsTemplateInput} [body] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -223,7 +223,7 @@ export const SysSmsApiAxiosParamCreator = function (configuration?: Configuratio
         },
         /**
          * 
-         * @summary 校验短信验证码
+         * @summary 校验短信验证码 📨
          * @param {SmsVerifyCodeInput} [body] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -294,7 +294,7 @@ export const SysSmsApiFp = function(configuration?: Configuration) {
         },
         /**
          * 
-         * @summary 发送短信模板
+         * @summary 发送短信模板 📨
          * @param {AliyunSendSmsTemplateInput} [body] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -336,7 +336,7 @@ export const SysSmsApiFp = function(configuration?: Configuration) {
         },
         /**
          * 
-         * @summary 校验短信验证码
+         * @summary 校验短信验证码 📨
          * @param {SmsVerifyCodeInput} [body] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -369,7 +369,7 @@ export const SysSmsApiFactory = function (configuration?: Configuration, basePat
         },
         /**
          * 
-         * @summary 发送短信模板
+         * @summary 发送短信模板 📨
          * @param {AliyunSendSmsTemplateInput} [body] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -399,7 +399,7 @@ export const SysSmsApiFactory = function (configuration?: Configuration, basePat
         },
         /**
          * 
-         * @summary 校验短信验证码
+         * @summary 校验短信验证码 📨
          * @param {SmsVerifyCodeInput} [body] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -430,7 +430,7 @@ export class SysSmsApi extends BaseAPI {
     }
     /**
      * 
-     * @summary 发送短信模板
+     * @summary 发送短信模板 📨
      * @param {AliyunSendSmsTemplateInput} [body] 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
@@ -463,7 +463,7 @@ export class SysSmsApi extends BaseAPI {
     }
     /**
      * 
-     * @summary 校验短信验证码
+     * @summary 校验短信验证码 📨
      * @param {SmsVerifyCodeInput} [body] 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}

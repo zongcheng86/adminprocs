@@ -155,7 +155,7 @@ public class SysCommonService : IDynamicApiController, ITransient
     }
 
     /// <summary>
-    /// 获取所有移动端接口
+    /// 获取所有移动端接口 🔖
     /// </summary>
     /// <returns></returns>
     [DisplayName("获取所有移动端接口")]

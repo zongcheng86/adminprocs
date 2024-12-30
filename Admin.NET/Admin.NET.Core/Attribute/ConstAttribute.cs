@@ -9,7 +9,6 @@ namespace Admin.NET.Core;
 /// <summary>
 /// 常量特性
 /// </summary>
-[SuppressSniffer]
 [AttributeUsage(AttributeTargets.All, AllowMultiple = true, Inherited = true)]
 public class ConstAttribute : Attribute
 {

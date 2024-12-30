@@ -9,9 +9,8 @@ namespace Admin.NET.Core;
 /// <summary>
 /// 字典值合规性校验特性
 /// </summary>
-[SuppressSniffer]
 [AttributeUsage(AttributeTargets.Property | AttributeTargets.Field, AllowMultiple = true, Inherited = true)]
-public class DictAttribute : ValidationAttribute, ITransient
+public class DictAttribute : ValidationAttribute
 {
     /// <summary>
     /// 字典编码

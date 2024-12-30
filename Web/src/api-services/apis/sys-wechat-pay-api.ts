@@ -414,7 +414,7 @@ export const SysWechatPayApiAxiosParamCreator = function (configuration?: Config
         },
         /**
          * 
-         * @summary 微信支付统一下单(商户直连)Native
+         * @summary 微信支付统一下单(商户直连)Native 🔖
          * @param {WechatPayTransactionInput} [body] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -559,7 +559,7 @@ export const SysWechatPayApiAxiosParamCreator = function (configuration?: Config
         },
         /**
          * 
-         * @summary 根据支付Id获取退款信息列表
+         * @summary 根据支付Id获取退款信息列表 🔖
          * @param {string} [transactionId] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -774,7 +774,7 @@ export const SysWechatPayApiFp = function(configuration?: Configuration) {
         },
         /**
          * 
-         * @summary 微信支付统一下单(商户直连)Native
+         * @summary 微信支付统一下单(商户直连)Native 🔖
          * @param {WechatPayTransactionInput} [body] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -816,7 +816,7 @@ export const SysWechatPayApiFp = function(configuration?: Configuration) {
         },
         /**
          * 
-         * @summary 根据支付Id获取退款信息列表
+         * @summary 根据支付Id获取退款信息列表 🔖
          * @param {string} [transactionId] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -931,7 +931,7 @@ export const SysWechatPayApiFactory = function (configuration?: Configuration, b
         },
         /**
          * 
-         * @summary 微信支付统一下单(商户直连)Native
+         * @summary 微信支付统一下单(商户直连)Native 🔖
          * @param {WechatPayTransactionInput} [body] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -961,7 +961,7 @@ export const SysWechatPayApiFactory = function (configuration?: Configuration, b
         },
         /**
          * 
-         * @summary 根据支付Id获取退款信息列表
+         * @summary 根据支付Id获取退款信息列表 🔖
          * @param {string} [transactionId] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -1077,7 +1077,7 @@ export class SysWechatPayApi extends BaseAPI {
     }
     /**
      * 
-     * @summary 微信支付统一下单(商户直连)Native
+     * @summary 微信支付统一下单(商户直连)Native 🔖
      * @param {WechatPayTransactionInput} [body] 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
@@ -1110,7 +1110,7 @@ export class SysWechatPayApi extends BaseAPI {
     }
     /**
      * 
-     * @summary 根据支付Id获取退款信息列表
+     * @summary 根据支付Id获取退款信息列表 🔖
      * @param {string} [transactionId] 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}

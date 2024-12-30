@@ -367,7 +367,7 @@ export const SysFileApiAxiosParamCreator = function (configuration?: Configurati
         },
         /**
          * 
-         * @summary 根据关联查询附件
+         * @summary 根据关联查询附件 🔖
          * @param {string} [relationName] 关联对象名称
          * @param {number} [relationId] 关联对象Id
          * @param {string} [fileTypes] 文件类型：多个以\&quot;,\&quot;分割
@@ -866,7 +866,7 @@ export const SysFileApiFp = function(configuration?: Configuration) {
         },
         /**
          * 
-         * @summary 根据关联查询附件
+         * @summary 根据关联查询附件 🔖
          * @param {string} [relationName] 关联对象名称
          * @param {number} [relationId] 关联对象Id
          * @param {string} [fileTypes] 文件类型：多个以\&quot;,\&quot;分割
@@ -1050,7 +1050,7 @@ export const SysFileApiFactory = function (configuration?: Configuration, basePa
         },
         /**
          * 
-         * @summary 根据关联查询附件
+         * @summary 根据关联查询附件 🔖
          * @param {string} [relationName] 关联对象名称
          * @param {number} [relationId] 关联对象Id
          * @param {string} [fileTypes] 文件类型：多个以\&quot;,\&quot;分割
@@ -1214,7 +1214,7 @@ export class SysFileApi extends BaseAPI {
     }
     /**
      * 
-     * @summary 根据关联查询附件
+     * @summary 根据关联查询附件 🔖
      * @param {string} [relationName] 关联对象名称
      * @param {number} [relationId] 关联对象Id
      * @param {string} [fileTypes] 文件类型：多个以\&quot;,\&quot;分割

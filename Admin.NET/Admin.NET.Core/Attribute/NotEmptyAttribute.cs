@@ -9,7 +9,6 @@ namespace Admin.NET.Core;
 /// <summary>
 /// 校验集合不能为空
 /// </summary>
-[SuppressSniffer]
 public class NotEmptyAttribute : ValidationAttribute
 {
     /// <summary>

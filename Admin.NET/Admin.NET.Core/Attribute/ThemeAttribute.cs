@@ -9,7 +9,6 @@ namespace Admin.NET.Core;
 /// <summary>
 /// 枚举拓展主题样式
 /// </summary>
-[SuppressSniffer]
 [AttributeUsage(AttributeTargets.Enum | AttributeTargets.Field)]
 public class ThemeAttribute : Attribute
 {

@@ -9,7 +9,6 @@ namespace Admin.NET.Core;
 /// <summary>
 /// 种子数据特性
 /// </summary>
-[SuppressSniffer]
 [AttributeUsage(AttributeTargets.Class, AllowMultiple = true, Inherited = true)]
 public class SeedDataAttribute : Attribute
 {

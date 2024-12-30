@@ -20,7 +20,7 @@ public class SysCodeGenTemplateService : IDynamicApiController, ITransient
     }
 
     /// <summary>
-    /// 获取代码生成模板配置列表
+    /// 获取代码生成模板配置列表 🔖
     /// </summary>
     /// <returns></returns>
     [DisplayName("获取代码生成模板配置列表")]
