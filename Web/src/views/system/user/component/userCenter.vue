@@ -21,13 +21,13 @@
 					</div>
 					<div class="account-center-org">
 						<p>
-							<el-icon><ele-School /></el-icon> <span>{{ userInfos.orgName ?? '超级管理员' }}</span>
+							<el-icon><ele-School /></el-icon> <span>{{ userInfos.orgName ?? '组织' }}</span>
 						</p>
 						<p>
-							<el-icon><ele-Mug /></el-icon> <span>{{ userInfos.posName ?? '超级管理员' }}</span>
+							<el-icon><ele-Mug /></el-icon> <span>{{ userInfos.posName ?? '职位' }}</span>
 						</p>
 						<p>
-							<el-icon><ele-LocationInformation /></el-icon> <span>{{ userInfos.address ?? '家庭住址' }}</span>
+							<el-icon><ele-LocationInformation /></el-icon> <span>{{ userInfos.address ?? '地址' }}</span>
 						</p>
 					</div>
 					<div class="image-signature">
@@ -99,7 +99,7 @@
 											<el-input v-model="state.ruleFormBase.remark" placeholder="备注" clearable type="textarea" />
 										</el-form-item>
 									</el-col>
-									<el-col :xs="24" :sm="24" :md="24" :lg="24" :xl="24" class="mb20">
+									<el-col :xs="24" :sm="24" :md="24" :lg="24" :xl="24" class="mb10">
 										<el-form-item>
 											<el-button icon="ele-SuccessFilled" type="primary" @click="submitUserBase" v-auth="'sysUser/baseInfo'"> 保存基本信息 </el-button>
 										</el-form-item>
@@ -111,11 +111,11 @@
 							<OrgTree ref="orgTreeRef" />
 						</el-tab-pane>
 						<el-tab-pane label="修改密码">
-							<div style="color: red; padding: 10px 10px; background: #faecd8; margin-bottom: 30px">
+							<div style="color: red; padding: 10px 10px; background: #faecd8; margin-bottom: 15px">
 								<el-icon style="transform: translateY(2px)"><ele-Bell /></el-icon>
 								<span> 密码安全策略：必须包含大小写字母、数字和特殊字符的组合，长度在6-16之间。 </span>
 							</div>
-							<el-form ref="ruleFormPasswordRef" :model="state.ruleFormPassword" label-width="auto">
+							<el-form ref="ruleFormPasswordRef" :model="state.ruleFormPassword" label-width="auto" class="mb10">
 								<el-form-item label="当前密码" prop="passwordOld" :rules="[{ required: true, message: '当前密码不能为空', trigger: 'blur' }]">
 									<el-input v-model="state.ruleFormPassword.passwordOld" type="password" autocomplete="off" show-password />
 								</el-form-item>
