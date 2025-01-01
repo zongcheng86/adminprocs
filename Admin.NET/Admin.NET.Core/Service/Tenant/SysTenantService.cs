@@ -453,19 +453,21 @@ public class SysTenantService : IDynamicApiController, ITransient
 
         // 默认数据库配置
         var defaultConfig = App.GetOptions<DbConnectionOptions>().ConnectionConfigs.FirstOrDefault();
-        var config = new DbConnectionConfig
+        var tenantConnConfig = new DbConnectionConfig
         {
             ConfigId = tenant.Id.ToString(),
             DbType = tenant.DbType,
+            IsAutoCloseConnection = true,
             ConnectionString = tenant.Connection,
             DbSettings = new DbSettings()
             {
                 EnableInitDb = true,
                 EnableDiffLog = false,
                 EnableUnderLine = defaultConfig.DbSettings.EnableUnderLine,
-            }
+            },
+            //SlaveConnectionConfigs = JSON.IsValid(tenant.SlaveConnections) ? JSON.Deserialize<List<SlaveConnectionConfig>>(tenant.SlaveConnections) : null // 从库连接配置
         };
-        SqlSugarSetup.InitTenantDatabase(config);
+        SqlSugarSetup.InitTenantDatabase(tenantConnConfig);
     }
 
     /// <summary>

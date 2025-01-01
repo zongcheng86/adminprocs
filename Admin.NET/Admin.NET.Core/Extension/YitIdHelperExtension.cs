@@ -56,7 +56,6 @@ public static class YitIdHelperExtension
         var minWorkId = 0;
         var maxWorkId = Math.Pow(2, _options.WorkerIdBitLength.ParseToDouble());
 
-        //var cache = App.GetService<ICache>();
         var cache = App.GetRequiredService<ICacheProvider>().Cache;
         var redisLock = cache.AcquireLock(lockName, 10000, 15000, true);
         var keys = cache == Cache.Default

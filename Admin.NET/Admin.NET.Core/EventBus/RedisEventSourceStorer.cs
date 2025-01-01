@@ -35,8 +35,6 @@ public sealed class RedisEventSourceStorer : IEventSourceStorer, IDisposable
 
     private RedisStream<string> _queueBroadcast;
 
-    private ILogger<RedisEventSourceStorer> _logger;
-
     /// <summary>
     /// 构造函数
     /// </summary>
@@ -45,8 +43,6 @@ public sealed class RedisEventSourceStorer : IEventSourceStorer, IDisposable
     /// <param name="capacity">存储器最多能够处理多少消息，超过该容量进入等待写入</param>
     public RedisEventSourceStorer(ICacheProvider cacheProvider, string routeKey, int capacity)
     {
-        _logger = App.GetRequiredService<ILogger<RedisEventSourceStorer>>();
-
         // 配置通道，设置超出默认容量后进入等待
         var boundedChannelOptions = new BoundedChannelOptions(capacity)
         {
@@ -79,9 +75,9 @@ public sealed class RedisEventSourceStorer : IEventSourceStorer, IDisposable
                 ChannelEventSource ces = (ChannelEventSource)cr;
                 await ConsumeChannelEventSourceAsync(ces, ces.CancellationToken);
             }
-            catch (Exception e)
+            catch (Exception ex)
             {
-                _logger.LogError(e, "处理Received中的消息产生错误！");
+                Log.Error("处理Received中的消息产生错误！", ex);
             }
         };
         _eventConsumer.Start();

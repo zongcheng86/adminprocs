@@ -264,8 +264,9 @@ public static class CommonUtil
             message += $"\r\n{res.Exception.Message}";
 
         var userId = App.User?.FindFirst(ClaimConst.UserId)?.Value;
-        App.GetRequiredService<SysCacheService>().Remove(CacheConst.KeyExcelTemp + userId);
-        App.GetRequiredService<SysCacheService>().Set(CacheConst.KeyExcelTemp + userId, resultStream, TimeSpan.FromMinutes(5));
+        var sysCacheService = App.GetRequiredService<SysCacheService>();
+        sysCacheService.Remove(CacheConst.KeyExcelTemp + userId);
+        sysCacheService.Set(CacheConst.KeyExcelTemp + userId, resultStream, TimeSpan.FromMinutes(5));
 
         foreach (DataRowErrorInfo drErrorInfo in res.RowErrors)
         {

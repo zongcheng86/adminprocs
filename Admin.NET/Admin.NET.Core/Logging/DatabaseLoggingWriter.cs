@@ -13,8 +13,8 @@ public class DatabaseLoggingWriter : IDatabaseLoggingWriter, IDisposable
 {
     private readonly IServiceScope _serviceScope;
     private readonly SqlSugarScopeProvider _db;
-    private readonly SysConfigService _sysConfigService; // 参数配置服务
-    private readonly ILogger<DatabaseLoggingWriter> _logger; // 日志组件
+    private readonly SysConfigService _sysConfigService;
+    private readonly ILogger<DatabaseLoggingWriter> _logger;
 
     public DatabaseLoggingWriter(IServiceScopeFactory scopeFactory)
     {

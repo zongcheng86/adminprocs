@@ -32,15 +32,17 @@ public static class ApprovalFlowMiddlewareExtensions
 public class ApprovalFlowMiddleware
 {
     private readonly RequestDelegate _next;
+    private readonly SysApprovalService _sysApprovalService;
 
-    public ApprovalFlowMiddleware(RequestDelegate next)
+    public ApprovalFlowMiddleware(RequestDelegate next, SysApprovalService sysApprovalService)
     {
         _next = next;
+        _sysApprovalService = sysApprovalService;
     }
 
     public async Task Invoke(HttpContext context)
     {
-        await App.GetRequiredService<SysApprovalService>().MatchApproval(context);
+        await _sysApprovalService.MatchApproval(context);
 
         await _next.Invoke(context);
     }

@@ -146,14 +146,14 @@ public class Startup : AppStartup
             options.LogEnabled = false;
             // 事件执行器（失败重试）
             options.AddExecutor<RetryEventHandlerExecutor>();
-            // 事件执行器（重试后依然处理未处理异常的处理器）
+            // 订阅事件意外未捕获异常
             options.UnobservedTaskExceptionHandler = (obj, args) =>
             {
                 if (args.Exception?.Message != null)
                     Log.Error($"EeventBus 有未处理异常 ：{args.Exception?.Message} ", args.Exception);
             };
-            // 事件执行器-监视器（每一次处理都会进入）
-            options.AddMonitor<EventHandlerMonitor>();
+            //// 事件执行监视器（执行之前、执行之后、执行异常）
+            //options.AddMonitor<EventHandlerMonitor>();
 
             #region Redis消息队列
 
@@ -161,7 +161,7 @@ public class Startup : AppStartup
             var cacheOptions = App.GetConfig<CacheOptions>("Cache", true);
             if (cacheOptions.CacheType == CacheTypeEnum.Redis.ToString())
             {
-                options.ReplaceStorer(serviceProvider =>
+                options.ReplaceStorerOrFallback(serviceProvider =>
                 {
                     var cacheProvider = serviceProvider.GetRequiredService<NewLife.Caching.ICacheProvider>();
                     // 创建默认内存通道事件源对象，可自定义队列路由key，如：adminnet_eventsource_queue

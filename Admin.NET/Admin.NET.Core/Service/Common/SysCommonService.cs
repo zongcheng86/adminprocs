@@ -18,10 +18,14 @@ namespace Admin.NET.Core.Service;
 public class SysCommonService : IDynamicApiController, ITransient
 {
     private readonly IApiDescriptionGroupCollectionProvider _apiProvider;
+    private readonly SysCacheService _sysCacheService;
+    private readonly IHttpRemoteService _httpRemoteService;
 
-    public SysCommonService(IApiDescriptionGroupCollectionProvider apiProvider)
+    public SysCommonService(IApiDescriptionGroupCollectionProvider apiProvider, SysCacheService sysCacheService, IHttpRemoteService httpRemoteService)
     {
         _apiProvider = apiProvider;
+        _sysCacheService = sysCacheService;
+        _httpRemoteService = httpRemoteService;
     }
 
     /// <summary>
@@ -161,8 +165,7 @@ public class SysCommonService : IDynamicApiController, ITransient
     [DisplayName("获取所有移动端接口")]
     public List<string> GetAppApiList()
     {
-        var sysCacheService = App.GetRequiredService<SysCacheService>();
-        var apiList = sysCacheService.Get<List<string>>(CacheConst.KeyAppApi);
+        var apiList = _sysCacheService.Get<List<string>>(CacheConst.KeyAppApi);
         if (apiList == null)
         {
             apiList = [];
@@ -172,7 +175,7 @@ public class SysCommonService : IDynamicApiController, ITransient
                 foreach (var controller in apiOutput.Children)
                     apiList.AddRange(controller.Children.Select(u => u.Route));
             }
-            sysCacheService.Set(CacheConst.KeyAppApi, apiList, TimeSpan.FromDays(7));
+            _sysCacheService.Set(CacheConst.KeyAppApi, apiList, TimeSpan.FromDays(7));
         }
         return apiList;
     }
@@ -185,7 +188,7 @@ public class SysCommonService : IDynamicApiController, ITransient
     public async Task<IActionResult> DownloadErrorExcelTemp([FromQuery] string fileName = null)
     {
         var userId = App.User?.FindFirst(ClaimConst.UserId)?.Value;
-        var resultStream = App.GetRequiredService<SysCacheService>().Get<MemoryStream>(CacheConst.KeyExcelTemp + userId) ?? throw Oops.Oh("错误标记文件已过期。");
+        var resultStream = _sysCacheService.Get<MemoryStream>(CacheConst.KeyExcelTemp + userId) ?? throw Oops.Oh("错误标记文件已过期。");
 
         return await Task.FromResult(new FileStreamResult(resultStream, "application/octet-stream")
         {
@@ -228,8 +231,7 @@ public class SysCommonService : IDynamicApiController, ITransient
     [DisplayName("性能压力测试")]
     public async Task<StressTestHarnessResult> StressTest(StressTestInput input)
     {
-        var httpRemoteService = App.GetRequiredService<IHttpRemoteService>();
-        var stressTestHarnessResult = await httpRemoteService.SendAsync(HttpRequestBuilder.StressTestHarness(input.RequestUri)
+        var stressTestHarnessResult = await _httpRemoteService.SendAsync(HttpRequestBuilder.StressTestHarness(input.RequestUri)
             .SetNumberOfRequests(input.NumberOfRequests) // 并发请求数量
             .SetNumberOfRounds(input.NumberOfRounds) // 压测轮次
             .SetMaxDegreeOfParallelism(input.MaxDegreeOfParallelism), // 最大并发度

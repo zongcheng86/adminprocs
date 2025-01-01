@@ -6,21 +6,41 @@
 
 namespace Admin.NET.Core;
 
+/// <summary>
+/// 事件执行监视器
+/// </summary>
 public class EventHandlerMonitor : IEventHandlerMonitor
 {
+    private readonly ILogger<EventHandlerMonitor> _logger;
+
+    public EventHandlerMonitor(ILogger<EventHandlerMonitor> logger)
+    {
+        _logger = logger;
+    }
+
+    /// <summary>
+    /// 事件执行前
+    /// </summary>
+    /// <param name="context"></param>
+    /// <returns></returns>
     public Task OnExecutingAsync(EventHandlerExecutingContext context)
     {
-        //_logger.LogInformation("执行之前：{EventId}", context.Source.EventId);
+        _logger.LogInformation("执行之前：{EventId}", context.Source.EventId);
         return Task.CompletedTask;
     }
 
+    /// <summary>
+    /// 事件执行后
+    /// </summary>
+    /// <param name="context"></param>
+    /// <returns></returns>
     public Task OnExecutedAsync(EventHandlerExecutedContext context)
     {
-        //_logger.LogInformation("执行之后：{EventId}", context.Source.EventId);
+        _logger.LogInformation("执行之后：{EventId}", context.Source.EventId);
 
         if (context.Exception != null)
         {
-            Log.Error($"EventHandlerMonitor.OnExecutedAsync 执行出错啦：{context.Source.EventId}", context.Exception);
+            _logger.LogError(context.Exception, "执行出错啦：{EventId}", context.Source.EventId);
         }
 
         return Task.CompletedTask;

@@ -12,11 +12,13 @@ public class SysApprovalService : ITransient
 {
     private readonly SqlSugarRepository<ApprovalFlowRecord> _approvalFlowRep;
     private readonly SqlSugarRepository<ApprovalFormRecord> _approvalFormRep;
+    private readonly ApprovalFlowService _approvalFlowService;
 
-    public SysApprovalService(SqlSugarRepository<ApprovalFlowRecord> approvalFlowRep, SqlSugarRepository<ApprovalFormRecord> approvalFormRep)
+    public SysApprovalService(SqlSugarRepository<ApprovalFlowRecord> approvalFlowRep, SqlSugarRepository<ApprovalFormRecord> approvalFormRep, ApprovalFlowService approvalFlowService)
     {
         _approvalFlowRep = approvalFlowRep;
         _approvalFormRep = approvalFormRep;
+        _approvalFlowService = approvalFlowService;
     }
 
     /// <summary>
@@ -48,7 +50,7 @@ public class SysApprovalService : ITransient
                 var funcName = path[2];
                 var typeName = path[3];
 
-                var list = await App.GetRequiredService<ApprovalFlowService>().FormRoutes();
+                var list = await _approvalFlowService.FormRoutes();
                 if (list.Any(u => u.Contains(funcName) && u.Contains(typeName)))
                 {
                     var approvalFlow = new ApprovalFlowRecord

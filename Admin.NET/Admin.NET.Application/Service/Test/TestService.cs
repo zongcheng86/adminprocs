@@ -16,10 +16,12 @@ namespace Admin.NET.Application;
 public class TestService : IDynamicApiController
 {
     private readonly UserManager _userManager;
+    private readonly IEventPublisher _eventPublisher;
 
-    public TestService(UserManager userManager)
+    public TestService(UserManager userManager, IEventPublisher eventPublisher)
     {
         _userManager = userManager;
+        _eventPublisher = eventPublisher;
     }
 
     [HttpGet("helloWord")]
@@ -34,7 +36,7 @@ public class TestService : IDynamicApiController
     /// <returns></returns>
     public async void EventTestAsync()
     {
-        await App.GetRequiredService<IEventPublisher>().PublishAsync(CommonConst.SendErrorMail, "Admin.NET");
+        await _eventPublisher.PublishAsync(CommonConst.SendErrorMail, "Admin.NET");
     }
 
     /// <summary>

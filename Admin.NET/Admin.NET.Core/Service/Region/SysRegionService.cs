@@ -17,11 +17,13 @@ public class SysRegionService : IDynamicApiController, ITransient
 {
     private readonly SqlSugarRepository<SysRegion> _sysRegionRep;
     private readonly SysConfigService _sysConfigService;
+    private readonly IHttpRemoteService _httpRemoteService;
 
-    public SysRegionService(SqlSugarRepository<SysRegion> sysRegionRep, SysConfigService sysConfigService)
+    public SysRegionService(SqlSugarRepository<SysRegion> sysRegionRep, SysConfigService sysConfigService, IHttpRemoteService httpRemoteService)
     {
         _sysRegionRep = sysRegionRep;
         _sysConfigService = sysConfigService;
+        _httpRemoteService = httpRemoteService;
     }
 
     /// <summary>
@@ -159,8 +161,7 @@ public class SysRegionService : IDynamicApiController, ITransient
         var syncLevel = await _sysConfigService.GetConfigValueByCode<int>(ConfigConst.SysRegionSyncLevel);
         if (syncLevel is < 1 or > 5) syncLevel = 3; // 默认区县级
 
-        var httpRemoteService = App.GetRequiredService<IHttpRemoteService>();
-        var html = await httpRemoteService.GetAsStringAsync("http://xzqh.mca.gov.cn/map");
+        var html = await _httpRemoteService.GetAsStringAsync("http://xzqh.mca.gov.cn/map");
         var municipalityList = new List<string> { "北京", "天津", "上海", "重庆" };
         var provList = Regex.Match(html, @"(?<=var json = )(\[\{.*?\}\])(?=;)").Value.ToJsonEntity<List<Dictionary<string, string>>>();
         foreach (var dict1 in provList)
@@ -223,7 +224,7 @@ public class SysRegionService : IDynamicApiController, ITransient
         // 获取选择数据
         async Task<List<Dictionary<string, string>>> GetSelectList(string prov, string prefecture = null)
         {
-            var json = await httpRemoteService.PostAsStringAsync("http://xzqh.mca.gov.cn/selectJson", builder => builder.SetJsonContent(new
+            var json = await _httpRemoteService.PostAsStringAsync("http://xzqh.mca.gov.cn/selectJson", builder => builder.SetJsonContent(new
             {
                 shengji = prov,
                 diji = prefecture,
@@ -246,8 +247,7 @@ public class SysRegionService : IDynamicApiController, ITransient
         var syncLevel = await _sysConfigService.GetConfigValueByCode<int>(ConfigConst.SysRegionSyncLevel);
         if (syncLevel is < 1 or > 5) syncLevel = 3; // 默认区县级
 
-        var httpRemoteService = App.GetRequiredService<IHttpRemoteService>();
-        var res = await httpRemoteService.GetAsync($"https://restapi.amap.com/v3/config/district?subdistrict={syncLevel}&key={key}");
+        var res = await _httpRemoteService.GetAsync($"https://restapi.amap.com/v3/config/district?subdistrict={syncLevel}&key={key}");
         if (!res.IsSuccessStatusCode) return;
 
         var gdResponse = JSON.Deserialize<GDResponse<List<GDRegionResponse>>>(res.Content.ReadAsStringAsync().Result);

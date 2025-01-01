@@ -128,16 +128,16 @@ public static class ComputerUtil
             foreach (var item in driveList)
             {
                 if (item.DriveType == DriveType.CDRom) continue;
-                var obj = new DiskInfo()
+                var diskInfo = new DiskInfo()
                 {
                     DiskName = item.Name,
                     TypeName = item.DriveType.ToString(),
                     TotalSize = Math.Round(item.TotalSize / 1024 / 1024 / 1024.0m, 2, MidpointRounding.AwayFromZero),
                     AvailableFreeSpace = Math.Round(item.AvailableFreeSpace / 1024 / 1024 / 1024.0m, 2, MidpointRounding.AwayFromZero),
                 };
-                obj.Used = obj.TotalSize - obj.AvailableFreeSpace;
-                obj.AvailablePercent = decimal.Ceiling(obj.Used / (decimal)obj.TotalSize * 100);
-                diskInfos.Add(obj);
+                diskInfo.Used = diskInfo.TotalSize - diskInfo.AvailableFreeSpace;
+                diskInfo.AvailablePercent = decimal.Ceiling(diskInfo.Used / (decimal)diskInfo.TotalSize * 100);
+                diskInfos.Add(diskInfo);
             }
         }
         return diskInfos;

@@ -35,7 +35,7 @@ public static class CacheSetup
                 redis.MaxMessageSize = cacheOptions.Redis.MaxMessageSize;
 
             // 注入 Redis 缓存提供者
-            services.AddSingleton<ICacheProvider>(p => new RedisCacheProvider(p) { Cache = redis });
+            services.AddSingleton<ICacheProvider>(u => new RedisCacheProvider(u) { Cache = redis });
 
             // 验证码分布式缓存
             services.AddSingleton<IDistributedCache, CaptchaDistributedCache>();

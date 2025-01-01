@@ -1,7 +1,7 @@
 <template>
 	<div class="sys-cache-container">
 		<div>
-			<NoticeBar text="系统缓存数据管理，请慎重操作！" style="margin: 4px" />
+			<NoticeBar text="系统缓存数据管理，请慎重操作！！！" style="margin: 4px" />
 		</div>
 
 		<splitpanes class="default-theme">
@@ -32,7 +32,7 @@
 					/>
 				</el-card>
 			</pane>
-			<pane size="80">
+			<pane size="60">
 				<el-card shadow="hover" header="缓存数据" v-loading="state.loading1" style="height: 100%" body-style="height:100%; overflow:auto">
 					<template #header>
 						<div class="card-header">
@@ -43,18 +43,25 @@
 					<vue-json-pretty :data="state.cacheValue" showLength showIcon showLineNumber showSelectController style="padding-bottom: 60px" />
 				</el-card>
 			</pane>
+			<Pane size="20">
+				<el-card shadow="hover" header="数据关系图" v-loading="state.loading" style="height: 100%" body-style="height:100%; overflow:auto">
+					<scEcharts v-if="echartsOption.series[0].data" height="100%" :option="echartsOption"></scEcharts>
+				</el-card>
+			</Pane>
 		</splitpanes>
 	</div>
 </template>
 
 <script lang="ts" setup name="sysCache">
-import { onMounted, reactive, ref } from 'vue';
+import { defineAsyncComponent, onMounted, reactive, ref } from 'vue';
 import { ElMessageBox, ElMessage, ElTree } from 'element-plus';
 import NoticeBar from '/@/components/noticeBar/index.vue';
 import VueJsonPretty from 'vue-json-pretty';
 import 'vue-json-pretty/lib/styles.css';
 import { Splitpanes, Pane } from 'splitpanes';
 import 'splitpanes/dist/splitpanes.css';
+
+const scEcharts = defineAsyncComponent(() => import('/@/components/scEcharts/index.vue'));
 
 import { getAPI } from '/@/utils/axios-utils';
 import { SysCacheApi } from '/@/api-services';
@@ -69,6 +76,48 @@ const state = reactive({
 	cacheKey: undefined,
 });
 
+const echartsOption = ref({
+	// darkMode: true,
+	// backgroundColor: '#100C2A',
+	tooltip: {
+		trigger: 'item',
+		triggerOn: 'mousemove',
+	},
+	series: [
+		{
+			type: 'tree',
+			data: [],
+			// top: '1%',
+			// left: '7%',
+			// bottom: '1%',
+			// right: '20%',
+			symbolSize: 10,
+			// symbol: 'rect',
+			label: {
+				position: 'left',
+				verticalAlign: 'middle',
+				align: 'right',
+				fontSize: 9,
+			},
+			leaves: {
+				label: {
+					position: 'right',
+					verticalAlign: 'middle',
+					align: 'left',
+				},
+			},
+			emphasis: {
+				focus: 'descendant',
+			},
+			itemStyle: {},
+			expandAndCollapse: true,
+			animationDuration: 550,
+			animationDurationUpdate: 750,
+		},
+	],
+});
+
+// 页面初始化
 onMounted(async () => {
 	await handleQuery();
 });
@@ -163,8 +212,10 @@ const nodeClick = async (node: any) => {
 		} catch (e) {
 			state.cacheValue = result;
 		}
+		echartsOption.value.series[0].data = []; // 更新图表数据
 	} else {
 		state.cacheValue = result;
+		echartsOption.value.series[0].data = result; // 更新图表数据
 	}
 
 	state.cacheKey = node.id;
