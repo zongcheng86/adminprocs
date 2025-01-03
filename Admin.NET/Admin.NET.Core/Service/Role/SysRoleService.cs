@@ -14,8 +14,8 @@ public class SysRoleService : IDynamicApiController, ITransient
 {
     private readonly UserManager _userManager;
     private readonly SqlSugarRepository<SysRole> _sysRoleRep;
-    private readonly SysRoleOrgService _sysRoleOrgService;
     private readonly SysRoleMenuService _sysRoleMenuService;
+    private readonly SysRoleOrgService _sysRoleOrgService;
     private readonly SysRoleTableService _sysRoleTableService;
     private readonly SysRoleApiService _sysRoleApiService;
     private readonly SysOrgService _sysOrgService;
@@ -25,8 +25,8 @@ public class SysRoleService : IDynamicApiController, ITransient
 
     public SysRoleService(UserManager userManager,
         SqlSugarRepository<SysRole> sysRoleRep,
-        SysRoleOrgService sysRoleOrgService,
         SysRoleMenuService sysRoleMenuService,
+        SysRoleOrgService sysRoleOrgService,
         SysRoleTableService sysRoleTableService,
         SysRoleApiService sysRoleApiService,
         SysOrgService sysOrgService,
@@ -36,8 +36,8 @@ public class SysRoleService : IDynamicApiController, ITransient
     {
         _userManager = userManager;
         _sysRoleRep = sysRoleRep;
-        _sysRoleOrgService = sysRoleOrgService;
         _sysRoleMenuService = sysRoleMenuService;
+        _sysRoleOrgService = sysRoleOrgService;
         _sysRoleTableService = sysRoleTableService;
         _sysRoleApiService = sysRoleApiService;
         _sysOrgService = sysOrgService;

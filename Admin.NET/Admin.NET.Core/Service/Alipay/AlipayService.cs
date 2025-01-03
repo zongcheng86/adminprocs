@@ -4,7 +4,6 @@
 //
 // 不得利用本项目从事危害国家安全、扰乱社会秩序、侵犯他人合法权益等法律法规禁止的活动！任何基于本项目二次开发而产生的一切法律纠纷和责任，我们不承担任何责任！
 
-using Admin.NET.Core.Service.Alipay;
 using Aop.Api;
 using Aop.Api.Domain;
 using Aop.Api.Request;
@@ -20,24 +19,27 @@ namespace Admin.NET.Core.Service;
 [ApiDescriptionSettings(Order = 240)]
 public class AlipayService : IDynamicApiController, ITransient
 {
-    private readonly UserManager _userManager;
-    private readonly SysConfigService _sysConfigService;
-    private readonly AlipayOptions _alipayOptions;
-    private readonly IHttpContextAccessor _httpContext;
+    private readonly IEnumerable<IAlipayNotify> _alipayNotifyList;
     private readonly IWebHostEnvironment _webHostEnvironment;
+    private readonly SysConfigService _sysConfigService;
+    private readonly IHttpContextAccessor _httpContext;
+    private readonly AlipayOptions _alipayOptions;
     private readonly IAopClient _alipayClient;
+    private readonly UserManager _userManager;
 
-    public AlipayService(UserManager userManager,
-        SysConfigService sysConfigService,
-        IOptions<AlipayOptions> alipayOptions,
+    public AlipayService(
+        UserManager userManager,
         IHttpContextAccessor httpContext,
-        IWebHostEnvironment webHostEnvironment)
+        SysConfigService sysConfigService,
+        IWebHostEnvironment webHostEnvironment,
+        IOptions<AlipayOptions> alipayOptions)
     {
         _userManager = userManager;
+        _httpContext = httpContext;
         _sysConfigService = sysConfigService;
         _alipayOptions = alipayOptions.Value;
-        _httpContext = httpContext;
         _webHostEnvironment = webHostEnvironment;
+        _alipayNotifyList = App.GetServices<IAlipayNotify>();
 
         // 初始化支付宝客户端
         string path = App.WebHostEnvironment.ContentRootPath;
@@ -93,7 +95,7 @@ public class AlipayService : IDynamicApiController, ITransient
 
         // 循环执行扫码后需要执行的业务逻辑，需要至少一个继承方法返回true，否则抛出异常
         var pass = false;
-        foreach (var notify in App.GetServices<IAlipayNotify>())
+        foreach (var notify in _alipayNotifyList)
             if (notify.ScanCallback(type, userId, info)) pass = true;
         if (!pass) throw Oops.Oh("未处理的授权逻辑");
 
@@ -145,7 +147,7 @@ public class AlipayService : IDynamicApiController, ITransient
 
             // 循环执行业务逻辑，若都未处理(回调全部返回false)则交易失败
             var isError = true;
-            foreach (var notify in App.GetServices<IAlipayNotify>())
+            foreach (var notify in _alipayNotifyList)
                 if (notify.TopUpCallback(type, tradeNo)) isError = false;
             if (isError) throw Oops.Oh("交易失败");
         }

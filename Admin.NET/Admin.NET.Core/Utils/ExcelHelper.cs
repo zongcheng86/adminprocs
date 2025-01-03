@@ -88,6 +88,11 @@ public class ExcelHelper
         using var package = new ExcelPackage((ExportData(list, filename) as XlsxFileResult)!.Stream);
         var worksheet = package.Workbook.Worksheets[0];
 
+        // 创建一个隐藏的sheet，用于添加下拉列表
+        var dropdownSheet = package.Workbook.Worksheets.Add("下拉数据");
+        dropdownSheet.Hidden = eWorkSheetHidden.Hidden;
+
+        var sysDictTypeService = App.GetService<SysDictTypeService>();
         foreach (var prop in typeof(T).GetProperties())
         {
             var propType = prop.PropertyType;
@@ -107,10 +112,10 @@ public class ExcelHelper
             var dataList = addListValidationFun?.Invoke(worksheet, prop)?.ToList();
             if (dataList == null)
             {
+                // 填充枚举项为下列列表
                 if (propType.IsEnum())
                 {
-                    // 填充枚举项为下列列表
-                    dataList = propType.EnumToList()?.Select(u => u.Describe).ToList();
+                    dataList = propType.EnumToList()?.Select(it => it.Describe).ToList();
                 }
                 else
                 {
@@ -119,25 +124,29 @@ public class ExcelHelper
                     if (dict != null)
                     {
                         // 填充字典值value为下列列表
-                        dataList = App.GetService<SysDictTypeService>().GetDataList(new GetDataDictTypeInput
-                        { Code = dict.DictTypeCode }).Result?.Select(u => u.Value).ToList();
+                        dataList = sysDictTypeService.GetDataList(new GetDataDictTypeInput { Code = dict.DictTypeCode }).Result?.Select(u => u.Value).ToList();
                     }
                 }
             }
-            if (dataList != null) AddListValidation(columnIndex, dataList);
-        }
 
-        void AddListValidation(int columnIndex, List<string> dataList)
-        {
-            var validation = worksheet.DataValidations.AddListValidation(worksheet.Cells[2, columnIndex, 99999, columnIndex].Address);
-            dataList.ForEach(e => validation!.Formula.Values.Add(e));
-            validation.ShowErrorMessage = true;
-            validation.ErrorTitle = "无效输入";
-            validation.Error = "请从列表中选择一个有效的选项";
+            if (dataList != null)
+            {
+                AddListValidation(columnIndex, dataList);
+                dropdownSheet.Cells[1, columnIndex, dataList.Count, columnIndex].LoadFromCollection(dataList);
+            }
         }
 
         package.Save();
         package.Stream.Position = 0;
         return new XlsxFileResult(stream: package.Stream, fileDownloadName: $"{filename}-{DateTime.Now:yyyy-MM-dd_HHmmss}");
+
+        void AddListValidation(int columnIndex, List<string> dataList)
+        {
+            var validation = worksheet.DataValidations.AddListValidation(worksheet.Cells[2, columnIndex, 999999, columnIndex].Address);
+            validation!.Formula.ExcelFormula = "=下拉数据!" + worksheet.Cells[1, columnIndex, dataList.Count, columnIndex].Address;
+            validation.ShowErrorMessage = true;
+            validation.ErrorTitle = "无效输入";
+            validation.Error = "请从列表中选择一个有效的选项";
+        }
     }
 }

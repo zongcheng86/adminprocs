@@ -6,12 +6,14 @@
 </template>
 
 <script setup lang="ts" name="wngEditor">
-// https://www.wangeditor.com/v5/for-frame.html#vue3
-import '@wangeditor/editor/dist/css/style.css';
 import { reactive, shallowRef, watch, onBeforeUnmount } from 'vue';
+import { ElMessage } from 'element-plus';
+
 import { IDomEditor } from '@wangeditor/editor';
 import { Toolbar, Editor } from '@wangeditor/editor-for-vue';
-import { ElMessage } from 'element-plus';
+// https://www.wangeditor.com/v5/for-frame.html#vue3
+import '@wangeditor/editor/dist/css/style.css';
+
 import { getAPI } from '/@/utils/axios-utils';
 import { SysFileApi } from '/@/api-services/api';
 
@@ -46,8 +48,6 @@ const props = defineProps({
 
 // 定义子组件向父组件传值/事件
 const emit = defineEmits(['update:getHtml', 'update:getText']);
-// 接口服务地址
-const baseUrl = reactive(window.__env__.VITE_API_URL) + '/';
 
 // 定义变量内容
 const editorRef = shallowRef();
@@ -58,20 +58,20 @@ const state = reactive({
 		MENU_CONF: {
 			uploadImage: {
 				fieldName: 'file',
-				customUpload(file: any, insertFn: any) {
-					const uploadFun = async () => {
-						const rps = await getAPI(SysFileApi).apiSysFileUploadFilesPostForm([file]);
-						if (rps.data.type == 'success' && rps.data.result != null) {
-							insertFn(baseUrl + rps.data.result[0].url, rps.data.result[0].fileName, baseUrl + rps.data.result[0].url);
-						} else {
-							ElMessage.error('上传失败！');
-						}
-					};
-					uploadFun();
+				customUpload(file: File) {
+					getAPI(SysFileApi)
+						.apiSysFileUploadFilePostForm(file)
+						.then(({ data }) => {
+							if (data.type == 'success' && data.result) {
+								editorRef.value.insertNode({ type: 'image', src: data.result.url, alt: data.result.fileName, href: data.result.url, children: [{ text: '' }] });
+							} else {
+								ElMessage.error('上传失败！');
+							}
+						});
 				},
 			},
 			insertImage: {
-				checkImage(src: string, alt: string, href: string): boolean | string | undefined {
+				checkImage(src: string): boolean | string | undefined {
 					if (src.indexOf('http') !== 0) {
 						return '图片网址必须以 http/https 开头';
 					}
@@ -87,17 +87,20 @@ const state = reactive({
 const handleCreated = (editor: IDomEditor) => {
 	editorRef.value = editor;
 };
+
 // 编辑器内容改变时
 const handleChange = (editor: IDomEditor) => {
 	emit('update:getHtml', editor.getHtml());
 	emit('update:getText', editor.getText());
 };
+
 // 页面销毁时
 onBeforeUnmount(() => {
 	const editor = editorRef.value;
 	if (editor == null) return;
 	editor.destroy();
 });
+
 // 监听是否禁用改变
 // https://gitee.com/lyt-top/vue-next-admin/issues/I4LM7I
 watch(
@@ -111,6 +114,7 @@ watch(
 		deep: true,
 	}
 );
+
 // 监听双向绑定值改变，用于回显
 watch(
 	() => props.getHtml,
@@ -122,6 +126,7 @@ watch(
 	}
 );
 </script>
+
 <style lang="less">
 .editor-container {
 	overflow-y: hidden;
@@ -130,10 +135,6 @@ watch(
 			height: 150px;
 			z-index: 10 !important;
 		}
-	}
-	.w-e-text-container {
-		// 文本框里面的层级调低
-		//z-index: 3 !important;
 	}
 	.w-e-toolbar {
 		// 给工具栏换行
