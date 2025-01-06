@@ -356,9 +356,13 @@ public class Startup : AppStartup
         app.UseKnife4UI(options =>
         {
             options.RoutePrefix = "kapi";
+            options.ConfigObject.DisplayOperationId = true;
+            options.ConfigObject.DisplayRequestDuration = true;
             foreach (var groupInfo in SpecificationDocumentBuilder.GetOpenApiGroups())
             {
-                options.SwaggerEndpoint("/" + groupInfo.RouteTemplate, groupInfo.Title);
+                // 这里因为兼容 Nginx 使用二级目录转发的情况
+                // Nginx 配置了二级域名转发，还要使用 Swagger.json 的 ServerDir 配置项
+                options.SwaggerEndpoint(".." + groupInfo.RouteTemplate.Substring(groupInfo.RouteTemplate.IndexOf("/swagger/")), groupInfo.Title);
             }
         });
 
