@@ -360,9 +360,8 @@ public class Startup : AppStartup
             options.ConfigObject.DisplayRequestDuration = true;
             foreach (var groupInfo in SpecificationDocumentBuilder.GetOpenApiGroups())
             {
-                // 这里因为兼容 Nginx 使用二级目录转发的情况
-                // Nginx 配置了二级域名转发，还要使用 Swagger.json 的 ServerDir 配置项
-                options.SwaggerEndpoint(".." + groupInfo.RouteTemplate.Substring(groupInfo.RouteTemplate.IndexOf("/swagger/")), groupInfo.Title);
+                // 兼容 Nginx 二级目录转发的情况（配置二级域名转发，还要使用 Swagger.json 的 ServerDir 配置项）
+                options.SwaggerEndpoint(string.Concat("..", groupInfo.RouteTemplate.AsSpan(groupInfo.RouteTemplate.IndexOf("/swagger/"))), groupInfo.Title);
             }
         });
 

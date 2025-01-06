@@ -99,7 +99,7 @@
 		"globals": "^15.14.0",
 		"less": "^4.2.1",
 		"prettier": "^3.4.2",
-		"rollup-plugin-visualizer": "^5.13.1",
+		"rollup-plugin-visualizer": "^5.14.0",
 		"sass": "^1.83.1",
 		"terser": "^5.37.0",
 		"typescript": "^5.7.2",
