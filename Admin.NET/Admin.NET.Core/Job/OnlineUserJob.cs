@@ -15,25 +15,25 @@ namespace Admin.NET.Core;
 [PeriodSeconds(1, TriggerId = "trigger_onlineUser", Description = "清理在线用户", MaxNumberOfRuns = 1, RunOnStart = true)]
 public class OnlineUserJob : IJob
 {
-    private readonly IServiceScopeFactory _scopeFactory;
+    private readonly IServiceScopeFactory _serviceScopeFactory;
     private readonly ILogger _logger;
 
-    public OnlineUserJob(IServiceScopeFactory scopeFactory, ILoggerFactory loggerFactory)
+    public OnlineUserJob(IServiceScopeFactory serviceScopeFactory, ILoggerFactory loggerFactory)
     {
-        _scopeFactory = scopeFactory;
+        _serviceScopeFactory = serviceScopeFactory;
         _logger = loggerFactory.CreateLogger(CommonConst.SysLogCategoryName);
     }
 
     public async Task ExecuteAsync(JobExecutingContext context, CancellationToken stoppingToken)
     {
-        using var serviceScope = _scopeFactory.CreateScope();
+        using var serviceScope = _serviceScopeFactory.CreateScope();
 
         var db = serviceScope.ServiceProvider.GetRequiredService<ISqlSugarClient>().CopyNew();
         await db.Deleteable<SysOnlineUser>().ExecuteCommandAsync(stoppingToken);
 
-        string msg = $"【{DateTime.Now}】清理在线用户成功！服务已重启...";
+        var msg = $"【{DateTime.Now}】清理系统在线用户。【定时任务】";
         var originColor = Console.ForegroundColor;
-        Console.ForegroundColor = ConsoleColor.Yellow;
+        Console.ForegroundColor = ConsoleColor.Green;
         Console.WriteLine(msg);
         Console.ForegroundColor = originColor;
 

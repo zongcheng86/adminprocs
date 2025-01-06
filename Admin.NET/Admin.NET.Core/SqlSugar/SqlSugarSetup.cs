@@ -389,15 +389,27 @@ public static class SqlSugarSetup
             else
                 entityTypes = entityTypes.Where(u => u.GetCustomAttribute<TenantAttribute>()?.configId.ToString() == config.ConfigId.ToString()).ToList(); // 自定义的库
 
-            int count = 0, sum = entityTypes.Count;
-            foreach (var entityType in entityTypes)
+            int taskIndex = 0, entityTypeCount = entityTypes.Count;
+            var taskList = entityTypes.Select(entityType => Task.Run(() =>
             {
-                Console.WriteLine($"创建表 {entityType} ({config.ConfigId} - {++count}/{sum})");
+                Console.ForegroundColor = ConsoleColor.Green;
+                Console.WriteLine($"初始化表 {entityType,-64} ({config.ConfigId} - {Interlocked.Increment(ref taskIndex):D003}/{entityTypeCount:D003})");
+
+                // 将不存在实体中的字段改为可空
+                var entityInfo = dbProvider.EntityMaintenance.GetEntityInfo(entityType);
+                var dbColumnInfos = dbProvider.DbMaintenance.GetColumnInfosByTableName(entityInfo.DbTableName) ?? [];
+                foreach (var dbColumnInfo in dbColumnInfos.Where(dbColumnInfo => entityInfo.Columns.All(u => u.DbColumnName != dbColumnInfo.DbColumnName)))
+                {
+                    dbColumnInfo.IsNullable = true;
+                    dbProvider.DbMaintenance.UpdateColumn(entityInfo.DbTableName, dbColumnInfo);
+                }
+
                 if (entityType.GetCustomAttribute<SplitTableAttribute>() == null)
                     dbProvider.CodeFirst.InitTables(entityType);
                 else
                     dbProvider.CodeFirst.SplitTables().InitTables(entityType);
-            }
+            }));
+            Task.WaitAll(taskList.ToArray());
         }
 
         // 初始化种子数据
@@ -420,35 +432,33 @@ public static class SqlSugarSetup
             .WhereIF(config.SeedSettings.EnableIncreSeed, u => u.IsDefined(typeof(IncreSeedAttribute), false))
             .OrderBy(u => u.GetCustomAttributes(typeof(SeedDataAttribute), false).Length > 0 ? ((SeedDataAttribute)u.GetCustomAttributes(typeof(SeedDataAttribute), false)[0]).Order : 0).ToList();
 
-        int count = 0, sum = seedDataTypes.Count;
+        int taskIndex = 0, seedDataTypeCount = seedDataTypes.Count;
         foreach (var seedType in seedDataTypes)
         {
             var entityType = seedType.GetInterfaces().First().GetGenericArguments().First();
             if (config.ConfigId.ToString() == SqlSugarConst.MainConfigId) // 默认库（有系统表特性、没有日志表和租户表特性）
             {
                 if (entityType.GetCustomAttribute<SysTableAttribute>() == null && (entityType.GetCustomAttribute<LogTableAttribute>() != null || entityType.GetCustomAttribute<TenantAttribute>() != null))
-                    continue;
+                    return;
             }
             else if (config.ConfigId.ToString() == SqlSugarConst.LogConfigId) // 日志库
             {
                 if (entityType.GetCustomAttribute<LogTableAttribute>() == null)
-                    continue;
+                    return;
             }
             else
             {
                 var att = entityType.GetCustomAttribute<TenantAttribute>(); // 自定义的库
-                if (att == null || att.configId.ToString() != config.ConfigId.ToString()) continue;
+                if (att == null || att.configId.ToString() != config.ConfigId.ToString()) return;
             }
 
             var instance = Activator.CreateInstance(seedType);
             var hasDataMethod = seedType.GetMethod("HasData");
             var seedData = ((IEnumerable)hasDataMethod?.Invoke(instance, null))?.Cast<object>();
-            if (seedData == null) continue;
-
-            var entityInfo = dbProvider.EntityMaintenance.GetEntityInfo(entityType);
-            Console.WriteLine($"添加数据 {entityInfo.DbTableName} ({config.ConfigId} - {++count}/{sum}，数据量：{seedData.Count()})");
+            if (seedData == null) return;
 
             // 若实体包含Id字段，则设置为当前租户Id递增1
+            var entityInfo = dbProvider.EntityMaintenance.GetEntityInfo(entityType);
             if (entityInfo.Columns.Any(u => u.PropertyName == nameof(EntityBaseId.Id)))
             {
                 var seedId = config.ConfigId.ToLong();
@@ -470,26 +480,31 @@ public static class SqlSugarSetup
             }
             else
             {
+                var seedDataList = seedData.ToList();
+                int updateCount = 0, insertCount = 0;
+                // 按主键进行批量增加和更新
                 if (entityInfo.Columns.Any(u => u.IsPrimarykey))
                 {
-                    // 按主键进行批量增加和更新
-                    var storage = dbProvider.StorageableByObject(seedData.ToList()).ToStorage();
-
                     // 先修改再插入，否则会更新修改时间字段
+                    var storage = dbProvider.StorageableByObject(seedDataList).ToStorage();
                     if (seedType.GetCustomAttribute<IgnoreUpdateSeedAttribute>() == null) // 有忽略更新种子特性时则不更新
                     {
-                        int updateCount = storage.AsUpdateable.IgnoreColumns(entityInfo.Columns.Where(u => u.PropertyInfo.GetCustomAttribute<IgnoreUpdateSeedColumnAttribute>() != null).Select(u => u.PropertyName).ToArray()).ExecuteCommand();
-                        Console.WriteLine($"  修改 {updateCount}/{seedData.Count()} 条记录");
+                        updateCount = storage.AsUpdateable.IgnoreColumns(entityInfo.Columns.Where(u => u.PropertyInfo.GetCustomAttribute<IgnoreUpdateSeedColumnAttribute>() != null)
+                            .Select(u => u.PropertyName).ToArray()).ExecuteCommand();
                     }
-                    int insertCount = storage.AsInsertable.ExecuteCommand();
-                    Console.WriteLine($"  插入 {insertCount}/{seedData.Count()} 条记录");
+                    insertCount = storage.AsInsertable.ExecuteCommand();
                 }
+                // 无主键则只进行插入
                 else
                 {
-                    // 无主键则只进行插入
                     if (!dbProvider.Queryable(entityInfo.DbTableName, entityInfo.DbTableName).Any())
-                        dbProvider.InsertableByObject(seedData.ToList()).ExecuteCommand();
+                    {
+                        insertCount = seedDataList.Count;
+                        dbProvider.InsertableByObject(seedDataList).ExecuteCommand();
+                    }
                 }
+                Console.ForegroundColor = ConsoleColor.Green;
+                Console.WriteLine($"初始化种子数据 {seedType.FullName,-58} ({config.ConfigId} - {Interlocked.Increment(ref taskIndex):D003}/{seedDataTypeCount:D003}，数据量：{seedDataList.Count:D003}，新增 {insertCount:D003} 条记录，更新 {updateCount:D003} 条记录)");
             }
         }
 

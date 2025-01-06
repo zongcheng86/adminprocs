@@ -22,6 +22,7 @@ public static class ConsoleLogoSetup
   / ____ \ (_| | | | | | | | | | |_| |\  | |____   | |
  /_/    \_\__,_|_| |_| |_|_|_| |_(_)_| \_|______|  |_| ");
         Console.ForegroundColor = ConsoleColor.Yellow;
-        Console.WriteLine(@"让.NET更简单、更通用、更流行！");
+        Console.WriteLine("让 .NET 开发更简单、更通用、更流行！");
+        Console.WriteLine("https://gitee.com/zuohuaijun/Admin.NET");
     }
 }

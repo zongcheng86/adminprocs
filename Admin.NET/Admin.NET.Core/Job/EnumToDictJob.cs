@@ -13,18 +13,18 @@ namespace Admin.NET.Core;
 [PeriodSeconds(1, TriggerId = "trigger_EnumToDictJob", Description = "枚举转字典", MaxNumberOfRuns = 1, RunOnStart = true)]
 public class EnumToDictJob : IJob
 {
-    private readonly IServiceScopeFactory _scopeFactory;
+    private readonly IServiceScopeFactory _serviceScopeFactory;
     private const int OrderOffset = 10;
     private const string DefaultTagType = "info";
 
-    public EnumToDictJob(IServiceScopeFactory scopeFactory)
+    public EnumToDictJob(IServiceScopeFactory serviceScopeFactory)
     {
-        _scopeFactory = scopeFactory;
+        _serviceScopeFactory = serviceScopeFactory;
     }
 
     public async Task ExecuteAsync(JobExecutingContext context, CancellationToken stoppingToken)
     {
-        using var serviceScope = _scopeFactory.CreateScope();
+        using var serviceScope = _serviceScopeFactory.CreateScope();
         var sysEnumService = serviceScope.ServiceProvider.GetRequiredService<SysEnumService>();
         // 获取数据库连接
         var db = serviceScope.ServiceProvider.GetRequiredService<ISqlSugarClient>().CopyNew();
@@ -85,9 +85,10 @@ public class EnumToDictJob : IJob
             Log.Error($"系统枚举转换字典操作错误：{error.Message}\n堆栈跟踪：{error.StackTrace}", error);
             throw;
         }
+        var msg = $"【{DateTime.Now}】系统枚举转换字典。【定时任务】";
         var originColor = Console.ForegroundColor;
         Console.ForegroundColor = ConsoleColor.Green;
-        Console.WriteLine($"【{DateTime.Now}】系统枚举转换字典");
+        Console.WriteLine(msg);
         Console.ForegroundColor = originColor;
     }
 

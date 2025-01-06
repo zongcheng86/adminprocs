@@ -12,15 +12,17 @@ namespace Admin.NET.Core;
 public class DatabaseLoggingWriter : IDatabaseLoggingWriter, IDisposable
 {
     private readonly IServiceScope _serviceScope;
-    private readonly SqlSugarScopeProvider _db;
-    private readonly SysConfigService _sysConfigService;
+    private readonly IEventPublisher _eventPublisher;
     private readonly ILogger<DatabaseLoggingWriter> _logger;
+    private readonly SysConfigService _sysConfigService;
+    private readonly SqlSugarScopeProvider _db;
 
-    public DatabaseLoggingWriter(IServiceScopeFactory scopeFactory)
+    public DatabaseLoggingWriter(IServiceScopeFactory serviceScopeFactory, IEventPublisher eventPublisher, ILogger<DatabaseLoggingWriter> logger)
     {
-        _serviceScope = scopeFactory.CreateScope();
+        _serviceScope = serviceScopeFactory.CreateScope();
         _sysConfigService = _serviceScope.ServiceProvider.GetRequiredService<SysConfigService>();
-        _logger = _serviceScope.ServiceProvider.GetRequiredService<ILogger<DatabaseLoggingWriter>>();
+        _eventPublisher = eventPublisher;
+        _logger = logger;
 
         // 切换日志独立数据库
         _db = SqlSugarSetup.ITenant.IsAnyConnection(SqlSugarConst.LogConfigId)
@@ -149,7 +151,7 @@ public class DatabaseLoggingWriter : IDatabaseLoggingWriter, IDisposable
                 // 将异常日志发送到邮件
                 if (await _sysConfigService.GetConfigValueByCode<bool>(ConfigConst.SysErrorMail))
                 {
-                    await App.GetRequiredService<IEventPublisher>().PublishAsync(CommonConst.SendErrorMail, logMsg.Exception ?? loggingMonitor.exception);
+                    await _eventPublisher.PublishAsync(CommonConst.SendErrorMail, logMsg.Exception ?? loggingMonitor.exception);
                 }
 
                 return;

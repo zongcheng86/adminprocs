@@ -78,14 +78,14 @@ public class Startup : AppStartup
         {
             if (App.GetConfig<bool>("JobSchedule:Enabled", true))
             {
+                options.LogEnabled = false; // 是否输出作业调度器日志
                 options.AddPersistence<DbJobPersistence>(); // 添加作业持久化器
                 options.AddMonitor<JobMonitor>(); // 添加作业执行监视器
-                // 定义未捕获的异常
-                options.UnobservedTaskExceptionHandler = (obj, args) =>
-                {
-                    if (args.Exception?.Message != null)
-                        Log.Error($"JobSchedule 有未处理异常：{args.Exception?.Message}", args.Exception);
-                };
+                //// 定义未捕获的异常
+                //options.UnobservedTaskExceptionHandler = (obj, args) =>
+                //{
+                //    Log.Error($"作业调度异常：{args.Exception?.Message}", args.Exception);
+                //};
             }
         });
         // 脱敏检测

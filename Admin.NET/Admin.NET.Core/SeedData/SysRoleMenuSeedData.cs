@@ -17,8 +17,8 @@ public class SysRoleMenuSeedData : ISqlSugarEntitySeedData<SysRoleMenu>
     /// <returns></returns>
     public IEnumerable<SysRoleMenu> HasData()
     {
-        return new[]
-        {
+        return
+        [
             ////// 数据面板【admin/1300000000101】
             new SysRoleMenu{ Id=1300000000101, RoleId=1300000000101, MenuId=1300000000101 },
             new SysRoleMenu{ Id=1300000000102, RoleId=1300000000101, MenuId=1300000000111 },
@@ -237,6 +237,6 @@ public class SysRoleMenuSeedData : ISqlSugarEntitySeedData<SysRoleMenu>
             new SysRoleMenu{ Id=1300000000823, RoleId=1300000000105, MenuId=1310000000163 },
             new SysRoleMenu{ Id=1300000000824, RoleId=1300000000105, MenuId=1310000000164 },
             new SysRoleMenu{ Id=1300000000825, RoleId=1300000000105, MenuId=1310000000165 },
-        };
+        ];
     }
 }
