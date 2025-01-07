@@ -24,6 +24,7 @@ using Microsoft.Extensions.FileProviders;
 using Microsoft.Extensions.Hosting;
 using Newtonsoft.Json;
 using OnceMi.AspNetCore.OSS;
+using RabbitMQ.Client;
 using SixLabors.ImageSharp.Web.DependencyInjection;
 using System;
 using System.Collections.Generic;
@@ -150,46 +151,40 @@ public class Startup : AppStartup
             options.UnobservedTaskExceptionHandler = (obj, args) =>
             {
                 if (args.Exception?.Message != null)
-                    Log.Error($"EeventBus 有未处理异常 ：{args.Exception?.Message} ", args.Exception);
+                    Log.Error($"事件总线未处理异常 ：{args.Exception?.Message} ", args.Exception);
             };
             //// 事件执行监视器（执行之前、执行之后、执行异常）
             //options.AddMonitor<EventHandlerMonitor>();
 
-            #region Redis消息队列
-
-            // 替换事件源存储器为Redis
-            var cacheOptions = App.GetConfig<CacheOptions>("Cache", true);
-            if (cacheOptions.CacheType == CacheTypeEnum.Redis.ToString())
+            // 自定义事件源存储器
+            var eventBusOpt = App.GetConfig<EventBusOptions>("EventBus", true);
+            if (eventBusOpt.EventSourceType == "Redis")
             {
+                // Redis消息队列
+                if (App.GetConfig<CacheOptions>("Cache", true).CacheType == CacheTypeEnum.Redis.ToString())
+                {
+                    options.ReplaceStorerOrFallback(serviceProvider =>
+                    {
+                        var cacheProvider = serviceProvider.GetRequiredService<NewLife.Caching.ICacheProvider>();
+                        return new RedisEventSourceStorer(cacheProvider, "adminnet_eventsource_queue", 3000);
+                    });
+                }
+            }
+            else if (eventBusOpt.EventSourceType == "RabbitMQ")
+            {
+                // RabbitMQ消息队列
+                var rbmqEventSourceStorer = new RabbitMQEventSourceStore(new ConnectionFactory
+                {
+                    UserName = eventBusOpt.RabbitMQ.UserName,
+                    Password = eventBusOpt.RabbitMQ.Password,
+                    HostName = eventBusOpt.RabbitMQ.HostName,
+                    Port = eventBusOpt.RabbitMQ.Port
+                }, "adminnet_eventsource_queue", 3000);
                 options.ReplaceStorerOrFallback(serviceProvider =>
                 {
-                    var cacheProvider = serviceProvider.GetRequiredService<NewLife.Caching.ICacheProvider>();
-                    // 创建默认内存通道事件源对象，可自定义队列路由key，如：adminnet_eventsource_queue
-                    return new RedisEventSourceStorer(cacheProvider, "adminnet_eventsource_queue", 3000);
+                    return rbmqEventSourceStorer;
                 });
             }
-
-            #endregion Redis消息队列
-
-            #region RabbitMQ消息队列
-
-            //// 创建默认内存通道事件源对象，可自定义队列路由key，如：adminnet
-            //var eventBusOpt = App.GetConfig<EventBusOptions>("EventBus", true);
-            //var rbmqEventSourceStorer = new RabbitMQEventSourceStore(new ConnectionFactory
-            //{
-            //    UserName = eventBusOpt.RabbitMQ.UserName,
-            //    Password = eventBusOpt.RabbitMQ.Password,
-            //    HostName = eventBusOpt.RabbitMQ.HostName,
-            //    Port = eventBusOpt.RabbitMQ.Port
-            //}, "adminnet", 3000);
-
-            //// 替换默认事件总线存储器
-            //options.ReplaceStorer(serviceProvider =>
-            //{
-            //    return rbmqEventSourceStorer;
-            //});
-
-            #endregion RabbitMQ消息队列
         });
 
         // 图像处理

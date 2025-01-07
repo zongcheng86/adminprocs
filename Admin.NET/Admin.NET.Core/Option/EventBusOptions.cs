@@ -12,6 +12,11 @@ namespace Admin.NET.Core;
 public sealed class EventBusOptions : IConfigurableOptions
 {
     /// <summary>
+    /// 事件源存储器类型
+    /// </summary>
+    public string EventSourceType { get; set; }
+
+    /// <summary>
     /// RabbitMQ
     /// </summary>
     public RabbitMQSettings RabbitMQ { get; set; }
