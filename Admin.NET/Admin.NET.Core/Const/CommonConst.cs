@@ -36,14 +36,4 @@ public class CommonConst
     /// 事件-发送异常邮件
     /// </summary>
     public const string SendErrorMail = "Send:ErrorMail";
-
-    /// <summary>
-    /// 事件-增加租户
-    /// </summary>
-    public const string InitTenant = "Add:Tenant";
-
-    /// <summary>
-    /// 事件-删除租户
-    /// </summary>
-    public const string DeleteTenant = "Delete:Tenant";
 }

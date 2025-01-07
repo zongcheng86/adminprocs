@@ -15,14 +15,14 @@ public class SysUserEventArgs : EventArgs
     /// 事件类型
     /// </summary>
     [Required]
-    public SysUserEventTypeEnum EventType { get; set; }
+    public UserEventTypeEnum EventType { get; set; }
 
     /// <summary>
     /// 接口输入参数
     /// </summary>
     public object Input { get; set; }
 
-    public SysUserEventArgs(SysUserEventTypeEnum eventType, object input)
+    public SysUserEventArgs(UserEventTypeEnum eventType, object input)
     {
         this.EventType = eventType;
         this.Input = input;

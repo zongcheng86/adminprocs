@@ -10,53 +10,53 @@ namespace Admin.NET.Core;
 /// 事件类型-系统用户操作枚举
 /// </summary>
 [Description("事件类型-系统用户操作枚举")]
-public enum SysUserEventTypeEnum
+public enum UserEventTypeEnum
 {
     /// <summary>
     /// 增加用户
     /// </summary>
     [Description("增加用户")]
-    Add = 111,
+    Add = 0,
 
     /// <summary>
     /// 更新用户
     /// </summary>
     [Description("更新用户")]
-    Update = 222,
-
-    /// <summary>
-    /// 授权用户角色
-    /// </summary>
-    [Description("授权用户角色")]
-    UpdateRole = 333,
+    Update = 1,
 
     /// <summary>
     /// 删除用户
     /// </summary>
     [Description("删除用户")]
-    Delete = 444,
+    Delete = 2,
+
+    /// <summary>
+    /// 授权用户角色
+    /// </summary>
+    [Description("授权用户角色")]
+    UpdateRole = 3,
 
     /// <summary>
     /// 设置用户状态
     /// </summary>
     [Description("设置用户状态")]
-    SetStatus = 555,
+    SetStatus = 4,
 
     /// <summary>
     /// 修改密码
     /// </summary>
     [Description("修改密码")]
-    ChangePwd = 666,
+    ChangePwd = 5,
 
     /// <summary>
     /// 重置密码
     /// </summary>
     [Description("重置密码")]
-    ResetPwd = 777,
+    ResetPwd = 6,
 
     /// <summary>
     /// 解除登录锁定
     /// </summary>
     [Description("解除登录锁定")]
-    UnlockLogin = 888
+    UnlockLogin = 7
 }

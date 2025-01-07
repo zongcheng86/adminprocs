@@ -23,7 +23,7 @@
     "DocExpansionState": "List", // List、Full、None
     "EnableAllGroups": true,
     //"ServerDir": "t490", // Nginx 有二级目录的，把二级目录设置在这里，并且开启 Servers 的选择列表
-    "HideServers": false,
+    "HideServers": true,
     "Servers": [
       {
         "Url": "https://ip/二级",
