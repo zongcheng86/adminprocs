@@ -42,6 +42,7 @@ public class CaptchaDistributedCache : IDistributedCache
 
     public void Set(string key, byte[] value, DistributedCacheEntryOptions options)
     {
+        if (options.AbsoluteExpiration == null) return;
         TimeSpan timeDifference = options.AbsoluteExpiration.Value.Subtract(DateTimeOffset.Now);
         _cacheProvider.Cache.Set(GetKey(key), value, (int)timeDifference.TotalSeconds);
     }

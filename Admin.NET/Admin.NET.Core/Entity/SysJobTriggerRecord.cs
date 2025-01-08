@@ -52,16 +52,15 @@ public partial class SysJobTriggerRecord : EntityBaseId
     public TriggerStatus Status { get; set; } = TriggerStatus.Ready;
 
     /// <summary>
-    /// 本次执行结果
+    /// 执行结果
     /// </summary>
-    [SugarColumn(ColumnDescription = "本次执行结果", Length = 128)]
-    [MaxLength(128)]
+    [SugarColumn(ColumnDescription = "执行结果", ColumnDataType = StaticConfig.CodeFirst_BigString)]
     public string? Result { get; set; }
 
     /// <summary>
-    /// 本次执行耗时
+    /// 执行耗时
     /// </summary>
-    [SugarColumn(ColumnDescription = "本次执行耗时")]
+    [SugarColumn(ColumnDescription = "执行耗时")]
     public long ElapsedTime { get; set; }
 
     /// <summary>
