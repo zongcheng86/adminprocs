@@ -356,4 +356,15 @@ public class SysJobService : IDynamicApiController, ITransient
             .OrderByDescending(u => u.Id)
             .ToPagedListAsync(input.Page, input.PageSize);
     }
+
+    /// <summary>
+    /// 清空作业触发器运行记录 🔖
+    /// </summary>
+    /// <returns></returns>
+    [ApiDescriptionSettings(Name = "ClearJobTriggerRecord"), HttpPost]
+    [DisplayName("清空作业触发器运行记录")]
+    public void ClearJobTriggerRecord()
+    {
+        _sysJobTriggerRecordRep.AsSugarClient().DbMaintenance.TruncateTable<SysJobTriggerRecord>();
+    }
 }

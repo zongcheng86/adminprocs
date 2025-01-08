@@ -32,7 +32,7 @@
 			</el-form>
 			<template #footer>
 				<span class="dialog-footer">
-					<!-- <el-button @click="cancel">取 消</el-button> -->
+					<el-button type="danger" plain @click="logout">退 出</el-button>
 					<el-button type="primary" @click="submit">确 定</el-button>
 				</span>
 			</template>
@@ -92,6 +92,11 @@ const validatePassword = (_rule: any, value: any, callback: any) => {
 	} else {
 		callback();
 	}
+};
+
+// 退出
+const logout = () => {
+	clearAccessTokens();
 };
 
 // 导出对象

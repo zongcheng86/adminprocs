@@ -87,6 +87,14 @@ export interface AddNoticeInput {
     isDelete?: boolean;
 
     /**
+     * 租户Id
+     *
+     * @type {number}
+     * @memberof AddNoticeInput
+     */
+    tenantId?: number | null;
+
+    /**
      * 标题
      *
      * @type {string}

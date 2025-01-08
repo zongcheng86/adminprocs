@@ -216,7 +216,9 @@
 			</template>
 			<el-card class="full-table" shadow="hover">
 				<vxe-grid ref="xGridRecord" class="xGrid-style" v-bind="optionsRecord" v-on="gridEventsRecord">
-					<template #toolbar_buttons></template>
+					<template #toolbar_buttons>
+						<el-button icon="ele-DeleteFilled" type="danger" @click="handleClearJobTriggerRecord"> 清空 </el-button>
+					</template>
 					<template #toolbar_tools> </template>
 					<template #empty>
 						<el-empty :image-size="200" />
@@ -569,13 +571,13 @@ const optionsRecord = useVxeTable<SysJobTriggerRecord>(
 	}
 );
 
-// 查询api
+// 查询api-作业触发器运行记录
 const handleQueryRecordApi = async (page: VxeGridPropTypes.ProxyAjaxQueryPageParams, sort: VxeGridPropTypes.ProxyAjaxQuerySortCheckedParams) => {
 	const params = Object.assign(state.recordPageParam, { page: page.currentPage, pageSize: page.pageSize, field: sort.field, order: sort.order, descStr: 'desc' }) as PageJobTriggerRecordInput;
 	return getAPI(SysJobApi).apiSysJobPageJobTriggerRecordPost(params);
 };
 
-// 查询操作
+// 查询操作-作业触发器运行记录
 const handleQueryRecord = async () => {
 	await xGridRecord.value?.commitProxy('query');
 };
@@ -590,6 +592,23 @@ const gridEventsRecord: VxeGridListeners<SysJobTriggerRecord> = {
 	async sortChange({ field, order }) {
 		state.recordPageParam.defaultSort = { field: field, order: order!, descStr: 'desc' };
 	},
+};
+
+// 清空作业触发器运行记录
+const handleClearJobTriggerRecord = async () => {
+	ElMessageBox.confirm(`确定要清空日志?`, '提示', {
+		confirmButtonText: '确定',
+		cancelButtonText: '取消',
+		type: 'warning',
+	})
+		.then(async () => {
+			optionsRecord.loading = true;
+			await getAPI(SysJobApi).apiSysJobClearJobTriggerRecordPost();
+			optionsRecord.loading = false;
+			ElMessage.success('清空成功');
+			await handleQueryRecord();
+		})
+		.catch(() => {});
 };
 </script>
 

@@ -76,7 +76,7 @@ export interface SysJobTriggerRecord {
     status?: TriggerStatus;
 
     /**
-     * 本次执行结果
+     * 执行结果
      *
      * @type {string}
      * @memberof SysJobTriggerRecord
@@ -84,7 +84,7 @@ export interface SysJobTriggerRecord {
     result?: string | null;
 
     /**
-     * 本次执行耗时
+     * 执行耗时
      *
      * @type {number}
      * @memberof SysJobTriggerRecord

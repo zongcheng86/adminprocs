@@ -87,6 +87,14 @@ export interface SysNotice {
     isDelete?: boolean;
 
     /**
+     * 租户Id
+     *
+     * @type {number}
+     * @memberof SysNotice
+     */
+    tenantId?: number | null;
+
+    /**
      * 标题
      *
      * @type {string}

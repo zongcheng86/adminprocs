@@ -87,6 +87,14 @@ export interface UpdateNoticeInput {
     isDelete?: boolean;
 
     /**
+     * 租户Id
+     *
+     * @type {number}
+     * @memberof UpdateNoticeInput
+     */
+    tenantId?: number | null;
+
+    /**
      * 标题
      *
      * @type {string}

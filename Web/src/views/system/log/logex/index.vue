@@ -118,7 +118,7 @@
 
 <script lang="ts" setup name="sysLogEx">
 import { onMounted, reactive, ref } from 'vue';
-import { ElMessage } from 'element-plus';
+import { ElMessage, ElMessageBox } from 'element-plus';
 import { useDateTimeShortCust } from '/@/hooks/dateTimeShortCust';
 import { VxeGridInstance, VxeGridListeners, VxeGridPropTypes } from 'vxe-table';
 import { useVxeTable } from '/@/hooks/useVxeTableOptionsHook';
@@ -252,11 +252,19 @@ const gridEvents: VxeGridListeners<SysLogEx> = {
 
 // 清空日志
 const handleClear = async () => {
-	options.loading = true;
-	await getAPI(SysLogExApi).apiSysLogExClearPost();
-	options.loading = false;
-	ElMessage.success('清空成功');
-	await handleQuery();
+	ElMessageBox.confirm(`确定要清空日志?`, '提示', {
+		confirmButtonText: '确定',
+		cancelButtonText: '取消',
+		type: 'warning',
+	})
+		.then(async () => {
+			options.loading = true;
+			await getAPI(SysLogExApi).apiSysLogExClearPost();
+			options.loading = false;
+			ElMessage.success('清空成功');
+			await handleQuery();
+		})
+		.catch(() => {});
 };
 
 // 查看详情
