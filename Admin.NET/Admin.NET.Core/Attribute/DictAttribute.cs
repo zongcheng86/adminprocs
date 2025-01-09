@@ -57,12 +57,12 @@ public class DictAttribute : ValidationAttribute
         var sysDictDataServiceProvider = App.GetRequiredService<SysDictDataService>();
         var dictDataList = sysDictDataServiceProvider.GetDataList(DictTypeCode).Result;
 
-        // 获取枚举类型，可能存在Nullable类型，所以需要尝试获取最终类型
-        var type = value?.GetType();
-        type = type != null ? Nullable.GetUnderlyingType(type) ?? type : null;
+        //// 获取枚举类型，可能存在Nullable类型，所以需要尝试获取最终类型
+        //var type = value?.GetType();
+        //type = type != null ? Nullable.GetUnderlyingType(type) ?? type : null;
 
         // 使用HashSet来提高查找效率
-        var valueList = (type?.IsEnum ?? DictTypeCode.EndsWith("Enum")) ? dictDataList.Select(u => u.Value) : dictDataList.Select(u => u.Code);
+        var valueList = dictDataList.Select(u => u.Code); // (type?.IsEnum ?? DictTypeCode.EndsWith("Enum")) ? dictDataList.Select(u => u.Value) : dictDataList.Select(u => u.Code);
         var dictHash = new HashSet<string>(valueList);
 
         if (!dictHash.Contains(valueAsString))

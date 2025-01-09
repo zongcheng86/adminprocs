@@ -4,6 +4,8 @@
 //
 // 不得利用本项目从事危害国家安全、扰乱社会秩序、侵犯他人合法权益等法律法规禁止的活动！任何基于本项目二次开发而产生的一切法律纠纷和责任，我们不承担任何责任！
 
+using Microsoft.AspNetCore.Http.Features;
+
 Serve.Run(RunOptions.Default.AddWebComponent<WebComponent>());
 
 public class WebComponent : IWebComponent
@@ -16,12 +18,17 @@ public class WebComponent : IWebComponent
             return !new[] { "Microsoft.Hosting", "Microsoft.AspNetCore" }.Any(u => category.StartsWith(u)) && logLevel >= LogLevel.Information;
         });
 
-        // 设置接口超时时间和上传大小-Kestrel
-        builder.WebHost.ConfigureKestrel(u =>
+        // 配置接口超时时间和请求大小（Kestrel方式）
+        builder.WebHost.ConfigureKestrel(options =>
         {
-            u.Limits.KeepAliveTimeout = TimeSpan.FromMinutes(30);
-            u.Limits.RequestHeadersTimeout = TimeSpan.FromMinutes(30);
-            u.Limits.MaxRequestBodySize = null;
+            options.Limits.KeepAliveTimeout = TimeSpan.FromMinutes(30);
+            options.Limits.RequestHeadersTimeout = TimeSpan.FromMinutes(30);
+            options.Limits.MaxRequestBodySize = 1073741824; // 限制大小1GB（默认28.6MB）
+        });
+        // 配置 Formoptions（multipart/form-data）请求大小
+        builder.Services.Configure<FormOptions>(options =>
+        {
+            options.MultipartBodyLengthLimit = 1073741824; // 限制大小1GB（默认128MB）
         });
     }
 }

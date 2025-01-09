@@ -268,7 +268,32 @@ public class Startup : AppStartup
 
         app.Use(async (context, next) =>
         {
-            context.Response.Headers.Append("Admin.NET", "Admin.NET");
+            // 隐藏服务器信息
+            context.Response.Headers.Append("Server", "none");
+            // 防止浏览器 MIME 类型嗅探，确保内容按照声明的类型处理
+            context.Response.Headers.Append("X-Content-Type-Options", "nosniff");
+            // 防止点击劫持，确保页面内容不被其他页面覆盖
+            context.Response.Headers.Append("X-Frame-Options", "DENY");
+            // 启用 XSS 保护，防止跨站脚本注入
+            context.Response.Headers.Append("X-XSS-Protection", "1; mode=block");
+            // 控制在请求中发送的来源信息，减少潜在的隐私泄露
+            context.Response.Headers.Append("Referrer-Policy", "no-referrer");
+            // 防止 Internet Explorer 在下载文件时自动打开，降低恶意文件执行的风险
+            context.Response.Headers.Append("X-Download-Options", "noopen");
+            // 限制 Flash 和其他插件的跨域访问，防止数据泄露
+            context.Response.Headers.Append("X-Permitted-Cross-Domain-Policies", "none");
+            // 限制可执行的脚本和样式，降低 XSS 攻击的风险
+            context.Response.Headers.Append("Content-Security-Policy", "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data:;");
+            // 允许浏览器使用地理位置 API，但仅限于当前站点
+            context.Response.Headers.Append("Permissions-Policy", "geolocation=(self)");
+            // 强制使用 HTTPS，防止中间人攻击
+            context.Response.Headers.Append("Strict-Transport-Security", "max-age=63072000; includeSubDomains; preload");
+            // 隐藏服务器端技术栈
+            context.Response.Headers.Append("X-Powered-By", "Admin.NET v2.0.0");
+            // 移除特性响应头
+            context.Response.Headers.Remove("Furion");
+            // 添加自定义响应头
+            context.Response.Headers.Append("Admin.NET", "v2.0.0");
             await next();
         });
 
