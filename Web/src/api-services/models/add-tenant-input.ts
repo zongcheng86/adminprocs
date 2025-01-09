@@ -194,6 +194,14 @@ export interface AddTenantInput {
     orgPid?: number;
 
     /**
+     * 真实姓名
+     *
+     * @type {string}
+     * @memberof AddTenantInput
+     */
+    realName?: string | null;
+
+    /**
      * 电子邮箱
      *
      * @type {string}

@@ -210,6 +210,14 @@ export interface TenantOutput {
     adminAccount?: string | null;
 
     /**
+     * 真实姓名
+     *
+     * @type {string}
+     * @memberof TenantOutput
+     */
+    realName?: string | null;
+
+    /**
      * 电子邮箱
      *
      * @type {string}

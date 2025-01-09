@@ -78,6 +78,7 @@ public class SysTenantService : IDynamicApiController, ITransient
                 Name = b.Name,
                 UserId = a.Id,
                 AdminAccount = a.Account,
+                RealName = a.RealName,
                 Phone = a.Phone,
                 Email = a.Email,
                 ExpirationTime = u.ExpirationTime,
@@ -179,6 +180,7 @@ public class SysTenantService : IDynamicApiController, ITransient
     {
         var tenantId = tenant.Id;
         var tenantName = tenant.Name;
+        var tenantMark = tenant.Name + "-租管";
 
         // 初始化机构
         var newOrg = new SysOrg
@@ -197,10 +199,10 @@ public class SysTenantService : IDynamicApiController, ITransient
         {
             Id = tenantId,
             TenantId = tenantId,
-            Name = "租管-" + tenantName,
+            Name = tenantMark,
             Code = CommonConst.SysAdminRole,
             DataScope = DataScopeEnum.All,
-            Remark = tenantName
+            Remark = tenantMark
         };
         await _sysRoleRep.InsertAsync(newRole);
 
@@ -209,9 +211,9 @@ public class SysTenantService : IDynamicApiController, ITransient
         {
             Id = tenantId,
             TenantId = tenantId,
-            Name = "租管-" + tenantName,
+            Name = tenantMark,
             Code = tenantName,
-            Remark = tenantName,
+            Remark = tenantMark,
         };
         await _sysPosRep.InsertAsync(newPos);
 
@@ -223,15 +225,15 @@ public class SysTenantService : IDynamicApiController, ITransient
             TenantId = tenantId,
             Account = tenant.AdminAccount,
             Password = CryptogramUtil.Encrypt(password),
-            NickName = "租管",
-            Email = tenant.Email,
-            Phone = tenant.Phone,
+            RealName = tenant.RealName + "-租管",
+            NickName = tenant.RealName + "-租管",
             AccountType = AccountTypeEnum.SysAdmin,
+            Phone = tenant.Phone,
+            Email = tenant.Email,
             OrgId = newOrg.Id,
             PosId = newPos.Id,
             Birthday = DateTime.Parse("2000-01-01"),
-            RealName = "租管",
-            Remark = "租管" + tenantName,
+            Remark = tenantMark,
         };
         await _sysUserRep.InsertAsync(newUser);
 

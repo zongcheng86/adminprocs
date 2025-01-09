@@ -24,6 +24,11 @@ public class TenantOutput : SysTenant
     public virtual string AdminAccount { get; set; }
 
     /// <summary>
+    /// 真实姓名
+    /// </summary>
+    public string RealName { get; set; }
+
+    /// <summary>
     /// 电子邮箱
     /// </summary>
     public string Email { get; set; }

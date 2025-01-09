@@ -155,6 +155,8 @@ service.interceptors.response.use(
 		if (error.response) {
 			if (error.response.status === 401) {
 				clearAccessTokens();
+			} else if (error.response.statusCode === 404) {
+				ElMessage.error('接口异常，请联系管理员');
 			}
 		}
 
