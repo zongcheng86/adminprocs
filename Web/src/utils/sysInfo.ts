@@ -1,6 +1,7 @@
 import { Local } from '/@/utils/storage';
 import { storeToRefs } from 'pinia';
 import { useThemeConfig } from '/@/stores/themeConfig';
+import logoImg from '/@/assets/logo.png';
 
 import { SysConfigApi } from '/@/api-services';
 import { feature, getAPI } from '/@/utils/axios-utils';
@@ -12,8 +13,8 @@ const { themeConfig } = storeToRefs(storesThemeConfig);
 export async function loadSysInfo() {
 	const [err, res] = await feature(getAPI(SysConfigApi).apiSysConfigSysInfoGet());
 	if (err) {
-		// 置空 logo 地址
-		themeConfig.value.logoUrl = '';
+		// 默认 logo 地址
+		themeConfig.value.logoUrl = logoImg;
 		// 保存配置
 		Local.remove('themeConfig');
 		Local.set('themeConfig', storesThemeConfig.themeConfig);
