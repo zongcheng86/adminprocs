@@ -63,7 +63,7 @@ const state = reactive({
 						.apiSysFileUploadFilePostForm(file)
 						.then(({ data }) => {
 							if (data.type == 'success' && data.result) {
-								editorRef.value.insertNode({ type: 'image', src: data.result.url, alt: data.result.fileName, href: data.result.url, children: [{ text: '' }] });
+								editorRef.value.insertNode({ type: 'image', src: '/' + data.result.url, alt: data.result.fileName, href: '/' + data.result.url, children: [{ text: '' }] });
 							} else {
 								ElMessage.error('上传失败！');
 							}

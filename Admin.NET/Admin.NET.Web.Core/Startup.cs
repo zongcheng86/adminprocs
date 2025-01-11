@@ -283,7 +283,7 @@ public class Startup : AppStartup
             // 限制 Flash 和其他插件的跨域访问，防止数据泄露
             context.Response.Headers.Append("X-Permitted-Cross-Domain-Policies", "none");
             // 限制可执行的脚本和样式，降低 XSS 攻击的风险
-            context.Response.Headers.Append("Content-Security-Policy", "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data:;");
+            context.Response.Headers.Append("Content-Security-Policy", "style-src 'self' 'unsafe-inline';");
             // 允许浏览器使用地理位置 API，但仅限于当前站点
             context.Response.Headers.Append("Permissions-Policy", "geolocation=(self)");
             // 强制使用 HTTPS，防止中间人攻击
