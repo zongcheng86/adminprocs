@@ -188,7 +188,6 @@ const onHandleCommandClick = (path: string) => {
 					instance.confirmButtonLoading = true;
 					instance.confirmButtonText = t('message.user.logOutExit');
 					try {
-						clearAccessTokens();
 						await getAPI(SysAuthApi).apiSysAuthLogoutPost();
 					} catch (error) {
 						console.error(error);
