@@ -22,12 +22,12 @@
     "DefaultGroupName": "Default", // 默认分组名
     "DocExpansionState": "List", // List、Full、None
     "EnableAllGroups": true,
-    //"ServerDir": "t490", // Nginx 有二级目录的，把二级目录设置在这里，并且开启 Servers 的选择列表
+    //"ServerDir": "xxx", // 二级虚拟目录并且开启 Servers 选择列表
     "HideServers": true,
     "Servers": [
       {
-        "Url": "https://ip/二级",
-        "Description": "发布地址名称"
+        "Url": "http://ip/xxx",
+        "Description": "应用程序名"
       }
     ],
     "LoginInfo": {

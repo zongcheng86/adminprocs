@@ -289,7 +289,7 @@ public class Startup : AppStartup
             // 强制使用 HTTPS，防止中间人攻击
             context.Response.Headers.Append("Strict-Transport-Security", "max-age=63072000; includeSubDomains; preload");
             // 隐藏服务器端技术栈
-            context.Response.Headers.Append("X-Powered-By", "Admin.NET v2.0.0");
+            context.Response.Headers.Append("X-Powered-By", "Admin.NET");
             // 移除特性响应头
             context.Response.Headers.Remove("Furion");
             // 添加自定义响应头
@@ -334,6 +334,16 @@ public class Startup : AppStartup
                 ContentTypeProvider = contentTypeProvider
             });
         }
+
+        //// 二级目录文件路径解析
+        //if (!string.IsNullOrEmpty(App.Settings.VirtualPath))
+        //{
+        //    app.UseStaticFiles(new StaticFileOptions
+        //    {
+        //        RequestPath = App.Settings.VirtualPath,
+        //        FileProvider = App.WebHostEnvironment.WebRootFileProvider
+        //    });
+        //}
 
         //// 启用HTTPS
         //app.UseHttpsRedirection();
@@ -380,7 +390,7 @@ public class Startup : AppStartup
             options.ConfigObject.DisplayRequestDuration = true;
             foreach (var groupInfo in SpecificationDocumentBuilder.GetOpenApiGroups())
             {
-                // 兼容 Nginx 二级目录转发的情况（配置二级域名转发，还要使用 Swagger.json 的 ServerDir 配置项）
+                // 兼容二级虚拟目录转发（配置二级域名转发，需要 Swagger.json 的 ServerDir 配置项）
                 options.SwaggerEndpoint(string.Concat("..", groupInfo.RouteTemplate.AsSpan(groupInfo.RouteTemplate.IndexOf("/swagger/"))), groupInfo.Title);
             }
         });
