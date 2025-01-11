@@ -178,7 +178,7 @@ onUnmounted(() => {
 
 // 检测大小写按键
 const handleKeyPress = (e: KeyboardEvent) => {
-	state.capsLockVisible = e.getModifierState('CapsLock');
+	state.capsLockVisible = e.key === 'CapsLock';
 };
 
 // 获取验证码

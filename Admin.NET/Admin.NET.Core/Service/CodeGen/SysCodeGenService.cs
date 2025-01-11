@@ -222,32 +222,49 @@ public class SysCodeGenService : IDynamicApiController, ITransient
         var entityType = provider.DbMaintenance.GetTableInfoList(false).FirstOrDefault(u => u.Name == tableName);
         if (entityType == null) return null;
         var entityBasePropertyNames = _codeGenOptions.EntityBaseColumn[nameof(EntityTenant)];
-        var properties = GetEntityInfos().Result.First(u => u.DbTableName.ToLower() == tableName.ToLower()).Type.GetProperties()
-            .Where(e => e.GetCustomAttribute<SugarColumn>()?.IsIgnore == false).Select(u => new
+
+        tableName = GetRealTableName(tableName);
+        var properties = GetEntityInfos().Result.First(u => GetRealTableName(u.DbTableName).EqualIgnoreCase(tableName)).Type.GetProperties()
+            .Where(u => u.GetCustomAttribute<SugarColumn>()?.IsIgnore == false).Select(u => new
             {
                 PropertyName = u.Name,
                 ColumnComment = u.GetCustomAttribute<SugarColumn>()?.ColumnDescription,
-                ColumnName = u.GetCustomAttribute<SugarColumn>()?.ColumnName ?? u.Name
+                ColumnName = GetRealColumnName(u.GetCustomAttribute<SugarColumn>()?.ColumnName) ?? u.Name
             }).ToList();
 
         // 按原始类型的顺序获取所有实体类型属性（不包含导航属性，会返回null）
         var columnList = provider.DbMaintenance.GetColumnInfosByTableName(entityType.Name).Select(u => new ColumnOuput
         {
-            ColumnName = config.DbSettings.EnableUnderLine ? CodeGenUtil.CamelColumnName(u.DbColumnName, entityBasePropertyNames) : u.DbColumnName,
+            ColumnName = config!.DbSettings.EnableUnderLine ? CodeGenUtil.CamelColumnName(u.DbColumnName, entityBasePropertyNames) : u.DbColumnName,
             ColumnKey = u.IsPrimarykey.ToString(),
             DataType = u.DataType.ToString(),
             NetType = CodeGenUtil.ConvertDataType(u, provider.CurrentConnectionConfig.DbType),
             ColumnComment = u.ColumnDescription
         }).ToList();
+
         foreach (var column in columnList)
         {
-            if (!properties.Any(u => u.ColumnName == column.ColumnName))
-                continue;
             var property = properties.First(u => u.ColumnName == column.ColumnName);
             column.ColumnComment ??= property?.ColumnComment;
             column.PropertyName = property?.PropertyName;
         }
         return columnList;
+
+        string GetRealTableName(string name)
+        {
+            string realName = config!.DbSettings.EnableUnderLine ? UtilMethods.ToUnderLine(name) : name;
+            return realName;
+        }
+
+        string GetRealColumnName(string name)
+        {
+            if (string.IsNullOrWhiteSpace(name))
+            {
+                return null;
+            }
+            string realName = config!.DbSettings.EnableUnderLine ? CodeGenUtil.CamelColumnName(name, entityBasePropertyNames) : name;
+            return realName;
+        }
     }
 
     /// <summary>

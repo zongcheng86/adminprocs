@@ -34,12 +34,12 @@
       "DefaultIndex": "adminnet" // 索引
     },
     "Monitor": {
-      "GlobalEnabled": true, // 启用全局拦截日志
+      "GlobalEnabled": true, // 启用全局拦截日志（建议生产环境关闭，否则对性能有影响）
       "IncludeOfMethods": [], // 拦截特定方法，当GlobalEnabled=false有效
       "ExcludeOfMethods": [], // 排除特定方法，当GlobalEnabled=true有效
       "BahLogLevel": "Information", // Oops.Oh 和 Oops.Bah 业务日志输出级别
       "WithReturnValue": true, // 是否包含返回值，默认true
-      "ReturnValueThreshold": 500, // 返回值字符串阈值，默认0全量输出
+      "ReturnValueThreshold": 0, // 返回值字符串阈值，默认0全量输出
       "JsonBehavior": "None", // 是否输出Json，默认None(OnlyJson、All)
       "JsonIndented": false, // 是否格式化Json
       "UseUtcTimestamp": false, // 时间格式UTC、LOCAL
