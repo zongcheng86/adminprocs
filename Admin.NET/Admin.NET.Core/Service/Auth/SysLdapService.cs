@@ -27,7 +27,7 @@ public class SysLdapService : IDynamicApiController, ITransient
     /// <param name="input"></param>
     /// <returns></returns>
     [DisplayName("获取系统域登录配置分页列表")]
-    public async Task<SqlSugarPagedList<SysLdap>> Page(SysLdapInput input)
+    public async Task<SqlSugarPagedList<SysLdap>> Page(PageLdapInput input)
     {
         return await _sysLdapRep.AsQueryable()
             .WhereIF(!string.IsNullOrWhiteSpace(input.Keyword), u => u.Host.Contains(input.Keyword.Trim()))

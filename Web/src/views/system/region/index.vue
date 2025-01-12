@@ -130,7 +130,7 @@ const options = useVxeTable<SysRegion>(
 		name: '区域信息',
 		columns: [
 			// { type: 'checkbox', width: 40, fixed: 'left' },
-			{ type: 'seq', title: '序号', width: 100, fixed: 'left' },
+			{ field: 'seq', type: 'seq', title: '序号', width: 100, fixed: 'left' },
 			{ field: 'name', title: '行政名称', minWidth: 280, showOverflow: 'tooltip', treeNode: true },
 			{ field: 'code', title: '行政代码', minWidth: 120, showOverflow: 'tooltip' },
 			{ field: 'type', title: '类型', minWidth: 100, showOverflow: 'tooltip' },
@@ -138,7 +138,7 @@ const options = useVxeTable<SysRegion>(
 			{ field: 'cityCode', title: '区号', minWidth: 100, showOverflow: 'tooltip' },
 			// { field: 'createTime', title: '修改时间', minWidth: 150, showOverflow: 'tooltip' },
 			{ field: 'remark', title: '备注', minWidth: 300, showOverflow: 'tooltip' },
-			{ title: '操作', fixed: 'right', width: 200, showOverflow: true, slots: { default: 'row_buttons' } },
+			{ field: 'buttons', title: '操作', fixed: 'right', width: 200, showOverflow: true, slots: { default: 'row_buttons' } },
 		],
 	},
 	// vxeGrid配置参数(此处可覆写任何参数)，参考vxe-table官方文档

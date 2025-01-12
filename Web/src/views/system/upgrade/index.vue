@@ -60,11 +60,11 @@ const options = useVxeTable<SysUpgrade>(
 		id: 'sysUpgrade',
 		name: '更新日志',
 		columns: [
-			{ type: 'seq', title: '序号', width: 60, fixed: 'left' },
+			{ field: 'seq', type: 'seq', title: '序号', width: 60, fixed: 'left' },
 			{ field: 'content', title: '系统更新日志', align: 'left', headerAlign: 'center', type: 'html', showOverflow: 'tooltip' },
 			{ field: 'createTime', title: '创建时间', width: 160, showOverflow: 'tooltip' },
-			{ field: '', title: '修改记录', width: 100, showOverflow: 'tooltip', slots: { default: 'row_record' } },
-			{ title: '操作', fixed: 'right', width: 100, showOverflow: true, slots: { default: 'row_buttons' } },
+			{ field: 'record', title: '修改记录', width: 100, showOverflow: 'tooltip', slots: { default: 'row_record' } },
+			{ field: 'buttons', title: '操作', fixed: 'right', width: 100, showOverflow: true, slots: { default: 'row_buttons' } },
 		],
 	},
 	// vxeGrid配置参数(此处可覆写任何参数)，参考vxe-table官方文档
@@ -78,7 +78,8 @@ const options = useVxeTable<SysUpgrade>(
 		// 工具栏配置
 		toolbarConfig: { export: false },
 		// 行设置
-		rowConfig: { height: 120 },
+		rowConfig: { useKey: true, height: 120 },
+		columnConfig: { useKey: true },
 	}
 );
 

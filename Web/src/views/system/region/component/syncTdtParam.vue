@@ -34,8 +34,8 @@
 			<template #footer>
 				<span class="dialog-footer">
 					<a href="http://lbs.tianditu.gov.cn/server/administrative2.html" target="_blank" style="float: left">天地图</a>
-					<el-button @click="cancel">取 消</el-button>
-					<el-button type="primary" :loading="state.loading" @click="submit">确 定</el-button>
+					<el-button icon="ele-CircleCloseFilled" @click="cancel">取 消</el-button>
+					<el-button type="primary" icon="ele-CircleCheckFilled" :loading="state.loading" @click="submit">确 定</el-button>
 				</span>
 			</template>
 		</el-dialog>

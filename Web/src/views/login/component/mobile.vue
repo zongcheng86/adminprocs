@@ -23,7 +23,7 @@
 			</el-col>
 		</el-form-item>
 		<el-form-item class="login-animation3">
-			<el-button round type="primary" v-waves class="login-content-submit" @click="onSignIn">
+			<el-button round type="primary" icon="ele-Promotion" v-waves class="login-content-submit" @click="onSignIn">
 				<span>{{ $t('message.mobile.btnText') }}</span>
 			</el-button>
 		</el-form-item>

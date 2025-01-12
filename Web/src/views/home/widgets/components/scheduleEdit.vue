@@ -35,8 +35,8 @@
 			<template #footer>
 				<span class="dialog-footer">
 					<el-button v-if="state.showRemove" @click="remove">删除</el-button>
-					<el-button @click="cancel">取 消</el-button>
-					<el-button type="primary" @click="submit">确 定</el-button>
+					<el-button icon="ele-CircleCloseFilled" @click="cancel">取 消</el-button>
+					<el-button type="primary" icon="ele-CircleCheckFilled" @click="submit">确 定</el-button>
 				</span>
 			</template>
 		</el-dialog>
@@ -49,7 +49,7 @@ import { dayjs, ElMessageBox, ElMessage } from 'element-plus';
 
 import { getAPI } from '/@/utils/axios-utils';
 import { SysScheduleApi } from '/@/api-services/api';
-import { SysSchedule, UpdateScheduleInput } from '/@/api-services/models';
+import { SysSchedule } from '/@/api-services/models';
 
 const props = defineProps({
 	title: String,

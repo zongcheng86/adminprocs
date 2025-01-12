@@ -69,7 +69,7 @@
 				<template #row_content="{ row }">
 					<vxe-table ref="xGridTrigger" class="xGrid-style" :data="(row as JobDetailOutput).jobTriggers" style="margin: 5px" align="center">
 						<!-- <vxe-column type="checkbox" width="40" fixed="left"></vxe-column>  -->
-						<vxe-column type="seq" width="40" fixed="left"></vxe-column>
+						<vxe-column field="seq" type="seq" width="40" fixed="left"></vxe-column>
 						<vxe-column field="triggerId" title="触发器编号" :minWidth="180" showOverflow="tooltip"></vxe-column>
 						<vxe-column field="triggerType" title="类型" :minWidth="120" showOverflow="tooltip"></vxe-column>
 						<!-- <vxe-column field="assemblyName" title="程序集" :minWidth="120" showOverflow="tooltip"></vxe-column> -->
@@ -120,7 +120,7 @@
 								<el-tag type="info" v-else> 否 </el-tag>
 							</template>
 						</vxe-column>
-						<vxe-column title="操作" :minWidth="150" fixed="right">
+						<vxe-column field="buttons" title="操作" :minWidth="150" fixed="right">
 							<template #default="scope">
 								<el-tooltip content="启动触发器">
 									<el-button size="small" type="primary" icon="ele-VideoPlay" text @click="startTrigger(scope.row)" />
@@ -303,8 +303,8 @@ const optionsJob = useVxeTable<JobDetailOutput>(
 		name: '作业信息',
 		columns: [
 			// { type: 'checkbox', width: 40 },
-			{ type: 'seq', title: '序号', width: 50, fixed: 'left' },
-			{ type: 'expand', width: 40, slots: { content: 'row_content' } },
+			{ field: 'seq', type: 'seq', title: '序号', width: 50, fixed: 'left' },
+			{ field: 'expand', type: 'expand', width: 40, slots: { content: 'row_content' } },
 			{ field: 'jobDetail.jobId', title: '作业编号', minWidth: 180, showOverflow: 'tooltip', slots: { default: 'row_jobId' } },
 			{ field: 'jobDetail.groupName', title: '组名称', minWidth: 80, showOverflow: 'tooltip' },
 			{ field: 'jobDetail.jobType', title: '类型', minWidth: 180, showOverflow: 'tooltip' },
@@ -315,7 +315,7 @@ const optionsJob = useVxeTable<JobDetailOutput>(
 			{ field: 'jobDetail.includeAnnotation', title: '扫描特性触发器', minWidth: 120, showOverflow: 'tooltip', slots: { default: 'row_includeAnnotation' } },
 			{ field: 'jobDetail.updatedTime', title: '更新时间', minWidth: 130, showOverflow: 'tooltip' },
 			{ field: 'jobDetail.properties', title: '额外数据', minWidth: 140, showOverflow: 'tooltip', slots: { default: 'row_properties' } },
-			{ title: '操作', minWidth: 250, showOverflow: true, slots: { default: 'row_buttons' } },
+			{ field: 'buttons', title: '操作', minWidth: 250, showOverflow: true, slots: { default: 'row_buttons' } },
 		],
 	},
 	// vxeGrid配置参数(此处可覆写任何参数)，参考vxe-table官方文档
@@ -547,7 +547,7 @@ const optionsRecord = useVxeTable<SysJobTriggerRecord>(
 		name: '执行记录',
 		columns: [
 			// { type: 'checkbox', width: 40, fixed: 'left' },
-			{ type: 'seq', title: '序号', width: 50, fixed: 'left' },
+			{ field: 'seq', type: 'seq', title: '序号', width: 50, fixed: 'left' },
 			{ field: 'jobId', title: '作业编号', minWidth: 200, showOverflow: 'tooltip' },
 			{ field: 'triggerId', title: '触发器编号', minWidth: 200, showOverflow: 'tooltip' },
 			{ field: 'numberOfRuns', title: '当前运行次数', minWidth: 100, showOverflow: 'tooltip' },

@@ -24,8 +24,8 @@ import { AdminResultListSysUserLdap } from '../models';
 import { AdminResultSqlSugarPagedListSysLdap } from '../models';
 import { AdminResultSysLdap } from '../models';
 import { DeleteSysLdapInput } from '../models';
+import { PageLdapInput } from '../models';
 import { SyncSysLdapInput } from '../models';
-import { SysLdapInput } from '../models';
 import { UpdateSysLdapInput } from '../models';
 /**
  * SysLdapApi - axios parameter creator
@@ -227,11 +227,11 @@ export const SysLdapApiAxiosParamCreator = function (configuration?: Configurati
         /**
          * 
          * @summary 获取系统域登录配置分页列表 🔖
-         * @param {SysLdapInput} [body] 
+         * @param {PageLdapInput} [body] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        apiSysLdapPagePost: async (body?: SysLdapInput, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
+        apiSysLdapPagePost: async (body?: PageLdapInput, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
             const localVarPath = `/api/sysLdap/page`;
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, 'https://example.com');
@@ -483,11 +483,11 @@ export const SysLdapApiFp = function(configuration?: Configuration) {
         /**
          * 
          * @summary 获取系统域登录配置分页列表 🔖
-         * @param {SysLdapInput} [body] 
+         * @param {PageLdapInput} [body] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async apiSysLdapPagePost(body?: SysLdapInput, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => Promise<AxiosResponse<AdminResultSqlSugarPagedListSysLdap>>> {
+        async apiSysLdapPagePost(body?: PageLdapInput, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => Promise<AxiosResponse<AdminResultSqlSugarPagedListSysLdap>>> {
             const localVarAxiosArgs = await SysLdapApiAxiosParamCreator(configuration).apiSysLdapPagePost(body, options);
             return (axios: AxiosInstance = globalAxios, basePath: string = BASE_PATH) => {
                 const axiosRequestArgs :AxiosRequestConfig = {...localVarAxiosArgs.options, url: basePath + localVarAxiosArgs.url};
@@ -587,11 +587,11 @@ export const SysLdapApiFactory = function (configuration?: Configuration, basePa
         /**
          * 
          * @summary 获取系统域登录配置分页列表 🔖
-         * @param {SysLdapInput} [body] 
+         * @param {PageLdapInput} [body] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async apiSysLdapPagePost(body?: SysLdapInput, options?: AxiosRequestConfig): Promise<AxiosResponse<AdminResultSqlSugarPagedListSysLdap>> {
+        async apiSysLdapPagePost(body?: PageLdapInput, options?: AxiosRequestConfig): Promise<AxiosResponse<AdminResultSqlSugarPagedListSysLdap>> {
             return SysLdapApiFp(configuration).apiSysLdapPagePost(body, options).then((request) => request(axios, basePath));
         },
         /**
@@ -680,12 +680,12 @@ export class SysLdapApi extends BaseAPI {
     /**
      * 
      * @summary 获取系统域登录配置分页列表 🔖
-     * @param {SysLdapInput} [body] 
+     * @param {PageLdapInput} [body] 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      * @memberof SysLdapApi
      */
-    public async apiSysLdapPagePost(body?: SysLdapInput, options?: AxiosRequestConfig) : Promise<AxiosResponse<AdminResultSqlSugarPagedListSysLdap>> {
+    public async apiSysLdapPagePost(body?: PageLdapInput, options?: AxiosRequestConfig) : Promise<AxiosResponse<AdminResultSqlSugarPagedListSysLdap>> {
         return SysLdapApiFp(this.configuration).apiSysLdapPagePost(body, options).then((request) => request(this.axios, this.basePath));
     }
     /**

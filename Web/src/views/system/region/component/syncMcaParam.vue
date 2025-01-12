@@ -22,8 +22,8 @@
 						<a href="https://dmfw.mca.gov.cn/9095/xzqh/getList?code=&maxLevel=4" target="_blank" style="float: left">国家地名信息库数据</a>
 						<a href="https://dmfw.mca.gov.cn/interface.html" target="_blank" style="float: left; margin-left: 15px">接口说明</a>
 					</div>
-					<el-button @click="cancel">取 消</el-button>
-					<el-button type="primary" :loading="state.loading" @click="submit">确 定</el-button>
+					<el-button icon="ele-CircleCloseFilled" @click="cancel">取 消</el-button>
+					<el-button type="primary" icon="ele-CircleCheckFilled" :loading="state.loading" @click="submit">确 定</el-button>
 				</span>
 			</template>
 		</el-dialog>

@@ -184,7 +184,7 @@ const options = useVxeTable<SysLogVis>(
 		name: '访问日志',
 		columns: [
 			// { type: 'checkbox', width: 40 },
-			{ type: 'seq', title: '序号', width: 60, fixed: 'left' },
+			{ field: 'seq', type: 'seq', title: '序号', width: 60, fixed: 'left' },
 			{ field: 'logDateTime', title: '日志时间', minWidth: 150, showOverflow: 'tooltip' },
 			{ field: 'displayTitle', title: '显示名称', minWidth: 150, showOverflow: 'tooltip' },
 			{ field: 'actionName', title: '方法名称', minWidth: 150, showOverflow: 'tooltip' },

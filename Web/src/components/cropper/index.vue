@@ -41,8 +41,8 @@
 					>
 						<el-button icon="ele-Picture">选择图片</el-button>
 					</el-upload>
-					<el-button @click="onCancel">取 消</el-button>
-					<el-button type="primary" @click="onSubmit">确 定</el-button>
+					<el-button icon="ele-CircleCloseFilled" @click="onCancel">取 消</el-button>
+					<el-button type="primary" icon="ele-CircleCheckFilled" @click="onSubmit">确 定</el-button>
 				</span>
 			</template>
 		</el-dialog>

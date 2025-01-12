@@ -33,7 +33,7 @@
 			<template #footer>
 				<span class="dialog-footer">
 					<el-button type="danger" plain @click="logout">退 出</el-button>
-					<el-button type="primary" @click="submit">确 定</el-button>
+					<el-button type="primary" icon="ele-CircleCheckFilled" @click="submit">确 定</el-button>
 				</span>
 			</template>
 		</el-dialog>

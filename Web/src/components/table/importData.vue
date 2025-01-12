@@ -7,19 +7,13 @@
 					<span> 数据导入 </span>
 				</div>
 			</template>
-			
+
 			<el-row :gutter="15" v-loading="state.loading">
 				<el-col :xs="12" :sm="12" :md="12" :lg="12" :xl="12">
 					<el-button class="ml10" type="info" icon="ele-Download" v-reclick="3000" @click="() => download()" :disabled="state.loading">模板</el-button>
 				</el-col>
 				<el-col :xs="12" :sm="12" :md="12" :lg="12" :xl="12">
-					<el-upload
-						:limit="1"
-						:show-file-list="false"
-						:on-exceed="handleExceed"
-						:http-request="handleImportData"
-						ref="uploadRef"
-					>
+					<el-upload :limit="1" :show-file-list="false" :on-exceed="handleExceed" :http-request="handleImportData" ref="uploadRef">
 						<template #trigger>
 							<el-button type="primary" icon="ele-MostlyCloudy" v-reclick="3000" :disabled="state.loading">导入</el-button>
 						</template>
@@ -29,7 +23,7 @@
 
 			<template #footer>
 				<span class="dialog-footer">
-					<el-button @click="() => state.isShowDialog = false" :disabled="state.loading">取 消</el-button>
+					<el-button icon="ele-CircleCloseFilled" @click="() => (state.isShowDialog = false)" :disabled="state.loading">取 消</el-button>
 				</span>
 			</template>
 		</el-dialog>
@@ -37,7 +31,7 @@
 </template>
 
 <script lang="ts" setup name="sysImportData">
-import type {UploadInstance, UploadProps, UploadRawFile, UploadRequestOptions} from 'element-plus'
+import type { UploadInstance, UploadProps, UploadRawFile, UploadRequestOptions } from 'element-plus';
 import { ElUpload, ElMessage, genFileId } from 'element-plus';
 import { downloadStreamFile } from '/@/utils/download';
 import { reactive, ref } from 'vue';
@@ -59,29 +53,35 @@ const openDialog = () => {
 
 // 选择文件超出上限事件
 const handleExceed: UploadProps['onExceed'] = (files) => {
-  uploadRef.value!.clearFiles();
-  const file = files[0] as UploadRawFile;
-  file.uid = genFileId();
-  uploadRef.value!.handleStart(file);
-}
+	uploadRef.value!.clearFiles();
+	const file = files[0] as UploadRawFile;
+	file.uid = genFileId();
+	uploadRef.value!.handleStart(file);
+};
 
 // 数据导入
 const handleImportData = (opt: UploadRequestOptions): any => {
-  state.loading = true;
-  props.import(opt.file).then((res: any) => {
-    downloadStreamFile(res);
-    emit('refresh');
-    state.isShowDialog = false;
-  }).finally(() => {
-    uploadRef.value?.clearFiles();
-    state.loading = false;
-  });
-}
+	state.loading = true;
+	props
+		.import(opt.file)
+		.then((res: any) => {
+			downloadStreamFile(res);
+			emit('refresh');
+			state.isShowDialog = false;
+		})
+		.finally(() => {
+			uploadRef.value?.clearFiles();
+			state.loading = false;
+		});
+};
 
 // 下载模板
 const download = () => {
-	props.download().then((res: any) => downloadStreamFile(res)).catch((res: any) => ElMessage.error('下载错误: ' + res));
-}
+	props
+		.download()
+		.then((res: any) => downloadStreamFile(res))
+		.catch((res: any) => ElMessage.error('下载错误: ' + res));
+};
 
 // 导出对象
 defineExpose({ openDialog });

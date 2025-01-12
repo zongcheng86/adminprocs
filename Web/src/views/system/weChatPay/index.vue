@@ -88,8 +88,8 @@
 			</el-form>
 			<template #footer>
 				<span class="dialog-footer">
-					<el-button @click="closeAddDialog">取 消</el-button>
-					<el-button type="primary" @click="saveData">确 定</el-button>
+					<el-button icon="ele-CircleCloseFilled" @click="closeAddDialog">取 消</el-button>
+					<el-button type="primary" icon="ele-CircleCheckFilled" @click="saveData">确 定</el-button>
 				</span>
 			</template>
 		</el-dialog>

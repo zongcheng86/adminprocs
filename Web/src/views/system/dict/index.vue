@@ -39,8 +39,8 @@
 							<el-empty :image-size="200" />
 						</template>
 						<template #row_sysFlag="{ row }">
-							<el-tag v-if="row.sysFlag === 1" type="success">是</el-tag>
-							<el-tag v-else type="danger">否</el-tag>
+							<el-tag v-if="row.sysFlag === 1" type="info">是</el-tag>
+							<el-tag v-else type="info">否</el-tag>
 						</template>
 						<template #row_status="{ row }">
 							<el-tag v-if="row.status === 1" type="success">启用</el-tag>
@@ -117,10 +117,10 @@
 						</template>
 						<template #row_buttons="{ row }">
 							<el-tooltip content="编辑" placement="top">
-								<el-button icon="ele-Edit" text type="primary" v-auth="'sysDictType/update'" @click="handleEditDictData(row)"> </el-button>
+								<el-button icon="ele-Edit" text type="primary" v-auth="'sysDictType/update'" @click="handleEditDictData(row)" :disabled="state.currentDictTypeRow.sysFlag === 1"> </el-button>
 							</el-tooltip>
 							<el-tooltip content="删除" placement="top">
-								<el-button icon="ele-Delete" text type="danger" v-auth="'sysDictType/delete'" @click="handleDeleteDictData(row)"> </el-button>
+								<el-button icon="ele-Delete" text type="danger" v-auth="'sysDictType/delete'" @click="handleDeleteDictData(row)" :disabled="state.currentDictTypeRow.sysFlag === 1"> </el-button>
 							</el-tooltip>
 							<el-tooltip content="复制">
 								<el-button icon="ele-CopyDocument" text type="primary" v-auth="'sysDictType/add'" @click="openCopyDictData(row)"> </el-button>
@@ -175,6 +175,7 @@ const state = reactive({
 		defaultSort: { field: 'orderNo', order: 'asc', descStr: 'desc' },
 	},
 	title: '',
+	currentDictTypeRow: {} as SysDictType, // 当前字典类型行数据
 });
 
 // 本地存储参数
@@ -185,14 +186,14 @@ const optionsDictType = useVxeTable<SysDictType>(
 		id: 'sysDictType',
 		name: '字典信息',
 		columns: [
-			{ type: 'seq', title: '序号', width: 60, fixed: 'left' },
-			{ field: 'name', title: '字典名称', minWidth: 140, showOverflow: 'tooltip' },
-			{ field: 'code', title: '字典编码', minWidth: 140, showOverflow: 'tooltip' },
+			{ field: 'seq', type: 'seq', title: '序号', width: 60, fixed: 'left' },
+			{ field: 'name', title: '字典名称', minWidth: 140, align: 'left', headerAlign: 'center', showOverflow: 'tooltip' },
+			{ field: 'code', title: '字典编码', minWidth: 140, align: 'left', headerAlign: 'center', showOverflow: 'tooltip' },
 			{ field: 'sysFlag', title: '是否内置', width: 80, showOverflow: 'tooltip', slots: { default: 'row_sysFlag' } },
 			{ field: 'orderNo', title: '排序', width: 80, showOverflow: 'tooltip' },
 			{ field: 'status', title: '状态', width: 80, showOverflow: 'tooltip', slots: { default: 'row_status' } },
-			{ field: '', title: '修改记录', width: 100, showOverflow: 'tooltip', slots: { default: 'row_record' } },
-			{ title: '操作', fixed: 'right', width: 100, showOverflow: true, slots: { default: 'row_buttons' } },
+			{ field: 'record', title: '修改记录', width: 100, showOverflow: 'tooltip', slots: { default: 'row_record' } },
+			{ field: 'buttons', title: '操作', fixed: 'right', width: 100, showOverflow: true, slots: { default: 'row_buttons' } },
 		],
 	},
 	// vxeGrid配置参数(此处可覆写任何参数)，参考vxe-table官方文档
@@ -249,6 +250,7 @@ const handleEdit = (row: any) => {
 
 // 点击字典类型，加载其字典值数据
 const handleDictData = async (scope: any) => {
+	state.currentDictTypeRow = scope.row;
 	state.queryParamsDictData.dictTypeId = scope.row.id;
 	await handleQueryDictData();
 };
@@ -290,15 +292,15 @@ const optionsDictData = useVxeTable<SysDictData>(
 		id: 'sysDictData',
 		name: '字典值信息',
 		columns: [
-			{ type: 'seq', title: '序号', width: 60, fixed: 'left' },
-			{ field: 'value', title: '字典值', minWidth: 90, showOverflow: 'tooltip', slots: { default: 'row_value' } },
-			{ field: 'code', title: '编码', minWidth: 120, showOverflow: 'tooltip' },
-			{ field: 'name', title: '名称', minWidth: 120, showOverflow: 'tooltip', slots: { default: 'row_name' } },
+			{ field: 'seq', type: 'seq', title: '序号', width: 60, fixed: 'left' },
+			{ field: 'value', title: '字典值', minWidth: 120, showOverflow: 'tooltip', slots: { default: 'row_value' } },
+			{ field: 'code', title: '编码', minWidth: 150, align: 'left', headerAlign: 'center', showOverflow: 'tooltip' },
+			{ field: 'name', title: '名称', minWidth: 150, align: 'left', headerAlign: 'center', showOverflow: 'tooltip', slots: { default: 'row_name' } },
 			{ field: 'extData', title: '拓展数据', showOverflow: 'tooltip', slots: { default: 'row_extData' } },
 			{ field: 'orderNo', title: '排序', width: 80, showOverflow: 'tooltip' },
 			{ field: 'status', title: '状态', width: 80, showOverflow: 'tooltip', slots: { default: 'row_status' } },
-			{ field: '', title: '修改记录', width: 100, showOverflow: 'tooltip', slots: { default: 'row_record' } },
-			{ title: '操作', fixed: 'right', width: 120, showOverflow: true, slots: { default: 'row_buttons' } },
+			{ field: 'record', title: '修改记录', width: 100, showOverflow: 'tooltip', slots: { default: 'row_record' } },
+			{ field: 'buttons', title: '操作', fixed: 'right', width: 120, showOverflow: true, slots: { default: 'row_buttons' } },
 		],
 	},
 	// vxeGrid配置参数(此处可覆写任何参数)，参考vxe-table官方文档

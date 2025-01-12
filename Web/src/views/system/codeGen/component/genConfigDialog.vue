@@ -50,8 +50,8 @@
 				</vxe-grid>
 			</template>
 			<template #footer>
-				<vxe-button @click="cancel">取 消</vxe-button>
-				<vxe-button status="primary" @click="submit">确 定</vxe-button>
+				<vxe-button icon="ele-CircleCloseFilled" @click="cancel">取 消</vxe-button>
+				<vxe-button status="primary" icon="ele-CircleCheckFilled" @click="submit">确 定</vxe-button>
 			</template>
 		</vxe-modal>
 

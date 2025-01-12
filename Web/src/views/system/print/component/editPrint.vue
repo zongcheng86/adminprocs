@@ -13,8 +13,8 @@
 				</div>
 				<template #footer>
 					<span class="dialog-footer" style="margin-top: 10px">
-						<el-button @click="cancel">取 消</el-button>
-						<el-button type="primary" @click="submit">保存模板</el-button>
+						<el-button icon="ele-CircleCloseFilled" @click="cancel">取 消</el-button>
+						<el-button type="primary" icon="ele-CircleCheckFilled" @click="submit">保存模板</el-button>
 					</span>
 				</template>
 			</el-dialog>
@@ -75,8 +75,8 @@
 			</el-form>
 			<template #footer>
 				<span class="dialog-footer">
-					<el-button @click="templateCancel">取 消</el-button>
-					<el-button type="primary" @click="templateSubmit">确 定</el-button>
+					<el-button icon="ele-CircleCloseFilled" @click="templateCancel">取 消</el-button>
+					<el-button type="primary" icon="ele-CircleCheckFilled" @click="templateSubmit">确 定</el-button>
 				</span>
 			</template>
 		</el-dialog>

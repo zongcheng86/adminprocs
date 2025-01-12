@@ -91,15 +91,15 @@ const options = useVxeTable<SysPrint>(
 		name: '打印信息',
 		columns: [
 			// { type: 'checkbox', width: 40, fixed: 'left' },
-			{ type: 'seq', title: '序号', width: 60, fixed: 'left' },
+			{ field: 'seq', type: 'seq', title: '序号', width: 60, fixed: 'left' },
 			{ field: 'name', title: '名称', minWidth: 250, showOverflow: 'tooltip' },
 			// { field: 'template', title: '模板', minWidth: 200, showOverflow: 'tooltip', sortable: true },
 			{ field: 'createTime', title: '修改时间', minWidth: 150, showOverflow: 'tooltip' },
 			{ field: 'remark', title: '备注', minWidth: 250, showOverflow: 'tooltip' },
 			{ field: 'orderNo', title: '排序', width: 80, showOverflow: 'tooltip' },
 			{ field: 'status', title: '状态', width: 100, showOverflow: 'tooltip', slots: { default: 'row_status' } },
-			{ field: '', title: '修改记录', width: 100, showOverflow: 'tooltip', slots: { default: 'row_record' } },
-			{ title: '操作', fixed: 'right', width: 100, showOverflow: true, slots: { default: 'row_buttons' } },
+			{ field: 'record', title: '修改记录', width: 100, showOverflow: 'tooltip', slots: { default: 'row_record' } },
+			{ field: 'buttons', title: '操作', fixed: 'right', width: 100, showOverflow: true, slots: { default: 'row_buttons' } },
 		],
 	},
 	// vxeGrid配置参数(此处可覆写任何参数)，参考vxe-table官方文档

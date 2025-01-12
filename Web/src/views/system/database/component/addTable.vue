@@ -1,6 +1,6 @@
 <template>
 	<div class="sys-dbTable-container">
-		<vxe-modal v-model="state.visible" title="增加表" :width="800" :height="350" resize show-footer show-confirm-button show-cancel-button show-zoom fullscreen @close="cancel">
+		<vxe-modal v-model="state.visible" title="增加表" show-footer show-confirm-button show-cancel-button fullscreen show-zoom resize width="100vw" height="100vh" @close="cancel">
 			<template #default>
 				<el-divider content-position="left" style="margin: 10px 0 18px 0">数据表信息</el-divider>
 				<el-form :model="state.ruleForm" ref="ruleFormRef" label-width="auto">
@@ -52,8 +52,8 @@
 				</div>
 			</template>
 			<template #footer>
-				<vxe-button @click="cancel">取 消</vxe-button>
-				<vxe-button status="primary" @click="submit">确 定</vxe-button>
+				<vxe-button icon="vxe-icon-error-circle-fill" @click="cancel">取 消</vxe-button>
+				<vxe-button status="primary" icon="vxe-icon-success-circle-fill" @click="submit">确 定</vxe-button>
 			</template>
 		</vxe-modal>
 	</div>
@@ -103,13 +103,14 @@ const options = reactive<VxeGridProps>({
 	seqConfig: { seqMethod: ({ row }) => row.orderNo },
 	columns: [
 		{
+			field: 'drag',
 			width: 80,
 			slots: {
 				default: 'drag_default',
 			},
 		},
-		{ type: 'seq', title: '序号', width: 60 },
-		{ type: 'checkbox', width: 40 },
+		{ field: 'seq', type: 'seq', title: '序号', width: 60 },
+		{ field: 'checkbox', type: 'checkbox', width: 40 },
 		{
 			field: 'dbColumnName',
 			title: '字段名',
@@ -177,6 +178,7 @@ const options = reactive<VxeGridProps>({
 			editRender: { name: '$input', props: { type: 'integer', clearable: true, placeholder: '请输入小数位' } },
 		},
 		{
+			field: '操作',
 			title: '操作',
 			width: 80,
 			showOverflow: true,

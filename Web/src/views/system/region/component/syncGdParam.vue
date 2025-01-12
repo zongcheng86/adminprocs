@@ -23,8 +23,8 @@
 			<template #footer>
 				<span class="dialog-footer">
 					<a href="https://lbs.amap.com/" target="_blank" style="float: left">高德开发平台</a>
-					<el-button @click="cancel">取 消</el-button>
-					<el-button type="primary" :loading="state.loading" @click="submit">确 定</el-button>
+					<el-button icon="ele-CircleCloseFilled" @click="cancel">取 消</el-button>
+					<el-button type="primary" icon="ele-CircleCheckFilled" :loading="state.loading" @click="submit">确 定</el-button>
 				</span>
 			</template>
 		</el-dialog>

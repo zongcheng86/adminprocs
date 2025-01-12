@@ -55,7 +55,7 @@
 				</el-col>
 			</el-form-item>
 			<el-form-item class="login-animation4">
-				<el-button type="primary" class="login-content-submit" round v-waves @click="handleSignIn" :loading="state.loading.signIn">
+				<el-button type="primary" icon="ele-Promotion" class="login-content-submit" round v-waves @click="handleSignIn" :loading="state.loading.signIn">
 					<span>{{ $t('message.account.accountBtnText') }}</span>
 				</el-button>
 			</el-form-item>

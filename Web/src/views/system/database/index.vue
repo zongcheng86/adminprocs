@@ -71,8 +71,8 @@
 		<EditColumn ref="editColumnRef" @handleQueryColumn="handleQueryColumn" />
 		<AddTable ref="addTableRef" @addTableSubmitted="addTableSubmitted" />
 		<AddColumn ref="addColumnRef" @handleQueryColumn="handleQueryColumn" />
-		<GenEntity ref="genEntityRef" :application-namespaces="state.appNamespaces" />
-		<GenSeedData ref="genSeedDataRef" :application-namespaces="state.appNamespaces" />
+		<GenEntity ref="genEntityRef" :applicationNamespaces="state.appNamespaces" />
+		<GenSeedData ref="genSeedDataRef" :applicationNamespaces="state.appNamespaces" />
 	</div>
 </template>
 
@@ -124,7 +124,7 @@ const options = useVxeTable<DbColumnOutput>(
 		name: '库表信息',
 		columns: [
 			// { type: 'checkbox', width: 40, fixed: 'left' },
-			{ type: 'seq', title: '序号', width: 50, fixed: 'left' },
+			{ field: 'seq', type: 'seq', title: '序号', width: 50, fixed: 'left' },
 			{ field: 'dbColumnName', title: '字段名', minWidth: 200, showOverflow: 'tooltip' },
 			{ field: 'dataType', title: '数据类型', minWidth: 120, showOverflow: 'tooltip' },
 			{ field: 'isPrimarykey', title: '主键', minWidth: 70, slots: { default: 'row_isPrimarykey' } },
@@ -134,7 +134,7 @@ const options = useVxeTable<DbColumnOutput>(
 			{ field: 'decimalDigits', title: '精度', minWidth: 80, showOverflow: 'tooltip' },
 			{ field: 'defaultValue', title: '默认值', minWidth: 80, showOverflow: 'tooltip' },
 			{ field: 'columnDescription', title: '描述', minWidth: 200, showOverflow: 'tooltip' },
-			{ title: '操作', fixed: 'right', width: 100, showOverflow: true, slots: { default: 'row_buttons' } },
+			{ field: 'buttons', title: '操作', fixed: 'right', width: 100, showOverflow: true, slots: { default: 'row_buttons' } },
 		],
 	},
 	// vxeGrid配置参数(此处可覆写任何参数)，参考vxe-table官方文档

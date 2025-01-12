@@ -164,8 +164,8 @@ const options = useVxeTable<SysLogDiff>(
 		name: '差异日志',
 		columns: [
 			// { type: 'checkbox', width: 40 },
-			{ type: 'seq', title: '序号', width: 60, fixed: 'left' },
-			{ type: 'expand', width: 40, slots: { content: 'row_content' } },
+			{ field: 'seq', type: 'seq', title: '序号', width: 60, fixed: 'left' },
+			{ field: 'expand', type: 'expand', width: 40, slots: { content: 'row_content' } },
 			{ field: 'createTime', title: '操作时间', minWidth: 100, showOverflow: 'tooltip' },
 			{ field: 'diffType', title: '差异操作', minWidth: 150, showOverflow: 'tooltip' },
 			// { field: 'sql', title: 'Sql语句', minWidth: 150, showOverflow: 'tooltip' },

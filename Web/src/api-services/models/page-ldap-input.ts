@@ -18,13 +18,13 @@ import { Search } from './search';
  * 系统域登录信息配置输入参数
  *
  * @export
- * @interface SysLdapInput
+ * @interface PageLdapInput
  */
-export interface SysLdapInput {
+export interface PageLdapInput {
 
     /**
      * @type {Search}
-     * @memberof SysLdapInput
+     * @memberof PageLdapInput
      */
     search?: Search;
 
@@ -32,13 +32,13 @@ export interface SysLdapInput {
      * 模糊查询关键字
      *
      * @type {string}
-     * @memberof SysLdapInput
+     * @memberof PageLdapInput
      */
     keyword?: string | null;
 
     /**
      * @type {Filter}
-     * @memberof SysLdapInput
+     * @memberof PageLdapInput
      */
     filter?: Filter;
 
@@ -46,7 +46,7 @@ export interface SysLdapInput {
      * 当前页码
      *
      * @type {number}
-     * @memberof SysLdapInput
+     * @memberof PageLdapInput
      */
     page?: number;
 
@@ -54,7 +54,7 @@ export interface SysLdapInput {
      * 页码容量
      *
      * @type {number}
-     * @memberof SysLdapInput
+     * @memberof PageLdapInput
      */
     pageSize?: number;
 
@@ -62,7 +62,7 @@ export interface SysLdapInput {
      * 排序字段
      *
      * @type {string}
-     * @memberof SysLdapInput
+     * @memberof PageLdapInput
      */
     field?: string | null;
 
@@ -70,7 +70,7 @@ export interface SysLdapInput {
      * 排序方向
      *
      * @type {string}
-     * @memberof SysLdapInput
+     * @memberof PageLdapInput
      */
     order?: string | null;
 
@@ -78,7 +78,7 @@ export interface SysLdapInput {
      * 降序排序
      *
      * @type {string}
-     * @memberof SysLdapInput
+     * @memberof PageLdapInput
      */
     descStr?: string | null;
 
@@ -86,7 +86,7 @@ export interface SysLdapInput {
      * 域名
      *
      * @type {string}
-     * @memberof SysLdapInput
+     * @memberof PageLdapInput
      */
     host?: string | null;
 }

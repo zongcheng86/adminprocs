@@ -65,7 +65,7 @@
 			</vxe-grid>
 		</el-card>
 
-		<EditCodeGenDialog :title="state.title" ref="EditCodeGenRef" @handleQuery="handleQuery" :application-namespaces="state.applicationNamespaces" />
+		<EditCodeGenDialog ref="EditCodeGenRef" :title="state.title" :applicationNamespaces="state.applicationNamespaces" @handleQuery="handleQuery" />
 		<CodeConfigDialog ref="CodeConfigRef" @handleQuery="handleQuery" />
 		<PreviewDialog :title="state.title" ref="PreviewRef" />
 	</div>
@@ -119,14 +119,14 @@ const options = useVxeTable<SysCodeGen>(
 		name: '代码生成',
 		columns: [
 			// { type: 'checkbox', width: 40, fixed: 'left' },
-			{ type: 'seq', title: '序号', width: 60, fixed: 'left' },
+			{ field: 'seq', type: 'seq', title: '序号', width: 60, fixed: 'left' },
 			{ field: 'configId', title: '库定位器', minWidth: 200, showOverflow: 'tooltip' },
 			{ field: 'tableName', title: '表名称', minWidth: 200, showOverflow: 'tooltip' },
 			{ field: 'busName', title: '业务名', minWidth: 200, showOverflow: 'tooltip' },
 			{ field: 'nameSpace', title: '命名空间', minWidth: 200, showOverflow: 'tooltip' },
 			{ field: 'authorName', title: '作者姓名', minWidth: 200, showOverflow: 'tooltip' },
 			{ field: 'generateType', title: '生成方式', minWidth: 140, showOverflow: 'tooltip', slots: { default: 'row_generateType' } },
-			{ title: '操作', fixed: 'right', width: 280, showOverflow: true, slots: { default: 'row_buttons' } },
+			{ field: 'buttons', title: '操作', fixed: 'right', width: 280, showOverflow: true, slots: { default: 'row_buttons' } },
 		],
 	},
 	// vxeGrid配置参数(此处可覆写任何参数)，参考vxe-table官方文档

@@ -183,10 +183,11 @@ const options = useVxeTable<SysLogMsg>(
 		name: '消息日志',
 		columns: [
 			// { type: 'checkbox', width: 40 },
-			{ type: 'seq', title: '序号', width: 60, fixed: 'left' },
+			{ field: 'seq', type: 'seq', title: '序号', width: 60, fixed: 'left' },
 			{ field: 'createTime', title: '消息时间', minWidth: 160, showOverflow: 'tooltip' },
 			{ field: 'title', title: '消息标题', minWidth: 120, showOverflow: 'tooltip' },
 			{
+				field: '接收者',
 				title: '接收者',
 				children: [
 					{ field: 'receiveUserName', title: '姓名', minWidth: 150, showOverflow: 'tooltip' },
@@ -197,6 +198,7 @@ const options = useVxeTable<SysLogMsg>(
 				],
 			},
 			{
+				field: '发送者',
 				title: '发送者',
 				children: [
 					{ field: 'sendUserName', title: '姓名', minWidth: 150, showOverflow: 'tooltip' },
@@ -207,7 +209,7 @@ const options = useVxeTable<SysLogMsg>(
 				],
 			},
 			{ field: 'status', title: '状态', minWidth: 70, showOverflow: 'tooltip', slots: { default: 'row_status' } },
-			{ title: '操作', fixed: 'right', width: 100, showOverflow: true, slots: { default: 'row_buttons' } },
+			{ field: 'buttons', title: '操作', fixed: 'right', width: 100, showOverflow: true, slots: { default: 'row_buttons' } },
 		],
 	},
 	// vxeGrid配置参数(此处可覆写任何参数)，参考vxe-table官方文档
