@@ -35,14 +35,17 @@ public class EnumAttribute : ValidationAttribute, ITransient
         if (property == null)
             return new ValidationResult($"未知属性: {validationContext.MemberName}");
 
-        var propertyType = property.PropertyType;
+        var propertyType = Nullable.GetUnderlyingType(property.PropertyType) ?? property.PropertyType;
 
-        // 检查属性类型是否为枚举
+        // 检查属性类型是否为枚举或可空枚举类型
         if (!propertyType.IsEnum)
             return new ValidationResult($"属性类型'{validationContext.MemberName}'不是有效的枚举类型！");
 
         // 检查枚举值是否有效
-        if (!Enum.IsDefined(propertyType, value))
+        if (value == null && Nullable.GetUnderlyingType(property.PropertyType) == null)
+            return new ValidationResult($"提示：{ErrorMessage}|枚举值不能为 null！");
+
+        if (value != null && !Enum.IsDefined(propertyType, value))
             return new ValidationResult($"提示：{ErrorMessage}|枚举值【{value}】不是有效的【{propertyType.Name}】枚举类型值！");
 
         return ValidationResult.Success;
