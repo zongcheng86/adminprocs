@@ -11,9 +11,6 @@ public static class SqlSugarSetup
     // 多租户实例
     public static ITenant ITenant { get; set; }
 
-    // 是否正在处理种子数据
-    private static bool _isHandlingSeedData = false;
-
     /// <summary>
     /// SqlSugar 上下文初始化
     /// </summary>
@@ -206,9 +203,6 @@ public static class SqlSugarSetup
         // 数据审计
         db.Aop.DataExecuting = (oldValue, entityInfo) =>
         {
-            // 若正在处理种子数据则直接返回
-            if (_isHandlingSeedData) return;
-
             // 新增/插入 操作
             if (entityInfo.OperationType == DataFilterType.InsertByObject)
             {
@@ -424,7 +418,6 @@ public static class SqlSugarSetup
     private static void InitSeedData(SqlSugarScope db, DbConnectionConfig config)
     {
         SqlSugarScopeProvider dbProvider = db.GetConnectionScope(config.ConfigId);
-        _isHandlingSeedData = true;
 
         Log.Information($"初始化种子数据 {config.DbType} - {config.ConfigId}");
         var seedDataTypes = App.EffectiveTypes.Where(u => !u.IsInterface && !u.IsAbstract && u.IsClass && u.GetInterfaces().Any(i => i.HasImplementedRawGeneric(typeof(ISqlSugarEntitySeedData<>))))
@@ -507,8 +500,6 @@ public static class SqlSugarSetup
                 Console.WriteLine($"初始化种子数据 {seedType.FullName,-58} ({config.ConfigId} - {Interlocked.Increment(ref taskIndex):D003}/{seedDataTypeCount:D003}，数据量：{seedDataList.Count:D003}，新增 {insertCount:D003} 条记录，更新 {updateCount:D003} 条记录)");
             }
         }
-
-        _isHandlingSeedData = false;
     }
 
     /// <summary>
