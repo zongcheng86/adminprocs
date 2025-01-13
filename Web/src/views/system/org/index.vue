@@ -1,6 +1,6 @@
 <template>
 	<div class="sys-org-container">
-		<splitpanes class="default-theme">
+		<splitpanes>
 			<pane size="15" style="display: flex">
 				<OrgTree ref="orgTreeRef" @node-click="handleNodeChange" />
 			</pane>

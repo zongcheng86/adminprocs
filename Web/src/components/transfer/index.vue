@@ -255,16 +255,16 @@ const allToLeft = () => {
 	max-height: 100%;
 	box-sizing: border-box;
 	position: relative;
-	border: 1px solid #ebeef5;
+	box-shadow: 0 0 0 1px var(--el-border-color, var(--el-border-color)) inset;
 	&__header {
 		width: 100%;
 		display: flex;
 		align-items: center;
 		justify-content: space-between;
 		flex-wrap: nowrap;
-		background: #f5f7fa;
+		// background: #f5f7fa;
 		padding: 3px 6px;
-		border-bottom: 1px solid #ebeef5;
+		box-shadow: 0 0 0 1px var(--el-border-color, var(--el-border-color)) inset;
 	}
 	&__body {
 		height: 400px;

@@ -144,7 +144,7 @@
 				</div>
 			</template>
 			<div style="border: 1px dashed gray; width: 100%; height: 250px">
-				<VueSignaturePad ref="signaturePadRef" :options="state.signOptions" style="background-color: #fff" />
+				<VueSignaturePad ref="signaturePadRef" :options="state.signOptions" />
 			</div>
 			<div style="margin-top: 10px">
 				<div style="display: inline">画笔粗细：<el-input-number v-model="state.signOptions.minWidth" :min="0.5" :max="2.5" :step="0.1" size="small" /></div>
@@ -397,7 +397,7 @@ defineExpose({ handleChangeSignFile });
 	margin-bottom: 10px;
 	width: 100%;
 	height: 150px;
-	background-color: #fff;
+	// background-color: #fff;
 	text-align: center;
 	vertical-align: middle;
 	border: solid 1px var(--el-border-color);

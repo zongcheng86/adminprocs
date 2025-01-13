@@ -3,8 +3,10 @@
 // 本项目主要遵循 MIT 许可证和 Apache 许可证（版本 2.0）进行分发和使用。许可证位于源代码树根目录中的 LICENSE-MIT 和 LICENSE-APACHE 文件。
 //
 // 不得利用本项目从事危害国家安全、扰乱社会秩序、侵犯他人合法权益等法律法规禁止的活动！任何基于本项目二次开发而产生的一切法律纠纷和责任，我们不承担任何责任！
-namespace Admin.NET.Core.Extension;
-public static class LogInformationExtension
+
+namespace Admin.NET.Core;
+
+public static class LogInfoExtension
 {
     /// <summary>
     /// 添加自定义日志 自动设置当前请求的Action和Controller名称
@@ -16,7 +18,7 @@ public static class LogInformationExtension
     public static void AddLog(this ILogger logger, string title, string logMessage, params object[] args)
     {
         var request = App.HttpContext.Request;
-        //获取当前路由信息
+        // 获取当前路由信息
         var route = request.RouteValues.Values;
         var scheme = request.Scheme; // 协议（http 或 https）
         var host = request.Host.Value; // 主机名（包括端口）

@@ -330,8 +330,8 @@ public static class RepositoryExtension
     }
 
     /// <summary>
-    /// 禁用过滤运行  适用于更新和删除
-    /// </summary> 
+    /// 禁用过滤运行，适用于更新和删除
+    /// </summary>
     /// <param name="repository">repository</param>
     /// <param name="action"></param>
     /// <returns></returns>
@@ -341,14 +341,14 @@ public static class RepositoryExtension
         // 用例
         //await _rep.RunWithoutFilter(async () =>
         //{
-        //    //执行数据库操作
+        //    // 执行数据库操作
         //    await _rep.AsQueryable().ToListAsync();
         //});
     }
 
     /// <summary>
-    /// 禁用过滤运行  适用于更新和删除
-    /// </summary> 
+    /// 禁用过滤运行，适用于更新和删除
+    /// </summary>
     /// <param name="client">db</param>
     /// <param name="action"></param>
     /// <returns></returns>
@@ -362,7 +362,7 @@ public static class RepositoryExtension
         // 用例
         //await _db.RunWithoutFilter(async () =>
         //{
-        //    //执行数据库操作
+        //    // 执行数据库操作
         //    await _db.Queryable<XXXXX>().ToListAsync();
         //});
     }

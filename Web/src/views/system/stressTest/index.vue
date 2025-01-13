@@ -4,7 +4,7 @@
 			<NoticeBar text="接口压测会占用服务器大量的系统资源（内存、带宽），请慎重操作！！！" style="margin: 4px" />
 		</div>
 
-		<splitpanes class="default-theme overlay-hidden">
+		<splitpanes>
 			<pane size="20" class="vh100">
 				<el-card class="vh80" shadow="hover" header="" v-loading="state.loading">
 					<el-row :gutter="35">
@@ -37,7 +37,7 @@
 							<el-icon v-else size="16" style="margin-right: 3px; display: inline; vertical-align: middle"><ele-Link /></el-icon>
 							{{ node.label }}
 							<span class="node-button" v-if="!node.data.children">
-								<el-button type="warning" plain icon="ele-Position" @click="treeNodeTest(node.data)" />
+								<el-button type="warning" icon="ele-Position" @click="treeNodeTest(node.data)" />
 							</span>
 						</template>
 					</el-tree>

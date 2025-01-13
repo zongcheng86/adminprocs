@@ -1,6 +1,6 @@
 <template>
 	<div class="sys-region-container">
-		<splitpanes class="default-theme">
+		<splitpanes>
 			<pane size="20" style="display: flex">
 				<RegionTree ref="regionTreeRef" @node-click="handleNodeChange" />
 			</pane>

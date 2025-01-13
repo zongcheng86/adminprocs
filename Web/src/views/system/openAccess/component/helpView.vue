@@ -12,11 +12,11 @@
 				<ul>
 					<li>
 						在需要使用 Signature 身份验证的 Api 中贴上
-						<p><el-tag>[Authorize(AuthenticationSchemes = SignatureAuthenticationDefaults.AuthenticationScheme)]</el-tag></p>
+						<p><el-tag style="border: 1 solid var(--el-border-color)">[Authorize(AuthenticationSchemes = SignatureAuthenticationDefaults.AuthenticationScheme)]</el-tag></p>
 					</li>
 					<li>
 						如果 Api 需要保留 Jwt 方式的身份验证，可贴上
-						<p><el-tag>[Authorize(AuthenticationSchemes = JwtBearerDefaults.AuthenticationScheme + "," + SignatureAuthenticationDefaults.AuthenticationScheme)]</el-tag></p>
+						<p><el-tag style="border: 1 solid var(--el-border-color)">[Authorize(AuthenticationSchemes = JwtBearerDefaults.AuthenticationScheme + "," + SignatureAuthenticationDefaults.AuthenticationScheme)]</el-tag></p>
 					</li>
 					<li>
 						通过对请求的签名，可以达到以下目的：
@@ -41,7 +41,7 @@
 				<ul>
 					<li>
 						按照如下顺序对请求中的参数进行排序，各个参数通过&进行拼接（中间不含空格）：
-						<p><el-tag>method & url & accessKey & timestamp & nonce</el-tag></p>
+						<p><el-tag style="border: 1 solid var(--el-border-color)">method & url & accessKey & timestamp & nonce</el-tag></p>
 						<ul>
 							<li><el-tag effect="plain">method</el-tag> 需要大写，如：GET</li>
 							<li><el-tag effect="plain">url</el-tag> 去除协议、域名、参数，以 / 开头，如：/api/demo/helloWord</li>

@@ -1,6 +1,6 @@
 <template>
 	<div class="sys-user-container">
-		<splitpanes class="default-theme">
+		<splitpanes>
 			<pane size="15" style="display: flex">
 				<OrgTree ref="orgTreeRef" @node-click="handleNodeChange" />
 			</pane>
@@ -162,6 +162,7 @@ const options = useVxeTable<UserOutput>(
 	},
 	// vxeGrid配置参数(此处可覆写任何参数)，参考vxe-table官方文档
 	{
+		// height:'400',
 		// 代理配置
 		proxyConfig: { autoLoad: true, ajax: { query: ({ page, sort }) => handleQueryApi(page, sort) } },
 		// 排序配置

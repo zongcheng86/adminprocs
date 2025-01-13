@@ -17,5 +17,15 @@ body {
 
 .form-designer {
 	overflow: unset !important;
+	background-color: var(--el-color-white) !important;
 }
+// ::v-deep(.form-widget-container) {
+// 	background-color: var(--el-color-white) !important;
+// }
+// ::v-deep(.field-widget-item) {
+// 	background-color: var(--el-color-white) !important;
+// }
+// ::v-deep(.container-widget-item) {
+// 	background-color: var(--el-color-white) !important;
+// }
 </style>

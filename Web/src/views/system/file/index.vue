@@ -1,6 +1,6 @@
 <template>
 	<div class="sys-file-container">
-		<splitpanes class="default-theme">
+		<splitpanes>
 			<pane size="15" style="display: flex">
 				<FileTree ref="fileTreeRef" @node-click="handleNodeChange" />
 			</pane>

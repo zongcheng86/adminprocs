@@ -61,14 +61,14 @@ public class DatabaseLoggingWriter : IDatabaseLoggingWriter, IDisposable
         var jsonStr = logMsg.Context?.Get("loggingMonitor")?.ToString();
         if (string.IsNullOrWhiteSpace(jsonStr))
         {
-            var title = logMsg.Context.Get("Title")?.ToString() ?? "自定义操作日志";    //从上下文获取 通过LogInformationExtension赋值
-            var actionName = logMsg.Context.Get("Action")?.ToString() ?? "";    //从上下文获取 由LogInformationExtension自动赋值
-            var controllerName = logMsg.Context.Get("Controller")?.ToString() ?? "";    //从上下文获取 由LogInformationExtension自动赋值
-            var url = logMsg.Context.Get("Url")?.ToString() ?? "";    //从上下文获取 由LogInformationExtension自动赋值
-            var method = logMsg.Context.Get("Method")?.ToString() ?? "";    //从上下文获取 由LogInformationExtension自动赋值 
+            var title = logMsg.Context.Get("Title")?.ToString() ?? "自定义操作日志";
+            var actionName = logMsg.Context.Get("Action")?.ToString() ?? "";
+            var controllerName = logMsg.Context.Get("Controller")?.ToString() ?? "";
+            var url = logMsg.Context.Get("Url")?.ToString() ?? "";
+            var method = logMsg.Context.Get("Method")?.ToString() ?? "";
             if (string.IsNullOrWhiteSpace(actionName) && string.IsNullOrWhiteSpace(controllerName))
             {
-                //非LogInformationExtension调用,则从日志内容中获取控制器名称和函数名称
+                // 从日志内容中获取控制器名称和函数名称
                 var (action, controller) = ExtractActionAndController(logMsg.Message);
                 actionName = action;
                 controllerName = controller;

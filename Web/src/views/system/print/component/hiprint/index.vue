@@ -420,7 +420,8 @@ defineExpose({ hiprintTemplate, printDataDemo, setPrintDataDemo, initPaper, mode
 	text-overflow: ellipsis;
 	color: var(--el-color-primary);
 	box-shadow: none !important;
-	// border: 1px dashed var(--el-color-primary);
+	border: 1px solid var(--el-border-color);
+	background-color: var(--el-color-white);
 }
 
 // 默认图片

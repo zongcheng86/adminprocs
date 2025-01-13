@@ -110,10 +110,10 @@
 			<el-col :md="24" :sm="24">
 				<el-card shadow="hover" header="程序集信息" style="margin-top: 5px; --el-card-padding: 10px">
 					<div v-for="d in state.assemblyInfo" :key="d.name" style="display: inline-block; margin: 4px; text-align: left">
-						<el-tag round>
+						<el-tag size="large" round style="border: 1 solid var(--el-border-color)">
 							<div style="display: inline-flex">
 								<div>{{ d.name }}</div>
-								<div style="color: black; font-size: 9px; margin-left: 3px">v{{ d.version }}</div>
+								<div style="color: red; font-size: 9px; margin-left: 3px">v{{ d.version }}</div>
 							</div>
 						</el-tag>
 					</div>
@@ -224,7 +224,7 @@ onDeactivated(() => {
 }
 
 .sysInfo_td {
-	border-bottom: 1px solid #e8e8e8;
+	border-bottom: 1px solid var(--el-border-color);
 	min-width: 100px;
 }
 </style>

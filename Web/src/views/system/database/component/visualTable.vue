@@ -150,15 +150,19 @@ const onLineClick = (lineObject: RGLine, linkObject: RGLink, $event: RGUserEvent
 		overflow: hidden;
 	}
 }
+::v-deep(.rel-easy-view) {
+	background-color: var(--el-color-white) !important;
+}
+
 .c-data-table {
-	background-color: #ffffff;
+	background-color: var(--el-color-white) !important;
 	border-collapse: collapse;
 	width: 100%;
 }
 .c-data-table td,
 .c-data-table th {
 	border: 1px solid #f39930;
-	color: #333333;
+	color: var(--el-text-color-primary) !important;
 	padding: 5px;
 	padding-left: 20px;
 	padding-right: 20px;
@@ -166,7 +170,7 @@ const onLineClick = (lineObject: RGLine, linkObject: RGLink, $event: RGUserEvent
 .c-data-table td div,
 .c-data-table th div {
 	background-color: var(--el-color-primary-light-3);
-	color: #ffffff;
+	// color: #ffffff;
 	border-radius: 5px;
 }
 </style>
