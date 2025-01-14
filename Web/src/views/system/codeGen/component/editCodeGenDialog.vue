@@ -1,6 +1,6 @@
 <template>
 	<div class="sys-editCodeGen-container">
-		<el-dialog v-model="state.isShowDialog" draggable :close-on-click-modal="false" width="700px">
+		<el-dialog v-model="state.isShowDialog" draggable :close-on-click-modal="false" width="980px">
 			<template #header>
 				<div style="color: #fff">
 					<el-icon size="16" style="margin-right: 3px; display: inline; vertical-align: middle"> <ele-Edit /> </el-icon>
@@ -70,6 +70,17 @@
 									</template>
 									<el-select v-model="state.ruleForm.tableName" @change="tableChanged" value-key="value" filterable clearable class="w100">
 										<el-option v-for="item in state.tableData" :key="item.entityName" :label="item.entityName + ' ( ' + item.tableName + ' ) [' + item.tableComment + ']'" :value="item" />
+									</el-select>
+								</el-form-item>
+							</el-col>
+							<el-col :xs="24" :sm="12" :md="12" :lg="12" :xl="12" class="mb20">
+								<el-form-item label="Name字段" prop="treeName"
+									:rules="[{ required: true, message: '请选择树控件Name字段', trigger: 'blur' }]">
+									<el-select v-model="state.ruleForm.treeName" @change="treeNameChanged"
+										value-key="value" filterable clearable class="w100">
+										<el-option v-for="item in state.columnData" :key="item.columnName"
+											:label="item.columnName + ' ( ' + item.columnName + ' ) [' + item.columnComment + ']'"
+											:value="item" />
 									</el-select>
 								</el-form-item>
 							</el-col>
@@ -205,6 +216,171 @@
 									</el-row>
 								</template>
 							</el-col> -->
+							<el-col>
+								<el-tabs v-model="activeName" class="demo-tabs">
+									<el-tab-pane label="页面左边树" name="1">
+										<el-row :gutter="10">
+											<el-col :xs="24" :sm="12" :md="12" :lg="12" :xl="12" class="mb20">
+												<el-form-item label="树库定位器" prop="configId2">
+													<el-select v-model="state.ruleForm.configId2" placeholder="库名"
+														filterable @change="dbChanged2()" class="w100">
+														<el-option v-for="item in state.dbData" :key="item.configId"
+															:label="item.configId" :value="item.configId" />
+													</el-select>
+												</el-form-item>
+											</el-col>
+											<el-col :xs="24" :sm="12" :md="12" :lg="12" :xl="12" class="mb20">
+												<el-form-item label="左边树表" prop="leftTab">
+													<template v-slot:label>
+														<div>
+															左边树表
+															<el-tooltip raw-content
+																content="若找不到在前端生成的实体/表，同上，如表有下划线_则因实体去掉划线取不到字段。"
+																placement="top">
+																<el-icon size="16"
+																	style="margin-right: 3px; display: inline; vertical-align: middle"><ele-QuestionFilled /></el-icon>
+															</el-tooltip>
+														</div>
+													</template>
+													<el-select v-model="state.ruleForm.leftTab"
+														@change="leftTableChanged" value-key="value" filterable
+														clearable class="w100">
+														<el-option v-for="item in state.tableData2"
+															:key="item.entityName"
+															:label="item.entityName + ' ( ' + item.tableName + ' ) [' + item.tableComment + ']'"
+															:value="item" />
+													</el-select>
+												</el-form-item>
+											</el-col>
+
+											<el-col :xs="24" :sm="12" :md="12" :lg="12" :xl="12" class="mb20">
+												<el-form-item label="左边树关联字段" prop="leftKey">
+													<el-select v-model="state.ruleForm.leftKey" @change="leftKeyChanged"
+														value-key="value" filterable clearable class="w100">
+														<el-option v-for="item in state.lcolumnData"
+															:key="item.columnName"
+															:label="item.columnName + ' ( ' + item.columnName + ' ) [' + item.columnComment + ']'"
+															:value="item" />
+													</el-select>
+												</el-form-item>
+											</el-col>
+											<el-col :xs="24" :sm="12" :md="12" :lg="12" :xl="12" class="mb20">
+
+												<el-form-item label="关联主表字段" prop="bottomKey">
+													<template v-slot:label>
+														<div>
+															关联主表字段
+															<el-tooltip raw-content content="先选择主表才可以选择字段。"
+																placement="top">
+																<el-icon size="16"
+																	style="margin-right: 3px; display: inline; vertical-align: middle"><ele-QuestionFilled /></el-icon>
+															</el-tooltip>
+														</div>
+													</template>
+													<el-select v-model="state.ruleForm.leftPrimaryKey"
+														@change="leftPrimaryKeyChanged" value-key="value" filterable
+														clearable class="w100">
+														<el-option v-for="item in state.columnData"
+															:key="item.columnName"
+															:label="item.columnName + ' ( ' + item.columnName + ' ) [' + item.columnComment + ']'"
+															:value="item" />
+													</el-select>
+												</el-form-item>
+											</el-col>
+
+											<el-col :xs="24" :sm="12" :md="12" :lg="12" :xl="12" class="mb20">
+												<el-form-item label="左边树Name字段" prop="leftName">
+													<el-select v-model="state.ruleForm.leftName"
+														@change="leftNameChanged" value-key="value" filterable clearable
+														class="w100">
+														<el-option v-for="item in state.lcolumnData"
+															:key="item.columnName"
+															:label="item.columnName + ' ( ' + item.columnName + ' ) [' + item.columnComment + ']'"
+															:value="item" />
+													</el-select>
+												</el-form-item>
+											</el-col>
+
+											<el-col :xs="24" :sm="12" :md="12" :lg="12" :xl="12" class="mb20">
+												<el-form-item label="模板" prop="template">
+													<el-input v-model="state.ruleForm.template" clearable
+														placeholder="请输入" />
+												</el-form-item>
+											</el-col>
+										</el-row>
+									</el-tab-pane>
+									<el-tab-pane label="右区域下框" name="2">
+										<el-row :gutter="10">
+											<el-col :xs="24" :sm="12" :md="12" :lg="12" :xl="12" class="mb20">
+												<el-form-item label="右区域下框库定位器" prop="configId3">
+													<el-select v-model="state.ruleForm.configId3" placeholder="库名"
+														filterable @change="dbChanged3()" class="w100">
+														<el-option v-for="item in state.dbData" :key="item.configId"
+															:label="item.configId" :value="item.configId" />
+													</el-select>
+												</el-form-item>
+											</el-col>
+											<el-col :xs="24" :sm="12" :md="12" :lg="12" :xl="12" class="mb20">
+												<el-form-item label="下表名称" prop="bottomTab">
+													<template v-slot:label>
+														<div>
+															下框关联表名称
+															<el-tooltip raw-content
+																content="若找不到在前端生成的实体/表，同上，如表有下划线_则因实体去掉划线取不到字段。"
+																placement="top">
+																<el-icon size="16"
+																	style="margin-right: 3px; display: inline; vertical-align: middle"><ele-QuestionFilled /></el-icon>
+															</el-tooltip>
+														</div>
+													</template>
+													<el-select v-model="state.ruleForm.bottomTab"
+														@change="bottomTableChanged" value-key="value" filterable
+														clearable class="w100">
+														<el-option v-for="item in state.tableData3"
+															:key="item.entityName"
+															:label="item.entityName + ' ( ' + item.tableName + ' ) [' + item.tableComment + ']'"
+															:value="item" />
+													</el-select>
+												</el-form-item>
+											</el-col>
+											<el-col :xs="24" :sm="12" :md="12" :lg="12" :xl="12" class="mb20">
+												<el-form-item label="下框表关联字段" prop="bottomKey">
+													<el-select v-model="state.ruleForm.bottomKey"
+														@change="bottomKeyChanged" value-key="value" filterable
+														clearable class="w100">
+														<el-option v-for="item in state.bcolumnData"
+															:key="item.columnName"
+															:label="item.columnName + ' ( ' + item.columnName + ' ) [' + item.columnComment + ']'"
+															:value="item" />
+													</el-select>
+												</el-form-item>
+											</el-col>
+											<el-col :xs="24" :sm="12" :md="12" :lg="12" :xl="12" class="mb20">
+												<el-form-item label="关联主表字段" prop="bottomPrimaryKey">
+													<template v-slot:label>
+														<div>
+															关联主表字段
+															<el-tooltip raw-content content="先选择主表才可以选择字段。"
+																placement="top">
+																<el-icon size="16"
+																	style="margin-right: 3px; display: inline; vertical-align: middle"><ele-QuestionFilled /></el-icon>
+															</el-tooltip>
+														</div>
+													</template>
+													<el-select v-model="state.ruleForm.bottomPrimaryKey"
+														@change="bottomPrimaryKeyChanged" value-key="value" filterable
+														clearable class="w100">
+														<el-option v-for="item in state.columnData"
+															:key="item.columnName"
+															:label="item.columnName + ' ( ' + item.columnName + ' ) [' + item.columnComment + ']'"
+															:value="item" />
+													</el-select>
+												</el-form-item>
+											</el-col>
+										</el-row>
+									</el-tab-pane>
+								</el-tabs>
+							</el-col>
 						</el-row>
 					</el-form>
 				</el-tab-pane>
@@ -248,12 +424,16 @@ const state = reactive({
 	isShowDialog: false,
 	ruleForm: {} as UpdateCodeGenInput | any,
 	tableData: [] as any,
+	tableData2: [] as any,
+	tableData3: [] as any,
 	dbData: [] as any,
 	columnData: [] as any,
+	lcolumnData: [] as any,
+	bcolumnData: [] as any,
 	menuData: [] as Array<SysMenu>,
 	printList: [] as Array<SysPrint>,
 });
-
+const activeName = ref('1');
 const activeTab = ref('codeGen');
 const templateTableRef = ref();
 const multipleSelection = ref([] as any);
@@ -321,15 +501,70 @@ const dbChanged = async () => {
 	state.ruleForm.connectionString = db[0].connectionString;
 	state.ruleForm.dbType = db[0].dbType.toString();
 };
-
+const dbChanged2 = async () => {
+	if (state.ruleForm.configId === '' || state.ruleForm.configId == null) return;
+	state.tableData2 = await getAPI(SysCodeGenApi)
+		.apiSysCodeGenTableListConfigIdGet(state.ruleForm.configId2 as string)
+		.then((res) => res.data.result ?? []);
+};
+const dbChanged3 = async () => {
+	if (state.ruleForm.configId === '' || state.ruleForm.configId == null) return;
+	state.tableData3 = await getAPI(SysCodeGenApi)
+		.apiSysCodeGenTableListConfigIdGet(state.ruleForm.configId3 as string)
+		.then((res) => res.data.result ?? []);
+};
 // table改变
 const tableChanged = (item: any) => {
 	state.ruleForm.tableName = item.entityName;
 	state.ruleForm.busName = item.tableComment;
 	state.ruleForm.tableUniqueList = [];
-	getColumnInfoList();
+	getColumnInfoList(item);
+};
+const treeNameChanged = (item: any) => {
+	state.ruleForm.treeName = item.columnName;
 };
 
+const leftTableChanged = (item: any) => {
+	state.ruleForm.leftTab = item.entityName;
+	console.log('leftTableChanged--', JSON.stringify(item));
+	getLColumnInfoList(item);
+};
+const leftKeyChanged = (item: any) => {
+	console.log('leftKeyChanged--', JSON.stringify(item));
+	state.ruleForm.leftKey = item.columnName;
+};
+const leftPrimaryKeyChanged = (item: any) => {
+	console.log('leftPrimaryKeyChanged--', JSON.stringify(item));
+	state.ruleForm.leftPrimaryKey = item.columnName;
+};
+const leftNameChanged = (item: any) => {
+	state.ruleForm.leftName = item.columnName;
+};
+const getLColumnInfoList = async (item: any) => {
+	if (state.ruleForm.configId2 == '' || state.ruleForm.configId2 == null || state.ruleForm.leftTab == '' || state.ruleForm.leftTab == null) return;
+	state.lcolumnData =
+		(await getAPI(SysCodeGenApi)
+			.apiSysCodeGenColumnListByTableNameTableNameConfigIdGet(item.tableName, state.ruleForm.configId2)
+			.then((res) => res.data.result)) ?? [];
+};
+const bottomTableChanged = (item: any) => {
+	state.ruleForm.bottomTab = item.entityName;
+	getLBColumnInfoList(item);
+};
+const bottomKeyChanged = (item: any) => {
+	state.ruleForm.bottomKey = item.columnName;
+};
+const bottomPrimaryKeyChanged = (item: any) => {
+	console.log('bottomPrimaryKeyChanged--', JSON.stringify(item));
+	state.ruleForm.bottomPrimaryKey = item.columnName;
+};
+const getLBColumnInfoList = async (item: any) => {
+	if (state.ruleForm.configId3 == '' || state.ruleForm.configId3 == null || state.ruleForm.bottomTab == '' || state.ruleForm.bottomTab == null) return;
+	state.bcolumnData =
+		(await getAPI(SysCodeGenApi)
+			.apiSysCodeGenColumnListByTableNameTableNameConfigIdGet(item.tableName, state.ruleForm.configId3)
+			.then((res) => res.data.result)) ?? [];
+};
 // 表唯一约束配置项字段改变事件
 const changeTableUniqueColumn = (value: any, index: number) => {
 	if (value?.length === 1 && !state.ruleForm.tableUniqueList[index].message) {
@@ -337,11 +572,11 @@ const changeTableUniqueColumn = (value: any, index: number) => {
 	}
 };
 
-const getColumnInfoList = async () => {
+const getColumnInfoList = async (item: any) => {
 	if (state.ruleForm.configId == '' || state.ruleForm.configId == null || state.ruleForm.tableName == '' || state.ruleForm.tableName == null) return;
 	state.columnData =
 		(await getAPI(SysCodeGenApi)
-			.apiSysCodeGenColumnListByTableNameTableNameConfigIdGet(state.ruleForm.tableName, state.ruleForm.configId)
+			.apiSysCodeGenColumnListByTableNameTableNameConfigIdGet(item.tableName, state.ruleForm.configId)
 			.then((res) => res.data.result)) ?? [];
 };
 
@@ -364,7 +599,7 @@ const getGlobalComponentSize = computed(() => {
 // 打开弹窗
 const openDialog = (row: any) => {
 	state.ruleForm = JSON.parse(JSON.stringify(row));
-	dbChanged().then(() => getColumnInfoList());
+	dbChanged().then(() => getColumnInfoList(row));
 	state.isShowDialog = true;
 	ruleFormRef.value?.resetFields();
 	getSysCodeGenTemplateList();

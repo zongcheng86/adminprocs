@@ -464,6 +464,22 @@ public class SysCodeGenService : IDynamicApiController, ITransient
             PrintName = input.PrintName!, // 打印模板名称
             IsApiService = input.IsApiService,
             RemoteVerify = tableFieldList.Any(t => t.RemoteVerify == true), // 远程验证
+            TreeName = input.TreeName,
+            LowerTreeName = string.IsNullOrEmpty(input.TreeName) ? "" : input.TreeName[..1].ToLower() + input.TreeName[1..], // 首字母小写
+            LeftTab = input.LeftTab,
+            LeftKey = input.LeftKey!,
+            LeftPrimaryKey = input.LeftPrimaryKey,
+            LeftName = input.LeftName,
+            LowerLeftTab = string.IsNullOrEmpty(input.LeftTab) ? "" : input.LeftTab[..1].ToLower() + input.LeftTab[1..], // 首字母小写
+            LowerLeftKey = string.IsNullOrEmpty(input.LeftKey) ? "" : input.LeftKey[..1].ToLower() + input.LeftKey[1..], // 首字母小写
+            LowerLeftPrimaryKey = string.IsNullOrEmpty(input.LeftPrimaryKey) ? "" : input.LeftPrimaryKey[..1].ToLower() + input.LeftPrimaryKey[1..], // 首字母小写
+            //LowerLeftPrimaryKey = CodeGenUtil.CamelColumnName(input.LeftPrimaryKey, entityBasePropertyNames),
+            BottomTab = input.BottomTab,
+            BottomKey = input.BottomKey!,
+            BottomPrimaryKey = input.BottomPrimaryKey,
+            LowerBottomTab = string.IsNullOrEmpty(input.BottomTab) ? "" : input.BottomTab[..1].ToLower() + input.BottomTab[1..], // 首字母小写
+            LowerBottomKey = string.IsNullOrEmpty(input.BottomKey) ? "" : input.BottomKey[..1].ToLower() + input.BottomKey[1..], // 首字母小写
+            LowerBottomPrimaryKey = string.IsNullOrEmpty(input.BottomPrimaryKey) ? "" : input.BottomPrimaryKey[..1].ToLower() + input.BottomPrimaryKey[1..], // 首字母小写
         };
 
         // 获得菜单
@@ -480,7 +496,14 @@ public class SysCodeGenService : IDynamicApiController, ITransient
         {
             string tResult = string.Empty; // 模板生成结果
 
-            var templateFilePath = Path.Combine(templatePath, templateList[i].Name);
+            var filename = templateList[i].Name;
+            //更改默认首页模板
+            if (filename == "web_views_index.vue.vm")
+            {
+                filename = string.IsNullOrEmpty(input.LeftTab) ? filename : "web_views_LeftTree.vue.vm";//左树右列表
+                filename = string.IsNullOrEmpty(input.BottomTab) ? filename : "web_views_BottomIndx.vue.vm";//左数右上列表下列表属性
+            }
+            var templateFilePath = Path.Combine(templatePath, filename);
             if (!File.Exists(templateFilePath)) continue;
             var tContent = File.ReadAllText(templateFilePath);
 
@@ -608,6 +631,22 @@ public class SysCodeGenService : IDynamicApiController, ITransient
             PrintName = input.PrintName!, // 打印模板名称
             IsApiService = input.IsApiService,
             RemoteVerify = tableFieldList.Any(t => t.RemoteVerify == true) // 远程验证
+            TreeName = input.TreeName,
+            LowerTreeName = string.IsNullOrEmpty(input.TreeName) ? "" : input.TreeName[..1].ToLower() + input.TreeName[1..], // 首字母小写
+            LeftTab = input.LeftTab,
+            LeftKey = input.LeftKey!,
+            LeftPrimaryKey = input.LeftPrimaryKey,
+            LeftName = input.LeftName,
+            LowerLeftTab = string.IsNullOrEmpty(input.LeftTab) ? "" : input.LeftTab[..1].ToLower() + input.LeftTab[1..], // 首字母小写
+            LowerLeftKey = string.IsNullOrEmpty(input.LeftKey) ? "" : input.LeftKey[..1].ToLower() + input.LeftKey[1..], // 首字母小写
+            LowerLeftPrimaryKey = string.IsNullOrEmpty(input.LeftPrimaryKey) ? "" : input.LeftPrimaryKey[..1].ToLower() + input.LeftPrimaryKey[1..], // 首字母小写
+            //LowerLeftPrimaryKey = CodeGenUtil.CamelColumnName(input.LeftPrimaryKey, entityBasePropertyNames),
+            BottomTab = input.BottomTab,
+            BottomKey = input.BottomKey!,
+            BottomPrimaryKey = input.BottomPrimaryKey,
+            LowerBottomTab = string.IsNullOrEmpty(input.BottomTab) ? "" : input.BottomTab[..1].ToLower() + input.BottomTab[1..], // 首字母小写
+            LowerBottomKey = string.IsNullOrEmpty(input.BottomKey) ? "" : input.BottomKey[..1].ToLower() + input.BottomKey[1..], // 首字母小写
+            LowerBottomPrimaryKey = string.IsNullOrEmpty(input.BottomPrimaryKey) ? "" : input.BottomPrimaryKey[..1].ToLower() + input.BottomPrimaryKey[1..], // 首字母小写
         };
 
         // 获取模板文件并替换
@@ -619,7 +658,14 @@ public class SysCodeGenService : IDynamicApiController, ITransient
         {
             string tResult = string.Empty; // 模板生成结果
 
-            var templateFilePath = Path.Combine(templatePath, templateList[i].Name);
+            var filename = templateList[i].Name;
+            //更改默认首页模板
+            if (filename == "web_views_index.vue.vm")
+            {
+                filename = string.IsNullOrEmpty(input.LeftTab) ? filename : "web_views_LeftTree.vue.vm";//左树右列表
+                filename = string.IsNullOrEmpty(input.BottomTab) ? filename : "web_views_BottomIndx.vue.vm";//左数右上列表下列表属性
+            }
+            var templateFilePath = Path.Combine(templatePath, filename);
             if (!File.Exists(templateFilePath)) continue;
             var tContent = File.ReadAllText(templateFilePath);
 

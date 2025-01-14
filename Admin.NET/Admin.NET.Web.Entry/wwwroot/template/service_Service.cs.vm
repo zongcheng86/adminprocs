@@ -6,6 +6,7 @@
 
 using Admin.NET.Core.Service;
 using Microsoft.AspNetCore.Http;
+using System.Linq.Expressions;
 using OfficeOpenXml.FormulaParsing.Excel.Functions.Text;
 @{
     string joinTableName = "u";
@@ -33,14 +34,31 @@ namespace @Model.NameSpace;
 /// @(@Model.BusName)服务
 /// </summary>
 [ApiDescriptionSettings(@(@Model.ProjectLastName)Const.GroupName, Name = "@(@Model.LowerClassName)", Order = 100)]
-public class @(@Model.ClassName)Service : IDynamicApiController, ITransient
+public partial class @(@Model.ClassName)Service : IDynamicApiController, ITransient
 {
     private readonly SqlSugarRepository<@(@Model.ClassName)> _@(@Model.LowerClassName)Rep;
+    @foreach (var column in Model.TableField){
+                if(@column.EffectType == "ForeignKey"||@column.EffectType == "ApiTreeSelector"){
+    @:private readonly SqlSugarRepository<@(@column.FkEntityName)> _@(@column.LowerFkEntityName)Rep;
+                }
+    }
     private TypeAdapterConfig _typeAdapterConfig = TypeAdapterConfig.GlobalSettings;
 
-    public @(@Model.ClassName)Service(SqlSugarRepository<@(@Model.ClassName)> @(@Model.LowerClassName)Rep)
+    public @(@Model.ClassName)Service(SqlSugarRepository<@(@Model.ClassName)> @(@Model.LowerClassName)Rep
+    @foreach (var column in Model.TableField){
+                if(@column.EffectType == "ForeignKey"||@column.EffectType == "ApiTreeSelector"){
+      @:,SqlSugarRepository<@(@column.FkEntityName)> @(@column.LowerFkEntityName)Rep
+                }
+    } 
+    
+    )
     {
         _@(@Model.LowerClassName)Rep = @(@Model.LowerClassName)Rep;
+    @foreach (var column in Model.TableField){
+                if(@column.EffectType == "ForeignKey"||@column.EffectType == "ApiTreeSelector"){
+      @:_@(@column.LowerFkEntityName)Rep = @(@column.LowerFkEntityName)Rep;
+                }
+    }
         _typeAdapterConfig.ForType<T, @(@Model.ClassName)>().IgnoreNullValues(true);
     }
 
@@ -85,48 +103,32 @@ if (@column.QueryWhether == "Y"){
     }
 } 
 }
-@if(Model.IsJoinTable){
-            @://处理外键和TreeSelector相关字段的连接
-    @foreach (var column in Model.TableField){
-        if(@column.EffectType == "ForeignKey"){
-            joinTableName += ", " + column.PropertyName.ToLower();
-            @:.LeftJoin<@(@column.FkEntityName)>((@(@joinTableName)) => u.@(@column.PropertyName) == @(@column.PropertyName.ToLower()).@(@column.FkLinkColumnName) )
-        } else if(@column.EffectType == "ApiTreeSelector"){
-            joinTableName += ", " + column.PropertyName.ToLower();
-            @:.LeftJoin<@(@column.FkEntityName)>((@(@joinTableName)) => u.@(@column.PropertyName) == @(@column.PropertyName.ToLower()).@(@column.ValueColumn) )
-        }
-    }
-            @:.Select((@(@joinTableName)) => new @(@Model.ClassName)Output
-            @:{
 @foreach (var column in Model.TableField){
-                if(@column.EffectType == "ForeignKey"){   
-                @:@(@column.PropertyName) = u.@(@column.PropertyName), 
-                @:@(@column.PropertyName)@(@column.FkColumnName) = @(@column.PropertyName.ToLower()).@(@column.FkColumnName),
-                } else if(@column.EffectType == "ApiTreeSelector"){  
-                @:@(@column.PropertyName) = u.@(@column.PropertyName),  
-                @:@(@column.PropertyName)@(@column.DisplayColumn) = @(@column.PropertyName.ToLower()).@(@column.DisplayColumn),
-                } else if(@column.NetType?.TrimEnd('?').EndsWith("Enum") == true){
-                @:@(@column.PropertyName) = (@(@column.NetType))u.@(@column.PropertyName),
-                } else {
-                @:@(@column.PropertyName) = u.@(@column.PropertyName),
-                }
-}
-            @:});
-@foreach (var column in Model.TableField){
-    if(@column.EffectType == "ForeignKey"){   
- 
-    }else if(@column.EffectType == "Upload"){
+    if(@column.EffectType == "Upload"){
             @://.Mapper(c => c.@(@column.PropertyName)Attachment, c => c.@(@column.PropertyName))
     }
 }
-} else {
-            @:.Select<@(@Model.ClassName)Output>();
-}
-		@if(@Model.TableField.Any(x=>x.EffectType == "ForeignKey"||x.EffectType == "ApiTreeSelector")){
-        @:return await query.MergeTable().OrderBuilder(input).ToPagedListAsync(input.Page, input.PageSize);
+            .Select<@(@Model.ClassName)Output>();
+		
+        
+        
+        @if(@Model.TableField.Any(x=>x.EffectType == "ForeignKey"||x.EffectType == "ApiTreeSelector")){
+        @:var list = await query.MergeTable().OrderBuilder(input).ToPagedListAsync(input.Page, input.PageSize);
         } else {
-		@:return await query.OrderBuilder(input).ToPagedListAsync(input.Page, input.PageSize);
+		@:var list = await query.OrderBuilder(input).ToPagedListAsync(input.Page, input.PageSize);
         }
+        @if(@Model.TableField.Any(x=>x.EffectType == "ForeignKey"||x.EffectType == "ApiTreeSelector")){
+        @:list.Items.ForEach(t =>{
+
+        @foreach (var column in Model.TableField){
+             if(@column.EffectType == "ForeignKey"||@column.EffectType == "ApiTreeSelector"){ 
+             @:t.@(@column.PropertyName)@(@column.FkColumnName) =_@(@column.LowerFkEntityName)Rep.GetFirst(f => f.@(@column.FkLinkColumnName) == t.@(@column.PropertyName)).@(@column.FkColumnName);
+             }
+        }
+        @:});
+        }
+        return list;
+        
     }
 
     /// <summary>
@@ -165,8 +167,8 @@ if (@column.ColumnKey == "True"){
         @:var entity = await _@(@Model.LowerClassName)Rep.GetFirstAsync(u => u.@(@column.PropertyName) == input.@(@column.PropertyName)) ?? throw Oops.Oh(ErrorCodeEnum.D1002);
 }
 }
-        await _@(@Model.LowerClassName)Rep.FakeDeleteAsync(entity); // 假删除
-        //await _@(@Model.LowerClassName)Rep.DeleteAsync(entity); // 真删除
+        //await _@(@Model.LowerClassName)Rep.FakeDeleteAsync(entity); // 假删除
+        await _@(@Model.LowerClassName)Rep.DeleteAsync(entity); // 真删除
     }
 
     /// <summary>
@@ -219,6 +221,7 @@ if (@column.ColumnKey == "True"){
         return await _@(@Model.LowerClassName)Rep.AsQueryable().Select<@(@Model.ClassName)Output>().ToListAsync();
     }
 
+
 @foreach (var column in Model.TableField){
 if(@column.EffectType == "ForeignKey" && (@column.WhetherAddUpdate == "Y" || column.QueryWhether == "Y")){  
     @:/// <summary>
@@ -229,13 +232,13 @@ if(@column.EffectType == "ForeignKey" && (@column.WhetherAddUpdate == "Y" || col
     @:[DisplayName("获取@(@column.ColumnComment)列表")]
     @:public async Task<List<LabelValueOutput>> @(@column.FkEntityName)@(@column.PropertyName)Dropdown()
     @:{
-        @:return await _@(@Model.LowerClassName)Rep.Context.Queryable<@(@column.FkEntityName)>()
+        @:return (await _@(@column.LowerFkEntityName)Rep.GetListAsync(t => t.Id > 0))
                 @:.Select(u => new LabelValueOutput
                 @:{
                     @:Label = u.@(@column.FkColumnName),
                     @:Value = u.@(@column.FkLinkColumnName).ToString()
                 @:}
-                @:).ToListAsync();
+                @:).ToList();
     @:}
 }
 }

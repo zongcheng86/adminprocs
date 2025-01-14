@@ -176,6 +176,7 @@ const handleAdd = () => {
 	state.title = '增加代码生成';
 	EditCodeGenRef.value?.openDialog({
 		authorName: 'Admin.NET',
+		template: 'template',
 		generateType: '200',
 		printType: 'off',
 		menuIcon: 'ele-Menu',

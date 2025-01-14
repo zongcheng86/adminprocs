@@ -17,6 +17,7 @@ enum Api {
   Delete@(@Model.ClassName) = '/api/@(@Model.LowerClassName)/delete',
   Update@(@Model.ClassName) = '/api/@(@Model.LowerClassName)/update',
   Page@(@Model.ClassName) = '/api/@(@Model.LowerClassName)/page',
+  Tree@(@Model.ClassName) = '/api/@(@Model.LowerClassName)/GetTreeList',
   Detail@(@Model.ClassName) = '/api/@(@Model.LowerClassName)/detail',
   @if(Model.RemoteVerify){
   @:Exists@(RemoteField) = '/api/@(@Model.LowerClassName)/exists@(RemoteField)',
@@ -64,7 +65,13 @@ export const page@(@Model.ClassName) = (params?: any) =>
 		method: 'post',
 		data: params,
 	});
-
+// treelist@(@Model.BusName)
+export const treelist@(@Model.ClassName) = (params?: any) => 
+	request({
+		url: Api.Tree@(@Model.ClassName),
+		method: 'post',
+		data: params,
+	});
 // 详情@(@Model.BusName)
 export const detail@(@Model.ClassName) = (id: any) => 
 	request({
