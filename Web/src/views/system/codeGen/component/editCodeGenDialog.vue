@@ -8,7 +8,7 @@
 				</div>
 			</template>
 			<el-tabs v-model="activeTab" class="demo-tabs">
-				<el-tab-pane label="代码生成" name="codeGen" style="height: 600px">
+				<el-tab-pane label="代码生成" name="codeGen" style="height: 700px">
 					<div style="color: red; padding: 10px 10px; background: #faecd8; margin-bottom: 10px">
 						<el-icon style="transform: translateY(2px)"><ele-Bell /></el-icon>
 						<span> 若找不到在前端生成的实体/表，请检查配置文件中实体所在程序集或重启后台服务。 </span>
@@ -70,13 +70,6 @@
 									</template>
 									<el-select v-model="state.ruleForm.tableName" @change="tableChanged" value-key="value" filterable clearable class="w100">
 										<el-option v-for="item in state.tableData" :key="item.entityName" :label="item.entityName + ' ( ' + item.tableName + ' ) [' + item.tableComment + ']'" :value="item" />
-									</el-select>
-								</el-form-item>
-							</el-col>
-							<el-col :xs="24" :sm="12" :md="12" :lg="12" :xl="12" class="mb20">
-								<el-form-item label="Name字段" prop="treeName" :rules="[{ required: true, message: '请选择树控件Name字段', trigger: 'blur' }]">
-									<el-select v-model="state.ruleForm.treeName" @change="treeNameChanged" value-key="value" filterable clearable class="w100">
-										<el-option v-for="item in state.columnData" :key="item.columnName" :label="item.columnName + ' ( ' + item.columnName + ' ) [' + item.columnComment + ']'" :value="item" />
 									</el-select>
 								</el-form-item>
 							</el-col>
@@ -213,21 +206,31 @@
 								</template>
 							</el-col> -->
 							<el-col>
+								<el-divider content-position="center"> 左边布局显示树形列表；右边布局上下结构显示主子表数据列表 </el-divider>
+
+								<!-- <p><el-tag style="border: 1 solid var(--el-border-color)">以下默认页面左右布局，左边布局显示树形列表，右边布局上下结构显示主子表数据列表</el-tag></p> -->
 								<el-tabs v-model="activeName" class="demo-tabs">
-									<el-tab-pane label="页面左边树" name="1">
+									<el-tab-pane label="页面左（树列表）" name="1">
 										<el-row :gutter="10">
 											<el-col :xs="24" :sm="12" :md="12" :lg="12" :xl="12" class="mb20">
-												<el-form-item label="树库定位器" prop="configId2">
+												<el-form-item label="树 - 库定位器" prop="configId2">
 													<el-select v-model="state.ruleForm.configId2" placeholder="库名" filterable @change="dbChanged2()" class="w100">
 														<el-option v-for="item in state.dbData" :key="item.configId" :label="item.configId" :value="item.configId" />
 													</el-select>
 												</el-form-item>
 											</el-col>
+											<!-- <el-col :xs="24" :sm="12" :md="12" :lg="12" :xl="12" class="mb20">
+												<el-form-item label="Name字段" prop="treeName" :rules="[{ required: true, message: '请选择树控件Name字段', trigger: 'blur' }]">
+													<el-select v-model="state.ruleForm.treeName" @change="treeNameChanged" value-key="value" filterable clearable class="w100">
+														<el-option v-for="item in state.columnData" :key="item.columnName" :label="item.columnName + ' ( ' + item.columnName + ' ) [' + item.columnComment + ']'" :value="item" />
+													</el-select>
+												</el-form-item>
+											</el-col> -->
 											<el-col :xs="24" :sm="12" :md="12" :lg="12" :xl="12" class="mb20">
-												<el-form-item label="左边树表" prop="leftTab">
+												<el-form-item label="树表名称">
 													<template v-slot:label>
 														<div>
-															左边树表
+															树表名称
 															<el-tooltip raw-content content="若找不到在前端生成的实体/表，同上，如表有下划线_则因实体去掉划线取不到字段。" placement="top">
 																<el-icon size="16" style="margin-right: 3px; display: inline; vertical-align: middle"><ele-QuestionFilled /></el-icon>
 															</el-tooltip>
@@ -240,14 +243,14 @@
 											</el-col>
 
 											<el-col :xs="24" :sm="12" :md="12" :lg="12" :xl="12" class="mb20">
-												<el-form-item label="左边树关联字段" prop="leftKey">
+												<el-form-item label="树关联字段">
 													<el-select v-model="state.ruleForm.leftKey" @change="leftKeyChanged" value-key="value" filterable clearable class="w100">
 														<el-option v-for="item in state.lcolumnData" :key="item.columnName" :label="item.columnName + ' ( ' + item.columnName + ' ) [' + item.columnComment + ']'" :value="item" />
 													</el-select>
 												</el-form-item>
 											</el-col>
 											<el-col :xs="24" :sm="12" :md="12" :lg="12" :xl="12" class="mb20">
-												<el-form-item label="关联主表字段" prop="bottomKey">
+												<el-form-item label="关联主表字段">
 													<template v-slot:label>
 														<div>
 															关联主表字段
@@ -263,7 +266,7 @@
 											</el-col>
 
 											<el-col :xs="24" :sm="12" :md="12" :lg="12" :xl="12" class="mb20">
-												<el-form-item label="左边树Name字段" prop="leftName">
+												<el-form-item label="树显示名称">
 													<el-select v-model="state.ruleForm.leftName" @change="leftNameChanged" value-key="value" filterable clearable class="w100">
 														<el-option v-for="item in state.lcolumnData" :key="item.columnName" :label="item.columnName + ' ( ' + item.columnName + ' ) [' + item.columnComment + ']'" :value="item" />
 													</el-select>
@@ -271,26 +274,26 @@
 											</el-col>
 
 											<el-col :xs="24" :sm="12" :md="12" :lg="12" :xl="12" class="mb20">
-												<el-form-item label="模板" prop="template">
+												<el-form-item label="模板">
 													<el-input v-model="state.ruleForm.template" clearable placeholder="请输入" />
 												</el-form-item>
 											</el-col>
 										</el-row>
 									</el-tab-pane>
-									<el-tab-pane label="右区域下框" name="2">
+									<el-tab-pane label="页面右（主子表）" name="2">
 										<el-row :gutter="10">
 											<el-col :xs="24" :sm="12" :md="12" :lg="12" :xl="12" class="mb20">
-												<el-form-item label="右区域下框库定位器" prop="configId3">
+												<el-form-item label="子表 - 库定位器" prop="configId3">
 													<el-select v-model="state.ruleForm.configId3" placeholder="库名" filterable @change="dbChanged3()" class="w100">
 														<el-option v-for="item in state.dbData" :key="item.configId" :label="item.configId" :value="item.configId" />
 													</el-select>
 												</el-form-item>
 											</el-col>
 											<el-col :xs="24" :sm="12" :md="12" :lg="12" :xl="12" class="mb20">
-												<el-form-item label="下表名称" prop="bottomTab">
+												<el-form-item label="子表名称" prop="bottomTab">
 													<template v-slot:label>
 														<div>
-															下框关联表名称
+															子表名称
 															<el-tooltip raw-content content="若找不到在前端生成的实体/表，同上，如表有下划线_则因实体去掉划线取不到字段。" placement="top">
 																<el-icon size="16" style="margin-right: 3px; display: inline; vertical-align: middle"><ele-QuestionFilled /></el-icon>
 															</el-tooltip>
@@ -302,7 +305,7 @@
 												</el-form-item>
 											</el-col>
 											<el-col :xs="24" :sm="12" :md="12" :lg="12" :xl="12" class="mb20">
-												<el-form-item label="下框表关联字段" prop="bottomKey">
+												<el-form-item label="子表关联字段" prop="bottomKey">
 													<el-select v-model="state.ruleForm.bottomKey" @change="bottomKeyChanged" value-key="value" filterable clearable class="w100">
 														<el-option v-for="item in state.bcolumnData" :key="item.columnName" :label="item.columnName + ' ( ' + item.columnName + ' ) [' + item.columnComment + ']'" :value="item" />
 													</el-select>
@@ -330,7 +333,7 @@
 						</el-row>
 					</el-form>
 				</el-tab-pane>
-				<el-tab-pane label="选择模板" name="template" style="height: 600px">
+				<el-tab-pane label="选择模板" name="template" style="height: 700px">
 					<el-table ref="templateTableRef" :data="templateTableData" @selection-change="handleSelectionChange" style="width: 100%">
 						<el-table-column type="selection" width="55" />
 						<el-table-column property="name" label="模板文件名" width="280" />

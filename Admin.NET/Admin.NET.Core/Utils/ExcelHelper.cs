@@ -45,8 +45,8 @@ public class ExcelHelper
             Task.WhenAll(tasks).GetAwaiter().GetResult();
 
             // 仅导出错误记录
-            var errorList = result.Where(u => !string.IsNullOrWhiteSpace(u.Error));
-            return ExportData(errorList.Any() ? errorList : []);
+            var errorList = result.Where(u => !string.IsNullOrWhiteSpace(u.Error)).ToList();
+            return ExportData(errorList.Count != 0 ? errorList : []);
         }
         catch (Exception ex)
         {

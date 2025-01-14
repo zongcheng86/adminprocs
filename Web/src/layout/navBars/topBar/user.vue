@@ -182,7 +182,7 @@ const onHandleCommandClick = (path: string) => {
 			showCancelButton: true,
 			confirmButtonText: t('message.user.logOutConfirm'),
 			cancelButtonText: t('message.user.logOutCancel'),
-			buttonSize: 'default',
+			// buttonSize: 'default',
 			beforeClose: async (action, instance, done) => {
 				if (action === 'confirm') {
 					instance.confirmButtonLoading = true;

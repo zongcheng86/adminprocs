@@ -21,13 +21,15 @@ public class SysAuthService : IDynamicApiController, ITransient
     private readonly SysCacheService _sysCacheService;
     private readonly IHttpContextAccessor _httpContextAccessor;
     private readonly ICaptcha _captcha;
+    private readonly IEventPublisher _eventPublisher;
 
     public SysAuthService(UserManager userManager,
         SqlSugarRepository<SysUser> sysUserRep,
         SysConfigService sysConfigService,
         SysCacheService sysCacheService,
         IHttpContextAccessor httpContextAccessor,
-        ICaptcha captcha)
+        ICaptcha captcha,
+        IEventPublisher eventPublisher)
     {
         _userManager = userManager;
         _sysUserRep = sysUserRep;
@@ -35,6 +37,7 @@ public class SysAuthService : IDynamicApiController, ITransient
         _sysCacheService = sysCacheService;
         _httpContextAccessor = httpContextAccessor;
         _captcha = captcha;
+        _eventPublisher = eventPublisher;
     }
 
     /// <summary>
@@ -57,21 +60,18 @@ public class SysAuthService : IDynamicApiController, ITransient
         // 判断是否开启验证码并校验
         if (await _sysConfigService.GetConfigValueByCode<bool>(ConfigConst.SysCaptcha) && !_captcha.Validate(input.CodeId.ToString(), input.Code)) throw Oops.Oh(ErrorCodeEnum.D0008);
 
-        // 获取登录租户和用户
-        var (tenant, user) = await GetLoginUserAndTenant(input.TenantId, account: input.Account);
-
-        // 账号是否被冻结
-        if (user.Status == StatusEnum.Disable) throw Oops.Oh(ErrorCodeEnum.D1017);
+        // 获取并验证账号
+        var user = await GetLoginUser(input.TenantId, account: input.Account);
 
         // 是否开启域登录验证
         if (await _sysConfigService.GetConfigValueByCode<bool>(ConfigConst.SysDomainLogin))
         {
-            var userLdap = await _sysUserRep.ChangeRepository<SqlSugarRepository<SysUserLdap>>().GetFirstAsync(u => u.UserId == user.Id && u.TenantId == tenant.Id);
+            var userLdap = await _sysUserRep.ChangeRepository<SqlSugarRepository<SysUserLdap>>().GetFirstAsync(u => u.UserId == user.Id && u.TenantId == user.TenantId);
             if (userLdap == null)
             {
                 VerifyPassword(input.Password, keyPasswordErrorTimes, passwordErrorTimes, user);
             }
-            else if (!await App.GetRequiredService<SysLdapService>().AuthAccount(tenant.Id, userLdap.Account, CryptogramUtil.Decrypt(input.Password)))
+            else if (!await App.GetRequiredService<SysLdapService>().AuthAccount(user.TenantId, userLdap.Account, CryptogramUtil.Decrypt(input.Password)))
             {
                 _sysCacheService.Set(keyPasswordErrorTimes, ++passwordErrorTimes, TimeSpan.FromMinutes(30));
                 throw Oops.Oh(ErrorCodeEnum.D1000);
@@ -83,42 +83,42 @@ public class SysAuthService : IDynamicApiController, ITransient
         // 登录成功则清空密码错误次数
         _sysCacheService.Remove(keyPasswordErrorTimes);
 
-        return await CreateToken(user, tenant.AppId, input.LoginMode);
+        return await CreateToken(user);
     }
 
     /// <summary>
-    /// 获取登录租户和用户
+    /// 获取登录用户
     /// </summary>
     /// <param name="tenantId"></param>
     /// <param name="account"></param>
     /// <param name="phone"></param>
     /// <returns></returns>
     [NonAction]
-    public async Task<(SysTenant tenant, SysUser user)> GetLoginUserAndTenant(long tenantId, string account = null, string phone = null)
+    public async Task<SysUser> GetLoginUser(long tenantId, string account = null, string phone = null)
     {
-        // 若没有传值租户Id，则从请求页URL参数中获取租户Id（空则默认租户）
-        if (tenantId < 1)
-        {
-            var tenantidStr = _httpContextAccessor.HttpContext.Request.Query["tenantid"].ToString();
-            tenantId = string.IsNullOrWhiteSpace(tenantidStr) ? SqlSugarConst.DefaultTenantId : long.Parse(tenantidStr);
-        }
-
-        // 判断租户是否存在及状态
-        var tenant = await _sysUserRep.ChangeRepository<SqlSugarRepository<SysTenant>>().GetFirstAsync(u => u.Id == tenantId);
-        if (tenant?.Status != StatusEnum.Enable) throw Oops.Oh(ErrorCodeEnum.Z1003);
+        //// 若没有传值租户Id，则从请求页URL参数中获取租户Id（空则默认租户）
+        //if (tenantId < 1)
+        //{
+        //    var tenantidStr = _httpContextAccessor.HttpContext.Request.Query["tenantid"].ToString();
+        //    tenantId = string.IsNullOrWhiteSpace(tenantidStr) ? SqlSugarConst.DefaultTenantId : long.Parse(tenantidStr);
+        //}
 
         // 判断账号是否存在
         var user = await _sysUserRep.AsQueryable().Includes(t => t.SysOrg).ClearFilter()
-            .Where(u => u.AccountType == AccountTypeEnum.SuperAdmin || u.TenantId == tenantId)
+            //.WhereIF(tenantId > 0, u => u.TenantId == tenantId)
             .WhereIF(!string.IsNullOrWhiteSpace(account), u => u.Account.Equals(account))
             .WhereIF(!string.IsNullOrWhiteSpace(phone), u => u.Phone.Equals(phone))
             .FirstAsync();
         _ = user ?? throw Oops.Oh(ErrorCodeEnum.D0009);
 
-        // 如果是超级管理员，则引用登录选择的租户进入系统
-        if (user.AccountType == AccountTypeEnum.SuperAdmin) user.TenantId = tenantId;
+        // 判断账号是否被冻结
+        if (user.Status == StatusEnum.Disable) throw Oops.Oh(ErrorCodeEnum.D1017);
 
-        return (tenant, user);
+        // 判断租户是否存在及状态
+        var tenant = await _sysUserRep.ChangeRepository<SqlSugarRepository<SysTenant>>().GetFirstAsync(u => u.Id == user.TenantId);
+        if (tenant?.Status != StatusEnum.Enable) throw Oops.Oh(ErrorCodeEnum.Z1003);
+
+        return user;
     }
 
     /// <summary>
@@ -200,26 +200,21 @@ public class SysAuthService : IDynamicApiController, ITransient
         // 校验短信验证码
         App.GetRequiredService<SysSmsService>().VerifyCode(new SmsVerifyCodeInput { Phone = input.Phone, Code = input.Code });
 
-        // 获取登录租户和用户
-        var (tenant, user) = await GetLoginUserAndTenant(input.TenantId, phone: input.Phone);
+        // 获取并验证账号
+        var user = await GetLoginUser(input.TenantId, phone: input.Phone);
 
-        return await CreateToken(user, tenant.AppId, input.LoginMode);
+        return await CreateToken(user);
     }
 
     /// <summary>
     /// 生成Token令牌 🔖
     /// </summary>
     /// <param name="user"></param>
-    /// <param name="appId"></param>
     /// <param name="loginMode"></param>
     /// <returns></returns>
     [NonAction]
-    internal async Task<LoginOutput> CreateToken(SysUser user, long? appId, LoginModeEnum loginMode)
+    internal async Task<LoginOutput> CreateToken(SysUser user, LoginModeEnum loginMode = LoginModeEnum.PC)
     {
-        // 默认PC端登录模式
-        if (loginMode == 0)
-            loginMode = LoginModeEnum.PC;
-
         // 单用户登录
         await App.GetRequiredService<SysOnlineUserService>().SingleLogin(user.Id, loginMode);
 
@@ -227,7 +222,6 @@ public class SysAuthService : IDynamicApiController, ITransient
         var tokenExpire = await _sysConfigService.GetTokenExpire();
         var accessToken = JWTEncryption.Encrypt(new Dictionary<string, object>
         {
-            { ClaimConst.AppId, appId },
             { ClaimConst.UserId, user.Id },
             { ClaimConst.TenantId, user.TenantId },
             { ClaimConst.Account, user.Account },
@@ -262,6 +256,9 @@ public class SysAuthService : IDynamicApiController, ITransient
             u.LastLoginTime,
             u.LastLoginDevice,
         }).ExecuteCommandAsync();
+
+        // 发布系统登录事件
+        await _eventPublisher.PublishAsync(UserEventTypeEnum.Login, user);
 
         return new LoginOutput
         {
@@ -330,10 +327,13 @@ public class SysAuthService : IDynamicApiController, ITransient
     /// 退出系统 🔖
     /// </summary>
     [DisplayName("退出系统")]
-    public void Logout()
+    public async void Logout()
     {
         if (string.IsNullOrWhiteSpace(_userManager.Account))
             throw Oops.Oh(ErrorCodeEnum.D1011);
+
+        // 发布系统退出事件
+        await _eventPublisher.PublishAsync(UserEventTypeEnum.Logout, _userManager);
 
         _httpContextAccessor.HttpContext.SignoutToSwagger();
     }

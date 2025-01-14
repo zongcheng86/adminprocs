@@ -99,7 +99,7 @@ public class AppAuthService : IDynamicApiController, ITransient
         // 登录成功则清空密码错误次数
         _sysCacheService.Remove(keyPasswordErrorTimes);
 
-        return await CreateToken(user, input.LoginMode);
+        return await CreateToken(user);
     }
 
     /// <summary>
@@ -148,7 +148,7 @@ public class AppAuthService : IDynamicApiController, ITransient
         var user = await _sysUserRep.AsQueryable().Includes(u => u.SysOrg).ClearFilter().FirstAsync(u => u.Phone.Equals(input.Phone));
         _ = user ?? throw Oops.Oh(ErrorCodeEnum.D0009);
 
-        return await CreateToken(user, input.LoginMode);
+        return await CreateToken(user);
     }
 
     /// <summary>
@@ -158,7 +158,7 @@ public class AppAuthService : IDynamicApiController, ITransient
     /// <param name="loginMode"></param>
     /// <returns></returns>
     [NonAction]
-    public virtual async Task<LoginOutput> CreateToken(SysUser user, LoginModeEnum loginMode)
+    public virtual async Task<LoginOutput> CreateToken(SysUser user, LoginModeEnum loginMode = LoginModeEnum.APP)
     {
         // 单用户登录
         await _sysOnlineUserService.SingleLogin(user.Id, loginMode);

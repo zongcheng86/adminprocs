@@ -73,5 +73,5 @@ public class LoginPhoneInput
     /// <summary>
     /// 登录模式
     /// </summary>
-    public LoginModeEnum LoginMode { get; set; }
+    public LoginModeEnum LoginMode { get; set; } = LoginModeEnum.PC;
 }

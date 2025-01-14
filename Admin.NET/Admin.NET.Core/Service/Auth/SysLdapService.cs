@@ -112,7 +112,7 @@ public class SysLdapService : IDynamicApiController, ITransient
     /// <param name="tenantId">租户</param>
     /// <returns></returns>
     [NonAction]
-    public async Task<bool> AuthAccount(long tenantId, string account, string password)
+    public async Task<bool> AuthAccount(long? tenantId, string account, string password)
     {
         var sysLdap = await _sysLdapRep.GetFirstAsync(u => u.TenantId == tenantId) ?? throw Oops.Oh(ErrorCodeEnum.D1002);
         var ldapConn = new LdapConnection();

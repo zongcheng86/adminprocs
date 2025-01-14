@@ -58,5 +58,17 @@ public enum UserEventTypeEnum
     /// 解除登录锁定
     /// </summary>
     [Description("解除登录锁定")]
-    UnlockLogin = 7
+    UnlockLogin = 7,
+
+    /// <summary>
+    /// 系统登录
+    /// </summary>
+    [Description("系统登录")]
+    Login = 8,
+
+    /// <summary>
+    /// 系统退出
+    /// </summary>
+    [Description("系统退出")]
+    Logout = 9,
 }
