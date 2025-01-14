@@ -8,7 +8,7 @@
 				</div>
 			</template>
 			<el-tabs v-model="activeTab" class="demo-tabs">
-				<el-tab-pane label="代码生成" name="codeGen">
+				<el-tab-pane label="代码生成" name="codeGen" style="height: 600px">
 					<div style="color: red; padding: 10px 10px; background: #faecd8; margin-bottom: 10px">
 						<el-icon style="transform: translateY(2px)"><ele-Bell /></el-icon>
 						<span> 若找不到在前端生成的实体/表，请检查配置文件中实体所在程序集或重启后台服务。 </span>
@@ -330,7 +330,7 @@
 						</el-row>
 					</el-form>
 				</el-tab-pane>
-				<el-tab-pane label="选择模板" name="template">
+				<el-tab-pane label="选择模板" name="template" style="height: 600px">
 					<el-table ref="templateTableRef" :data="templateTableData" @selection-change="handleSelectionChange" style="width: 100%">
 						<el-table-column type="selection" width="55" />
 						<el-table-column property="name" label="模板文件名" width="280" />
