@@ -44,7 +44,21 @@ public class CustomViewEngine : ViewEngineModel
             return ClassName[..1].ToLower() + ClassName[1..]; // 首字母小写
         }
     }
-
+    public string? TreeName { get; set; }
+    public string? LowerTreeName { get; set; }
+    public string? LeftTab { get; set; }
+    public string? LowerLeftTab { get; set; }
+    public string? LeftKey { get; set; }
+    public string? LeftPrimaryKey { get; set; }
+    public string? LowerLeftKey { get; set; }
+    public string? LowerLeftPrimaryKey { get; set; }
+    public string? LeftName { get; set; }
+    public string? BottomTab { get; set; }
+    public string? LowerBottomTab { get; set; }
+    public string? BottomKey { get; set; }
+    public string? BottomPrimaryKey { get; set; }
+    public string? LowerBottomKey { get; set; }
+    public string? LowerBottomPrimaryKey { get; set; }
     public string PagePath { get; set; } = "main";
 
     public bool IsJoinTable { get; set; }

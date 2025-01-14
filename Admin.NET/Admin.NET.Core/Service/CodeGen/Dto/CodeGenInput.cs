@@ -55,7 +55,10 @@ public class PageCodeGenInput : BasePageInput
     /// 数据库表名
     /// </summary>
     public virtual string TableName { get; set; }
-
+    /// <summary>
+    /// 自身树控件Name
+    /// </summary>
+    public string? TreeName { get; set; }
     /// <summary>
     /// 命名空间
     /// </summary>
@@ -177,6 +180,44 @@ public class AddCodeGenInput : PageCodeGenInput
     /// 模板Id集合
     /// </summary>
     public List<long> CodeGenTemplateIds { get; set; }
+
+    /// <summary>
+    /// 左边树形结构表
+    /// </summary>
+    public string? LeftTab { get; set; }
+
+    /// <summary>
+    /// 左边关联字段
+    /// </summary>
+    public string? LeftKey { get; set; }
+    /// <summary>
+    /// 左边关联主表字段
+    /// </summary>
+    public string? LeftPrimaryKey { get; set; }
+    /// <summary>
+    /// 左边树Name
+    /// </summary>
+    public string? LeftName { get; set; }
+
+    /// <summary>
+    /// 下表名称
+    /// </summary>
+    public string? BottomTab { get; set; }
+
+    /// <summary>
+    /// 下表关联字段
+    /// </summary>
+    public string? BottomKey { get; set; }
+
+    /// <summary>
+    /// 下表关联主表字段
+    /// </summary>
+    public string? BottomPrimaryKey { get; set; }
+
+    /// <summary>
+    /// 模板
+    /// </summary>
+    public string? Template { get; set; }
 }
 
 public class DeleteCodeGenInput

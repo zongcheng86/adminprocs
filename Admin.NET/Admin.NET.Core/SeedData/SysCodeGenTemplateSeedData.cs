@@ -4,10 +4,12 @@
 //
 // 不得利用本项目从事危害国家安全、扰乱社会秩序、侵犯他人合法权益等法律法规禁止的活动！任何基于本项目二次开发而产生的一切法律纠纷和责任，我们不承担任何责任！
 
-namespace Admin.NET.Core;
+using Admin.NET.Core;
+
+namespace Admin.NET.Core.SeedData;
 
 /// <summary>
-/// 代码生成模板配置表种子数据
+/// 代码生成模板配置表 表种子数据
 /// </summary>
 public class SysCodeGenTemplateSeedData : ISqlSugarEntitySeedData<SysCodeGenTemplate>
 {
@@ -17,18 +19,219 @@ public class SysCodeGenTemplateSeedData : ISqlSugarEntitySeedData<SysCodeGenTemp
     /// <returns></returns>
     public IEnumerable<SysCodeGenTemplate> HasData()
     {
-        return
-        [
-            new SysCodeGenTemplate{ Id=36036980201001, SysFlag=YesNoEnum.Y, Type=CodeGenTypeEnum.Frontend, Name="web_api.ts.vm", OutputFile="api/{PagePath}/{TableNameLower}.ts", Describe ="(WEB)接口",IsDefault=true},
-            new SysCodeGenTemplate{ Id=36036980201002, SysFlag=YesNoEnum.Y, Type=CodeGenTypeEnum.Frontend, Name="web_views_index.vue.vm", OutputFile="views/{PagePath}/{TableNameLower}/index.vue", Describe ="(WEB)列表页面",IsDefault=true},
-            new SysCodeGenTemplate{ Id=36036980201003, SysFlag=YesNoEnum.Y, Type=CodeGenTypeEnum.Frontend, Name="web_views_editDialog.vue.vm", OutputFile="views/{PagePath}/{TableNameLower}/component/editDialog.vue", Describe ="(WEB)编辑对话框",IsDefault=true},
+        string recordList = @"
+            [
+			  {
+			    ""Name"": ""web_api.ts.vm"",
+			    ""Type"": 1,
+			    ""SysFlag"": 1,
+			    ""IsDefault"": true,
+			    ""OutputFile"": ""api/{PagePath}/{TableNameLower}.ts"",
+			    ""Describe"": ""(WEB)接口"",
+			    ""OrderNo"": 100,
+			    ""CreateTime"": ""1900-01-01 00:00:00"",
+			    ""UpdateTime"": ""2025-01-13 23:02:29"",
+			    ""CreateUserId"": null,
+			    ""CreateUserName"": null,
+			    ""UpdateUserId"": null,
+			    ""UpdateUserName"": null,
+			    ""IsDelete"": false,
+			    ""Id"": 36036980201001
+			  },
+			  {
+			    ""Name"": ""web_views_index.vue.vm"",
+			    ""Type"": 1,
+			    ""SysFlag"": 1,
+			    ""IsDefault"": true,
+			    ""OutputFile"": ""views/{PagePath}/{TableNameLower}/index.vue"",
+			    ""Describe"": ""(WEB)列表页面"",
+			    ""OrderNo"": 100,
+			    ""CreateTime"": ""1900-01-01 00:00:00"",
+			    ""UpdateTime"": ""2025-01-13 23:02:29"",
+			    ""CreateUserId"": null,
+			    ""CreateUserName"": null,
+			    ""UpdateUserId"": null,
+			    ""UpdateUserName"": null,
+			    ""IsDelete"": false,
+			    ""Id"": 36036980201002
+			  },
+			  {
+			    ""Name"": ""web_views_editDialog.vue.vm"",
+			    ""Type"": 1,
+			    ""SysFlag"": 1,
+			    ""IsDefault"": true,
+			    ""OutputFile"": ""views/{PagePath}/{TableNameLower}/component/editDialog.vue"",
+			    ""Describe"": ""(WEB)编辑对话框"",
+			    ""OrderNo"": 100,
+			    ""CreateTime"": ""1900-01-01 00:00:00"",
+			    ""UpdateTime"": ""2025-01-13 23:02:29"",
+			    ""CreateUserId"": null,
+			    ""CreateUserName"": null,
+			    ""UpdateUserId"": null,
+			    ""UpdateUserName"": null,
+			    ""IsDelete"": false,
+			    ""Id"": 36036980201003
+			  },
+			  {
+			    ""Name"": ""service_Service.cs.vm"",
+			    ""Type"": 2,
+			    ""SysFlag"": 1,
+			    ""IsDefault"": true,
+			    ""OutputFile"": ""Service/{TableName}/{TableName}Service.cs"",
+			    ""Describe"": ""(服务端)业务"",
+			    ""OrderNo"": 100,
+			    ""CreateTime"": ""1900-01-01 00:00:00"",
+			    ""UpdateTime"": ""2025-01-13 23:02:29"",
+			    ""CreateUserId"": null,
+			    ""CreateUserName"": null,
+			    ""UpdateUserId"": null,
+			    ""UpdateUserName"": null,
+			    ""IsDelete"": false,
+			    ""Id"": 36036980202001
+			  },
+			  {
+			    ""Name"": ""service_InputDto.cs.vm"",
+			    ""Type"": 2,
+			    ""SysFlag"": 1,
+			    ""IsDefault"": true,
+			    ""OutputFile"": ""Service/{TableName}/Dto/{TableName}Input.cs"",
+			    ""Describe"": ""(服务端)输入参数"",
+			    ""OrderNo"": 100,
+			    ""CreateTime"": ""1900-01-01 00:00:00"",
+			    ""UpdateTime"": ""2025-01-13 23:02:29"",
+			    ""CreateUserId"": null,
+			    ""CreateUserName"": null,
+			    ""UpdateUserId"": null,
+			    ""UpdateUserName"": null,
+			    ""IsDelete"": false,
+			    ""Id"": 36036980202002
+			  },
+			  {
+			    ""Name"": ""service_OutputDto.cs.vm"",
+			    ""Type"": 2,
+			    ""SysFlag"": 1,
+			    ""IsDefault"": true,
+			    ""OutputFile"": ""Service/{TableName}/Dto/{TableName}Output.cs"",
+			    ""Describe"": ""(服务端)输出参数"",
+			    ""OrderNo"": 100,
+			    ""CreateTime"": ""1900-01-01 00:00:00"",
+			    ""UpdateTime"": ""2025-01-13 23:02:29"",
+			    ""CreateUserId"": null,
+			    ""CreateUserName"": null,
+			    ""UpdateUserId"": null,
+			    ""UpdateUserName"": null,
+			    ""IsDelete"": false,
+			    ""Id"": 36036980202003
+			  },
+			  {
+			    ""Name"": ""sys_menu_seed_data.cs.vm"",
+			    ""Type"": 3,
+			    ""SysFlag"": 1,
+			    ""IsDefault"": true,
+			    ""OutputFile"": ""SeedData/{TableName}MenuSeedData.cs"",
+			    ""Describe"": ""(服务端)业务菜单种子数据"",
+			    ""OrderNo"": 100,
+			    ""CreateTime"": ""1900-01-01 00:00:00"",
+			    ""UpdateTime"": ""2025-01-13 23:02:29"",
+			    ""CreateUserId"": null,
+			    ""CreateUserName"": null,
+			    ""UpdateUserId"": null,
+			    ""UpdateUserName"": null,
+			    ""IsDelete"": false,
+			    ""Id"": 36036980202004
+			  },
+			  {
+			    ""Name"": ""web_views_el_table_index.vue.vm"",
+			    ""Type"": 1,
+			    ""SysFlag"": 1,
+			    ""IsDefault"": false,
+			    ""OutputFile"": ""views/{PagePath}/{TableNameLower}/index.vue"",
+			    ""Describe"": ""(WEB)列表页面,基于el-table"",
+			    ""OrderNo"": 100,
+			    ""CreateTime"": ""1900-01-01 00:00:00"",
+			    ""UpdateTime"": ""2025-01-13 23:02:29"",
+			    ""CreateUserId"": null,
+			    ""CreateUserName"": null,
+			    ""UpdateUserId"": null,
+			    ""UpdateUserName"": null,
+			    ""IsDelete"": false,
+			    ""Id"": 36036980203001
+			  },
+			  {
+			    ""Name"": ""PartialService_Service.cs.vm"",
+			    ""Type"": 2,
+			    ""SysFlag"": 1,
+			    ""IsDefault"": true,
+			    ""OutputFile"": ""PartialService/{TableName}/{TableName}Service.cs"",
+			    ""Describe"": ""(服务端)Partial业务"",
+			    ""OrderNo"": 100,
+			    ""CreateTime"": ""1900-01-01 00:00:00"",
+			    ""UpdateTime"": ""2025-01-13 21:25:43"",
+			    ""CreateUserId"": null,
+			    ""CreateUserName"": null,
+			    ""UpdateUserId"": null,
+			    ""UpdateUserName"": null,
+			    ""IsDelete"": false,
+			    ""Id"": 36036980203002
+			  },
+			  {
+			    ""Name"": ""web_views_Tree.vue.vm"",
+			    ""Type"": 1,
+			    ""SysFlag"": 1,
+			    ""IsDefault"": true,
+			    ""OutputFile"": ""views/{PagePath}/{TableNameLower}/component/{TableNameLower}Tree.vue"",
+			    ""Describe"": ""(WEB)左树控件"",
+			    ""OrderNo"": 100,
+			    ""CreateTime"": ""1900-01-01 00:00:00"",
+			    ""UpdateTime"": ""2025-01-13 21:25:43"",
+			    ""CreateUserId"": null,
+			    ""CreateUserName"": null,
+			    ""UpdateUserId"": null,
+			    ""UpdateUserName"": null,
+			    ""IsDelete"": false,
+			    ""Id"": 36036980203004
+			  },
+			  {
+			    ""Name"": ""PartialEntity_Entity.cs.vm"",
+			    ""Type"": 2,
+			    ""SysFlag"": 1,
+			    ""IsDefault"": true,
+			    ""OutputFile"": ""PartialEntity/{TableName}Entity.cs"",
+			    ""Describe"": ""(实体)Partial"",
+			    ""OrderNo"": 100,
+			    ""CreateTime"": ""1900-01-01 00:00:00"",
+			    ""UpdateTime"": ""2025-01-13 21:25:43"",
+			    ""CreateUserId"": null,
+			    ""CreateUserName"": null,
+			    ""UpdateUserId"": null,
+			    ""UpdateUserName"": null,
+			    ""IsDelete"": false,
+			    ""Id"": 36036980203005
+			  },
+			  {
+			    ""Name"": ""web_views_List.vue.vm"",
+			    ""Type"": 1,
+			    ""SysFlag"": 1,
+			    ""IsDefault"": true,
+			    ""OutputFile"": ""views/{PagePath}/{TableNameLower}/component/{TableNameLower}List.vue"",
+			    ""Describe"": ""(WEB)列表控件"",
+			    ""OrderNo"": 100,
+			    ""CreateTime"": ""1900-01-01 00:00:00"",
+			    ""UpdateTime"": ""2025-01-13 21:25:43"",
+			    ""CreateUserId"": null,
+			    ""CreateUserName"": null,
+			    ""UpdateUserId"": null,
+			    ""UpdateUserName"": null,
+			    ""IsDelete"": false,
+			    ""Id"": 36036980203006
+			  }
+			]
+        ";
+        List<SysCodeGenTemplate> records = Newtonsoft.Json.JsonConvert.DeserializeObject<List<SysCodeGenTemplate>>(recordList);
 
-            new SysCodeGenTemplate{ Id=36036980202001, SysFlag=YesNoEnum.Y, Type=CodeGenTypeEnum.Backend, Name="service_Service.cs.vm", OutputFile="Service/{TableName}/{TableName}Service.cs", Describe ="(服务端)业务",IsDefault=true},
-            new SysCodeGenTemplate{ Id=36036980202002, SysFlag=YesNoEnum.Y, Type=CodeGenTypeEnum.Backend, Name="service_InputDto.cs.vm", OutputFile="Service/{TableName}/Dto/{TableName}Input.cs", Describe ="(服务端)输入参数",IsDefault=true},
-            new SysCodeGenTemplate{ Id=36036980202003, SysFlag=YesNoEnum.Y, Type=CodeGenTypeEnum.Backend, Name="service_OutputDto.cs.vm", OutputFile="Service/{TableName}/Dto/{TableName}Output.cs", Describe ="(服务端)输出参数",IsDefault=true},
+        // 后处理数据的特殊字段
+        //for (int i = 0; i < records.Count; i++) { }
 
-            new SysCodeGenTemplate{ Id=36036980203001, SysFlag=YesNoEnum.Y, Type=CodeGenTypeEnum.Frontend, Name="web_views_el_table_index.vue.vm", OutputFile="views/{PagePath}/{TableNameLower}/index.vue", Describe ="(WEB)列表页面,基于el-table",IsDefault=false},
-            new SysCodeGenTemplate{ Id=36036980202004, SysFlag=YesNoEnum.Y, Type=CodeGenTypeEnum.SeedData, Name="sys_menu_seed_data.cs.vm", OutputFile="SeedData/{TableName}MenuSeedData.cs", Describe ="(服务端)业务菜单种子数据",IsDefault=true},
-        ];
+        return records;
     }
 }
