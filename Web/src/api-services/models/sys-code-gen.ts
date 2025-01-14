@@ -151,6 +151,14 @@ export interface SysCodeGen {
     tableName?: string | null;
 
     /**
+     * 树控件名称
+     *
+     * @type {string}
+     * @memberof SysCodeGen
+     */
+    treeName?: string | null;
+
+    /**
      * 命名空间
      *
      * @type {string}
@@ -221,6 +229,70 @@ export interface SysCodeGen {
      * @memberof SysCodeGen
      */
     printName?: string | null;
+
+    /**
+     * 左边树形结构表
+     *
+     * @type {string}
+     * @memberof SysCodeGen
+     */
+    leftTab?: string | null;
+
+    /**
+     * 左边关联字段
+     *
+     * @type {string}
+     * @memberof SysCodeGen
+     */
+    leftKey?: string | null;
+
+    /**
+     * 左边关联主表字段
+     *
+     * @type {string}
+     * @memberof SysCodeGen
+     */
+    leftPrimaryKey?: string | null;
+
+    /**
+     * 左边树名称
+     *
+     * @type {string}
+     * @memberof SysCodeGen
+     */
+    leftName?: string | null;
+
+    /**
+     * 下表名称
+     *
+     * @type {string}
+     * @memberof SysCodeGen
+     */
+    bottomTab?: string | null;
+
+    /**
+     * 下表关联字段
+     *
+     * @type {string}
+     * @memberof SysCodeGen
+     */
+    bottomKey?: string | null;
+
+    /**
+     * 下表关联主表字段
+     *
+     * @type {string}
+     * @memberof SysCodeGen
+     */
+    bottomPrimaryKey?: string | null;
+
+    /**
+     * 模板文件夹
+     *
+     * @type {string}
+     * @memberof SysCodeGen
+     */
+    template?: string | null;
 
     /**
      * 是否使用 Api Service

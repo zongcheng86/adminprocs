@@ -74,13 +74,9 @@
 								</el-form-item>
 							</el-col>
 							<el-col :xs="24" :sm="12" :md="12" :lg="12" :xl="12" class="mb20">
-								<el-form-item label="Name字段" prop="treeName"
-									:rules="[{ required: true, message: '请选择树控件Name字段', trigger: 'blur' }]">
-									<el-select v-model="state.ruleForm.treeName" @change="treeNameChanged"
-										value-key="value" filterable clearable class="w100">
-										<el-option v-for="item in state.columnData" :key="item.columnName"
-											:label="item.columnName + ' ( ' + item.columnName + ' ) [' + item.columnComment + ']'"
-											:value="item" />
+								<el-form-item label="Name字段" prop="treeName" :rules="[{ required: true, message: '请选择树控件Name字段', trigger: 'blur' }]">
+									<el-select v-model="state.ruleForm.treeName" @change="treeNameChanged" value-key="value" filterable clearable class="w100">
+										<el-option v-for="item in state.columnData" :key="item.columnName" :label="item.columnName + ' ( ' + item.columnName + ' ) [' + item.columnComment + ']'" :value="item" />
 									</el-select>
 								</el-form-item>
 							</el-col>
@@ -222,10 +218,8 @@
 										<el-row :gutter="10">
 											<el-col :xs="24" :sm="12" :md="12" :lg="12" :xl="12" class="mb20">
 												<el-form-item label="树库定位器" prop="configId2">
-													<el-select v-model="state.ruleForm.configId2" placeholder="库名"
-														filterable @change="dbChanged2()" class="w100">
-														<el-option v-for="item in state.dbData" :key="item.configId"
-															:label="item.configId" :value="item.configId" />
+													<el-select v-model="state.ruleForm.configId2" placeholder="库名" filterable @change="dbChanged2()" class="w100">
+														<el-option v-for="item in state.dbData" :key="item.configId" :label="item.configId" :value="item.configId" />
 													</el-select>
 												</el-form-item>
 											</el-col>
@@ -234,77 +228,51 @@
 													<template v-slot:label>
 														<div>
 															左边树表
-															<el-tooltip raw-content
-																content="若找不到在前端生成的实体/表，同上，如表有下划线_则因实体去掉划线取不到字段。"
-																placement="top">
-																<el-icon size="16"
-																	style="margin-right: 3px; display: inline; vertical-align: middle"><ele-QuestionFilled /></el-icon>
+															<el-tooltip raw-content content="若找不到在前端生成的实体/表，同上，如表有下划线_则因实体去掉划线取不到字段。" placement="top">
+																<el-icon size="16" style="margin-right: 3px; display: inline; vertical-align: middle"><ele-QuestionFilled /></el-icon>
 															</el-tooltip>
 														</div>
 													</template>
-													<el-select v-model="state.ruleForm.leftTab"
-														@change="leftTableChanged" value-key="value" filterable
-														clearable class="w100">
-														<el-option v-for="item in state.tableData2"
-															:key="item.entityName"
-															:label="item.entityName + ' ( ' + item.tableName + ' ) [' + item.tableComment + ']'"
-															:value="item" />
+													<el-select v-model="state.ruleForm.leftTab" @change="leftTableChanged" value-key="value" filterable clearable class="w100">
+														<el-option v-for="item in state.tableData2" :key="item.entityName" :label="item.entityName + ' ( ' + item.tableName + ' ) [' + item.tableComment + ']'" :value="item" />
 													</el-select>
 												</el-form-item>
 											</el-col>
 
 											<el-col :xs="24" :sm="12" :md="12" :lg="12" :xl="12" class="mb20">
 												<el-form-item label="左边树关联字段" prop="leftKey">
-													<el-select v-model="state.ruleForm.leftKey" @change="leftKeyChanged"
-														value-key="value" filterable clearable class="w100">
-														<el-option v-for="item in state.lcolumnData"
-															:key="item.columnName"
-															:label="item.columnName + ' ( ' + item.columnName + ' ) [' + item.columnComment + ']'"
-															:value="item" />
+													<el-select v-model="state.ruleForm.leftKey" @change="leftKeyChanged" value-key="value" filterable clearable class="w100">
+														<el-option v-for="item in state.lcolumnData" :key="item.columnName" :label="item.columnName + ' ( ' + item.columnName + ' ) [' + item.columnComment + ']'" :value="item" />
 													</el-select>
 												</el-form-item>
 											</el-col>
 											<el-col :xs="24" :sm="12" :md="12" :lg="12" :xl="12" class="mb20">
-
 												<el-form-item label="关联主表字段" prop="bottomKey">
 													<template v-slot:label>
 														<div>
 															关联主表字段
-															<el-tooltip raw-content content="先选择主表才可以选择字段。"
-																placement="top">
-																<el-icon size="16"
-																	style="margin-right: 3px; display: inline; vertical-align: middle"><ele-QuestionFilled /></el-icon>
+															<el-tooltip raw-content content="先选择主表才可以选择字段。" placement="top">
+																<el-icon size="16" style="margin-right: 3px; display: inline; vertical-align: middle"><ele-QuestionFilled /></el-icon>
 															</el-tooltip>
 														</div>
 													</template>
-													<el-select v-model="state.ruleForm.leftPrimaryKey"
-														@change="leftPrimaryKeyChanged" value-key="value" filterable
-														clearable class="w100">
-														<el-option v-for="item in state.columnData"
-															:key="item.columnName"
-															:label="item.columnName + ' ( ' + item.columnName + ' ) [' + item.columnComment + ']'"
-															:value="item" />
+													<el-select v-model="state.ruleForm.leftPrimaryKey" @change="leftPrimaryKeyChanged" value-key="value" filterable clearable class="w100">
+														<el-option v-for="item in state.columnData" :key="item.columnName" :label="item.columnName + ' ( ' + item.columnName + ' ) [' + item.columnComment + ']'" :value="item" />
 													</el-select>
 												</el-form-item>
 											</el-col>
 
 											<el-col :xs="24" :sm="12" :md="12" :lg="12" :xl="12" class="mb20">
 												<el-form-item label="左边树Name字段" prop="leftName">
-													<el-select v-model="state.ruleForm.leftName"
-														@change="leftNameChanged" value-key="value" filterable clearable
-														class="w100">
-														<el-option v-for="item in state.lcolumnData"
-															:key="item.columnName"
-															:label="item.columnName + ' ( ' + item.columnName + ' ) [' + item.columnComment + ']'"
-															:value="item" />
+													<el-select v-model="state.ruleForm.leftName" @change="leftNameChanged" value-key="value" filterable clearable class="w100">
+														<el-option v-for="item in state.lcolumnData" :key="item.columnName" :label="item.columnName + ' ( ' + item.columnName + ' ) [' + item.columnComment + ']'" :value="item" />
 													</el-select>
 												</el-form-item>
 											</el-col>
 
 											<el-col :xs="24" :sm="12" :md="12" :lg="12" :xl="12" class="mb20">
 												<el-form-item label="模板" prop="template">
-													<el-input v-model="state.ruleForm.template" clearable
-														placeholder="请输入" />
+													<el-input v-model="state.ruleForm.template" clearable placeholder="请输入" />
 												</el-form-item>
 											</el-col>
 										</el-row>
@@ -313,10 +281,8 @@
 										<el-row :gutter="10">
 											<el-col :xs="24" :sm="12" :md="12" :lg="12" :xl="12" class="mb20">
 												<el-form-item label="右区域下框库定位器" prop="configId3">
-													<el-select v-model="state.ruleForm.configId3" placeholder="库名"
-														filterable @change="dbChanged3()" class="w100">
-														<el-option v-for="item in state.dbData" :key="item.configId"
-															:label="item.configId" :value="item.configId" />
+													<el-select v-model="state.ruleForm.configId3" placeholder="库名" filterable @change="dbChanged3()" class="w100">
+														<el-option v-for="item in state.dbData" :key="item.configId" :label="item.configId" :value="item.configId" />
 													</el-select>
 												</el-form-item>
 											</el-col>
@@ -325,33 +291,20 @@
 													<template v-slot:label>
 														<div>
 															下框关联表名称
-															<el-tooltip raw-content
-																content="若找不到在前端生成的实体/表，同上，如表有下划线_则因实体去掉划线取不到字段。"
-																placement="top">
-																<el-icon size="16"
-																	style="margin-right: 3px; display: inline; vertical-align: middle"><ele-QuestionFilled /></el-icon>
+															<el-tooltip raw-content content="若找不到在前端生成的实体/表，同上，如表有下划线_则因实体去掉划线取不到字段。" placement="top">
+																<el-icon size="16" style="margin-right: 3px; display: inline; vertical-align: middle"><ele-QuestionFilled /></el-icon>
 															</el-tooltip>
 														</div>
 													</template>
-													<el-select v-model="state.ruleForm.bottomTab"
-														@change="bottomTableChanged" value-key="value" filterable
-														clearable class="w100">
-														<el-option v-for="item in state.tableData3"
-															:key="item.entityName"
-															:label="item.entityName + ' ( ' + item.tableName + ' ) [' + item.tableComment + ']'"
-															:value="item" />
+													<el-select v-model="state.ruleForm.bottomTab" @change="bottomTableChanged" value-key="value" filterable clearable class="w100">
+														<el-option v-for="item in state.tableData3" :key="item.entityName" :label="item.entityName + ' ( ' + item.tableName + ' ) [' + item.tableComment + ']'" :value="item" />
 													</el-select>
 												</el-form-item>
 											</el-col>
 											<el-col :xs="24" :sm="12" :md="12" :lg="12" :xl="12" class="mb20">
 												<el-form-item label="下框表关联字段" prop="bottomKey">
-													<el-select v-model="state.ruleForm.bottomKey"
-														@change="bottomKeyChanged" value-key="value" filterable
-														clearable class="w100">
-														<el-option v-for="item in state.bcolumnData"
-															:key="item.columnName"
-															:label="item.columnName + ' ( ' + item.columnName + ' ) [' + item.columnComment + ']'"
-															:value="item" />
+													<el-select v-model="state.ruleForm.bottomKey" @change="bottomKeyChanged" value-key="value" filterable clearable class="w100">
+														<el-option v-for="item in state.bcolumnData" :key="item.columnName" :label="item.columnName + ' ( ' + item.columnName + ' ) [' + item.columnComment + ']'" :value="item" />
 													</el-select>
 												</el-form-item>
 											</el-col>
@@ -360,20 +313,13 @@
 													<template v-slot:label>
 														<div>
 															关联主表字段
-															<el-tooltip raw-content content="先选择主表才可以选择字段。"
-																placement="top">
-																<el-icon size="16"
-																	style="margin-right: 3px; display: inline; vertical-align: middle"><ele-QuestionFilled /></el-icon>
+															<el-tooltip raw-content content="先选择主表才可以选择字段。" placement="top">
+																<el-icon size="16" style="margin-right: 3px; display: inline; vertical-align: middle"><ele-QuestionFilled /></el-icon>
 															</el-tooltip>
 														</div>
 													</template>
-													<el-select v-model="state.ruleForm.bottomPrimaryKey"
-														@change="bottomPrimaryKeyChanged" value-key="value" filterable
-														clearable class="w100">
-														<el-option v-for="item in state.columnData"
-															:key="item.columnName"
-															:label="item.columnName + ' ( ' + item.columnName + ' ) [' + item.columnComment + ']'"
-															:value="item" />
+													<el-select v-model="state.ruleForm.bottomPrimaryKey" @change="bottomPrimaryKeyChanged" value-key="value" filterable clearable class="w100">
+														<el-option v-for="item in state.columnData" :key="item.columnName" :label="item.columnName + ' ( ' + item.columnName + ' ) [' + item.columnComment + ']'" :value="item" />
 													</el-select>
 												</el-form-item>
 											</el-col>

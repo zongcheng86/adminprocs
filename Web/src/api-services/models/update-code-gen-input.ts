@@ -131,6 +131,14 @@ export interface UpdateCodeGenInput {
     connectionString?: string | null;
 
     /**
+     * 树控件名称
+     *
+     * @type {string}
+     * @memberof UpdateCodeGenInput
+     */
+    treeName?: string | null;
+
+    /**
      * 功能名（数据库表名称）
      *
      * @type {string}
@@ -249,6 +257,70 @@ export interface UpdateCodeGenInput {
      * @memberof UpdateCodeGenInput
      */
     codeGenTemplateIds?: Array<number> | null;
+
+    /**
+     * 左边树形结构表
+     *
+     * @type {string}
+     * @memberof UpdateCodeGenInput
+     */
+    leftTab?: string | null;
+
+    /**
+     * 左边关联字段
+     *
+     * @type {string}
+     * @memberof UpdateCodeGenInput
+     */
+    leftKey?: string | null;
+
+    /**
+     * 左边关联主表字段
+     *
+     * @type {string}
+     * @memberof UpdateCodeGenInput
+     */
+    leftPrimaryKey?: string | null;
+
+    /**
+     * 左边树Name
+     *
+     * @type {string}
+     * @memberof UpdateCodeGenInput
+     */
+    leftName?: string | null;
+
+    /**
+     * 下表名称
+     *
+     * @type {string}
+     * @memberof UpdateCodeGenInput
+     */
+    bottomTab?: string | null;
+
+    /**
+     * 下表关联字段
+     *
+     * @type {string}
+     * @memberof UpdateCodeGenInput
+     */
+    bottomKey?: string | null;
+
+    /**
+     * 下表关联主表字段
+     *
+     * @type {string}
+     * @memberof UpdateCodeGenInput
+     */
+    bottomPrimaryKey?: string | null;
+
+    /**
+     * 模板
+     *
+     * @type {string}
+     * @memberof UpdateCodeGenInput
+     */
+    template?: string | null;
 
     /**
      * 代码生成器Id

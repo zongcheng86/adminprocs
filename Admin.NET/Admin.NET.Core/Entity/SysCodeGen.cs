@@ -70,12 +70,14 @@ public partial class SysCodeGen : EntityBase
     [SugarColumn(ColumnDescription = "数据库表名", Length = 128)]
     [MaxLength(128)]
     public string? TableName { get; set; }
+
     /// <summary>
-    /// 自身树控件Name
+    /// 树控件名称
     /// </summary>
-    [SugarColumn(ColumnDescription = "自身树控件Name", Length = 64)]
+    [SugarColumn(ColumnDescription = "树控件名称", Length = 64)]
     [MaxLength(64)]
     public string? TreeName { get; set; }
+
     /// <summary>
     /// 命名空间
     /// </summary>
@@ -134,6 +136,7 @@ public partial class SysCodeGen : EntityBase
     [SugarColumn(ColumnDescription = "打印模版名称", Length = 32)]
     [MaxLength(32)]
     public string? PrintName { get; set; }
+
     /// <summary>
     /// 左边树形结构表
     /// </summary>
@@ -147,16 +150,18 @@ public partial class SysCodeGen : EntityBase
     [SugarColumn(ColumnDescription = "左边关联字段", Length = 64)]
     [MaxLength(64)]
     public string? LeftKey { get; set; }
+
     /// <summary>
     /// 左边关联主表字段
     /// </summary>
     [SugarColumn(ColumnDescription = "左边关联主表字段", Length = 64)]
     [MaxLength(64)]
     public string? LeftPrimaryKey { get; set; }
+
     /// <summary>
-    /// 左边树Name
+    /// 左边树名称
     /// </summary>
-    [SugarColumn(ColumnDescription = "左边树Name", Length = 64)]
+    [SugarColumn(ColumnDescription = "左边树名称", Length = 64)]
     [MaxLength(64)]
     public string? LeftName { get; set; }
 
@@ -173,6 +178,7 @@ public partial class SysCodeGen : EntityBase
     [SugarColumn(ColumnDescription = "右区域下框表关联字段", Length = 64)]
     [MaxLength(64)]
     public string? BottomKey { get; set; }
+
     /// <summary>
     /// 下表关联主表字段
     /// </summary>
@@ -186,6 +192,7 @@ public partial class SysCodeGen : EntityBase
     [SugarColumn(ColumnDescription = "模板文件夹", Length = 64)]
     [MaxLength(64)]
     public string? Template { get; set; }
+
     /// <summary>
     /// 是否使用 Api Service
     /// </summary>

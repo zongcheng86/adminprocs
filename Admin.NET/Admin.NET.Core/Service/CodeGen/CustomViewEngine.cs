@@ -44,6 +44,7 @@ public class CustomViewEngine : ViewEngineModel
             return ClassName[..1].ToLower() + ClassName[1..]; // 首字母小写
         }
     }
+
     public string? TreeName { get; set; }
     public string? LowerTreeName { get; set; }
     public string? LeftTab { get; set; }

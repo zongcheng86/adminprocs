@@ -71,10 +71,10 @@ public class ConfigConst
     /// </summary>
     public const string SysDomainLogin = "sys_domain_login";
 
-    /// <summary>
-    /// 租户域名隔离登录验证
-    /// </summary>
-    public const string SysTenantHostLogin = "sys_tenant_host_login";
+    ///// <summary>
+    ///// 租户域名隔离登录验证
+    ///// </summary>
+    //public const string SysTenantHostLogin = "sys_tenant_host_login";
 
     /// <summary>
     /// 行政区划同步层级 1-省级,2-市级,3-区县级,4-街道级,5-村级

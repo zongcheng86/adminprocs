@@ -15,22 +15,25 @@ namespace Admin.NET.Core.Service;
 public class SysCodeGenService : IDynamicApiController, ITransient
 {
     private readonly ISqlSugarClient _db;
+    private readonly DbConnectionOptions _dbConnectionOptions;
+    private readonly CodeGenOptions _codeGenOptions;
     private readonly SqlSugarRepository<SysCodeGenTemplate> _codeGetTemplateRep;
     private readonly SysCodeGenConfigService _codeGenConfigService;
     private readonly IViewEngine _viewEngine;
-    private readonly CodeGenOptions _codeGenOptions;
 
     public SysCodeGenService(ISqlSugarClient db,
+        IOptions<DbConnectionOptions> dbConnectionOptions,
         SqlSugarRepository<SysCodeGenTemplate> codeGetTemplateRep,
         SysCodeGenConfigService codeGenConfigService,
         IViewEngine viewEngine,
         IOptions<CodeGenOptions> codeGenOptions)
     {
         _db = db;
+        _dbConnectionOptions = dbConnectionOptions.Value;
+        _codeGenOptions = codeGenOptions.Value;
         _codeGetTemplateRep = codeGetTemplateRep;
         _codeGenConfigService = codeGenConfigService;
         _viewEngine = viewEngine;
-        _codeGenOptions = codeGenOptions.Value;
     }
 
     /// <summary>
@@ -163,7 +166,7 @@ public class SysCodeGenService : IDynamicApiController, ITransient
     [DisplayName("获取数据库库集合")]
     public async Task<List<DatabaseOutput>> GetDatabaseList()
     {
-        var dbConfigs = App.GetOptions<DbConnectionOptions>().ConnectionConfigs;
+        var dbConfigs = _dbConnectionOptions.ConnectionConfigs;
         return await Task.FromResult(dbConfigs.Adapt<List<DatabaseOutput>>());
     }
 
@@ -177,7 +180,7 @@ public class SysCodeGenService : IDynamicApiController, ITransient
         var provider = _db.AsTenant().GetConnectionScope(configId);
         var dbTableInfos = provider.DbMaintenance.GetTableInfoList(false);
 
-        var config = App.GetOptions<DbConnectionOptions>().ConnectionConfigs.FirstOrDefault(u => configId.Equals(u.ConfigId));
+        var config = _dbConnectionOptions.ConnectionConfigs.FirstOrDefault(u => configId.Equals(u.ConfigId));
 
         IEnumerable<EntityInfo> entityInfos = await GetEntityInfos(false); // 获取所有实体定义
         entityInfos = entityInfos.OrderBy(u => u.EntityName.StartsWith("Sys") ? 1 : 0).ThenBy(u => u.EntityName);
@@ -217,7 +220,7 @@ public class SysCodeGenService : IDynamicApiController, ITransient
         // 切库---多库代码生成用
         var provider = _db.AsTenant().GetConnectionScope(configId);
 
-        var config = App.GetOptions<DbConnectionOptions>().ConnectionConfigs.FirstOrDefault(u => u.ConfigId.ToString() == configId);
+        var config = _dbConnectionOptions.ConnectionConfigs.FirstOrDefault(u => u.ConfigId.ToString() == configId);
         // 获取实体类型属性
         var entityType = provider.DbMaintenance.GetTableInfoList(false).FirstOrDefault(u => u.Name == tableName);
         if (entityType == null) return null;
@@ -276,7 +279,7 @@ public class SysCodeGenService : IDynamicApiController, ITransient
         var entityType = GetEntityInfos().GetAwaiter().GetResult().FirstOrDefault(u => u.EntityName == input.TableName);
         if (entityType == null)
             return null;
-        var config = App.GetOptions<DbConnectionOptions>().ConnectionConfigs.FirstOrDefault(u => u.ConfigId.ToString() == input.ConfigId);
+        var config = _dbConnectionOptions.ConnectionConfigs.FirstOrDefault(u => u.ConfigId.ToString() == input.ConfigId);
         var dbTableName = config.DbSettings.EnableUnderLine ? UtilMethods.ToUnderLine(entityType.DbTableName) : entityType.DbTableName;
 
         int bracketIndex = dbTableName.IndexOf('{');
@@ -497,11 +500,11 @@ public class SysCodeGenService : IDynamicApiController, ITransient
             string tResult = string.Empty; // 模板生成结果
 
             var filename = templateList[i].Name;
-            //更改默认首页模板
+            // 更改默认首页模板
             if (filename == "web_views_index.vue.vm")
             {
-                filename = string.IsNullOrEmpty(input.LeftTab) ? filename : "web_views_LeftTree.vue.vm";//左树右列表
-                filename = string.IsNullOrEmpty(input.BottomTab) ? filename : "web_views_BottomIndx.vue.vm";//左数右上列表下列表属性
+                filename = string.IsNullOrEmpty(input.LeftTab) ? filename : "web_views_LeftTree.vue.vm"; // 左树右列表
+                filename = string.IsNullOrEmpty(input.BottomTab) ? filename : "web_views_BottomIndx.vue.vm"; // 左数右上列表下列表属性
             }
             var templateFilePath = Path.Combine(templatePath, filename);
             if (!File.Exists(templateFilePath)) continue;
@@ -630,7 +633,7 @@ public class SysCodeGenService : IDynamicApiController, ITransient
             PrintType = input.PrintType!, // 支持打印类型
             PrintName = input.PrintName!, // 打印模板名称
             IsApiService = input.IsApiService,
-            RemoteVerify = tableFieldList.Any(t => t.RemoteVerify == true) // 远程验证
+            RemoteVerify = tableFieldList.Any(t => t.RemoteVerify == true), // 远程验证
             TreeName = input.TreeName,
             LowerTreeName = string.IsNullOrEmpty(input.TreeName) ? "" : input.TreeName[..1].ToLower() + input.TreeName[1..], // 首字母小写
             LeftTab = input.LeftTab,
@@ -659,11 +662,11 @@ public class SysCodeGenService : IDynamicApiController, ITransient
             string tResult = string.Empty; // 模板生成结果
 
             var filename = templateList[i].Name;
-            //更改默认首页模板
+            // 更改默认首页模板
             if (filename == "web_views_index.vue.vm")
             {
-                filename = string.IsNullOrEmpty(input.LeftTab) ? filename : "web_views_LeftTree.vue.vm";//左树右列表
-                filename = string.IsNullOrEmpty(input.BottomTab) ? filename : "web_views_BottomIndx.vue.vm";//左数右上列表下列表属性
+                filename = string.IsNullOrEmpty(input.LeftTab) ? filename : "web_views_LeftTree.vue.vm"; // 左树右列表
+                filename = string.IsNullOrEmpty(input.BottomTab) ? filename : "web_views_BottomIndx.vue.vm"; // 左数右上列表下列表属性
             }
             var templateFilePath = Path.Combine(templatePath, filename);
             if (!File.Exists(templateFilePath)) continue;

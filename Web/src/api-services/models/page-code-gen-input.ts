@@ -155,6 +155,14 @@ export interface PageCodeGenInput {
     tableName?: string | null;
 
     /**
+     * 树控件名称
+     *
+     * @type {string}
+     * @memberof PageCodeGenInput
+     */
+    treeName?: string | null;
+
+    /**
      * 命名空间
      *
      * @type {string}

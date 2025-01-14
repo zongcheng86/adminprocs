@@ -55,10 +55,12 @@ public class PageCodeGenInput : BasePageInput
     /// 数据库表名
     /// </summary>
     public virtual string TableName { get; set; }
+
     /// <summary>
-    /// 自身树控件Name
+    /// 树控件名称
     /// </summary>
     public string? TreeName { get; set; }
+
     /// <summary>
     /// 命名空间
     /// </summary>
@@ -190,10 +192,12 @@ public class AddCodeGenInput : PageCodeGenInput
     /// 左边关联字段
     /// </summary>
     public string? LeftKey { get; set; }
+
     /// <summary>
     /// 左边关联主表字段
     /// </summary>
     public string? LeftPrimaryKey { get; set; }
+
     /// <summary>
     /// 左边树Name
     /// </summary>
