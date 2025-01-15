@@ -5,6 +5,7 @@
 // 不得利用本项目从事危害国家安全、扰乱社会秩序、侵犯他人合法权益等法律法规禁止的活动！任何基于本项目二次开发而产生的一切法律纠纷和责任，我们不承担任何责任！
 
 using System.IO.Compression;
+using DbType = SqlSugar.DbType;
 
 namespace Admin.NET.Core.Service;
 
@@ -232,7 +233,7 @@ public class SysCodeGenService : IDynamicApiController, ITransient
             {
                 PropertyName = u.Name,
                 ColumnComment = u.GetCustomAttribute<SugarColumn>()?.ColumnDescription,
-                ColumnName = GetRealColumnName(u.GetCustomAttribute<SugarColumn>()?.ColumnName) ?? u.Name
+                ColumnName = GetRealColumnName(u.GetCustomAttribute<SugarColumn>()?.ColumnName ?? u.Name)
             }).ToList();
 
         // 按原始类型的顺序获取所有实体类型属性（不包含导航属性，会返回null）
@@ -261,11 +262,9 @@ public class SysCodeGenService : IDynamicApiController, ITransient
 
         string GetRealColumnName(string name)
         {
-            if (string.IsNullOrWhiteSpace(name))
-            {
-                return null;
-            }
+            if (string.IsNullOrWhiteSpace(name)) return null;
             string realName = config!.DbSettings.EnableUnderLine ? CodeGenUtil.CamelColumnName(name, entityBasePropertyNames) : name;
+            if (config.DbType == DbType.PostgreSQL) realName = realName.ToLower();
             return realName;
         }
     }
