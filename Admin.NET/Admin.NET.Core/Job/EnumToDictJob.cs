@@ -117,7 +117,8 @@ public class EnumToDictJob : IJob
             Code = u.TypeName,
             Name = u.TypeDescribe,
             Remark = u.TypeRemark,
-            Status = StatusEnum.Enable
+            Status = StatusEnum.Enable,
+            SysFlag = YesNoEnum.Y,
         }).ToList();
 
         // 新增字典数据
