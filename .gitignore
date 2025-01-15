@@ -38,6 +38,7 @@ node_modules/
 /Web/stats.html
 /Web/npminstall-debug.log
 .vs
+.svn
 .idea
 .DS_Store
 /Admin.NET/.vs
