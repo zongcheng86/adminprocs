@@ -344,6 +344,24 @@ public enum ErrorCodeEnum
     D3007,
 
     /// <summary>
+    /// 禁止增加系统内置字典
+    /// </summary>
+    [ErrorCodeItemMetadata("禁止增加系统内置字典")]
+    D3008,
+
+    /// <summary>
+    /// 禁止修改系统内置字典
+    /// </summary>
+    [ErrorCodeItemMetadata("禁止修改系统内置字典")]
+    D3009,
+
+    /// <summary>
+    /// 禁止删除系统内置字典
+    /// </summary>
+    [ErrorCodeItemMetadata("禁止删除系统内置字典")]
+    D3010,
+
+    /// <summary>
     /// 菜单已存在
     /// </summary>
     [ErrorCodeItemMetadata("菜单已存在")]
