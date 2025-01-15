@@ -94,4 +94,88 @@ public partial class SysTenant : EntityBase
     /// </summary>
     [SugarColumn(IsIgnore = true)]
     public long OrgPid { get; set; }
+
+    /// <summary>
+    /// 系统图标
+    /// </summary>
+    [SugarColumn(ColumnDescription = "系统图标", Length = 256, DefaultValue = "/upload/logo.png"), Required, MaxLength(256)]
+    public virtual string Logo { get; set; }
+
+    /// <summary>
+    /// 主标题
+    /// </summary>
+    [SugarColumn(ColumnDescription = "主标题", Length = 32, DefaultValue = "Admin.NET"), MaxLength(32)]
+    public virtual string Title { get; set; }
+
+    /// <summary>
+    /// 副标题
+    /// </summary>
+    [SugarColumn(ColumnDescription = "副标题", Length = 64), MaxLength(64)]
+    public virtual string? ViceTitle { get; set; }
+
+    /// <summary>
+    /// 副描述
+    /// </summary>
+    [SugarColumn(ColumnDescription = "副描述", Length = 128), MaxLength(128)]
+    public virtual string? ViceDesc { get; set; }
+
+    /// <summary>
+    /// 版权信息
+    /// </summary>
+    [SugarColumn(ColumnDescription = "版权信息", Length = 128), MaxLength(128)]
+    public virtual string? Copyright { get; set; }
+
+    /// <summary>
+    /// ICP备案号
+    /// </summary>
+    [SugarColumn(ColumnDescription = "ICP备案号", Length = 32), MaxLength(32)]
+    public virtual string? Icp { get; set; }
+
+    /// <summary>
+    /// ICP地址
+    /// </summary>
+    [SugarColumn(ColumnDescription = "ICP地址", Length = 32), MaxLength(32)]
+    public virtual string? IcpUrl { get; set; }
+
+    /// <summary>
+    /// 水印
+    /// </summary>
+    [SugarColumn(ColumnDescription = "水印", Length = 32), MaxLength(32)]
+    public virtual string? Watermark { get; set; }
+
+    /// <summary>
+    /// 版本号
+    /// </summary>
+    [SugarColumn(ColumnDescription = "版本号", Length = 16), MaxLength(16)]
+    public virtual string? Version { get; set; }
+
+    /// <summary>
+    /// 主题颜色
+    /// </summary>
+    [SugarColumn(ColumnDescription = "主题颜色", Length = 16, DefaultValue = "#0F59A4"), MaxLength(16)]
+    public virtual string ThemeColor { get; set; }
+
+    /// <summary>
+    /// 布局模式
+    /// </summary>
+    [SugarColumn(ColumnDescription = "布局模式", Length = 32, DefaultValue = "columns"), MaxLength(32)]
+    public virtual string Layout { get; set; }
+
+    /// <summary>
+    /// 页面动画
+    /// </summary>
+    [SugarColumn(ColumnDescription = "页面动画", Length = 32, DefaultValue = "fadeDown"), MaxLength(32)]
+    public virtual string Animation { get; set; }
+
+    /// <summary>
+    /// 图形验证码
+    /// </summary>
+    [SugarColumn(ColumnDescription = "图形验证码")]
+    public virtual bool Captcha { get; set; }
+
+    /// <summary>
+    /// 登录二次验证
+    /// </summary>
+    [SugarColumn(ColumnDescription = "登录二次验证")]
+    public virtual bool SecondVer { get; set; }
 }

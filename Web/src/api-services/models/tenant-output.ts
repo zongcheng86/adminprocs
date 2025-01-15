@@ -88,15 +88,7 @@ export interface TenantOutput {
     isDelete?: boolean;
 
     /**
-     * 应用Id
-     *
-     * @type {number}
-     * @memberof TenantOutput
-     */
-    appId?: number | null;
-
-    /**
-     * 用户Id
+     * 租管用户Id
      *
      * @type {number}
      * @memberof TenantOutput
@@ -192,6 +184,118 @@ export interface TenantOutput {
      * @memberof TenantOutput
      */
     orgPid?: number;
+
+    /**
+     * 系统图标
+     *
+     * @type {string}
+     * @memberof TenantOutput
+     */
+    logo: string;
+
+    /**
+     * 主标题
+     *
+     * @type {string}
+     * @memberof TenantOutput
+     */
+    title?: string | null;
+
+    /**
+     * 副标题
+     *
+     * @type {string}
+     * @memberof TenantOutput
+     */
+    viceTitle?: string | null;
+
+    /**
+     * 副描述
+     *
+     * @type {string}
+     * @memberof TenantOutput
+     */
+    viceDesc?: string | null;
+
+    /**
+     * 版权信息
+     *
+     * @type {string}
+     * @memberof TenantOutput
+     */
+    copyright?: string | null;
+
+    /**
+     * ICP备案号
+     *
+     * @type {string}
+     * @memberof TenantOutput
+     */
+    icp?: string | null;
+
+    /**
+     * ICP地址
+     *
+     * @type {string}
+     * @memberof TenantOutput
+     */
+    icpUrl?: string | null;
+
+    /**
+     * 水印
+     *
+     * @type {string}
+     * @memberof TenantOutput
+     */
+    watermark?: string | null;
+
+    /**
+     * 版本号
+     *
+     * @type {string}
+     * @memberof TenantOutput
+     */
+    version?: string | null;
+
+    /**
+     * 主题颜色
+     *
+     * @type {string}
+     * @memberof TenantOutput
+     */
+    themeColor?: string | null;
+
+    /**
+     * 布局模式
+     *
+     * @type {string}
+     * @memberof TenantOutput
+     */
+    layout?: string | null;
+
+    /**
+     * 页面动画
+     *
+     * @type {string}
+     * @memberof TenantOutput
+     */
+    animation?: string | null;
+
+    /**
+     * 图形验证码
+     *
+     * @type {boolean}
+     * @memberof TenantOutput
+     */
+    captcha?: boolean;
+
+    /**
+     * 登录二次验证
+     *
+     * @type {boolean}
+     * @memberof TenantOutput
+     */
+    secondVer?: boolean;
 
     /**
      * 租户名称

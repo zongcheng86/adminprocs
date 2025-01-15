@@ -70,6 +70,7 @@ export const useUserInfo = defineStore('userInfo', {
 						var d = res.data.result;
 						const userInfos = {
 							id: d.id,
+							tenantId: d.tenantId,
 							account: d.account,
 							realName: d.realName,
 							phone: d.phone,

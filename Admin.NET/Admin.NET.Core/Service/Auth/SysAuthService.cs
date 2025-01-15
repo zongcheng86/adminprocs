@@ -291,6 +291,7 @@ public class SysAuthService : IDynamicApiController, ITransient
         return new LoginUserOutput
         {
             Id = user.Id,
+            TenantId = user.TenantId,
             Account = user.Account,
             RealName = user.RealName,
             Phone = user.Phone,

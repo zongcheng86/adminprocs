@@ -88,15 +88,7 @@ export interface UpdateTenantInput {
     isDelete?: boolean;
 
     /**
-     * 应用Id
-     *
-     * @type {number}
-     * @memberof UpdateTenantInput
-     */
-    appId?: number | null;
-
-    /**
-     * 用户Id
+     * 租管用户Id
      *
      * @type {number}
      * @memberof UpdateTenantInput
@@ -192,6 +184,118 @@ export interface UpdateTenantInput {
      * @memberof UpdateTenantInput
      */
     orgPid?: number;
+
+    /**
+     * 系统图标
+     *
+     * @type {string}
+     * @memberof UpdateTenantInput
+     */
+    logo: string;
+
+    /**
+     * 主标题
+     *
+     * @type {string}
+     * @memberof UpdateTenantInput
+     */
+    title?: string | null;
+
+    /**
+     * 副标题
+     *
+     * @type {string}
+     * @memberof UpdateTenantInput
+     */
+    viceTitle?: string | null;
+
+    /**
+     * 副描述
+     *
+     * @type {string}
+     * @memberof UpdateTenantInput
+     */
+    viceDesc?: string | null;
+
+    /**
+     * 版权信息
+     *
+     * @type {string}
+     * @memberof UpdateTenantInput
+     */
+    copyright?: string | null;
+
+    /**
+     * ICP备案号
+     *
+     * @type {string}
+     * @memberof UpdateTenantInput
+     */
+    icp?: string | null;
+
+    /**
+     * ICP地址
+     *
+     * @type {string}
+     * @memberof UpdateTenantInput
+     */
+    icpUrl?: string | null;
+
+    /**
+     * 水印
+     *
+     * @type {string}
+     * @memberof UpdateTenantInput
+     */
+    watermark?: string | null;
+
+    /**
+     * 版本号
+     *
+     * @type {string}
+     * @memberof UpdateTenantInput
+     */
+    version?: string | null;
+
+    /**
+     * 主题颜色
+     *
+     * @type {string}
+     * @memberof UpdateTenantInput
+     */
+    themeColor?: string | null;
+
+    /**
+     * 布局模式
+     *
+     * @type {string}
+     * @memberof UpdateTenantInput
+     */
+    layout?: string | null;
+
+    /**
+     * 页面动画
+     *
+     * @type {string}
+     * @memberof UpdateTenantInput
+     */
+    animation?: string | null;
+
+    /**
+     * 图形验证码
+     *
+     * @type {boolean}
+     * @memberof UpdateTenantInput
+     */
+    captcha?: boolean;
+
+    /**
+     * 登录二次验证
+     *
+     * @type {boolean}
+     * @memberof UpdateTenantInput
+     */
+    secondVer?: boolean;
 
     /**
      * 真实姓名

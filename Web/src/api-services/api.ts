@@ -13,7 +13,6 @@
  */
 export * from './apis/apijsonapi';
 export * from './apis/alipay-api';
-export * from './apis/sys-app-api';
 export * from './apis/sys-auth-api';
 export * from './apis/sys-cache-api';
 export * from './apis/sys-code-gen-api';

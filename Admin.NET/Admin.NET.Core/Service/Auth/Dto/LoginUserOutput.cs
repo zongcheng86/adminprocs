@@ -12,9 +12,14 @@ namespace Admin.NET.Core.Service;
 public class LoginUserOutput
 {
     /// <summary>
-    /// 用户id
+    /// 用户Id
     /// </summary>
     public long Id { get; set; }
+
+    /// <summary>
+    /// 租户Id
+    /// </summary>
+    public long? TenantId { get; set; }
 
     /// <summary>
     /// 账号名称

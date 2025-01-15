@@ -157,7 +157,7 @@ public class SysDictDataService : IDynamicApiController, ITransient
         if (dictDataList == null)
         {
             dictDataList = await _sysDictDataRep.AsQueryable().ClearFilter()
-                .InnerJoin<SysDictType>((u , a) => u.DictTypeId == a.Id)
+                .InnerJoin<SysDictType>((u, a) => u.DictTypeId == a.Id)
                 .Where((u, a) => a.SysFlag == YesNoEnum.Y || u.TenantId == _userManager.TenantId)
                 .Where(u => u.DictTypeId == dictTypeId).OrderBy(u => new { u.OrderNo, u.Code }).ToListAsync();
             _sysCacheService.Set($"{CacheConst.KeyDict}{dictType.Code}", dictDataList);

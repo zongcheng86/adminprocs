@@ -548,4 +548,101 @@ public class SysTenantService : IDynamicApiController, ITransient
             return sqlSugarScopeProvider;
         }
     }
+
+    /// <summary>
+    /// 获取系统信息 🔖
+    /// </summary>
+    /// <returns></returns>
+    [SuppressMonitor]
+    [AllowAnonymous]
+    [DisplayName("获取系统信息")]
+    public async Task<dynamic> GetSysInfo(long tenantId)
+    {
+        //// 还可以根据域名判断租户
+        //var host = App.HttpContext.Request.Host.ToString();
+
+        if (tenantId < 1 && App.User != null) tenantId = long.Parse(App.User?.FindFirst(ClaimConst.TenantId)?.Value ?? "0");
+        if (tenantId < 1) tenantId = SqlSugarConst.DefaultTenantId;
+        var tenant = await _sysTenantRep.GetFirstAsync(u => u.Id == tenantId);
+        if (tenant == null) return "";
+
+        // 获取首页轮播图列表
+
+        var forceChangePassword = await _sysConfigService.GetConfigValueByCode<bool>(ConfigConst.SysForceChangePassword); // 强制修改密码
+        var passwordExpirationTime = await _sysConfigService.GetConfigValueByCode<int>(ConfigConst.SysPasswordExpirationTime); // 密码有效期
+        var publicKey = App.GetConfig<string>("Cryptogram:PublicKey", true); // 获取密码加解密公钥配置
+
+        return new
+        {
+            TenantId = tenant.Id,
+            tenant.Logo,
+            tenant.Title,
+            tenant.ViceTitle,
+            tenant.ViceDesc,
+            tenant.Copyright,
+            tenant.Icp,
+            tenant.IcpUrl,
+            tenant.Watermark,
+            tenant.Version,
+            tenant.ThemeColor,
+            tenant.Layout,
+            tenant.Animation,
+            tenant.Captcha,
+            tenant.SecondVer,
+            ForceChangePassword = forceChangePassword,
+            PasswordExpirationTime = passwordExpirationTime,
+            PublicKey = publicKey
+        };
+    }
+
+    /// <summary>
+    /// 保存系统信息 🔖
+    /// </summary>
+    /// <returns></returns>
+    [UnitOfWork]
+    [DisplayName("保存系统信息")]
+    public async Task SaveSysInfo(SysInfoInput input)
+    {
+        var tenantId = long.Parse(App.User?.FindFirst(ClaimConst.TenantId)?.Value ?? "0");
+        var tenant = await _sysTenantRep.GetFirstAsync(u => u.Id == tenantId);
+        _ = tenant ?? throw Oops.Oh(ErrorCodeEnum.D1002);
+
+        tenant = input.Adapt<SysTenant>();
+        tenant.Id = tenantId;
+
+        // logo 不为空才保存
+        if (!string.IsNullOrEmpty(input.LogoBase64))
+        {
+            // 旧图标文件相对路径
+            var oldSysLogoRelativeFilePath = tenant.Logo ?? "";
+            var oldSysLogoAbsoluteFilePath = Path.Combine(App.WebHostEnvironment.WebRootPath, oldSysLogoRelativeFilePath.TrimStart('/'));
+
+            var groups = Regex.Match(input.LogoBase64, @"data:image/(?<type>.+?);base64,(?<data>.+)").Groups;
+            //var type = groups["type"].Value;
+            var base64Data = groups["data"].Value;
+            var binData = Convert.FromBase64String(base64Data);
+            // 根据文件名取扩展名
+            var ext = string.IsNullOrWhiteSpace(input.LogoFileName) ? ".png" : Path.GetExtension(input.LogoFileName);
+            // 本地图标保存路径
+            var path = "upload";
+            var fileName = $"{input.Title}-logo{ext}".ToLower();
+            var absoluteFilePath = Path.Combine(App.WebHostEnvironment.WebRootPath, path, fileName);
+
+            // 删除已存在文件
+            if (File.Exists(oldSysLogoAbsoluteFilePath))
+                File.Delete(oldSysLogoAbsoluteFilePath);
+
+            // 创建文件夹
+            var absoluteFileDir = Path.GetDirectoryName(absoluteFilePath);
+            if (!Directory.Exists(absoluteFileDir))
+                Directory.CreateDirectory(absoluteFileDir);
+
+            // 保存图标文件
+            await File.WriteAllBytesAsync(absoluteFilePath, binData);
+
+            // 保存图标配置
+            tenant.Logo = $"/{path}/{fileName}";
+        }
+        await _sysTenantRep.AsUpdateable(tenant).IgnoreColumns(ignoreAllNullColumns: true).ExecuteCommandAsync();
+    }
 }

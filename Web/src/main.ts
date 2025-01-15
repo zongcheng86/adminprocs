@@ -29,9 +29,9 @@ import 'jwchat/lib/style.css';
 import { disAutoConnect } from 'vue-plugin-hiprint';
 disAutoConnect();
 
-// 加载系统信息
-import { loadSysInfo } from '/@/utils/sysInfo';
-loadSysInfo();
+// // 加载系统信息
+// import { loadSysInfo } from '/@/utils/sysInfo';
+// loadSysInfo();
 
 const app = createApp(App);
 directive(app);

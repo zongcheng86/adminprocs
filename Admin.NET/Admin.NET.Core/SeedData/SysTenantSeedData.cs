@@ -31,8 +31,22 @@ public class SysTenantSeedData : ISqlSugarEntitySeedData<SysTenant>
                 DbType=defaultDbConfig.DbType,
                 Connection=defaultDbConfig.ConnectionString,
                 ConfigId=SqlSugarConst.MainConfigId,
-                Remark="系统默认",
-                CreateTime=DateTime.Parse("2022-02-10 00:00:00")
+                Remark="默认租户",
+                CreateTime=DateTime.Parse("2022-02-10 00:00:00"),
+                Logo = "/upload/logo.png",
+                Title = "Admin.NET.Pro",
+                ViceTitle = "Admin.NET",
+                ViceDesc = "站在巨人肩膀上的 .NET 通用权限开发框架",
+                Copyright = "Copyright © 2021-present Admin.NET All rights reserved.",
+                Icp = "省ICP备12345678号",
+                IcpUrl = "https://beian.miit.gov.cn",
+                Watermark = "Admin.NET",
+                Version = "v2.0.0",
+                ThemeColor = "#0f59a4",
+                Layout = "columns", // defaults|classic|transverse|columns
+                Animation = "fadeDown",
+                Captcha = true,
+                SecondVer = false
             },
         ];
     }

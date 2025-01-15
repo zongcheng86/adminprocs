@@ -3,15 +3,15 @@ import { storeToRefs } from 'pinia';
 import { useThemeConfig } from '/@/stores/themeConfig';
 import logoImg from '/@/assets/logo.png';
 
-import { SysConfigApi } from '/@/api-services';
+import { SysTenantApi } from '/@/api-services';
 import { feature, getAPI } from '/@/utils/axios-utils';
 
 const storesThemeConfig = useThemeConfig();
 const { themeConfig } = storeToRefs(storesThemeConfig);
 
 // 加载系统信息
-export async function loadSysInfo() {
-	const [err, res] = await feature(getAPI(SysConfigApi).apiSysConfigSysInfoGet());
+export async function loadSysInfo(tenantid: number) {
+	const [err, res] = await feature(getAPI(SysTenantApi).apiSysTenantSysInfoTenantIdGet(Number(tenantid)));
 	if (err) {
 		// 默认 logo 地址
 		themeConfig.value.logoUrl = logoImg;
@@ -20,37 +20,45 @@ export async function loadSysInfo() {
 		Local.set('themeConfig', storesThemeConfig.themeConfig);
 		return;
 	} else {
-		if (res.data.type != 'success') return;
+		if (res.data.type != 'success' || res.data.result == null) return;
 
 		const data = res.data.result;
 		// 系统logo
-		themeConfig.value.logoUrl = data.sysLogo;
+		themeConfig.value.logoUrl = data.logo;
 		// 主标题
-		themeConfig.value.globalTitle = data.sysTitle;
+		themeConfig.value.globalTitle = data.title;
 		// 副标题
-		themeConfig.value.globalViceTitle = data.sysViceTitle;
+		themeConfig.value.globalViceTitle = data.viceTitle;
 		// 系统说明
-		themeConfig.value.globalViceTitleMsg = data.sysViceDesc;
+		themeConfig.value.globalViceTitleMsg = data.viceDesc;
 		// Icp备案信息
-		themeConfig.value.icp = data.sysIcp;
-		themeConfig.value.icpUrl = data.sysIcpUrl;
+		themeConfig.value.icp = data.icp;
+		themeConfig.value.icpUrl = data.icpUrl;
 		// 水印
-		themeConfig.value.isWatermark = data.sysWatermark != null;
-		themeConfig.value.watermarkText = data.sysWatermark;
+		themeConfig.value.isWatermark = data.watermark != null;
+		themeConfig.value.watermarkText = data.watermark;
 		// 版权说明
-		themeConfig.value.copyright = data.sysCopyright;
+		themeConfig.value.copyright = data.copyright;
+		// 版本号
+		themeConfig.value.version = data.version;
+		// 全局主题
+		themeConfig.value.primary = data.themeColor;
+		// 布局切换
+		themeConfig.value.layout = data.layout;
+		// 面切动画
+		themeConfig.value.animation = data.animation;
 		// 登录验证
-		themeConfig.value.secondVer = data.sysSecondVer;
-		themeConfig.value.captcha = data.sysCaptcha;
+		themeConfig.value.secondVer = data.secondVer;
+		themeConfig.value.captcha = data.captcha;
 		// 开启强制修改密码
-		themeConfig.value.forceChangePassword = data.sysForceChangePassword;
+		themeConfig.value.forceChangePassword = data.forceChangePassword;
 		// 是否验证密码有效期
-		themeConfig.value.passwordExpirationTime = data.sysPasswordExpirationTime;
+		themeConfig.value.passwordExpirationTime = data.passwordExpirationTime;
 		// 密码加解密公匙
 		window.__env__.VITE_SM_PUBLIC_KEY = data.publicKey;
 
 		// 更新 favicon
-		updateFavicon(data.sysLogo);
+		updateFavicon(data.logo);
 
 		// 保存配置
 		Local.remove('themeConfig');

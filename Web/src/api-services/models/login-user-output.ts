@@ -22,12 +22,20 @@ import { AccountTypeEnum } from './account-type-enum';
 export interface LoginUserOutput {
 
     /**
-     * 用户id
+     * 用户Id
      *
      * @type {number}
      * @memberof LoginUserOutput
      */
     id?: number;
+
+    /**
+     * 租户Id
+     *
+     * @type {number}
+     * @memberof LoginUserOutput
+     */
+    tenantId?: number | null;
 
     /**
      * 账号名称
