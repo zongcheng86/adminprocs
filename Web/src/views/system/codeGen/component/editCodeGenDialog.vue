@@ -79,7 +79,7 @@
 								</el-form-item>
 							</el-col>
 							<el-col :xs="24" :sm="12" :md="12" :lg="12" :xl="12" class="mb20">
-									<el-form-item label="Name字段" prop="treeName" :rules="[{ required: true, message: '请选择树控件Name字段', trigger: 'blur' }]">
+									<el-form-item label="Name字段" prop="treeName">
 										<template v-slot:label>
 										<div>
 											Name字段
