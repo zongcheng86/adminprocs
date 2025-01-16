@@ -411,7 +411,4 @@ const updateDictSession = async () => {
 	flex-direction: column;
 	height: 100%;
 }
-:deep(.vxe-grid--layout-body-wrapper .vxe-grid--layout-body-content-wrapper) {
-	overflow: hidden;
-}
 </style>
