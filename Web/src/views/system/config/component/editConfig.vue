@@ -93,10 +93,10 @@
 
 <script lang="ts" setup name="sysEditConfig">
 import { reactive, ref } from 'vue';
-import { ElMessage } from "element-plus";
+import { ElMessage } from 'element-plus';
 import { getAPI } from '/@/utils/axios-utils';
 import { SysConfigApi } from '/@/api-services/api';
-import { ConfigOutput } from "/@/api-services/models";
+import { ConfigOutput } from '/@/api-services/models';
 
 const props = defineProps({
 	title: String,
@@ -128,12 +128,14 @@ const cancel = () => {
 
 // 更新默认值
 const updateDefault = () => {
-	getAPI(SysConfigApi).apiSysConfigUpdateDefaultPost({
-		id: state.ruleForm.id,
-		defaultValue: state.ruleForm.value
-	} as any).then((res: any) => {
-		if (res.data.code == 200) ElMessage.success('更新成功');
-	});
+	getAPI(SysConfigApi)
+		.apiSysConfigUpdateDefaultPost({
+			id: state.ruleForm.id,
+			defaultValue: state.ruleForm.value,
+		} as any)
+		.then((res: any) => {
+			if (res.data.code == 200) ElMessage.success('更新成功');
+		});
 };
 
 // 提交

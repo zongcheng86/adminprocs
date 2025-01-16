@@ -79,16 +79,16 @@
 								</el-form-item>
 							</el-col>
 							<el-col :xs="24" :sm="12" :md="12" :lg="12" :xl="12" class="mb20">
-									<el-form-item label="Name字段" prop="treeName">
-										<template v-slot:label>
+								<el-form-item label="Name字段" prop="treeName">
+									<template v-slot:label>
 										<div>
 											Name字段
 											<el-tooltip raw-content content="本表作为树控件的树属性Name字段。" placement="top">
 												<el-icon size="16" style="margin-right: 3px; display: inline; vertical-align: middle"><ele-QuestionFilled /></el-icon>
 											</el-tooltip>
 										</div>
-									    </template>
-										<el-select v-model="state.ruleForm.treeName" @change="treeNameChanged" value-key="value" filterable clearable class="w100">
+									</template>
+									<el-select v-model="state.ruleForm.treeName" @change="treeNameChanged" value-key="value" filterable clearable class="w100">
 										<el-option v-for="item in state.columnData" :key="item.columnName" :label="item.columnName + ' ( ' + item.columnName + ' ) [' + item.columnComment + ']'" :value="item" />
 									</el-select>
 								</el-form-item>
@@ -108,15 +108,17 @@
 							</el-col>
 							<el-col :xs="24" :sm="12" :md="12" :lg="12" :xl="12" class="mb20">
 								<el-form-item label="父级菜单" prop="menuPid">
-									<el-cascader :options="state.menuData"
-												 :props="cascaderProps"
-												 placeholder="请选择上级菜单"
-												 :disabled="!state.ruleForm.generateMenu"
-												 filterable
-												 clearable
-												 class="w100"
-												 v-model="state.ruleForm.menuPid"
-												 @change="menuChange">
+									<el-cascader
+										:options="state.menuData"
+										:props="cascaderProps"
+										placeholder="请选择上级菜单"
+										:disabled="!state.ruleForm.generateMenu"
+										filterable
+										clearable
+										class="w100"
+										v-model="state.ruleForm.menuPid"
+										@change="menuChange"
+									>
 										<template #default="{ node, data }">
 											<span>{{ data.title }}</span>
 											<span v-if="!node.isLeaf"> ({{ data.children.length }}) </span>

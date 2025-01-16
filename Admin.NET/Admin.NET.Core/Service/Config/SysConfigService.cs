@@ -257,7 +257,7 @@ public class SysConfigService : IDynamicApiController, ITransient
         if (config == null) return;
 
         config.Value = value;
-       await UpdateConfig(config.Adapt<UpdateConfigInput>());
+        await UpdateConfig(config.Adapt<UpdateConfigInput>());
 
         RemoveConfigCache(config);
     }

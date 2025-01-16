@@ -15,21 +15,21 @@ namespace Admin.NET.Core;
 public partial class SysConfigValue : EntityTenant
 {
     /// <summary>
-    /// 配置Id
+    /// 系统配置Id
     /// </summary>
-    [SugarColumn(ColumnDescription = "配置Id")]
+    [SugarColumn(ColumnDescription = "系统配置Id")]
     public long ConfigId { get; set; }
 
     /// <summary>
-    /// 属性默认值
-    /// </summary>
-    [MaxLength(64)]
-    [SugarColumn(ColumnDescription = "属性默认值", Length = 512)]
-    public string? Value { get; set; }
-
-    /// <summary>
-    /// 配置
+    /// 系统配置
     /// </summary>
     [Navigate(NavigateType.OneToOne, nameof(ConfigId))]
     public SysConfig Config { get; set; }
+
+    /// <summary>
+    /// 参数默认值
+    /// </summary>
+    [MaxLength(64)]
+    [SugarColumn(ColumnDescription = "参数默认值", Length = 512)]
+    public string? Value { get; set; }
 }
