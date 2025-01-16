@@ -11,69 +11,53 @@
  * https://github.com/swagger-api/swagger-codegen.git
  * Do not edit the class manually.
  */
-
-import { SysConfig } from './sys-config';
- /**
+import { ConfigOutput } from './config-output';
+/**
  * 分页泛型集合
- *
  * @export
- * @interface SqlSugarPagedListSysConfig
+ * @interface SqlSugarPagedListConfigOutput
  */
-export interface SqlSugarPagedListSysConfig {
-
+export interface SqlSugarPagedListConfigOutput {
     /**
      * 页码
-     *
      * @type {number}
-     * @memberof SqlSugarPagedListSysConfig
+     * @memberof SqlSugarPagedListConfigOutput
      */
     page?: number;
-
     /**
      * 页容量
-     *
      * @type {number}
-     * @memberof SqlSugarPagedListSysConfig
+     * @memberof SqlSugarPagedListConfigOutput
      */
     pageSize?: number;
-
     /**
      * 总条数
-     *
      * @type {number}
-     * @memberof SqlSugarPagedListSysConfig
+     * @memberof SqlSugarPagedListConfigOutput
      */
     total?: number;
-
     /**
      * 总页数
-     *
      * @type {number}
-     * @memberof SqlSugarPagedListSysConfig
+     * @memberof SqlSugarPagedListConfigOutput
      */
     totalPages?: number;
-
     /**
      * 当前页集合
-     *
-     * @type {Array<SysConfig>}
-     * @memberof SqlSugarPagedListSysConfig
+     * @type {Array<ConfigOutput>}
+     * @memberof SqlSugarPagedListConfigOutput
      */
-    items?: Array<SysConfig> | null;
-
+    items?: Array<ConfigOutput> | null;
     /**
      * 是否有上一页
-     *
      * @type {boolean}
-     * @memberof SqlSugarPagedListSysConfig
+     * @memberof SqlSugarPagedListConfigOutput
      */
     hasPrevPage?: boolean;
-
     /**
      * 是否有下一页
-     *
      * @type {boolean}
-     * @memberof SqlSugarPagedListSysConfig
+     * @memberof SqlSugarPagedListConfigOutput
      */
     hasNextPage?: boolean;
 }

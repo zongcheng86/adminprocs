@@ -34,3 +34,8 @@
 	--w-e-modal-button-bg-color: var(--el-color-primary) !important;
 	--w-e-modal-button-border-color: var(--el-color-primary) !important;
 }
+
+// 解决vxe-grid组件滚动条问题
+.vxe-grid--layout-body-wrapper .vxe-grid--layout-body-content-wrapper {
+	overflow: hidden;
+}

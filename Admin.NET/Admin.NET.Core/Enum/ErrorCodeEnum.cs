@@ -542,6 +542,12 @@ public enum ErrorCodeEnum
     D9001,
 
     /// <summary>
+    /// 禁止越权操作系统内置参数
+    /// </summary>
+    [ErrorCodeItemMetadata("禁止越权操作系统内置参数")]
+    D9002,
+
+    /// <summary>
     /// 已存在同名任务调度
     /// </summary>
     [ErrorCodeItemMetadata("已存在同名任务调度")]

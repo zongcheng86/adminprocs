@@ -12,14 +12,21 @@ namespace Admin.NET.Core.Service;
 [ApiDescriptionSettings(Order = 440, Description = "参数配置")]
 public class SysConfigService : IDynamicApiController, ITransient
 {
+    private readonly UserManager _userManager;
     private readonly SysCacheService _sysCacheService;
     private readonly SqlSugarRepository<SysConfig> _sysConfigRep;
+    private readonly SqlSugarRepository<SysConfigValue> _sysConfigValueRep;
 
-    public SysConfigService(SysCacheService sysCacheService,
+    public SysConfigService(
+        UserManager userManager,
+        SysCacheService sysCacheService,
+        SqlSugarRepository<SysConfigValue> sysConfigValueRep,
         SqlSugarRepository<SysConfig> sysConfigRep)
     {
+        _sysConfigValueRep = sysConfigValueRep;
         _sysCacheService = sysCacheService;
         _sysConfigRep = sysConfigRep;
+        _userManager = userManager;
     }
 
     /// <summary>
@@ -28,9 +35,10 @@ public class SysConfigService : IDynamicApiController, ITransient
     /// <param name="input"></param>
     /// <returns></returns>
     [DisplayName("获取参数配置分页列表")]
-    public async Task<SqlSugarPagedList<SysConfig>> Page(PageConfigInput input)
+    public async Task<SqlSugarPagedList<ConfigOutput>> Page(PageConfigInput input)
     {
-        return await _sysConfigRep.AsQueryable()
+        var query = await GetConfigQueryable();
+        return await query.WhereIF(!_userManager.SuperAdmin, u => u.SysFlag == YesNoEnum.N)
             .Where(u => u.GroupCode != ConfigConst.SysWebConfigGroup || u.GroupCode == null) // 不显示 WebConfig 分组
             .WhereIF(!string.IsNullOrWhiteSpace(input.Name?.Trim()), u => u.Name.Contains(input.Name))
             .WhereIF(!string.IsNullOrWhiteSpace(input.Code?.Trim()), u => u.Code.Contains(input.Code))
@@ -44,10 +52,10 @@ public class SysConfigService : IDynamicApiController, ITransient
     /// </summary>
     /// <returns></returns>
     [DisplayName("获取参数配置列表")]
-    public async Task<List<SysConfig>> List(PageConfigInput input)
+    public async Task<List<ConfigOutput>> List(PageConfigInput input)
     {
-        return await _sysConfigRep.AsQueryable()
-            .WhereIF(!string.IsNullOrWhiteSpace(input.GroupCode?.Trim()), u => u.GroupCode.Equals(input.GroupCode))
+        var query = await GetConfigQueryable();
+        return await query.WhereIF(!string.IsNullOrWhiteSpace(input.GroupCode?.Trim()), u => u.GroupCode.Equals(input.GroupCode))
             .ToListAsync();
     }
 
@@ -60,9 +68,9 @@ public class SysConfigService : IDynamicApiController, ITransient
     [DisplayName("增加参数配置")]
     public async Task AddConfig(AddConfigInput input)
     {
+        if (input.SysFlag == YesNoEnum.Y && !_userManager.SuperAdmin) throw Oops.Oh(ErrorCodeEnum.D9002);
         var isExist = await _sysConfigRep.IsAnyAsync(u => u.Name == input.Name || u.Code == input.Code);
         if (isExist) throw Oops.Oh(ErrorCodeEnum.D9000);
-
         await _sysConfigRep.InsertAsync(input.Adapt<SysConfig>());
     }
 
@@ -76,6 +84,7 @@ public class SysConfigService : IDynamicApiController, ITransient
     [UnitOfWork]
     public async Task UpdateConfig(UpdateConfigInput input)
     {
+        if (input.SysFlag == YesNoEnum.Y && !_userManager.SuperAdmin) throw Oops.Oh(ErrorCodeEnum.D9002);
         var isExist = await _sysConfigRep.IsAnyAsync(u => (u.Name == input.Name || u.Code == input.Code) && u.Id != input.Id);
         if (isExist) throw Oops.Oh(ErrorCodeEnum.D9000);
 
@@ -92,8 +101,49 @@ public class SysConfigService : IDynamicApiController, ITransient
         //}
 
         var config = input.Adapt<SysConfig>();
-        await _sysConfigRep.AsUpdateable(config).IgnoreColumns(true).ExecuteCommandAsync();
+        if (input.SysFlag != YesNoEnum.Y)
+        {
+            config.Value = null;
+            var tenantId = _userManager.TenantId;
+            if (tenantId <= 0) tenantId = SqlSugarConst.DefaultTenantId;
+            var configValue = await _sysConfigValueRep.AsQueryable().ClearFilter().Where(u => u.TenantId == tenantId).SingleAsync(u => u.ConfigId == config.Id);
+            if (configValue == null)
+            {
+                await _sysConfigValueRep.InsertAsync(new SysConfigValue()
+                {
+                    ConfigId = config.Id,
+                    Value = input.Value
+                });
+            }
+            else
+            {
+                configValue.Value = input.Value;
+                await _sysConfigValueRep.UpdateAsync(configValue);
+            }
+        }
+        else
+        {
+            await _sysConfigValueRep.DeleteAsync(u => u.ConfigId == config.Id);
+        }
+        // 非超管用户仅修改参数值
+        if (_userManager.SuperAdmin) await _sysConfigRep.AsUpdateable(config).IgnoreColumnsIF(input.SysFlag != YesNoEnum.Y, u => u.Value).ExecuteCommandAsync();
+        RemoveConfigCache(config);
+    }
 
+    /// <summary>
+    /// 更新参数默认值 🔖
+    /// </summary>
+    /// <param name="input"></param>
+    /// <returns></returns>
+    [ApiDescriptionSettings(Name = "UpdateDefault"), HttpPost]
+    [DisplayName("更新参数默认值")]
+    [UnitOfWork]
+    public async Task UpdateDefaultConfig(UpdateDefaultValueInput input)
+    {
+        var config = await _sysConfigRep.GetByIdAsync(input.Id) ?? throw Oops.Oh(ErrorCodeEnum.D1002);
+        if (config.SysFlag == YesNoEnum.Y && !_userManager.SuperAdmin) throw Oops.Oh(ErrorCodeEnum.D9002);
+        config.Value = input.DefaultValue;
+        await _sysConfigRep.UpdateAsync(config);
         RemoveConfigCache(config);
     }
 
@@ -111,6 +161,7 @@ public class SysConfigService : IDynamicApiController, ITransient
         if (config.SysFlag == YesNoEnum.Y) throw Oops.Oh(ErrorCodeEnum.D9001);
 
         await _sysConfigRep.DeleteAsync(config);
+        await _sysConfigValueRep.DeleteAsync(u => u.ConfigId == config.Id);
 
         RemoveConfigCache(config);
     }
@@ -131,6 +182,7 @@ public class SysConfigService : IDynamicApiController, ITransient
             if (config.SysFlag == YesNoEnum.Y) continue;
 
             await _sysConfigRep.DeleteAsync(config);
+            await _sysConfigValueRep.DeleteAsync(u => u.ConfigId == id);
 
             RemoveConfigCache(config);
         }
@@ -155,7 +207,8 @@ public class SysConfigService : IDynamicApiController, ITransient
     [NonAction]
     public async Task<SysConfig> GetConfig(string code)
     {
-        return await _sysConfigRep.GetFirstAsync(u => u.Code == code);
+        var query = await GetConfigQueryable();
+        return await query.FirstAsync(u => u.Code == code);
     }
 
     /// <summary>
@@ -182,8 +235,9 @@ public class SysConfigService : IDynamicApiController, ITransient
         var value = _sysCacheService.Get<string>($"{CacheConst.KeyConfig}{code}");
         if (string.IsNullOrEmpty(value))
         {
-            var config = await _sysConfigRep.CopyNew().GetFirstAsync(u => u.Code == code);
-            value = config != null ? config.Value : default;
+            var query = await GetConfigQueryable();
+            var config = await query.FirstAsync(u => u.Code == code);
+            value = config?.Value;
             _sysCacheService.Set($"{CacheConst.KeyConfig}{code}", value);
         }
         if (string.IsNullOrWhiteSpace(value)) return default;
@@ -203,7 +257,7 @@ public class SysConfigService : IDynamicApiController, ITransient
         if (config == null) return;
 
         config.Value = value;
-        await _sysConfigRep.AsUpdateable(config).ExecuteCommandAsync();
+       await UpdateConfig(config.Adapt<UpdateConfigInput>());
 
         RemoveConfigCache(config);
     }
@@ -215,7 +269,8 @@ public class SysConfigService : IDynamicApiController, ITransient
     [DisplayName("获取分组列表")]
     public async Task<List<string>> GetGroupList()
     {
-        return await _sysConfigRep.AsQueryable()
+        var query = await GetConfigQueryable();
+        return await query
             .Where(u => u.GroupCode != ConfigConst.SysWebConfigGroup || u.GroupCode == null) // 不显示 WebConfig 分组
             .GroupBy(u => u.GroupCode)
             .Select(u => u.GroupCode).ToListAsync();
@@ -259,9 +314,43 @@ public class SysConfigService : IDynamicApiController, ITransient
             var configInfo = await _sysConfigRep.GetFirstAsync(u => u.Code == config.Code);
             if (configInfo == null) continue;
 
-            await _sysConfigRep.AsUpdateable().SetColumns(u => u.Value == config.Value).Where(u => u.Code == config.Code).ExecuteCommandAsync();
+            configInfo.Value = config.Value;
+            await UpdateConfig(configInfo.Adapt<UpdateConfigInput>());
             RemoveConfigCache(configInfo);
         }
+    }
+
+    /// <summary>
+    /// 获取参数配置查询器
+    /// </summary>
+    /// <returns></returns>
+    [NonAction]
+    public Task<ISugarQueryable<ConfigOutput>> GetConfigQueryable()
+    {
+        var tenantId = _userManager.TenantId;
+        if (_userManager.TenantId <= 0) tenantId = SqlSugarConst.DefaultTenantId;
+        return Task.FromResult(
+            _sysConfigRep.AsQueryable()
+                .LeftJoin<SysConfigValue>((u, w) => u.Id == w.ConfigId).ClearFilter()
+                .Where((u, w) => w.TenantId == null || w.TenantId == tenantId)
+                .Select((u, w) => new ConfigOutput
+                {
+                    Id = u.Id,
+                    Name = u.Name,
+                    Code = u.Code,
+                    GroupCode = u.GroupCode,
+                    SysFlag = u.SysFlag,
+                    Remark = u.Remark,
+                    DefaultValue = u.Value,
+                    Value = w.Value ?? u.Value,
+                    CreateTime = SqlFunc.IIF(u.SysFlag == YesNoEnum.Y, u.CreateTime, w.CreateTime),
+                    UpdateTime = SqlFunc.IIF(u.SysFlag == YesNoEnum.Y, u.UpdateTime, w.UpdateTime),
+                    CreateUserId = SqlFunc.IIF(u.SysFlag == YesNoEnum.Y, u.CreateUserId, w.CreateUserId),
+                    CreateUserName = SqlFunc.IIF(u.SysFlag == YesNoEnum.Y, u.CreateUserName, w.CreateUserName),
+                    UpdateUserId = SqlFunc.IIF(u.SysFlag == YesNoEnum.Y, u.UpdateUserId, w.UpdateUserId),
+                    UpdateUserName = SqlFunc.IIF(u.SysFlag == YesNoEnum.Y, u.UpdateUserName, w.UpdateUserName),
+                })
+        );
     }
 
     /// <summary>
