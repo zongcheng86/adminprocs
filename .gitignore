@@ -46,4 +46,3 @@ node_modules/
 /App/unpackage
 .history
 /package-lock.json
-/Admin.NET/Admin.NET.Core/Utils/Config.cs

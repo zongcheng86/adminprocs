@@ -121,8 +121,11 @@ if (@column.QueryWhether == "Y"){
         @:list.Items.ForEach(t =>{
 
         @foreach (var column in Model.TableField){
-             if(@column.EffectType == "ForeignKey"||@column.EffectType == "ApiTreeSelector"){ 
+             if(@column.EffectType == "ForeignKey"){ 
              @:t.@(@column.PropertyName)@(@column.FkColumnName) =_@(@column.LowerFkEntityName)Rep.GetFirst(f => f.@(@column.FkLinkColumnName) == t.@(@column.PropertyName)).@(@column.FkColumnName);
+             }
+             else if(@column.EffectType == "ApiTreeSelector"){ 
+             @:t.@(@column.PropertyName)@(@column.FkColumnName) =_@(@column.LowerFkEntityName)Rep.GetFirst(f => f.@(@column.DisplayColumn) == t.@(@column.PropertyName)).@(@column.FkColumnName);
              }
         }
         @:});
