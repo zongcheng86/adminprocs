@@ -6,7 +6,7 @@
 
 		<splitpanes>
 			<pane size="20">
-				<el-card shadow="hover" header="缓存列表" v-loading="state.loading" style="height: 100%" body-style="height:100%; overflow:auto">
+				<el-card shadow="hover" header="缓存列表" v-loading="state.loading" style="height: 100%" body-style="height: calc(100% - 60px); overflow:auto">
 					<template #header>
 						<div class="card-header">
 							<span>缓存列表</span>
