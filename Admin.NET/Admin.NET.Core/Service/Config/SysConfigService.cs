@@ -35,11 +35,10 @@ public class SysConfigService : IDynamicApiController, ITransient
     /// <param name="input"></param>
     /// <returns></returns>
     [DisplayName("获取参数配置分页列表")]
-    public async Task<SqlSugarPagedList<SysConfig>> Page(PageConfigInput input)
+    public async Task<SqlSugarPagedList<ConfigOutput>> Page(PageConfigInput input)
     {
         var query = await GetConfigQueryable();
-        return await query
-            .WhereIF(!_userManager.SuperAdmin, u => u.SysFlag == YesNoEnum.N)
+        return await query.WhereIF(!_userManager.SuperAdmin, u => u.SysFlag == YesNoEnum.N)
             .Where(u => u.GroupCode != ConfigConst.SysWebConfigGroup || u.GroupCode == null) // 不显示 WebConfig 分组
             .WhereIF(!string.IsNullOrWhiteSpace(input.Name?.Trim()), u => u.Name.Contains(input.Name))
             .WhereIF(!string.IsNullOrWhiteSpace(input.Code?.Trim()), u => u.Code.Contains(input.Code))
@@ -53,11 +52,10 @@ public class SysConfigService : IDynamicApiController, ITransient
     /// </summary>
     /// <returns></returns>
     [DisplayName("获取参数配置列表")]
-    public async Task<List<SysConfig>> List(PageConfigInput input)
+    public async Task<List<ConfigOutput>> List(PageConfigInput input)
     {
         var query = await GetConfigQueryable();
-        return await query
-            .WhereIF(!string.IsNullOrWhiteSpace(input.GroupCode?.Trim()), u => u.GroupCode.Equals(input.GroupCode))
+        return await query.WhereIF(!string.IsNullOrWhiteSpace(input.GroupCode?.Trim()), u => u.GroupCode.Equals(input.GroupCode))
             .ToListAsync();
     }
 
@@ -114,12 +112,12 @@ public class SysConfigService : IDynamicApiController, ITransient
                 await _sysConfigValueRep.InsertAsync(new SysConfigValue()
                 {
                     ConfigId = config.Id,
-                    Value = config.Value
+                    Value = input.Value
                 });
             }
             else
             {
-                configValue.Value = config.Value;
+                configValue.Value = input.Value;
                 await _sysConfigValueRep.UpdateAsync(configValue);
             }
         }
@@ -127,8 +125,25 @@ public class SysConfigService : IDynamicApiController, ITransient
         {
             await _sysConfigValueRep.DeleteAsync(u => u.ConfigId == config.Id);
         }
-        await _sysConfigRep.AsUpdateable(config).ExecuteCommandAsync();
+        // 非超管用户仅修改参数值
+        if (_userManager.SuperAdmin) await _sysConfigRep.AsUpdateable(config).IgnoreColumnsIF(input.SysFlag != YesNoEnum.Y, u => u.Value).ExecuteCommandAsync();
+        RemoveConfigCache(config);
+    }
 
+    /// <summary>
+    /// 更新参数默认值 🔖
+    /// </summary>
+    /// <param name="input"></param>
+    /// <returns></returns>
+    [ApiDescriptionSettings(Name = "UpdateDefault"), HttpPost]
+    [DisplayName("更新参数默认值")]
+    [UnitOfWork]
+    public async Task UpdateDefaultConfig(UpdateDefaultValueInput input)
+    {
+        var config = await _sysConfigRep.GetByIdAsync(input.Id) ?? throw Oops.Oh(ErrorCodeEnum.D1002);
+        if (config.SysFlag == YesNoEnum.Y && !_userManager.SuperAdmin) throw Oops.Oh(ErrorCodeEnum.D9002);
+        config.Value = input.DefaultValue;
+        await _sysConfigRep.UpdateAsync(config);
         RemoveConfigCache(config);
     }
 
@@ -310,7 +325,7 @@ public class SysConfigService : IDynamicApiController, ITransient
     /// </summary>
     /// <returns></returns>
     [NonAction]
-    public Task<ISugarQueryable<SysConfig>> GetConfigQueryable()
+    public Task<ISugarQueryable<ConfigOutput>> GetConfigQueryable()
     {
         var tenantId = _userManager.TenantId;
         if (_userManager.TenantId <= 0) tenantId = SqlSugarConst.DefaultTenantId;
@@ -318,7 +333,7 @@ public class SysConfigService : IDynamicApiController, ITransient
             _sysConfigRep.AsQueryable()
                 .LeftJoin<SysConfigValue>((u, w) => u.Id == w.ConfigId).ClearFilter()
                 .Where((u, w) => w.TenantId == null || w.TenantId == tenantId)
-                .Select((u, w) => new SysConfig
+                .Select((u, w) => new ConfigOutput
                 {
                     Id = u.Id,
                     Name = u.Name,
@@ -326,6 +341,7 @@ public class SysConfigService : IDynamicApiController, ITransient
                     GroupCode = u.GroupCode,
                     SysFlag = u.SysFlag,
                     Remark = u.Remark,
+                    DefaultValue = u.Value,
                     Value = w.Value ?? u.Value,
                     CreateTime = SqlFunc.IIF(u.SysFlag == YesNoEnum.Y, u.CreateTime, w.CreateTime),
                     UpdateTime = SqlFunc.IIF(u.SysFlag == YesNoEnum.Y, u.UpdateTime, w.UpdateTime),

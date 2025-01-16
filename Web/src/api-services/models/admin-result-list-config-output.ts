@@ -11,59 +11,47 @@
  * https://github.com/swagger-api/swagger-codegen.git
  * Do not edit the class manually.
  */
-
-import { SqlSugarPagedListSysConfig } from './sql-sugar-paged-list-sys-config';
- /**
+import { ConfigOutput } from './config-output';
+/**
  * 全局返回结果
- *
  * @export
- * @interface AdminResultSqlSugarPagedListSysConfig
+ * @interface AdminResultListConfigOutput
  */
-export interface AdminResultSqlSugarPagedListSysConfig {
-
+export interface AdminResultListConfigOutput {
     /**
      * 状态码
-     *
      * @type {number}
-     * @memberof AdminResultSqlSugarPagedListSysConfig
+     * @memberof AdminResultListConfigOutput
      */
     code?: number;
-
     /**
      * 类型success、warning、error
-     *
      * @type {string}
-     * @memberof AdminResultSqlSugarPagedListSysConfig
+     * @memberof AdminResultListConfigOutput
      */
     type?: string | null;
-
     /**
      * 错误信息
-     *
      * @type {string}
-     * @memberof AdminResultSqlSugarPagedListSysConfig
+     * @memberof AdminResultListConfigOutput
      */
     message?: string | null;
-
     /**
-     * @type {SqlSugarPagedListSysConfig}
-     * @memberof AdminResultSqlSugarPagedListSysConfig
+     * 数据
+     * @type {Array<ConfigOutput>}
+     * @memberof AdminResultListConfigOutput
      */
-    result?: SqlSugarPagedListSysConfig;
-
+    result?: Array<ConfigOutput> | null;
     /**
      * 附加数据
-     *
      * @type {any}
-     * @memberof AdminResultSqlSugarPagedListSysConfig
+     * @memberof AdminResultListConfigOutput
      */
     extras?: any | null;
-
     /**
      * 时间
-     *
      * @type {Date}
-     * @memberof AdminResultSqlSugarPagedListSysConfig
+     * @memberof AdminResultListConfigOutput
      */
     time?: Date;
 }
