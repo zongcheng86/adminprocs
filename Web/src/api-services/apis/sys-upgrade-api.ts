@@ -18,8 +18,8 @@ import { Configuration } from '../configuration';
 // @ts-ignore
 import { BASE_PATH, COLLECTION_FORMATS, RequestArgs, BaseAPI, RequiredError } from '../base';
 import { AddUpgradeInput } from '../models';
-import { AdminResultSqlSugarPagedListSysUpgrade } from '../models';
-import { AdminResultSysUpgrade } from '../models';
+import { AdminNETResultSqlSugarPagedListSysUpgrade } from '../models';
+import { AdminNETResultSysUpgrade } from '../models';
 import { DeleteUpgradeInput } from '../models';
 import { PageUpgradeInput } from '../models';
 import { UpdateUpgradeInput } from '../models';
@@ -356,7 +356,7 @@ export const SysUpgradeApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async apiSysUpgradeLastUnReadGet(options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => Promise<AxiosResponse<AdminResultSysUpgrade>>> {
+        async apiSysUpgradeLastUnReadGet(options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => Promise<AxiosResponse<AdminNETResultSysUpgrade>>> {
             const localVarAxiosArgs = await SysUpgradeApiAxiosParamCreator(configuration).apiSysUpgradeLastUnReadGet(options);
             return (axios: AxiosInstance = globalAxios, basePath: string = BASE_PATH) => {
                 const axiosRequestArgs :AxiosRequestConfig = {...localVarAxiosArgs.options, url: basePath + localVarAxiosArgs.url};
@@ -370,7 +370,7 @@ export const SysUpgradeApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async apiSysUpgradePagePost(body?: PageUpgradeInput, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => Promise<AxiosResponse<AdminResultSqlSugarPagedListSysUpgrade>>> {
+        async apiSysUpgradePagePost(body?: PageUpgradeInput, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => Promise<AxiosResponse<AdminNETResultSqlSugarPagedListSysUpgrade>>> {
             const localVarAxiosArgs = await SysUpgradeApiAxiosParamCreator(configuration).apiSysUpgradePagePost(body, options);
             return (axios: AxiosInstance = globalAxios, basePath: string = BASE_PATH) => {
                 const axiosRequestArgs :AxiosRequestConfig = {...localVarAxiosArgs.options, url: basePath + localVarAxiosArgs.url};
@@ -440,7 +440,7 @@ export const SysUpgradeApiFactory = function (configuration?: Configuration, bas
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async apiSysUpgradeLastUnReadGet(options?: AxiosRequestConfig): Promise<AxiosResponse<AdminResultSysUpgrade>> {
+        async apiSysUpgradeLastUnReadGet(options?: AxiosRequestConfig): Promise<AxiosResponse<AdminNETResultSysUpgrade>> {
             return SysUpgradeApiFp(configuration).apiSysUpgradeLastUnReadGet(options).then((request) => request(axios, basePath));
         },
         /**
@@ -450,7 +450,7 @@ export const SysUpgradeApiFactory = function (configuration?: Configuration, bas
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async apiSysUpgradePagePost(body?: PageUpgradeInput, options?: AxiosRequestConfig): Promise<AxiosResponse<AdminResultSqlSugarPagedListSysUpgrade>> {
+        async apiSysUpgradePagePost(body?: PageUpgradeInput, options?: AxiosRequestConfig): Promise<AxiosResponse<AdminNETResultSqlSugarPagedListSysUpgrade>> {
             return SysUpgradeApiFp(configuration).apiSysUpgradePagePost(body, options).then((request) => request(axios, basePath));
         },
         /**
@@ -512,7 +512,7 @@ export class SysUpgradeApi extends BaseAPI {
      * @throws {RequiredError}
      * @memberof SysUpgradeApi
      */
-    public async apiSysUpgradeLastUnReadGet(options?: AxiosRequestConfig) : Promise<AxiosResponse<AdminResultSysUpgrade>> {
+    public async apiSysUpgradeLastUnReadGet(options?: AxiosRequestConfig) : Promise<AxiosResponse<AdminNETResultSysUpgrade>> {
         return SysUpgradeApiFp(this.configuration).apiSysUpgradeLastUnReadGet(options).then((request) => request(this.axios, this.basePath));
     }
     /**
@@ -523,7 +523,7 @@ export class SysUpgradeApi extends BaseAPI {
      * @throws {RequiredError}
      * @memberof SysUpgradeApi
      */
-    public async apiSysUpgradePagePost(body?: PageUpgradeInput, options?: AxiosRequestConfig) : Promise<AxiosResponse<AdminResultSqlSugarPagedListSysUpgrade>> {
+    public async apiSysUpgradePagePost(body?: PageUpgradeInput, options?: AxiosRequestConfig) : Promise<AxiosResponse<AdminNETResultSqlSugarPagedListSysUpgrade>> {
         return SysUpgradeApiFp(this.configuration).apiSysUpgradePagePost(body, options).then((request) => request(this.axios, this.basePath));
     }
     /**

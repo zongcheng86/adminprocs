@@ -21,6 +21,14 @@
 export interface SysInfoInput {
 
     /**
+     * 租户Id
+     *
+     * @type {number}
+     * @memberof SysInfoInput
+     */
+    tenantId?: number;
+
+    /**
      * 图标（Data URI scheme base64 编码）
      *
      * @type {string}

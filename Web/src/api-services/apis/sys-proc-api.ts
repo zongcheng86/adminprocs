@@ -17,9 +17,9 @@ import { Configuration } from '../configuration';
 // Some imports not used depending on template conditions
 // @ts-ignore
 import { BASE_PATH, COLLECTION_FORMATS, RequestArgs, BaseAPI, RequiredError } from '../base';
-import { AdminResultDataSet } from '../models';
-import { AdminResultDataTable } from '../models';
-import { AdminResultIActionResult } from '../models';
+import { AdminNETResultDataSet } from '../models';
+import { AdminNETResultDataTable } from '../models';
+import { AdminNETResultIActionResult } from '../models';
 import { BaseProcInput } from '../models';
 import { ExportProcByTMPInput } from '../models';
 import { ExportProcInput } from '../models';
@@ -237,7 +237,7 @@ export const SysProcApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async apiSysProcCommonDataSetPost(body?: BaseProcInput, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => Promise<AxiosResponse<AdminResultDataSet>>> {
+        async apiSysProcCommonDataSetPost(body?: BaseProcInput, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => Promise<AxiosResponse<AdminNETResultDataSet>>> {
             const localVarAxiosArgs = await SysProcApiAxiosParamCreator(configuration).apiSysProcCommonDataSetPost(body, options);
             return (axios: AxiosInstance = globalAxios, basePath: string = BASE_PATH) => {
                 const axiosRequestArgs :AxiosRequestConfig = {...localVarAxiosArgs.options, url: basePath + localVarAxiosArgs.url};
@@ -251,7 +251,7 @@ export const SysProcApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async apiSysProcPocExport2Post(body?: ExportProcInput, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => Promise<AxiosResponse<AdminResultIActionResult>>> {
+        async apiSysProcPocExport2Post(body?: ExportProcInput, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => Promise<AxiosResponse<AdminNETResultIActionResult>>> {
             const localVarAxiosArgs = await SysProcApiAxiosParamCreator(configuration).apiSysProcPocExport2Post(body, options);
             return (axios: AxiosInstance = globalAxios, basePath: string = BASE_PATH) => {
                 const axiosRequestArgs :AxiosRequestConfig = {...localVarAxiosArgs.options, url: basePath + localVarAxiosArgs.url};
@@ -265,7 +265,7 @@ export const SysProcApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async apiSysProcPocExportPost(body?: ExportProcByTMPInput, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => Promise<AxiosResponse<AdminResultIActionResult>>> {
+        async apiSysProcPocExportPost(body?: ExportProcByTMPInput, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => Promise<AxiosResponse<AdminNETResultIActionResult>>> {
             const localVarAxiosArgs = await SysProcApiAxiosParamCreator(configuration).apiSysProcPocExportPost(body, options);
             return (axios: AxiosInstance = globalAxios, basePath: string = BASE_PATH) => {
                 const axiosRequestArgs :AxiosRequestConfig = {...localVarAxiosArgs.options, url: basePath + localVarAxiosArgs.url};
@@ -279,7 +279,7 @@ export const SysProcApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async apiSysProcProcTablePost(body?: BaseProcInput, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => Promise<AxiosResponse<AdminResultDataTable>>> {
+        async apiSysProcProcTablePost(body?: BaseProcInput, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => Promise<AxiosResponse<AdminNETResultDataTable>>> {
             const localVarAxiosArgs = await SysProcApiAxiosParamCreator(configuration).apiSysProcProcTablePost(body, options);
             return (axios: AxiosInstance = globalAxios, basePath: string = BASE_PATH) => {
                 const axiosRequestArgs :AxiosRequestConfig = {...localVarAxiosArgs.options, url: basePath + localVarAxiosArgs.url};
@@ -302,7 +302,7 @@ export const SysProcApiFactory = function (configuration?: Configuration, basePa
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async apiSysProcCommonDataSetPost(body?: BaseProcInput, options?: AxiosRequestConfig): Promise<AxiosResponse<AdminResultDataSet>> {
+        async apiSysProcCommonDataSetPost(body?: BaseProcInput, options?: AxiosRequestConfig): Promise<AxiosResponse<AdminNETResultDataSet>> {
             return SysProcApiFp(configuration).apiSysProcCommonDataSetPost(body, options).then((request) => request(axios, basePath));
         },
         /**
@@ -312,7 +312,7 @@ export const SysProcApiFactory = function (configuration?: Configuration, basePa
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async apiSysProcPocExport2Post(body?: ExportProcInput, options?: AxiosRequestConfig): Promise<AxiosResponse<AdminResultIActionResult>> {
+        async apiSysProcPocExport2Post(body?: ExportProcInput, options?: AxiosRequestConfig): Promise<AxiosResponse<AdminNETResultIActionResult>> {
             return SysProcApiFp(configuration).apiSysProcPocExport2Post(body, options).then((request) => request(axios, basePath));
         },
         /**
@@ -322,7 +322,7 @@ export const SysProcApiFactory = function (configuration?: Configuration, basePa
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async apiSysProcPocExportPost(body?: ExportProcByTMPInput, options?: AxiosRequestConfig): Promise<AxiosResponse<AdminResultIActionResult>> {
+        async apiSysProcPocExportPost(body?: ExportProcByTMPInput, options?: AxiosRequestConfig): Promise<AxiosResponse<AdminNETResultIActionResult>> {
             return SysProcApiFp(configuration).apiSysProcPocExportPost(body, options).then((request) => request(axios, basePath));
         },
         /**
@@ -332,7 +332,7 @@ export const SysProcApiFactory = function (configuration?: Configuration, basePa
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async apiSysProcProcTablePost(body?: BaseProcInput, options?: AxiosRequestConfig): Promise<AxiosResponse<AdminResultDataTable>> {
+        async apiSysProcProcTablePost(body?: BaseProcInput, options?: AxiosRequestConfig): Promise<AxiosResponse<AdminNETResultDataTable>> {
             return SysProcApiFp(configuration).apiSysProcProcTablePost(body, options).then((request) => request(axios, basePath));
         },
     };
@@ -353,7 +353,7 @@ export class SysProcApi extends BaseAPI {
      * @throws {RequiredError}
      * @memberof SysProcApi
      */
-    public async apiSysProcCommonDataSetPost(body?: BaseProcInput, options?: AxiosRequestConfig) : Promise<AxiosResponse<AdminResultDataSet>> {
+    public async apiSysProcCommonDataSetPost(body?: BaseProcInput, options?: AxiosRequestConfig) : Promise<AxiosResponse<AdminNETResultDataSet>> {
         return SysProcApiFp(this.configuration).apiSysProcCommonDataSetPost(body, options).then((request) => request(this.axios, this.basePath));
     }
     /**
@@ -364,7 +364,7 @@ export class SysProcApi extends BaseAPI {
      * @throws {RequiredError}
      * @memberof SysProcApi
      */
-    public async apiSysProcPocExport2Post(body?: ExportProcInput, options?: AxiosRequestConfig) : Promise<AxiosResponse<AdminResultIActionResult>> {
+    public async apiSysProcPocExport2Post(body?: ExportProcInput, options?: AxiosRequestConfig) : Promise<AxiosResponse<AdminNETResultIActionResult>> {
         return SysProcApiFp(this.configuration).apiSysProcPocExport2Post(body, options).then((request) => request(this.axios, this.basePath));
     }
     /**
@@ -375,7 +375,7 @@ export class SysProcApi extends BaseAPI {
      * @throws {RequiredError}
      * @memberof SysProcApi
      */
-    public async apiSysProcPocExportPost(body?: ExportProcByTMPInput, options?: AxiosRequestConfig) : Promise<AxiosResponse<AdminResultIActionResult>> {
+    public async apiSysProcPocExportPost(body?: ExportProcByTMPInput, options?: AxiosRequestConfig) : Promise<AxiosResponse<AdminNETResultIActionResult>> {
         return SysProcApiFp(this.configuration).apiSysProcPocExportPost(body, options).then((request) => request(this.axios, this.basePath));
     }
     /**
@@ -386,7 +386,7 @@ export class SysProcApi extends BaseAPI {
      * @throws {RequiredError}
      * @memberof SysProcApi
      */
-    public async apiSysProcProcTablePost(body?: BaseProcInput, options?: AxiosRequestConfig) : Promise<AxiosResponse<AdminResultDataTable>> {
+    public async apiSysProcProcTablePost(body?: BaseProcInput, options?: AxiosRequestConfig) : Promise<AxiosResponse<AdminNETResultDataTable>> {
         return SysProcApiFp(this.configuration).apiSysProcProcTablePost(body, options).then((request) => request(this.axios, this.basePath));
     }
 }

@@ -11,20 +11,26 @@
  * https://github.com/swagger-api/swagger-codegen.git
  * Do not edit the class manually.
  */
-/**
+
+ /**
  * 
+ *
  * @export
  * @interface UpdateDefaultValueInput
  */
 export interface UpdateDefaultValueInput {
+
     /**
      * 主键Id
+     *
      * @type {number}
      * @memberof UpdateDefaultValueInput
      */
     id: number;
+
     /**
      * 默认属性值
+     *
      * @type {string}
      * @memberof UpdateDefaultValueInput
      */

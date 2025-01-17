@@ -17,9 +17,9 @@ import { Configuration } from '../configuration';
 // Some imports not used depending on template conditions
 // @ts-ignore
 import { BASE_PATH, COLLECTION_FORMATS, RequestArgs, BaseAPI, RequiredError } from '../base';
-import { AdminResultListStatLogOutput } from '../models';
-import { AdminResultSqlSugarPagedListSysLogOp } from '../models';
-import { AdminResultSysLogOp } from '../models';
+import { AdminNETResultListStatLogOutput } from '../models';
+import { AdminNETResultSqlSugarPagedListSysLogOp } from '../models';
+import { AdminNETResultSysLogOp } from '../models';
 import { LogInput } from '../models';
 import { PageOpLogInput } from '../models';
 /**
@@ -288,7 +288,7 @@ export const SysLogOpApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async apiSysLogOpDetailIdGet(id: number, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => Promise<AxiosResponse<AdminResultSysLogOp>>> {
+        async apiSysLogOpDetailIdGet(id: number, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => Promise<AxiosResponse<AdminNETResultSysLogOp>>> {
             const localVarAxiosArgs = await SysLogOpApiAxiosParamCreator(configuration).apiSysLogOpDetailIdGet(id, options);
             return (axios: AxiosInstance = globalAxios, basePath: string = BASE_PATH) => {
                 const axiosRequestArgs :AxiosRequestConfig = {...localVarAxiosArgs.options, url: basePath + localVarAxiosArgs.url};
@@ -316,7 +316,7 @@ export const SysLogOpApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async apiSysLogOpPagePost(body?: PageOpLogInput, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => Promise<AxiosResponse<AdminResultSqlSugarPagedListSysLogOp>>> {
+        async apiSysLogOpPagePost(body?: PageOpLogInput, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => Promise<AxiosResponse<AdminNETResultSqlSugarPagedListSysLogOp>>> {
             const localVarAxiosArgs = await SysLogOpApiAxiosParamCreator(configuration).apiSysLogOpPagePost(body, options);
             return (axios: AxiosInstance = globalAxios, basePath: string = BASE_PATH) => {
                 const axiosRequestArgs :AxiosRequestConfig = {...localVarAxiosArgs.options, url: basePath + localVarAxiosArgs.url};
@@ -329,7 +329,7 @@ export const SysLogOpApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async apiSysLogOpYearDayStatsGet(options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => Promise<AxiosResponse<AdminResultListStatLogOutput>>> {
+        async apiSysLogOpYearDayStatsGet(options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => Promise<AxiosResponse<AdminNETResultListStatLogOutput>>> {
             const localVarAxiosArgs = await SysLogOpApiAxiosParamCreator(configuration).apiSysLogOpYearDayStatsGet(options);
             return (axios: AxiosInstance = globalAxios, basePath: string = BASE_PATH) => {
                 const axiosRequestArgs :AxiosRequestConfig = {...localVarAxiosArgs.options, url: basePath + localVarAxiosArgs.url};
@@ -361,7 +361,7 @@ export const SysLogOpApiFactory = function (configuration?: Configuration, baseP
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async apiSysLogOpDetailIdGet(id: number, options?: AxiosRequestConfig): Promise<AxiosResponse<AdminResultSysLogOp>> {
+        async apiSysLogOpDetailIdGet(id: number, options?: AxiosRequestConfig): Promise<AxiosResponse<AdminNETResultSysLogOp>> {
             return SysLogOpApiFp(configuration).apiSysLogOpDetailIdGet(id, options).then((request) => request(axios, basePath));
         },
         /**
@@ -381,7 +381,7 @@ export const SysLogOpApiFactory = function (configuration?: Configuration, baseP
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async apiSysLogOpPagePost(body?: PageOpLogInput, options?: AxiosRequestConfig): Promise<AxiosResponse<AdminResultSqlSugarPagedListSysLogOp>> {
+        async apiSysLogOpPagePost(body?: PageOpLogInput, options?: AxiosRequestConfig): Promise<AxiosResponse<AdminNETResultSqlSugarPagedListSysLogOp>> {
             return SysLogOpApiFp(configuration).apiSysLogOpPagePost(body, options).then((request) => request(axios, basePath));
         },
         /**
@@ -390,7 +390,7 @@ export const SysLogOpApiFactory = function (configuration?: Configuration, baseP
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async apiSysLogOpYearDayStatsGet(options?: AxiosRequestConfig): Promise<AxiosResponse<AdminResultListStatLogOutput>> {
+        async apiSysLogOpYearDayStatsGet(options?: AxiosRequestConfig): Promise<AxiosResponse<AdminNETResultListStatLogOutput>> {
             return SysLogOpApiFp(configuration).apiSysLogOpYearDayStatsGet(options).then((request) => request(axios, basePath));
         },
     };
@@ -421,7 +421,7 @@ export class SysLogOpApi extends BaseAPI {
      * @throws {RequiredError}
      * @memberof SysLogOpApi
      */
-    public async apiSysLogOpDetailIdGet(id: number, options?: AxiosRequestConfig) : Promise<AxiosResponse<AdminResultSysLogOp>> {
+    public async apiSysLogOpDetailIdGet(id: number, options?: AxiosRequestConfig) : Promise<AxiosResponse<AdminNETResultSysLogOp>> {
         return SysLogOpApiFp(this.configuration).apiSysLogOpDetailIdGet(id, options).then((request) => request(this.axios, this.basePath));
     }
     /**
@@ -443,7 +443,7 @@ export class SysLogOpApi extends BaseAPI {
      * @throws {RequiredError}
      * @memberof SysLogOpApi
      */
-    public async apiSysLogOpPagePost(body?: PageOpLogInput, options?: AxiosRequestConfig) : Promise<AxiosResponse<AdminResultSqlSugarPagedListSysLogOp>> {
+    public async apiSysLogOpPagePost(body?: PageOpLogInput, options?: AxiosRequestConfig) : Promise<AxiosResponse<AdminNETResultSqlSugarPagedListSysLogOp>> {
         return SysLogOpApiFp(this.configuration).apiSysLogOpPagePost(body, options).then((request) => request(this.axios, this.basePath));
     }
     /**
@@ -453,7 +453,7 @@ export class SysLogOpApi extends BaseAPI {
      * @throws {RequiredError}
      * @memberof SysLogOpApi
      */
-    public async apiSysLogOpYearDayStatsGet(options?: AxiosRequestConfig) : Promise<AxiosResponse<AdminResultListStatLogOutput>> {
+    public async apiSysLogOpYearDayStatsGet(options?: AxiosRequestConfig) : Promise<AxiosResponse<AdminNETResultListStatLogOutput>> {
         return SysLogOpApiFp(this.configuration).apiSysLogOpYearDayStatsGet(options).then((request) => request(this.axios, this.basePath));
     }
 }

@@ -98,14 +98,14 @@ public partial class SysTenant : EntityBase
     /// <summary>
     /// 系统图标
     /// </summary>
-    [SugarColumn(ColumnDescription = "系统图标", Length = 256, DefaultValue = "/upload/logo.png"), Required, MaxLength(256)]
-    public virtual string Logo { get; set; }
+    [SugarColumn(ColumnDescription = "系统图标", Length = 256), MaxLength(256)]
+    public virtual string? Logo { get; set; }
 
     /// <summary>
     /// 主标题
     /// </summary>
-    [SugarColumn(ColumnDescription = "主标题", Length = 32, DefaultValue = "Admin.NET"), MaxLength(32)]
-    public virtual string Title { get; set; }
+    [SugarColumn(ColumnDescription = "主标题", Length = 32), MaxLength(32)]
+    public virtual string? Title { get; set; }
 
     /// <summary>
     /// 副标题
@@ -153,29 +153,29 @@ public partial class SysTenant : EntityBase
     /// 主题颜色
     /// </summary>
     [SugarColumn(ColumnDescription = "主题颜色", Length = 16, DefaultValue = "#0F59A4"), MaxLength(16)]
-    public virtual string ThemeColor { get; set; }
+    public virtual string? ThemeColor { get; set; }
 
     /// <summary>
     /// 布局模式
     /// </summary>
     [SugarColumn(ColumnDescription = "布局模式", Length = 32, DefaultValue = "columns"), MaxLength(32)]
-    public virtual string Layout { get; set; }
+    public virtual string? Layout { get; set; }
 
     /// <summary>
     /// 页面动画
     /// </summary>
     [SugarColumn(ColumnDescription = "页面动画", Length = 32, DefaultValue = "fadeDown"), MaxLength(32)]
-    public virtual string Animation { get; set; }
+    public virtual string? Animation { get; set; }
 
     /// <summary>
     /// 图形验证码
     /// </summary>
     [SugarColumn(ColumnDescription = "图形验证码")]
-    public virtual bool Captcha { get; set; }
+    public virtual bool Captcha { get; set; } = true;
 
     /// <summary>
     /// 登录二次验证
     /// </summary>
     [SugarColumn(ColumnDescription = "登录二次验证")]
-    public virtual bool SecondVer { get; set; }
+    public virtual bool SecondVer { get; set; } = false;
 }

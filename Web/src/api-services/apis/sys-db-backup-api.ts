@@ -17,7 +17,7 @@ import { Configuration } from '../configuration';
 // Some imports not used depending on template conditions
 // @ts-ignore
 import { BASE_PATH, COLLECTION_FORMATS, RequestArgs, BaseAPI, RequiredError } from '../base';
-import { AdminResultListDbBackupOutput } from '../models';
+import { AdminNETResultListDbBackupOutput } from '../models';
 /**
  * SysDbBackupApi - axios parameter creator
  * @export
@@ -200,7 +200,7 @@ export const SysDbBackupApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async apiSysDbBackupListGet(options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => Promise<AxiosResponse<AdminResultListDbBackupOutput>>> {
+        async apiSysDbBackupListGet(options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => Promise<AxiosResponse<AdminNETResultListDbBackupOutput>>> {
             const localVarAxiosArgs = await SysDbBackupApiAxiosParamCreator(configuration).apiSysDbBackupListGet(options);
             return (axios: AxiosInstance = globalAxios, basePath: string = BASE_PATH) => {
                 const axiosRequestArgs :AxiosRequestConfig = {...localVarAxiosArgs.options, url: basePath + localVarAxiosArgs.url};
@@ -241,7 +241,7 @@ export const SysDbBackupApiFactory = function (configuration?: Configuration, ba
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async apiSysDbBackupListGet(options?: AxiosRequestConfig): Promise<AxiosResponse<AdminResultListDbBackupOutput>> {
+        async apiSysDbBackupListGet(options?: AxiosRequestConfig): Promise<AxiosResponse<AdminNETResultListDbBackupOutput>> {
             return SysDbBackupApiFp(configuration).apiSysDbBackupListGet(options).then((request) => request(axios, basePath));
         },
     };
@@ -282,7 +282,7 @@ export class SysDbBackupApi extends BaseAPI {
      * @throws {RequiredError}
      * @memberof SysDbBackupApi
      */
-    public async apiSysDbBackupListGet(options?: AxiosRequestConfig) : Promise<AxiosResponse<AdminResultListDbBackupOutput>> {
+    public async apiSysDbBackupListGet(options?: AxiosRequestConfig) : Promise<AxiosResponse<AdminNETResultListDbBackupOutput>> {
         return SysDbBackupApiFp(this.configuration).apiSysDbBackupListGet(options).then((request) => request(this.axios, this.basePath));
     }
 }

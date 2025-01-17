@@ -17,7 +17,7 @@ import { Configuration } from '../configuration';
 // Some imports not used depending on template conditions
 // @ts-ignore
 import { BASE_PATH, COLLECTION_FORMATS, RequestArgs, BaseAPI, RequiredError } from '../base';
-import { AdminResultSqlSugarPagedListOAuthUserOutput } from '../models';
+import { AdminNETResultSqlSugarPagedListOAuthUserOutput } from '../models';
 import { DeleteOAuthUserInput } from '../models';
 import { OAuthUserInput } from '../models';
 import { SysOAuthUser } from '../models';
@@ -263,7 +263,7 @@ export const SysOAuthUserApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async apiSysOAuthUserPagePost(body?: OAuthUserInput, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => Promise<AxiosResponse<AdminResultSqlSugarPagedListOAuthUserOutput>>> {
+        async apiSysOAuthUserPagePost(body?: OAuthUserInput, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => Promise<AxiosResponse<AdminNETResultSqlSugarPagedListOAuthUserOutput>>> {
             const localVarAxiosArgs = await SysOAuthUserApiAxiosParamCreator(configuration).apiSysOAuthUserPagePost(body, options);
             return (axios: AxiosInstance = globalAxios, basePath: string = BASE_PATH) => {
                 const axiosRequestArgs :AxiosRequestConfig = {...localVarAxiosArgs.options, url: basePath + localVarAxiosArgs.url};
@@ -320,7 +320,7 @@ export const SysOAuthUserApiFactory = function (configuration?: Configuration, b
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async apiSysOAuthUserPagePost(body?: OAuthUserInput, options?: AxiosRequestConfig): Promise<AxiosResponse<AdminResultSqlSugarPagedListOAuthUserOutput>> {
+        async apiSysOAuthUserPagePost(body?: OAuthUserInput, options?: AxiosRequestConfig): Promise<AxiosResponse<AdminNETResultSqlSugarPagedListOAuthUserOutput>> {
             return SysOAuthUserApiFp(configuration).apiSysOAuthUserPagePost(body, options).then((request) => request(axios, basePath));
         },
         /**
@@ -373,7 +373,7 @@ export class SysOAuthUserApi extends BaseAPI {
      * @throws {RequiredError}
      * @memberof SysOAuthUserApi
      */
-    public async apiSysOAuthUserPagePost(body?: OAuthUserInput, options?: AxiosRequestConfig) : Promise<AxiosResponse<AdminResultSqlSugarPagedListOAuthUserOutput>> {
+    public async apiSysOAuthUserPagePost(body?: OAuthUserInput, options?: AxiosRequestConfig) : Promise<AxiosResponse<AdminNETResultSqlSugarPagedListOAuthUserOutput>> {
         return SysOAuthUserApiFp(this.configuration).apiSysOAuthUserPagePost(body, options).then((request) => request(this.axios, this.basePath));
     }
     /**

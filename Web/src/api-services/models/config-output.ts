@@ -11,105 +11,137 @@
  * https://github.com/swagger-api/swagger-codegen.git
  * Do not edit the class manually.
  */
+
 import { YesNoEnum } from './yes-no-enum';
-/**
+ /**
  * 
+ *
  * @export
  * @interface ConfigOutput
  */
 export interface ConfigOutput {
+
     /**
      * 雪花Id
+     *
      * @type {number}
      * @memberof ConfigOutput
      */
     id?: number;
+
     /**
      * 创建时间
+     *
      * @type {Date}
      * @memberof ConfigOutput
      */
     createTime?: Date;
+
     /**
      * 更新时间
+     *
      * @type {Date}
      * @memberof ConfigOutput
      */
     updateTime?: Date | null;
+
     /**
      * 创建者Id
+     *
      * @type {number}
      * @memberof ConfigOutput
      */
     createUserId?: number | null;
+
     /**
      * 创建者姓名
+     *
      * @type {string}
      * @memberof ConfigOutput
      */
     createUserName?: string | null;
+
     /**
      * 修改者Id
+     *
      * @type {number}
      * @memberof ConfigOutput
      */
     updateUserId?: number | null;
+
     /**
      * 修改者姓名
+     *
      * @type {string}
      * @memberof ConfigOutput
      */
     updateUserName?: string | null;
+
     /**
      * 软删除
+     *
      * @type {boolean}
      * @memberof ConfigOutput
      */
     isDelete?: boolean;
+
     /**
      * 名称
+     *
      * @type {string}
      * @memberof ConfigOutput
      */
     name: string;
+
     /**
      * 编码
+     *
      * @type {string}
      * @memberof ConfigOutput
      */
     code?: string | null;
+
     /**
      * 属性值
+     *
      * @type {string}
      * @memberof ConfigOutput
      */
     value?: string | null;
+
     /**
-     * 
      * @type {YesNoEnum}
      * @memberof ConfigOutput
      */
     sysFlag?: YesNoEnum;
+
     /**
      * 分组编码
+     *
      * @type {string}
      * @memberof ConfigOutput
      */
     groupCode?: string | null;
+
     /**
      * 排序
+     *
      * @type {number}
      * @memberof ConfigOutput
      */
     orderNo?: number;
+
     /**
      * 备注
+     *
      * @type {string}
      * @memberof ConfigOutput
      */
     remark?: string | null;
+
     /**
      * 默认属性值
+     *
      * @type {string}
      * @memberof ConfigOutput
      */

@@ -18,8 +18,8 @@ import { Configuration } from '../configuration';
 // @ts-ignore
 import { BASE_PATH, COLLECTION_FORMATS, RequestArgs, BaseAPI, RequiredError } from '../base';
 import { AddPosInput } from '../models';
-import { AdminResultListPosOutput } from '../models';
-import { AdminResultSqlSugarPagedListPagePosOutput } from '../models';
+import { AdminNETResultListPosOutput } from '../models';
+import { AdminNETResultSqlSugarPagedListPagePosOutput } from '../models';
 import { DeletePosInput } from '../models';
 import { PagePosInput } from '../models';
 import { UpdatePosInput } from '../models';
@@ -319,7 +319,7 @@ export const SysPosApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async apiSysPosListGet(name?: string, code?: string, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => Promise<AxiosResponse<AdminResultListPosOutput>>> {
+        async apiSysPosListGet(name?: string, code?: string, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => Promise<AxiosResponse<AdminNETResultListPosOutput>>> {
             const localVarAxiosArgs = await SysPosApiAxiosParamCreator(configuration).apiSysPosListGet(name, code, options);
             return (axios: AxiosInstance = globalAxios, basePath: string = BASE_PATH) => {
                 const axiosRequestArgs :AxiosRequestConfig = {...localVarAxiosArgs.options, url: basePath + localVarAxiosArgs.url};
@@ -333,7 +333,7 @@ export const SysPosApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async apiSysPosPagePost(body?: PagePosInput, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => Promise<AxiosResponse<AdminResultSqlSugarPagedListPagePosOutput>>> {
+        async apiSysPosPagePost(body?: PagePosInput, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => Promise<AxiosResponse<AdminNETResultSqlSugarPagedListPagePosOutput>>> {
             const localVarAxiosArgs = await SysPosApiAxiosParamCreator(configuration).apiSysPosPagePost(body, options);
             return (axios: AxiosInstance = globalAxios, basePath: string = BASE_PATH) => {
                 const axiosRequestArgs :AxiosRequestConfig = {...localVarAxiosArgs.options, url: basePath + localVarAxiosArgs.url};
@@ -391,7 +391,7 @@ export const SysPosApiFactory = function (configuration?: Configuration, basePat
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async apiSysPosListGet(name?: string, code?: string, options?: AxiosRequestConfig): Promise<AxiosResponse<AdminResultListPosOutput>> {
+        async apiSysPosListGet(name?: string, code?: string, options?: AxiosRequestConfig): Promise<AxiosResponse<AdminNETResultListPosOutput>> {
             return SysPosApiFp(configuration).apiSysPosListGet(name, code, options).then((request) => request(axios, basePath));
         },
         /**
@@ -401,7 +401,7 @@ export const SysPosApiFactory = function (configuration?: Configuration, basePat
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async apiSysPosPagePost(body?: PagePosInput, options?: AxiosRequestConfig): Promise<AxiosResponse<AdminResultSqlSugarPagedListPagePosOutput>> {
+        async apiSysPosPagePost(body?: PagePosInput, options?: AxiosRequestConfig): Promise<AxiosResponse<AdminNETResultSqlSugarPagedListPagePosOutput>> {
             return SysPosApiFp(configuration).apiSysPosPagePost(body, options).then((request) => request(axios, basePath));
         },
         /**
@@ -455,7 +455,7 @@ export class SysPosApi extends BaseAPI {
      * @throws {RequiredError}
      * @memberof SysPosApi
      */
-    public async apiSysPosListGet(name?: string, code?: string, options?: AxiosRequestConfig) : Promise<AxiosResponse<AdminResultListPosOutput>> {
+    public async apiSysPosListGet(name?: string, code?: string, options?: AxiosRequestConfig) : Promise<AxiosResponse<AdminNETResultListPosOutput>> {
         return SysPosApiFp(this.configuration).apiSysPosListGet(name, code, options).then((request) => request(this.axios, this.basePath));
     }
     /**
@@ -466,7 +466,7 @@ export class SysPosApi extends BaseAPI {
      * @throws {RequiredError}
      * @memberof SysPosApi
      */
-    public async apiSysPosPagePost(body?: PagePosInput, options?: AxiosRequestConfig) : Promise<AxiosResponse<AdminResultSqlSugarPagedListPagePosOutput>> {
+    public async apiSysPosPagePost(body?: PagePosInput, options?: AxiosRequestConfig) : Promise<AxiosResponse<AdminNETResultSqlSugarPagedListPagePosOutput>> {
         return SysPosApiFp(this.configuration).apiSysPosPagePost(body, options).then((request) => request(this.axios, this.basePath));
     }
     /**

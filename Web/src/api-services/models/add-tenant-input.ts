@@ -191,7 +191,7 @@ export interface AddTenantInput {
      * @type {string}
      * @memberof AddTenantInput
      */
-    logo: string;
+    logo?: string | null;
 
     /**
      * 主标题

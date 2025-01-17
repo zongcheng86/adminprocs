@@ -51,7 +51,7 @@ public class ExcelHelper
         catch (Exception ex)
         {
             App.HttpContext.Response.Headers.ContentType = "application/json; charset=utf-8";
-            throw Oops.Oh(AdminResultProvider.Error(ex.Message, 500).ToJson());
+            throw Oops.Oh(AdminNETResultProvider.Result(500, false, default, ex.Message).ToJson());
         }
     }
 

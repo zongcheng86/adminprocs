@@ -561,10 +561,14 @@ public class SysTenantService : IDynamicApiController, ITransient
         //// 还可以根据域名判断租户
         //var host = App.HttpContext.Request.Host.ToString();
 
-        if (tenantId < 1 && App.User != null) tenantId = long.Parse(App.User?.FindFirst(ClaimConst.TenantId)?.Value ?? "0");
+        if (tenantId < 1) tenantId = long.Parse(App.User?.FindFirst(ClaimConst.TenantId)?.Value ?? "0");
         if (tenantId < 1) tenantId = SqlSugarConst.DefaultTenantId;
         var tenant = await _sysTenantRep.GetFirstAsync(u => u.Id == tenantId);
         if (tenant == null) return "";
+
+        // 若租户系统标题为空，则获取默认租户系统信息
+        if (string.IsNullOrWhiteSpace(tenant.Title))
+            tenant = await _sysTenantRep.GetFirstAsync(u => u.Id == SqlSugarConst.DefaultTenantId);
 
         // 获取首页轮播图列表
 
@@ -574,7 +578,7 @@ public class SysTenantService : IDynamicApiController, ITransient
 
         return new
         {
-            TenantId = tenant.Id,
+            TenantId = tenantId,
             tenant.Logo,
             tenant.Title,
             tenant.ViceTitle,
@@ -603,12 +607,13 @@ public class SysTenantService : IDynamicApiController, ITransient
     [DisplayName("保存系统信息")]
     public async Task SaveSysInfo(SysInfoInput input)
     {
-        var tenantId = long.Parse(App.User?.FindFirst(ClaimConst.TenantId)?.Value ?? "0");
-        var tenant = await _sysTenantRep.GetFirstAsync(u => u.Id == tenantId);
+        if (input.TenantId < 1)
+            input.TenantId = long.Parse(App.User?.FindFirst(ClaimConst.TenantId)?.Value ?? "0");
+        var tenant = await _sysTenantRep.GetFirstAsync(u => u.Id == input.TenantId);
         _ = tenant ?? throw Oops.Oh(ErrorCodeEnum.D1002);
 
         tenant = input.Adapt<SysTenant>();
-        tenant.Id = tenantId;
+        tenant.Id = input.TenantId;
 
         // logo 不为空才保存
         if (!string.IsNullOrEmpty(input.LogoBase64))
@@ -625,7 +630,7 @@ public class SysTenantService : IDynamicApiController, ITransient
             var ext = string.IsNullOrWhiteSpace(input.LogoFileName) ? ".png" : Path.GetExtension(input.LogoFileName);
             // 本地图标保存路径
             var path = "upload";
-            var fileName = $"{input.Title}-logo{ext}".ToLower();
+            var fileName = $"{input.TenantId}-logo{ext}".ToLower();
             var absoluteFilePath = Path.Combine(App.WebHostEnvironment.WebRootPath, path, fileName);
 
             // 删除已存在文件

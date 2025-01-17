@@ -12,6 +12,11 @@ namespace Admin.NET.Core.Service;
 public class SysInfoInput
 {
     /// <summary>
+    /// 租户Id
+    /// </summary>
+    public long TenantId { get; set; }
+
+    /// <summary>
     /// 图标（Data URI scheme base64 编码）
     /// </summary>
     public string LogoBase64 { get; set; }

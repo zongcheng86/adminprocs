@@ -17,9 +17,9 @@ import { Configuration } from '../configuration';
 // Some imports not used depending on template conditions
 // @ts-ignore
 import { BASE_PATH, COLLECTION_FORMATS, RequestArgs, BaseAPI, RequiredError } from '../base';
-import { AdminResultListStatLogOutput } from '../models';
-import { AdminResultSqlSugarPagedListSysLogMsg } from '../models';
-import { AdminResultSysLogMsg } from '../models';
+import { AdminNETResultListStatLogOutput } from '../models';
+import { AdminNETResultSqlSugarPagedListSysLogMsg } from '../models';
+import { AdminNETResultSysLogMsg } from '../models';
 import { PageMsgLogInput } from '../models';
 /**
  * SysLogMsgApi - axios parameter creator
@@ -239,7 +239,7 @@ export const SysLogMsgApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async apiSysLogMsgDetailIdGet(id: number, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => Promise<AxiosResponse<AdminResultSysLogMsg>>> {
+        async apiSysLogMsgDetailIdGet(id: number, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => Promise<AxiosResponse<AdminNETResultSysLogMsg>>> {
             const localVarAxiosArgs = await SysLogMsgApiAxiosParamCreator(configuration).apiSysLogMsgDetailIdGet(id, options);
             return (axios: AxiosInstance = globalAxios, basePath: string = BASE_PATH) => {
                 const axiosRequestArgs :AxiosRequestConfig = {...localVarAxiosArgs.options, url: basePath + localVarAxiosArgs.url};
@@ -253,7 +253,7 @@ export const SysLogMsgApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async apiSysLogMsgPagePost(body?: PageMsgLogInput, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => Promise<AxiosResponse<AdminResultSqlSugarPagedListSysLogMsg>>> {
+        async apiSysLogMsgPagePost(body?: PageMsgLogInput, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => Promise<AxiosResponse<AdminNETResultSqlSugarPagedListSysLogMsg>>> {
             const localVarAxiosArgs = await SysLogMsgApiAxiosParamCreator(configuration).apiSysLogMsgPagePost(body, options);
             return (axios: AxiosInstance = globalAxios, basePath: string = BASE_PATH) => {
                 const axiosRequestArgs :AxiosRequestConfig = {...localVarAxiosArgs.options, url: basePath + localVarAxiosArgs.url};
@@ -266,7 +266,7 @@ export const SysLogMsgApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async apiSysLogMsgYearDayStatsGet(options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => Promise<AxiosResponse<AdminResultListStatLogOutput>>> {
+        async apiSysLogMsgYearDayStatsGet(options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => Promise<AxiosResponse<AdminNETResultListStatLogOutput>>> {
             const localVarAxiosArgs = await SysLogMsgApiAxiosParamCreator(configuration).apiSysLogMsgYearDayStatsGet(options);
             return (axios: AxiosInstance = globalAxios, basePath: string = BASE_PATH) => {
                 const axiosRequestArgs :AxiosRequestConfig = {...localVarAxiosArgs.options, url: basePath + localVarAxiosArgs.url};
@@ -298,7 +298,7 @@ export const SysLogMsgApiFactory = function (configuration?: Configuration, base
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async apiSysLogMsgDetailIdGet(id: number, options?: AxiosRequestConfig): Promise<AxiosResponse<AdminResultSysLogMsg>> {
+        async apiSysLogMsgDetailIdGet(id: number, options?: AxiosRequestConfig): Promise<AxiosResponse<AdminNETResultSysLogMsg>> {
             return SysLogMsgApiFp(configuration).apiSysLogMsgDetailIdGet(id, options).then((request) => request(axios, basePath));
         },
         /**
@@ -308,7 +308,7 @@ export const SysLogMsgApiFactory = function (configuration?: Configuration, base
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async apiSysLogMsgPagePost(body?: PageMsgLogInput, options?: AxiosRequestConfig): Promise<AxiosResponse<AdminResultSqlSugarPagedListSysLogMsg>> {
+        async apiSysLogMsgPagePost(body?: PageMsgLogInput, options?: AxiosRequestConfig): Promise<AxiosResponse<AdminNETResultSqlSugarPagedListSysLogMsg>> {
             return SysLogMsgApiFp(configuration).apiSysLogMsgPagePost(body, options).then((request) => request(axios, basePath));
         },
         /**
@@ -317,7 +317,7 @@ export const SysLogMsgApiFactory = function (configuration?: Configuration, base
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async apiSysLogMsgYearDayStatsGet(options?: AxiosRequestConfig): Promise<AxiosResponse<AdminResultListStatLogOutput>> {
+        async apiSysLogMsgYearDayStatsGet(options?: AxiosRequestConfig): Promise<AxiosResponse<AdminNETResultListStatLogOutput>> {
             return SysLogMsgApiFp(configuration).apiSysLogMsgYearDayStatsGet(options).then((request) => request(axios, basePath));
         },
     };
@@ -348,7 +348,7 @@ export class SysLogMsgApi extends BaseAPI {
      * @throws {RequiredError}
      * @memberof SysLogMsgApi
      */
-    public async apiSysLogMsgDetailIdGet(id: number, options?: AxiosRequestConfig) : Promise<AxiosResponse<AdminResultSysLogMsg>> {
+    public async apiSysLogMsgDetailIdGet(id: number, options?: AxiosRequestConfig) : Promise<AxiosResponse<AdminNETResultSysLogMsg>> {
         return SysLogMsgApiFp(this.configuration).apiSysLogMsgDetailIdGet(id, options).then((request) => request(this.axios, this.basePath));
     }
     /**
@@ -359,7 +359,7 @@ export class SysLogMsgApi extends BaseAPI {
      * @throws {RequiredError}
      * @memberof SysLogMsgApi
      */
-    public async apiSysLogMsgPagePost(body?: PageMsgLogInput, options?: AxiosRequestConfig) : Promise<AxiosResponse<AdminResultSqlSugarPagedListSysLogMsg>> {
+    public async apiSysLogMsgPagePost(body?: PageMsgLogInput, options?: AxiosRequestConfig) : Promise<AxiosResponse<AdminNETResultSqlSugarPagedListSysLogMsg>> {
         return SysLogMsgApiFp(this.configuration).apiSysLogMsgPagePost(body, options).then((request) => request(this.axios, this.basePath));
     }
     /**
@@ -369,7 +369,7 @@ export class SysLogMsgApi extends BaseAPI {
      * @throws {RequiredError}
      * @memberof SysLogMsgApi
      */
-    public async apiSysLogMsgYearDayStatsGet(options?: AxiosRequestConfig) : Promise<AxiosResponse<AdminResultListStatLogOutput>> {
+    public async apiSysLogMsgYearDayStatsGet(options?: AxiosRequestConfig) : Promise<AxiosResponse<AdminNETResultListStatLogOutput>> {
         return SysLogMsgApiFp(this.configuration).apiSysLogMsgYearDayStatsGet(options).then((request) => request(this.axios, this.basePath));
     }
 }

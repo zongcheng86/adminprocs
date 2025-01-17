@@ -1,7 +1,7 @@
 <template>
 	<div>
 		<el-card shadow="hover" v-loading="state.isLoading">
-			<el-descriptions title="系统信息配置" :column="2" :border="true" >
+			<el-descriptions title="系统信息配置" :column="2" :border="true">
 				<template #title>
 					<el-icon size="16" style="margin-right: 3px; display: inline; vertical-align: middle"> <ele-Setting /> </el-icon> 系统信息配置
 				</template>
@@ -20,7 +20,7 @@
 					</template>
 					{{ state.sysInfo.tenantId }}
 					<p>
-						<el-tag style="border: 1 solid var(--el-border-color)">访问地址：{{ host }}/?tenantid={{ state.sysInfo.tenantId }}</el-tag>
+						<el-tag style="border: 1 solid var(--el-border-color)">访问地址：{{ host }}/#/login?tenantid={{ state.sysInfo.tenantId }}</el-tag>
 					</p>
 				</el-descriptions-item>
 				<el-descriptions-item label="系统主标题">
@@ -233,7 +233,6 @@ const carouselFileList = ref<UploadUserFile[]>([
 // 页面初始化
 onMounted(async () => {
 	await loadSysInfoData();
-	console.log('系统信息', state.sysInfo);
 });
 
 // 通过onChange方法获得文件列表
@@ -267,8 +266,7 @@ const saveSysInfo = async () => {
 const loadSysInfoData = async () => {
 	try {
 		state.isLoading = true;
-		var tenantId = state.sysInfo.tenantId ?? 0;
-		const res = await getAPI(SysTenantApi).apiSysTenantSysInfoTenantIdGet(tenantId);
+		const res = await getAPI(SysTenantApi).apiSysTenantSysInfoTenantIdGet(0);
 		if (res.data!.type !== 'success') return;
 		state.sysInfo = res.data.result;
 	} finally {
