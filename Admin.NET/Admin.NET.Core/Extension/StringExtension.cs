@@ -90,7 +90,7 @@ public static class StringExtension
     /// <summary>
     /// 转首字母小写
     /// </summary>
-    public static string ToFirstLower(this string input)
+    public static string ToFirstLetterLowerCase(this string input)
     {
         if (string.IsNullOrWhiteSpace(input)) return input;
         if (input.Length == 1) return input.ToLower(); // 处理单字符字符串
