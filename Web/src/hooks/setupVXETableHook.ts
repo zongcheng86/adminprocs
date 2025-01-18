@@ -71,6 +71,9 @@ export const setupVXETable = (app: App) => {
 					resizable: true, // 启用列宽状态
 				},
 			},
+			resizeConfig: {
+				refreshDelay: 300, // 配置项调整后刷新延迟时间
+			},
 			scrollX: {
 				enabled: true, // 是否默认开启横向虚拟滚动
 				gt: 30, // 指定大于指定列时自动启动横向虚拟滚动
