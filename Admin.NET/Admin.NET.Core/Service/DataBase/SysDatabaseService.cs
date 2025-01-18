@@ -364,11 +364,9 @@ public class SysDatabaseService : IDynamicApiController, ITransient
                 if (pkInfo != null)
                 {
                     var seedDataTypes = App.EffectiveTypes
-                        .Where(u => !u.IsInterface && !u.IsAbstract && u.IsClass && u.GetInterfaces().Any(
-                            i => i.HasImplementedRawGeneric(typeof(ISqlSugarEntitySeedData<>)) && i.GenericTypeArguments[0] == entityTypes[0]
-                            )
-                        )
-                        .ToList();
+                        .Where(u => !u.IsInterface && !u.IsAbstract && u.IsClass && u.GetInterfaces()
+                            .Any(i => i.HasImplementedRawGeneric(typeof(ISqlSugarEntitySeedData<>)) && i.GenericTypeArguments[0] == entityTypes[0])
+                        ).ToList();
                     // 可能会重名的种子数据不作为过滤项
                     string doNotFilterFullName1 = $"{input.Position}.SeedData.{input.SeedDataName}";
                     string doNotFilterFullName2 = $"{input.Position}.{input.SeedDataName}"; // Core中的命名空间没有SeedData
