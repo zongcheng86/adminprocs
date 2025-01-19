@@ -36,7 +36,7 @@ export const SysConfigApiAxiosParamCreator = function (configuration?: Configura
     return {
         /**
          * 
-         * @summary 增加参数配置 🔖
+         * @summary 增加配置参数 🔖
          * @param {AddConfigInput} [body] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -84,7 +84,7 @@ export const SysConfigApiAxiosParamCreator = function (configuration?: Configura
         },
         /**
          * 
-         * @summary 批量删除参数配置 🔖
+         * @summary 批量删除配置参数 🔖
          * @param {Array<number>} [body] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -132,7 +132,7 @@ export const SysConfigApiAxiosParamCreator = function (configuration?: Configura
         },
         /**
          * 
-         * @summary 批量更新参数配置值 🔖
+         * @summary 批量更新配置参数值 🔖
          * @param {Array<BatchConfigInput>} [body] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -180,7 +180,7 @@ export const SysConfigApiAxiosParamCreator = function (configuration?: Configura
         },
         /**
          * 
-         * @summary 根据Code获取参数配置值 🔖
+         * @summary 根据Code获取配置参数值 🔖
          * @param {string} code 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -229,7 +229,7 @@ export const SysConfigApiAxiosParamCreator = function (configuration?: Configura
         },
         /**
          * 
-         * @summary 删除参数配置 🔖
+         * @summary 删除配置参数 🔖
          * @param {DeleteConfigInput} [body] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -277,7 +277,7 @@ export const SysConfigApiAxiosParamCreator = function (configuration?: Configura
         },
         /**
          * 
-         * @summary 获取参数配置详情 🔖
+         * @summary 获取配置参数详情 🔖
          * @param {number} id 主键Id
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -372,7 +372,7 @@ export const SysConfigApiAxiosParamCreator = function (configuration?: Configura
         },
         /**
          * 
-         * @summary 获取参数配置列表 🔖
+         * @summary 获取配置参数列表 🔖
          * @param {PageConfigInput} [body] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -420,7 +420,7 @@ export const SysConfigApiAxiosParamCreator = function (configuration?: Configura
         },
         /**
          * 
-         * @summary 获取参数配置分页列表 🔖
+         * @summary 获取配置参数分页列表 🔖
          * @param {PageConfigInput} [body] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -516,7 +516,7 @@ export const SysConfigApiAxiosParamCreator = function (configuration?: Configura
         },
         /**
          * 
-         * @summary 更新参数配置 🔖
+         * @summary 更新配置参数 🔖
          * @param {UpdateConfigInput} [body] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -573,7 +573,7 @@ export const SysConfigApiFp = function(configuration?: Configuration) {
     return {
         /**
          * 
-         * @summary 增加参数配置 🔖
+         * @summary 增加配置参数 🔖
          * @param {AddConfigInput} [body] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -587,7 +587,7 @@ export const SysConfigApiFp = function(configuration?: Configuration) {
         },
         /**
          * 
-         * @summary 批量删除参数配置 🔖
+         * @summary 批量删除配置参数 🔖
          * @param {Array<number>} [body] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -601,7 +601,7 @@ export const SysConfigApiFp = function(configuration?: Configuration) {
         },
         /**
          * 
-         * @summary 批量更新参数配置值 🔖
+         * @summary 批量更新配置参数值 🔖
          * @param {Array<BatchConfigInput>} [body] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -615,7 +615,7 @@ export const SysConfigApiFp = function(configuration?: Configuration) {
         },
         /**
          * 
-         * @summary 根据Code获取参数配置值 🔖
+         * @summary 根据Code获取配置参数值 🔖
          * @param {string} code 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -629,7 +629,7 @@ export const SysConfigApiFp = function(configuration?: Configuration) {
         },
         /**
          * 
-         * @summary 删除参数配置 🔖
+         * @summary 删除配置参数 🔖
          * @param {DeleteConfigInput} [body] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -643,7 +643,7 @@ export const SysConfigApiFp = function(configuration?: Configuration) {
         },
         /**
          * 
-         * @summary 获取参数配置详情 🔖
+         * @summary 获取配置参数详情 🔖
          * @param {number} id 主键Id
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -670,7 +670,7 @@ export const SysConfigApiFp = function(configuration?: Configuration) {
         },
         /**
          * 
-         * @summary 获取参数配置列表 🔖
+         * @summary 获取配置参数列表 🔖
          * @param {PageConfigInput} [body] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -684,7 +684,7 @@ export const SysConfigApiFp = function(configuration?: Configuration) {
         },
         /**
          * 
-         * @summary 获取参数配置分页列表 🔖
+         * @summary 获取配置参数分页列表 🔖
          * @param {PageConfigInput} [body] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -712,7 +712,7 @@ export const SysConfigApiFp = function(configuration?: Configuration) {
         },
         /**
          * 
-         * @summary 更新参数配置 🔖
+         * @summary 更新配置参数 🔖
          * @param {UpdateConfigInput} [body] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -735,7 +735,7 @@ export const SysConfigApiFactory = function (configuration?: Configuration, base
     return {
         /**
          * 
-         * @summary 增加参数配置 🔖
+         * @summary 增加配置参数 🔖
          * @param {AddConfigInput} [body] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -745,7 +745,7 @@ export const SysConfigApiFactory = function (configuration?: Configuration, base
         },
         /**
          * 
-         * @summary 批量删除参数配置 🔖
+         * @summary 批量删除配置参数 🔖
          * @param {Array<number>} [body] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -755,7 +755,7 @@ export const SysConfigApiFactory = function (configuration?: Configuration, base
         },
         /**
          * 
-         * @summary 批量更新参数配置值 🔖
+         * @summary 批量更新配置参数值 🔖
          * @param {Array<BatchConfigInput>} [body] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -765,7 +765,7 @@ export const SysConfigApiFactory = function (configuration?: Configuration, base
         },
         /**
          * 
-         * @summary 根据Code获取参数配置值 🔖
+         * @summary 根据Code获取配置参数值 🔖
          * @param {string} code 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -775,7 +775,7 @@ export const SysConfigApiFactory = function (configuration?: Configuration, base
         },
         /**
          * 
-         * @summary 删除参数配置 🔖
+         * @summary 删除配置参数 🔖
          * @param {DeleteConfigInput} [body] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -785,7 +785,7 @@ export const SysConfigApiFactory = function (configuration?: Configuration, base
         },
         /**
          * 
-         * @summary 获取参数配置详情 🔖
+         * @summary 获取配置参数详情 🔖
          * @param {number} id 主键Id
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -804,7 +804,7 @@ export const SysConfigApiFactory = function (configuration?: Configuration, base
         },
         /**
          * 
-         * @summary 获取参数配置列表 🔖
+         * @summary 获取配置参数列表 🔖
          * @param {PageConfigInput} [body] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -814,7 +814,7 @@ export const SysConfigApiFactory = function (configuration?: Configuration, base
         },
         /**
          * 
-         * @summary 获取参数配置分页列表 🔖
+         * @summary 获取配置参数分页列表 🔖
          * @param {PageConfigInput} [body] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -834,7 +834,7 @@ export const SysConfigApiFactory = function (configuration?: Configuration, base
         },
         /**
          * 
-         * @summary 更新参数配置 🔖
+         * @summary 更新配置参数 🔖
          * @param {UpdateConfigInput} [body] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -854,7 +854,7 @@ export const SysConfigApiFactory = function (configuration?: Configuration, base
 export class SysConfigApi extends BaseAPI {
     /**
      * 
-     * @summary 增加参数配置 🔖
+     * @summary 增加配置参数 🔖
      * @param {AddConfigInput} [body] 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
@@ -865,7 +865,7 @@ export class SysConfigApi extends BaseAPI {
     }
     /**
      * 
-     * @summary 批量删除参数配置 🔖
+     * @summary 批量删除配置参数 🔖
      * @param {Array<number>} [body] 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
@@ -876,7 +876,7 @@ export class SysConfigApi extends BaseAPI {
     }
     /**
      * 
-     * @summary 批量更新参数配置值 🔖
+     * @summary 批量更新配置参数值 🔖
      * @param {Array<BatchConfigInput>} [body] 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
@@ -887,7 +887,7 @@ export class SysConfigApi extends BaseAPI {
     }
     /**
      * 
-     * @summary 根据Code获取参数配置值 🔖
+     * @summary 根据Code获取配置参数值 🔖
      * @param {string} code 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
@@ -898,7 +898,7 @@ export class SysConfigApi extends BaseAPI {
     }
     /**
      * 
-     * @summary 删除参数配置 🔖
+     * @summary 删除配置参数 🔖
      * @param {DeleteConfigInput} [body] 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
@@ -909,7 +909,7 @@ export class SysConfigApi extends BaseAPI {
     }
     /**
      * 
-     * @summary 获取参数配置详情 🔖
+     * @summary 获取配置参数详情 🔖
      * @param {number} id 主键Id
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
@@ -930,7 +930,7 @@ export class SysConfigApi extends BaseAPI {
     }
     /**
      * 
-     * @summary 获取参数配置列表 🔖
+     * @summary 获取配置参数列表 🔖
      * @param {PageConfigInput} [body] 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
@@ -941,7 +941,7 @@ export class SysConfigApi extends BaseAPI {
     }
     /**
      * 
-     * @summary 获取参数配置分页列表 🔖
+     * @summary 获取配置参数分页列表 🔖
      * @param {PageConfigInput} [body] 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
@@ -963,7 +963,7 @@ export class SysConfigApi extends BaseAPI {
     }
     /**
      * 
-     * @summary 更新参数配置 🔖
+     * @summary 更新配置参数 🔖
      * @param {UpdateConfigInput} [body] 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
