@@ -49,7 +49,7 @@
 	import { onMounted, reactive } from 'vue';
 	import { env } from '@/utils/.env';
 	import TabBar from '@/pages/component/tabbar.vue'
-	import { logoutApi } from '@/api/auth.js'
+	import { logoutApi } from '@/api/sysAuth.js'
 	import { accessTokenKey, decryptJWT } from '@/utils/request.js';
 
 	const state = reactive({

@@ -26,9 +26,9 @@
 
 	const state = reactive({
 		swiperList: [
-			'https://cdn.uviewui.com/uview/swiper/swiper1.png',
-			'https://cdn.uviewui.com/uview/swiper/swiper2.png',
-			'https://cdn.uviewui.com/uview/swiper/swiper3.png',
+			'/static/swiper/swiper1.png',
+			'/static/uview/swiper/swiper2.png',
+			'/static/uview/swiper/swiper3.png',
 		],
 		gridList: [
 			{
