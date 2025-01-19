@@ -102,7 +102,7 @@ export interface ConfigOutput {
     code?: string | null;
 
     /**
-     * 属性值
+     * 参数值
      *
      * @type {string}
      * @memberof ConfigOutput

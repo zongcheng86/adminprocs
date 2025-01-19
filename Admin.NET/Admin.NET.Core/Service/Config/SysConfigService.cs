@@ -7,9 +7,9 @@
 namespace Admin.NET.Core.Service;
 
 /// <summary>
-/// 系统参数配置服务 🧩
+/// 系统配置参数服务 🧩
 /// </summary>
-[ApiDescriptionSettings(Order = 440, Description = "参数配置")]
+[ApiDescriptionSettings(Order = 440, Description = "配置参数")]
 public class SysConfigService : IDynamicApiController, ITransient
 {
     private readonly UserManager _userManager;
@@ -30,11 +30,11 @@ public class SysConfigService : IDynamicApiController, ITransient
     }
 
     /// <summary>
-    /// 获取参数配置分页列表 🔖
+    /// 获取配置参数分页列表 🔖
     /// </summary>
     /// <param name="input"></param>
     /// <returns></returns>
-    [DisplayName("获取参数配置分页列表")]
+    [DisplayName("获取配置参数分页列表")]
     public async Task<SqlSugarPagedList<ConfigOutput>> Page(PageConfigInput input)
     {
         var query = await GetConfigQueryable();
@@ -48,10 +48,10 @@ public class SysConfigService : IDynamicApiController, ITransient
     }
 
     /// <summary>
-    /// 获取参数配置列表 🔖
+    /// 获取配置参数列表 🔖
     /// </summary>
     /// <returns></returns>
-    [DisplayName("获取参数配置列表")]
+    [DisplayName("获取配置参数列表")]
     public async Task<List<ConfigOutput>> List(PageConfigInput input)
     {
         var query = await GetConfigQueryable();
@@ -60,12 +60,12 @@ public class SysConfigService : IDynamicApiController, ITransient
     }
 
     /// <summary>
-    /// 增加参数配置 🔖
+    /// 增加配置参数 🔖
     /// </summary>
     /// <param name="input"></param>
     /// <returns></returns>
     [ApiDescriptionSettings(Name = "Add"), HttpPost]
-    [DisplayName("增加参数配置")]
+    [DisplayName("增加配置参数")]
     public async Task AddConfig(AddConfigInput input)
     {
         if (input.SysFlag == YesNoEnum.Y && !_userManager.SuperAdmin) throw Oops.Oh(ErrorCodeEnum.D9002);
@@ -75,12 +75,12 @@ public class SysConfigService : IDynamicApiController, ITransient
     }
 
     /// <summary>
-    /// 更新参数配置 🔖
+    /// 更新配置参数 🔖
     /// </summary>
     /// <param name="input"></param>
     /// <returns></returns>
     [ApiDescriptionSettings(Name = "Update"), HttpPost]
-    [DisplayName("更新参数配置")]
+    [DisplayName("更新配置参数")]
     [UnitOfWork]
     public async Task UpdateConfig(UpdateConfigInput input)
     {
@@ -148,12 +148,12 @@ public class SysConfigService : IDynamicApiController, ITransient
     }
 
     /// <summary>
-    /// 删除参数配置 🔖
+    /// 删除配置参数 🔖
     /// </summary>
     /// <param name="input"></param>
     /// <returns></returns>
     [ApiDescriptionSettings(Name = "Delete"), HttpPost]
-    [DisplayName("删除参数配置")]
+    [DisplayName("删除配置参数")]
     public async Task DeleteConfig(DeleteConfigInput input)
     {
         var config = await _sysConfigRep.GetByIdAsync(input.Id);
@@ -167,12 +167,12 @@ public class SysConfigService : IDynamicApiController, ITransient
     }
 
     /// <summary>
-    /// 批量删除参数配置 🔖
+    /// 批量删除配置参数 🔖
     /// </summary>
     /// <param name="ids"></param>
     /// <returns></returns>
     [ApiDescriptionSettings(Name = "BatchDelete"), HttpPost]
-    [DisplayName("批量删除参数配置")]
+    [DisplayName("批量删除配置参数")]
     public async Task BatchDeleteConfig(List<long> ids)
     {
         foreach (var id in ids)
@@ -189,18 +189,18 @@ public class SysConfigService : IDynamicApiController, ITransient
     }
 
     /// <summary>
-    /// 获取参数配置详情 🔖
+    /// 获取配置参数详情 🔖
     /// </summary>
     /// <param name="input"></param>
     /// <returns></returns>
-    [DisplayName("获取参数配置详情")]
+    [DisplayName("获取配置参数详情")]
     public async Task<SysConfig> GetDetail([FromQuery] ConfigInput input)
     {
         return await _sysConfigRep.GetByIdAsync(input.Id);
     }
 
     /// <summary>
-    /// 根据Code获取参数配置
+    /// 根据Code获取配置参数
     /// </summary>
     /// <param name="code"></param>
     /// <returns></returns>
@@ -212,18 +212,18 @@ public class SysConfigService : IDynamicApiController, ITransient
     }
 
     /// <summary>
-    /// 根据Code获取参数配置值 🔖
+    /// 根据Code获取配置参数值 🔖
     /// </summary>
     /// <param name="code"></param>
     /// <returns></returns>
-    [DisplayName("根据Code获取参数配置值")]
+    [DisplayName("根据Code获取配置参数值")]
     public async Task<string> GetConfigValueByCode(string code)
     {
         return await GetConfigValueByCode<string>(code);
     }
 
     /// <summary>
-    /// 获取参数配置值
+    /// 获取配置参数值
     /// </summary>
     /// <param name="code"></param>
     /// <returns></returns>
@@ -245,7 +245,7 @@ public class SysConfigService : IDynamicApiController, ITransient
     }
 
     /// <summary>
-    /// 更新参数配置值
+    /// 更新配置参数值
     /// </summary>
     /// <param name="code"></param>
     /// <param name="value"></param>
@@ -301,12 +301,12 @@ public class SysConfigService : IDynamicApiController, ITransient
     }
 
     /// <summary>
-    /// 批量更新参数配置值 🔖
+    /// 批量更新配置参数值 🔖
     /// </summary>
     /// <param name="input"></param>
     /// <returns></returns>
     [ApiDescriptionSettings(Name = "BatchUpdate"), HttpPost]
-    [DisplayName("批量更新参数配置值")]
+    [DisplayName("批量更新配置参数值")]
     public async Task BatchUpdateConfig(List<BatchConfigInput> input)
     {
         foreach (var config in input)
@@ -321,7 +321,7 @@ public class SysConfigService : IDynamicApiController, ITransient
     }
 
     /// <summary>
-    /// 获取参数配置查询器
+    /// 获取配置参数查询器
     /// </summary>
     /// <returns></returns>
     [NonAction]

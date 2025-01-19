@@ -102,7 +102,7 @@ export interface AddConfigInput {
     code?: string | null;
 
     /**
-     * 属性值
+     * 参数值
      *
      * @type {string}
      * @memberof AddConfigInput
