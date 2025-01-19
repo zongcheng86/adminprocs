@@ -39,7 +39,7 @@
 
 <script lang="ts" setup>
 	import { onMounted, reactive } from 'vue';
-	import { sysLogOpPageApi } from '@/api/log.js'
+	import { pageApi } from '@/api/sysLogOp.js'
 
 	const state = reactive({
 		theme: uni.getStorageSync('theme'),
@@ -52,7 +52,7 @@
 
 	// 页面初始化
 	onMounted(() => {
-		sysLogOpPageApi(state.requestBody).then((res : any) => {
+		pageApi(state.requestBody).then((res : any) => {
 			state.logData = res.result.items;
 		})
 	});

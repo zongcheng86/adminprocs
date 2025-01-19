@@ -57,7 +57,8 @@
 	import { env } from '@/utils/.env.js'
 	import { sm2 } from 'sm-crypto'
 	import { accessTokenKey, refreshAccessTokenKey } from '@/utils/request.js'
-	import { getCaptchaApi, loginApi } from '@/api/auth.js'
+	// import { getCaptchaApi, loginApi } from '@/api/auth.js'
+	import { captchaApi, loginApi } from '@/api/sysAuth.js'
 
 	const state = reactive({
 		password: 'Admin.NET++010101',
@@ -78,7 +79,7 @@
 
 	// 获取验证码
 	const initCaptcha = () => {
-		getCaptchaApi().then((res : any) => {
+		captchaApi().then((res : any) => {
 			state.captchaImage = 'data:text/html;base64,' + res.result?.img;
 			state.formData.codeId = res.result?.id;
 		})

@@ -27,6 +27,11 @@ public class ApiOutput
     public string Route { get; set; }
 
     /// <summary>
+    /// 控制器名称
+    /// </summary>
+    public string Action { get; set; }
+
+    /// <summary>
     /// 请求方式
     /// </summary>
     public string HttpMethod { get; set; }

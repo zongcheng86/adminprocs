@@ -12,8 +12,10 @@
 			<up-icon name="lock-fill" size="15" />
 			<span style="margin-left: 4rpx;">新密码</span>
 		</view>
-		<up-input class="mg-t-20" v-model="state.paswNew" border="surround" placeholder="请输入新的密码" @blur="newCode"></up-input>
-		<up-input class="mg-t-20" v-model="state.formData.paswNew" border="surround" placeholder="再次输入确认密码" @blur="newCode2"></up-input>
+		<up-input class="mg-t-20" v-model="state.paswNew" border="surround" placeholder="请输入新的密码"
+			@blur="newCode"></up-input>
+		<up-input class="mg-t-20" v-model="state.formData.paswNew" border="surround" placeholder="再次输入确认密码"
+			@blur="newCode2"></up-input>
 
 		<view class="txt">
 			<view :class="state.isTrue?'':'red'"> {{state.tstxt}} </view>
@@ -27,7 +29,7 @@
 	import { reactive } from 'vue';
 	import { sm2 } from 'sm-crypto'
 	import { env } from '@/utils/.env.js'
-	import { changePwdApi } from '@/api/auth.js'
+	import { changePwdApi } from '@/api/sysUser.js'
 
 	const state = reactive({
 		isTrue: false,

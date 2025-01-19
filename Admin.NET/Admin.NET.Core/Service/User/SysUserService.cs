@@ -229,7 +229,7 @@ public class SysUserService : IDynamicApiController, ITransient
     /// 更新用户基本信息 🔖
     /// </summary>
     /// <returns></returns>
-    [ApiDescriptionSettings(Name = "BaseInfo"), HttpPost]
+    [ApiDescriptionSettings(Name = "UpdateBaseInfo"), HttpPost]
     [DisplayName("更新用户基本信息")]
     public virtual async Task<int> UpdateBaseInfo(SysUser user)
     {

@@ -122,6 +122,7 @@ public class SysCommonService : IDynamicApiController, ITransient
 
                 var apiDescription = controllerActionDescriptor.ControllerTypeInfo.GetCustomAttribute<ApiDescriptionSettingsAttribute>(true);
                 var controllerName = controllerActionDescriptor.ControllerName;
+                var actionName = controllerActionDescriptor.ActionName;
                 var controllerText = apiDescription?.Description;
                 if (!apiOuput.Children.Exists(u => u.Name == controllerName))
                 {
@@ -145,6 +146,7 @@ public class SysCommonService : IDynamicApiController, ITransient
                     Name = "",
                     Text = apiText,
                     Route = route,
+                    Action = actionName,
                     HttpMethod = action.HttpMethod,
                     Order = apiDescription?.Order ?? 0,
                 });
@@ -178,6 +180,47 @@ public class SysCommonService : IDynamicApiController, ITransient
             _sysCacheService.Set(CacheConst.KeyAppApi, apiList, TimeSpan.FromDays(7));
         }
         return apiList;
+    }
+
+    /// <summary>
+    /// 生成所有移动端接口 🔖
+    /// </summary>
+    /// <returns></returns>
+    [HttpGet]
+    [DisplayName("生成所有移动端接口")]
+    public void GenerateAppApi([FromQuery] string groupName = "", [FromQuery] bool isAppApi = true)
+    {
+        var defaultRoutePrefix = App.GetOptions<DynamicApiControllerSettingsOptions>().DefaultRoutePrefix;
+        var apiPath = Path.Combine(App.WebHostEnvironment.ContentRootPath, @"App\api");
+
+        var allApiList = GetApiList("", false); // 此处暂时获取全部
+        foreach (var apiOutput in allApiList)
+        {
+            foreach (var controller in apiOutput.Children)
+            {
+                // 以controller.Name为控制器名称，创建js文件.js
+                var controllerName = controller.Name;
+                var filePath = Path.Combine(apiPath, $"{controllerName}.js");
+                StringBuilder stringBuilder = new();
+                stringBuilder.Append(@"import { http } from 'uview-plus'");
+                stringBuilder.AppendLine();
+                stringBuilder.AppendLine();
+                foreach (var item in controller.Children)
+                {
+                    var value = item.HttpMethod.Equals("get", StringComparison.CurrentCultureIgnoreCase) ? "params" : "data";
+
+                    stringBuilder.Append($@"// {item.Text}");
+                    stringBuilder.AppendLine();
+                    stringBuilder.Append($@"export const {item.Action}Api = ({value}) => http.{item.HttpMethod.ToLower()}('/{defaultRoutePrefix}/{item.Route}', {value})");
+                    stringBuilder.AppendLine();
+                    stringBuilder.AppendLine();
+                }
+                // 如果或文件夹文件不存在则创建，存在则覆盖
+                if (!Directory.Exists(apiPath))
+                    Directory.CreateDirectory(apiPath);
+                File.WriteAllText(filePath, stringBuilder.ToString());
+            }
+        }
     }
 
     /// <summary>
