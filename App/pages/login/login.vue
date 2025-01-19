@@ -60,7 +60,7 @@
 	import { getCaptchaApi, loginApi } from '@/api/auth.js'
 
 	const state = reactive({
-		password: '123456',
+		password: 'Admin.NET++010101',
 		captchaImage: '', // 验证码
 		formData: {
 			account: 'superadmin',
