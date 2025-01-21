@@ -152,7 +152,7 @@
 					<template #label>
 						<el-icon><ele-Picture /></el-icon> 首页轮播图
 					</template>
-					<el-upload v-model:file-list="carouselFileList" list-type="picture-card" :on-preview="handlePictureCardPreview" :on-remove="handleRemove">
+					<el-upload v-model:file-list="state.carouselFileList" list-type="picture-card" :http-request="uploadCarouselFile" :on-preview="previewCarouselFile" :before-remove="beforeRemoveCarouselFile">
 						<el-icon><ele-Plus /></el-icon>
 					</el-upload>
 				</el-descriptions-item>
@@ -191,16 +191,12 @@
 
 <script setup lang="ts" name="sysInfoSetting">
 import { nextTick, onMounted, reactive, ref } from 'vue';
-import { ElMessage, UploadInstance, UploadProps, UploadUserFile } from 'element-plus';
+import { ElMessage, ElMessageBox, UploadInstance } from 'element-plus';
 import { fileToBase64 } from '/@/utils/base64Conver';
 import chineseColors from '/@/layout/navBars/topBar/colors.json';
 
 import { getAPI } from '/@/utils/axios-utils';
-import { SysInfoInput, SysTenantApi } from '/@/api-services';
-
-import loginIconTwo from '/@/assets/login-icon-two.svg';
-import loginIconTwo1 from '/@/assets/login-icon-two1.svg';
-import loginIconTwo2 from '/@/assets/login-icon-two2.svg';
+import { SysFileApi, SysInfoInput, SysTenantApi } from '/@/api-services';
 
 const host = window.location.host;
 const uploadRef = ref<UploadInstance>();
@@ -212,23 +208,11 @@ const state = reactive({
 	colorName: '飞燕草蓝', // 主题颜色名称
 	dialogImagePreviewVisible: false, // 预览图片弹窗
 	dialogImagePreviewUrl: '', // 预览图片地址
+	isDelete: false, // 是否删除图片
+	fileList: [] as any, // 轮播图片文件列表
+	fileDeleteList: [] as any, // 删除文件列表
+	carouselFileList: [] as any, // 轮播图片文件列表
 });
-
-// 首页轮播图片列表
-const carouselFileList = ref<UploadUserFile[]>([
-	{
-		name: '1',
-		url: loginIconTwo,
-	},
-	{
-		name: '2',
-		url: loginIconTwo1,
-	},
-	{
-		name: '3',
-		url: loginIconTwo2,
-	},
-]);
 
 // 页面初始化
 onMounted(async () => {
@@ -250,6 +234,11 @@ const saveSysInfo = async () => {
 		state.sysInfo.logoFileName = state.logoFile.raw.name;
 	}
 
+	// 轮播图文件列表处理
+	// state.sysInfo.carouselFiles = [];
+	// state.carouselFileList.forEach((e: any) => {
+	// 	state.sysInfo.carouselFiles.push(e.raw);
+	// });
 	try {
 		state.isLoading = true;
 		await getAPI(SysTenantApi).apiSysTenantSaveSysInfoPost(state.sysInfo);
@@ -276,14 +265,34 @@ const loadSysInfoData = async () => {
 	}
 };
 
-// 删除轮播图
-const handleRemove: UploadProps['onRemove'] = (uploadFile, uploadFiles) => {
-	console.log(uploadFile, uploadFiles);
+// 上传轮播图文件
+const uploadCarouselFile = async (e: any) => {
+	await getAPI(SysFileApi).apiSysFileUploadFilePostForm(e.file);
+};
+
+// 删除轮播图文件
+const beforeRemoveCarouselFile = (file: any, fileList: any) => {
+	const result = new Promise((resolve, reject) => {
+		ElMessageBox.confirm(`确定删除此轮播图?`, '提示', {
+			confirmButtonText: '确定',
+			cancelButtonText: '取消',
+			type: 'warning',
+		})
+			.then(async () => {
+				await getAPI(SysFileApi).apiSysFileDeletePost({ id: 0 });
+				let index = fileList.indexOf(file);
+				fileList.splice(index, 1);
+			})
+			.catch(() => {
+				reject(false);
+			});
+	});
+	return result;
 };
 
 // 预览轮播图
-const handlePictureCardPreview: UploadProps['onPreview'] = (uploadFile) => {
-	state.dialogImagePreviewUrl = uploadFile.url!;
+const previewCarouselFile = (file: any) => {
+	state.dialogImagePreviewUrl = file.url!;
 	state.dialogImagePreviewVisible = true;
 };
 

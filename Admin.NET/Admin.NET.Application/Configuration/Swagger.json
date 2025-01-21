@@ -23,7 +23,7 @@
     "DocExpansionState": "List", // List、Full、None
     "EnableAllGroups": true,
     //"ServerDir": "xxx", // 二级虚拟目录并且开启 Servers 选择列表
-    "HideServers": true,
+    "HideServers": false,
     "Servers": [
       {
         "Url": "http://ip/xxx",

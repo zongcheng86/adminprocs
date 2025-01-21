@@ -170,12 +170,12 @@ public partial class SysTenant : EntityBase
     /// <summary>
     /// 图形验证码
     /// </summary>
-    [SugarColumn(ColumnDescription = "图形验证码", DefaultValue = "1")]
+    [SugarColumn(ColumnDescription = "图形验证码")]
     public virtual bool Captcha { get; set; } = true;
 
     /// <summary>
     /// 登录二次验证
     /// </summary>
-    [SugarColumn(ColumnDescription = "登录二次验证", DefaultValue = "0")]
+    [SugarColumn(ColumnDescription = "登录二次验证")]
     public virtual bool SecondVer { get; set; } = false;
 }

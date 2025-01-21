@@ -46,6 +46,14 @@ export interface ApiOutput {
     route?: string | null;
 
     /**
+     * 控制器名称
+     *
+     * @type {string}
+     * @memberof ApiOutput
+     */
+    action?: string | null;
+
+    /**
      * 请求方式
      *
      * @type {string}

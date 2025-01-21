@@ -566,7 +566,7 @@ public class SysTenantService : IDynamicApiController, ITransient
         var tenant = await _sysTenantRep.GetFirstAsync(u => u.Id == tenantId);
         if (tenant == null) return "";
 
-        // 若租户系统标题为空，则获取默认租户系统信息
+        // 若租户系统标题为空，则获取默认租户系统信息（兼容已有未配置的租户）
         if (string.IsNullOrWhiteSpace(tenant.Title))
             tenant = await _sysTenantRep.GetFirstAsync(u => u.Id == SqlSugarConst.DefaultTenantId);
 
@@ -615,6 +615,8 @@ public class SysTenantService : IDynamicApiController, ITransient
         tenant = input.Adapt<SysTenant>();
         tenant.Id = input.TenantId;
 
+        // 保存轮播图
+
         // logo 不为空才保存
         if (!string.IsNullOrEmpty(input.LogoBase64))
         {
@@ -629,8 +631,8 @@ public class SysTenantService : IDynamicApiController, ITransient
             // 根据文件名取扩展名
             var ext = string.IsNullOrWhiteSpace(input.LogoFileName) ? ".png" : Path.GetExtension(input.LogoFileName);
             // 本地图标保存路径
-            var path = "upload";
-            var fileName = $"{input.TenantId}-logo{ext}".ToLower();
+            var path = $"upload/{input.TenantId}/";
+            var fileName = $"logo{ext}".ToLower();
             var absoluteFilePath = Path.Combine(App.WebHostEnvironment.WebRootPath, path, fileName);
 
             // 删除已存在文件
@@ -648,6 +650,7 @@ public class SysTenantService : IDynamicApiController, ITransient
             // 保存图标配置
             tenant.Logo = $"/{path}/{fileName}";
         }
+
         await _sysTenantRep.AsUpdateable(tenant).IgnoreColumns(ignoreAllNullColumns: true).ExecuteCommandAsync();
     }
 }

@@ -147,4 +147,12 @@ export interface SysInfoInput {
      * @memberof SysInfoInput
      */
     secondVer?: boolean;
+
+    /**
+     * 轮播图
+     *
+     * @type {Array<Blob>}
+     * @memberof SysInfoInput
+     */
+    carouselFiles?: Array<Blob> | null;
 }
