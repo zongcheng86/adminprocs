@@ -158,7 +158,7 @@ public class SysDictDataService : IDynamicApiController, ITransient
         {
             dictDataList = await _sysDictDataRep.AsQueryable().ClearFilter()
                 .InnerJoin<SysDictType>((u, a) => u.DictTypeId == a.Id)
-                .Where((u, a) => a.SysFlag == YesNoEnum.Y || u.TenantId == _userManager.TenantId)
+                .Where((u, a) => a.SysFlag == YesNoEnum.Y && u.TenantId == SqlSugarConst.DefaultTenantId || (a.SysFlag == YesNoEnum.N && u.TenantId == _userManager.TenantId))
                 .Where(u => u.DictTypeId == dictTypeId).OrderBy(u => new { u.OrderNo, u.Code }).ToListAsync();
             _sysCacheService.Set($"{CacheConst.KeyDict}{dictType.Code}", dictDataList);
         }
@@ -178,7 +178,7 @@ public class SysDictDataService : IDynamicApiController, ITransient
         {
             dictDataList = await _sysDictDataRep.Change<SysDictType>().AsQueryable()
                 .LeftJoin<SysDictData>((u, a) => u.Id == a.DictTypeId).ClearFilter()
-                .Where((u, a) => u.SysFlag == YesNoEnum.Y || a.TenantId == _userManager.TenantId)
+                .Where((u, a) => u.SysFlag == YesNoEnum.Y && a.TenantId == SqlSugarConst.DefaultTenantId || (u.SysFlag == YesNoEnum.N && a.TenantId == _userManager.TenantId))
                 .Where((u, a) => u.Code == code && u.Status == StatusEnum.Enable && a.Status == StatusEnum.Enable)
                 .OrderBy((u, a) => new { a.OrderNo, a.Code })
                 .Select((u, a) => a).ToListAsync();
@@ -197,7 +197,7 @@ public class SysDictDataService : IDynamicApiController, ITransient
     {
         return await _sysDictDataRep.Change<SysDictType>().AsQueryable()
             .LeftJoin<SysDictData>((u, a) => u.Id == a.DictTypeId).ClearFilter()
-            .Where((u, a) => u.SysFlag == YesNoEnum.Y || a.TenantId == _userManager.TenantId)
+            .Where((u, a) => u.SysFlag == YesNoEnum.Y && a.TenantId == SqlSugarConst.DefaultTenantId || (u.SysFlag == YesNoEnum.N && a.TenantId == _userManager.TenantId))
             .Where((u, a) => u.Code == input.Code)
             .WhereIF(input.Status.HasValue, (u, a) => u.Status == (StatusEnum)input.Status.Value && a.Status == (StatusEnum)input.Status.Value)
             .OrderBy((u, a) => new { a.OrderNo, a.Code })
