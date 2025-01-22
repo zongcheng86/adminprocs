@@ -1,6 +1,7 @@
 <template>
 	<div class="sys-codeGenConfig-container">
-		<vxe-modal v-model="state.isShowDialog" title="生成配置" :width="800" :height="350" show-footer show-zoom resize fullscreen @close="cancel">
+		<vxe-modal v-model="state.isShowDialog" title="生成配置" :width="800" :height="350" show-footer show-zoom resize
+			fullscreen @close="cancel">
 			<template #default>
 				<vxe-grid ref="xGrid" class="xGrid-table-style" v-bind="options">
 					<template #drag_default="{}">
@@ -9,17 +10,23 @@
 						</span>
 					</template>
 					<template #effectType="{ row, $index }">
-						<vxe-select v-model="row.effectType" class="m-2" style="width: 70%" placeholder="Select" transfer :disabled="judgeColumns(row)" @change="effectTypeChange(row, $index)" filterable>
-							<vxe-option v-for="item in state.effectTypeList" :key="item.code" :label="item.value" :value="item.code" />
+						<vxe-select v-model="row.effectType" class="m-2" style="width: 70%" placeholder="Select"
+							transfer :disabled="judgeColumns(row)" @change="effectTypeChange(row, $index)" filterable>
+							<vxe-option v-for="item in state.effectTypeList" :key="item.code" :label="item.value"
+								:value="item.code" />
 						</vxe-select>
-						<vxe-button v-if="row.effectType === 'ApiTreeSelector' || row.effectType === 'ForeignKey'" style="width: 30%" icon="vxe-icon-edit" @click="effectTypeChange(row, $index)">修改</vxe-button>
+						<vxe-button v-if="row.effectType === 'ApiTreeSelector' || row.effectType === 'ForeignKey'"
+							style="width: 30%" icon="vxe-icon-edit"
+							@click="effectTypeChange(row, $index)">修改</vxe-button>
 					</template>
 					<template #columnComment="{ row }">
 						<vxe-input v-model="row.columnComment" autocomplete="off" />
 					</template>
 					<template #dictType="{ row }">
-						<vxe-select v-model="row.dictTypeCode" class="m-2" :disabled="effectTypeEnable(row)" filterable transfer>
-							<vxe-option v-for="item in state.dictTypeCodeList" :key="item.code" :label="item.name" :value="item.code" />
+						<vxe-select v-model="row.dictTypeCode" class="m-2" :disabled="effectTypeEnable(row)" filterable
+							transfer>
+							<vxe-option v-for="item in state.dictTypeCodeList" :key="item.code" :label="item.name"
+								:value="item.code" />
 						</vxe-select>
 					</template>
 					<template #whetherTable="{ row }">
@@ -35,16 +42,24 @@
 						<vxe-tag v-if="row.whetherRequired" status="success">是</vxe-tag>
 						<vxe-tag v-else status="info">否</vxe-tag>
 					</template>
+					<template #statistical="{ row }">
+						<vxe-switch v-model="row.statistical" open-label="是" close-label="否" :openValue="true"
+							:closeValue="false"></vxe-switch>
+					</template>
 					<template #queryWhether="{ row }">
-						<vxe-switch v-model="row.queryWhether" open-label="是" close-label="否" :openValue="true" :closeValue="false"></vxe-switch>
+						<vxe-switch v-model="row.queryWhether" open-label="是" close-label="否" :openValue="true"
+							:closeValue="false"></vxe-switch>
 					</template>
 					<template #queryType="{ row }">
-						<vxe-select v-model="row.queryType" class="m-2" placeholder="Select" :disabled="!row.queryWhether" filterable transfer>
-							<vxe-option v-for="item in state.queryTypeList" :key="item.code" :label="item.value" :value="item.code" />
+						<vxe-select v-model="row.queryType" class="m-2" placeholder="Select"
+							:disabled="!row.queryWhether" filterable transfer>
+							<vxe-option v-for="item in state.queryTypeList" :key="item.code" :label="item.value"
+								:value="item.code" />
 						</vxe-select>
 					</template>
 					<template #verification="{ row }">
-						<vxe-button status="primary" plain v-if="row.columnKey === 'False' && !row.whetherCommon" @click="openVerifyDialog(row)">校验规则{{ row.ruleCount }}</vxe-button>
+						<vxe-button status="primary" plain v-if="row.columnKey === 'False' && !row.whetherCommon"
+							@click="openVerifyDialog(row)">校验规则{{ row.ruleCount }}</vxe-button>
 						<span v-else></span>
 					</template>
 				</vxe-grid>
@@ -83,6 +98,8 @@ const verifyDialogRef = ref();
 const state = reactive({
 	isShowDialog: false,
 	loading: false,
+	EntityName: '',
+	ConfigId:'',
 	dbData: [] as any,
 	effectTypeList: [] as any,
 	dictTypeCodeList: [] as any,
@@ -192,6 +209,15 @@ const options = reactive<VxeGridProps>({
 			},
 		},
 		{
+			field: 'statistical',
+			title: '统计字段',
+			minWidth: 70,
+			slots: {
+				edit: 'statistical',
+				default: 'statistical',
+			},
+		},
+		{
 			field: 'queryWhether',
 			title: '是否是查询',
 			minWidth: 70,
@@ -282,7 +308,7 @@ const submitRefreshFk = (data: any) => {
 // 页面初始化
 onUnmounted(() => {
 	// mittBus.off('submitRefresh', () => {});
-	mittBus.off('submitRefreshFk', () => {});
+	mittBus.off('submitRefreshFk', () => { });
 });
 
 // 控件类型改变
@@ -342,7 +368,8 @@ function effectTypeEnable(data: any) {
 // 打开弹窗
 const openDialog = async (addRow: any) => {
 	state.isShowDialog = true;
-
+    state.ConfigId=addRow.configId;
+	state.EntityName=addRow.tableName;
 	nextTick(async () => {
 		await handleQuery(addRow);
 		rowDrop();

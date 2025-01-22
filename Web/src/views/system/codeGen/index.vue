@@ -175,7 +175,7 @@ const resetQuery = async () => {
 const handleAdd = () => {
 	state.title = '增加代码生成';
 	EditCodeGenRef.value?.openDialog({
-		authorName: 'Admin.NET',
+		authorName: 'Easy.CreateCode',
 		template: 'template',
 		generateType: '200',
 		printType: 'off',

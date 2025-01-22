@@ -4,6 +4,8 @@
 //
 // 不得利用本项目从事危害国家安全、扰乱社会秩序、侵犯他人合法权益等法律法规禁止的活动！任何基于本项目二次开发而产生的一切法律纠纷和责任，我们不承担任何责任！
 
+using System.Management.Automation.Language;
+
 namespace Admin.NET.Core.Service;
 
 /// <summary>
@@ -13,20 +15,200 @@ namespace Admin.NET.Core.Service;
 public class SysCodeGenConfigService : IDynamicApiController, ITransient
 {
     private readonly ISqlSugarClient _db;
+    private readonly CodeGenOptions _codeGenOptions;
+    private readonly DbConnectionOptions _dbConnectionOptions;
+    private readonly SysDatabaseService _databaseService;
 
-    public SysCodeGenConfigService(ISqlSugarClient db)
+    public SysCodeGenConfigService(ISqlSugarClient db,
+        SysDatabaseService databaseService,
+        IOptions<DbConnectionOptions> dbConnectionOptions,
+        IOptions<CodeGenOptions> codeGenOptions)
     {
         _db = db;
+        _dbConnectionOptions = dbConnectionOptions.Value;
+        _codeGenOptions = codeGenOptions.Value;
+        _databaseService = databaseService;
     }
 
+    /// <summary>
+    /// 获取数据表列（实体属性）集合
+    /// </summary>
+    /// <returns></returns>
+    public List<ColumnOuput> GetColumnList([FromQuery] AddCodeGenInput input)
+    {
+        return GetColumnList(input.TableName, input.ConfigId);
+    }
+    /// <summary>
+    /// 获取数据表列（实体属性）集合
+    /// </summary>
+    /// <param name="EntityName"></param>
+    /// <param name="ConfigId"></param>
+    /// <returns></returns>
+    public List<ColumnOuput> GetColumnList(string EntityName, string ConfigId)
+    {
+        var entityType = GetEntityInfos().GetAwaiter().GetResult().FirstOrDefault(u => u.EntityName == EntityName);
+
+        if (entityType == null)
+            return null;
+        var config = _dbConnectionOptions.ConnectionConfigs.FirstOrDefault(u => u.ConfigId.ToString() == ConfigId);
+        var dbTableName = config!.DbSettings.EnableUnderLine ? UtilMethods.ToUnderLine(entityType.DbTableName) : entityType.DbTableName;
+
+        int bracketIndex = dbTableName.IndexOf('{');
+        if (bracketIndex != -1)
+        {
+            dbTableName = dbTableName.Substring(0, bracketIndex);
+            var dbTableInfos = _db.AsTenant().GetConnectionScope(ConfigId).DbMaintenance.GetTableInfoList(false);
+            var table = dbTableInfos.FirstOrDefault(x => x.Name.StartsWith(config.DbSettings.EnableUnderLine ? UtilMethods.ToUnderLine(dbTableName) : dbTableName, StringComparison.CurrentCultureIgnoreCase));
+            if (table != null)
+                dbTableName = table.Name;
+        }
+
+        // 切库---多库代码生成用
+        var provider = _db.AsTenant().GetConnectionScope(!string.IsNullOrEmpty(ConfigId) ? ConfigId : SqlSugarConst.MainConfigId);
+
+        var entityBasePropertyNames = _codeGenOptions.EntityBaseColumn[nameof(EntityTenant)];
+        var columnInfos = provider.DbMaintenance.GetColumnInfosByTableName(dbTableName, false);
+        var result = columnInfos.Select(u => new ColumnOuput
+        {
+            // 转下划线后的列名需要再转回来（暂时不转）
+            //ColumnName = config.DbSettings.EnableUnderLine ? CodeGenUtil.CamelColumnName(u.DbColumnName, entityBasePropertyNames) : u.DbColumnName,
+            ColumnName = u.DbColumnName,
+            ColumnLength = u.Length,
+            IsPrimarykey = u.IsPrimarykey,
+            IsNullable = u.IsNullable,
+            ColumnKey = u.IsPrimarykey.ToString(),
+            NetType = CodeGenUtil.ConvertDataType(u, provider.CurrentConnectionConfig.DbType),
+            DataType = u.DataType,
+            ColumnComment = string.IsNullOrWhiteSpace(u.ColumnDescription) ? u.DbColumnName : u.ColumnDescription,
+            DefaultValue = u.DefaultValue,
+        }).ToList();
+
+        // 获取实体的属性信息，赋值给PropertyName属性(CodeFirst模式应以PropertyName为实际使用名称)
+        var entityProperties = entityType.Type.GetProperties();
+
+        for (int i = result.Count - 1; i >= 0; i--)
+        {
+            var columnOutput = result[i];
+            // 先找自定义字段名的，如果找不到就再找自动生成字段名的(并且过滤掉没有SugarColumn的属性)
+            var propertyInfo = entityProperties.FirstOrDefault(u => (u.GetCustomAttribute<SugarColumn>()?.ColumnName ?? "").ToLower() == columnOutput.ColumnName.ToLower()) ??
+                entityProperties.FirstOrDefault(u => u.GetCustomAttribute<SugarColumn>() != null && u.Name.ToLower() == (config.DbSettings.EnableUnderLine
+                ? CodeGenUtil.CamelColumnName(columnOutput.ColumnName, entityBasePropertyNames).ToLower()
+                : columnOutput.ColumnName.ToLower()));
+            if (propertyInfo != null)
+            {
+                columnOutput.PropertyName = propertyInfo.Name;
+                columnOutput.ColumnComment = propertyInfo.GetCustomAttribute<SugarColumn>()!.ColumnDescription;
+            }
+            else
+            {
+                result.RemoveAt(i); // 移除没有定义此属性的字段
+            }
+        }
+        return result;
+    }
+
+    /// <summary>
+    /// 获取库表信息
+    /// </summary>
+    /// <param name="excludeSysTable">是否排除带SysTable属性的表</param>
+    /// <returns></returns>
+    public async Task<IEnumerable<EntityInfo>> GetEntityInfos(bool excludeSysTable = false)
+    {
+        var types = new List<Type>();
+        if (_codeGenOptions.EntityAssemblyNames != null)
+        {
+            var assemblies = AppDomain.CurrentDomain.GetAssemblies();
+            foreach (var assembly in assemblies)
+            {
+                var assemblyName = assembly.GetName().Name!;
+                if (_codeGenOptions.EntityAssemblyNames.Contains(assemblyName) || _codeGenOptions.EntityAssemblyNames.Any(name => assemblyName.Contains(name)))
+                {
+                    Assembly asm = Assembly.Load(assemblyName);
+                    types.AddRange(asm.GetExportedTypes().ToList());
+                }
+            }
+        }
+        var sugarTableType = typeof(SugarTable);
+        bool IsMyAttribute(Attribute[] o)
+        {
+            foreach (Attribute a in o)
+            {
+                if (a.GetType() == sugarTableType)
+                    return true;
+            }
+            return false;
+        }
+        Type[] cosType = types.Where(u => IsMyAttribute(Attribute.GetCustomAttributes(u, false))).ToArray();
+
+        var entityInfos = new List<EntityInfo>();
+        foreach (var ct in cosType)
+        {
+            // 若实体贴[SysTable]特性，则禁止显示系统自带的
+            if (excludeSysTable && ct.IsDefined(typeof(SysTableAttribute), false))
+                continue;
+
+            var des = ct.GetCustomAttributes(typeof(DescriptionAttribute), false);
+            var description = des.Length > 0 ? ((DescriptionAttribute)des[0]).Description : "";
+
+            var sugarAttribute = ct.GetCustomAttributes(sugarTableType, true).FirstOrDefault();
+
+            entityInfos.Add(new EntityInfo()
+            {
+                EntityName = ct.Name,
+                DbTableName = sugarAttribute == null ? ct.Name : ((SugarTable)sugarAttribute).TableName,
+                TableDescription = sugarAttribute == null ? description : ((SugarTable)sugarAttribute).TableDescription,
+                Type = ct
+            });
+        }
+        return await Task.FromResult(entityInfos);
+    }
     /// <summary>
     /// 获取代码生成配置列表 🔖
     /// </summary>
     /// <param name="input"></param>
+    /// <param name="EntityName"></param>
+    /// <param name="ConfigId"></param>
     /// <returns></returns>
     [DisplayName("获取代码生成配置列表")]
     public async Task<List<CodeGenConfig>> GetList([FromQuery] CodeGenConfig input)
     {
+        //获取主表
+        var CodeGen = _db.Queryable<SysCodeGen>().Single(it => it.Id == input.CodeGenId); //根据ID查询
+        //先获取已经存储的配置字段
+        var list = await _db.Queryable<SysCodeGenConfig>()
+            .Where(u => u.CodeGenId == input.CodeGenId).ToListAsync();
+
+        //找出实体字段
+        var ColumnList = GetColumnList(CodeGen.TableName, CodeGen.ConfigId);
+        //找出新增的字段
+        var addColumnList = ColumnList.Where(t => !list.Select(d => d.ColumnName).Contains(t.ColumnName)).ToList();
+        //找出已经删除的字段
+        var delColumnList = list.Where(t => !ColumnList.Select(d => d.ColumnName).Contains(t.ColumnName)).ToList();
+        //找出更新的
+        var updateColumnList =new   List<SysCodeGenConfig>();
+        foreach (var column in list)
+        {
+            //找出没有增减的
+            if (ColumnList.Any(it => it.ColumnName == column.ColumnName))
+            {
+                var nmd = ColumnList.Single(it => it.ColumnName == column.ColumnName);
+                //如果数据库类型或者长度改变
+                if (nmd.NetType != column.NetType || nmd.ColumnLength != column.ColumnLength || nmd.ColumnComment != column.ColumnComment)
+                {
+                    column.NetType = nmd.NetType;
+                    column.ColumnLength = nmd.ColumnLength;
+                    column.ColumnComment = nmd.ColumnComment;
+                    updateColumnList.Add(column);
+                }
+            }
+        }
+        //增加新增
+        if(addColumnList.Count>0) AddList(addColumnList, CodeGen);
+        //删除没有的
+        if (delColumnList.Count > 0)  await _db.Deleteable(delColumnList).ExecuteCommandAsync();
+        //更新
+        if (updateColumnList.Count > 0) await _db.Updateable(updateColumnList).ExecuteCommandAsync();
+        //重新获取
         return await _db.Queryable<SysCodeGenConfig>()
             .Where(u => u.CodeGenId == input.CodeGenId)
             .Select<CodeGenConfig>()

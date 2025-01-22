@@ -97,7 +97,16 @@ public static class StringExtension
 
         return char.ToLower(input[0]) + input[1..];
     }
+    /// <summary>
+    /// 转首字母大写
+    /// </summary>
+    public static string ToFirstLetterUpperCase(this string input)
+    {
+        if (string.IsNullOrWhiteSpace(input)) return input;
+        if (input.Length == 1) return input.ToUpper(); // 处理单字符字符串
 
+        return char.ToUpper(input[0]) + input[1..];
+    }
     /// <summary>
     /// 渲染字符串，替换占位符
     /// </summary>
