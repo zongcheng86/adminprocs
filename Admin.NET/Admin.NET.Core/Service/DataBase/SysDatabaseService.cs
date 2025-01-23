@@ -6,6 +6,7 @@
 
 using Newtonsoft.Json.Converters;
 using Npgsql;
+using Admin.NET.Core;
 
 namespace Admin.NET.Core.Service;
 
@@ -272,6 +273,36 @@ public class SysDatabaseService : IDynamicApiController, ITransient
     [DisplayName("创建实体")]
     public void CreateEntity(CreateEntityInput input)
     {
+        var tResult = GenerateEntity(input);
+        var targetPath = GetEntityTargetPath(input);
+        File.WriteAllText(targetPath, tResult, Encoding.UTF8);
+    }
+
+    /// <summary>
+    /// 创建实体文件内容
+    /// </summary>
+    /// <param name="ConfigId"></param>
+    /// <param name="TableName"></param>
+    /// <param name="Position"></param>
+    /// <param name="BaseClassName"></param>
+    /// <returns></returns>
+    public string GenerateEntity(string ConfigId, string TableName, string Position, string BaseClassName)
+    {
+        var input = new CreateEntityInput();
+        input.TableName = TableName;
+        input.EntityName = TableName.ToFirstLetterUpperCase();
+        input.ConfigId = ConfigId;
+        input.Position = string.IsNullOrWhiteSpace(Position) ? "Admin.NET.Application" : Position;
+        input.BaseClassName = string.IsNullOrWhiteSpace(BaseClassName) ? "EntityBaseId" : BaseClassName;
+        return GenerateEntity(input);
+    }
+    /// <summary>
+    /// 创建实体文件内容
+    /// </summary>
+    /// <param name="input"></param>
+    /// <returns></returns>
+    public string GenerateEntity(CreateEntityInput input)
+    {
         var config = App.GetOptions<DbConnectionOptions>().ConnectionConfigs.FirstOrDefault(u => u.ConfigId.ToString() == input.ConfigId);
         input.Position = string.IsNullOrWhiteSpace(input.Position) ? "Admin.NET.Application" : input.Position;
         input.EntityName = string.IsNullOrWhiteSpace(input.EntityName) ? (config.DbSettings.EnableUnderLine ? CodeGenUtil.CamelColumnName(input.TableName, null) : input.TableName) : input.EntityName;
@@ -307,8 +338,8 @@ public class SysDatabaseService : IDynamicApiController, ITransient
             Description = string.IsNullOrWhiteSpace(dbTableInfo.Description) ? input.EntityName + "业务表" : dbTableInfo.Description,
             TableField = dbColumnInfos
         });
-        var targetPath = GetEntityTargetPath(input);
-        File.WriteAllText(targetPath, tResult, Encoding.UTF8);
+
+        return tResult;
     }
 
     /// <summary>
