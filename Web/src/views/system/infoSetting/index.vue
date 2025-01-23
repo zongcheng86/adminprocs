@@ -20,7 +20,7 @@
 					</template>
 					{{ state.sysInfo.tenantId }}
 					<p>
-						<el-tag style="border: 1 solid var(--el-border-color)">访问地址：{{ host }}/#/login?tid={{ state.sysInfo.tenantId }}</el-tag>
+						<el-tag style="border: 1 solid var(--el-border-color)">访问地址：{{ host }}/#/login?tenantid={{ state.sysInfo.tenantId }}</el-tag>
 					</p>
 				</el-descriptions-item>
 				<el-descriptions-item label="系统主标题">
@@ -152,7 +152,7 @@
 					<template #label>
 						<el-icon><ele-Picture /></el-icon> 首页轮播图
 					</template>
-					<el-upload v-model:file-list="state.carouselFileList" list-type="picture-card" :http-request="uploadCarouselFile" :on-preview="previewCarouselFile" :before-remove="beforeRemoveCarouselFile">
+					<el-upload :file-list="state.carouselFileList" list-type="picture-card" :http-request="uploadCarouselFile" :on-preview="previewCarouselFile" :before-remove="beforeRemoveCarouselFile">
 						<el-icon><ele-Plus /></el-icon>
 					</el-upload>
 				</el-descriptions-item>
@@ -208,9 +208,7 @@ const state = reactive({
 	colorName: '飞燕草蓝', // 主题颜色名称
 	dialogImagePreviewVisible: false, // 预览图片弹窗
 	dialogImagePreviewUrl: '', // 预览图片地址
-	isDelete: false, // 是否删除图片
-	fileList: [] as any, // 轮播图片文件列表
-	fileDeleteList: [] as any, // 删除文件列表
+	isDelete: false, // 是否已删除图片
 	carouselFileList: [] as any, // 轮播图片文件列表
 });
 
@@ -234,11 +232,6 @@ const saveSysInfo = async () => {
 		state.sysInfo.logoFileName = state.logoFile.raw.name;
 	}
 
-	// 轮播图文件列表处理
-	// state.sysInfo.carouselFiles = [];
-	// state.carouselFileList.forEach((e: any) => {
-	// 	state.sysInfo.carouselFiles.push(e.raw);
-	// });
 	try {
 		state.isLoading = true;
 		await getAPI(SysTenantApi).apiSysTenantSaveSysInfoPost(state.sysInfo);
@@ -257,7 +250,9 @@ const loadSysInfoData = async () => {
 		state.isLoading = true;
 		const res = await getAPI(SysTenantApi).apiSysTenantSysInfoTenantIdGet(0);
 		if (res.data!.type !== 'success') return;
+
 		state.sysInfo = res.data.result;
+		if (state.sysInfo.carouselFiles) state.carouselFileList = state.sysInfo.carouselFiles;
 	} finally {
 		nextTick(() => {
 			state.isLoading = false;
@@ -265,9 +260,21 @@ const loadSysInfoData = async () => {
 	}
 };
 
+// 图片转file
+// const onlineImageToFile = async (imageUrl: string | URL | Request, fileName: string) => {
+// 	try {
+// 		const response = await fetch(imageUrl);
+// 		const blob = await response.blob();
+// 		const file = new File([blob], fileName, { type: blob.type });
+// 		return file;
+// 	} catch (error) {
+// 		return null;
+// 	}
+// };
+
 // 上传轮播图文件
 const uploadCarouselFile = async (e: any) => {
-	await getAPI(SysFileApi).apiSysFileUploadFilePostForm(e.file);
+	await getAPI(SysTenantApi).apiSysTenantUploadCarouselFilePostForm(e.file);
 };
 
 // 删除轮播图文件
@@ -279,9 +286,11 @@ const beforeRemoveCarouselFile = (file: any, fileList: any) => {
 			type: 'warning',
 		})
 			.then(async () => {
-				await getAPI(SysFileApi).apiSysFileDeletePost({ id: 0 });
+				state.isDelete = true;
 				let index = fileList.indexOf(file);
+				await getAPI(SysFileApi).apiSysFileDeletePost(fileList[index]);
 				fileList.splice(index, 1);
+				state.carouselFileList.splice(index, 1);
 			})
 			.catch(() => {
 				reject(false);

@@ -105,9 +105,7 @@ router.beforeEach(async (to, from, next) => {
 			var routeLocation = `/login?redirect=${to.path}&params=${JSON.stringify(to.query ? to.query : to.params)}`;
 			// 附加租户Id标识
 			var tenantid = Number(Local.get('tid'));
-			if (!isNaN(tenantid) && tenantid > 99999) {
-				routeLocation += `&tid=${tenantid}`;
-			}
+			if (!isNaN(tenantid) && tenantid > 99999) routeLocation += `&tid=${tenantid}`;
 			next(routeLocation);
 			Session.clear();
 			NProgress.done();

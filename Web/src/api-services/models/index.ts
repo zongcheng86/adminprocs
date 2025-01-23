@@ -409,6 +409,7 @@ export * from './sys-plugin';
 export * from './sys-print';
 export * from './sys-region';
 export * from './sys-schedule';
+export * from './sys-tenant-upload-carousel-file-body';
 export * from './sys-upgrade';
 export * from './sys-user';
 export * from './sys-user-ext-org';
