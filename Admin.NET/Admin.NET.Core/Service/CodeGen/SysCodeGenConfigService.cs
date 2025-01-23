@@ -4,8 +4,6 @@
 //
 // 不得利用本项目从事危害国家安全、扰乱社会秩序、侵犯他人合法权益等法律法规禁止的活动！任何基于本项目二次开发而产生的一切法律纠纷和责任，我们不承担任何责任！
 
-using System.Management.Automation.Language;
-
 namespace Admin.NET.Core.Service;
 
 /// <summary>
@@ -38,6 +36,7 @@ public class SysCodeGenConfigService : IDynamicApiController, ITransient
     {
         return GetColumnList(input.TableName, input.ConfigId);
     }
+
     /// <summary>
     /// 获取数据表列（实体属性）集合
     /// </summary>
@@ -47,18 +46,16 @@ public class SysCodeGenConfigService : IDynamicApiController, ITransient
     public List<ColumnOuput> GetColumnList(string EntityName, string ConfigId)
     {
         var entityType = GetEntityInfos().GetAwaiter().GetResult().FirstOrDefault(u => u.EntityName == EntityName);
+        if (entityType == null) return null;
 
-        if (entityType == null)
-            return null;
         var config = _dbConnectionOptions.ConnectionConfigs.FirstOrDefault(u => u.ConfigId.ToString() == ConfigId);
         var dbTableName = config!.DbSettings.EnableUnderLine ? UtilMethods.ToUnderLine(entityType.DbTableName) : entityType.DbTableName;
-
         int bracketIndex = dbTableName.IndexOf('{');
         if (bracketIndex != -1)
         {
-            dbTableName = dbTableName.Substring(0, bracketIndex);
+            dbTableName = dbTableName[..bracketIndex];
             var dbTableInfos = _db.AsTenant().GetConnectionScope(ConfigId).DbMaintenance.GetTableInfoList(false);
-            var table = dbTableInfos.FirstOrDefault(x => x.Name.StartsWith(config.DbSettings.EnableUnderLine ? UtilMethods.ToUnderLine(dbTableName) : dbTableName, StringComparison.CurrentCultureIgnoreCase));
+            var table = dbTableInfos.FirstOrDefault(u => u.Name.StartsWith(config.DbSettings.EnableUnderLine ? UtilMethods.ToUnderLine(dbTableName) : dbTableName, StringComparison.CurrentCultureIgnoreCase));
             if (table != null)
                 dbTableName = table.Name;
         }
@@ -85,7 +82,6 @@ public class SysCodeGenConfigService : IDynamicApiController, ITransient
 
         // 获取实体的属性信息，赋值给PropertyName属性(CodeFirst模式应以PropertyName为实际使用名称)
         var entityProperties = entityType.Type.GetProperties();
-
         for (int i = result.Count - 1; i >= 0; i--)
         {
             var columnOutput = result[i];
@@ -149,7 +145,6 @@ public class SysCodeGenConfigService : IDynamicApiController, ITransient
 
             var des = ct.GetCustomAttributes(typeof(DescriptionAttribute), false);
             var description = des.Length > 0 ? ((DescriptionAttribute)des[0]).Description : "";
-
             var sugarAttribute = ct.GetCustomAttributes(sugarTableType, true).FirstOrDefault();
 
             entityInfos.Add(new EntityInfo()
@@ -162,37 +157,34 @@ public class SysCodeGenConfigService : IDynamicApiController, ITransient
         }
         return await Task.FromResult(entityInfos);
     }
+
     /// <summary>
     /// 获取代码生成配置列表 🔖
     /// </summary>
     /// <param name="input"></param>
-    /// <param name="EntityName"></param>
-    /// <param name="ConfigId"></param>
     /// <returns></returns>
     [DisplayName("获取代码生成配置列表")]
     public async Task<List<CodeGenConfig>> GetList([FromQuery] CodeGenConfig input)
     {
-        //获取主表
-        var CodeGen = _db.Queryable<SysCodeGen>().Single(it => it.Id == input.CodeGenId); //根据ID查询
-        //先获取已经存储的配置字段
-        var list = await _db.Queryable<SysCodeGenConfig>()
-            .Where(u => u.CodeGenId == input.CodeGenId).ToListAsync();
-
-        //找出实体字段
-        var ColumnList = GetColumnList(CodeGen.TableName, CodeGen.ConfigId);
-        //找出新增的字段
-        var addColumnList = ColumnList.Where(t => !list.Select(d => d.ColumnName).Contains(t.ColumnName)).ToList();
-        //找出已经删除的字段
-        var delColumnList = list.Where(t => !ColumnList.Select(d => d.ColumnName).Contains(t.ColumnName)).ToList();
-        //找出更新的
-        var updateColumnList =new   List<SysCodeGenConfig>();
-        foreach (var column in list)
+        // 获取主表
+        var codeGenTable = _db.Queryable<SysCodeGen>().Single(u => u.Id == input.CodeGenId);
+        // 获取配置的字段
+        var genConfigColumnList = await _db.Queryable<SysCodeGenConfig>().Where(u => u.CodeGenId == input.CodeGenId).ToListAsync();
+        // 获取实体所有字段
+        var tableColumnList = GetColumnList(codeGenTable.TableName, codeGenTable.ConfigId);
+        // 获取新增的字段
+        var addColumnList = tableColumnList.Where(u => !genConfigColumnList.Select(d => d.ColumnName).Contains(u.ColumnName)).ToList();
+        // 获取删除的字段
+        var delColumnList = genConfigColumnList.Where(u => !tableColumnList.Select(d => d.ColumnName).Contains(u.ColumnName)).ToList();
+        // 获取更新的字段
+        var updateColumnList = new List<SysCodeGenConfig>();
+        foreach (var column in genConfigColumnList)
         {
-            //找出没有增减的
-            if (ColumnList.Any(it => it.ColumnName == column.ColumnName))
+            // 获取没有增减的
+            if (tableColumnList.Any(u => u.ColumnName == column.ColumnName))
             {
-                var nmd = ColumnList.Single(it => it.ColumnName == column.ColumnName);
-                //如果数据库类型或者长度改变
+                var nmd = tableColumnList.Single(u => u.ColumnName == column.ColumnName);
+                // 如果数据库类型或者长度改变
                 if (nmd.NetType != column.NetType || nmd.ColumnLength != column.ColumnLength || nmd.ColumnComment != column.ColumnComment)
                 {
                     column.NetType = nmd.NetType;
@@ -202,13 +194,13 @@ public class SysCodeGenConfigService : IDynamicApiController, ITransient
                 }
             }
         }
-        //增加新增
-        if(addColumnList.Count>0) AddList(addColumnList, CodeGen);
-        //删除没有的
-        if (delColumnList.Count > 0)  await _db.Deleteable(delColumnList).ExecuteCommandAsync();
-        //更新
+        // 增加新增的
+        if (addColumnList.Count > 0) AddList(addColumnList, codeGenTable);
+        // 删除没有的
+        if (delColumnList.Count > 0) await _db.Deleteable(delColumnList).ExecuteCommandAsync();
+        // 更新配置
         if (updateColumnList.Count > 0) await _db.Updateable(updateColumnList).ExecuteCommandAsync();
-        //重新获取
+        // 重新获取配置
         return await _db.Queryable<SysCodeGenConfig>()
             .Where(u => u.CodeGenId == input.CodeGenId)
             .Select<CodeGenConfig>()
@@ -230,6 +222,7 @@ public class SysCodeGenConfigService : IDynamicApiController, ITransient
     public async Task UpdateCodeGenConfig(List<CodeGenConfig> inputList)
     {
         if (inputList == null || inputList.Count < 1) return;
+
         await _db.Updateable(inputList.Adapt<List<SysCodeGenConfig>>())
             .IgnoreColumns(u => new { u.ColumnLength, u.ColumnName, u.PropertyName })
             .ExecuteCommandAsync();

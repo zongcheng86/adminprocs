@@ -190,6 +190,14 @@ export interface CodeGenConfig {
     whetherSortable?: string | null;
 
     /**
+     * 是否是统计字段
+     *
+     * @type {string}
+     * @memberof CodeGenConfig
+     */
+    statistical?: string | null;
+
+    /**
      * 是否是查询条件
      *
      * @type {string}

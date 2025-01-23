@@ -28,7 +28,9 @@ export const Local = {
 	},
 	// 移除全部永久缓存
 	clear() {
+		var tid = Local.get('tid');
 		window.localStorage.clear();
+		Local.set('tid', tid);
 	},
 };
 

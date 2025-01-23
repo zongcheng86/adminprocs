@@ -85,7 +85,7 @@ public class SysAlipayService : IDynamicApiController, ITransient
         // 记录授权信息
         var entity = _db.Queryable<SysAlipayAuthInfo>().First(u =>
             (!string.IsNullOrWhiteSpace(u.UserId) && u.UserId == info.UserId) ||
-            (!string.IsNullOrWhiteSpace(u.OpenId) && u.OpenId == info.OpenId)) ?? new ();
+            (!string.IsNullOrWhiteSpace(u.OpenId) && u.OpenId == info.OpenId)) ?? new();
         entity.Copy(info, excludes: [nameof(SysAlipayAuthInfo.Gender), nameof(SysAlipayAuthInfo.Age)]);
         entity.Age = int.Parse(info.Age);
         entity.Gender = info.Gender switch

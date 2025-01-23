@@ -65,6 +65,7 @@ import loginIconTwo1 from '/@/assets/login-icon-two1.svg';
 import loginIconTwo2 from '/@/assets/login-icon-two2.svg';
 // 加载系统信息
 import { loadSysInfo } from '/@/utils/sysInfo';
+import { Local } from '/@/utils/storage';
 
 // 引入组件
 const Account = defineAsyncComponent(() => import('/@/views/login/component/account.vue'));
@@ -84,8 +85,14 @@ const getThemeConfig = computed(() => {
 });
 // 页面加载时
 onMounted(() => {
-	var tenantid = route.query.tenantid ?? 0;
-	loadSysInfo(Number(tenantid));
+	// 获取租户Id标识
+	var tenantid = Number(route.query.tid);
+	if (isNaN(tenantid)) {
+		tenantid = 0;
+	} else if (tenantid > 99999) {
+		Local.set('tid', tenantid);
+	}
+	loadSysInfo(tenantid);
 
 	NextLoading.done();
 });

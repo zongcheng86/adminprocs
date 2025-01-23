@@ -293,15 +293,13 @@ public class SysCodeGenService : IDynamicApiController, ITransient
         if (Directory.Exists(outputPath)) Directory.Delete(outputPath, true);
 
         var tableFieldList = await _codeGenConfigService.GetList(new CodeGenConfig { CodeGenId = input.Id }); // 字段集合
-
         ProcessTableFieldList(tableFieldList); // 处理字段集合
 
         var queryWhetherList = tableFieldList.Where(u => u.QueryWhether == YesNoEnum.Y.ToString()).ToList(); // 前端查询集合
         var joinTableList = tableFieldList.Where(u => u.EffectType is "Upload" or "ForeignKey" or "ApiTreeSelector").ToList(); // 需要连表查询的字段
-
         var data = CreateCustomViewEngine(input, tableFieldList, queryWhetherList, joinTableList); // 创建视图引擎数据
 
-        // 获得菜单
+        // 获取菜单
         var menuList = await GetMenus(input.TableName!, input.BusName!, input.MenuPid ?? 0, input.MenuIcon!, input.PagePath!, tableFieldList);
         if (input.GenerateMenu)
         {
@@ -314,14 +312,12 @@ public class SysCodeGenService : IDynamicApiController, ITransient
         for (var i = 0; i < templateList.Count; i++)
         {
             string tResult = await ProcessTemplate(templateList[i], input, templatePath, data, menuList); // 处理模板
-
             string targetFile = templateList[i].OutputFile
                 .Replace("{PagePath}", input.PagePath)
                 .Replace("{TableName}", input.TableName)
                 .Replace("{TableNameLower}", input.TableName?.ToFirstLetterLowerCase() ?? "");
 
             string tmpPath;
-            
             if (!input.GenerateType.StartsWith('1'))
             {
                 if (templateList[i].Type == CodeGenTypeEnum.Frontend)
@@ -334,7 +330,6 @@ public class SysCodeGenService : IDynamicApiController, ITransient
                 tmpPath = templateList[i].Type == CodeGenTypeEnum.Frontend ? Path.Combine(outputPath, _codeGenOptions.FrontRootPath, "src") : Path.Combine(outputPath, input!.NameSpace!);
             }
             targetFile = Path.Combine(tmpPath, targetFile);
-
             var dirPath = new DirectoryInfo(targetFile).Parent!.FullName;
             if (!Directory.Exists(dirPath))
                 Directory.CreateDirectory(dirPath);
@@ -358,12 +353,10 @@ public class SysCodeGenService : IDynamicApiController, ITransient
     public async Task<Dictionary<string, string>> Preview(SysCodeGen input)
     {
         var tableFieldList = await _codeGenConfigService.GetList(new CodeGenConfig { CodeGenId = input.Id }); // 字段集合
-
         ProcessTableFieldList(tableFieldList); // 处理字段集合
 
         var queryWhetherList = tableFieldList.Where(u => u.QueryWhether == YesNoEnum.Y.ToString()).ToList(); // 前端查询集合
         var joinTableList = tableFieldList.Where(u => u.EffectType is "Upload" or "ForeignKey" or "ApiTreeSelector").ToList(); // 需要连表查询的字段
-
         var data = CreateCustomViewEngine(input, tableFieldList, queryWhetherList, joinTableList); // 创建视图引擎数据
 
         // 获取模板文件并替换
@@ -373,8 +366,7 @@ public class SysCodeGenService : IDynamicApiController, ITransient
         await _db.Ado.BeginTranAsync();
         try
         {
-            var menuList = await GetMenus(input.TableName!, input.BusName!, input.MenuPid ?? 0, input.MenuIcon!,
-                input.PagePath!, tableFieldList);
+            var menuList = await GetMenus(input.TableName!, input.BusName!, input.MenuPid ?? 0, input.MenuIcon!, input.PagePath!, tableFieldList);
             var result = new Dictionary<string, string>();
             foreach (var template in templateList)
             {
@@ -401,18 +393,16 @@ public class SysCodeGenService : IDynamicApiController, ITransient
             if (!string.IsNullOrWhiteSpace(item.Rules))
             {
                 if (item.Rules != "[]")
-                {
                     list = JSON.Deserialize<List<VerifyRuleItem>>(item.Rules);
-                }
             }
             else
             {
                 item.Rules = "[]";
             }
             item.RuleItems = list;
-            item.WhetherRequired = list.Any(t => t.Type == "required") ? YesNoEnum.Y.ToString() : YesNoEnum.N.ToString();
+            item.WhetherRequired = list.Any(u => u.Type == "required") ? YesNoEnum.Y.ToString() : YesNoEnum.N.ToString();
             item.AnyRule = list.Count > 0;
-            item.RemoteVerify = list.Any(t => t.Type == "remote");
+            item.RemoteVerify = list.Any(u => u.Type == "remote");
         }
     }
 

@@ -176,7 +176,7 @@ export const SysCommonApiAxiosParamCreator = function (configuration?: Configura
         },
         /**
          * 
-         * @summary 生成所有移动端接口 🔖
+         * @summary 生成所有移动端接口文件 🔖
          * @param {string} [groupName] 
          * @param {boolean} [isAppApi] 
          * @param {*} [options] Override http request option.
@@ -567,7 +567,7 @@ export const SysCommonApiFp = function(configuration?: Configuration) {
         },
         /**
          * 
-         * @summary 生成所有移动端接口 🔖
+         * @summary 生成所有移动端接口文件 🔖
          * @param {string} [groupName] 
          * @param {boolean} [isAppApi] 
          * @param {*} [options] Override http request option.
@@ -704,7 +704,7 @@ export const SysCommonApiFactory = function (configuration?: Configuration, base
         },
         /**
          * 
-         * @summary 生成所有移动端接口 🔖
+         * @summary 生成所有移动端接口文件 🔖
          * @param {string} [groupName] 
          * @param {boolean} [isAppApi] 
          * @param {*} [options] Override http request option.
@@ -817,7 +817,7 @@ export class SysCommonApi extends BaseAPI {
     }
     /**
      * 
-     * @summary 生成所有移动端接口 🔖
+     * @summary 生成所有移动端接口文件 🔖
      * @param {string} [groupName] 
      * @param {boolean} [isAppApi] 
      * @param {*} [options] Override http request option.

@@ -97,6 +97,7 @@ public static class StringExtension
 
         return char.ToLower(input[0]) + input[1..];
     }
+
     /// <summary>
     /// 转首字母大写
     /// </summary>
@@ -107,6 +108,7 @@ public static class StringExtension
 
         return char.ToUpper(input[0]) + input[1..];
     }
+
     /// <summary>
     /// 渲染字符串，替换占位符
     /// </summary>

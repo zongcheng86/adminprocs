@@ -81,6 +81,7 @@ public class SysTenantService : IDynamicApiController, ITransient
                 RealName = a.RealName,
                 Phone = a.Phone,
                 Email = a.Email,
+                Host = u.Host,
                 ExpirationTime = u.ExpirationTime,
                 TenantType = u.TenantType,
                 DbType = u.DbType,
@@ -651,6 +652,24 @@ public class SysTenantService : IDynamicApiController, ITransient
             tenant.Logo = $"/{path}/{fileName}";
         }
 
-        await _sysTenantRep.AsUpdateable(tenant).IgnoreColumns(ignoreAllNullColumns: true).ExecuteCommandAsync();
+        await _sysTenantRep.AsUpdateable(tenant)
+            .UpdateColumns(u => new
+            {
+                u.Logo,
+                u.Title,
+                u.ViceTitle,
+                u.ViceDesc,
+                u.Copyright,
+                u.Icp,
+                u.IcpUrl,
+                u.Watermark,
+                u.Version,
+                u.ThemeColor,
+                u.Layout,
+                u.Animation,
+                u.Captcha,
+                u.SecondVer
+            })
+            .ExecuteCommandAsync();
     }
 }

@@ -19,7 +19,6 @@
         "EncryptKey": "xxxxxxxxxxxxxxxxxxxx",
         "AppCertPath": "Alipaycrt/appPublicCert.crt", // 应用公钥证书存放路径
         "AlipayPublicCertPath": "Alipaycrt/alipayPublicCert.crt" // 支付宝公钥证书存放路径
-
       },
       {
         "Name": "sandbox 默认应用2",
