@@ -9,7 +9,7 @@ namespace Admin.NET.Plugin.ApprovalFlow;
 /// <summary>
 /// 审批流表单
 /// </summary>
-[SugarTable("ApprovalForm", "审批流表单")]
+[SugarTable(null, "审批流表单")]
 public class ApprovalForm : EntityBaseData
 {
     /// <summary>
