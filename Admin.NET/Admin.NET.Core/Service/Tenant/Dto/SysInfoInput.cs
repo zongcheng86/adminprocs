@@ -97,4 +97,9 @@ public class SysInfoInput
     /// 登录二次验证
     /// </summary>
     public bool SecondVer { get; set; } = false;
+
+    /// <summary>
+    /// 轮播图
+    /// </summary>
+    public List<IFormFile> CarouselFiles { get; set; }
 }

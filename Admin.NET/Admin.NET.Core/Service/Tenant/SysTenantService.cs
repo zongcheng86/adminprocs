@@ -20,10 +20,12 @@ public class SysTenantService : IDynamicApiController, ITransient
     private readonly SqlSugarRepository<SysUserExtOrg> _sysUserExtOrgRep;
     private readonly SqlSugarRepository<SysRoleMenu> _sysRoleMenuRep;
     private readonly SqlSugarRepository<SysUserRole> _userRoleRep;
+    private readonly SqlSugarRepository<SysFile> _fileRep;
     private readonly SysUserRoleService _sysUserRoleService;
     private readonly SysRoleMenuService _sysRoleMenuService;
     private readonly SysConfigService _sysConfigService;
     private readonly SysCacheService _sysCacheService;
+    private readonly SysFileService _sysFileService;
     private readonly IEventPublisher _eventPublisher;
 
     public SysTenantService(SqlSugarRepository<SysTenant> sysTenantRep,
@@ -34,10 +36,12 @@ public class SysTenantService : IDynamicApiController, ITransient
         SqlSugarRepository<SysUserExtOrg> sysUserExtOrgRep,
         SqlSugarRepository<SysRoleMenu> sysRoleMenuRep,
         SqlSugarRepository<SysUserRole> userRoleRep,
+        SqlSugarRepository<SysFile> fileRep,
         SysUserRoleService sysUserRoleService,
         SysRoleMenuService sysRoleMenuService,
         SysConfigService sysConfigService,
         SysCacheService sysCacheService,
+        SysFileService sysFileService,
         IEventPublisher eventPublisher)
     {
         _sysTenantRep = sysTenantRep;
@@ -48,10 +52,12 @@ public class SysTenantService : IDynamicApiController, ITransient
         _sysUserExtOrgRep = sysUserExtOrgRep;
         _sysRoleMenuRep = sysRoleMenuRep;
         _userRoleRep = userRoleRep;
+        _fileRep = fileRep;
         _sysUserRoleService = sysUserRoleService;
         _sysRoleMenuService = sysRoleMenuService;
         _sysConfigService = sysConfigService;
         _sysCacheService = sysCacheService;
+        _sysFileService = sysFileService;
         _eventPublisher = eventPublisher;
     }
 
@@ -81,6 +87,7 @@ public class SysTenantService : IDynamicApiController, ITransient
                 RealName = a.RealName,
                 Phone = a.Phone,
                 Email = a.Email,
+                Host = u.Host,
                 ExpirationTime = u.ExpirationTime,
                 TenantType = u.TenantType,
                 DbType = u.DbType,
@@ -566,11 +573,12 @@ public class SysTenantService : IDynamicApiController, ITransient
         var tenant = await _sysTenantRep.GetFirstAsync(u => u.Id == tenantId);
         if (tenant == null) return "";
 
-        // 若租户系统标题为空，则获取默认租户系统信息
+        // 若租户系统标题为空，则获取默认租户系统信息（兼容已有未配置的租户）
         if (string.IsNullOrWhiteSpace(tenant.Title))
             tenant = await _sysTenantRep.GetFirstAsync(u => u.Id == SqlSugarConst.DefaultTenantId);
 
         // 获取首页轮播图列表
+        var carouselFiles = await _fileRep.GetListAsync(u => u.BelongId == tenant.Id && u.RelationId == tenant.Id && u.FileType == "Carousel");
 
         var forceChangePassword = await _sysConfigService.GetConfigValueByCode<bool>(ConfigConst.SysForceChangePassword); // 强制修改密码
         var passwordExpirationTime = await _sysConfigService.GetConfigValueByCode<int>(ConfigConst.SysPasswordExpirationTime); // 密码有效期
@@ -595,7 +603,8 @@ public class SysTenantService : IDynamicApiController, ITransient
             tenant.SecondVer,
             ForceChangePassword = forceChangePassword,
             PasswordExpirationTime = passwordExpirationTime,
-            PublicKey = publicKey
+            PublicKey = publicKey,
+            CarouselFiles = carouselFiles
         };
     }
 
@@ -629,8 +638,8 @@ public class SysTenantService : IDynamicApiController, ITransient
             // 根据文件名取扩展名
             var ext = string.IsNullOrWhiteSpace(input.LogoFileName) ? ".png" : Path.GetExtension(input.LogoFileName);
             // 本地图标保存路径
-            var path = "upload";
-            var fileName = $"{input.TenantId}-logo{ext}".ToLower();
+            var path = $"upload/{input.TenantId}/";
+            var fileName = $"logo{ext}".ToLower();
             var absoluteFilePath = Path.Combine(App.WebHostEnvironment.WebRootPath, path, fileName);
 
             // 删除已存在文件
@@ -648,6 +657,61 @@ public class SysTenantService : IDynamicApiController, ITransient
             // 保存图标配置
             tenant.Logo = $"/{path}/{fileName}";
         }
-        await _sysTenantRep.AsUpdateable(tenant).IgnoreColumns(ignoreAllNullColumns: true).ExecuteCommandAsync();
+
+        await _sysTenantRep.AsUpdateable(tenant)
+            .UpdateColumns(u => new
+            {
+                u.Logo,
+                u.Title,
+                u.ViceTitle,
+                u.ViceDesc,
+                u.Copyright,
+                u.Icp,
+                u.IcpUrl,
+                u.Watermark,
+                u.Version,
+                u.ThemeColor,
+                u.Layout,
+                u.Animation,
+                u.Captcha,
+                u.SecondVer
+            })
+            .ExecuteCommandAsync();
+    }
+
+    /// <summary>
+    /// 上传轮播图单文件 🔖
+    /// </summary>
+    /// <param name="file"></param>
+    /// <returns></returns>
+    [DisplayName("上传轮播图单文件")]
+    public async Task<SysFile> UploadCarouselFile([Required] IFormFile file)
+    {
+        var tenantId = long.Parse(App.User?.FindFirst(ClaimConst.TenantId)?.Value ?? "0");
+        if (tenantId < 1) tenantId = SqlSugarConst.DefaultTenantId;
+        var tenant = await _sysTenantRep.GetFirstAsync(u => u.Id == tenantId);
+        if (tenant == null) return null;
+
+        if (file == null)
+            throw Oops.Oh(ErrorCodeEnum.D8000);
+
+        // 本地轮播图保存路径
+        var path = $"upload/{tenantId}/carousel";
+        var absoluteDirPath = Path.Combine(App.WebHostEnvironment.WebRootPath, path);
+
+        // 创建文件夹
+        if (!Directory.Exists(absoluteDirPath))
+            Directory.CreateDirectory(absoluteDirPath);
+
+        // 保存轮播图文件
+        var sysFile = await _sysFileService.UploadFile(new UploadFileInput { File = file, FileType = "Carousel", SavePath = path });
+
+        // 保存轮播图配置
+        sysFile.BelongId = tenant.Id;
+        sysFile.RelationId = tenant.Id;
+
+        await _sysFileService.UpdateFile(sysFile);
+
+        return sysFile;
     }
 }

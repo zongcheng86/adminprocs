@@ -119,6 +119,11 @@ public class CodeGenConfig
     public string WhetherSortable { get; set; }
 
     /// <summary>
+    /// 是否是统计字段
+    /// </summary>
+    public string Statistical { get; set; }
+
+    /// <summary>
     /// 是否是查询条件
     /// </summary>
     public string QueryWhether { get; set; }

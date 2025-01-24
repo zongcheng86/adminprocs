@@ -74,10 +74,10 @@ public class SysSmsService : IDynamicApiController, ITransient
         var random = new Random();
         var verifyCode = random.Next(100000, 999999);
 
-        var templateParam = Clay.Object(new
+        var templateParam = new
         {
             code = verifyCode
-        });
+        };
 
         var client = CreateAliyunClient();
         var template = _smsOptions.Aliyun.GetTemplate();

@@ -131,6 +131,13 @@ public partial class SysCodeGenConfig : EntityBase
     public string? WhetherSortable { get; set; }
 
     /// <summary>
+    /// 是否是统计字段
+    /// </summary>
+    [SugarColumn(ColumnDescription = "是否是统计字段", Length = 8)]
+    [MaxLength(8)]
+    public string? Statistical { get; set; }
+
+    /// <summary>
     /// 是否是查询条件
     /// </summary>
     [SugarColumn(ColumnDescription = "是否是查询条件", Length = 8)]

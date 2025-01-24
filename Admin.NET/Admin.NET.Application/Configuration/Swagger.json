@@ -27,7 +27,7 @@
     "Servers": [
       {
         "Url": "http://ip/xxx",
-        "Description": "应用程序名"
+        "Description": "二级目录应用程序名"
       }
     ],
     "LoginInfo": {

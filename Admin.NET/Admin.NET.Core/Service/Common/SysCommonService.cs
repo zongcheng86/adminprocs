@@ -183,11 +183,11 @@ public class SysCommonService : IDynamicApiController, ITransient
     }
 
     /// <summary>
-    /// 生成所有移动端接口 🔖
+    /// 生成所有移动端接口文件 🔖
     /// </summary>
     /// <returns></returns>
     [HttpGet]
-    [DisplayName("生成所有移动端接口")]
+    [DisplayName("生成所有移动端接口文件")]
     public void GenerateAppApi([FromQuery] string groupName = "", [FromQuery] bool isAppApi = true)
     {
         var defaultRoutePrefix = App.GetOptions<DynamicApiControllerSettingsOptions>().DefaultRoutePrefix;

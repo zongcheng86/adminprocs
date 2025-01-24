@@ -287,7 +287,7 @@ export interface UpdateTenantInput {
      * @type {boolean}
      * @memberof UpdateTenantInput
      */
-    captcha?: boolean;
+    captcha?: boolean | null;
 
     /**
      * 登录二次验证
@@ -295,7 +295,7 @@ export interface UpdateTenantInput {
      * @type {boolean}
      * @memberof UpdateTenantInput
      */
-    secondVer?: boolean;
+    secondVer?: boolean | null;
 
     /**
      * 真实姓名

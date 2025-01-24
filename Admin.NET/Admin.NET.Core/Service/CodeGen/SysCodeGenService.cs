@@ -77,7 +77,7 @@ public class SysCodeGenService : IDynamicApiController, ITransient
             .ExecuteReturnEntityAsync();
 
         // 增加配置表
-        _codeGenConfigService.AddList(GetColumnList(input), newCodeGen);
+        _codeGenConfigService.AddList(_codeGenConfigService.GetColumnList(input), newCodeGen);
     }
 
     /// <summary>
@@ -108,9 +108,10 @@ public class SysCodeGenService : IDynamicApiController, ITransient
     [DisplayName("更新代码生成")]
     public async Task UpdateCodeGen(UpdateCodeGenInput input)
     {
-        var isExist = await _db.Queryable<SysCodeGen>().AnyAsync(u => u.TableName == input.TableName && u.Id != input.Id);
-        if (isExist)
-            throw Oops.Oh(ErrorCodeEnum.D1400);
+        //开发阶段不断生成调整
+        //var isExist = await _db.Queryable<SysCodeGen>().AnyAsync(u => u.TableName == input.TableName && u.Id != input.Id);
+        //if (isExist)
+        //    throw Oops.Oh(ErrorCodeEnum.D1400);
 
         var codeGen = input.Adapt<SysCodeGen>();
         var templateRelations = GetCodeGenTemplateRelation(codeGen.Id, input.CodeGenTemplateIds);
@@ -121,7 +122,7 @@ public class SysCodeGenService : IDynamicApiController, ITransient
             .ExecuteCommandAsync();
 
         // 更新配置表
-        _codeGenConfigService.AddList(GetColumnList(input.Adapt<AddCodeGenInput>()), codeGen);
+        _codeGenConfigService.AddList(_codeGenConfigService.GetColumnList(input.Adapt<AddCodeGenInput>()), codeGen);
     }
 
     /// <summary>
@@ -183,7 +184,7 @@ public class SysCodeGenService : IDynamicApiController, ITransient
 
         var config = _dbConnectionOptions.ConnectionConfigs.FirstOrDefault(u => configId.Equals(u.ConfigId));
 
-        IEnumerable<EntityInfo> entityInfos = await GetEntityInfos(); // 获取所有实体定义
+        IEnumerable<EntityInfo> entityInfos = await _codeGenConfigService.GetEntityInfos(); // 获取所有实体定义
         entityInfos = entityInfos.OrderBy(u => u.EntityName.StartsWith("Sys") ? 1 : 0).ThenBy(u => u.EntityName);
 
         var tableOutputList = new List<TableOutput>();
@@ -225,10 +226,10 @@ public class SysCodeGenService : IDynamicApiController, ITransient
         // 获取实体类型属性
         var entityType = provider.DbMaintenance.GetTableInfoList(false).FirstOrDefault(u => u.Name == tableName);
         if (entityType == null) return null;
-        var entityBasePropertyNames = _codeGenOptions.EntityBaseColumn[nameof(EntityTenant)];
+        var entityBasePropertyNames = _codeGenOptions.EntityBaseColumn[nameof(EntityTenantBaseData)];
 
         tableName = GetRealTableName(tableName);
-        var properties = GetEntityInfos().Result.First(u => GetRealTableName(u.DbTableName).EqualIgnoreCase(tableName)).Type.GetProperties()
+        var properties = _codeGenConfigService.GetEntityInfos().Result.First(u => GetRealTableName(u.DbTableName).EqualIgnoreCase(tableName)).Type.GetProperties()
             .Where(u => u.GetCustomAttribute<SugarColumn>()?.IsIgnore == false).Select(u => new
             {
                 PropertyName = u.Name,
@@ -270,128 +271,6 @@ public class SysCodeGenService : IDynamicApiController, ITransient
     }
 
     /// <summary>
-    /// 获取数据表列（实体属性）集合
-    /// </summary>
-    /// <returns></returns>
-    private List<ColumnOuput> GetColumnList([FromQuery] AddCodeGenInput input)
-    {
-        var entityType = GetEntityInfos().GetAwaiter().GetResult().FirstOrDefault(u => u.EntityName == input.TableName);
-        if (entityType == null)
-            return null;
-        var config = _dbConnectionOptions.ConnectionConfigs.FirstOrDefault(u => u.ConfigId.ToString() == input.ConfigId);
-        var dbTableName = config!.DbSettings.EnableUnderLine ? UtilMethods.ToUnderLine(entityType.DbTableName) : entityType.DbTableName;
-
-        int bracketIndex = dbTableName.IndexOf('{');
-        if (bracketIndex != -1)
-        {
-            dbTableName = dbTableName.Substring(0, bracketIndex);
-            var dbTableInfos = _db.AsTenant().GetConnectionScope(input.ConfigId).DbMaintenance.GetTableInfoList(false);
-            var table = dbTableInfos.FirstOrDefault(x => x.Name.StartsWith(config.DbSettings.EnableUnderLine ? UtilMethods.ToUnderLine(dbTableName) : dbTableName, StringComparison.CurrentCultureIgnoreCase));
-            if (table != null)
-                dbTableName = table.Name;
-        }
-
-        // 切库---多库代码生成用
-        var provider = _db.AsTenant().GetConnectionScope(!string.IsNullOrEmpty(input.ConfigId) ? input.ConfigId : SqlSugarConst.MainConfigId);
-
-        var entityBasePropertyNames = _codeGenOptions.EntityBaseColumn[nameof(EntityTenant)];
-        var columnInfos = provider.DbMaintenance.GetColumnInfosByTableName(dbTableName, false);
-        var result = columnInfos.Select(u => new ColumnOuput
-        {
-            // 转下划线后的列名需要再转回来（暂时不转）
-            //ColumnName = config.DbSettings.EnableUnderLine ? CodeGenUtil.CamelColumnName(u.DbColumnName, entityBasePropertyNames) : u.DbColumnName,
-            ColumnName = u.DbColumnName,
-            ColumnLength = u.Length,
-            IsPrimarykey = u.IsPrimarykey,
-            IsNullable = u.IsNullable,
-            ColumnKey = u.IsPrimarykey.ToString(),
-            NetType = CodeGenUtil.ConvertDataType(u, provider.CurrentConnectionConfig.DbType),
-            DataType = u.DataType,
-            ColumnComment = string.IsNullOrWhiteSpace(u.ColumnDescription) ? u.DbColumnName : u.ColumnDescription,
-            DefaultValue = u.DefaultValue,
-        }).ToList();
-
-        // 获取实体的属性信息，赋值给PropertyName属性(CodeFirst模式应以PropertyName为实际使用名称)
-        var entityProperties = entityType.Type.GetProperties();
-
-        for (int i = result.Count - 1; i >= 0; i--)
-        {
-            var columnOutput = result[i];
-            // 先找自定义字段名的，如果找不到就再找自动生成字段名的(并且过滤掉没有SugarColumn的属性)
-            var propertyInfo = entityProperties.FirstOrDefault(u => (u.GetCustomAttribute<SugarColumn>()?.ColumnName ?? "").ToLower() == columnOutput.ColumnName.ToLower()) ??
-                entityProperties.FirstOrDefault(u => u.GetCustomAttribute<SugarColumn>() != null && u.Name.ToLower() == (config.DbSettings.EnableUnderLine
-                ? CodeGenUtil.CamelColumnName(columnOutput.ColumnName, entityBasePropertyNames).ToLower()
-                : columnOutput.ColumnName.ToLower()));
-            if (propertyInfo != null)
-            {
-                columnOutput.PropertyName = propertyInfo.Name;
-                columnOutput.ColumnComment = propertyInfo.GetCustomAttribute<SugarColumn>()!.ColumnDescription;
-            }
-            else
-            {
-                result.RemoveAt(i); // 移除没有定义此属性的字段
-            }
-        }
-        return result;
-    }
-
-    /// <summary>
-    /// 获取库表信息
-    /// </summary>
-    /// <param name="excludeSysTable">是否排除带SysTable属性的表</param>
-    /// <returns></returns>
-    private async Task<IEnumerable<EntityInfo>> GetEntityInfos(bool excludeSysTable = false)
-    {
-        var types = new List<Type>();
-        if (_codeGenOptions.EntityAssemblyNames != null)
-        {
-            var assemblies = AppDomain.CurrentDomain.GetAssemblies();
-            foreach (var assembly in assemblies)
-            {
-                var assemblyName = assembly.GetName().Name!;
-                if (_codeGenOptions.EntityAssemblyNames.Contains(assemblyName) || _codeGenOptions.EntityAssemblyNames.Any(name => assemblyName.Contains(name)))
-                {
-                    Assembly asm = Assembly.Load(assemblyName);
-                    types.AddRange(asm.GetExportedTypes().ToList());
-                }
-            }
-        }
-        var sugarTableType = typeof(SugarTable);
-        bool IsMyAttribute(Attribute[] o)
-        {
-            foreach (Attribute a in o)
-            {
-                if (a.GetType() == sugarTableType)
-                    return true;
-            }
-            return false;
-        }
-        Type[] cosType = types.Where(u => IsMyAttribute(Attribute.GetCustomAttributes(u, false))).ToArray();
-
-        var entityInfos = new List<EntityInfo>();
-        foreach (var ct in cosType)
-        {
-            // 若实体贴[SysTable]特性，则禁止显示系统自带的
-            if (excludeSysTable && ct.IsDefined(typeof(SysTableAttribute), false))
-                continue;
-
-            var des = ct.GetCustomAttributes(typeof(DescriptionAttribute), false);
-            var description = des.Length > 0 ? ((DescriptionAttribute)des[0]).Description : "";
-
-            var sugarAttribute = ct.GetCustomAttributes(sugarTableType, true).FirstOrDefault();
-
-            entityInfos.Add(new EntityInfo()
-            {
-                EntityName = ct.Name,
-                DbTableName = sugarAttribute == null ? ct.Name : ((SugarTable)sugarAttribute).TableName,
-                TableDescription = sugarAttribute == null ? description : ((SugarTable)sugarAttribute).TableDescription,
-                Type = ct
-            });
-        }
-        return await Task.FromResult(entityInfos);
-    }
-
-    /// <summary>
     /// 获取程序保存位置 🔖
     /// </summary>
     /// <returns></returns>
@@ -414,15 +293,13 @@ public class SysCodeGenService : IDynamicApiController, ITransient
         if (Directory.Exists(outputPath)) Directory.Delete(outputPath, true);
 
         var tableFieldList = await _codeGenConfigService.GetList(new CodeGenConfig { CodeGenId = input.Id }); // 字段集合
-
         ProcessTableFieldList(tableFieldList); // 处理字段集合
 
         var queryWhetherList = tableFieldList.Where(u => u.QueryWhether == YesNoEnum.Y.ToString()).ToList(); // 前端查询集合
         var joinTableList = tableFieldList.Where(u => u.EffectType is "Upload" or "ForeignKey" or "ApiTreeSelector").ToList(); // 需要连表查询的字段
-
         var data = CreateCustomViewEngine(input, tableFieldList, queryWhetherList, joinTableList); // 创建视图引擎数据
 
-        // 获得菜单
+        // 获取菜单
         var menuList = await GetMenus(input.TableName!, input.BusName!, input.MenuPid ?? 0, input.MenuIcon!, input.PagePath!, tableFieldList);
         if (input.GenerateMenu)
         {
@@ -435,7 +312,6 @@ public class SysCodeGenService : IDynamicApiController, ITransient
         for (var i = 0; i < templateList.Count; i++)
         {
             string tResult = await ProcessTemplate(templateList[i], input, templatePath, data, menuList); // 处理模板
-
             string targetFile = templateList[i].OutputFile
                 .Replace("{PagePath}", input.PagePath)
                 .Replace("{TableName}", input.TableName)
@@ -454,7 +330,6 @@ public class SysCodeGenService : IDynamicApiController, ITransient
                 tmpPath = templateList[i].Type == CodeGenTypeEnum.Frontend ? Path.Combine(outputPath, _codeGenOptions.FrontRootPath, "src") : Path.Combine(outputPath, input!.NameSpace!);
             }
             targetFile = Path.Combine(tmpPath, targetFile);
-
             var dirPath = new DirectoryInfo(targetFile).Parent!.FullName;
             if (!Directory.Exists(dirPath))
                 Directory.CreateDirectory(dirPath);
@@ -478,12 +353,10 @@ public class SysCodeGenService : IDynamicApiController, ITransient
     public async Task<Dictionary<string, string>> Preview(SysCodeGen input)
     {
         var tableFieldList = await _codeGenConfigService.GetList(new CodeGenConfig { CodeGenId = input.Id }); // 字段集合
-
         ProcessTableFieldList(tableFieldList); // 处理字段集合
 
         var queryWhetherList = tableFieldList.Where(u => u.QueryWhether == YesNoEnum.Y.ToString()).ToList(); // 前端查询集合
         var joinTableList = tableFieldList.Where(u => u.EffectType is "Upload" or "ForeignKey" or "ApiTreeSelector").ToList(); // 需要连表查询的字段
-
         var data = CreateCustomViewEngine(input, tableFieldList, queryWhetherList, joinTableList); // 创建视图引擎数据
 
         // 获取模板文件并替换
@@ -493,8 +366,7 @@ public class SysCodeGenService : IDynamicApiController, ITransient
         await _db.Ado.BeginTranAsync();
         try
         {
-            var menuList = await GetMenus(input.TableName!, input.BusName!, input.MenuPid ?? 0, input.MenuIcon!,
-                input.PagePath!, tableFieldList);
+            var menuList = await GetMenus(input.TableName!, input.BusName!, input.MenuPid ?? 0, input.MenuIcon!, input.PagePath!, tableFieldList);
             var result = new Dictionary<string, string>();
             foreach (var template in templateList)
             {
@@ -521,18 +393,16 @@ public class SysCodeGenService : IDynamicApiController, ITransient
             if (!string.IsNullOrWhiteSpace(item.Rules))
             {
                 if (item.Rules != "[]")
-                {
                     list = JSON.Deserialize<List<VerifyRuleItem>>(item.Rules);
-                }
             }
             else
             {
                 item.Rules = "[]";
             }
             item.RuleItems = list;
-            item.WhetherRequired = list.Any(t => t.Type == "required") ? YesNoEnum.Y.ToString() : YesNoEnum.N.ToString();
+            item.WhetherRequired = list.Any(u => u.Type == "required") ? YesNoEnum.Y.ToString() : YesNoEnum.N.ToString();
             item.AnyRule = list.Count > 0;
-            item.RemoteVerify = list.Any(t => t.Type == "remote");
+            item.RemoteVerify = list.Any(u => u.Type == "remote");
         }
     }
 
@@ -599,7 +469,8 @@ public class SysCodeGenService : IDynamicApiController, ITransient
         if (filename == "web_views_index.vue.vm")
         {
             filename = string.IsNullOrEmpty(input.LeftTab) ? filename : "web_views_LeftTree.vue.vm"; // 左树右列表
-            filename = string.IsNullOrEmpty(input.BottomTab) ? filename : "web_views_BottomIndx.vue.vm"; // 左数右上列表下列表属性
+            filename = (!string.IsNullOrEmpty(input.LeftTab) && !string.IsNullOrEmpty(input.BottomTab)) ? "web_views_BottomIndx.vue.vm" : filename; // 左树右上列表下列表属性
+            filename = (string.IsNullOrEmpty(input.LeftTab) && !string.IsNullOrEmpty(input.BottomTab)) ? "web_views_UDIndx.vue.vm" : filename; // 右上列表下列表属性
         }
         var templateFilePath = Path.Combine(templatePath, filename);
         if (!File.Exists(templateFilePath)) return null;

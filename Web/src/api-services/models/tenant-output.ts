@@ -287,7 +287,7 @@ export interface TenantOutput {
      * @type {boolean}
      * @memberof TenantOutput
      */
-    captcha?: boolean;
+    captcha?: boolean | null;
 
     /**
      * 登录二次验证
@@ -295,7 +295,7 @@ export interface TenantOutput {
      * @type {boolean}
      * @memberof TenantOutput
      */
-    secondVer?: boolean;
+    secondVer?: boolean | null;
 
     /**
      * 租户名称

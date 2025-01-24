@@ -35,6 +35,9 @@
 						<vxe-tag v-if="row.whetherRequired" status="success">是</vxe-tag>
 						<vxe-tag v-else status="info">否</vxe-tag>
 					</template>
+					<template #statistical="{ row }">
+						<vxe-switch v-model="row.statistical" open-label="是" close-label="否" :openValue="true" :closeValue="false"></vxe-switch>
+					</template>
 					<template #queryWhether="{ row }">
 						<vxe-switch v-model="row.queryWhether" open-label="是" close-label="否" :openValue="true" :closeValue="false"></vxe-switch>
 					</template>
@@ -83,6 +86,8 @@ const verifyDialogRef = ref();
 const state = reactive({
 	isShowDialog: false,
 	loading: false,
+	EntityName: '',
+	ConfigId: '',
 	dbData: [] as any,
 	effectTypeList: [] as any,
 	dictTypeCodeList: [] as any,
@@ -189,6 +194,15 @@ const options = reactive<VxeGridProps>({
 			slots: {
 				edit: 'whetherSortable',
 				default: 'whetherSortable',
+			},
+		},
+		{
+			field: 'statistical',
+			title: '统计字段',
+			minWidth: 70,
+			slots: {
+				edit: 'statistical',
+				default: 'statistical',
 			},
 		},
 		{
@@ -342,7 +356,8 @@ function effectTypeEnable(data: any) {
 // 打开弹窗
 const openDialog = async (addRow: any) => {
 	state.isShowDialog = true;
-
+	state.ConfigId = addRow.configId;
+	state.EntityName = addRow.tableName;
 	nextTick(async () => {
 		await handleQuery(addRow);
 		rowDrop();

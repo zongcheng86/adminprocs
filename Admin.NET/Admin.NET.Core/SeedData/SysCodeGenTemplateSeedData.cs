@@ -25,7 +25,7 @@ public class SysCodeGenTemplateSeedData : ISqlSugarEntitySeedData<SysCodeGenTemp
 			    ""SysFlag"": 1,
 			    ""IsDefault"": true,
 			    ""OutputFile"": ""api/{PagePath}/{TableNameLower}.ts"",
-			    ""Describe"": ""(WEB)接口"",
+			    ""Describe"": ""(WEB)接口请求"",
 			    ""OrderNo"": 100,
 			    ""CreateTime"": ""1900-01-01 00:00:00"",
 			    ""UpdateTime"": ""2025-01-13 23:02:29"",
@@ -34,7 +34,7 @@ public class SysCodeGenTemplateSeedData : ISqlSugarEntitySeedData<SysCodeGenTemp
 			    ""UpdateUserId"": null,
 			    ""UpdateUserName"": null,
 			    ""IsDelete"": false,
-			    ""Id"": 36036980201001
+			    ""Id"": 1300000000101
 			  },
 			  {
 			    ""Name"": ""web_views_index.vue.vm"",
@@ -42,7 +42,7 @@ public class SysCodeGenTemplateSeedData : ISqlSugarEntitySeedData<SysCodeGenTemp
 			    ""SysFlag"": 1,
 			    ""IsDefault"": true,
 			    ""OutputFile"": ""views/{PagePath}/{TableNameLower}/index.vue"",
-			    ""Describe"": ""(WEB)列表页面"",
+			    ""Describe"": ""(WEB)前端页面"",
 			    ""OrderNo"": 100,
 			    ""CreateTime"": ""1900-01-01 00:00:00"",
 			    ""UpdateTime"": ""2025-01-13 23:02:29"",
@@ -51,7 +51,24 @@ public class SysCodeGenTemplateSeedData : ISqlSugarEntitySeedData<SysCodeGenTemp
 			    ""UpdateUserId"": null,
 			    ""UpdateUserName"": null,
 			    ""IsDelete"": false,
-			    ""Id"": 36036980201002
+			    ""Id"": 1300000000111
+			  },
+			  {
+			    ""Name"": ""web_views_List.vue.vm"",
+			    ""Type"": 1,
+			    ""SysFlag"": 1,
+			    ""IsDefault"": true,
+			    ""OutputFile"": ""views/{PagePath}/{TableNameLower}/component/{TableNameLower}List.vue"",
+			    ""Describe"": ""(WEB)表格组件"",
+			    ""OrderNo"": 100,
+			    ""CreateTime"": ""1900-01-01 00:00:00"",
+			    ""UpdateTime"": ""2025-01-13 21:25:43"",
+			    ""CreateUserId"": null,
+			    ""CreateUserName"": null,
+			    ""UpdateUserId"": null,
+			    ""UpdateUserName"": null,
+			    ""IsDelete"": false,
+			    ""Id"": 1300000000121
 			  },
 			  {
 			    ""Name"": ""web_views_editDialog.vue.vm"",
@@ -68,7 +85,7 @@ public class SysCodeGenTemplateSeedData : ISqlSugarEntitySeedData<SysCodeGenTemp
 			    ""UpdateUserId"": null,
 			    ""UpdateUserName"": null,
 			    ""IsDelete"": false,
-			    ""Id"": 36036980201003
+			    ""Id"": 1300000000131
 			  },
 			  {
 			    ""Name"": ""service_Service.cs.vm"",
@@ -76,7 +93,7 @@ public class SysCodeGenTemplateSeedData : ISqlSugarEntitySeedData<SysCodeGenTemp
 			    ""SysFlag"": 1,
 			    ""IsDefault"": true,
 			    ""OutputFile"": ""Service/{TableName}/{TableName}Service.cs"",
-			    ""Describe"": ""(服务端)业务"",
+			    ""Describe"": ""(服务端)接口服务"",
 			    ""OrderNo"": 100,
 			    ""CreateTime"": ""1900-01-01 00:00:00"",
 			    ""UpdateTime"": ""2025-01-13 23:02:29"",
@@ -85,7 +102,7 @@ public class SysCodeGenTemplateSeedData : ISqlSugarEntitySeedData<SysCodeGenTemp
 			    ""UpdateUserId"": null,
 			    ""UpdateUserName"": null,
 			    ""IsDelete"": false,
-			    ""Id"": 36036980202001
+			    ""Id"": 1300000000141
 			  },
 			  {
 			    ""Name"": ""service_InputDto.cs.vm"",
@@ -102,7 +119,7 @@ public class SysCodeGenTemplateSeedData : ISqlSugarEntitySeedData<SysCodeGenTemp
 			    ""UpdateUserId"": null,
 			    ""UpdateUserName"": null,
 			    ""IsDelete"": false,
-			    ""Id"": 36036980202002
+			    ""Id"": 1300000000151
 			  },
 			  {
 			    ""Name"": ""service_OutputDto.cs.vm"",
@@ -119,7 +136,7 @@ public class SysCodeGenTemplateSeedData : ISqlSugarEntitySeedData<SysCodeGenTemp
 			    ""UpdateUserId"": null,
 			    ""UpdateUserName"": null,
 			    ""IsDelete"": false,
-			    ""Id"": 36036980202003
+			    ""Id"": 1300000000161
 			  },
 			  {
 			    ""Name"": ""sys_menu_seed_data.cs.vm"",
@@ -127,7 +144,7 @@ public class SysCodeGenTemplateSeedData : ISqlSugarEntitySeedData<SysCodeGenTemp
 			    ""SysFlag"": 1,
 			    ""IsDefault"": true,
 			    ""OutputFile"": ""SeedData/{TableName}MenuSeedData.cs"",
-			    ""Describe"": ""(服务端)业务菜单种子数据"",
+			    ""Describe"": ""(服务端)菜单种子数据"",
 			    ""OrderNo"": 100,
 			    ""CreateTime"": ""1900-01-01 00:00:00"",
 			    ""UpdateTime"": ""2025-01-13 23:02:29"",
@@ -136,7 +153,7 @@ public class SysCodeGenTemplateSeedData : ISqlSugarEntitySeedData<SysCodeGenTemp
 			    ""UpdateUserId"": null,
 			    ""UpdateUserName"": null,
 			    ""IsDelete"": false,
-			    ""Id"": 36036980202004
+			    ""Id"": 1300000000171
 			  },
 			  {
 			    ""Name"": ""web_views_el_table_index.vue.vm"",
@@ -144,7 +161,7 @@ public class SysCodeGenTemplateSeedData : ISqlSugarEntitySeedData<SysCodeGenTemp
 			    ""SysFlag"": 1,
 			    ""IsDefault"": false,
 			    ""OutputFile"": ""views/{PagePath}/{TableNameLower}/index.vue"",
-			    ""Describe"": ""(WEB)列表页面,基于el-table"",
+			    ""Describe"": ""(WEB)前端页面,基于el-table（和默认的vxetable互斥）"",
 			    ""OrderNo"": 100,
 			    ""CreateTime"": ""1900-01-01 00:00:00"",
 			    ""UpdateTime"": ""2025-01-13 23:02:29"",
@@ -153,41 +170,7 @@ public class SysCodeGenTemplateSeedData : ISqlSugarEntitySeedData<SysCodeGenTemp
 			    ""UpdateUserId"": null,
 			    ""UpdateUserName"": null,
 			    ""IsDelete"": false,
-			    ""Id"": 36036980203001
-			  },
-			  {
-			    ""Name"": ""PartialService_Service.cs.vm"",
-			    ""Type"": 2,
-			    ""SysFlag"": 1,
-			    ""IsDefault"": false,
-			    ""OutputFile"": ""PartialService/{TableName}/{TableName}Service.cs"",
-			    ""Describe"": ""(服务端)Partial业务"",
-			    ""OrderNo"": 100,
-			    ""CreateTime"": ""1900-01-01 00:00:00"",
-			    ""UpdateTime"": ""2025-01-13 21:25:43"",
-			    ""CreateUserId"": null,
-			    ""CreateUserName"": null,
-			    ""UpdateUserId"": null,
-			    ""UpdateUserName"": null,
-			    ""IsDelete"": false,
-			    ""Id"": 36036980203002
-			  },
-			  {
-			    ""Name"": ""web_views_Tree.vue.vm"",
-			    ""Type"": 1,
-			    ""SysFlag"": 1,
-			    ""IsDefault"": false,
-			    ""OutputFile"": ""views/{PagePath}/{TableNameLower}/component/{TableNameLower}Tree.vue"",
-			    ""Describe"": ""(WEB)左树控件"",
-			    ""OrderNo"": 100,
-			    ""CreateTime"": ""1900-01-01 00:00:00"",
-			    ""UpdateTime"": ""2025-01-13 21:25:43"",
-			    ""CreateUserId"": null,
-			    ""CreateUserName"": null,
-			    ""UpdateUserId"": null,
-			    ""UpdateUserName"": null,
-			    ""IsDelete"": false,
-			    ""Id"": 36036980203004
+			    ""Id"": 1300000000181
 			  },
 			  {
 			    ""Name"": ""PartialEntity_Entity.cs.vm"",
@@ -195,7 +178,7 @@ public class SysCodeGenTemplateSeedData : ISqlSugarEntitySeedData<SysCodeGenTemp
 			    ""SysFlag"": 1,
 			    ""IsDefault"": false,
 			    ""OutputFile"": ""PartialEntity/{TableName}Entity.cs"",
-			    ""Describe"": ""(实体)Partial"",
+			    ""Describe"": ""(实体扩展)Partial实体"",
 			    ""OrderNo"": 100,
 			    ""CreateTime"": ""1900-01-01 00:00:00"",
 			    ""UpdateTime"": ""2025-01-13 21:25:43"",
@@ -204,15 +187,32 @@ public class SysCodeGenTemplateSeedData : ISqlSugarEntitySeedData<SysCodeGenTemp
 			    ""UpdateUserId"": null,
 			    ""UpdateUserName"": null,
 			    ""IsDelete"": false,
-			    ""Id"": 36036980203005
+			    ""Id"": 1300000000191
 			  },
 			  {
-			    ""Name"": ""web_views_List.vue.vm"",
+			    ""Name"": ""PartialService_Service.cs.vm"",
+			    ""Type"": 2,
+			    ""SysFlag"": 1,
+			    ""IsDefault"": false,
+			    ""OutputFile"": ""PartialService/{TableName}/{TableName}Service.cs"",
+			    ""Describe"": ""(服务扩展)Partial服务"",
+			    ""OrderNo"": 100,
+			    ""CreateTime"": ""1900-01-01 00:00:00"",
+			    ""UpdateTime"": ""2025-01-13 21:25:43"",
+			    ""CreateUserId"": null,
+			    ""CreateUserName"": null,
+			    ""UpdateUserId"": null,
+			    ""UpdateUserName"": null,
+			    ""IsDelete"": false,
+			    ""Id"": 1300000000201
+			  },
+			  {
+			    ""Name"": ""web_views_Tree.vue.vm"",
 			    ""Type"": 1,
 			    ""SysFlag"": 1,
 			    ""IsDefault"": false,
-			    ""OutputFile"": ""views/{PagePath}/{TableNameLower}/component/{TableNameLower}List.vue"",
-			    ""Describe"": ""(WEB)列表控件"",
+			    ""OutputFile"": ""views/{PagePath}/{TableNameLower}/component/{TableNameLower}Tree.vue"",
+			    ""Describe"": ""(WEB)左边树型组件"",
 			    ""OrderNo"": 100,
 			    ""CreateTime"": ""1900-01-01 00:00:00"",
 			    ""UpdateTime"": ""2025-01-13 21:25:43"",
@@ -221,7 +221,7 @@ public class SysCodeGenTemplateSeedData : ISqlSugarEntitySeedData<SysCodeGenTemp
 			    ""UpdateUserId"": null,
 			    ""UpdateUserName"": null,
 			    ""IsDelete"": false,
-			    ""Id"": 36036980203006
+			    ""Id"": 1300000000211
 			  }
 			]
         ";
