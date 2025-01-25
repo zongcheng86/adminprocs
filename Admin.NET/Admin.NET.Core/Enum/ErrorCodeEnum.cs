@@ -530,9 +530,9 @@ public enum ErrorCodeEnum
     D8004,
 
     /// <summary>
-    /// 已存在同名或同编码参数配置
+    /// 已存在同名或同编码配置参数
     /// </summary>
-    [ErrorCodeItemMetadata("已存在同名或同编码参数配置")]
+    [ErrorCodeItemMetadata("已存在同名或同编码配置参数")]
     D9000,
 
     /// <summary>

@@ -12,20 +12,20 @@
  * Do not edit the class manually.
  */
 
-import { ConfigOutput } from './config-output';
+import { SqlSugarPagedListSysConfig } from './sql-sugar-paged-list-sys-config';
  /**
  * 全局返回结果
  *
  * @export
- * @interface AdminNETResultListConfigOutput
+ * @interface AdminNETResultSqlSugarPagedListSysConfig
  */
-export interface AdminNETResultListConfigOutput {
+export interface AdminNETResultSqlSugarPagedListSysConfig {
 
     /**
      * 状态码
      *
      * @type {number}
-     * @memberof AdminNETResultListConfigOutput
+     * @memberof AdminNETResultSqlSugarPagedListSysConfig
      */
     code?: number;
 
@@ -33,7 +33,7 @@ export interface AdminNETResultListConfigOutput {
      * 类型success、warning、error
      *
      * @type {string}
-     * @memberof AdminNETResultListConfigOutput
+     * @memberof AdminNETResultSqlSugarPagedListSysConfig
      */
     type?: string | null;
 
@@ -41,23 +41,21 @@ export interface AdminNETResultListConfigOutput {
      * 错误信息
      *
      * @type {string}
-     * @memberof AdminNETResultListConfigOutput
+     * @memberof AdminNETResultSqlSugarPagedListSysConfig
      */
     message?: string | null;
 
     /**
-     * 数据
-     *
-     * @type {Array<ConfigOutput>}
-     * @memberof AdminNETResultListConfigOutput
+     * @type {SqlSugarPagedListSysConfig}
+     * @memberof AdminNETResultSqlSugarPagedListSysConfig
      */
-    result?: Array<ConfigOutput> | null;
+    result?: SqlSugarPagedListSysConfig;
 
     /**
      * 附加数据
      *
      * @type {any}
-     * @memberof AdminNETResultListConfigOutput
+     * @memberof AdminNETResultSqlSugarPagedListSysConfig
      */
     extras?: any | null;
 
@@ -65,7 +63,7 @@ export interface AdminNETResultListConfigOutput {
      * 时间
      *
      * @type {Date}
-     * @memberof AdminNETResultListConfigOutput
+     * @memberof AdminNETResultSqlSugarPagedListSysConfig
      */
     time?: Date;
 }

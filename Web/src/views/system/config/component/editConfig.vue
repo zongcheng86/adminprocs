@@ -52,7 +52,6 @@
 									</el-space>
 								</template> -->
 							</el-input>
-							<span v-if="state.ruleForm.id > 0">默认值：{{ state.ruleForm.defaultValue }}</span>
 						</el-form-item>
 					</el-col>
 					<el-col :xs="24" :sm="24" :md="24" :lg="24" :xl="24" class="mb20">
@@ -83,7 +82,6 @@
 			<template #footer>
 				<span class="dialog-footer">
 					<el-button icon="ele-CircleCloseFilled" @click="cancel">取 消</el-button>
-					<el-button type="primary" icon="ele-CircleCheckFilled" v-if="state.ruleForm.id > 0" v-auth="'sysConfig/updateDefault'" @click="updateDefault">更新默认值</el-button>
 					<el-button type="primary" icon="ele-CircleCheckFilled" @click="submit">确 定</el-button>
 				</span>
 			</template>
@@ -93,10 +91,10 @@
 
 <script lang="ts" setup name="sysEditConfig">
 import { reactive, ref } from 'vue';
-import { ElMessage } from 'element-plus';
+
 import { getAPI } from '/@/utils/axios-utils';
 import { SysConfigApi } from '/@/api-services/api';
-import { ConfigOutput } from '/@/api-services/models';
+import { UpdateConfigInput } from '/@/api-services/models';
 
 const props = defineProps({
 	title: String,
@@ -105,7 +103,7 @@ const emits = defineEmits(['updateData']);
 const ruleFormRef = ref();
 const state = reactive({
 	isShowDialog: false,
-	ruleForm: {} as ConfigOutput,
+	ruleForm: {} as UpdateConfigInput,
 });
 
 // 打开弹窗
@@ -124,18 +122,6 @@ const closeDialog = () => {
 // 取消
 const cancel = () => {
 	state.isShowDialog = false;
-};
-
-// 更新默认值
-const updateDefault = () => {
-	getAPI(SysConfigApi)
-		.apiSysConfigUpdateDefaultPost({
-			id: state.ruleForm.id,
-			defaultValue: state.ruleForm.value,
-		} as any)
-		.then((res: any) => {
-			if (res.data.code == 200) ElMessage.success('更新成功');
-		});
 };
 
 // 提交
