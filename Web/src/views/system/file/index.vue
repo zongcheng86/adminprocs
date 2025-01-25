@@ -287,7 +287,7 @@ const handleUpload = async () => {
 const handleDownload = async (row: any) => {
 	// var res = await getAPI(SysFileApi).sysFileDownloadPost({ id: row.id });
 	var fileUrl = fetchFileUrl(row);
-	downloadByUrl({ url: fileUrl });
+	downloadByUrl({ url: fileUrl, fileName: row.fileName });
 };
 
 // 删除
