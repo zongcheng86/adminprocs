@@ -84,7 +84,7 @@ const getThemeConfig = computed(() => {
 	return themeConfig.value;
 });
 // 页面加载时
-onMounted(() => {
+onMounted(async () => {
 	// 获取租户Id标识
 	var tenantid = Number(route.query.tid);
 	if (isNaN(tenantid)) {
@@ -92,7 +92,7 @@ onMounted(() => {
 	} else if (tenantid > 99999) {
 		Local.set('tid', tenantid);
 	}
-	loadSysInfo(tenantid);
+	await loadSysInfo(tenantid);
 
 	NextLoading.done();
 });
