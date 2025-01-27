@@ -36,14 +36,6 @@ public class UpdateConfigInput : AddConfigInput
 {
 }
 
-public class UpdateDefaultValueInput : BaseIdInput
-{
-    /// <summary>
-    /// 默认属性值
-    /// </summary>
-    public string DefaultValue { get; set; }
-}
-
 public class DeleteConfigInput : BaseIdInput
 {
 }

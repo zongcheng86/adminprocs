@@ -103,7 +103,7 @@ public class SuperApiAop : DefaultSuperApiAop
 
         var logger = App.GetRequiredService<ILoggerFactory>().CreateLogger(CommonConst.SysLogCategoryName);
         using var scope = logger.ScopeContext(new Dictionary<object, object> {
-            { "loggingMonitor", apiInfo.ToString() }
+            { "loggingMonitor", apiInfo.ToJson() }
         });
         logger.Log(logLevel, "ReZero超级API接口日志");
     }

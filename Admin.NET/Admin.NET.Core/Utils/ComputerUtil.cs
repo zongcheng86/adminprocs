@@ -188,11 +188,7 @@ public static class ComputerUtil
         }
         else
         {
-#if NET8_0 || NET9_0
             string output = ShellUtil.Cmd("wmic", "cpu get LoadPercentage");
-#else
-            string output = ShellUtil.PowerShell("Get-CimInstance -ClassName Win32_Processor | Measure-Command {Start-Sleep -Seconds 1}");
-#endif
             cpuRates.AddRange(output.Replace("LoadPercentage", string.Empty).Trim().Split("\r\r\n"));
         }
         return cpuRates;
@@ -221,11 +217,7 @@ public static class ComputerUtil
         }
         else
         {
-#if NET8_0 || NET9_0
             string output = ShellUtil.Cmd("wmic", "OS get LastBootUpTime/Value");
-#else
-            string output = ShellUtil.PowerShell("(Get-Date) - (Get-CimInstance -ClassName Win32_OperatingSystem).LastBootUpTime");
-#endif
             string[] outputArr = output.Split('=', (char)StringSplitOptions.RemoveEmptyEntries);
             if (outputArr.Length == 2)
                 runTime = DateTimeUtil.FormatTime((DateTime.Now - outputArr[1].Split('.')[0].ParseToDateTime()).TotalMilliseconds.ToString().Split('.')[0].ParseToLong());
@@ -336,11 +328,7 @@ public class MemoryMetricsClient
     /// <returns></returns>
     public static MemoryMetrics GetWindowsMetrics()
     {
-#if NET8_0 || NET9_0
         string output = ShellUtil.Cmd("wmic", "OS get FreePhysicalMemory,TotalVisibleMemorySize /Value");
-#else
-        string output = ShellUtil.PowerShell("Get-CimInstance -ClassName Win32_OperatingSystem | Select FreePhysicalMemory, TotalVisibleMemorySize");
-#endif
         var metrics = new MemoryMetrics();
         var lines = output.Trim().Split('\n', (char)StringSplitOptions.RemoveEmptyEntries);
         if (lines.Length <= 1) return metrics;
@@ -448,7 +436,6 @@ public class ShellUtil
     /// <returns></returns>
     public static string PowerShell(string script)
     {
-#if NET8_0 || NET9_0
         using var PowerShellInstance = System.Management.Automation.PowerShell.Create();
         PowerShellInstance.AddScript(script);
         var PSOutput = PowerShellInstance.Invoke();
@@ -459,9 +446,6 @@ public class ShellUtil
             output.AppendLine(outputItem.BaseObject.ToString());
         }
         return output.ToString();
-#else
-        return "";
-#endif
     }
 }
 
@@ -523,7 +507,6 @@ public class ShellHelper
     /// <returns></returns>
     public static string PowerShell(string script)
     {
-#if NET8_0 || NET9_0
         using var PowerShellInstance = System.Management.Automation.PowerShell.Create();
         PowerShellInstance.AddScript(script);
         var PSOutput = PowerShellInstance.Invoke();
@@ -534,8 +517,5 @@ public class ShellHelper
             output.AppendLine(outputItem.BaseObject.ToString());
         }
         return output.ToString();
-#else
-        return "";
-#endif
     }
 }

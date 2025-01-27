@@ -9,42 +9,42 @@ namespace Admin.NET.Plugin.ApprovalFlow;
 /// <summary>
 /// 审批流流程记录
 /// </summary>
-[SugarTable("ApprovalFlowRecord", "审批流流程记录")]
+[SugarTable(null, "审批流流程记录")]
 public class ApprovalFlowRecord : EntityBaseData
 {
     /// <summary>
     /// 表单名称
     /// </summary>
-    [SugarColumn(ColumnName = "FormName", ColumnDescription = "表单名称", Length = 255)]
+    [SugarColumn(ColumnDescription = "表单名称", Length = 255)]
     public string? FormName { get; set; }
 
     /// <summary>
     /// 表单状态
     /// </summary>
-    [SugarColumn(ColumnName = "FormStatus", ColumnDescription = "表单状态", Length = 32)]
+    [SugarColumn(ColumnDescription = "表单状态", Length = 32)]
     public string? FormStatus { get; set; }
 
     /// <summary>
     /// 表单触发
     /// </summary>
-    [SugarColumn(ColumnName = "FormJson", ColumnDescription = "表单触发", ColumnDataType = StaticConfig.CodeFirst_BigString)]
+    [SugarColumn(ColumnDescription = "表单触发", ColumnDataType = StaticConfig.CodeFirst_BigString)]
     public string? FormJson { get; set; }
 
     /// <summary>
     /// 表单结果
     /// </summary>
-    [SugarColumn(ColumnName = "FormResult", ColumnDescription = "表单结果", ColumnDataType = StaticConfig.CodeFirst_BigString)]
+    [SugarColumn(ColumnDescription = "表单结果", ColumnDataType = StaticConfig.CodeFirst_BigString)]
     public string? FormResult { get; set; }
 
     /// <summary>
     /// 流程结构
     /// </summary>
-    [SugarColumn(ColumnName = "FlowJson", ColumnDescription = "流程结构", ColumnDataType = StaticConfig.CodeFirst_BigString)]
+    [SugarColumn(ColumnDescription = "流程结构", ColumnDataType = StaticConfig.CodeFirst_BigString)]
     public string? FlowJson { get; set; }
 
     /// <summary>
     /// 流程结果
     /// </summary>
-    [SugarColumn(ColumnName = "FlowResult", ColumnDescription = "流程结果", ColumnDataType = StaticConfig.CodeFirst_BigString)]
+    [SugarColumn(ColumnDescription = "流程结果", ColumnDataType = StaticConfig.CodeFirst_BigString)]
     public string? FlowResult { get; set; }
 }

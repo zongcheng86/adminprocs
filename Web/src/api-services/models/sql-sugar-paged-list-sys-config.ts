@@ -12,20 +12,20 @@
  * Do not edit the class manually.
  */
 
-import { ConfigOutput } from './config-output';
+import { SysConfig } from './sys-config';
  /**
  * 分页泛型集合
  *
  * @export
- * @interface SqlSugarPagedListConfigOutput
+ * @interface SqlSugarPagedListSysConfig
  */
-export interface SqlSugarPagedListConfigOutput {
+export interface SqlSugarPagedListSysConfig {
 
     /**
      * 页码
      *
      * @type {number}
-     * @memberof SqlSugarPagedListConfigOutput
+     * @memberof SqlSugarPagedListSysConfig
      */
     page?: number;
 
@@ -33,7 +33,7 @@ export interface SqlSugarPagedListConfigOutput {
      * 页容量
      *
      * @type {number}
-     * @memberof SqlSugarPagedListConfigOutput
+     * @memberof SqlSugarPagedListSysConfig
      */
     pageSize?: number;
 
@@ -41,7 +41,7 @@ export interface SqlSugarPagedListConfigOutput {
      * 总条数
      *
      * @type {number}
-     * @memberof SqlSugarPagedListConfigOutput
+     * @memberof SqlSugarPagedListSysConfig
      */
     total?: number;
 
@@ -49,23 +49,23 @@ export interface SqlSugarPagedListConfigOutput {
      * 总页数
      *
      * @type {number}
-     * @memberof SqlSugarPagedListConfigOutput
+     * @memberof SqlSugarPagedListSysConfig
      */
     totalPages?: number;
 
     /**
      * 当前页集合
      *
-     * @type {Array<ConfigOutput>}
-     * @memberof SqlSugarPagedListConfigOutput
+     * @type {Array<SysConfig>}
+     * @memberof SqlSugarPagedListSysConfig
      */
-    items?: Array<ConfigOutput> | null;
+    items?: Array<SysConfig> | null;
 
     /**
      * 是否有上一页
      *
      * @type {boolean}
-     * @memberof SqlSugarPagedListConfigOutput
+     * @memberof SqlSugarPagedListSysConfig
      */
     hasPrevPage?: boolean;
 
@@ -73,7 +73,7 @@ export interface SqlSugarPagedListConfigOutput {
      * 是否有下一页
      *
      * @type {boolean}
-     * @memberof SqlSugarPagedListConfigOutput
+     * @memberof SqlSugarPagedListSysConfig
      */
     hasNextPage?: boolean;
 }
