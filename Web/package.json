@@ -7,7 +7,7 @@
 	"author": "zuohuaijun",
 	"license": "MIT",
 	"scripts": {
-		"dev": "vite",
+		"dev": "vite --open",
 		"build": "node --max-old-space-size=8192 ./node_modules/vite/bin/vite build",
 		"lint-fix": "eslint --fix src/",
 		"format": "prettier --write .",
