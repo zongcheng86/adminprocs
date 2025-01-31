@@ -20,7 +20,7 @@
 					</template>
 					{{ state.sysInfo.tenantId }}
 					<p>
-						<el-tag style="border: 1 solid var(--el-border-color)">访问地址：{{ host }}/#/login?tenantid={{ state.sysInfo.tenantId }}</el-tag>
+						<el-tag style="border: 1 solid var(--el-border-color)">访问地址：{{ host }}/#/login?tid={{ state.sysInfo.tenantId }}</el-tag>
 					</p>
 				</el-descriptions-item>
 				<el-descriptions-item label="系统主标题">
