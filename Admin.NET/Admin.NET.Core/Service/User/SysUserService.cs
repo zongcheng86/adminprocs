@@ -276,16 +276,16 @@ public class SysUserService : IDynamicApiController, ITransient
     [NonAction]
     private async Task SetUserBalckList(SysUser user, StatusEnum status)
     {
-        // 账号禁用则增加黑名单，账号启用则移除黑名单
+        // 禁用账号则增加黑名单，启用账号则移除黑名单
         var sysCacheService = App.GetRequiredService<SysCacheService>();
         if (status != StatusEnum.Enable)
         {
-            sysCacheService.Set($"{CacheConst.KeyBlacklist}{user.Id}", $"{user.RealName}-{user.Phone}");
+            sysCacheService.Set($"{CacheConst.KeyUserBlacklist}{user.Id}", $"{user.RealName}-{user.Phone}");
             await _sysOnlineUserService.ForceOffline(user.Id); // 强制账号下线
         }
         else
         {
-            sysCacheService.Remove($"{CacheConst.KeyBlacklist}{user.Id}");
+            sysCacheService.Remove($"{CacheConst.KeyUserBlacklist}{user.Id}");
         }
     }
 

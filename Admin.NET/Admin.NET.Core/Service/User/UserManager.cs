@@ -7,7 +7,7 @@
 namespace Admin.NET.Core;
 
 /// <summary>
-/// 当前登录用户
+/// 当前登录用户信息
 /// </summary>
 public class UserManager : IScoped
 {

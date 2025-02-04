@@ -222,7 +222,7 @@ public class SysConfigService : IDynamicApiController, ITransient
     }
 
     /// <summary>
-    /// 获取 Token 过期时间
+    /// 获取 Token 过期时间/分钟
     /// </summary>
     /// <returns></returns>
     [NonAction]
@@ -234,7 +234,7 @@ public class SysConfigService : IDynamicApiController, ITransient
     }
 
     /// <summary>
-    /// 获取 RefreshToken 过期时间
+    /// 获取 RefreshToken 过期时间/分钟
     /// </summary>
     /// <returns></returns>
     [NonAction]

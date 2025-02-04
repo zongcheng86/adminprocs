@@ -82,9 +82,14 @@ public class CacheConst
     public const string KeyOpenAccessNonce = "sys_open_access_nonce:";
 
     /// <summary>
-    /// 登录黑名单
+    /// 用户黑名单
     /// </summary>
-    public const string KeyBlacklist = "sys_blacklist:";
+    public const string KeyUserBlacklist = "sys_user_blacklist:";
+
+    /// <summary>
+    /// token黑名单
+    /// </summary>
+    public const string KeyTokenBlacklist = "sys_token_blacklist:";
 
     /// <summary>
     /// 系统配置缓存

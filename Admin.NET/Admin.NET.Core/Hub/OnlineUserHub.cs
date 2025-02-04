@@ -100,7 +100,7 @@ public class OnlineUserHub : Hub<IOnlineUserHub>
     {
         if (string.IsNullOrEmpty(Context.ConnectionId)) return;
 
-        var httpContext = Context.GetHttpContext();
+        //var httpContext = Context.GetHttpContext();
 
         var user = await _sysOnlineUerRep.AsQueryable().Filter("", true).FirstAsync(u => u.ConnectionId == Context.ConnectionId);
         if (user == null) return;

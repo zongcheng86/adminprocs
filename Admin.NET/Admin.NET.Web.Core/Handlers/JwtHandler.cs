@@ -39,11 +39,20 @@ namespace Admin.NET.Web.Core
             // var serviceProvider = context.GetCurrentHttpContext().RequestServices;
             using var serviceScope = _serviceProvider.CreateScope();
 
-            // 若当前账号存在黑名单中则授权失败
+            // 验证账号黑名单有则授权失败
             var sysCacheService = serviceScope.ServiceProvider.GetRequiredService<SysCacheService>();
-            if (sysCacheService.ExistKey($"{CacheConst.KeyBlacklist}{context.User.FindFirst(ClaimConst.UserId)?.Value}"))
+            if (sysCacheService.ExistKey($"{CacheConst.KeyUserBlacklist}{context.User.FindFirst(ClaimConst.UserId)?.Value}"))
             {
-                context.Fail();
+                context.Fail(new AuthorizationFailureReason(this, "账号已经黑名单，请联系相关管理人员。"));
+                context.GetCurrentHttpContext().SignoutToSwagger();
+                return;
+            }
+
+            // 验证Token黑名单有则授权失败
+            var accessToken = httpContext.Request.Headers.Authorization.ToString();
+            if (sysCacheService.ExistKey($"{CacheConst.KeyTokenBlacklist}{accessToken}"))
+            {
+                context.Fail(new AuthorizationFailureReason(this, "Token已失效，请重新登录。"));
                 context.GetCurrentHttpContext().SignoutToSwagger();
                 return;
             }

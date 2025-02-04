@@ -30,7 +30,7 @@ public class SuperApiAop : DefaultSuperApiAop
             throw Oops.Oh("没权限 Unauthorized");
         //}
 
-        var accessToken = aopContext.HttpContext.Request.Headers["Authorization"].ToString();
+        var accessToken = aopContext.HttpContext.Request.Headers.Authorization.ToString();
         var (isValid, tokenData, validationResult) = JWTEncryption.Validate(accessToken.Replace("Bearer ", ""));
         if (!isValid)
             throw Oops.Oh("Token 无效");
@@ -62,7 +62,7 @@ public class SuperApiAop : DefaultSuperApiAop
         var api = aopContext.InterfaceInfo;
         var context = aopContext.HttpContext;
 
-        var accessToken = context.Request.Headers["Authorization"].ToString();
+        var accessToken = context.Request.Headers.Authorization.ToString();
         if (!string.IsNullOrWhiteSpace(accessToken) && accessToken.StartsWith("Bearer "))
             accessToken = accessToken.Replace("Bearer ", "");
         var claims = JWTEncryption.ReadJwtToken(accessToken)?.Claims;

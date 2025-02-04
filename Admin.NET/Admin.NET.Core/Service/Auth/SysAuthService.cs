@@ -313,17 +313,17 @@ public class SysAuthService : IDynamicApiController, ITransient
         };
     }
 
-    /// <summary>
-    /// 获取刷新Token 🔖
-    /// </summary>
-    /// <param name="accessToken"></param>
-    /// <returns></returns>
-    [DisplayName("获取刷新Token")]
-    public string GetRefreshToken([FromQuery] string accessToken)
-    {
-        var refreshTokenExpire = _sysConfigService.GetRefreshTokenExpire().GetAwaiter().GetResult();
-        return JWTEncryption.GenerateRefreshToken(accessToken, refreshTokenExpire);
-    }
+    ///// <summary>
+    ///// 获取刷新Token 🔖
+    ///// </summary>
+    ///// <param name="accessToken"></param>
+    ///// <returns></returns>
+    //[DisplayName("获取刷新Token")]
+    //public string GetRefreshToken([FromQuery] string accessToken)
+    //{
+    //    var refreshTokenExpire = _sysConfigService.GetRefreshTokenExpire().GetAwaiter().GetResult();
+    //    return JWTEncryption.GenerateRefreshToken(accessToken, refreshTokenExpire);
+    //}
 
     /// <summary>
     /// 退出系统 🔖
@@ -334,9 +334,15 @@ public class SysAuthService : IDynamicApiController, ITransient
         if (string.IsNullOrWhiteSpace(_userManager.Account))
             throw Oops.Oh(ErrorCodeEnum.D1011);
 
+        // 增加无效Token黑名单
+        var tokenExpire = await _sysConfigService.GetTokenExpire();
+        var accessToken = _httpContextAccessor.HttpContext.Request.Headers.Authorization.ToString();
+        _sysCacheService.Set($"{CacheConst.KeyTokenBlacklist}{accessToken}", $"{_userManager.UserId}-{_userManager.Account}-{_userManager.RealName}-{DateTime.Now}", TimeSpan.FromMinutes(tokenExpire));
+
         // 发布系统退出事件
         await _eventPublisher.PublishAsync(UserEventTypeEnum.Logout, _userManager);
 
+        // 退出Swagger/设置无效Token响应头
         _httpContextAccessor.HttpContext.SignoutToSwagger();
     }
 
