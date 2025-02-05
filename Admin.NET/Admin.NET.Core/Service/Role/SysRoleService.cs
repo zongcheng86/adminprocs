@@ -217,8 +217,8 @@ public class SysRoleService : IDynamicApiController, ITransient
         {
             switch (dataScope)
             {
-                // 非超级管理员没有全部数据范围权限
-                case (int)DataScopeEnum.All: throw Oops.Oh(ErrorCodeEnum.D1016);
+                //// 非超级管理员没有全部数据范围权限
+                //case (int)DataScopeEnum.All: throw Oops.Oh(ErrorCodeEnum.D1016);
                 // 若数据范围自定义，则判断授权数据范围是否有权限
                 case (int)DataScopeEnum.Define:
                     {
