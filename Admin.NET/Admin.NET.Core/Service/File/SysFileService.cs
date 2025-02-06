@@ -261,6 +261,17 @@ public class SysFileService : IDynamicApiController, ITransient
     }
 
     /// <summary>
+    /// 根据文件Id集合获取文件 🔖
+    /// </summary>
+    /// <param name="ids"></param>
+    /// <returns></returns>
+    [DisplayName("根据文件Id集合获取文件")]
+    public async Task<List<SysFile>> GetFileByIds([FromQuery] List<long> ids)
+    {
+        return await _sysFileRep.AsQueryable().Where(u => ids.Contains(u.Id)).ToListAsync();
+    }
+
+    /// <summary>
     /// 获取文件路径 🔖
     /// </summary>
     /// <returns></returns>
