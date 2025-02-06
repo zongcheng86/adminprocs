@@ -1,5 +1,5 @@
 <template>
-	<el-dialog draggable v-model="visibleDialog" style="width: 70vw" append-to-body>
+	<el-dialog v-model="visibleDialog" style="width: 70vw" append-to-body draggable :close-on-click-modal="false">
 		<template #header>
 			<div style="color: #fff">
 				<el-icon size="16" style="margin-right: 3px; display: inline; vertical-align: middle"> <ele-Edit /> </el-icon>
@@ -207,8 +207,9 @@ const closeDialog = () => {
 <style lang="scss" scoped>
 .tip {
 	padding: 8px 16px;
-	background-color: rgb(197.7, 225.9, 255);
-	border-left: 5px solid #409eff;
+	background-color: var(--el-color-primary-light-9);
+	border-left: 5px solid var(--el-color-primary);
+	margin-bottom: 5px;
 }
 
 .boxHeight {

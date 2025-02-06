@@ -1,5 +1,5 @@
 <template>
-	<el-dialog draggable v-model="visibleDialog" style="width: 70vw" append-to-body>
+	<el-dialog v-model="visibleDialog" style="width: 70vw" append-to-body draggable :close-on-click-modal="false">
 		<template #header>
 			<div style="color: #fff">
 				<el-icon size="16" style="margin-right: 3px; display: inline; vertical-align: middle"> <ele-Edit /> </el-icon>
@@ -25,8 +25,8 @@
 							</el-button-group>
 						</el-form-item>
 					</el-form>
-					<el-card class="full-table" shadow="hover" style="margin-top: 5px">
-						<el-table ref="refTable" :data="userList" style="height: calc(60vh - 100px)">
+					<el-card class="full-table" shadow="hover">
+						<el-table ref="refTable" :data="userList" style="height: calc(60vh - 96px)">
 							<el-table-column label="操作" width="60" align="center">
 								<template #default="scope">
 									<el-button link type="primary" @click="handleSelectUser(scope.row)">
@@ -34,9 +34,10 @@
 									</el-button>
 								</template>
 							</el-table-column>
-							<el-table-column label="用户名称" prop="realName" width="100" align="center" :show-overflow-tooltip="true" />
-							<el-table-column label="联系方式" prop="phone" width="120" align="center" :show-overflow-tooltip="true" />
-							<el-table-column label="账号类型" prop="roleName" />
+							<el-table-column label="账号名称" prop="account" align="center" :show-overflow-tooltip="true" />
+							<el-table-column label="真实姓名" prop="realName" align="center" :show-overflow-tooltip="true" />
+							<el-table-column label="联系方式" prop="phone" align="center" :show-overflow-tooltip="true" />
+							<el-table-column label="所属机构" prop="orgName" align="center" :show-overflow-tooltip="true" />
 						</el-table>
 
 						<el-pagination
@@ -48,6 +49,7 @@
 							@size-change="handleSizeChange"
 							@current-change="handleCurrentChange"
 							layout="total, sizes, prev, pager, next, jumper"
+							style="padding-bottom: 8px"
 						/>
 					</el-card>
 				</div>
@@ -62,14 +64,15 @@
 							</div>
 						</template>
 					</el-table-column>
+					<el-table-column label="账号名称" prop="account" :show-overflow-tooltip="true" />
 					<el-table-column label="用户名称" prop="realName" :show-overflow-tooltip="true" />
 				</el-table>
 			</el-col>
 		</el-row>
 		<template #footer>
 			<div class="dialog-footer">
-				<el-button type="primary" @click="saveDialog">确 定</el-button>
-				<el-button @click="closeDialog">取 消</el-button>
+				<el-button icon="ele-CircleCloseFilled" @click="closeDialog">取 消</el-button>
+				<el-button type="primary" icon="ele-CircleCheckFilled" @click="saveDialog">确 定</el-button>
 			</div>
 		</template>
 	</el-dialog>
@@ -83,6 +86,7 @@ import OrgTree from '/@/views/system/org/component/orgTree.vue';
 
 import { getAPI } from '/@/utils/axios-utils';
 import { SysUserApi } from '/@/api-services/api';
+import { A } from 'ol/renderer/webgl/FlowLayer';
 
 let emits = defineEmits(['update:visible', 'change']);
 const props = defineProps({
@@ -122,8 +126,9 @@ watch(
 		if (newVal) {
 			checkedUsersList.value = props.data.map((item: any) => {
 				return {
-					id: item.targetId,
-					realName: item.name,
+					id: item.id,
+					account: item.account,
+					realName: item.realName,
 				};
 			});
 		}
@@ -185,8 +190,9 @@ function handleRemove(row: { id: any }) {
 let saveDialog = () => {
 	let checkedList = [...checkedUsersList.value].map((item) => ({
 		type: 1,
-		targetId: item.id,
-		name: item.realName,
+		id: item.id,
+		account: item.account,
+		realName: item.realName,
 	}));
 	emits('change', checkedList);
 };
@@ -213,8 +219,9 @@ const closeDialog = () => {
 <style lang="scss" scoped>
 .tip {
 	padding: 8px 16px;
-	background-color: rgb(197.7, 225.9, 255);
-	border-left: 5px solid #409eff;
+	background-color: var(--el-color-primary-light-9);
+	border-left: 5px solid var(--el-color-primary);
+	margin-bottom: 5px;
 }
 
 .boxHeight {

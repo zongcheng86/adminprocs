@@ -28,12 +28,29 @@ public class SysUserRoleService : ITransient
         await _sysUserRoleRep.DeleteAsync(u => u.UserId == input.UserId);
 
         if (input.RoleIdList == null || input.RoleIdList.Count < 1) return;
-        var roles = input.RoleIdList.Select(u => new SysUserRole
+        var userRoles = input.RoleIdList.Select(u => new SysUserRole
         {
             UserId = input.UserId,
             RoleId = u
         }).ToList();
-        await _sysUserRoleRep.InsertRangeAsync(roles);
+        await _sysUserRoleRep.InsertRangeAsync(userRoles);
+    }
+
+    /// <summary>
+    /// 授权角色用户
+    /// </summary>
+    /// <param name="input"></param>
+    /// <returns></returns>
+    public async Task GrantRoleUser(RoleUserInput input)
+    {
+        await _sysUserRoleRep.AsDeleteable().Where(u => input.UserIdList.Contains(u.UserId)).ExecuteCommandAsync();
+
+        var userRoles = input.UserIdList.Select(u => new SysUserRole
+        {
+            UserId = u,
+            RoleId = input.Id
+        }).ToList();
+        await _sysUserRoleRep.InsertRangeAsync(userRoles);
     }
 
     /// <summary>

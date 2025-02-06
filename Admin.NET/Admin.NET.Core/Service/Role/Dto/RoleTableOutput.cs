@@ -28,14 +28,3 @@ public class TableColumnOutput
     public string Name { get; set; }
     public string Label { get; set; }
 }
-
-/// <summary>
-/// 授权角色表格
-/// </summary>
-public class RoleTableInput : BaseIdInput
-{
-    /// <summary>
-    /// 表格字段集合
-    /// </summary>
-    public List<string> TableColumnList { get; set; }
-}

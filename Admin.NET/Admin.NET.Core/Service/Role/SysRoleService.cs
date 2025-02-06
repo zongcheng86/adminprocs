@@ -231,6 +231,9 @@ public class SysRoleService : IDynamicApiController, ITransient
                         }
                         break;
                     }
+
+                default:
+                    break;
             }
         }
         role.DataScope = (DataScopeEnum)dataScope;
@@ -249,6 +252,18 @@ public class SysRoleService : IDynamicApiController, ITransient
     {
         await ClearUserApiCache(input.Id);
         await _sysRoleApiService.GrantRoleApi(input);
+    }
+
+    /// <summary>
+    /// 授权角色用户 🔖
+    /// </summary>
+    /// <param name="input"></param>
+    /// <returns></returns>
+    [UnitOfWork]
+    [DisplayName("授权角色用户")]
+    public async Task GrantUser(RoleUserInput input)
+    {
+        await _sysUserRoleService.GrantRoleUser(input);
     }
 
     /// <summary>

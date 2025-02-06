@@ -325,6 +325,7 @@ export * from './role-org-input';
 export * from './role-output';
 export * from './role-table-input';
 export * from './role-table-output';
+export * from './role-user-input';
 export * from './runtime-field-handle';
 export * from './runtime-method-handle';
 export * from './runtime-type-handle';
