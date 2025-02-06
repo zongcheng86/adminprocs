@@ -217,10 +217,8 @@ const onLockScreenSubmit = async () => {
 				setLocalThemeConfig();
 				return;
 			}
-			console.log('userInfos', userInfos);
 			// SM2加密密码
 			const publicKey = window.__env__.VITE_SM_PUBLIC_KEY;
-			console.log('publicKey', publicKey);
 			const password = sm2.doEncrypt(state.lockScreenPassword, publicKey, 1);
 			const [err, res] = await feature(getAPI(SysAuthApi).apiSysAuthUnLockScreenPost(password));
 			if (err) {
