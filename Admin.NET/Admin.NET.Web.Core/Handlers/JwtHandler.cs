@@ -50,7 +50,7 @@ namespace Admin.NET.Web.Core
 
             // 验证Token黑名单有则授权失败
             var accessToken = httpContext.Request.Headers.Authorization.ToString();
-            if (sysCacheService.ExistKey($"{CacheConst.KeyTokenBlacklist}{accessToken}"))
+            if (sysCacheService.ExistKey($"{CacheConst.KeyTokenBlacklist}{MD5Encryption.Encrypt(accessToken)}"))
             {
                 context.Fail(new AuthorizationFailureReason(this, "Token已失效，请重新登录。"));
                 context.GetCurrentHttpContext().SignoutToSwagger();

@@ -26,7 +26,7 @@ public class SysConstService : IDynamicApiController, ITransient
     [DisplayName("获取所有常量列表")]
     public async Task<List<ConstOutput>> GetList()
     {
-        var key = $"{CacheConst.KeyConst}list";
+        var key = $"{CacheConst.KeyConst}ALL";
         var constList = _sysCacheService.Get<List<ConstOutput>>(key);
         if (constList == null)
         {

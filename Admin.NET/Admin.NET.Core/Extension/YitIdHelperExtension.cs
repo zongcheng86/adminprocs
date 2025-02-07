@@ -11,8 +11,8 @@ namespace Admin.NET.Core;
 /// </summary>
 public static class YitIdHelperExtension
 {
-    private const string MainLockName = "IdGen:WorkerId:Lock";
-    private const string MainValueKey = "IdGen:WorkerId:Value";
+    private const string MainLockName = "sys_idGen:workerId:lock";
+    private const string MainValueKey = "sys_idGen:workerId:value";
 
     private static readonly List<string> _workIds = [];
     private static SnowIdOptions _options;
