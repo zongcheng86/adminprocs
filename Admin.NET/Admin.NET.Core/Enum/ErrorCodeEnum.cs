@@ -296,6 +296,12 @@ public enum ErrorCodeEnum
     D2009,
 
     /// <summary>
+    /// 系统默认机构禁止修改
+    /// </summary>
+    [ErrorCodeItemMetadata("系统默认机构禁止修改")]
+    D2010,
+
+    /// <summary>
     /// 字典类型不存在
     /// </summary>
     [ErrorCodeItemMetadata("字典类型不存在")]
