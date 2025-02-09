@@ -25,7 +25,8 @@ public class SysFileService : IDynamicApiController, ITransient
     public SysFileService(UserManager userManager,
         SqlSugarRepository<SysFile> sysFileRep,
         IOptions<OSSProviderOptions> oSSProviderOptions,
-        IOptions<UploadOptions> uploadOptions, INamedServiceProvider<ICustomFileProvider> namedServiceProvider)
+        IOptions<UploadOptions> uploadOptions,
+        INamedServiceProvider<ICustomFileProvider> namedServiceProvider)
     {
         _namedServiceProvider = namedServiceProvider;
         _userManager = userManager;
@@ -40,7 +41,8 @@ public class SysFileService : IDynamicApiController, ITransient
         {
             _customFileProvider = _namedServiceProvider.GetService<ITransient>(nameof(SSHFileProvider));
         }
-        else {
+        else
+        {
             _customFileProvider = _namedServiceProvider.GetService<ITransient>(nameof(DefaultFileProvider));
         }
     }
@@ -290,7 +292,7 @@ public class SysFileService : IDynamicApiController, ITransient
 
         var finalName = newFile.Id + suffix; // 文件最终名称
 
-        newFile = await _customFileProvider.UploadFileAsync(input.File, newFile, path,finalName);
+        newFile = await _customFileProvider.UploadFileAsync(input.File, newFile, path, finalName);
         await _sysFileRep.AsInsertable(newFile).ExecuteCommandAsync();
         return newFile;
     }
