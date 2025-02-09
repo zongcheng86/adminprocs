@@ -55,6 +55,12 @@ public partial class SysDictType : EntityBase
     public virtual YesNoEnum SysFlag { get; set; } = YesNoEnum.Y;
 
     /// <summary>
+    /// 是否是租户字典（Y-是，N-否）
+    /// </summary>
+    [SugarColumn(ColumnDescription = "是否是租户字典", DefaultValue = "2")]
+    public virtual YesNoEnum IsTenant { get; set; } = YesNoEnum.N;
+
+    /// <summary>
     /// 字典值集合
     /// </summary>
     [Navigate(NavigateType.OneToMany, nameof(SysDictData.DictTypeId))]
