@@ -5,7 +5,6 @@
 // 不得利用本项目从事危害国家安全、扰乱社会秩序、侵犯他人合法权益等法律法规禁止的活动！任何基于本项目二次开发而产生的一切法律纠纷和责任，我们不承担任何责任！
 
 using Aliyun.OSS.Util;
-using OnceMi.AspNetCore.OSS;
 
 namespace Admin.NET.Core.Service;
 
@@ -19,21 +18,31 @@ public class SysFileService : IDynamicApiController, ITransient
     private readonly SqlSugarRepository<SysFile> _sysFileRep;
     private readonly OSSProviderOptions _OSSProviderOptions;
     private readonly UploadOptions _uploadOptions;
-    private readonly IOSSService _OSSService;
     private readonly string _imageType = ".jpeg.jpg.png.bmp.gif.tif";
+    private readonly INamedServiceProvider<ICustomFileProvider> _namedServiceProvider;
+    private readonly ICustomFileProvider _customFileProvider;
 
     public SysFileService(UserManager userManager,
         SqlSugarRepository<SysFile> sysFileRep,
         IOptions<OSSProviderOptions> oSSProviderOptions,
-        IOptions<UploadOptions> uploadOptions,
-        IOSSServiceFactory ossServiceFactory)
+        IOptions<UploadOptions> uploadOptions, INamedServiceProvider<ICustomFileProvider> namedServiceProvider)
     {
+        _namedServiceProvider = namedServiceProvider;
         _userManager = userManager;
         _sysFileRep = sysFileRep;
         _OSSProviderOptions = oSSProviderOptions.Value;
         _uploadOptions = uploadOptions.Value;
         if (_OSSProviderOptions.Enabled)
-            _OSSService = ossServiceFactory.Create(Enum.GetName(_OSSProviderOptions.Provider));
+        {
+            _customFileProvider = _namedServiceProvider.GetService<ITransient>(nameof(OSSFileProvider));
+        }
+        else if (App.Configuration["SSHProvider:Enabled"].ToBoolean())
+        {
+            _customFileProvider = _namedServiceProvider.GetService<ITransient>(nameof(SSHFileProvider));
+        }
+        else {
+            _customFileProvider = _namedServiceProvider.GetService<ITransient>(nameof(DefaultFileProvider));
+        }
     }
 
     /// <summary>
@@ -135,23 +144,7 @@ public class SysFileService : IDynamicApiController, ITransient
     /// <returns></returns>
     private async Task<IActionResult> GetFileStreamResult(SysFile file, string fileName)
     {
-        var filePath = Path.Combine(file.FilePath ?? "", file.Id + file.Suffix);
-        if (_OSSProviderOptions.Enabled)
-        {
-            var httpRemoteService = App.GetRequiredService<IHttpRemoteService>();
-            var stream = await httpRemoteService.GetAsStreamAsync(await _OSSService.PresignedGetObjectAsync(file.BucketName, filePath, 5));
-            return new FileStreamResult(stream, "application/octet-stream") { FileDownloadName = fileName + file.Suffix };
-        }
-
-        if (App.Configuration["SSHProvider:Enabled"].ToBoolean())
-        {
-            using SSHHelper helper = new(App.Configuration["SSHProvider:Host"],
-                App.Configuration["SSHProvider:Port"].ToInt(), App.Configuration["SSHProvider:Username"], App.Configuration["SSHProvider:Password"]);
-            return new FileStreamResult(helper.OpenRead(filePath), "application/octet-stream") { FileDownloadName = fileName + file.Suffix };
-        }
-
-        var path = Path.Combine(App.WebHostEnvironment.WebRootPath, filePath);
-        return new FileStreamResult(new FileStream(path, FileMode.Open), "application/octet-stream") { FileDownloadName = fileName + file.Suffix };
+        return await _customFileProvider.GetFileStreamResultAsync(file, fileName);
     }
 
     /// <summary>
@@ -162,42 +155,8 @@ public class SysFileService : IDynamicApiController, ITransient
     [DisplayName("下载指定文件Base64格式")]
     public async Task<string> DownloadFileBase64([FromBody] string url)
     {
-        if (_OSSProviderOptions.Enabled)
-        {
-            using var httpClient = new HttpClient();
-            HttpResponseMessage response = await httpClient.GetAsync(url);
-            if (response.IsSuccessStatusCode)
-            {
-                // 读取文件内容并将其转换为 Base64 字符串
-                byte[] fileBytes = await response.Content.ReadAsByteArrayAsync();
-                return Convert.ToBase64String(fileBytes);
-            }
-            throw new HttpRequestException($"Request failed with status code: {response.StatusCode}");
-        }
-
-        if (App.Configuration["SSHProvider:Enabled"].ToBoolean())
-        {
-            var sysFile = await _sysFileRep.CopyNew().GetFirstAsync(u => u.Url == url) ?? throw Oops.Oh($"文件不存在");
-            using SSHHelper helper = new(App.Configuration["SSHProvider:Host"],
-                App.Configuration["SSHProvider:Port"].ToInt(), App.Configuration["SSHProvider:Username"], App.Configuration["SSHProvider:Password"]);
-            return Convert.ToBase64String(helper.ReadAllBytes(sysFile.FilePath));
-        }
-        else
-        {
-            var sysFile = await _sysFileRep.CopyNew().GetFirstAsync(u => u.Url == url) ?? throw Oops.Oh($"文件不存在");
-            var filePath = Path.Combine(App.WebHostEnvironment.WebRootPath, sysFile.FilePath);
-            if (!Directory.Exists(filePath))
-                Directory.CreateDirectory(filePath);
-
-            var realFile = Path.Combine(filePath, $"{sysFile.Id}{sysFile.Suffix}");
-            if (!File.Exists(realFile))
-            {
-                Log.Error($"DownloadFileBase64:文件[{realFile}]不存在");
-                throw Oops.Oh($"文件[{sysFile.FilePath}]不存在");
-            }
-            byte[] fileBytes = await File.ReadAllBytesAsync(realFile);
-            return Convert.ToBase64String(fileBytes);
-        }
+        var sysFile = await _sysFileRep.CopyNew().GetFirstAsync(u => u.Url == url) ?? throw Oops.Oh($"文件不存在");
+        return await _customFileProvider.DownloadFileBase64Async(sysFile);
     }
 
     /// <summary>
@@ -209,28 +168,9 @@ public class SysFileService : IDynamicApiController, ITransient
     [DisplayName("删除文件")]
     public async Task DeleteFile(DeleteFileInput input)
     {
-        var file = await _sysFileRep.GetByIdAsync(input.Id);
-        if (file != null)
-        {
-            await _sysFileRep.DeleteAsync(file);
-
-            if (_OSSProviderOptions.Enabled)
-            {
-                await _OSSService.RemoveObjectAsync(file.BucketName, string.Concat(file.FilePath, "/", $"{input.Id}{file.Suffix}"));
-            }
-            else if (App.Configuration["SSHProvider:Enabled"].ToBoolean())
-            {
-                var fullPath = string.Concat(file.FilePath, "/", file.Id + file.Suffix);
-                using SSHHelper helper = new(App.Configuration["SSHProvider:Host"],
-                    App.Configuration["SSHProvider:Port"].ToInt(), App.Configuration["SSHProvider:Username"], App.Configuration["SSHProvider:Password"]);
-                helper.DeleteFile(fullPath);
-            }
-            else
-            {
-                var filePath = Path.Combine(App.WebHostEnvironment.WebRootPath, file.FilePath ?? "", input.Id + file.Suffix);
-                if (File.Exists(filePath)) File.Delete(filePath);
-            }
-        }
+        var file = await _sysFileRep.GetByIdAsync(input.Id) ?? throw Oops.Oh($"文件不存在");
+        await _sysFileRep.DeleteAsync(file);
+        await _customFileProvider.DeleteFileAsync(file);
     }
 
     /// <summary>
@@ -349,59 +289,8 @@ public class SysFileService : IDynamicApiController, ITransient
         newFile.FileMd5 = fileMd5;
 
         var finalName = newFile.Id + suffix; // 文件最终名称
-        if (_OSSProviderOptions.Enabled)
-        {
-            newFile.Provider = Enum.GetName(_OSSProviderOptions.Provider);
-            var filePath = string.Concat(path, "/", finalName);
-            await _OSSService.PutObjectAsync(newFile.BucketName, filePath, input.File.OpenReadStream());
-            //  http://<你的bucket名字>.oss.aliyuncs.com/<你的object名字>
-            //  生成外链地址 方便前端预览
-            switch (_OSSProviderOptions.Provider)
-            {
-                case OSSProvider.Aliyun:
-                    newFile.Url = $"{(_OSSProviderOptions.IsEnableHttps ? "https" : "http")}://{newFile.BucketName}.{_OSSProviderOptions.Endpoint}/{filePath}";
-                    break;
 
-                case OSSProvider.QCloud:
-                    var protocol = _OSSProviderOptions.IsEnableHttps ? "https" : "http";
-                    newFile.Url = !string.IsNullOrWhiteSpace(_OSSProviderOptions.CustomHost)
-                        ? $"{protocol}://{_OSSProviderOptions.CustomHost}/{filePath}"
-                        : $"{protocol}://{newFile.BucketName}-{_OSSProviderOptions.Endpoint}.cos.{_OSSProviderOptions.Region}.myqcloud.com/{filePath}";
-                    break;
-
-                case OSSProvider.Minio:
-                    // 获取Minio文件的下载或者预览地址
-                    // newFile.Url = await GetMinioPreviewFileUrl(newFile.BucketName, filePath);// 这种方法生成的Url是有7天有效期的，不能这样使用
-                    // 需要在MinIO中的Buckets开通对 Anonymous 的readonly权限
-                    var customHost = _OSSProviderOptions.CustomHost;
-                    if (string.IsNullOrWhiteSpace(customHost))
-                        customHost = _OSSProviderOptions.Endpoint;
-                    newFile.Url = $"{(_OSSProviderOptions.IsEnableHttps ? "https" : "http")}://{customHost}/{newFile.BucketName}/{filePath}";
-                    break;
-            }
-        }
-        else if (App.Configuration["SSHProvider:Enabled"].ToBoolean())
-        {
-            var fullPath = string.Concat(path.StartsWith('/') ? path : "/" + path, "/", finalName);
-            using SSHHelper helper = new(App.Configuration["SSHProvider:Host"],
-                App.Configuration["SSHProvider:Port"].ToInt(), App.Configuration["SSHProvider:Username"], App.Configuration["SSHProvider:Password"]);
-            helper.UploadFile(input.File.OpenReadStream(), fullPath);
-        }
-        else
-        {
-            newFile.Provider = ""; // 本地存储 Provider 显示为空
-            var filePath = Path.Combine(App.WebHostEnvironment.WebRootPath, path);
-            if (!Directory.Exists(filePath))
-                Directory.CreateDirectory(filePath);
-
-            var realFile = Path.Combine(filePath, finalName);
-            await using (var stream = File.Create(realFile))
-            {
-                await input.File.CopyToAsync(stream);
-            }
-
-            newFile.Url = $"{newFile.FilePath}/{newFile.Id + newFile.Suffix}";
-        }
+        newFile = await _customFileProvider.UploadFileAsync(input.File, newFile, path,finalName);
         await _sysFileRep.AsInsertable(newFile).ExecuteCommandAsync();
         return newFile;
     }
