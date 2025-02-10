@@ -11,129 +11,107 @@
  * https://github.com/swagger-api/swagger-codegen.git
  * Do not edit the class manually.
  */
-
 import { StatusEnum } from './status-enum';
 import { SysDictData } from './sys-dict-data';
 import { YesNoEnum } from './yes-no-enum';
- /**
+/**
  * 
- *
  * @export
  * @interface AddDictTypeInput
  */
 export interface AddDictTypeInput {
-
     /**
      * 雪花Id
-     *
      * @type {number}
      * @memberof AddDictTypeInput
      */
     id?: number;
-
     /**
      * 创建时间
-     *
      * @type {Date}
      * @memberof AddDictTypeInput
      */
     createTime?: Date;
-
     /**
      * 更新时间
-     *
      * @type {Date}
      * @memberof AddDictTypeInput
      */
     updateTime?: Date | null;
-
     /**
      * 创建者Id
-     *
      * @type {number}
      * @memberof AddDictTypeInput
      */
     createUserId?: number | null;
-
     /**
      * 创建者姓名
-     *
      * @type {string}
      * @memberof AddDictTypeInput
      */
     createUserName?: string | null;
-
     /**
      * 修改者Id
-     *
      * @type {number}
      * @memberof AddDictTypeInput
      */
     updateUserId?: number | null;
-
     /**
      * 修改者姓名
-     *
      * @type {string}
      * @memberof AddDictTypeInput
      */
     updateUserName?: string | null;
-
     /**
      * 软删除
-     *
      * @type {boolean}
      * @memberof AddDictTypeInput
      */
     isDelete?: boolean;
-
     /**
      * 名称
-     *
      * @type {string}
      * @memberof AddDictTypeInput
      */
     name: string;
-
     /**
      * 编码
-     *
      * @type {string}
      * @memberof AddDictTypeInput
      */
     code: string;
-
     /**
      * 排序
-     *
      * @type {number}
      * @memberof AddDictTypeInput
      */
     orderNo?: number;
-
     /**
      * 备注
-     *
      * @type {string}
      * @memberof AddDictTypeInput
      */
     remark?: string | null;
-
     /**
+     * 
      * @type {StatusEnum}
      * @memberof AddDictTypeInput
      */
     status?: StatusEnum;
-
+    /**
+     * 
+     * @type {YesNoEnum}
+     * @memberof AddDictTypeInput
+     */
+    isTenant?: YesNoEnum;
     /**
      * 字典值集合
-     *
      * @type {Array<SysDictData>}
      * @memberof AddDictTypeInput
      */
     children?: Array<SysDictData> | null;
-
     /**
+     * 
      * @type {YesNoEnum}
      * @memberof AddDictTypeInput
      */
