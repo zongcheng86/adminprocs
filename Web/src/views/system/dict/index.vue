@@ -38,13 +38,14 @@
 						<template #empty>
 							<el-empty :image-size="200" />
 						</template>
+						<template #row_isTenant="{ row }">
+							<g-sys-dict v-model="row.isTenant" code="YesNoEnum" />
+						</template>
 						<template #row_sysFlag="{ row }">
-							<el-tag v-if="row.sysFlag === 1" type="info">是</el-tag>
-							<el-tag v-else type="info">否</el-tag>
+							<g-sys-dict v-model="row.sysFlag" code="YesNoEnum" />
 						</template>
 						<template #row_status="{ row }">
-							<el-tag v-if="row.status === 1" type="success">启用</el-tag>
-							<el-tag v-else type="danger">禁用</el-tag>
+							<g-sys-dict v-model="row.status" code="StatusEnum" />
 						</template>
 						<template #row_record="{ row }">
 							<ModifyRecord :data="row" />
@@ -98,11 +99,8 @@
 						<template #empty>
 							<el-empty :image-size="200" />
 						</template>
-						<template #row_value="{ row }">
-							<el-tag :type="row.tagType" :style="row.styleSetting" :class="row.classSetting">{{ row.value }}</el-tag>
-						</template>
-						<template #row_name="{ row }">
-							{{ row.name == null ? row.value : row.name }}
+						<template #row_label="{ row }">
+							<el-tag :type="row.tagType" :style="row.styleSetting" :class="row.classSetting">{{ row.label }}</el-tag>
 						</template>
 						<template #row_extData="{ row }">
 							<el-tag type="warning" v-if="row.extData == null || row.extData == ''">空</el-tag>
@@ -150,8 +148,17 @@ import ModifyRecord from '/@/components/table/modifyRecord.vue';
 
 import { getAPI } from '/@/utils/axios-utils';
 import { SysDictTypeApi, SysDictDataApi } from '/@/api-services/api';
-import { SysDictType, PageDictTypeInput, SysDictData, PageDictDataInput, UpdateDictDataInput } from '/@/api-services/models';
+import {
+	SysDictType,
+	PageDictTypeInput,
+	SysDictData,
+	PageDictDataInput,
+	UpdateDictDataInput,
+	AccountTypeEnum
+} from '/@/api-services/models';
+import {auth} from "/@/utils/authFunction";
 
+const userInfo = useUserInfo().userInfos;
 const xGridDictType = ref<VxeGridInstance>();
 const xGridDictData = ref<VxeGridInstance>();
 const editRefDictType = ref<InstanceType<typeof EditDictType>>();
@@ -189,6 +196,7 @@ const optionsDictType = useVxeTable<SysDictType>(
 			{ field: 'seq', type: 'seq', title: '序号', width: 60, fixed: 'left' },
 			{ field: 'name', title: '字典名称', minWidth: 140, align: 'left', headerAlign: 'center', showOverflow: 'tooltip' },
 			{ field: 'code', title: '字典编码', minWidth: 140, align: 'left', headerAlign: 'center', showOverflow: 'tooltip' },
+			{ field: 'isTenant', title: '租户隔离', width: 80, showOverflow: 'tooltip', visible: userInfo.accountType === AccountTypeEnum.NUMBER_999, slots: { default: 'row_isTenant' } },
 			{ field: 'sysFlag', title: '是否内置', width: 80, showOverflow: 'tooltip', slots: { default: 'row_sysFlag' } },
 			{ field: 'orderNo', title: '排序', width: 80, showOverflow: 'tooltip' },
 			{ field: 'status', title: '状态', width: 80, showOverflow: 'tooltip', slots: { default: 'row_status' } },
@@ -239,7 +247,7 @@ const resetQuery = async () => {
 // 打开新增页面
 const handleAdd = () => {
 	state.title = '添加字典';
-	editRefDictType.value?.openDialog({ status: 1, orderNo: 100 });
+	editRefDictType.value?.openDialog({ status: 1, isTenant: 2, orderNo: 100 });
 };
 
 // 打开编辑页面
@@ -293,9 +301,9 @@ const optionsDictData = useVxeTable<SysDictData>(
 		name: '字典值信息',
 		columns: [
 			{ field: 'seq', type: 'seq', title: '序号', width: 60, fixed: 'left' },
-			{ field: 'value', title: '字典值', minWidth: 120, showOverflow: 'tooltip', slots: { default: 'row_value' } },
+			{ field: 'label', title: '显示文本', minWidth: 140, align: 'left', headerAlign: 'center', showOverflow: 'tooltip', slots: { default: 'row_label' } },
+			{ field: 'value', title: '字典值', minWidth: 140, align: 'left', headerAlign: 'center', showOverflow: 'tooltip' },
 			{ field: 'code', title: '编码', minWidth: 150, align: 'left', headerAlign: 'center', showOverflow: 'tooltip' },
-			{ field: 'name', title: '名称', minWidth: 150, align: 'left', headerAlign: 'center', showOverflow: 'tooltip', slots: { default: 'row_name' } },
 			{ field: 'extData', title: '拓展数据', showOverflow: 'tooltip', slots: { default: 'row_extData' } },
 			{ field: 'orderNo', title: '排序', width: 80, showOverflow: 'tooltip' },
 			{ field: 'status', title: '状态', width: 80, showOverflow: 'tooltip', slots: { default: 'row_status' } },

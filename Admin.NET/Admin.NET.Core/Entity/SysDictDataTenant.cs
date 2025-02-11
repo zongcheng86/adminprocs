@@ -29,6 +29,13 @@ public partial class SysDictDataTenant : EntityTenant
     public SysDictType DictType { get; set; }
 
     /// <summary>
+    /// 显示文本
+    /// </summary>
+    [SugarColumn(ColumnDescription = "显示文本", Length = 256)]
+    [Required, MaxLength(256)]
+    public virtual string Label { get; set; }
+
+    /// <summary>
     /// 值
     /// </summary>
     [SugarColumn(ColumnDescription = "值", Length = 256)]
@@ -38,9 +45,10 @@ public partial class SysDictDataTenant : EntityTenant
     /// <summary>
     /// 编码
     /// </summary>
+    /// <remarks>
+    /// </remarks>
     [SugarColumn(ColumnDescription = "编码", Length = 256)]
-    [Required, MaxLength(256)]
-    public virtual string Code { get; set; }
+    public virtual string? Code { get; set; }
 
     /// <summary>
     /// 名称
