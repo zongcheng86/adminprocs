@@ -18,6 +18,7 @@ public class SysTenantSeedData : ISqlSugarEntitySeedData<SysTenant>
     public IEnumerable<SysTenant> HasData()
     {
         var defaultDbConfig = App.GetOptions<DbConnectionOptions>().ConnectionConfigs[0];
+        var userAdmin = new SysUserSeedData().HasData().ToList().First(u => u.Account == "admin");
 
         return
         [
@@ -25,7 +26,7 @@ public class SysTenantSeedData : ISqlSugarEntitySeedData<SysTenant>
             {
                 Id=SqlSugarConst.DefaultTenantId,
                 OrgId=SqlSugarConst.DefaultTenantId,
-                UserId=1300000000111,
+                UserId=userAdmin.Id,
                 Host="gitee.com",
                 TenantType=TenantTypeEnum.Id,
                 DbType=defaultDbConfig.DbType,

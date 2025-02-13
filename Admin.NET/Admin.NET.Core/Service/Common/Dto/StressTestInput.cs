@@ -21,9 +21,9 @@ public class StressTestInput
     /// <summary>
     /// 并发请求数量
     /// </summary>
-    /// <example>100</example>
-    [Required(ErrorMessage = "并发请求数量不能为空"), Range(1, 10000, ErrorMessage = "每轮请求量必须为1-10000")]
-    public int NumberOfRequests { get; set; } = 100;
+    /// <example>10</example>
+    [Required(ErrorMessage = "并发请求数量不能为空"), Range(1, 100, ErrorMessage = "每轮请求量必须为1-100")]
+    public int NumberOfRequests { get; set; } = 10;
 
     /// <summary>
     /// 压测轮数
