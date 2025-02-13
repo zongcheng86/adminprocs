@@ -12,7 +12,7 @@ namespace Admin.NET.Core;
 [SugarTable(null, "系统字典值表")]
 [SysTable]
 [SugarIndex("index_{table}_C", nameof(Code), OrderByType.Asc)]
-public partial class SysDictData : EntityTenant
+public partial class SysDictData : EntityBase
 {
     /// <summary>
     /// 字典类型Id
@@ -29,6 +29,13 @@ public partial class SysDictData : EntityTenant
     public SysDictType DictType { get; set; }
 
     /// <summary>
+    /// 显示文本
+    /// </summary>
+    [SugarColumn(ColumnDescription = "显示文本", Length = 256)]
+    [Required, MaxLength(256)]
+    public virtual string Label { get; set; }
+
+    /// <summary>
     /// 值
     /// </summary>
     [SugarColumn(ColumnDescription = "值", Length = 256)]
@@ -38,16 +45,10 @@ public partial class SysDictData : EntityTenant
     /// <summary>
     /// 编码
     /// </summary>
+    /// <remarks>
+    /// </remarks>
     [SugarColumn(ColumnDescription = "编码", Length = 256)]
-    [Required, MaxLength(256)]
-    public virtual string Code { get; set; }
-
-    /// <summary>
-    /// 名称
-    /// </summary>
-    [SugarColumn(ColumnDescription = "名称", Length = 256)]
-    [MaxLength(256)]
-    public virtual string? Name { get; set; }
+    public virtual string? Code { get; set; }
 
     /// <summary>
     /// 显示样式-标签颜色

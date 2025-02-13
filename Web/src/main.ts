@@ -24,6 +24,8 @@ import { setupVXETable } from '/@/hooks/setupVXETableHook';
 // IM聊天框
 import JwChat from 'jwchat';
 import 'jwchat/lib/style.css';
+// 自定义字典组件
+import sysDict from "/@/components/sysDict/sysDict.vue";
 
 // 关闭自动打印
 import { disAutoConnect } from 'vue-plugin-hiprint';
@@ -36,5 +38,8 @@ disAutoConnect();
 const app = createApp(App);
 directive(app);
 other.elSvg(app);
+
+// 注册全局字典组件
+app.component('GSysDict', sysDict);
 
 app.use(pinia).use(router).use(ElementPlus).use(setupVXETable).use(i18n).use(VueGridLayout).use(VForm3).use(VueSignaturePad).use(vue3TreeOrg).use(JwChat).mount('#app');

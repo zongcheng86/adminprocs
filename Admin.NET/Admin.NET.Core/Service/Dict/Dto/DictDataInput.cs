@@ -18,9 +18,9 @@ public class PageDictDataInput : BasePageInput
     public long DictTypeId { get; set; }
 
     /// <summary>
-    /// 值
+    /// 文本
     /// </summary>
-    public string Value { get; set; }
+    public string Label { get; set; }
 
     /// <summary>
     /// 编码
@@ -52,10 +52,10 @@ public class GetDataDictDataInput
 public class QueryDictDataInput
 {
     /// <summary>
-    /// 编码
+    /// 值
     /// </summary>
-    [Required(ErrorMessage = "字典唯一编码不能为空")]
-    public string Code { get; set; }
+    [Required(ErrorMessage = "字典值不能为空")]
+    public string Value { get; set; }
 
     /// <summary>
     /// 状态

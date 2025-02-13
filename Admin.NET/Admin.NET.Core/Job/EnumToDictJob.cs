@@ -128,9 +128,9 @@ public class EnumToDictJob : IJob
             {
                 Id = YitIdHelper.NextId(),
                 DictTypeId = t2.Id,
-                Name = u.Describe,
-                Value = u.Value.ToString(),
                 Code = u.Name,
+                Label = u.Describe,
+                Value = u.Value.ToString(),
                 Remark = t2.Remark,
                 OrderNo = u.Value + OrderOffset,
                 TagType = u.Theme != "" ? u.Theme : DefaultTagType,
@@ -178,9 +178,10 @@ public class EnumToDictJob : IJob
                 var enumData = e.EnumEntities.FirstOrDefault(u => dictData.Code == u.Name);
                 if (enumData != null)
                 {
+                    dictData.Code = enumData.Name;
+                    dictData.Label = enumData.Describe;
                     dictData.Value = enumData.Value.ToString();
                     dictData.OrderNo = enumData.Value + OrderOffset;
-                    dictData.Name = enumData.Describe;
                     dictData.TagType = enumData.Theme != "" ? enumData.Theme : dictData.TagType != "" ? dictData.TagType : DefaultTagType;
                     updatedSysDictData.Add(dictData);
                 }
@@ -197,9 +198,9 @@ public class EnumToDictJob : IJob
                     {
                         Id = YitIdHelper.NextId(),
                         DictTypeId = updatedDictType.Id,
-                        Name = enumData.Describe,
-                        Value = enumData.Value.ToString(),
                         Code = enumData.Name,
+                        Label = enumData.Describe,
+                        Value = enumData.Value.ToString(),
                         Remark = updatedDictType.Remark,
                         OrderNo = enumData.Value + OrderOffset,
                         TagType = enumData.Theme != "" ? enumData.Theme : DefaultTagType,
