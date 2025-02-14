@@ -48,6 +48,7 @@ public class OnlineUserHub : Hub<IOnlineUserHub>
         var realName = httpContext.User.FindFirst(ClaimConst.RealName)?.Value;
         var tenantId = (httpContext.User.FindFirst(ClaimConst.TenantId)?.Value).ToLong();
         var loginMode = (LoginModeEnum)(httpContext.User.FindFirst(ClaimConst.LoginMode)?.Value).ToInt();
+        loginMode = loginMode == 0 ? LoginModeEnum.PC : loginMode; // 默认PC登录模式
         var device = httpContext.GetClientDeviceInfo().Trim();
 
         if (userId < 0 || string.IsNullOrWhiteSpace(account)) return;
@@ -66,16 +67,7 @@ public class OnlineUserHub : Hub<IOnlineUserHub>
             Device = device
         };
         await _sysOnlineUerRep.InsertAsync(user);
-
-        // 是否开启单用户登录
-        if (await _sysConfigService.GetConfigValueByCode<bool>(ConfigConst.SysSingleLogin))
-        {
-            _sysCacheService.HashAdd(CacheConst.KeyUserOnline, "" + user.UserId + loginMode, user);
-        }
-        else  // 非单用户登录则绑定用户连接Id
-        {
-            _sysCacheService.HashAdd(CacheConst.KeyUserOnline, user.UserId + Context.ConnectionId, user);
-        }
+        _sysCacheService.HashAdd(CacheConst.KeyUserOnline, user.UserId + Context.ConnectionId + loginMode, user);
 
         // 以租户Id进行分组
         var groupName = $"{GROUP_ONLINE}{user.TenantId}";
@@ -100,28 +92,14 @@ public class OnlineUserHub : Hub<IOnlineUserHub>
     {
         if (string.IsNullOrEmpty(Context.ConnectionId)) return;
 
-        //var httpContext = Context.GetHttpContext();
-
         var user = await _sysOnlineUerRep.AsQueryable().Filter("", true).FirstAsync(u => u.ConnectionId == Context.ConnectionId);
         if (user == null) return;
 
         await _sysOnlineUerRep.DeleteByIdAsync(user.Id);
-
-        // 是否开启单用户登录
-        if (await _sysConfigService.GetConfigValueByCode<bool>(ConfigConst.SysSingleLogin))
-        {
-            _sysCacheService.HashDel<SysOnlineUser>(CacheConst.KeyUserOnline, "" + user.UserId + user.LoginMode);
-            // _sysCacheService.Remove(CacheConst.KeyUserOnline + user.UserId);
-        }
-        else
-        {
-            _sysCacheService.HashDel<SysOnlineUser>(CacheConst.KeyUserOnline, user.UserId + Context.ConnectionId);
-            // _sysCacheService.Remove(CacheConst.KeyUserOnline + user.UserId + Context.ConnectionId);
-        }
+        _sysCacheService.HashDel<SysOnlineUser>(CacheConst.KeyUserOnline, user.UserId + Context.ConnectionId + user.LoginMode);
 
         // 通知当前组用户变动
-        var userList = await _sysOnlineUerRep.AsQueryable().Filter("", true)
-            .Where(u => u.TenantId == user.TenantId).Take(10).ToListAsync();
+        var userList = await _sysOnlineUerRep.AsQueryable().Filter("", true).Where(u => u.TenantId == user.TenantId).Take(10).ToListAsync();
         await _onlineUserHubContext.Clients.Groups($"{GROUP_ONLINE}{user.TenantId}").OnlineUserList(new OnlineUserList
         {
             RealName = user.RealName,
