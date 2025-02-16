@@ -11,76 +11,96 @@
  * https://github.com/swagger-api/swagger-codegen.git
  * Do not edit the class manually.
  */
+
 import { Filter } from './filter';
 import { Search } from './search';
-/**
+ /**
  * 
+ *
  * @export
  * @interface PageConfigTenantInput
  */
 export interface PageConfigTenantInput {
+
     /**
-     * 
      * @type {Search}
      * @memberof PageConfigTenantInput
      */
     search?: Search;
+
     /**
      * 模糊查询关键字
+     *
      * @type {string}
      * @memberof PageConfigTenantInput
      */
     keyword?: string | null;
+
     /**
-     * 
      * @type {Filter}
      * @memberof PageConfigTenantInput
      */
     filter?: Filter;
+
     /**
      * 当前页码
+     *
      * @type {number}
      * @memberof PageConfigTenantInput
      */
     page?: number;
+
     /**
      * 页码容量
+     *
      * @type {number}
      * @memberof PageConfigTenantInput
      */
     pageSize?: number;
+
     /**
      * 排序字段
+     *
      * @type {string}
      * @memberof PageConfigTenantInput
      */
     field?: string | null;
+
     /**
      * 排序方向
+     *
      * @type {string}
      * @memberof PageConfigTenantInput
      */
     order?: string | null;
+
     /**
      * 降序排序
+     *
      * @type {string}
      * @memberof PageConfigTenantInput
      */
     descStr?: string | null;
+
     /**
      * 名称
+     *
      * @type {string}
      * @memberof PageConfigTenantInput
      */
     name?: string | null;
+
     /**
      * 编码
+     *
      * @type {string}
      * @memberof PageConfigTenantInput
      */
     code?: string | null;
+
     /**
      * 分组编码
+     *
      * @type {string}
      * @memberof PageConfigTenantInput
      */

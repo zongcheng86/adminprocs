@@ -35,7 +35,7 @@ export interface StressTestInput {
      *
      * @type {number}
      * @memberof StressTestInput
-     * @example 100
+     * @example 10
      */
     numberOfRequests: number;
 

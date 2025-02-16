@@ -11,51 +11,67 @@
  * https://github.com/swagger-api/swagger-codegen.git
  * Do not edit the class manually.
  */
+
 import { SysConfigTenant } from './sys-config-tenant';
-/**
+ /**
  * 分页泛型集合
+ *
  * @export
  * @interface SqlSugarPagedListSysConfigTenant
  */
 export interface SqlSugarPagedListSysConfigTenant {
+
     /**
      * 页码
+     *
      * @type {number}
      * @memberof SqlSugarPagedListSysConfigTenant
      */
     page?: number;
+
     /**
      * 页容量
+     *
      * @type {number}
      * @memberof SqlSugarPagedListSysConfigTenant
      */
     pageSize?: number;
+
     /**
      * 总条数
+     *
      * @type {number}
      * @memberof SqlSugarPagedListSysConfigTenant
      */
     total?: number;
+
     /**
      * 总页数
+     *
      * @type {number}
      * @memberof SqlSugarPagedListSysConfigTenant
      */
     totalPages?: number;
+
     /**
      * 当前页集合
+     *
      * @type {Array<SysConfigTenant>}
      * @memberof SqlSugarPagedListSysConfigTenant
      */
     items?: Array<SysConfigTenant> | null;
+
     /**
      * 是否有上一页
+     *
      * @type {boolean}
      * @memberof SqlSugarPagedListSysConfigTenant
      */
     hasPrevPage?: boolean;
+
     /**
      * 是否有下一页
+     *
      * @type {boolean}
      * @memberof SqlSugarPagedListSysConfigTenant
      */

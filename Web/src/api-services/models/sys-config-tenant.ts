@@ -11,107 +11,139 @@
  * https://github.com/swagger-api/swagger-codegen.git
  * Do not edit the class manually.
  */
+
 import { YesNoEnum } from './yes-no-enum';
-/**
+ /**
  * 系统租户配置参数表
+ *
  * @export
  * @interface SysConfigTenant
  */
 export interface SysConfigTenant {
+
     /**
      * 雪花Id
+     *
      * @type {number}
      * @memberof SysConfigTenant
      */
     id?: number;
+
     /**
      * 创建时间
+     *
      * @type {Date}
      * @memberof SysConfigTenant
      */
     createTime?: Date;
+
     /**
      * 更新时间
+     *
      * @type {Date}
      * @memberof SysConfigTenant
      */
     updateTime?: Date | null;
+
     /**
      * 创建者Id
+     *
      * @type {number}
      * @memberof SysConfigTenant
      */
     createUserId?: number | null;
+
     /**
      * 创建者姓名
+     *
      * @type {string}
      * @memberof SysConfigTenant
      */
     createUserName?: string | null;
+
     /**
      * 修改者Id
+     *
      * @type {number}
      * @memberof SysConfigTenant
      */
     updateUserId?: number | null;
+
     /**
      * 修改者姓名
+     *
      * @type {string}
      * @memberof SysConfigTenant
      */
     updateUserName?: string | null;
+
     /**
      * 软删除
+     *
      * @type {boolean}
      * @memberof SysConfigTenant
      */
     isDelete?: boolean;
-    /**
-     * 租户Id
-     * @type {number}
-     * @memberof SysConfigTenant
-     */
-    tenantId?: number | null;
+
     /**
      * 名称
+     *
      * @type {string}
      * @memberof SysConfigTenant
      */
     name: string;
+
     /**
      * 编码
+     *
      * @type {string}
      * @memberof SysConfigTenant
      */
     code?: string | null;
+
     /**
      * 参数值
+     *
      * @type {string}
      * @memberof SysConfigTenant
      */
     value?: string | null;
+
     /**
-     * 
      * @type {YesNoEnum}
      * @memberof SysConfigTenant
      */
     sysFlag?: YesNoEnum;
+
     /**
      * 分组编码
+     *
      * @type {string}
      * @memberof SysConfigTenant
      */
     groupCode?: string | null;
+
     /**
      * 排序
+     *
      * @type {number}
      * @memberof SysConfigTenant
      */
     orderNo?: number;
+
     /**
      * 备注
+     *
      * @type {string}
      * @memberof SysConfigTenant
      */
     remark?: string | null;
+
+    /**
+     * 租户Id
+     *
+     * @type {number}
+     * @memberof SysConfigTenant
+     */
+    tenantId?: number | null;
 }

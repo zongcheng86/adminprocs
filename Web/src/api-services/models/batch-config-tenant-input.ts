@@ -11,20 +11,26 @@
  * https://github.com/swagger-api/swagger-codegen.git
  * Do not edit the class manually.
  */
-/**
+
+ /**
  * 批量配置参数输入
+ *
  * @export
  * @interface BatchConfigTenantInput
  */
 export interface BatchConfigTenantInput {
+
     /**
      * 编码
+     *
      * @type {string}
      * @memberof BatchConfigTenantInput
      */
     code?: string | null;
+
     /**
      * 属性值
+     *
      * @type {string}
      * @memberof BatchConfigTenantInput
      */

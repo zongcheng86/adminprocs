@@ -11,107 +11,139 @@
  * https://github.com/swagger-api/swagger-codegen.git
  * Do not edit the class manually.
  */
+
 import { YesNoEnum } from './yes-no-enum';
-/**
+ /**
  * 
+ *
  * @export
  * @interface UpdateConfigTenantInput
  */
 export interface UpdateConfigTenantInput {
+
     /**
      * 雪花Id
+     *
      * @type {number}
      * @memberof UpdateConfigTenantInput
      */
     id?: number;
+
     /**
      * 创建时间
+     *
      * @type {Date}
      * @memberof UpdateConfigTenantInput
      */
     createTime?: Date;
+
     /**
      * 更新时间
+     *
      * @type {Date}
      * @memberof UpdateConfigTenantInput
      */
     updateTime?: Date | null;
+
     /**
      * 创建者Id
+     *
      * @type {number}
      * @memberof UpdateConfigTenantInput
      */
     createUserId?: number | null;
+
     /**
      * 创建者姓名
+     *
      * @type {string}
      * @memberof UpdateConfigTenantInput
      */
     createUserName?: string | null;
+
     /**
      * 修改者Id
+     *
      * @type {number}
      * @memberof UpdateConfigTenantInput
      */
     updateUserId?: number | null;
+
     /**
      * 修改者姓名
+     *
      * @type {string}
      * @memberof UpdateConfigTenantInput
      */
     updateUserName?: string | null;
+
     /**
      * 软删除
+     *
      * @type {boolean}
      * @memberof UpdateConfigTenantInput
      */
     isDelete?: boolean;
-    /**
-     * 租户Id
-     * @type {number}
-     * @memberof UpdateConfigTenantInput
-     */
-    tenantId?: number | null;
+
     /**
      * 名称
+     *
      * @type {string}
      * @memberof UpdateConfigTenantInput
      */
     name: string;
+
     /**
      * 编码
+     *
      * @type {string}
      * @memberof UpdateConfigTenantInput
      */
     code?: string | null;
+
     /**
      * 参数值
+     *
      * @type {string}
      * @memberof UpdateConfigTenantInput
      */
     value?: string | null;
+
     /**
-     * 
      * @type {YesNoEnum}
      * @memberof UpdateConfigTenantInput
      */
     sysFlag?: YesNoEnum;
+
     /**
      * 分组编码
+     *
      * @type {string}
      * @memberof UpdateConfigTenantInput
      */
     groupCode?: string | null;
+
     /**
      * 排序
+     *
      * @type {number}
      * @memberof UpdateConfigTenantInput
      */
     orderNo?: number;
+
     /**
      * 备注
+     *
      * @type {string}
      * @memberof UpdateConfigTenantInput
      */
     remark?: string | null;
+
+    /**
+     * 租户Id
+     *
+     * @type {number}
+     * @memberof UpdateConfigTenantInput
+     */
+    tenantId?: number | null;
 }

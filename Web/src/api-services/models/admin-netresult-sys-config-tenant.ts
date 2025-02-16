@@ -11,45 +11,57 @@
  * https://github.com/swagger-api/swagger-codegen.git
  * Do not edit the class manually.
  */
+
 import { SysConfigTenant } from './sys-config-tenant';
-/**
+ /**
  * 全局返回结果
+ *
  * @export
  * @interface AdminNETResultSysConfigTenant
  */
 export interface AdminNETResultSysConfigTenant {
+
     /**
      * 状态码
+     *
      * @type {number}
      * @memberof AdminNETResultSysConfigTenant
      */
     code?: number;
+
     /**
      * 类型success、warning、error
+     *
      * @type {string}
      * @memberof AdminNETResultSysConfigTenant
      */
     type?: string | null;
+
     /**
      * 错误信息
+     *
      * @type {string}
      * @memberof AdminNETResultSysConfigTenant
      */
     message?: string | null;
+
     /**
-     * 
      * @type {SysConfigTenant}
      * @memberof AdminNETResultSysConfigTenant
      */
     result?: SysConfigTenant;
+
     /**
      * 附加数据
+     *
      * @type {any}
      * @memberof AdminNETResultSysConfigTenant
      */
     extras?: any | null;
+
     /**
      * 时间
+     *
      * @type {Date}
      * @memberof AdminNETResultSysConfigTenant
      */

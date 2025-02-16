@@ -11,45 +11,57 @@
  * https://github.com/swagger-api/swagger-codegen.git
  * Do not edit the class manually.
  */
+
 import { SqlSugarPagedListSysConfigTenant } from './sql-sugar-paged-list-sys-config-tenant';
-/**
+ /**
  * 全局返回结果
+ *
  * @export
  * @interface AdminNETResultSqlSugarPagedListSysConfigTenant
  */
 export interface AdminNETResultSqlSugarPagedListSysConfigTenant {
+
     /**
      * 状态码
+     *
      * @type {number}
      * @memberof AdminNETResultSqlSugarPagedListSysConfigTenant
      */
     code?: number;
+
     /**
      * 类型success、warning、error
+     *
      * @type {string}
      * @memberof AdminNETResultSqlSugarPagedListSysConfigTenant
      */
     type?: string | null;
+
     /**
      * 错误信息
+     *
      * @type {string}
      * @memberof AdminNETResultSqlSugarPagedListSysConfigTenant
      */
     message?: string | null;
+
     /**
-     * 
      * @type {SqlSugarPagedListSysConfigTenant}
      * @memberof AdminNETResultSqlSugarPagedListSysConfigTenant
      */
     result?: SqlSugarPagedListSysConfigTenant;
+
     /**
      * 附加数据
+     *
      * @type {any}
      * @memberof AdminNETResultSqlSugarPagedListSysConfigTenant
      */
     extras?: any | null;
+
     /**
      * 时间
+     *
      * @type {Date}
      * @memberof AdminNETResultSqlSugarPagedListSysConfigTenant
      */
