@@ -116,7 +116,7 @@ public partial class SysTenant : EntityBase
     /// <summary>
     /// 副描述
     /// </summary>
-    [SugarColumn(ColumnDescription = "副描述", Length = 128), MaxLength(128)]
+    [SugarColumn(ColumnDescription = "副描述", Length = 256), MaxLength(256)]
     public virtual string? ViceDesc { get; set; }
 
     /// <summary>
