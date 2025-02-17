@@ -131,12 +131,12 @@ onMounted(async () => {
 					margin-left: 20px;
 					font-size: 28px;
 					font-weight: 700;
-					color: var(--el-color-white);
+					color: var(--next-color-white);
 				}
 				.login-left-logo-text-msg {
 					padding-top: 5px;
 					font-size: 14px;
-					color: var(--el-color-white);
+					color: var(--next-color-white);
 				}
 			}
 		}
@@ -225,6 +225,7 @@ onMounted(async () => {
 				display: flex;
 				flex-direction: column;
 				height: 100%;
+				background-color: var(--el-color-white);
 				.login-right-warp-main-title {
 					height: 130px;
 					line-height: 130px;
