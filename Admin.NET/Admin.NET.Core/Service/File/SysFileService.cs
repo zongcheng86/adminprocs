@@ -286,6 +286,7 @@ public class SysFileService : IDynamicApiController, ITransient
         newFile.BucketName = _OSSProviderOptions.Enabled ? _OSSProviderOptions.Bucket : "Local"; // 阿里云对bucket名称有要求，1.只能包括小写字母，数字，短横线（-）2.必须以小写字母或者数字开头  3.长度必须在3-63字节之间
         newFile.FileName = Path.GetFileNameWithoutExtension(input.File.FileName);
         newFile.Suffix = suffix;
+        newFile.ContentType = input.File.ContentType;
         newFile.SizeKb = sizeKb;
         newFile.FilePath = path;
         newFile.FileMd5 = fileMd5;

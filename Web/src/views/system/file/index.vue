@@ -210,6 +210,7 @@ const options = useVxeTable<SysFile>(
 			{ field: 'url', title: '预览', minWidth: 100, slots: { default: 'row_url' } },
 			{ field: 'sizeKb', title: '大小(KB)', minWidth: 100, showOverflow: 'tooltip' },
 			{ field: 'suffix', title: '后缀', minWidth: 80, showOverflow: 'tooltip', slots: { default: 'row_suffix' } },
+			{ field: 'contentType', title: 'MIME类型', minWidth: 180, showOverflow: 'tooltip' },
 			{ field: 'bucketName', title: '存储位置', minWidth: 180, showOverflow: 'tooltip' },
 			{ field: 'id', title: '存储标识', minWidth: 120, showOverflow: 'tooltip' },
 			{ field: 'isPublic', title: '是否公开', minWidth: 140, showOverflow: 'tooltip', slots: { default: 'row_isPublic' } },
@@ -286,7 +287,9 @@ const handleUpload = async () => {
 
 // 下载
 const handleDownload = async (row: any) => {
-	// var res = await getAPI(SysFileApi).sysFileDownloadPost({ id: row.id });
+	// var res = await getAPI(SysFileApi).apiSysFileDownloadFilePost({ id: row.id });
+	// downloadStreamFile(res, row.fileName);
+
 	var fileUrl = fetchFileUrl(row);
 	downloadByUrl({ url: fileUrl, fileName: row.fileName });
 };

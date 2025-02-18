@@ -28,7 +28,8 @@
     ".dll": "application/octet-stream",
     ".exe": "application/octet-stream",
     ".pdb": "application/octet-stream",
-    ".so": "application/octet-stream"
+    ".so": "application/octet-stream",
+    ".dwg": "application/octet-stream"
   },
   "LocalizationSettings": {
     "SupportedCultures": [ "zh-CN", "en" ], // 语言列表

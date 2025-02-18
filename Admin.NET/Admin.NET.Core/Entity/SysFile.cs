@@ -43,6 +43,13 @@ public partial class SysFile : EntityTenantBaseData
     public string? Suffix { get; set; }
 
     /// <summary>
+    /// MIME类型
+    /// </summary>
+    [SugarColumn(ColumnDescription = "MIME类型", Length = 128)]
+    [MaxLength(128)]
+    public string? ContentType { get; set; }
+
+    /// <summary>
     /// 存储路径
     /// </summary>
     [SugarColumn(ColumnDescription = "存储路径", Length = 512)]

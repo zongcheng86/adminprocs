@@ -86,6 +86,7 @@ const getThemeConfig = computed(() => {
 // 页面加载时
 onMounted(async () => {
 	// 获取租户Id标识
+	if (!route.query.tid) Local.remove('tid');
 	var tenantid = Number(route.query.tid);
 	if (isNaN(tenantid)) {
 		tenantid = 0;
