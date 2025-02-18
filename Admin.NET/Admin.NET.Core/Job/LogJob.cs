@@ -7,20 +7,13 @@
 namespace Admin.NET.Core;
 
 /// <summary>
-/// 清理日志作业任务
+/// 清理日志作业任务（每天 00:00:00 执行）
 /// </summary>
 [JobDetail("job_log", Description = "清理操作日志", GroupName = "default", Concurrent = false)]
 [Daily(TriggerId = "trigger_log", Description = "清理操作日志")]
-public class LogJob : IJob
+public class LogJob(IServiceScopeFactory serviceScopeFactory) : IJob
 {
-    private readonly IServiceScopeFactory _serviceScopeFactory;
-    private readonly ILogger _logger;
-
-    public LogJob(IServiceScopeFactory serviceScopeFactory, ILoggerFactory loggerFactory)
-    {
-        _serviceScopeFactory = serviceScopeFactory;
-        _logger = loggerFactory.CreateLogger(CommonConst.SysLogCategoryName);
-    }
+    private readonly IServiceScopeFactory _serviceScopeFactory = serviceScopeFactory;
 
     public async Task ExecuteAsync(JobExecutingContext context, CancellationToken stoppingToken)
     {
@@ -29,19 +22,17 @@ public class LogJob : IJob
         var db = serviceScope.ServiceProvider.GetRequiredService<ISqlSugarClient>().CopyNew();
         var sysConfigService = serviceScope.ServiceProvider.GetRequiredService<SysConfigService>();
 
-        var daysAgo = await sysConfigService.GetConfigValueByCode<int>(ConfigConst.SysLogRetentionDays); // 日志保留天数
-        await db.Deleteable<SysLogVis>().Where(u => u.CreateTime < DateTime.Now.AddDays(-daysAgo)).ExecuteCommandAsync(stoppingToken); // 删除访问日志
-        await db.Deleteable<SysLogOp>().Where(u => u.CreateTime < DateTime.Now.AddDays(-daysAgo)).ExecuteCommandAsync(stoppingToken); // 删除操作日志
-        await db.Deleteable<SysLogDiff>().Where(u => u.CreateTime < DateTime.Now.AddDays(-daysAgo)).ExecuteCommandAsync(stoppingToken); // 删除差异日志
-        await db.Deleteable<SysJobTriggerRecord>().Where(u => u.CreatedTime < DateTime.Now.AddDays(-daysAgo)).ExecuteCommandAsync(stoppingToken); // 删除作业触发器运行记录
+        // 日志保留天数
+        var daysAgo = await sysConfigService.GetConfigValueByCode<int>(ConfigConst.SysLogRetentionDays);
+        // 删除访问日志
+        await db.Deleteable<SysLogVis>().Where(u => u.CreateTime < DateTime.Now.AddDays(-daysAgo)).ExecuteCommandAsync(stoppingToken);
+        // 删除操作日志
+        await db.Deleteable<SysLogOp>().Where(u => u.CreateTime < DateTime.Now.AddDays(-daysAgo)).ExecuteCommandAsync(stoppingToken);
+        // 删除差异日志
+        await db.Deleteable<SysLogDiff>().Where(u => u.CreateTime < DateTime.Now.AddDays(-daysAgo)).ExecuteCommandAsync(stoppingToken);
+        // 删除作业触发器运行记录
+        await db.Deleteable<SysJobTriggerRecord>().Where(u => u.CreatedTime < DateTime.Now.AddDays(-daysAgo)).ExecuteCommandAsync(stoppingToken);
 
-        var msg = $"【{DateTime.Now}】清理系统日志成功，删除 {daysAgo} 天前的日志数据。【定时任务】";
-        var originColor = Console.ForegroundColor;
-        Console.ForegroundColor = ConsoleColor.Yellow;
-        Console.WriteLine(msg);
-        Console.ForegroundColor = originColor;
-
-        // 自定义日志
-        _logger.LogInformation(msg);
+        LoggingWriter.LogInformation($"【定时任务】清理系统日志成功，清理 {daysAgo} 天前的日志数据 {DateTime.Now}");
     }
 }

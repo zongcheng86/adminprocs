@@ -107,4 +107,32 @@ public class SysOnlineUserService : IDynamicApiController, ITransient
             await ForceOffline(user);
         }
     }
+
+    /// <summary>
+    /// 清理在线用户（开启单设备登录时只留相同账号最后登录的）
+    /// </summary>
+    /// <returns></returns>
+    [HttpPost]
+    [DisplayName("清理在线用户")]
+    public async Task ClearOnline()
+    {
+        if (await _sysConfigService.GetConfigValueByCode<bool>(ConfigConst.SysSingleLogin)) return;
+
+        // 相同账号最后登录的用户Id集合
+        var onlineUserIds = await _sysOnlineUerRep.AsQueryable().GroupBy(u => u.UserId)
+            .Select(u => new
+            {
+                UserId = u.UserId,
+                Count = SqlFunc.AggregateCount(u.UserId),
+                Id = SqlFunc.AggregateMax(u.Id)
+            })
+            .ToListAsync(u => u.Id);
+
+        // 无效登录用户集合
+        var offlineUsers = await _sysOnlineUerRep.AsQueryable().Where(u => !onlineUserIds.Contains(u.Id)).ToListAsync();
+        foreach (var user in offlineUsers)
+        {
+            await ForceOffline(user);
+        }
+    }
 }

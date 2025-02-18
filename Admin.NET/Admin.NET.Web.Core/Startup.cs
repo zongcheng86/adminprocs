@@ -247,6 +247,9 @@ public class Startup : AppStartup
 
         // 注册虚拟文件系统服务
         services.AddVirtualFileServer();
+
+        // 注册启动执行任务
+        services.AddHostedService<StartHostedService>();
     }
 
     public void Configure(IApplicationBuilder app, IWebHostEnvironment env)
