@@ -14,7 +14,7 @@
 
   <ItemGroup>
     <PackageReference Include="AlibabaCloud.SDK.Dysmsapi20170525" Version="3.1.1" />
-    <PackageReference Include="AlipaySDKNet.Standard" Version="4.9.401" />
+    <PackageReference Include="AlipaySDKNet.Standard" Version="4.9.409" />
     <PackageReference Include="AngleSharp" Version="1.2.0" />
     <PackageReference Include="AspectCore.Extensions.Reflection" Version="2.4.0" />
     <PackageReference Include="AspNetCoreRateLimit" Version="5.0.0" />
@@ -34,7 +34,7 @@
     <PackageReference Include="MailKit" Version="4.10.0" />
     <PackageReference Include="MiniExcel" Version="1.38.0" />
     <PackageReference Include="MiniWord" Version="0.9.2" />
-    <PackageReference Include="MQTTnet" Version="5.0.1.1416" />
+    <PackageReference Include="MQTTnet.Server" Version="5.0.1.1416" />
     <PackageReference Include="MySqlBackup.NET.MySqlConnector" Version="2.3.8" />
     <PackageReference Include="NewLife.Redis" Version="6.1.2025.209" />
     <PackageReference Include="Novell.Directory.Ldap.NETStandard" Version="3.6.0" />
