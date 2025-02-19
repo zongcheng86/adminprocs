@@ -250,6 +250,7 @@ public class Startup : AppStartup
 
         // 注册启动执行任务
         services.AddHostedService<StartHostedService>();
+        services.AddHostedService<MqttHostedService>();
     }
 
     public void Configure(IApplicationBuilder app, IWebHostEnvironment env)
