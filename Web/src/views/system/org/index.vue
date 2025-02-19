@@ -21,7 +21,7 @@
 							<el-col class="mb5" :xs="24" :sm="12" :md="8" :lg="6" :xl="6">
 								<el-form-item label="机构类型" prop="type">
 									<el-select v-model="state.queryParams.type" filterable clearable class="w100" @clear="state.queryParams.type = undefined">
-										<el-option v-for="item in state.orgTypeList" :key="item.value" :label="item.value" :value="item.code" />
+										<el-option v-for="item in state.orgTypeList" :key="item.value" :label="item.label" :value="item.value" />
 									</el-select>
 								</el-form-item>
 							</el-col>

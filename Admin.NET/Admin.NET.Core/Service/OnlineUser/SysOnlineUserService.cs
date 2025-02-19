@@ -127,9 +127,10 @@ public class SysOnlineUserService : IDynamicApiController, ITransient
                 Id = SqlFunc.AggregateMax(u.Id)
             })
             .ToListAsync();
-        var onlineUserIds = onlineUsers.Select(u => u.Id).ToList();
+        if (onlineUsers.Count < 1) return;
 
         // 无效登录用户集合
+        var onlineUserIds = onlineUsers.Select(u => u.Id).ToList();
         var offlineUsers = await _sysOnlineUerRep.AsQueryable().Where(u => !onlineUserIds.Contains(u.Id)).ToListAsync();
         foreach (var user in offlineUsers)
         {

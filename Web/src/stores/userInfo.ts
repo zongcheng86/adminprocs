@@ -139,18 +139,23 @@ export const useUserInfo = defineStore('userInfo', {
 			return data.find((item: any) => item.code === itemCode)?.name;
 		},
 
+		// 常量编码和名称转换
+		codeToName(code: any, type: any) {
+			return this.constList.find((x: any) => x.code === type).data.result.find((x: any) => x.code === code)?.name;
+		},
+
 		// 根据字典类型获取字典数据
 		getDictDataByCode(dictTypeCode: string) {
 			return this.dictList[dictTypeCode] || [];
 		},
 
-		// 根据字典类型和代码取字典项
-		getDictItemByCode(typePCode: string, code: string) {
-			if (code != undefined && code !== '') {
-				const _code = code.toString();
-				const ds = this.getDictDataByCode(typePCode);
+		// 根据字典类型和值获取取字典项
+		getDictItemByValue(dictTypeCode: string, value: string) {
+			if (value != undefined && value !== '') {
+				const _value = value.toString();
+				const ds = this.dictList[dictTypeCode] || [];
 				for (const element of ds) {
-					if (element.code == _code) {
+					if (element.value == _value) {
 						return element;
 					}
 				}
@@ -158,30 +163,25 @@ export const useUserInfo = defineStore('userInfo', {
 			return {};
 		},
 
-		// 根据字典类型和值取描述
-		getDictLabelByVal(typePCode: string, val: string) {
-			if (val != undefined && val !== '') {
-				const _val = val.toString();
-				const ds = this.getDictDataByCode(typePCode);
+		// 根据字典类型和名称获取取字典项
+		getDictItemByLabel(dictTypeCode: string, label: string) {
+			if (label != undefined && label !== '') {
+				const _label = label.toString();
+				const ds = this.dictList[dictTypeCode] || [];
 				for (const element of ds) {
-					if (element.value == _val) {
+					if (element.label == _label) {
 						return element;
 					}
 				}
 			}
 			return {};
-		},
-
-		// 常量编码和名称转换
-		codeToName(code: any, type: any) {
-			return this.constList.find((x: any) => x.code === type).data.result.find((x: any) => x.code === code)?.name;
 		},
 	},
 });
 
-// 处理字典国际化, 默认显示字典中的value值
+// 处理字典国际化, 默认显示字典中的label值
 const setDictLangMessageAsync = async (dict: any) => {
-	dict.langMessage = `message.system.dictType.${dict.typeCode}.${dict.code}`;
-	const value = t(dict.langMessage);
-	dict.value = value !== dict.langMessage ? value : dict.value;
+	dict.langMessage = `message.dictType.${dict.typeCode}_${dict.value}`;
+	const text = t(dict.langMessage);
+	dict.label = text !== dict.langMessage ? text : dict.label;
 };

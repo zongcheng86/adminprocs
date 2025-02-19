@@ -224,8 +224,6 @@ const userStore = useUserInfo();
 @:const getConstType = userStore.getConstDataByTypeCode;
 }
 @if(@Model.TableField.Any(x=>x.EffectType == "DictSelector") || @Model.TableField.Any(x=>x.EffectType == "EnumSelector")){
-//@:const dc = userStore.getDictItemByCode;
-//@:const dv = userStore.getDictLabelByVal;
 @:const dl = userStore.getDictDataByCode;
 }
 
