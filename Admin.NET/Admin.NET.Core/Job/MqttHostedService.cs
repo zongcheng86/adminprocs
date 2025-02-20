@@ -17,7 +17,7 @@ using System.Threading.Tasks;
 /// <summary>
 /// MQTT 服务
 /// </summary>
-public class MqttHostedService(IOptions<MqttOptions> mqttOptions, ISqlSugarClient db) : IHostedService, IDisposable
+public class MqttHostedService(IOptions<MqttOptions> mqttOptions, ISqlSugarClient db) : IHostedService, ITransient
 {
     private const string ServerClientId = "Admin.NET.MQTT";
     public MqttServer MqttServer { get; set; }
@@ -180,10 +180,5 @@ public class MqttHostedService(IOptions<MqttOptions> mqttOptions, ISqlSugarClien
     public Task StopAsync(CancellationToken cancellationToken)
     {
         return Task.CompletedTask;
-    }
-
-    public void Dispose()
-    {
-        throw new NotImplementedException();
     }
 }
