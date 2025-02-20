@@ -17,10 +17,10 @@ using System.Threading.Tasks;
 /// <summary>
 /// MQTT 服务
 /// </summary>
-public class MqttHostedService(IOptions<MqttOptions> mqttOptions, ISqlSugarClient db) : IHostedService, ITransient
+public class MqttHostedService(IOptions<MqttOptions> mqttOptions, ISqlSugarClient db) : IHostedService, ISingleton
 {
     private const string ServerClientId = "Admin.NET.MQTT";
-    public MqttServer MqttServer { get; set; }
+    public static MqttServer MqttServer { get; set; }
     private readonly MqttOptions _mqttOptions = mqttOptions.Value;
     private readonly ISqlSugarClient _db = db;
 

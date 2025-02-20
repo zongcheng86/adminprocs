@@ -12,10 +12,8 @@ namespace Admin.NET.Core.Service;
 /// 系统 MQTT 服务 🧩
 /// </summary>
 [ApiDescriptionSettings(Order = 90, Description = "MQTT 服务")]
-public class SysMqttService(MqttHostedService mqttHostedService) : IDynamicApiController, ITransient
+public class SysMqttService() : IDynamicApiController, ITransient
 {
-    private readonly MqttHostedService _mqttHostedService = mqttHostedService;
-
     /// <summary>
     /// 获取客户端列表 🔖
     /// </summary>
@@ -23,9 +21,9 @@ public class SysMqttService(MqttHostedService mqttHostedService) : IDynamicApiCo
     [DisplayName("获取客户端列表")]
     public async Task<IList<MqttClientStatus>> GetClients()
     {
-        if (_mqttHostedService.MqttServer == null)
+        if (MqttHostedService.MqttServer == null)
             throw Oops.Oh("【MQTT】服务未启动");
 
-        return await _mqttHostedService.MqttServer.GetClientsAsync();
+        return await MqttHostedService.MqttServer.GetClientsAsync();
     }
 }
