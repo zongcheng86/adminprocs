@@ -22,6 +22,8 @@ using Microsoft.AspNetCore.ResponseCompression;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.FileProviders;
 using Microsoft.Extensions.Hosting;
+using Microsoft.Extensions.Options;
+using MQTTnet.AspNetCore;
 using Newtonsoft.Json;
 using OnceMi.AspNetCore.OSS;
 using RabbitMQ.Client;
@@ -410,6 +412,7 @@ public class Startup : AppStartup
             }
         });
 
+        IOptions<MqttOptions> mqttOptions = App.GetRequiredService<IOptions<MqttOptions>>();
         app.UseEndpoints(endpoints =>
         {
             // 注册集线器
@@ -418,6 +421,19 @@ public class Startup : AppStartup
             endpoints.MapControllerRoute(
                 name: "default",
                 pattern: "{controller=Home}/{action=Index}/{id?}");
+            if (mqttOptions.Value.Enabled)
+            {
+                endpoints.MapConnectionHandler<MqttConnectionHandler>(
+                    "/mqtt",
+                    httpConnectionDispatcherOptions => httpConnectionDispatcherOptions.WebSockets.SubProtocolSelector =
+                        protocolList => protocolList.FirstOrDefault() ?? string.Empty);
+            }
         });
+
+        // 注册自己业务的 Mqtt 处理器，如果有不同的认证方式，要把以下这句注释掉
+        if (mqttOptions.Value.Enabled)
+        {
+            MqttHostedService.RegistMqttEventHandler(new MqttEventHandlerForAdminNet());
+        }
     }
 }

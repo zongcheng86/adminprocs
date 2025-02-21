@@ -12,9 +12,29 @@ namespace Admin.NET.Core;
 public sealed class MqttOptions : IConfigurableOptions
 {
     /// <summary>
+    /// 服务器主动发布时用的ClientId
+    /// </summary>
+    public string MqttServerId { get; set; }
+
+    /// <summary>
     /// 是否启用
     /// </summary>
     public bool Enabled { get; set; }
+
+    /// <summary>
+    /// 输出文件日志
+    /// </summary>
+    public bool Logging { get; set; }
+
+    /// <summary>
+    /// 控制台输出
+    /// </summary>
+    public bool ConsoleOutput { get; set; }
+
+    /// <summary>
+    /// ConnectionBacklog
+    /// </summary>
+    public int ConnectionBacklog { get; set; }
 
     /// <summary>
     /// 端口
