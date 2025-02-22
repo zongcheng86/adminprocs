@@ -22,7 +22,6 @@ using Microsoft.AspNetCore.ResponseCompression;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.FileProviders;
 using Microsoft.Extensions.Hosting;
-using Microsoft.Extensions.Options;
 using MQTTnet.AspNetCore;
 using Newtonsoft.Json;
 using OnceMi.AspNetCore.OSS;
@@ -108,7 +107,8 @@ public class Startup : AppStartup
             // setting.MetadataPropertyHandling = MetadataPropertyHandling.Ignore; // 解决DateTimeOffset异常
             // setting.DateParseHandling = DateParseHandling.None; // 解决DateTimeOffset异常
             // setting.Converters.Add(new IsoDateTimeConverter { DateTimeStyles = DateTimeStyles.AssumeUniversal }); // 解决DateTimeOffset异常
-        };
+        }
+        ;
 
         services.AddControllersWithViews()
             .AddAppLocalization()
@@ -412,29 +412,22 @@ public class Startup : AppStartup
             }
         });
 
-        IOptions<MqttOptions> mqttOptions = App.GetRequiredService<IOptions<MqttOptions>>();
+        var mqttOptions = App.GetConfig<MqttOptions>("Mqtt", true);
         app.UseEndpoints(endpoints =>
         {
             // 注册集线器
             endpoints.MapHubs();
-
+            // 注册路由
             endpoints.MapControllerRoute(
                 name: "default",
                 pattern: "{controller=Home}/{action=Index}/{id?}");
-            if (mqttOptions.Value.Enabled)
+            // 注册 MQTT 支持 WebSocket
+            if (mqttOptions.Enabled)
             {
-                endpoints.MapConnectionHandler<MqttConnectionHandler>(
-                    "/mqtt",
+                endpoints.MapConnectionHandler<MqttConnectionHandler>("/mqtt",
                     httpConnectionDispatcherOptions => httpConnectionDispatcherOptions.WebSockets.SubProtocolSelector =
                         protocolList => protocolList.FirstOrDefault() ?? string.Empty);
             }
         });
-
-        
-        if (mqttOptions.Value.Enabled)
-        {
-            // [以下是验证的示例] 注册自己业务的 Mqtt 处理器，如果有不同的认证方式，要把以下这句注释掉
-            //MqttHostedService.RegistMqttEventHandler(new MqttEventHandlerForAdminNet(), int.MaxValue);
-        }
     }
 }

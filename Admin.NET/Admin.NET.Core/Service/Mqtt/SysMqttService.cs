@@ -28,15 +28,14 @@ public class SysMqttService() : IDynamicApiController, ITransient
     }
 
     /// <summary>
-    /// 发布主题 🔖
+    /// 发布主题消息 🔖
     /// </summary>
     /// <param name="input"></param>
     /// <returns></returns>
-    [AllowAnonymous]
-    [DisplayName("发布主题")]
+    [DisplayName("发布主题消息")]
     public async Task PublicMessage(PublicMessageInput input)
     {
-        MqttHostedService mqttHostedService = App.GetRequiredService<MqttHostedService>();
-        mqttHostedService.PublicMessage(input.Topic, input.Message);
+        var mqttHostedService = App.GetRequiredService<MqttHostedService>();
+        await mqttHostedService.PublicMessageAsync(input.Topic, input.Message);
     }
 }

@@ -3,12 +3,11 @@
 
   // MQTT 配置
   "Mqtt": {
-    "MqttServerId": "MqttServer", // 服务器主动发布时用的ClientId
-    "Enabled": true, // 是否开启
-    "Logging": true, // 记录文件日志
-    "ConsoleOutput": true, // 输出控制台日志
-    "ConnectionBacklog": 1000,
-    "Port": "1883",
-    "IPAddress": ""
+    "Enabled": false, // 是否开启
+    "Port": "1883", // 端口
+    "IPAddress": "", // IP地址
+    "ConnectionBacklog": 1000, // 最大连接数
+    "MqttServerId": "Admin.NET.MQTT", // 服务器主动发消息时的ClientId
+    "Logging": false // 记录日志
   }
 }

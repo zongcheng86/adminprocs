@@ -6,7 +6,6 @@
 
 namespace Admin.NET.Core;
 
-using Furion.Logging.Extensions;
 using Microsoft.Extensions.Hosting;
 using MQTTnet;
 using MQTTnet.Protocol;
@@ -19,45 +18,30 @@ using System.Threading.Tasks;
 /// <summary>
 /// MQTT 服务
 /// </summary>
-public class MqttHostedService(IOptions<MqttOptions> mqttOptions, ISqlSugarClient db) : IHostedService, ISingleton
+public class MqttHostedService(IOptions<MqttOptions> mqttOptions) : IHostedService, ISingleton
 {
-    private const string ServerClientId = "Admin.NET.MQTT";
-    public static MqttServer MqttServer { get; set; }
     private readonly MqttOptions _mqttOptions = mqttOptions.Value;
-    private readonly ISqlSugarClient _db = db;
-    private bool _isLogging = false;
-    private bool _consoleOutput = false;
+    public static MqttServer MqttServer { get; set; }
+    public static readonly List<MqttEventInterceptor> MqttEventInterceptors = []; // MQTT 事件拦截器集合
 
-    static List<MqttEventHandler> mqttEventHandlers = new List<MqttEventHandler>();
-
-    public static void RegistMqttEventHandler(MqttEventHandler eh, int order)
+    /// <summary>
+    /// 注册 MQTT 事件拦截器
+    /// </summary>
+    /// <param name="mqttEventInterceptor"></param>
+    /// <param name="order"></param>
+    public static void AddMqttEventInterceptor(MqttEventInterceptor mqttEventInterceptor, int order = 0)
     {
-        eh.Order = order;
-        mqttEventHandlers.Add(eh);
-        mqttEventHandlers.Sort((a,b) => b.Order - a.Order);
-    }
-
-    public async void PublicMessage(string topic, string message)
-    {
-        // 创建一个 MQTT 应用消息
-        var applicationMessage = new MqttApplicationMessageBuilder()
-           .WithTopic(topic)
-           .WithPayload(message)
-           .Build();
-
-        // 记录日志
-        Log($"服务器发布主题： {topic}, 内容：{message}");
-        await MqttServer.InjectApplicationMessage(new InjectedMqttApplicationMessage(applicationMessage)
-        {
-            SenderClientId = _mqttOptions.MqttServerId
-        });
+        mqttEventInterceptor.Order = order;
+        MqttEventInterceptors.Add(mqttEventInterceptor);
+        MqttEventInterceptors.Sort((a, b) => b.Order - a.Order);
     }
 
     public async Task StartAsync(CancellationToken cancellationToken)
     {
         if (!_mqttOptions.Enabled) return;
-        _isLogging = _mqttOptions.Logging;
-        _consoleOutput = _mqttOptions.ConsoleOutput;
+
+        // 注册 MQTT 自定义客户端验证事件拦截器
+        AddMqttEventInterceptor(new DefaultMqttEventInterceptor());
 
         var options = new MqttServerOptionsBuilder()
             .WithDefaultEndpoint() // 默认地址127.0.0.1
@@ -102,7 +86,7 @@ public class MqttHostedService(IOptions<MqttOptions> mqttOptions, ISqlSugarClien
     private async Task MqttServer_StoppedAsync(EventArgs arg)
     {
         Console.WriteLine($"【MQTT】服务已关闭...... {DateTime.Now}");
-        foreach (var eh in mqttEventHandlers)
+        foreach (var eh in MqttEventInterceptors)
         {
             await eh.StoppedAsync(arg);
         }
@@ -115,7 +99,7 @@ public class MqttHostedService(IOptions<MqttOptions> mqttOptions, ISqlSugarClien
     /// <returns></returns>
     private async Task MqttServer_ValidatingConnectionAsync(ValidatingConnectionEventArgs arg)
     {
-        foreach (var eh in mqttEventHandlers)
+        foreach (var eh in MqttEventInterceptors)
         {
             await eh.ValidatingConnectionAsync(arg);
             if (arg.ReasonCode != MqttConnectReasonCode.Success)
@@ -130,11 +114,12 @@ public class MqttHostedService(IOptions<MqttOptions> mqttOptions, ISqlSugarClien
     /// <returns></returns>
     private async Task MqttServer_ClientConnectedAsync(ClientConnectedEventArgs arg)
     {
-        Log($"客户端连接：客户端ID=【{arg.ClientId}】已连接：用户名=【{arg.UserName}】地址=【{arg.RemoteEndPoint}】 {DateTime.Now}");
-        foreach (var eh in mqttEventHandlers)
+        foreach (var eh in MqttEventInterceptors)
         {
             await eh.ClientConnectedAsync(arg);
         }
+
+        Logging($"客户端连接：客户端ID=【{arg.ClientId}】已连接：用户名=【{arg.UserName}】地址=【{arg.RemoteEndPoint}】 {DateTime.Now}");
     }
 
     /// <summary>
@@ -145,11 +130,12 @@ public class MqttHostedService(IOptions<MqttOptions> mqttOptions, ISqlSugarClien
     /// <exception cref="NotImplementedException"></exception>
     private async Task MqttServer_ClientDisconnectedAsync(ClientDisconnectedEventArgs arg)
     {
-        Log($"客户端断开：客户端ID=【{arg.ClientId}】已断开：用户名=【{arg.UserName}】地址=【{arg.RemoteEndPoint}】 {DateTime.Now}");
-        foreach (var eh in mqttEventHandlers)
+        foreach (var eh in MqttEventInterceptors)
         {
             await eh.ClientDisconnectedAsync(arg);
         }
+
+        Logging($"客户端断开：客户端ID=【{arg.ClientId}】已断开：用户名=【{arg.UserName}】地址=【{arg.RemoteEndPoint}】 {DateTime.Now}");
     }
 
     /// <summary>
@@ -159,11 +145,12 @@ public class MqttHostedService(IOptions<MqttOptions> mqttOptions, ISqlSugarClien
     /// <returns></returns>
     private async Task MqttServer_ClientSubscribedTopicAsync(ClientSubscribedTopicEventArgs arg)
     {
-        Log($"订阅主题：客户端ID=【{arg.ClientId}】订阅主题=【{arg.TopicFilter}】 {DateTime.Now}");
-        foreach (var eh in mqttEventHandlers)
+        foreach (var eh in MqttEventInterceptors)
         {
             await eh.ClientSubscribedTopicAsync(arg);
         }
+
+        Logging($"订阅主题：客户端ID=【{arg.ClientId}】订阅主题=【{arg.TopicFilter}】 {DateTime.Now}");
     }
 
     /// <summary>
@@ -173,15 +160,16 @@ public class MqttHostedService(IOptions<MqttOptions> mqttOptions, ISqlSugarClien
     /// <returns></returns>
     private async Task MqttServer_ClientUnsubscribedTopicAsync(ClientUnsubscribedTopicEventArgs arg)
     {
-        Log($"取消订阅：客户端ID=【{arg.ClientId}】取消订阅主题=【{arg.TopicFilter}】 {DateTime.Now}");
-        foreach (var eh in mqttEventHandlers)
+        foreach (var eh in MqttEventInterceptors)
         {
             await eh.ClientUnsubscribedTopicAsync(arg);
         }
+
+        Logging($"取消订阅：客户端ID=【{arg.ClientId}】取消订阅主题=【{arg.TopicFilter}】 {DateTime.Now}");
     }
 
     /// <summary>
-    /// 拦截接收消息
+    /// 拦截发布的消息事件
     /// </summary>
     /// <param name="arg"></param>
     /// <returns></returns>
@@ -190,25 +178,48 @@ public class MqttHostedService(IOptions<MqttOptions> mqttOptions, ISqlSugarClien
         if (string.Equals(arg.ClientId, _mqttOptions.MqttServerId))
             return;
 
-        Log($"拦截消息：客户端ID=【{arg.ClientId}】 Topic主题=【{arg.ApplicationMessage.Topic}】 消息=【{Encoding.UTF8.GetString(arg.ApplicationMessage.Payload)}】 qos等级=【{arg.ApplicationMessage.QualityOfServiceLevel}】 {DateTime.Now}");
-        foreach (var eh in mqttEventHandlers)
+        foreach (var eh in MqttEventInterceptors)
         {
             await eh.InterceptingPublishAsync(arg);
         }
+
+        Logging($"拦截消息：客户端ID=【{arg.ClientId}】 Topic主题=【{arg.ApplicationMessage.Topic}】 消息=【{Encoding.UTF8.GetString(arg.ApplicationMessage.Payload)}】 qos等级=【{arg.ApplicationMessage.QualityOfServiceLevel}】 {DateTime.Now}");
     }
 
     /// <summary>
-    /// 消息未被消费
+    /// 未被消费的消息事件
     /// </summary>
     /// <param name="arg"></param>
     /// <returns></returns>
     private async Task MqttServer_ApplicationMessageNotConsumedAsync(ApplicationMessageNotConsumedEventArgs arg)
     {
-        Console.WriteLine($"接收消息：发送端ID=【{arg.SenderId}】 Topic主题=【{arg.ApplicationMessage.Topic}】 消息=【{Encoding.UTF8.GetString(arg.ApplicationMessage.Payload)}】 qos等级=【{arg.ApplicationMessage.QualityOfServiceLevel}】 {DateTime.Now}");
-        foreach (var eh in mqttEventHandlers)
+        foreach (var eh in MqttEventInterceptors)
         {
             await eh.ApplicationMessageNotConsumedAsync(arg);
         }
+
+        Logging($"接收消息：发送端ID=【{arg.SenderId}】 Topic主题=【{arg.ApplicationMessage.Topic}】 消息=【{Encoding.UTF8.GetString(arg.ApplicationMessage.Payload)}】 qos等级=【{arg.ApplicationMessage.QualityOfServiceLevel}】 {DateTime.Now}");
+    }
+
+    /// <summary>
+    /// 发布主题消息
+    /// </summary>
+    /// <param name="topic"></param>
+    /// <param name="message"></param>
+    public async Task PublicMessageAsync(string topic, string message)
+    {
+        var applicationMessage = new MqttApplicationMessageBuilder()
+           .WithTopic(topic)
+           .WithPayload(message)
+           .Build();
+
+        await MqttServer.InjectApplicationMessage(new InjectedMqttApplicationMessage(applicationMessage)
+        {
+            SenderClientId = _mqttOptions.MqttServerId,
+            SenderUserName = _mqttOptions.MqttServerId,
+        });
+
+        Logging($"服务器发布主题：{topic}, 内容：{message}");
     }
 
     public Task StopAsync(CancellationToken cancellationToken)
@@ -216,11 +227,13 @@ public class MqttHostedService(IOptions<MqttOptions> mqttOptions, ISqlSugarClien
         return Task.CompletedTask;
     }
 
-    protected void Log(string msg)
+    /// <summary>
+    /// 输出日志
+    /// </summary>
+    /// <param name="msg"></param>
+    protected void Logging(string msg)
     {
-        if (_consoleOutput)
-            Console.WriteLine(msg);
-        if (_isLogging)
-            msg.LogDebug();
+        if (!_mqttOptions.Logging) return;
+        LoggingWriter.LogInformation(msg);
     }
 }
