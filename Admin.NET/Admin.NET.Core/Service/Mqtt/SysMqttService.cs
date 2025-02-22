@@ -14,13 +14,6 @@ namespace Admin.NET.Core.Service;
 [ApiDescriptionSettings(Order = 90, Description = "MQTT 服务")]
 public class SysMqttService() : IDynamicApiController, ITransient
 {
-
-    MqttHostedService _mqttHostedService;
-    public SysMqttService(MqttHostedService mqttProvider)
-    {
-        _mqttHostedService = mqttProvider;
-    }
-
     /// <summary>
     /// 获取客户端列表 🔖
     /// </summary>
@@ -35,14 +28,15 @@ public class SysMqttService() : IDynamicApiController, ITransient
     }
 
     /// <summary>
-    /// 发布消息 🔖
+    /// 发布主题 🔖
     /// </summary>
     /// <param name="input"></param>
     /// <returns></returns>
     [AllowAnonymous]
-    [DisplayName("发布消息")]
+    [DisplayName("发布主题")]
     public async Task PublicMessage(PublicMessageInput input)
     {
-        _mqttHostedService.PublicMessage(input.Topic, input.Message);
+        MqttHostedService mqttHostedService = App.GetRequiredService<MqttHostedService>();
+        mqttHostedService.PublicMessage(input.Topic, input.Message);
     }
 }
