@@ -119,8 +119,7 @@ public class SysOnlineUserService : IDynamicApiController, ITransient
         if (await _sysConfigService.GetConfigValueByCode<bool>(ConfigConst.SysSingleLogin)) return;
 
         // 相同账号最后登录的用户Id集合
-        var onlineUserRecords = await _sysOnlineUerRep.AsQueryable()
-            .GroupBy(u => u.UserId)
+        var onlineUsers = await _sysOnlineUerRep.AsQueryable().GroupBy(u => u.UserId)
             .Select(u => new
             {
                 UserId = u.UserId,
@@ -128,9 +127,10 @@ public class SysOnlineUserService : IDynamicApiController, ITransient
                 Id = SqlFunc.AggregateMax(u.Id)
             })
             .ToListAsync();
-        var onlineUserIds = onlineUserRecords.Select(x => x.Id).ToList();
+        if (onlineUsers.Count < 1) return;
 
         // 无效登录用户集合
+        var onlineUserIds = onlineUsers.Select(u => u.Id).ToList();
         var offlineUsers = await _sysOnlineUerRep.AsQueryable().Where(u => !onlineUserIds.Contains(u.Id)).ToListAsync();
         foreach (var user in offlineUsers)
         {

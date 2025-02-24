@@ -25,4 +25,19 @@ public sealed class MqttOptions : IConfigurableOptions
     /// IP地址
     /// </summary>
     public string IPAddress { get; set; }
+
+    /// <summary>
+    /// 最大连接数
+    /// </summary>
+    public int ConnectionBacklog { get; set; }
+
+    /// <summary>
+    /// 服务器主动发消息时的ClientId
+    /// </summary>
+    public string MqttServerId { get; set; }
+
+    /// <summary>
+    /// 输出日志
+    /// </summary>
+    public bool Logging { get; set; }
 }

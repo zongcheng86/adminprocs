@@ -141,6 +141,14 @@ export interface SysFile {
     suffix?: string | null;
 
     /**
+     * MIME类型
+     *
+     * @type {string}
+     * @memberof SysFile
+     */
+    contentType?: string | null;
+
+    /**
      * 存储路径
      *
      * @type {string}

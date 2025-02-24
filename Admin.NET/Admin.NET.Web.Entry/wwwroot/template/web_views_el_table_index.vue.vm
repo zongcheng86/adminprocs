@@ -158,7 +158,7 @@
         else if(@column.EffectType == "DictSelector"){
           @:<el-table-column prop="@column.LowerPropertyName" label="@column.ColumnComment" @(column.WhetherSortable == "Y" ? "sortable='custom'" : "") show-overflow-tooltip="" >
             @:<template #default="scope">
-              @:<el-tag :type="dc('@(@column.DictTypeCode)', scope.row.@(@column.LowerPropertyName))?.tagType"> {{dc("@(@column.DictTypeCode)", scope.row.@(@column.LowerPropertyName))?.value}} </el-tag>
+              @:<el-tag :type="dc('@(@column.DictTypeCode)', scope.row.@(@column.LowerPropertyName))?.tagType"> {{dc("@(@column.DictTypeCode)", scope.row.@(@column.LowerPropertyName))?.label}} </el-tag>
             @:</template>
           @:</el-table-column>
         }
@@ -251,8 +251,8 @@
   @:const codeToName = userStore.codeToName;
   }
   @if(@Model.TableField.Any(x=>x.EffectType == "DictSelector") || @Model.TableField.Any(x=>x.EffectType == "EnumSelector")){
-  @:const dc = userStore.getDictItemByCode;
-  @:const dv = userStore.getDictLabelByVal;
+  @:const dc = userStore.getDictItemByValue;
+  @:const dv = userStore.getDictItemByLabel;
   @:const dl = userStore.getDictDataByCode;
   }
 

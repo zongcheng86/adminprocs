@@ -10,7 +10,7 @@
 					</template>
 					<template #effectType="{ row, $index }">
 						<vxe-select v-model="row.effectType" class="m-2" style="width: 70%" placeholder="Select" transfer :disabled="judgeColumns(row)" @change="effectTypeChange(row, $index)" filterable>
-							<vxe-option v-for="item in state.effectTypeList" :key="item.code" :label="item.value" :value="item.code" />
+							<vxe-option v-for="item in state.effectTypeList" :key="item.value" :label="item.label" :value="item.value" />
 						</vxe-select>
 						<vxe-button v-if="row.effectType === 'ApiTreeSelector' || row.effectType === 'ForeignKey'" style="width: 30%" icon="vxe-icon-edit" @click="effectTypeChange(row, $index)">修改</vxe-button>
 					</template>
@@ -43,7 +43,7 @@
 					</template>
 					<template #queryType="{ row }">
 						<vxe-select v-model="row.queryType" class="m-2" placeholder="Select" :disabled="!row.queryWhether" filterable transfer>
-							<vxe-option v-for="item in state.queryTypeList" :key="item.code" :label="item.value" :value="item.code" />
+							<vxe-option v-for="item in state.queryTypeList" :key="item.value" :label="item.label" :value="item.value" />
 						</vxe-select>
 					</template>
 					<template #verification="{ row }">

@@ -22,6 +22,7 @@ using Microsoft.AspNetCore.ResponseCompression;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.FileProviders;
 using Microsoft.Extensions.Hosting;
+using MQTTnet.AspNetCore;
 using Newtonsoft.Json;
 using OnceMi.AspNetCore.OSS;
 using RabbitMQ.Client;
@@ -106,7 +107,8 @@ public class Startup : AppStartup
             // setting.MetadataPropertyHandling = MetadataPropertyHandling.Ignore; // 解决DateTimeOffset异常
             // setting.DateParseHandling = DateParseHandling.None; // 解决DateTimeOffset异常
             // setting.Converters.Add(new IsoDateTimeConverter { DateTimeStyles = DateTimeStyles.AssumeUniversal }); // 解决DateTimeOffset异常
-        };
+        }
+        ;
 
         services.AddControllersWithViews()
             .AddAppLocalization()
@@ -410,14 +412,22 @@ public class Startup : AppStartup
             }
         });
 
+        var mqttOptions = App.GetConfig<MqttOptions>("Mqtt", true);
         app.UseEndpoints(endpoints =>
         {
             // 注册集线器
             endpoints.MapHubs();
-
+            // 注册路由
             endpoints.MapControllerRoute(
                 name: "default",
                 pattern: "{controller=Home}/{action=Index}/{id?}");
+            // 注册 MQTT 支持 WebSocket
+            if (mqttOptions.Enabled)
+            {
+                endpoints.MapConnectionHandler<MqttConnectionHandler>("/mqtt",
+                    httpConnectionDispatcherOptions => httpConnectionDispatcherOptions.WebSockets.SubProtocolSelector =
+                        protocolList => protocolList.FirstOrDefault() ?? string.Empty);
+            }
         });
     }
 }

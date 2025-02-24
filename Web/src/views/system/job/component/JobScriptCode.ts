@@ -7,8 +7,8 @@ export const JobScriptCode = `// Admin.NET 项目的版权、商标、专利和�
 #region using
 
 using Furion;
+using Furion.HttpRemote;
 using Furion.Logging;
-using Furion.RemoteRequest.Extensions;
 using Furion.Schedule;
 using Microsoft.Extensions.DependencyInjection;
 using System;
@@ -45,7 +45,9 @@ public class DynamicJob : IJob
         // var rep = serviceScope.ServiceProvider.GetService<SqlSugarRepository<SysUser>>();
 
         // 请求网址
-        // var result = await "http://www.baidu.com".GetAsStringAsync();
+        // var url = "http://www.baidu.com";
+        // var httpRemoteService = App.GetRequiredService<IHttpRemoteService>();
+        // var result = await httpRemoteService.GetAsStringAsync(url);
         // Console.WriteLine(result);
 
         // 日志

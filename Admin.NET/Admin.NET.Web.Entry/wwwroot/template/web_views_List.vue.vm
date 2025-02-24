@@ -165,7 +165,7 @@
 				@:</template>
 						} else if(@column.EffectType == "DictSelector") {
 				@:<template #row_@(@column.LowerPropertyName)="{ row }">
-					@:<el-tag  v-if="row.@(@column.LowerPropertyName)" :type="dc('@(@column.DictTypeCode)', row.@(@column.LowerPropertyName))?.tagType"> {{dc('@(@column.DictTypeCode)', row.@column.LowerPropertyName)?.value}}</el-tag>
+					@:<el-tag  v-if="row.@(@column.LowerPropertyName)" :type="dc('@(@column.DictTypeCode)', row.@(@column.LowerPropertyName))?.tagType"> {{dc('@(@column.DictTypeCode)', row.@column.LowerPropertyName)?.label}}</el-tag>
 				@:</template>
 						} else if(@column.EffectType == "EnumSelector") {
 				@:<template #row_@(@column.LowerPropertyName)="{ row }">
@@ -258,8 +258,8 @@ const userStore = useUserInfo();
 @:const codeToName = userStore.codeToName;
 }
 @if(@Model.TableField.Any(x=>x.EffectType == "DictSelector") || @Model.TableField.Any(x=>x.EffectType == "EnumSelector")){
-@:const dc = userStore.getDictItemByCode;
-@:const dv = userStore.getDictLabelByVal;
+@:const dc = userStore.getDictItemByValue;
+@:const dv = userStore.getDictItemByLabel;
 @:const dl = userStore.getDictDataByCode;
 }
 
