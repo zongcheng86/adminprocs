@@ -10,7 +10,7 @@
 				</el-form-item>
 				<el-form-item>
 					<el-button-group>
-						<el-button type="primary" icon="ele-Search" @click="handleQuery(true)"> 查询 </el-button>
+						<el-button type="primary" icon="ele-Search" @click="handleQuery()"> 查询 </el-button>
 						<el-button icon="ele-Refresh" @click="resetQuery"> 重置 </el-button>
 					</el-button-group>
 				</el-form-item>
@@ -31,10 +31,12 @@
 					<template #default="scope">
 						<el-tag v-if="scope.row.tradeState == 'SUCCESS'" type="success"> 完成 </el-tag>
 						<el-tag v-else-if="scope.row.tradeState == 'REFUND'" type="danger"> 退款 </el-tag>
+						<el-tag v-else-if="scope.row.tradeState == 'NOTPAY'" type="warning"> 未支付 </el-tag>
 						<el-tag v-else type="info"> 未完成 </el-tag>
 					</template>
 				</el-table-column>
 				<el-table-column prop="attachment" label="附加信息" width="180"></el-table-column>
+				<el-table-column prop="goodsTag" label="GoodsTag" width="90"></el-table-column>
 				<el-table-column prop="tags" label="业务类型" width="90"></el-table-column>
 				<el-table-column prop="createTime" label="创建时间" width="150"></el-table-column>
 				<el-table-column prop="successTime" label="完成时间" width="150"></el-table-column>
@@ -45,13 +47,14 @@
 							size="small"
 							text
 							type="primary"
-							v-if="scope.row.qrcodeContent != null && scope.row.qrcodeContent != '' && (scope.row.tradeState === '' || !scope.row.tradeState)"
+							v-if="scope.row.qrcodeContent != null && scope.row.qrcodeContent != '' && (scope.row.tradeState === '' || !scope.row.tradeState || scope.row.tradeState=='NOTPAY')"
 							@click="openQrDialog(scope.row.qrcodeContent)"
 						>
 							付款二维码
 						</el-button>
 						<el-button size="small" text type="primary" v-if="scope.row.tradeState === 'REFUND'" @click="openRefundDialog(scope.row.transactionId)">查看退款</el-button>
 						<el-button size="small" text type="primary" v-if="scope.row.tradeState === 'SUCCESS'" @click="doRefund(scope.row)">全额退款</el-button>
+						<el-button size="small" text type="primary" @click="doRefreshRecord(scope.row)">刷新</el-button>
 					</template>
 				</el-table-column>
 			</el-table>
@@ -75,15 +78,18 @@
 					<span> 新增模拟数据 </span>
 				</div>
 			</template>
-			<el-form ref="ruleFormRef" label-width="auto">
+			<el-form ref="ruleFormRef" :model="addData" label-width="auto">
 				<el-form-item label="商品名称" prop="description" :rules="[{ required: true, message: '商品名称不能为空', trigger: 'blur' }]">
 					<el-input v-model="addData.description" placeholder="商品名称" clearable />
 				</el-form-item>
-				<el-form-item label="金额(分)" prop="total" :rules="[{ required: true, message: '商品名称不能为空', trigger: 'blur' }]">
+				<el-form-item label="金额(分)" prop="total" :rules="[{ required: true, message: '金额(分)不能为空', trigger: 'blur' }]">
 					<el-input v-model="addData.total" placeholder="填数字,单位是分" clearable />
 				</el-form-item>
 				<el-form-item label="附加信息">
 					<el-input v-model="addData.attachment" clearable />
+				</el-form-item>
+				<el-form-item label="GoodsTag">
+					<el-input v-model="addData.goodsTag" clearable />
 				</el-form-item>
 			</el-form>
 			<template #footer>
@@ -113,14 +119,14 @@
 			</template>
 			<el-table :data="subTableData" style="width: 100%" tooltip-effect="light" row-key="id" border>
 				<el-table-column type="index" label="序号" width="55" align="center" />
-				<el-table-column prop="outRefundNumber" label="商户退款号" width="180"></el-table-column>
+				<el-table-column prop="outRefundNumber" label="商户退款号" width="210"></el-table-column>
 				<el-table-column prop="transactionId" label="支付订单号" width="220"></el-table-column>
 				<el-table-column prop="refund" label="金额(分)" width="70"></el-table-column>
 				<el-table-column prop="reason" label="退款原因" width="180"></el-table-column>
-				<el-table-column prop="tradeState" label="状态" width="70">
+				<el-table-column prop="refundStatus" label="状态" width="70">
 					<template #default="scope">
-						<el-tag v-if="scope.row.tradeState == 'SUCCESS'" type="success"> 完成 </el-tag>
-						<el-tag v-else-if="scope.row.tradeState == 'REFUND'" type="danger"> 退款 </el-tag>
+						<el-tag v-if="scope.row.refundStatus == 'SUCCESS'" type="success"> 完成 </el-tag>
+						<el-tag v-else-if="scope.row.refundStatus == 'REFUND'" type="danger"> 退款 </el-tag>
 						<el-tag v-else type="info"> 未完成 </el-tag>
 					</template>
 				</el-table-column>
@@ -134,7 +140,7 @@
 
 <script setup lang="ts" name="weChatPay">
 import { ref, nextTick, onMounted, reactive } from 'vue';
-import { ElMessageBox, ElMessage } from 'element-plus';
+import { ElMessageBox, ElMessage, ElForm } from 'element-plus';
 import QRCode from 'qrcodejs2-fixes';
 
 import { getAPI } from '/@/utils/axios-utils';
@@ -148,24 +154,25 @@ const showRefundDialog = ref(false);
 
 const subTableData = ref<any>([]);
 const addData = ref<any>({});
+const ruleFormRef = ref<InstanceType<typeof ElForm>>();
 
 const state = reactive({
-	loading: false,
-	tableData: [] as Array<SysWechatPay>,
-	queryParams: {
-		keyword: undefined,
-		createTimeRange: undefined,
-	},
-	tableParams: {
-		page: 1,
-		pageSize: 50,
-		total: 0 as any,
-	},
+    loading: false,
+    tableData: [] as Array<SysWechatPay>,
+    queryParams: {
+        keyword: undefined,
+        createTimeRange: undefined,
+    },
+    tableParams: {
+        page: 1,
+        pageSize: 50,
+        total: 0 as any,
+    },
 });
 
 // 页面初始化
 onMounted(async () => {
-	await handleQuery();
+    await handleQuery();
 });
 
 // 查询操作
@@ -192,6 +199,7 @@ const openAddDialog = () => {
 		description: null,
 		total: null,
 		attachment: null,
+		goodsTag: null,
 	};
 	showAddDialog.value = true;
 };
@@ -226,11 +234,15 @@ const openRefundDialog = async (transactionId: string) => {
 
 // 保存数据
 const saveData = async () => {
-	var res = await getAPI(SysWechatPayApi).apiSysWechatPayPayTransactionNativePost(addData.value);
-	closeAddDialog();
-	let code = res.data.result?.qrcodeUrl;
-	openQrDialog(code == undefined ? '' : code);
-	await handleQuery();
+    ruleFormRef.value?.validate(async (valid) => {
+        if (valid) {
+            var res = await getAPI(SysWechatPayApi).apiSysWechatPayPayTransactionNativePost(addData.value);
+            closeAddDialog();
+            let code = res.data.result?.qrcodeUrl;
+            openQrDialog(code == undefined ? '' : code);
+            await handleQuery();
+        }
+    });
 };
 
 // 退款
@@ -252,6 +264,12 @@ const doRefund = async (orderInfo: any) => {
 			ElMessage.error('取消操作');
 		});
 };
+
+// 刷新支付信息
+const doRefreshRecord = async (orderInfo: any) => {
+	await getAPI(SysWechatPayApi).apiSysWechatPayPayInfoFromWechatTradeIdGet(orderInfo.outTradeNumber);
+	await handleQuery();
+}
 
 // 数字转换
 const amountFormatter = (row: any, column: any, cellValue: number) => {
