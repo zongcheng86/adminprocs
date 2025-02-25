@@ -253,6 +253,9 @@ public class Startup : AppStartup
         // 注册启动执行任务
         services.AddHostedService<StartHostedService>();
         services.AddHostedService<MqttHostedService>();
+
+        // 下面代码演示，引入自己的微信息支付信息变化事件处理器
+        Admin.NET.Core.Service.SysWechatPayService.AddPayEventInterceptor(new WechatPayEventInterceptor(), int.MaxValue);
     }
 
     public void Configure(IApplicationBuilder app, IWebHostEnvironment env)

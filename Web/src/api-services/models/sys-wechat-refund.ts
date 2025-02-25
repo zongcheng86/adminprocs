@@ -106,7 +106,7 @@ export interface SysWechatRefund {
      * @type {string}
      * @memberof SysWechatRefund
      */
-    outRefundNo: string;
+    outRefundNumber: string;
 
     /**
      * 退款原因，示例：商品已售完
@@ -162,7 +162,15 @@ export interface SysWechatRefund {
      * @type {string}
      * @memberof SysWechatRefund
      */
-    orderStatus?: string | null;
+    refundStatus?: string | null;
+
+    /**
+     * 支完成时间
+     *
+     * @type {Date}
+     * @memberof SysWechatRefund
+     */
+    successTime?: Date | null;
 
     /**
      * 关联的商户商品编码

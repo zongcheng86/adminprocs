@@ -140,13 +140,13 @@ public class PageSysWechatPayInput : BasePageInput
     /// order_id
     /// </summary>
     /// <example></example>
-    public string? OrderId { get; set; } = "-1";
+    public string? OrderId { get; set; }
 
     /// <summary>
     /// order_status
     /// </summary>
     /// <example></example>
-    public string? OrderStatus { get; set; } = "-1";
+    public string? OrderStatus { get; set; }
 
     /// <summary>
     /// out_trade_number
