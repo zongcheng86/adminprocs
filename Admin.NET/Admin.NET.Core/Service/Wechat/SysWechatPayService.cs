@@ -15,7 +15,7 @@ namespace Admin.NET.Core.Service;
 [ApiDescriptionSettings(Order = 210, Description = "微信支付")]
 public class SysWechatPayService : IDynamicApiController, ITransient
 {
-    private static List<WechatPayEventInterceptor> wechatPayEventHandlers = new List<WechatPayEventInterceptor>();
+    private static readonly List<WechatPayEventInterceptor> wechatPayEventHandlers = [new WechatPayEventInterceptor() { Order = int.MaxValue }];
 
     /// <summary>
     /// 注册支付记录变化事件处理器
@@ -42,7 +42,7 @@ public class SysWechatPayService : IDynamicApiController, ITransient
         IOptions<PayCallBackOptions> payCallBackOptions)
     {
         _sysWechatPayRep = sysWechatPayRep;
-        this._sysWechatRefundRep = sysWechatRefundRep;
+        _sysWechatRefundRep = sysWechatRefundRep;
         _wechatPayOptions = wechatPayOptions.Value;
         _payCallBackOptions = payCallBackOptions.Value;
 
@@ -201,7 +201,7 @@ public class SysWechatPayService : IDynamicApiController, ITransient
     {
         string outTradeNumber = DateTimeOffset.Now.ToString("yyyyMMddHHmmssfff") + (new Random()).Next(100, 1000); // 微信需要的订单号(唯一)
 
-        //检查订单信息是否已存在(使用“商户交易单号+状态”唯一性判断)
+        // 检查订单信息是否已存在(使用“商户交易单号+状态”唯一性判断)
         var wechatPay = await _sysWechatPayRep.GetFirstAsync(u => u.OrderId == input.OrderId && u.OrderStatus == input.OrderStatus);
         if (wechatPay != null)
         {
@@ -299,11 +299,11 @@ public class SysWechatPayService : IDynamicApiController, ITransient
                 wechatPayNew.SuccessTime = response.SuccessTime.Value.DateTime; // 支付完成时间
             else
                 wechatPayNew.SuccessTime = DateTime.Now;
-            await _sysWechatPayRep.AsUpdateable(wechatPayNew).IgnoreColumns(true).ExecuteCommandAsync();            
+            await _sysWechatPayRep.AsUpdateable(wechatPayNew).IgnoreColumns(true).ExecuteCommandAsync();
         }
-        if (wechatPayOld == null || wechatPayOld.TradeState!=wechatPayNew.TradeState)
+        if (wechatPayOld == null || wechatPayOld.TradeState != wechatPayNew.TradeState)
         {
-            //没必要等所有回调事件处理完再返回给微信，开一个Task执行
+            // 没必要等所有回调事件处理完再返回给微信，开一个Task执行
             Task.Run(async () =>
             {
                 foreach (var eh in wechatPayEventHandlers)
@@ -334,9 +334,9 @@ public class SysWechatPayService : IDynamicApiController, ITransient
             TradeState = response.TradeState, // 交易状态
             TradeStateDescription = response.TradeStateDescription, // 交易状态描述
             BankType = response.BankType, // 付款银行类型
-            SuccessTime = response.SuccessTime.HasValue ? response.SuccessTime.Value.DateTime : DateTime.Now // 支付完成时间            
+            SuccessTime = response.SuccessTime.HasValue ? response.SuccessTime.Value.DateTime : DateTime.Now // 支付完成时间
         };
-        
+
         return wechatPayNew;
     }
 
@@ -363,7 +363,7 @@ public class SysWechatPayService : IDynamicApiController, ITransient
                 && u.MerchantId == callbackResource.MerchantId);
             if (wechatPayOld == null) return null;
             var wechatPayNew = wechatPayOld.DeepCopy();
-            if (callbackResource.Payer!=null)
+            if (callbackResource.Payer != null)
                 wechatPayNew.OpenId = callbackResource.Payer.OpenId; // 支付者标识
             wechatPayNew.TransactionId = callbackResource.TransactionId; // 支付订单号
             wechatPayNew.TradeType = callbackResource.TradeType; // 交易类型
@@ -375,7 +375,7 @@ public class SysWechatPayService : IDynamicApiController, ITransient
             wechatPayNew.SuccessTime = callbackResource.SuccessTime; // 支付完成时间
 
             await _sysWechatPayRep.AsUpdateable(wechatPayNew).IgnoreColumns(true).ExecuteCommandAsync();
-            //因为这个是回调给微信的，所以这里没必要等所有回调事件处理完再返回给微信，开一个Task执行
+            // 因为这个是回调给微信的，所以这里没必要等所有回调事件处理完再返回给微信，开一个Task执行
             if (wechatPayOld.TradeState != wechatPayNew.TradeState)
             {
                 Task.Run(async () =>
@@ -422,7 +422,7 @@ public class SysWechatPayService : IDynamicApiController, ITransient
         var callbackModel = _wechatTenpayClient.DeserializeEvent(callbackJson);
         if ("REFUND.SUCCESS".Equals(callbackModel.EventType))
         {
-            //参考：https://pay.weixin.qq.com/docs/merchant/apis/jsapi-payment/refund-result-notice.html
+            // 参考：https://pay.weixin.qq.com/docs/merchant/apis/jsapi-payment/refund-result-notice.html
             try
             {
                 var callbackRefundResource = _wechatTenpayClient.DecryptEventResource<RefundResource>(callbackModel);
@@ -487,7 +487,7 @@ public class SysWechatPayService : IDynamicApiController, ITransient
             wechatPayNew.SuccessTime = callbackResource.SuccessTime; // 支付完成时间
 
             await _sysWechatPayRep.AsUpdateable(wechatPayNew).IgnoreColumns(true).ExecuteCommandAsync();
-            //因为这个是回调给微信的，所以这里没必要等所有回调事件处理完再返回给微信，开一个Task执行
+            // 因为这个是回调给微信的，所以这里没必要等所有回调事件处理完再返回给微信，开一个Task执行
             if (wechatPayOld.TradeState != wechatPayNew.TradeState)
             {
                 Task.Run(async () =>
@@ -519,7 +519,7 @@ public class SysWechatPayService : IDynamicApiController, ITransient
     public async Task Refund(RefundRequestInput input)
     {
         var vechatPay = await _sysWechatPayRep.GetFirstAsync(u => u.OutTradeNumber == input.OutTradeNumber);
-        if (vechatPay==null)
+        if (vechatPay == null)
         {
             throw Oops.Bah("没有相应支付记录");
         }
@@ -723,11 +723,11 @@ public class SysWechatPayService : IDynamicApiController, ITransient
     /// <param name="outTradeNumber"><</param>
     /// <returns></returns>
     [DisplayName("根据支付Id获取退款信息列表")]
-    public async Task<List<SysWechatRefund>> GetRefundList([FromQuery] string transactionId, [FromQuery] string outTradeNumber )
+    public async Task<List<SysWechatRefund>> GetRefundList([FromQuery] string transactionId, [FromQuery] string outTradeNumber)
     {
         return await _sysWechatRefundRep.AsQueryable()
             .WhereIF(!string.IsNullOrEmpty(transactionId), u => u.TransactionId == transactionId)
-            .WhereIF(!string.IsNullOrEmpty(outTradeNumber), u=> u.OutTradeNumber == outTradeNumber)
+            .WhereIF(!string.IsNullOrEmpty(outTradeNumber), u => u.OutTradeNumber == outTradeNumber)
             .ToListAsync();
     }
 }

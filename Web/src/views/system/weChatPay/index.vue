@@ -47,7 +47,7 @@
 							size="small"
 							text
 							type="primary"
-							v-if="scope.row.qrcodeContent != null && scope.row.qrcodeContent != '' && (scope.row.tradeState === '' || !scope.row.tradeState || scope.row.tradeState=='NOTPAY')"
+							v-if="scope.row.qrcodeContent != null && scope.row.qrcodeContent != '' && (scope.row.tradeState === '' || !scope.row.tradeState || scope.row.tradeState == 'NOTPAY')"
 							@click="openQrDialog(scope.row.qrcodeContent)"
 						>
 							付款二维码
@@ -157,22 +157,22 @@ const addData = ref<any>({});
 const ruleFormRef = ref<InstanceType<typeof ElForm>>();
 
 const state = reactive({
-    loading: false,
-    tableData: [] as Array<SysWechatPay>,
-    queryParams: {
-        keyword: undefined,
-        createTimeRange: undefined,
-    },
-    tableParams: {
-        page: 1,
-        pageSize: 50,
-        total: 0 as any,
-    },
+	loading: false,
+	tableData: [] as Array<SysWechatPay>,
+	queryParams: {
+		keyword: undefined,
+		createTimeRange: undefined,
+	},
+	tableParams: {
+		page: 1,
+		pageSize: 50,
+		total: 0 as any,
+	},
 });
 
 // 页面初始化
 onMounted(async () => {
-    await handleQuery();
+	await handleQuery();
 });
 
 // 查询操作
@@ -234,15 +234,15 @@ const openRefundDialog = async (transactionId: string) => {
 
 // 保存数据
 const saveData = async () => {
-    ruleFormRef.value?.validate(async (valid) => {
-        if (valid) {
-            var res = await getAPI(SysWechatPayApi).apiSysWechatPayPayTransactionNativePost(addData.value);
-            closeAddDialog();
-            let code = res.data.result?.qrcodeUrl;
-            openQrDialog(code == undefined ? '' : code);
-            await handleQuery();
-        }
-    });
+	ruleFormRef.value?.validate(async (valid) => {
+		if (valid) {
+			var res = await getAPI(SysWechatPayApi).apiSysWechatPayPayTransactionNativePost(addData.value);
+			closeAddDialog();
+			let code = res.data.result?.qrcodeUrl;
+			openQrDialog(code == undefined ? '' : code);
+			await handleQuery();
+		}
+	});
 };
 
 // 退款
@@ -269,7 +269,7 @@ const doRefund = async (orderInfo: any) => {
 const doRefreshRecord = async (orderInfo: any) => {
 	await getAPI(SysWechatPayApi).apiSysWechatPayPayInfoFromWechatTradeIdGet(orderInfo.outTradeNumber);
 	await handleQuery();
-}
+};
 
 // 数字转换
 const amountFormatter = (row: any, column: any, cellValue: number) => {

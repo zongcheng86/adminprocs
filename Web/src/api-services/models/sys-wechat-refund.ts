@@ -109,6 +109,14 @@ export interface SysWechatRefund {
     outRefundNumber: string;
 
     /**
+     * 微信接口退款ID
+     *
+     * @type {string}
+     * @memberof SysWechatRefund
+     */
+    refundId?: string | null;
+
+    /**
      * 退款原因，示例：商品已售完
      *
      * @type {string}

@@ -116,7 +116,7 @@ public class SysOnlineUserService : IDynamicApiController, ITransient
     [DisplayName("清理在线用户")]
     public async Task ClearOnline()
     {
-        if (await _sysConfigService.GetConfigValueByCode<bool>(ConfigConst.SysSingleLogin)) return;
+        if (!await _sysConfigService.GetConfigValueByCode<bool>(ConfigConst.SysSingleLogin)) return;
 
         // 相同账号最后登录的用户Id集合
         var onlineUsers = await _sysOnlineUerRep.AsQueryable().GroupBy(u => u.UserId)
