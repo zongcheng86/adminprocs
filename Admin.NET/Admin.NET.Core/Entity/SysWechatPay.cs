@@ -94,13 +94,13 @@ public partial class SysWechatPay : EntityBase
     /// 支付完成时间
     /// </summary>
     [SugarColumn(ColumnDescription = "支付完成时间")]
-    public DateTimeOffset? SuccessTime { get; set; }
+    public DateTime? SuccessTime { get; set; }
 
     /// <summary>
     /// 交易结束时间
     /// </summary>
     [SugarColumn(ColumnDescription = "交易结束时间")]
-    public DateTimeOffset? ExpireTime { get; set; }
+    public DateTime? ExpireTime { get; set; }
 
     /// <summary>
     /// 商品描述

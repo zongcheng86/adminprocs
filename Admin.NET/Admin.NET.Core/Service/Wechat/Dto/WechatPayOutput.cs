@@ -46,12 +46,12 @@ public class WechatPayOutput
     /// <summary>
     /// 支付发起时间
     /// </summary>
-    public DateTimeOffset CreateTime { get; set; }
+    public DateTime CreateTime { get; set; }
 
     /// <summary>
     /// 支付完成时间
     /// </summary>
-    public DateTimeOffset SuccessTime { get; set; }
+    public DateTime SuccessTime { get; set; }
 
     /// <summary>
     /// 交易状态(支付成功后，微信返回)
