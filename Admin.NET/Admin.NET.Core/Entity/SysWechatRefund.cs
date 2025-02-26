@@ -33,7 +33,12 @@ public class SysWechatRefund : EntityBase
     /// </summary>
     [SugarColumn(ColumnDescription = "商户退款单号", Length = 64)]
     [Required]
-    public string OutRefundNo { get; set; }
+    public string OutRefundNumber { get; set; }
+
+    /// <summary>
+    /// 微信接口退款ID
+    /// </summary>
+    public string RefundId { get; set; }
 
     /// <summary>
     /// 退款原因，示例：商品已售完
@@ -75,19 +80,25 @@ public class SysWechatRefund : EntityBase
     /// 关联的商户订单状态(或者为第几次支付，有些订单涉及多次支付，比如先付预付款，后补尾款)
     /// </summary>
     [SugarColumn(ColumnDescription = "关联的商户订单状态", Length = 32)]
-    public string? OrderStatus { get; set; }
+    public string? RefundStatus { get; set; }
+
+    /// <summary>
+    /// 支完成时间
+    /// </summary>
+    [SugarColumn(ColumnDescription = "完成时间")]
+    public DateTime? SuccessTime { get; set; }
 
     /// <summary>
     /// 关联的商户商品编码
     /// </summary>
     [SugarColumn(ColumnDescription = "关联的商户商品编码", Length = 32)]
-    public string MerchantGoodsId { get; set; }
+    public string? MerchantGoodsId { get; set; }
 
     /// <summary>
     /// 关联的商户商品名称
     /// </summary>
     [SugarColumn(ColumnDescription = "关联的商户商品名称", Length = 256)]
-    public string GoodsName { get; set; }
+    public string? GoodsName { get; set; }
 
     /// <summary>
     /// 关联的商户商品单价

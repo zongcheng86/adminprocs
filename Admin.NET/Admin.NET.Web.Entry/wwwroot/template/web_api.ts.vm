@@ -18,6 +18,8 @@ enum Api {
   Update@(@Model.ClassName) = '/api/@(@Model.LowerClassName)/update',
   Page@(@Model.ClassName) = '/api/@(@Model.LowerClassName)/page',
   Tree@(@Model.ClassName) = '/api/@(@Model.LowerClassName)/GetTreeList',
+  Get@(@Model.ClassName)TotalSum = '/api/@(@Model.LowerClassName)/GetTotalSum',
+  Get@(@Model.ClassName)AggregTotalSum = '/api/@(@Model.LowerClassName)/GetAggregTotalSum',
   Detail@(@Model.ClassName) = '/api/@(@Model.LowerClassName)/detail',
   @if(Model.RemoteVerify){
   @:Exists@(RemoteField) = '/api/@(@Model.LowerClassName)/exists@(RemoteField)',
@@ -69,6 +71,20 @@ export const page@(@Model.ClassName) = (params?: any) =>
 export const treelist@(@Model.ClassName) = (params?: any) => 
 	request({
 		url: Api.Tree@(@Model.ClassName),
+		method: 'post',
+		data: params,
+	});
+// 获取统计，支持全表和分组
+export const get@(@Model.ClassName)TotalSum = (params?: any) =>
+	request({
+		url: Api.Get@(@Model.ClassName)TotalSum,
+		method: 'post',
+		data: params,
+	});
+// 输入参数获取统计
+export const get@(@Model.ClassName)AggregTotalSum = (params?: any) =>
+	request({
+		url: Api.Get@(@Model.ClassName)AggregTotalSum,
 		method: 'post',
 		data: params,
 	});

@@ -136,6 +136,12 @@ public partial class SysCodeGenConfig : EntityBase
     [SugarColumn(ColumnDescription = "是否是统计字段", Length = 8)]
     [MaxLength(8)]
     public string? Statistical { get; set; }
+    /// <summary>
+    /// 是否是GroupBy字段
+    /// </summary>
+    [SugarColumn(ColumnDescription = "是否是GroupBy字段", Length = 8)]
+    [MaxLength(8)]
+    public string? IsGroupBy { get; set; }
 
     /// <summary>
     /// 是否是查询条件

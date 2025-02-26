@@ -1,4 +1,3 @@
-using Admin.NET.Core.Service;
 using Microsoft.AspNetCore.Http;
 using OfficeOpenXml.FormulaParsing.Excel.Functions.Text;
 @{
@@ -19,7 +18,9 @@ using OfficeOpenXml.FormulaParsing.Excel.Functions.Text;
         }
     }
 }
-using @(@Model.NameSpace).Entity;
+@if(@Model.NameSpace != "Admin.NET.Core"){
+@:using Admin.NET.Core;
+}
 
 namespace @Model.NameSpace;
 /// <summary>
@@ -35,26 +36,35 @@ public partial class @(@Model.ClassName)Service
     /// <returns></returns>    
     [ApiDescriptionSettings(Name = "GetTreeList", Description = "获取列表", Order = 1100), HttpPost]
     [DisplayName("获取列表")]
-    public async Task<List<@(@Model.ClassName)>> GetTreeList([FromQuery] Tree input)
+    public async Task<List<@(@Model.ClassName)Output>> GetTreeList(Page@(@Model.ClassName)Input input)
     {
-        // 带条件筛选时返回列表数据
-        var list = await _@(@Model.LowerClassName)Rep.AsQueryable()
-            .WhereIF(input.Id > 0, t => t.Id == input.Id)
-            //名称
-            //.WhereIF(!string.IsNullOrWhiteSpace(input.tacticsNme), u => u.tacticsNme.Contains(input.tacticsNme.Trim()))
-            .OrderBy(t => new { t.Id })
-            //.Select((u) => new Tree
-            //{
-            //    Id = u.Id.ToString(),
-            //    Name = u.@(@Model.TreeName)
-            //})
-            .ToListAsync();
-		@if(!string.IsNullOrEmpty(Model.TreeName)){
-			@if(Model.TableField.FirstOrDefault(u => u.ColumnName.ToLower() == "name") == null){
-        @:list.ForEach(t => t.Name = t.@(@Model.TreeName) );
-		}
-		}
-        return list;
+        @if(Model.TabType=="Tree"){
+        @:var list = await @(@Model.ClassName)Mid.GetQuery(_@(@Model.LowerClassName)Rep, input).OrderBuilder(input).ToTreeAsync(u => u.Children, u => u.@(@Model.TreeKey), input.Id);
+        @://var list = await @(@Model.ClassName)Mid.GetQuery(_@(@Model.LowerClassName)Rep, input).OrderBuilder(input).ToListAsync();//非树形结构表
+
+        @:var md = await _@(@Model.LowerClassName)Rep.AsQueryable().Where(u => u.Id == input.Id).Select<@(@Model.ClassName)Output>().FirstAsync();
+        @:if (md == null) return list;
+        @:
+        @:md.Children = list;
+        @:list = [md];
+        @:return list;
+        }else{
+        @://return await @(@Model.ClassName)Mid.GetQuery(_@(@Model.LowerClassName)Rep, input).OrderBuilder(input).ToTreeAsync(u => u.Children, u => u.@(@Model.TreeKey), input.Id));//树形结构表
+        @:return await @(@Model.ClassName)Mid.GetQuery(_@(@Model.LowerClassName)Rep, input).OrderBuilder(input).ToListAsync();
+        }
     }
     
+}
+/// <summary>
+/// 扩展@(@Model.BusName)中间件
+/// </summary>
+public partial class @(@Model.ClassName)Mid
+{
+
+}
+@{
+string LowerFirstLetter(string text)
+{
+return text.ToString()[..1].ToLower() + text[1..]; // 首字母小写
+}
 }
