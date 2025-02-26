@@ -38,6 +38,9 @@
 					<template #statistical="{ row }">
 						<vxe-switch v-model="row.statistical" open-label="是" close-label="否" :openValue="true" :closeValue="false"></vxe-switch>
 					</template>
+					<template #isGroupBy="{ row }">
+					<vxe-switch v-model="row.isGroupBy" open-label="是" close-label="否" :openValue="true" :closeValue="false"></vxe-switch>
+				    </template>
 					<template #queryWhether="{ row }">
 						<vxe-switch v-model="row.queryWhether" open-label="是" close-label="否" :openValue="true" :closeValue="false"></vxe-switch>
 					</template>
@@ -203,6 +206,15 @@ const options = reactive<VxeGridProps>({
 			slots: {
 				edit: 'statistical',
 				default: 'statistical',
+			},
+		},
+		{
+			field: 'isGroupBy',
+			title: 'GroupBy',
+			minWidth: 70,
+			slots: {
+				edit: 'isGroupBy',
+				default: 'isGroupBy',
 			},
 		},
 		{

@@ -109,7 +109,11 @@ watch(filterText, (val) => {
 // 获取树数据
 const fetchTreeData = async (showLoading: boolean = true) => {
 	if (showLoading) state.loading = true;
-	var res = await treelist@(@Model.ClassName)({Id:0});
+	@if (@Model.IsApiService) {
+	@:var res = await getAPI(@(@Model.ClassName)Api).api@(@Model.ClassName)GetTreeListPost({Id:0});
+	} else {
+	@:var res = await treelist@(@Model.ClassName)({Id:0});
+    }
 	state.@(@Model.LowerClassName)Data = res.data.result ?? [];
 	if (showLoading) state.loading = false;
 	return res.data.result ?? [];
