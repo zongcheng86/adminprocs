@@ -71,65 +71,9 @@ public partial class @(@Model.ClassName)Service : IDynamicApiController, ITransi
     [DisplayName("分页查询@(@Model.BusName)")]
     public async Task<SqlSugarPagedList<@(@Model.ClassName)Output>> Page(Page@(@Model.ClassName)Input input)
     {
-@if (haveLikeCdt) {
-        @:input.SearchKey = input.SearchKey?.Trim();
-}
-        var query = _@(@Model.LowerClassName)Rep.AsQueryable()
-@{string conditionFlag = "";}
-@if (haveLikeCdt) {
-            @:.WhereIF(!string.IsNullOrEmpty(input.SearchKey), u =>
-    @foreach (var column in Model.TableField){
-        if (@column.QueryWhether == "Y" && column.QueryType == "like"){
-                @:@(conditionFlag)u.@(@column.PropertyName).Contains(input.SearchKey)
-            conditionFlag="|| ";
-        }
-    }
-            @:)
-}
-@foreach (var column in Model.TableField){
-if (@column.QueryWhether == "Y"){
-    if (@column.NetType?.TrimEnd('?') == "string"){
-        if(@column.QueryType == "like"){
-            @:.WhereIF(!string.IsNullOrWhiteSpace(input.@column.PropertyName), u => u.@(@column.PropertyName).Contains(input.@(@column.PropertyName).Trim()))
-        }else{
-            @:.WhereIF(!string.IsNullOrWhiteSpace(input.@column.PropertyName), u => u.@(@column.PropertyName) @column.QueryType input.@(@column.PropertyName))
-        }
-    }else if(@column.NetType?.TrimEnd('?') == "int" || @column.NetType?.TrimEnd('?') == "long"){
-            @:.WhereIF(input.@column.PropertyName>0, u => u.@(@column.PropertyName) @column.QueryType input.@(@column.PropertyName))
-    }else if(@column.NetType?.TrimEnd('?') == "DateTime" && @column.QueryType == "~"){
-            @:.WhereIF(input.@(@column.PropertyName)Range != null && input.@(@column.PropertyName)Range.Length == 2, u => u.@(@column.PropertyName) >= input.@(@column.PropertyName)Range[0] && u.@(@column.PropertyName) <= input.@(@column.PropertyName)Range[1])
-    }else if(@column.NetType?.TrimEnd('?').EndsWith("Enum") == true) {
-            @:.WhereIF(input.@(@column.PropertyName).HasValue, u => u.@(@column.PropertyName) @column.QueryType input.@(@column.PropertyName))
-    }
-} 
-}
-@foreach (var column in Model.TableField){
-    if(@column.EffectType == "Upload"){
-            @://.Mapper(c => c.@(@column.PropertyName)Attachment, c => c.@(@column.PropertyName))
-    }
-}
-            .Select<@(@Model.ClassName)Output>();
-		
-        
-        
-        @if(@Model.TableField.Any(x=>x.EffectType == "ForeignKey"||x.EffectType == "ApiTreeSelector")){
-        @:var list = await query.MergeTable().OrderBuilder(input).ToPagedListAsync(input.Page, input.PageSize);
-        } else {
-		@:var list = await query.OrderBuilder(input).ToPagedListAsync(input.Page, input.PageSize);
-        }
-        @if(@Model.TableField.Any(x=>x.EffectType == "ForeignKey"||x.EffectType == "ApiTreeSelector")){
-        @:list.Items.ForEach(t =>{
-
-        @foreach (var column in Model.TableField){
-             if(@column.EffectType == "ForeignKey"){ 
-             @:t.@(@column.PropertyName)@(@column.FkColumnName) =_@(@column.LowerFkEntityName)Rep.GetFirst(f => f.@(@column.FkLinkColumnName) == t.@(@column.PropertyName)).@(@column.FkColumnName);
-             }
-             else if(@column.EffectType == "ApiTreeSelector"){ 
-             @:t.@(@column.PropertyName)@(@column.FkColumnName) =_@(@column.LowerFkEntityName)Rep.GetFirst(f => f.@(@column.DisplayColumn) == t.@(@column.PropertyName)).@(@column.FkColumnName);
-             }
-        }
-        @:});
-        }
+        //var query= @(@Model.ClassName)Mid.GetQuery(_@(@Model.LowerClassName)Rep, input);
+        //var list = await @(@Model.ClassName)Mid.GetQuery(_@(@Model.LowerClassName)Rep, input).MergeTable().ToPagedListAsync(input.Page, input.PageSize);
+        var list = await @(@Model.ClassName)Mid.GetQuery(_@(@Model.LowerClassName)Rep, input).OrderBuilder(input).ToPagedListAsync(input.Page, input.PageSize);
         return list;
         
     }
@@ -217,14 +161,125 @@ if (@column.ColumnKey == "True"){
     /// </summary>
     /// <param name="input"></param>
     /// <returns></returns>
-    [ApiDescriptionSettings(Name = "list", Description = "获取@(@Model.BusName)列表", Order = 950), HttpGet]
+    [ApiDescriptionSettings(Name = "list", Description = "获取@(@Model.BusName)列表", Order = 950), HttpPost]
     [DisplayName("获取@(@Model.BusName)列表")]
-    public async Task<List<@(@Model.ClassName)Output>> List([FromQuery] Page@(@Model.ClassName)Input input)
+    public async Task<List<@(@Model.ClassName)Output>> List(Page@(@Model.ClassName)Input input)
     {
-        return await _@(@Model.LowerClassName)Rep.AsQueryable().Select<@(@Model.ClassName)Output>().ToListAsync();
+        return await @(@Model.ClassName)Mid.GetQuery(_@(@Model.LowerClassName)Rep, input).OrderBuilder(input).ToListAsync();
     }
 
+@if(@Model.TableField.Any(x=>x.Statistical == "Y")){
+    @:/// <summary>
+    @:/// 获取@(@Model.BusName)
+    @:/// </summary>
+    @:/// <param name="input"></param>
+    @:/// <returns></returns>
+    @:[ApiDescriptionSettings(Name = "GetTotalSum", Description = "获取@(@Model.BusName)统计", Order = 960), HttpPost]
+    @:[DisplayName("获取@(@Model.BusName)统计")]
+    @:public async Task<List<@(@Model.ClassName)Output>> GetTotalSum(Page@(@Model.ClassName)Input input)
+    @:{
+        @:// 单次查询同时获取统计值
+        @:var querystats = @(@Model.ClassName)Mid.GetQuery(_@(@Model.LowerClassName)Rep, input)
+        @foreach (var column in Model.TableField){
+        if (@column.IsGroupBy == "Y"){
+        @:    .GroupByIF(input.GroupBy.Contains("@column.PropertyName"), u => u.@column.PropertyName)
+        } 
+        }
+        @:  //.Having(it => SqlFunc.AggregateCount(it.Id) > 0)//聚合函数过滤
+        @:  .Select(it => new @(@Model.ClassName)Output
+        @:  {
+        @:      count = SqlFunc.AggregateCount(it.Id),
 
+        @foreach (var column in Model.TableField){
+        if (@column.IsGroupBy == "Y"){
+        @:      @(@column.PropertyName) = it.@(@column.PropertyName),
+        }
+        if (@column.Statistical == "Y"){
+        @:      @(@column.PropertyName) = SqlFunc.AggregateSum(it.@(@column.PropertyName)) ?? 0,
+        }
+        }
+        @:  });
+        @:return await querystats.ToListAsync();
+    @:}
+}
+
+    /// <summary>
+    /// 根据输入参数获取@(@Model.BusName)统计
+    /// 支持双模式聚合配置：
+    /// 常规模式：Field + Function
+    /// 高级模式：CustomExpression（支持任意合法SQL表达式）
+    /// 智能条件组合：
+    /// 多个HAVING条件自动用AND连接
+    /// 条件表达式自动包裹聚合函数（如SUM(cost) > 10000）
+    /// 可扩展支持OR条件
+    /// </summary>
+    /// <param name="input"></param>
+    /// <returns></returns>
+    [ApiDescriptionSettings(Name = "GetAggregTotalSum", Order = 970), HttpPost]
+    [DisplayName("根据输入参数获取@(@Model.BusName)统计")]
+    public async Task<List<@(@Model.ClassName)Output>> GetAggregTotalSum(Page@(@Model.ClassName)Input input)
+    {
+        
+        @:var query = @(@Model.ClassName)Mid.GetQuery(_@(@Model.LowerClassName)Rep, input)
+        // 输入参数示例
+        //input = new Page@(@Model.ClassName)Input
+        //{
+        //    GroupBy = ["department", "project"],
+        //    GroupBy = input.GroupBy,
+        //    Aggregations =
+        //    [
+        //        new AggregationConfig
+        //{
+        //    Field = "cost",
+        //    Function = AggregateFunction.Sum,
+        //    Alias = "totalCost",
+        //    HavingCondition = "> 10000"
+        //},
+        //new AggregationConfig
+        //{
+        //    CustomExpression = "AVG(CAST(response_time AS FLOAT))",
+        //    Alias = "avgResponse",
+        //    HavingCondition = "< 500"
+        //}
+        //    ]
+        //};
+        // 生成SQL示例
+        // SELECT
+        //     department, project,
+        // SUM(cost) AS totalCost,
+        // AVG(CAST(response_time AS FLOAT)) AS avgResponse
+        // FROM...
+        // GROUP BY department, project
+        // HAVING(SUM(cost) > 10000) AND(AVG(CAST(response_time AS FLOAT)) < 500)
+
+        // 处理分组字段
+        var groupFields = AggregationBuilder.ValidateFields(input.GroupBy, typeof(@(@Model.ClassName)Output));
+        if (groupFields.Count > 0)
+        {
+            query = query.GroupBy(string.Join(",", groupFields));
+        }
+        // 构建聚合配置
+        var aggregator = new AggregationBuilder(
+            configs: input.Aggregations,
+            entityType: typeof(@(@Model.ClassName)),
+            outputType: typeof(@(@Model.ClassName)Output)
+        );
+
+        // 组合SELECT语句
+        var selectParts = groupFields.Select(f => $"{f} AS {f}")
+            .Concat(aggregator.SelectParts)
+            .ToList();
+
+        // 应用HAVING条件
+        if (aggregator.HavingConditions.Count > 0)
+        {
+            query = query.Having(string.Join(" AND ", aggregator.HavingConditions));
+        }
+        // 执行查询
+        return await query.Select<@(@Model.ClassName)Output>(string.Join(", ", selectParts))
+            .ToListAsync();
+    }
+    
 @foreach (var column in Model.TableField){
 if(@column.EffectType == "ForeignKey" && (@column.WhetherAddUpdate == "Y" || column.QueryWhether == "Y")){  
     @:/// <summary>
