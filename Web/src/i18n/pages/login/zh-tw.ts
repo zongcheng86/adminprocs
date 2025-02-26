@@ -13,6 +13,12 @@ export default {
 		accountPlaceholder2: '密碼：123456',
 		accountPlaceholder3: '請輸入驗證碼',
 		accountBtnText: '登入',
+		lockTag: '大寫鎖定已打開',
+		accountneed: '請輸入帳號',
+		passwordneed: '請輸入密碼',
+		codeNeed: '請輸入驗證碼',
+		splitslive: '請按住滑塊拖動',
+		success: '驗證通過',
 	},
 	mobile: {
 		placeholder1: '請輸入手機號',

@@ -123,10 +123,12 @@ export default {
 	},
 	noAccess: {
 		accessTitle: '您未被授權，沒有操作許可權~',
-		accessMsg: '聯繫方式：加QQ群探討665452019',
+		accessMsg: '聯繫方式：18978694189',
 		accessBtn: '重新授權',
 	},
 	layout: {
+		themeColors: '主題顏色',
+		moreColors: '更多顏色',
 		configTitle: '佈局配寘',
 		oneTitle: '全域主題',
 		twoTopTitle: '頂欄設定',
@@ -184,6 +186,9 @@ export default {
 		resetText: '一鍵恢復默認',
 		copyTextSuccess: '複製成功！',
 		copyTextError: '複製失敗！',
+		unlock: '上滑解鎖',
+		confirm: '確認',
+		needPassword: '請輸入密碼',
 	},
 	upgrade: {
 		title: '新版本陞級',

@@ -14,14 +14,95 @@ import { useThemeConfig } from '/@/stores/themeConfig';
  */
 
 // element plus 自带国际化
+import deLocale from 'element-plus/es/locale/lang/de';
 import enLocale from 'element-plus/es/locale/lang/en';
+import esLocale from 'element-plus/es/locale/lang/es';
+import fiLocale from 'element-plus/es/locale/lang/fi';
+import frLocale from 'element-plus/es/locale/lang/fr';
+import itLocale from 'element-plus/es/locale/lang/it';
+import jaLocale from 'element-plus/es/locale/lang/ja';
+import koLocale from 'element-plus/es/locale/lang/ko';
+import noLocale from 'element-plus/es/locale/lang/no';
+import plLocale from 'element-plus/es/locale/lang/pl';
+import ptLocale from 'element-plus/es/locale/lang/pt';
+import ruLocale from 'element-plus/es/locale/lang/ru';
 import zhcnLocale from 'element-plus/es/locale/lang/zh-cn';
 import zhtwLocale from 'element-plus/es/locale/lang/zh-tw';
+import zhhkLocale from 'element-plus/es/locale/lang/zh-tw';
+
+import enUS from 'vxe-table/lib/locale/lang/en-US';
+import deDE from 'vxe-table/lib/locale/lang/de-DE.js';
+import esES from 'vxe-table/lib/locale/lang/es-ES.js';
+import fiFI from 'vxe-table/lib/locale/lang/en-US.js';
+import frFR from 'vxe-table/lib/locale/lang/fr-FR.js';
+import itIT from 'vxe-table/lib/locale/lang/it-IT.js';
+import jaJP from 'vxe-table/lib/locale/lang/ja-JP';
+import koKR from 'vxe-table/lib/locale/lang/ko-KR';
+import noNO from 'vxe-table/lib/locale/lang/nb-NO.js';
+import plPL from 'vxe-table/lib/locale/lang/en-US';
+import ptBR from 'vxe-table/lib/locale/lang/pt-BR';
+import ruRU from 'vxe-table/lib/locale/lang/ru-RU';
+import zhCN from 'vxe-table/lib/locale/lang/zh-CN';
+import zhHK from 'vxe-table/lib/locale/lang/zh-HK';
+import zhTW from 'vxe-table/lib/locale/lang/zh-TW';
+
 
 // 定义变量内容
 const messages = {};
-const element = { en: enLocale, 'zh-cn': zhcnLocale, 'zh-tw': zhtwLocale };
-const itemize = { en: [], 'zh-cn': [], 'zh-tw': [] };
+const element = { 
+	en: enLocale, 
+	'zh-CN': zhcnLocale, 
+	'zh-TW': zhtwLocale,
+	'zh-HK': zhhkLocale,
+	de: deLocale,
+	es: esLocale,
+	fi: fiLocale,
+	fr: frLocale,
+	it: itLocale,
+	ja: jaLocale,
+	ko: koLocale,
+	no: noLocale,
+	pl: plLocale,
+	pt: ptLocale,
+	ru: ruLocale,
+};
+
+const vxe = { 
+	en: enUS, 
+	'zh-CN': zhCN, 
+	'zh-TW': zhTW,
+	'zh-HK': zhHK,
+	de: deDE,
+	es: esES,
+	fi: fiFI,
+	fr: frFR,
+	it: itIT,
+	ja: jaJP,
+	ko: koKR,
+	no: noNO,
+	pl: plPL,
+	pt: ptBR,
+	ru: ruRU,
+};
+
+export const languageList = {
+	'de': 'Deutsch',
+	'en': 'English',
+	'es': 'Español',
+	'fi': 'Suomeksi',
+	'fr': 'Français',
+	'it': 'Italiano',
+	'ja': '日本語',
+	'ko': '한국어',
+	'no': 'Norsk',
+	'pl': 'Polski',
+	'pt': 'Português',
+	'ru': 'Русский',
+	'zh-CN': '简体中文',
+	'zh-TW': '繁體中文(台灣)',
+	'zh-HK': '繁體中文(香港)',
+};
+const itemize = { en: [], 'zh-CN': [], 'zh-TW': [], 'zh-HK': [], de: [], es: [], fi: [], fr: [], it: [], ja: [], ko: [], no: [], pl: [], pt: [], ru: [] };
 const modules: Record<string, any> = import.meta.glob('./**/*.ts', { eager: true });
 
 // 对自动引入的 modules 进行分类 en、zh-cn、zh-tw
@@ -31,7 +112,6 @@ for (const path in modules) {
 	if (itemize[key![2]]) itemize[key![2]].push(modules[path].default);
 	else itemize[key![2]] = modules[path];
 }
-
 // 合并数组对象（非标准数组对象，数组中对象的每项 key、value 都不同）
 function mergeArrObj<T>(list: T, key: string) {
 	let obj = {};
@@ -47,8 +127,10 @@ for (const key in itemize) {
 		name: key,
 		el: element[key].el,
 		message: mergeArrObj(itemize, key),
+		vxe: vxe[key].vxe,
 	};
 }
+
 
 // 读取 pinia 默认语言
 const stores = useThemeConfig(pinia);
@@ -63,6 +145,7 @@ export const i18n = createI18n({
 	silentFallbackWarn: true,
 	fallbackWarn: false,
 	locale: themeConfig.value.globalI18n,
-	fallbackLocale: zhcnLocale.name,
+	fallbackLocale: enLocale.name,
 	messages,
+	globalInjection: true,
 });

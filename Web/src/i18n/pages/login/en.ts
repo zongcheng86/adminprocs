@@ -13,6 +13,12 @@ export default {
 		accountPlaceholder2: 'Password: 123456',
 		accountPlaceholder3: 'Please enter the verification code',
 		accountBtnText: 'Sign in',
+		lockTag: 'Caps lock is on',
+		accountneed: 'Please enter the account',
+		passwordneed: 'Please enter the password',
+		codeNeed: 'Please enter the verification code',
+		splitslive: 'Please hold down the slider to drag',
+		success: 'Verification passed',
 	},
 	mobile: {
 		placeholder1: 'Please input mobile phone number',

@@ -97,7 +97,7 @@ export default {
 		dropdown4: '401',
 		dropdown5: '退出登录',
 		dropdown6: '代码仓库',
-		searchPlaceholder: '菜单搜索：支持中文、路由路径',
+		searchPlaceholder: '菜单搜索：支持路由路径等',
 		newTitle: '通知',
 		newBtn: '全部已读',
 		newGo: '前往通知中心',
@@ -123,10 +123,12 @@ export default {
 	},
 	noAccess: {
 		accessTitle: '您未被授权，没有操作权限~',
-		accessMsg: '联系方式：加QQ群探讨 665452019',
+		accessMsg: '联系方式：18978694189',
 		accessBtn: '重新授权',
 	},
 	layout: {
+		themeColors: '主题颜色',
+		moreColors: '更多颜色',
 		configTitle: '布局配置',
 		oneTitle: '全局主题',
 		twoTopTitle: '顶栏设置',
@@ -184,6 +186,10 @@ export default {
 		resetText: '一键恢复默认',
 		copyTextSuccess: '复制成功！',
 		copyTextError: '复制失败！',
+		unlock: '上滑解锁',
+		confirm: '确认',
+		needPassword: '请输入密码',
+
 	},
 	upgrade: {
 		title: '新版本升级',

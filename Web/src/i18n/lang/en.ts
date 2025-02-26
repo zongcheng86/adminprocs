@@ -97,7 +97,7 @@ export default {
 		dropdown4: '401',
 		dropdown5: 'Log out',
 		dropdown6: 'Code warehouse',
-		searchPlaceholder: 'Menu search: support Chinese, routing path',
+		searchPlaceholder: 'Menu search: support routing path etc',
 		newTitle: 'notice',
 		newBtn: 'All read',
 		newGo: 'Go to the notification center',
@@ -123,10 +123,12 @@ export default {
 	},
 	noAccess: {
 		accessTitle: 'You are not authorized to operate~',
-		accessMsg: 'Contact information: add QQ group discussion 665452019',
+		accessMsg: 'Contact information: alexzhao189@gmail.com',
 		accessBtn: 'Reauthorization',
 	},
 	layout: {
+		themeColors: 'Theme Colors',
+		moreColors: 'More Colors',
 		configTitle: 'Layout configuration',
 		oneTitle: 'Global Themes',
 		twoTopTitle: 'top bar set up',
@@ -183,6 +185,9 @@ export default {
 		resetText: 'restore default',
 		copyTextSuccess: 'Copy succeeded!',
 		copyTextError: 'Copy failed!',
+		unlock: 'swipe up unlock',
+		confirm: 'confirm',
+		needPassword: 'please enter the password',
 	},
 	upgrade: {
 		title: 'New version',

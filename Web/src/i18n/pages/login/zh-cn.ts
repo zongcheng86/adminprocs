@@ -13,6 +13,12 @@ export default {
 		accountPlaceholder2: '密码：123456',
 		accountPlaceholder3: '请输入验证码',
 		accountBtnText: '登 录',
+		lockTag: '大写锁定已打开',
+		accountneed: '请输入账号',
+		passwordneed: '请输入密码',
+		codeNeed: '请输入验证码',
+		splitslive: '请按住滑块拖动',
+		success: '验证通过',
 	},
 	mobile: {
 		placeholder1: '请输入手机号',
