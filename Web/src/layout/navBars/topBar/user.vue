@@ -18,9 +18,9 @@
 			</div>
 			<template #dropdown>
 				<el-dropdown-menu>
-					<el-dropdown-item command="zh-cn" :disabled="state.disabledI18n === 'zh-cn'">简体中文</el-dropdown-item>
+					<el-dropdown-item command="zh-CN" :disabled="state.disabledI18n === 'zh-CN'">简体中文</el-dropdown-item>
 					<el-dropdown-item command="en" :disabled="state.disabledI18n === 'en'">English</el-dropdown-item>
-					<el-dropdown-item command="zh-tw" :disabled="state.disabledI18n === 'zh-tw'">繁體中文</el-dropdown-item>
+					<el-dropdown-item command="zh-TW" :disabled="state.disabledI18n === 'zh-TW'">繁體中文</el-dropdown-item>
 				</el-dropdown-menu>
 			</template>
 		</el-dropdown>
@@ -125,10 +125,10 @@ const { themeConfig } = storeToRefs(storesThemeConfig);
 const searchRef = ref();
 const onlineUserRef = ref();
 const changePasswordRef = ref();
-const upgradeInfoRef = ref();
+const upgradeInfoRef = ref()
 const state = reactive({
 	isScreenfull: false,
-	disabledI18n: 'zh-cn',
+	disabledI18n: 'zh-CN',
 	disabledSize: 'large',
 	noticeList: [] as any, // 站内信列表
 });

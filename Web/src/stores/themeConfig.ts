@@ -142,8 +142,8 @@ export const useThemeConfig = defineStore('themeConfig', {
 			globalViceTitleMsg: '站在巨人肩膀上的 .NET 通用权限开发框架',
 			// 版权和备案文字
 			copyright: 'Copyright © 2021-Present Admin.NET All rights reserved.',
-			// 默认初始语言，可选值"<zh-cn|en|zh-tw>"，默认 zh-cn
-			globalI18n: 'zh-cn',
+			// 默认初始语言，可选值"<zh-CN|en|zh-TW>"，默认 zh-CN
+			globalI18n: 'zh-CN',
 			// 默认全局组件大小，可选值"<large|'default'|small>"，默认 'large'
 			globalComponentSize: 'small',
 			// 系统 logo 地址

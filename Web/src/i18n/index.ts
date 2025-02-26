@@ -145,7 +145,7 @@ export const i18n = createI18n({
 	silentFallbackWarn: true,
 	fallbackWarn: false,
 	locale: themeConfig.value.globalI18n,
-	fallbackLocale: enLocale.name,
+	fallbackLocale: "zh-CN",
 	messages,
 	globalInjection: true,
 });
