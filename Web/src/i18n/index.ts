@@ -2,7 +2,7 @@ import { createI18n } from 'vue-i18n';
 import pinia from '/@/stores/index';
 import { storeToRefs } from 'pinia';
 import { useThemeConfig } from '/@/stores/themeConfig';
-
+import type { CountryCode } from 'vue3-flag-icons';
 // 定义语言国际化内容
 
 /**
@@ -176,5 +176,5 @@ export const iso_3166_1_CountryList = {
  * @returns 国家代码
  */
 export const getCountryCode = (locale: string) => {
-	return iso_3166_1_CountryList[locale as keyof typeof iso_3166_1_CountryList];
+	return iso_3166_1_CountryList[locale as keyof typeof iso_3166_1_CountryList] as CountryCode;
 }
