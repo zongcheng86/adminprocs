@@ -378,6 +378,9 @@ const checkTableColumnVisible = (tableColumnName: any) => {
 			  return checkTableColumnVisible(`@Model.LowerClassName:${column.field}`);
 			},
 		},
+		@if(@Model.TableField.Any(x=>x.Statistical == "Y")||@Model.TableField.Any(x=>x.IsGroupBy == "Y")){
+		@:showFooter: true, // ✅ 正确控制表尾显示
+		}
 	}
 );
 
