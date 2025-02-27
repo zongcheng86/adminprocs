@@ -235,7 +235,7 @@ import ModifyRecord from '/@@/components/table/modifyRecord.vue';
 @:import { @(@Model.ClassName), @(@Model.ClassName)Input, @(@Model.ClassName)Output } from '/@@/api-services/models';
 
 } else {
-@:import { page@(@Model.ClassName), delete@(@Model.ClassName) } from '/@@/api/@(@Model.PagePath)/@(@Model.LowerClassName)';
+@:import { page@(@Model.ClassName), delete@(@Model.ClassName), get@(@Model.ClassName)TotalSum } from '/@@/api/@(@Model.PagePath)/@(@Model.LowerClassName)';
 foreach (var column in Model.QueryWhetherList){
 	if(@column.EffectType == "ForeignKey"){
 @:import { get@(@column.FkEntityName)@(@column.PropertyName)Dropdown } from '/@@/api/@(@Model.PagePath)/@(@Model.LowerClassName)';
@@ -278,6 +278,7 @@ const state = reactive({
 		pageSize: 50 as number,
 		defaultSort: { field: 'Id', order: 'asc', descStr: 'desc' },
 	},
+	totalSum:[] as any,
 	visible: false,
 	title: '',
 });
@@ -337,6 +338,26 @@ const checkTableColumnVisible = (tableColumnName: any) => {
 			}
 			{ title: '操作', fixed: 'right', width: 180, showOverflow: true, slots: { default: 'row_buttons' } },
 		],
+		@if(@Model.TableField.Any(x=>x.Statistical == "Y")){
+		@:footerMethod: ({ columns, data }) => {
+		@:	const totalSum=state.totalSum[0];
+		@:	return [
+		@:		columns.map((column, colIndex) => {
+		@:			if (colIndex === 0) {
+		@:				return `合计：`
+		@:			}
+		@foreach (var column in Model.TableField){
+		if (@column.Statistical == "Y"){
+		@:			if (column.field === '@(@column.LowerPropertyName)') {
+		@:				// 计算表格内总和
+		@:				return `${data.reduce((sum, row) => sum + (row.@(@column.LowerPropertyName) || 0), 0)}/总数：${totalSum.@(@column.LowerPropertyName)}`
+		@:			}
+		}
+		}
+		@:		})
+		@:	]
+		@:},
+		}
 	},
 	// vxeGrid配置参数(此处可覆写任何参数)，参考vxe-table官方文档
 	{
@@ -377,6 +398,14 @@ const handleQueryApi = async (page: VxeGridPropTypes.ProxyAjaxQueryPageParams, s
 // 查询操作
 const handleQuery = async (reset = false) => {
 	options.loading = true;
+	@if(@Model.TableField.Any(x=>x.Statistical == "Y")){
+	@if (@Model.IsApiService) {
+	@:state.totalSum =getAPI(@(@Model.ClassName)Api).api@(@Model.ClassName)GetTotalSumPost(params).data.result;
+	}
+	} else {
+	@:state.totalSum =(await get@(@Model.ClassName)TotalSum(state.queryParams)).data.result;
+	}
+	}
 	reset ? await xGrid.value?.commitProxy('reload') : await xGrid.value?.commitProxy('query');
 	options.loading = false;
 };
