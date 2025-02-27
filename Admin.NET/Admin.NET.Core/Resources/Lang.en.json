@@ -64,5 +64,7 @@
     "任务管理": "Jobs",
     "项目报表": "reports",
     "计划管理": "Schedule",
-    "文档管理": "Documents"
+    "文档管理": "Documents",
+    "帮助文档": "Help",
+    "关于项目": "Project"
 }
