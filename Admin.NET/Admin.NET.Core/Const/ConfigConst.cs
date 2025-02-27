@@ -41,15 +41,15 @@ public class ConfigConst
     /// </summary>
     public const string SysSingleLogin = "sys_single_login";
 
-    /// <summary>
-    /// 登录二次验证
-    /// </summary>
-    public const string SysSecondVer = "sys_second_ver";
+    ///// <summary>
+    ///// 登录二次验证
+    ///// </summary>
+    //public const string SysSecondVer = "sys_second_ver";
 
-    /// <summary>
-    /// 图形验证码
-    /// </summary>
-    public const string SysCaptcha = "sys_captcha";
+    ///// <summary>
+    ///// 图形验证码
+    ///// </summary>
+    //public const string SysCaptcha = "sys_captcha";
 
     /// <summary>
     /// Token过期时间

@@ -15,15 +15,12 @@ public class GoViewSysService : IDynamicApiController
 {
     private readonly SysAuthService _sysAuthService;
     private readonly SqlSugarRepository<SysUser> _sysUserRep;
-    private readonly SysCacheService _sysCacheService;
 
     public GoViewSysService(SysAuthService sysAuthService,
-        SqlSugarRepository<SysUser> sysUserRep,
-        SysCacheService sysCacheService)
+        SqlSugarRepository<SysUser> sysUserRep)
     {
         _sysAuthService = sysAuthService;
         _sysUserRep = sysUserRep;
-        _sysCacheService = sysCacheService;
     }
 
     /// <summary>
@@ -37,16 +34,12 @@ public class GoViewSysService : IDynamicApiController
         // 设置默认租户
         input.TenantId ??= SqlSugarConst.DefaultTenantId;
 
-        _sysCacheService.Set($"{CacheConst.KeyConfig}{ConfigConst.SysCaptcha}", false);
-
         input.Password = CryptogramUtil.SM2Encrypt(input.Password);
         var loginResult = await _sysAuthService.Login(new LoginInput()
         {
             Account = input.Username,
             Password = input.Password,
         });
-
-        _sysCacheService.Remove($"{CacheConst.KeyConfig}{ConfigConst.SysCaptcha}");
 
         var sysUser = await _sysUserRep.AsQueryable().ClearFilter().FirstAsync(u => u.Account.Equals(input.Username));
         return new GoViewLoginOutput()
