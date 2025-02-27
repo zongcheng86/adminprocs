@@ -201,7 +201,7 @@ const getCaptcha = async () => {
 
 // 获取时间
 const currentTime = computed(() => {
-	return formatAxis(new Date());
+	return formatAxis(new Date(), t);
 });
 
 // 登录
