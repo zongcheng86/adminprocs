@@ -19,12 +19,17 @@ export default {
 		codeNeed: '認証コードを入力してください',
 		splitslive: 'スライダーを押してください',
 		success: '認証成功',
+		loginfail: 'ログインに失敗しました。アカウント名とパスワードを確認してください',
+		notprivilege: '申し訳ありません。ログイン権限がありません',
+		captchaExpired: 'コードが期限切れ',
 	},
 	mobile: {
 		placeholder1: '携帯電話番号を入力してください',
 		placeholder2: '認証コードを入力してください',
 		codeText: 'コードを取得',
 		btnText: 'ログイン',
+		loginfail: 'ログインに失敗しました。アカウント名を確認してください',
+		retry: '{duration}秒後にコードを再要求します',
 		msgText:
 			'重要なお知らせ：Google、Microsoft Edge バージョン79.0.1072.62以上、および360ブラウザの高速モードの使用を推奨します',
 	},

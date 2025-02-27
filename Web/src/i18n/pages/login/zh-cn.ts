@@ -18,7 +18,10 @@ export default {
 		passwordneed: '请输入密码',
 		codeNeed: '请输入验证码',
 		splitslive: '请按住滑块拖动',
+		loginfail: '登录失败，请检查账号密码！',
+		notprivilege: '抱歉，您没有登录权限',
 		success: '验证通过',
+		captchaExpired: '验证码已过期',
 	},
 	mobile: {
 		placeholder1: '请输入手机号',
@@ -26,6 +29,8 @@ export default {
 		codeText: '获取验证码',
 		btnText: '登 录',
 		msgText: '* 温馨提示：建议使用谷歌、Microsoft Edge，版本 79.0.1072.62 及以上浏览器，360浏览器请使用极速模式',
+		loginfail: '登录失败，请检查账号！',
+		retry: '{duration}秒后重新获取',
 	},
 	scan: {
 		text: '打开手机扫一扫，快速登录/注册',

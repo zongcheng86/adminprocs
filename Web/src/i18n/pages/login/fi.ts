@@ -19,12 +19,17 @@ export default {
 		codeNeed: 'Syötä vahvistuskoodi',
 		splitslive: 'Sulje liukusäädin',
 		success: 'Vahvistus onnistui',
+		loginfail: 'Kirjautuminen epäonnistui, tarkista käyttäjätunnus ja salasana',
+		notprivilege: 'Anteeksi, sinulla ei ole kirjautumisluottoa',
+		captchaExpired: 'koodi vanhentunut',
 	},
 	mobile: {
 		placeholder1: 'Syötä matkapuhelinnumero',
 		placeholder2: 'Syötä vahvistuskoodi',
 		codeText: 'Hanki koodi',
 		btnText: 'Kirjaudu sisään',
+		loginfail: 'Kirjautuminen epäonnistui, tarkista käyttäjätunnus',
+		retry: '{duration} sekunnin kuluttua koodi pyydetään uudestaan',
 		msgText:
 			'Tärkeä huomautus: on suositeltavaa käyttää Google-, Microsoft Edge -versiota 79.0.1072.62 tai uudempaa ja 360-selainta nopeustilassa',
 	},

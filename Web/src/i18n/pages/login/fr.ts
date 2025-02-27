@@ -19,12 +19,17 @@ export default {
 		codeNeed: 'Veuillez saisir le code de vérification',
 		splitslive: 'Veuillez maintenir le curseur',
 		success: 'Vérification réussie',
+		loginfail: 'Connexion échouée, veuillez vérifier vos informations de connexion',
+		notprivilege: 'Désolé, vous n\'avez pas de permission de connexion',
+		captchaExpired: 'code expiré',
 	},
 	mobile: {
 		placeholder1: 'Veuillez saisir le numéro de téléphone mobile',
 		placeholder2: 'Veuillez saisir le code de vérification',
 		codeText: 'Obtenir le code',
 		btnText: 'Se connecter',
+		loginfail: 'Connexion échouée, veuillez vérifier votre compte',
+		retry: '{duration} secondes après que le code soit demandé à nouveau',
 		msgText:
 			'Conseil important : il est recommandé d\'utiliser Google, Microsoft Edge version 79.0.1072.62 ou supérieure et le navigateur 360 en mode rapide',
 	},

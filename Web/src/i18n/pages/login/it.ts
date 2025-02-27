@@ -19,12 +19,17 @@ export default {
 		codeNeed: 'Inserisci il codice di verifica',
 		splitslive: 'Tieni premuto lo scorrimento',
 		success: 'Verifica superata',
+		loginfail: 'Accesso fallito, per favore controlla le tue credenziali',
+		notprivilege: 'Scusa, non hai permesso di accesso',
+		captchaExpired: 'codice scaduto',
 	},
 	mobile: {
 		placeholder1: 'Inserisci il numero di cellulare',
 		placeholder2: 'Inserisci il codice di verifica',
 		codeText: 'Ottieni codice',
 		btnText: 'Accedi',
+		loginfail: 'Accesso fallito, per favore controlla le tue credenziali',
+		retry: '{duration} secondi dopo che il codice viene richiesto di nuovo',
 		msgText:
 			'Suggerimento importante: si consiglia di utilizzare Google, Microsoft Edge versione 79.0.1072.62 o superiore e il browser 360 in modalità veloce',
 	},

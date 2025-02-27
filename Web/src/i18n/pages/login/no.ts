@@ -19,12 +19,17 @@ export default {
 		codeNeed: 'Vennligst skriv inn bekreftelseskoden',
 		splitslive: 'Vennligst trykk på skjermen',
 		success: 'Bekreftelse vellykket',
+		loginfail: 'Innlogging feilet, vennligst sjekk ditt brukernavn og passord',
+		notprivilege: 'Beklager, du har ikke tilgang til å logge inn',
+		captchaExpired: 'koden utløpt',
 	},
 	mobile: {
 		placeholder1: 'Vennligst skriv inn mobilnummer',
 		placeholder2: 'Vennligst skriv inn bekreftelseskoden',
 		codeText: 'Få kode',
 		btnText: 'Logg inn',
+		loginfail: 'Innlogging feilet, vennligst sjekk ditt brukernavn',
+		retry: '{duration} sekunder etter at koden blir bedt om igjen',
 		msgText:
 			'Viktig merknad: det anbefales å bruke Google, Microsoft Edge versjon 79.0.1072.62 eller nyere, og 360-nettleseren i hurtigmodus',
 	},

@@ -51,13 +51,18 @@ import { SysSmsApi, SysAuthApi } from '/@/api-services/api';
 const route = useRoute();
 const router = useRouter();
 const { t } = useI18n();
+const btnText = t('message.mobile.codeText');
+const phoneText = t('message.mobile.placeholder1');
+const codeText = t('message.mobile.codeText');
+const loginFail = t('message.mobile.loginfail');
+const notPrivilege = t('message.account.notprivilege');
 
 const state = reactive({
 	ruleForm: {
 		phone: '',
 		code: '',
 	},
-	btnText: '获取验证码',
+	btnText: btnText,
 	loading: false,
 	disabled: false,
 	timer: null as any,
@@ -67,7 +72,7 @@ const state = reactive({
 const getSmsCode = async () => {
 	state.ruleForm.code = '';
 	if (!verifyPhone(state.ruleForm.phone)) {
-		ElMessage.error('请正确输入手机号码！');
+		ElMessage.error(phoneText);
 		return;
 	}
 
@@ -83,9 +88,9 @@ const getSmsCode = async () => {
 	var duration = 60;
 	state.timer = setInterval(() => {
 		duration--;
-		state.btnText = `${duration} 秒后重新获取`;
+		state.btnText = t('message.mobile.retry', { duration });
 		if (duration <= 0) {
-			state.btnText = '获取验证码';
+			state.btnText = codeText;
 			state.disabled = false; // 恢复按钮可以点击
 			clearInterval(state.timer); // 清除掉定时器
 		}
@@ -97,7 +102,7 @@ const onSignIn = async () => {
 	const host = route.query.host ?? location.host;
 	var res = await getAPI(SysAuthApi).apiSysAuthLoginPhonePost({ ...state.ruleForm, host: host });
 	if (res.data.result?.accessToken == undefined) {
-		ElMessage.error('登录失败，请检查账号！');
+		ElMessage.error(loginFail);
 		return;
 	}
 
@@ -120,7 +125,7 @@ const saveTokenAndInitRoutes = async (accessToken: string | any) => {
 // 登录成功后的跳转
 const signInSuccess = (isNoPower: boolean | undefined) => {
 	if (isNoPower) {
-		ElMessage.warning('抱歉，您没有登录权限');
+		ElMessage.warning(notPrivilege);
 		clearTokens(); // 清空Token缓存
 	} else {
 		// 初始化登录成功时间问候语

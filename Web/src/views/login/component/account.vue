@@ -1,8 +1,8 @@
 <template>
-	<el-tooltip :visible="state.capsLockVisible" effect="light" content="大写锁定已打开" placement="top">
+	<el-tooltip :visible="state.capsLockVisible" effect="light" :content="t('message.account.lockTag')" placement="top">
 		<el-form ref="ruleFormRef" :model="state.ruleForm" size="large" :rules="state.rules" class="login-content-form">
 			<el-form-item class="login-animation1" prop="account">
-				<el-input ref="accountRef" text placeholder="请输入账号" v-model="state.ruleForm.account" clearable autocomplete="off" @keyup.enter.native="handleSignIn">
+				<el-input ref="accountRef" text :placeholder="t('message.account.accountneed')" v-model="state.ruleForm.account" clearable autocomplete="off" @keyup.enter.native="handleSignIn">
 					<template #prefix>
 						<el-icon>
 							<ele-User />
@@ -11,7 +11,7 @@
 				</el-input>
 			</el-form-item>
 			<el-form-item class="login-animation2" prop="password">
-				<el-input ref="passwordRef" :type="state.isShowPassword ? 'text' : 'password'" placeholder="请输入密码" v-model="state.ruleForm.password" autocomplete="off" @keyup.enter.native="handleSignIn">
+				<el-input ref="passwordRef" :type="state.isShowPassword ? 'text' : 'password'" :placeholder="t('message.account.passwordneed')" v-model="state.ruleForm.password" autocomplete="off" @keyup.enter.native="handleSignIn">
 					<template #prefix>
 						<el-icon>
 							<ele-Unlock />
@@ -69,8 +69,8 @@
 				ref="dragRef"
 				:imgsrc="state.rotateVerifyImg"
 				v-model:isPassing="state.isPassRotate"
-				text="请按住滑块拖动"
-				successText="验证通过"
+				:text="t('message.account.splitslive')"
+				:successText="t('message.account.success')"
 				handlerIcon="fa fa-angle-double-right"
 				successIcon="fa fa-hand-peace-o"
 				@passcallback="passRotateVerify"
@@ -111,6 +111,11 @@ const ruleFormRef = ref();
 const accountRef = ref<InputInstance>();
 const passwordRef = ref<InputInstance>();
 const codeRef = ref<InputInstance>();
+const accountNeed = t('message.account.accountneed');
+const passwordNeed = t('message.account.passwordneed');
+const codeNeed = t('message.account.codeNeed');
+const loginFail = t('message.account.loginfail');
+const notPrivilege = t('message.account.notprivilege');
 
 const dragRef: any = ref(null);
 const state = reactive({
@@ -122,9 +127,9 @@ const state = reactive({
 		codeId: 0 as any,
 	},
 	rules: {
-		account: [{ required: true, message: '请输入用户名', trigger: 'blur' }],
-		password: [{ required: true, message: '请输入密码', trigger: 'blur' }],
-		// code: [{ required: true, message: '请输入验证码', trigger: 'blur' }],
+		account: [{ required: true, message: accountNeed, trigger: 'blur' }],
+		password: [{ required: true, message: passwordNeed, trigger: 'blur' }],
+		code: [{ required: true, message: codeNeed, trigger: 'blur' }],
 	},
 	loading: {
 		signIn: false,
@@ -225,7 +230,7 @@ const onSignIn = async () => {
 			}
 			if (res.data.result?.accessToken == undefined) {
 				getCaptcha(); // 重新获取验证码
-				ElMessage.error('登录失败，请检查账号！');
+				ElMessage.error(loginFail);
 				return;
 			}
 			await saveTokenAndInitRoutes(res.data.result?.accessToken);
@@ -250,7 +255,7 @@ const saveTokenAndInitRoutes = async (accessToken: string | any) => {
 // 登录成功后的跳转
 const signInSuccess = (isNoPower: boolean | undefined) => {
 	if (isNoPower) {
-		ElMessage.warning('抱歉，您没有登录权限');
+		ElMessage.warning(notPrivilege);
 		clearTokens(); // 清空Token缓存
 	} else {
 		// 初始化登录成功时间问候语
@@ -394,7 +399,7 @@ defineExpose({ saveTokenAndInitRoutes });
 	.login-content-code-expired {
 		@extend .login-content-code;
 		&::before {
-			content: '验证码已过期';
+			content: t('message.account.captchaExpired');
 			position: absolute;
 			top: 0;
 			left: 0;

@@ -19,12 +19,17 @@ export default {
 		codeNeed: 'Proszę wprowadzić kod weryfikacyjny',
 		splitslive: 'Proszę nacisnąć ekran',
 		success: 'Weryfikacja przeszła pomyślnie',
+		loginfail: 'Logowanie nie powiodło się, sprawdź swoje poświadczenia',
+		notprivilege: 'Przepraszamy, nie masz uprawnień do logowania',
+		captchaExpired: 'kod wygasł',
 	},
 	mobile: {
 		placeholder1: 'Proszę wprowadzić numer telefonu komórkowego',
 		placeholder2: 'Proszę wprowadzić kod weryfikacyjny',
 		codeText: 'Otrzymaj kod',
 		btnText: 'Zaloguj się',
+		loginfail: 'Logowanie nie powiodło się, sprawdź swoje poświadczenia',
+		retry: '{duration} sekund po ponownym żądaniu kodu',
 		msgText:
 			'Ważna informacja: zaleca się korzystanie z przeglądarki Google, Microsoft Edge w wersji 79.0.1072.62 lub nowszej oraz przeglądarki 360 w trybie szybkim',
 	},

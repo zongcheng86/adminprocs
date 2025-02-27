@@ -19,12 +19,17 @@ export default {
 		codeNeed: '請輸入驗證碼',
 		splitslive: '請按住滑塊拖動',
 		success: '驗證通過',
+		loginfail: '登入失敗，請檢查帳號密碼！',
+		notprivilege: '抱歉，您沒有登入權限',
+		captchaExpired: '驗證碼已過期',
 	},
 	mobile: {
 		placeholder1: '請輸入手機號',
 		placeholder2: '請輸入驗證碼',
 		codeText: '獲取驗證碼',
 		btnText: '登入',
+		loginfail: '登入失敗，請檢查帳號！',
+		retry: '{duration}秒後重新獲取',
 		msgText: '* 溫馨提示：建議使用穀歌、Microsoft Edge，版本79.0.1072.62及以上瀏覽器，360瀏覽器請使用極速模式',
 	},
 	scan: {

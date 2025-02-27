@@ -98,9 +98,9 @@ public class AggregationBuilder
         return fields
             .Where(f => !string.IsNullOrWhiteSpace(f))
             .Select(f => f.Trim())
-            .Where(f => targetType.GetProperty(
-                targetType == typeof(UsagetokenOutput) ?
-                $"{f}Sum" : f) != null)
+            // .Where(f => targetType.GetProperty(
+            //     targetType == typeof(UsagetokenOutput) ?
+            //     $"{f}Sum" : f) != null)
             .ToList();
     }
 }

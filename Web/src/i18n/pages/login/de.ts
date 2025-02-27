@@ -19,6 +19,9 @@ export default {
 		codeNeed: 'Bitte geben Sie den Verifizierungscode ein',
 		splitslive: 'Bitte halten Sie den Schieberegler fest',
 		success: 'Überprüfung erfolgreich',
+		loginfail: 'Anmeldung fehlgeschlagen, bitte überprüfen Sie Ihre Anmeldeinformationen',
+		notprivilege: 'Entschuldigung, Sie haben keine Anmeldeberechtigung',
+		captchaExpired: 'Code abgelaufen',
 	},
 	mobile: {
 		placeholder1: 'Bitte Mobiltelefonnummer eingeben',
@@ -27,6 +30,8 @@ export default {
 		btnText: 'Anmelden',
 		msgText:
 			'Wichtiger Hinweis: Es wird empfohlen, Google, Microsoft Edge Version 79.0.1072.62 oder höher und den 360-Browser im Schnellmodus zu verwenden',
+		loginfail: 'Anmeldung fehlgeschlagen, bitte überprüfen Sie Ihre Anmeldeinformationen',
+		retry: '{duration} Sekunden nachdem der Code erneut angefordert wird',
 	},
 	scan: {
 		text: 'Öffnen Sie Ihr Mobiltelefon zum Scannen und melden Sie sich schnell an / registrieren Sie sich',

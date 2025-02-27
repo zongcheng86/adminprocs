@@ -19,12 +19,17 @@ export default {
 		codeNeed: 'Por favor, introduce el código de verificación',
 		splitslive: 'Por favor, mantén el deslizador',
 		success: 'Verificación superada',
+		loginfail: 'Inicio de sesión fallido, por favor, verifica tus credenciales',
+		notprivilege: 'Lo siento, no tienes permiso para iniciar sesión',
+		captchaExpired: 'código expirado',
 	},
 	mobile: {
 		placeholder1: 'Por favor, introduce el número de teléfono móvil',
 		placeholder2: 'Por favor, introduce el código de verificación',
 		codeText: 'Obtener código',
 		btnText: 'Iniciar sesión',
+		loginfail: 'Inicio de sesión fallido, por favor, verifica tus credenciales',
+		retry: '{duration} segundos después de que se solicite el código nuevamente',
 		msgText:
 			'Consejo importante: se recomienda usar Google, Microsoft Edge versión 79.0.1072.62 o superior y el navegador 360 en modo rápido',
 	},
