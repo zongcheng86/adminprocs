@@ -21,7 +21,7 @@
 					<el-dropdown-item v-for="(value,key) in languageList" :key="key" :command="key" :disabled="state.disabledI18n === key">
 						<div class="flex items-center">
 							<div class="mr-2">
-								<FlagIcon :code="getCountryCode(key)" :size="24" />
+								<FlagIcon :code="getCountryCode(key)" :size="18" />
 							</div>
 							<div style="margin-left:10px;">
 								{{value}}

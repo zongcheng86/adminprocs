@@ -110,9 +110,9 @@ public partial class SysCodeGenConfig : EntityBase
     public string? DictTypeCode { get; set; }
 
     /// <summary>
-    /// 列表是否缩进（字典）
+    /// 是否缩进列表（字典）
     /// </summary>
-    [SugarColumn(ColumnDescription = "列表是否缩进", Length = 8)]
+    [SugarColumn(ColumnDescription = "是否缩进列表", Length = 8)]
     [MaxLength(8)]
     public string? WhetherRetract { get; set; }
 
@@ -136,10 +136,11 @@ public partial class SysCodeGenConfig : EntityBase
     [SugarColumn(ColumnDescription = "是否是统计字段", Length = 8)]
     [MaxLength(8)]
     public string? Statistical { get; set; }
+
     /// <summary>
-    /// 是否是GroupBy字段
+    /// 是否是分组字段
     /// </summary>
-    [SugarColumn(ColumnDescription = "是否是GroupBy字段", Length = 8)]
+    [SugarColumn(ColumnDescription = "是否是分组字段", Length = 8)]
     [MaxLength(8)]
     public string? IsGroupBy { get; set; }
 
