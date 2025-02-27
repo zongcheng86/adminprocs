@@ -26,7 +26,6 @@ using OfficeOpenXml.FormulaParsing.Excel.Functions.Text;
         }
     }
 }
-using @(@Model.NameSpace).Entity;
 
 namespace @Model.NameSpace;
 
@@ -234,7 +233,7 @@ if (@column.ColumnKey == "True"){
     public async Task<List<@(@Model.ClassName)Output>> GetAggregTotalSum(Page@(@Model.ClassName)Input input)
     {
         
-        var query = @(@Model.ClassName)Mid.GetQuery(_@(@Model.LowerClassName)Rep, input)
+        var query = @(@Model.ClassName)Mid.GetQuery(_@(@Model.LowerClassName)Rep, input);
         // 输入参数示例
         //input = new Page@(@Model.ClassName)Input
         //{
