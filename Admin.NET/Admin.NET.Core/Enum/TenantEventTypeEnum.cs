@@ -28,5 +28,5 @@ public enum TenantEventTypeEnum
     /// 删除租户
     /// </summary>
     [Description("删除租户")]
-    Delete = 2,   
+    Delete = 2,
 }
