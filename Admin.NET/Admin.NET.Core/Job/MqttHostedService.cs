@@ -46,7 +46,7 @@ public class MqttHostedService(IOptions<MqttOptions> mqttOptions) : IHostedServi
         var options = new MqttServerOptionsBuilder()
             .WithDefaultEndpoint() // 默认地址127.0.0.1
             .WithDefaultEndpointPort(_mqttOptions.Port) // 端口号
-            //.WithDefaultEndpointBoundIPAddress(_mqttOptions.IPAddress) // IP地址
+                                                        //.WithDefaultEndpointBoundIPAddress(_mqttOptions.IPAddress) // IP地址
             .WithConnectionBacklog(_mqttOptions.ConnectionBacklog) // 最大连接数
             .WithPersistentSessions()
             .Build();
