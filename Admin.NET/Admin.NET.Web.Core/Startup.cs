@@ -47,8 +47,6 @@ public class Startup : AppStartup
 
         // 缓存注册
         services.AddCache();
-        // SqlSugar
-        services.AddSqlSugar();
         // JWT
         services.AddJwt<JwtHandler>(enableGlobalAuthorize: true, jwtBearerConfigure: options =>
         {
@@ -111,7 +109,7 @@ public class Startup : AppStartup
         ;
 
         services.AddControllersWithViews()
-            .AddAppLocalization()
+            .AddAppLocalization(settings => { services.AddJsonLocalization(options => options.ResourcesPath = settings.ResourcesPath); })
             .AddNewtonsoftJson(options => SetNewtonsoftJsonSetting(options.SerializerSettings))
             //.AddXmlSerializerFormatters()
             //.AddXmlDataContractSerializerFormatters()
@@ -120,6 +118,8 @@ public class Startup : AppStartup
             {
                 options.JsonSerializerOptions.Encoder = JavaScriptEncoder.Create(UnicodeRanges.All); // 禁止Unicode转码
             });
+        // SqlSugar
+        services.AddSqlSugar();
 
         // 三方授权登录OAuth
         services.AddOAuth();
