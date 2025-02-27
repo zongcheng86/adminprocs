@@ -189,7 +189,17 @@ export default {
 		unlock: '上滑解锁',
 		confirm: '确认',
 		needPassword: '请输入密码',
-
+		chooseStyle: '请选择',
+		style1: '风格1',
+		style4: '风格4',
+		style5: '风格5',
+		round: '圆角',
+		card: '卡片',
+		horizontal: '水平',
+		vertical: '垂直',
+		chineseTraditionalColors: '中国传统颜色',
+		themeColorCopied: '主题色已复制',
+		globalThemePrimaryColorCannotBeEmpty: '全局主题 primary 颜色值不能为空',
 	},
 	upgrade: {
 		title: '新版本升级',
