@@ -95,6 +95,11 @@ public class MenuOutput
     /// 菜单子项
     /// </summary>
     public List<MenuOutput> Children { get; set; }
+
+    /// <summary>
+    /// 国际化名称
+    /// </summary>
+    public string? I18nName { get; set; }
 }
 
 /// <summary>
