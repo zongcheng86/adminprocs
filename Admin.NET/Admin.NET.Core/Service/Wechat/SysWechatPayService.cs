@@ -304,7 +304,7 @@ public class SysWechatPayService : IDynamicApiController, ITransient
         if (wechatPayOld == null || wechatPayOld.TradeState != wechatPayNew.TradeState)
         {
             // 没必要等所有回调事件处理完再返回给微信，开一个Task执行
-            Task.Run(async () =>
+            _ = Task.Run(async () =>
             {
                 foreach (var eh in wechatPayEventHandlers)
                 {
@@ -318,7 +318,7 @@ public class SysWechatPayService : IDynamicApiController, ITransient
                         $"GetPayInfoFromWechat 中执行微信支付回调{eh.GetType().Name}出错".LogError(ex);
                     }
                 }
-            }).Start();
+            });
         }
         // 下面这里创建一个新的对象，是因为不想把全部字段都返回
         wechatPayNew = new SysWechatPay()
@@ -372,13 +372,13 @@ public class SysWechatPayService : IDynamicApiController, ITransient
             wechatPayNew.BankType = callbackResource.BankType; // 付款银行类型
             wechatPayNew.Total = callbackResource.Amount.Total; // 订单总金额
             wechatPayNew.PayerTotal = callbackResource.Amount.PayerTotal; // 用户支付金额
-            wechatPayNew.SuccessTime = callbackResource.SuccessTime; // 支付完成时间
+            wechatPayNew.SuccessTime = callbackResource.SuccessTime.DateTime; // 支付完成时间
 
             await _sysWechatPayRep.AsUpdateable(wechatPayNew).IgnoreColumns(true).ExecuteCommandAsync();
             // 因为这个是回调给微信的，所以这里没必要等所有回调事件处理完再返回给微信，开一个Task执行
             if (wechatPayOld.TradeState != wechatPayNew.TradeState)
             {
-                Task.Run(async () =>
+                _ = Task.Run(async () =>
                 {
                     foreach (var eh in wechatPayEventHandlers)
                     {
@@ -392,7 +392,7 @@ public class SysWechatPayService : IDynamicApiController, ITransient
                             $"PayCallBack 中执行微信支付回调{eh.GetType().Name}出错".LogError(ex);
                         }
                     }
-                }).Start();
+                });
             }
             return new WechatPayOutput()
             {
@@ -484,13 +484,13 @@ public class SysWechatPayService : IDynamicApiController, ITransient
             wechatPayNew.BankType = callbackResource.BankType; // 付款银行类型
             wechatPayNew.Total = callbackResource.Amount.Total; // 订单总金额
             wechatPayNew.PayerTotal = callbackResource.Amount.PayerTotal; // 用户支付金额
-            wechatPayNew.SuccessTime = callbackResource.SuccessTime; // 支付完成时间
+            wechatPayNew.SuccessTime = callbackResource.SuccessTime.DateTime; // 支付完成时间
 
             await _sysWechatPayRep.AsUpdateable(wechatPayNew).IgnoreColumns(true).ExecuteCommandAsync();
             // 因为这个是回调给微信的，所以这里没必要等所有回调事件处理完再返回给微信，开一个Task执行
             if (wechatPayOld.TradeState != wechatPayNew.TradeState)
             {
-                Task.Run(async () =>
+                _ = Task.Run(async () =>
                 {
                     foreach (var eh in wechatPayEventHandlers)
                     {
@@ -504,7 +504,7 @@ public class SysWechatPayService : IDynamicApiController, ITransient
                             $"PayPartnerCallBack 中执行微信支付回调{eh.GetType().Name}出错".LogError(ex);
                         }
                     }
-                }).Start();
+                });
             }
         }
     }
@@ -544,7 +544,7 @@ public class SysWechatPayService : IDynamicApiController, ITransient
             {
                 await this.GetPayInfoFromWechat(input.OutTradeNumber);
             }
-            catch (Exception ex) { }
+            catch { }
             throw Oops.Oh<Exception>($"JSAPI 退款申请失败（状态码：{response.GetRawStatus()}，错误代码：{response.ErrorCode}，错误描述：{response.ErrorMessage}）");
         }
 
@@ -628,7 +628,7 @@ public class SysWechatPayService : IDynamicApiController, ITransient
                 wechatPay.OpenId = response.Payer?.OpenId;// 付款用户OpenId
                 wechatPay.BankType = response.BankType; // 付款银行类型
                 wechatPay.PayerTotal = response.Amount?.PayerTotal; // 用户支付金额
-                wechatPay.SuccessTime = response.SuccessTime; // 支付完成时间
+                wechatPay.SuccessTime = response.SuccessTime?.DateTime; // 支付完成时间
                 await _sysWechatPayRep.AsUpdateable(wechatPay).IgnoreColumns(true).ExecuteCommandAsync();
                 return wechatPay.Adapt<WechatPayOutput>();
             }
@@ -671,7 +671,7 @@ public class SysWechatPayService : IDynamicApiController, ITransient
                 wechatPay.OpenId = response.Payer?.OpenId;// 付款用户OpenId
                 wechatPay.BankType = response.BankType; // 付款银行类型
                 wechatPay.PayerTotal = response.Amount?.PayerTotal; // 用户支付金额
-                wechatPay.SuccessTime = response.SuccessTime; // 支付完成时间
+                wechatPay.SuccessTime = response.SuccessTime?.DateTime; // 支付完成时间
                 await _sysWechatPayRep.AsUpdateable(wechatPay).IgnoreColumns(true).ExecuteCommandAsync();
                 return wechatPay.Adapt<WechatPayOutput>();
             }
@@ -720,7 +720,7 @@ public class SysWechatPayService : IDynamicApiController, ITransient
     /// 根据支付Id获取退款信息列表 🔖
     /// </summary>
     /// <param name="transactionId"></param>
-    /// <param name="outTradeNumber"><</param>
+    /// <param name="outTradeNumber"></param>
     /// <returns></returns>
     [DisplayName("根据支付Id获取退款信息列表")]
     public async Task<List<SysWechatRefund>> GetRefundList([FromQuery] string transactionId, [FromQuery] string outTradeNumber)
