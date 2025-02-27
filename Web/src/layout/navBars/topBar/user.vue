@@ -14,7 +14,7 @@
 		</el-dropdown>
 		<el-dropdown :show-timeout="70" :hide-timeout="50" trigger="click" @command="onLanguageChange">
 			<div class="layout-navbars-breadcrumb-user-icon">
-				<FlagIcon :code="currentCountryCode" square :size="16" :title="$t('message.user.title1')"/>
+				<FlagIcon :code="currentCountryCode" square :size="14" :title="$t('message.user.title1')"/>
 			</div>
 			<template #dropdown>
 				<el-dropdown-menu>
