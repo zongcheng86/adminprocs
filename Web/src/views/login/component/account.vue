@@ -61,12 +61,6 @@
 				</el-button>
 			</el-form-item>
 			<div class="font12 mt30 login-animation4 login-msg">{{ $t('message.mobile.msgText') }}</div>
-			<div>
-			<FlagIcon code="gr" />
-			<FlagIcon code="gb" :size="25" square />
-			<FlagIcon code="us" size="32" circle />
-			<FlagIcon code="fr" title="A flag icon" />
-		</div>
 			<!-- <el-button type="primary" round v-waves @click="weixinSignIn" :loading="state.loading.signIn"></el-button> -->
 		</el-form>
 	</el-tooltip>
@@ -96,7 +90,6 @@ import { storeToRefs } from 'pinia';
 
 import { accessTokenKey, clearTokens, feature, getAPI } from '/@/utils/axios-utils';
 import { SysAuthApi } from '/@/api-services/api';
-import FlagIcon from 'vue3-flag-icons'
 
 // 旋转图片滑块组件
 // import verifyImg from '/@/assets/logo-mini.svg';

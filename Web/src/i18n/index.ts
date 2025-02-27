@@ -102,6 +102,7 @@ export const languageList = {
 	'zh-TW': '繁體中文(台灣)',
 	'zh-HK': '繁體中文(香港)',
 };
+
 const itemize = { en: [], 'zh-CN': [], 'zh-TW': [], 'zh-HK': [], de: [], es: [], fi: [], fr: [], it: [], ja: [], ko: [], no: [], pl: [], pt: [], ru: [] };
 const modules: Record<string, any> = import.meta.glob('./**/*.ts', { eager: true });
 
@@ -149,3 +150,31 @@ export const i18n = createI18n({
 	messages,
 	globalInjection: true,
 });
+
+//iso 3166-1 国家代码
+export const iso_3166_1_CountryList = {
+	'de': 'de',
+	'en': 'us',
+	'es': 'es',
+	'fi': 'fi',
+	'fr': 'fr',
+	'it': 'it',
+	'ja': 'jp',
+	'ko': 'kr',
+	'no': 'no',
+	'pl': 'pl',
+	'pt': 'pt',
+	'ru': 'ru',
+	'zh-CN': 'cn',
+	'zh-TW': 'tw',
+	'zh-HK': 'hk',
+}
+
+/**
+ * 获取国家代码
+ * @param locale 语言
+ * @returns 国家代码
+ */
+export const getCountryCode = (locale: string) => {
+	return iso_3166_1_CountryList[locale as keyof typeof iso_3166_1_CountryList];
+}

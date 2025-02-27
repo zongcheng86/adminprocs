@@ -29,6 +29,7 @@ import sysDict from "/@/components/sysDict/sysDict.vue";
 
 // 关闭自动打印
 import { disAutoConnect } from 'vue-plugin-hiprint';
+import 'vue3-flag-icons/styles' 
 
 disAutoConnect();
 

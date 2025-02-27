@@ -103,16 +103,19 @@ onMounted(async () => {
 .login-container {
 	height: 100%;
 	background-color: rgba(53, 62, 84);
+
 	.login-left {
 		width: 50%;
 		height: 100%;
 		float: left;
 		justify-content: center;
+
 		.login-carousel {
 			position: relative;
 			top: 50%;
 			transform: translateY(-50%);
 		}
+
 		.login-left-logo {
 			display: flex;
 			align-items: center;
@@ -121,19 +124,23 @@ onMounted(async () => {
 			left: 30px;
 			z-index: 1;
 			animation: logoAnimation 0.3s ease;
+
 			img {
 				// width: 100px;
 				height: 64px;
 			}
+
 			.login-left-logo-text {
 				display: flex;
 				flex-direction: column;
+
 				span {
 					margin-left: 20px;
 					font-size: 28px;
 					font-weight: 700;
 					color: var(--next-color-white);
 				}
+
 				.login-left-logo-text-msg {
 					padding-top: 5px;
 					font-size: 14px;
@@ -141,6 +148,7 @@ onMounted(async () => {
 				}
 			}
 		}
+
 		.login-icon-group-icon {
 			width: 85%;
 			height: 85%;
@@ -150,6 +158,7 @@ onMounted(async () => {
 			transform: translateY(-50%) translate3d(0, 0, 0);
 		}
 	}
+
 	.login-right {
 		width: 50%;
 		float: right;
@@ -159,6 +168,7 @@ onMounted(async () => {
 		background-position: 50% calc(50% - 15px);
 		background-attachment: fixed;
 		background-repeat: no-repeat;
+
 		.login-right-warp {
 			border: 1px solid var(--el-color-primary-light-3);
 			border-radius: 3px;
@@ -166,12 +176,14 @@ onMounted(async () => {
 			position: relative;
 			overflow: hidden;
 			background-color: var(--el-color-white);
+
 			.login-right-warp-one,
 			.login-right-warp-two {
 				position: absolute;
 				display: block;
 				width: inherit;
 				height: inherit;
+
 				&::before,
 				&::after {
 					content: '';
@@ -179,6 +191,7 @@ onMounted(async () => {
 					z-index: 1;
 				}
 			}
+
 			.login-right-warp-one {
 				&::before {
 					filter: hue-rotate(0deg);
@@ -189,6 +202,7 @@ onMounted(async () => {
 					background: linear-gradient(90deg, transparent, var(--el-color-primary));
 					animation: loginLeft 3s linear infinite;
 				}
+
 				&::after {
 					filter: hue-rotate(0deg);
 					top: -100%;
@@ -200,6 +214,7 @@ onMounted(async () => {
 					animation-delay: 0.7s;
 				}
 			}
+
 			.login-right-warp-two {
 				&::before {
 					filter: hue-rotate(0deg);
@@ -211,6 +226,7 @@ onMounted(async () => {
 					animation: loginRight 3s linear infinite;
 					animation-delay: 1.4s;
 				}
+
 				&::after {
 					filter: hue-rotate(0deg);
 					bottom: -100%;
@@ -222,11 +238,13 @@ onMounted(async () => {
 					animation-delay: 2.1s;
 				}
 			}
+
 			.login-right-warp-main {
 				display: flex;
 				flex-direction: column;
 				height: 100%;
 				background-color: var(--el-color-white);
+
 				.login-right-warp-main-title {
 					height: 130px;
 					line-height: 130px;
@@ -238,9 +256,11 @@ onMounted(async () => {
 					animation-delay: 0.3s;
 					color: var(--el-color-primary);
 				}
+
 				.login-right-warp-main-form {
 					flex: 1;
 					padding: 0 50px 50px;
+
 					.login-content-main-scan {
 						position: absolute;
 						top: 0;
@@ -251,6 +271,7 @@ onMounted(async () => {
 						cursor: pointer;
 						transition: all ease 0.3s;
 						color: var(--el-color-primary);
+
 						&-delta {
 							position: absolute;
 							width: 35px;
@@ -261,11 +282,13 @@ onMounted(async () => {
 							background: var(--el-color-white);
 							transform: rotate(-45deg);
 						}
+
 						&:hover {
 							opacity: 1;
 							transition: all ease 0.3s;
 							color: var(--el-color-primary) !important;
 						}
+
 						i {
 							width: 47px;
 							height: 50px;
@@ -279,6 +302,7 @@ onMounted(async () => {
 				}
 			}
 		}
+
 		/* 在这里可以添加一个伪元素来覆盖原内容，实现磨砂效果 */
 		.login-right-warp::before {
 			content: '';
@@ -288,17 +312,19 @@ onMounted(async () => {
 			width: 100%;
 			height: 100%;
 			background-color: rgba(255, 255, 255, 1);
-			filter: blur(4px); /* 调整模糊半径以改变磨砂效果强度 */
+			filter: blur(4px);
+			/* 调整模糊半径以改变磨砂效果强度 */
 			z-index: 1;
 		}
 
 		/* 保持原有内容可见，放置在伪元素下方 */
-		.login-right-warp > * {
+		.login-right-warp>* {
 			position: relative;
 			z-index: 2;
 		}
 	}
 }
+
 .copyright,
 .icp {
 	position: absolute;
@@ -306,39 +332,48 @@ onMounted(async () => {
 	transform: translateX(-50%);
 	white-space: nowrap;
 }
+
 @media screen and (min-width: 1200px) {
 	.login-right-warp {
 		width: 500px;
 	}
+
 	.copyright,
 	.icp {
 		left: 75%;
 		color: var(--el-text-color-secondary);
 	}
+
 	.icp {
 		.el-link {
 			color: var(--el-text-color-secondary);
 		}
 	}
 }
+
 @media screen and (max-width: 1200px) {
+
 	.copyright,
 	.icp {
 		left: 50%;
 		color: var(--el-color-white);
 	}
+
 	.icp {
 		.el-link {
 			color: var(--el-color-white);
 		}
 	}
 }
+
 @media screen and (max-width: 580px) {
+
 	.copyright,
 	.icp {
 		left: 50%;
 		color: var(--el-text-color-secondary);
 	}
+
 	.icp {
 		.el-link {
 			color: var(--el-text-color-secondary);

@@ -14,13 +14,20 @@
 		</el-dropdown>
 		<el-dropdown :show-timeout="70" :hide-timeout="50" trigger="click" @command="onLanguageChange">
 			<div class="layout-navbars-breadcrumb-user-icon">
-				<i class="iconfont" :class="state.disabledI18n === 'en' ? 'icon-fuhao-yingwen' : 'icon-fuhao-zhongwen'" :title="$t('message.user.title1')"></i>
+				<FlagIcon :code="currentCountryCode" square :size="16" :title="$t('message.user.title1')"/>
 			</div>
 			<template #dropdown>
 				<el-dropdown-menu>
-					<el-dropdown-item command="zh-CN" :disabled="state.disabledI18n === 'zh-CN'">简体中文</el-dropdown-item>
-					<el-dropdown-item command="en" :disabled="state.disabledI18n === 'en'">English</el-dropdown-item>
-					<el-dropdown-item command="zh-TW" :disabled="state.disabledI18n === 'zh-TW'">繁體中文</el-dropdown-item>
+					<el-dropdown-item v-for="(value,key) in languageList" :key="key" :command="key" :disabled="state.disabledI18n === key">
+						<div class="flex items-center">
+							<div class="mr-2">
+								<FlagIcon :code="getCountryCode(key)" :size="24" />
+							</div>
+							<div style="margin-left:10px;">
+								{{value}}
+							</div>
+						</div>
+					</el-dropdown-item>
 				</el-dropdown-menu>
 			</template>
 		</el-dropdown>
@@ -48,21 +55,23 @@
 			<i class="iconfont" :title="state.isScreenfull ? $t('message.user.title6') : $t('message.user.title5')" :class="!state.isScreenfull ? 'icon-fullscreen' : 'icon-tuichuquanping'"></i>
 		</div>
 		<div class="layout-navbars-breadcrumb-user-icon mr10" @click="onOnlineUserClick">
-			<el-icon title="在线用户">
+			<el-icon :title="$t('message.list.onlineUser')">
 				<ele-User />
 			</el-icon>
 		</div>
+
 		<el-dropdown :show-timeout="70" :hide-timeout="50" size="large" @command="onHandleCommandClick">
 			<span class="layout-navbars-breadcrumb-user-link">
 				<el-tooltip effect="dark" placement="left">
 					<template #content>
-						账号：{{ userInfos.account }}<br />
-						姓名：{{ userInfos.realName }}<br />
-						电话：{{ userInfos.phone }}<br />
-						邮箱：{{ userInfos.email }}<br />
-						部门：{{ userInfos.orgName }}<br />
-						职位：{{ userInfos.posName }}<br />
+						{{$t('message.list.account')}}：{{ userInfos.account }}<br />
+						{{$t('message.list.realName')}}：{{ userInfos.realName }}<br />
+						{{$t('message.list.phone')}}：{{ userInfos.phone }}<br />
+						{{$t('message.list.email')}}：{{ userInfos.email }}<br />
+						{{$t('message.list.orgName')}}：{{ userInfos.orgName }}<br />
+						{{$t('message.list.positionText')}}：{{ userInfos.posName }}<br />
 					</template>
+
 					<img :src="userInfos.avatar" class="layout-navbars-breadcrumb-user-link-photo mr5" />
 				</el-tooltip>
 				{{ userInfos.realName == '' ? userInfos.account : userInfos.realName }}
@@ -107,6 +116,8 @@ import { Avatar, CircleCloseFilled, Loading, Lock } from '@element-plus/icons-vu
 
 import { clearAccessTokens, getAPI } from '/@/utils/axios-utils';
 import { SysAuthApi, SysNoticeApi, SysUpgradeApi, SysUserApi } from '/@/api-services/api';
+import { languageList, getCountryCode } from '/@/i18n';
+import FlagIcon from 'vue3-flag-icons'
 
 // 引入组件
 const UserNews = defineAsyncComponent(() => import('/@/layout/navBars/topBar/userNews.vue'));
@@ -125,10 +136,11 @@ const { themeConfig } = storeToRefs(storesThemeConfig);
 const searchRef = ref();
 const onlineUserRef = ref();
 const changePasswordRef = ref();
-const upgradeInfoRef = ref()
+const upgradeInfoRef = ref();
+const currentCountryCode = ref(getCountryCode(themeConfig.value.globalI18n));
 const state = reactive({
 	isScreenfull: false,
-	disabledI18n: 'zh-CN',
+	disabledI18n: 'zh-cn',
 	disabledSize: 'large',
 	noticeList: [] as any, // 站内信列表
 });
@@ -228,9 +240,11 @@ const onLanguageChange = (lang: string) => {
 	Local.remove('themeConfig');
 	themeConfig.value.globalI18n = lang;
 	Local.set('themeConfig', themeConfig.value);
+	currentCountryCode.value = getCountryCode(lang);
 	locale.value = lang;
 	other.useTitle();
 	initI18nOrSize('globalI18n', 'disabledI18n');
+	window.location.reload();
 };
 // 初始化组件大小/i18n
 const initI18nOrSize = (value: string, attr: string) => {
