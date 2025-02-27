@@ -12,7 +12,7 @@
 					<div class="card-header">
 						<div class="tree-h-flex">
 							<div class="tree-h-left">
-								<el-input :prefix-icon="Search" v-model="filterText" placeholder="API路由" />
+								<el-input :prefix-icon="Search" v-model="filterText" :placeholder="$t('message.list.apiRoute')" />
 							</div>
 						</div>
 					</div>
@@ -50,8 +50,8 @@
 			</el-card>
 			<template #footer>
 				<div style="margin-bottom: 20px; margin-right: 20px">
-					<el-button icon="ele-CircleCloseFilled" @click="cancel">取 消</el-button>
-					<el-button type="primary" icon="ele-CircleCheckFilled" @click="submit">确 定</el-button>
+					<el-button icon="ele-CircleCloseFilled" @click="cancel">{{ $t('message.list.cancelButtonText') }}</el-button>
+					<el-button type="primary" icon="ele-CircleCheckFilled" @click="submit">{{ $t('message.list.confirmButtonText') }}</el-button>
 				</div>
 			</template>
 		</el-drawer>
@@ -65,6 +65,10 @@ import { Search } from '@element-plus/icons-vue';
 
 import { getAPI } from '/@/utils/axios-utils';
 import { SysCommonApi, SysRoleApi } from '/@/api-services/api';
+import { useI18n } from 'vue-i18n';
+
+const { t } = useI18n();
+
 
 const filterText = ref('');
 const treeRef = ref<InstanceType<typeof ElTree>>();
@@ -103,7 +107,9 @@ const initTreeData = async () => {
 const openDrawer = async (row: any) => {
 	state.selectedTabName = 0;
 	state.roleId = row.id;
-	state.drawerTitle = '设置角色接口黑名单【' + row.name + '】';
+	state.drawerTitle = t('message.list.setApiBlacklist', { name: row.name });
+
+
 
 	state.loading = true;
 	// 获取已有接口资源
