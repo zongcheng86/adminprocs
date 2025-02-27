@@ -122,6 +122,7 @@ public class CodeGenConfig
     /// 是否是统计字段
     /// </summary>
     public string Statistical { get; set; }
+
     /// <summary>
     /// 是否是GroupBy字段
     /// </summary>
