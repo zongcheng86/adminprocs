@@ -91,16 +91,16 @@ public class AggregationBuilder
     /// <summary>
     /// 验证字段有效性
     /// </summary>
-    public static List<string> ValidateFields(string[] fields, Type targetType)
+    public static List<string> ValidateFields<T>(string[] fields, Type targetType)
     {
         if (fields == null || fields.Length == 0) return new List<string>();
 
         return fields
             .Where(f => !string.IsNullOrWhiteSpace(f))
             .Select(f => f.Trim())
-            // .Where(f => targetType.GetProperty(
-            //     targetType == typeof(UsagetokenOutput) ?
-            //     $"{f}Sum" : f) != null)
+            .Where(f => targetType.GetProperty(
+                targetType == typeof(T) ?
+                $"{f}Sum" : f) != null)
             .ToList();
     }
 }
