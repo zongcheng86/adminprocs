@@ -4,13 +4,16 @@
 //
 // 不得利用本项目从事危害国家安全、扰乱社会秩序、侵犯他人合法权益等法律法规禁止的活动！任何基于本项目二次开发而产生的一切法律纠纷和责任，我们不承担任何责任！
 
+using Furion.Localization;
+
 namespace Admin.NET.Core;
 
 /// <summary>
 /// 系统菜单表
 /// </summary>
 [SugarTable(null, "系统菜单表")]
-[SysTable]
+// [SysTable]
+[IncreTable]
 [SugarIndex("index_{table}_T", nameof(Title), OrderByType.Asc)]
 [SugarIndex("index_{table}_T2", nameof(Type), OrderByType.Asc)]
 public partial class SysMenu : EntityBase
@@ -125,6 +128,14 @@ public partial class SysMenu : EntityBase
     [SugarColumn(ColumnDescription = "备注", Length = 256)]
     [MaxLength(256)]
     public string? Remark { get; set; }
+
+    /// <summary>
+    /// 国际化名称
+    /// </summary>
+    [SugarColumn(IsIgnore = true, ColumnDescription = "国际化名称")]
+    public string? I18nName { get {
+        return String.IsNullOrEmpty(Title) ? Title : L.Text[Title];
+    } }
 
     /// <summary>
     /// 菜单子项
