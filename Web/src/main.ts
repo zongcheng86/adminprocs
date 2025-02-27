@@ -29,6 +29,8 @@ import sysDict from "/@/components/sysDict/sysDict.vue";
 
 // 关闭自动打印
 import { disAutoConnect } from 'vue-plugin-hiprint';
+import VueFlagIcon from 'vue-flag-icon';
+
 disAutoConnect();
 
 // // 加载系统信息
@@ -42,4 +44,15 @@ other.elSvg(app);
 // 注册全局字典组件
 app.component('GSysDict', sysDict);
 
-app.use(pinia).use(router).use(i18n).use(ElementPlus).use(setupVXETable).use(VueGridLayout).use(VForm3).use(VueSignaturePad).use(vue3TreeOrg).use(JwChat).mount('#app');
+app.use(pinia)
+    .use(router)
+    .use(i18n)
+    .use(ElementPlus)
+    .use(setupVXETable)
+    .use(VueGridLayout)
+    .use(VForm3)
+    .use(VueSignaturePad)
+    .use(vue3TreeOrg)
+    .use(JwChat)
+    .use(VueFlagIcon)
+    .mount('#app');
