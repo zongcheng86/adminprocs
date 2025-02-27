@@ -267,7 +267,7 @@ if (@column.ColumnKey == "True"){
         // HAVING(SUM(cost) > 10000) AND(AVG(CAST(response_time AS FLOAT)) < 500)
 
         // 处理分组字段
-        var groupFields = AggregationBuilder.ValidateFields(input.GroupBy, typeof(@(@Model.ClassName)Output));
+        var groupFields = AggregationBuilder.ValidateFields<@(@Model.ClassName)Output>(input.GroupBy, typeof(@(@Model.ClassName)Output));
         if (groupFields.Count > 0)
         {
             query = query.GroupBy(string.Join(",", groupFields));
