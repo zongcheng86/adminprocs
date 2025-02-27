@@ -49,7 +49,7 @@ import zhTW from 'vxe-table/lib/locale/lang/zh-TW';
 
 // 定义变量内容
 const messages = {};
-const element = { 
+const element ={ 
 	en: enLocale, 
 	'zh-CN': zhcnLocale, 
 	'zh-TW': zhtwLocale,

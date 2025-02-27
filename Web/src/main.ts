@@ -29,7 +29,6 @@ import sysDict from "/@/components/sysDict/sysDict.vue";
 
 // 关闭自动打印
 import { disAutoConnect } from 'vue-plugin-hiprint';
-import VueFlagIcon from 'vue-flag-icon';
 
 disAutoConnect();
 
@@ -54,5 +53,4 @@ app.use(pinia)
     .use(VueSignaturePad)
     .use(vue3TreeOrg)
     .use(JwChat)
-    .use(VueFlagIcon)
     .mount('#app');
