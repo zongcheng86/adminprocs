@@ -10,20 +10,20 @@
 			<el-form :model="state.ruleForm" ref="ruleFormRef" label-width="auto">
 				<el-row :gutter="10">
 					<el-col :xs="24" :sm="12" :md="12" :lg="12" :xl="12" class="mb20">
-						<el-form-item label="标题" prop="title" :rules="[{ required: true, message: '标题不能为空', trigger: 'blur' }]">
-							<el-input v-model="state.ruleForm.title" placeholder="标题" clearable />
+						<el-form-item :label="$t('message.list.title')" prop="title" :rules="[{ required: true, message: $t('message.list.titleRequired'), trigger: 'blur' }]">
+							<el-input v-model="state.ruleForm.title" :placeholder="$t('message.list.title')" clearable />
 						</el-form-item>
 					</el-col>
 					<el-col :xs="24" :sm="12" :md="12" :lg="12" :xl="12" class="mb20">
-						<el-form-item label="类型" prop="type" :rules="[{ required: true, message: '类型不能为空', trigger: 'blur' }]">
-							<el-select v-model="state.ruleForm.type" placeholder="类型" filterable allow-create default-first-option style="width: 100%">
-								<el-option label="通知" :value="1" />
-								<el-option label="公告" :value="2" />
+						<el-form-item :label="$t('message.list.type')" prop="type" :rules="[{ required: true, message: $t('message.list.typeRequired'), trigger: 'blur' }]">
+							<el-select v-model="state.ruleForm.type" :placeholder="$t('message.list.type')" filterable allow-create default-first-option style="width: 100%">
+								<el-option :label="$t('message.list.notice')" :value="1" />
+								<el-option :label="$t('message.list.announcement')" :value="2" />
 							</el-select>
 						</el-form-item>
 					</el-col>
 					<el-col :xs="24" :sm="24" :md="24" :lg="24" :xl="24" class="mb20">
-						<el-form-item label="内容" prop="content" :rules="[{ required: true, message: '内容不能为空', trigger: 'blur' }]">
+						<el-form-item :label="$t('message.list.content')" prop="content" :rules="[{ required: true, message: $t('message.list.contentRequired'), trigger: 'blur' }]">
 							<Editor v-model:get-html="state.ruleForm.content" />
 						</el-form-item>
 					</el-col>
@@ -31,8 +31,8 @@
 			</el-form>
 			<template #footer>
 				<span class="dialog-footer">
-					<el-button icon="ele-CircleCloseFilled" @click="cancel">取 消</el-button>
-					<el-button type="primary" icon="ele-CircleCheckFilled" @click="submit">确 定</el-button>
+					<el-button icon="ele-CircleCloseFilled" @click="cancel">{{ $t('message.list.cancelButtonText') }}</el-button>
+					<el-button type="primary" icon="ele-CircleCheckFilled" @click="submit">{{ $t('message.list.confirmButtonText') }}</el-button>
 				</span>
 			</template>
 		</el-dialog>
