@@ -49,9 +49,9 @@ const state = reactive({
 // 页面初始化
 onMounted(() => {
 	if (!props.scrollable) {
-		displayText.value = defaultText;
 		initAnimation();
 	}
+	displayText.value = defaultText;
 });
 
 // 初始化动画
