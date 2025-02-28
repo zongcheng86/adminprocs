@@ -10,17 +10,22 @@
 			<el-form :model="state.ruleForm" ref="ruleFormRef" label-width="auto">
 				<el-row :gutter="35">
 					<el-col :xs="24" :sm="12" :md="12" :lg="12" :xl="12" class="mb20">
-						<el-form-item label="收件人" prop="receiveUserName" :rules="[{ required: true, message: '收件人不能为空', trigger: 'blur' }]">
-							<el-input v-model="state.ruleForm.receiveUserName" placeholder="收件人" disabled />
+						<el-form-item :label="$t('message.list.recipient')" prop="receiveUserName" :rules="[{ required: true, message: $t('message.list.recipientRequired'), trigger: 'blur' }]">
+							<el-input v-model="state.ruleForm.receiveUserName" :placeholder="$t('message.list.recipient')" disabled />
+
+
+
 						</el-form-item>
 					</el-col>
 					<el-col :xs="24" :sm="12" :md="12" :lg="12" :xl="12" class="mb20">
-						<el-form-item label="标题" prop="title" :rules="[{ required: true, message: '标题不能为空', trigger: 'blur' }]">
-							<el-input v-model="state.ruleForm.title" placeholder="标题" clearable />
+						<el-form-item :label="$t('message.list.title')" prop="title" :rules="[{ required: true, message: $t('message.list.titleRequired'), trigger: 'blur' }]">
+
+							<el-input v-model="state.ruleForm.title" :placeholder="$t('message.list.title')" clearable />
 						</el-form-item>
 					</el-col>
 					<el-col :xs="24" :sm="24" :md="24" :lg="24" :xl="24" class="mb20">
-						<el-form-item label="内容" prop="message" :rules="[{ required: true, message: '内容不能为空', trigger: 'blur' }]">
+
+						<el-form-item :label="$t('message.list.content')" prop="message" :rules="[{ required: true, message: $t('message.list.contentRequired'), trigger: 'blur' }]">
 							<Editor v-model:get-html="state.ruleForm.message" />
 						</el-form-item>
 					</el-col>
@@ -28,10 +33,11 @@
 			</el-form>
 			<template #footer>
 				<span class="dialog-footer">
-					<el-button type="primary" icon="ele-Position" @click="submit">发 送</el-button>
+					<el-button type="primary" icon="ele-Position" @click="submit"> {{$t('message.list.send')}} </el-button>
 				</span>
 			</template>
 		</el-dialog>
+
 	</div>
 </template>
 
