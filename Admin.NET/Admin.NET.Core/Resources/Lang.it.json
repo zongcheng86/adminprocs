@@ -72,5 +72,10 @@
     "更新日志": "Aggiornamenti",
     "微信支付": "WeChat Pagamento",
     "框架教程": "Guida al Framework",
-    "行政区划": "Unità Amministrative"
+    "行政区划": "Unità Amministrative",
+    "微信支付下单Native":"WeChat Pay Native",
+    "查询退款信息":"Consultazione delle informazioni sul rimborso",
+    "获取支付订单详情(本地库)":"Ottenere i dettagli dell'ordine di pagamento (libreria locale)",
+    "获取支付订单详情(微信接口)":"Ottenere i dettagli dell'ordine di pagamento (interfaccia WeChat)",
+    "退款申请":"Richiesta di rimborso"
 }

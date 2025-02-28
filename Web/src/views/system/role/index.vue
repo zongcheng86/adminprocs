@@ -4,13 +4,13 @@
 			<el-form :model="state.queryParams" ref="queryForm" :show-message="false" :inlineMessage="true" label-width="auto" style="flex: 1 1 0%">
 				<el-row :gutter="10">
 					<el-col class="mb5" :xs="24" :sm="12" :md="8" :lg="6" :xl="6">
-						<el-form-item label="角色名称" prop="name">
-							<el-input v-model="state.queryParams.name" placeholder="角色名称" clearable @keyup.enter.native="handleQuery(true)" />
+						<el-form-item :label="$t('message.list.roleName')" prop="name">
+							<el-input v-model="state.queryParams.name" :placeholder="$t('message.list.roleName')" clearable @keyup.enter.native="handleQuery(true)" />
 						</el-form-item>
 					</el-col>
 					<el-col class="mb5" :xs="24" :sm="12" :md="8" :lg="6" :xl="6">
-						<el-form-item label="角色编码" prop="code">
-							<el-input v-model="state.queryParams.code" placeholder="角色编码" clearable @keyup.enter.native="handleQuery(true)" />
+						<el-form-item :label="$t('message.list.roleCode')" prop="code">
+							<el-input v-model="state.queryParams.code" :placeholder="$t('message.list.roleCode')" clearable @keyup.enter.native="handleQuery(true)" />
 						</el-form-item>
 					</el-col>
 				</el-row>
@@ -21,8 +21,8 @@
 			<el-row>
 				<el-col>
 					<el-button-group>
-						<el-button type="primary" icon="ele-Search" @click="handleQuery(true)" v-auth="'sysRole/page'"> 查询 </el-button>
-						<el-button icon="ele-Refresh" @click="resetQuery"> 重置 </el-button>
+						<el-button type="primary" icon="ele-Search" @click="handleQuery(true)" v-auth="'sysRole/page'"> {{ $t('message.list.query') }} </el-button>
+						<el-button icon="ele-Refresh" @click="resetQuery"> {{ $t('message.list.reset') }} </el-button>
 					</el-button-group>
 				</el-col>
 			</el-row>
@@ -31,38 +31,37 @@
 		<el-card class="full-table" shadow="hover" style="margin-top: 5px">
 			<vxe-grid ref="xGrid" class="xGrid-style" v-bind="options" v-on="gridEvents">
 				<template #toolbar_buttons>
-					<el-button type="primary" icon="ele-Plus" @click="handleAdd" v-auth="'sysRole/add'"> 新增 </el-button>
+					<el-button type="primary" icon="ele-Plus" @click="handleAdd" v-auth="'sysRole/add'"> {{ $t('message.list.add') }} </el-button>
 				</template>
 				<template #toolbar_tools></template>
 				<template #empty>
 					<el-empty :image-size="200" />
 				</template>
 				<template #row_dataScope="{ row }">
-					<el-tag v-if="row.dataScope === 1">全部数据</el-tag>
-					<el-tag v-else-if="row.dataScope === 2">本部门及以下数据</el-tag>
-					<el-tag v-else-if="row.dataScope === 3">本部门数据</el-tag>
-					<el-tag v-else-if="row.dataScope === 4">仅本人数据</el-tag>
-					<el-tag v-else-if="row.dataScope === 5">自定义数据</el-tag>
+					<el-tag v-if="row.dataScope === 1">{{ $t('message.list.allData') }}</el-tag>
+					<el-tag v-else-if="row.dataScope === 2">{{ $t('message.list.deptAndBelowData') }}</el-tag>
+					<el-tag v-else-if="row.dataScope === 3">{{ $t('message.list.deptData') }}</el-tag>
+					<el-tag v-else-if="row.dataScope === 4">{{ $t('message.list.personalData') }}</el-tag>
+					<el-tag v-else-if="row.dataScope === 5">{{ $t('message.list.customData') }}</el-tag>
 				</template>
 				<template #row_status="{ row }">
-					<el-tag v-if="row.status === 1" type="success">启用</el-tag>
-					<el-tag v-else type="danger">禁用</el-tag>
+					<el-tag v-if="row.status === 1" type="success">{{ $t('message.list.enable') }}</el-tag>
+					<el-tag v-else type="danger">{{ $t('message.list.disable') }}</el-tag>
 				</template>
 				<template #row_record="{ row }">
 					<ModifyRecord :data="row" />
 				</template>
 				<template #row_buttons="{ row }">
-					<el-tooltip content="编辑" placement="top">
+					<el-tooltip :content="$t('message.list.edit')" placement="top">
 						<el-button icon="ele-Edit" size="small" text type="primary" @click="handleEdit(row)" v-auth="'sysRole/update'"></el-button>
 					</el-tooltip>
-					<el-tooltip content="删除" placement="top">
+					<el-tooltip :content="$t('message.list.delete')" placement="top">
 						<el-button icon="ele-Delete" size="small" text type="danger" @click="handleDelete(row)" v-auth="'sysRole/delete'"></el-button>
 					</el-tooltip>
-					<el-button icon="ele-Menu" size="small" text type="primary" @click="openGrantMenu(row)" v-auth="'sysRole/grantMenu'">授权菜单</el-button>
-					<el-button icon="ele-OfficeBuilding" size="small" text type="primary" @click="openGrantData(row)" v-auth="'sysRole/grantDataScope'">授权数据</el-button>
-					<el-button icon="ele-Grid" size="small" text type="primary" @click="openGrantTable(row)" v-auth="'sysRole/grantTable'">字段黑名单</el-button>
-					<el-button icon="ele-Link" size="small" text type="primary" @click="openGrantApi(row)" v-auth="'sysRole/grantApi'"> 接口黑名单 </el-button>
-					<el-button icon="ele-User" size="small" text type="primary" @click="openGrantUser(row)" v-auth="'sysRole/grantApi'"> 授权账号 </el-button>
+					<el-button icon="ele-Menu" size="small" text type="primary" @click="openGrantMenu(row)" v-auth="'sysRole/grantMenu'">{{ $t('message.list.authMenu') }}</el-button>
+					<el-button icon="ele-OfficeBuilding" size="small" text type="primary" @click="openGrantData(row)" v-auth="'sysRole/grantDataScope'">{{ $t('message.list.authData') }}</el-button>
+					<el-button icon="ele-Grid" size="small" text type="primary" @click="openGrantTable(row)" v-auth="'sysRole/grantTable'">{{ $t('message.list.fieldBlacklist') }}</el-button>
+					<el-button icon="ele-Link" size="small" text type="primary" @click="openGrantApi(row)" v-auth="'sysRole/grantApi'">{{ $t('message.list.apiBlacklist') }}</el-button>
 				</template>
 			</vxe-grid>
 		</el-card>
@@ -72,7 +71,6 @@
 		<GrantTable ref="grantTableRef" />
 		<GrantData ref="grantDataRef" @handleQuery="handleQuery" />
 		<GrantApi ref="grantApiRef" />
-		<GrantUser v-model:visible="state.grantUserVisible" @change="closeGrantUser" />
 	</div>
 </template>
 
@@ -82,13 +80,13 @@ import { ElMessageBox, ElMessage } from 'element-plus';
 import { VxeGridInstance, VxeGridListeners, VxeGridPropTypes } from 'vxe-table';
 import { useVxeTable } from '/@/hooks/useVxeTableOptionsHook';
 import { Local } from '/@/utils/storage';
+import { useI18n } from 'vue-i18n';
 
 import EditRole from '/@/views/system/role/component/editRole.vue';
 import GrantMenu from '/@/views/system/role/component/grantMenu.vue';
 import GrantTable from '/@/views/system/role/component/grantTable.vue';
 import GrantData from '/@/views/system/role/component/grantData.vue';
 import GrantApi from '/@/views/system/role/component/grantApi.vue';
-import GrantUser from '/@/components/selector/userSelectorDialog.vue';
 import ModifyRecord from '/@/components/table/modifyRecord.vue';
 
 import { getAPI } from '/@/utils/axios-utils';
@@ -112,9 +110,9 @@ const state = reactive({
 	},
 	visible: false,
 	title: '',
-	grantUserVisible: false, // 账号选择器
-	roleRow: {} as any, // 当前选择的角色
 });
+
+const i18n = useI18n();
 
 // 本地存储参数
 const localPageParamKey = 'localPageParam:sysRole';
@@ -122,18 +120,18 @@ const localPageParamKey = 'localPageParam:sysRole';
 const options = useVxeTable<PageRoleOutput>(
 	{
 		id: 'sysRole',
-		name: '角色',
+		name: i18n.t('message.list.role'),
 		columns: [
 			// { type: 'checkbox', width: 40, fixed: 'left' },
-			{ field: 'seq', type: 'seq', title: '序号', width: 60, fixed: 'left' },
-			{ field: 'name', title: '角色名称', minWidth: 150, showOverflow: 'tooltip' },
-			{ field: 'code', title: '角色编码', minWidth: 150, showOverflow: 'tooltip' },
-			{ field: 'dataScope', title: '数据范围', minWidth: 150, showOverflow: 'tooltip', slots: { default: 'row_dataScope' } },
-			{ field: 'tenantName', title: '租户名称', minWidth: 180, showOverflow: 'tooltip' },
-			{ field: 'orderNo', title: '排序', width: 80, showOverflow: 'tooltip' },
-			{ field: 'status', title: '状态', width: 80, showOverflow: 'tooltip', slots: { default: 'row_status' } },
-			{ field: 'record', title: '修改记录', width: 100, showOverflow: 'tooltip', slots: { default: 'row_record' } },
-			{ field: 'buttons', title: '操作', fixed: 'right', width: 520, showOverflow: true, slots: { default: 'row_buttons' } },
+			{ field: 'seq', type: 'seq', title: i18n.t('message.list.seq'), width: 60, fixed: 'left' },
+			{ field: 'name', title: i18n.t('message.list.roleName'), minWidth: 150, showOverflow: 'tooltip' },
+			{ field: 'code', title: i18n.t('message.list.roleCode'), minWidth: 150, showOverflow: 'tooltip' },
+			{ field: 'dataScope', title: i18n.t('message.list.dataScope'), minWidth: 150, showOverflow: 'tooltip', slots: { default: 'row_dataScope' } },
+			{ field: 'tenantName', title: i18n.t('message.list.tenantName'), minWidth: 180, showOverflow: 'tooltip' },
+			{ field: 'orderNo', title: i18n.t('message.list.orderNo'), width: 80, showOverflow: 'tooltip' },
+			{ field: 'status', title: i18n.t('message.list.status'), width: 80, showOverflow: 'tooltip', slots: { default: 'row_status' } },
+			{ field: 'record', title: i18n.t('message.list.record'), width: 100, showOverflow: 'tooltip', slots: { default: 'row_record' } },
+			{ field: 'buttons', title: i18n.t('message.list.operation'), fixed: 'right', width: 440, showOverflow: true, slots: { default: 'row_buttons' } },
 		],
 	},
 	// vxeGrid配置参数(此处可覆写任何参数)，参考vxe-table官方文档
@@ -176,27 +174,27 @@ const resetQuery = async () => {
 
 // 打开新增页面
 const handleAdd = () => {
-	state.title = '添加角色';
+	state.title = i18n.t('message.list.addRole');
 	editRoleRef.value?.openDialog({ id: undefined, status: 1, orderNo: 100 });
 };
 
 // 打开编辑页面
 const handleEdit = async (row: any) => {
-	state.title = '编辑角色';
+	state.title = i18n.t('message.list.editRole');
 	editRoleRef.value?.openDialog(row);
 };
 
 // 删除
 const handleDelete = (row: any) => {
-	ElMessageBox.confirm(`确定删角色：【${row.name}】?`, '提示', {
-		confirmButtonText: '确定',
-		cancelButtonText: '取消',
+	ElMessageBox.confirm(i18n.t('message.list.confirmDeleteRole', { roleName: row.name }), i18n.t('message.list.hint'), {
+		confirmButtonText: i18n.t('message.list.confirmButtonText'),
+		cancelButtonText: i18n.t('message.list.cancelButtonText'),
 		type: 'warning',
 	})
 		.then(async () => {
 			await getAPI(SysRoleApi).apiSysRoleDeletePost({ id: row.id });
 			await handleQuery();
-			ElMessage.success('删除成功');
+			ElMessage.success(i18n.t('message.list.successDelete'));
 		})
 		.catch(() => {});
 };
@@ -233,18 +231,5 @@ const openGrantData = (row: any) => {
 // 打开授权接口资源页面
 const openGrantApi = (row: any) => {
 	grantApiRef.value?.openDrawer(row);
-};
-
-// 打开授权账号页面
-const openGrantUser = (row: any) => {
-	state.roleRow = row;
-	state.grantUserVisible = true;
-};
-
-// 关闭授权账号页面并授权
-const closeGrantUser = (data: any) => {
-	var userIds = data.map((u: any) => u.id);
-	getAPI(SysRoleApi).apiSysRoleGrantUserPost({ id: state.roleRow.id, userIdList: userIds });
-	state.grantUserVisible = false;
 };
 </script>

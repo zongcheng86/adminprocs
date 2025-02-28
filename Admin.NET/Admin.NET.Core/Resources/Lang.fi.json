@@ -72,5 +72,10 @@
     "更新日志": "Päivityslokit",
     "微信支付": "WeChat-maksu",
     "框架教程": "Runko-opas",
-    "行政区划": "Hallituksen alueet"
+    "行政区划": "Hallituksen alueet",
+    "微信支付下单Native":"WeChat Pay Native",
+    "查询退款信息":"Hae palautusmaksun tiedot",
+    "获取支付订单详情(本地库)":"Hae maksujärjestelmän tiedot (paikallinen kirjasto)",
+    "获取支付订单详情(微信接口)":"Hae maksujärjestelmän tiedot (WeChat-liittymä)",
+    "退款申请":"Palautusmaksun soveltaminen"
 }

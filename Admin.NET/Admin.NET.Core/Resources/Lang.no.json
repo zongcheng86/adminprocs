@@ -72,5 +72,10 @@
     "更新日志": "Oppdateringer",
     "微信支付": "WeChat-betaling",
     "框架教程": "Framverksopplæring",
-    "行政区划": "Administrative enheter"
+    "行政区划": "Administrative enheter",
+    "微信支付下单Native":"WeChat Pay Native",
+    "查询退款信息":"Søk etter informasjon om tilbakebetaling",
+    "获取支付订单详情(本地库)":"Hent detaljer om betalingsordre (lokal bibliotek)",
+    "获取支付订单详情(微信接口)":"Hent detaljer om betalingsordre (WeChat-grensesnitt)",
+    "退款申请":"Anmodning om tilbakebetaling"
 }

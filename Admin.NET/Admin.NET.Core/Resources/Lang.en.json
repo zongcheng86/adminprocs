@@ -72,5 +72,10 @@
     "更新日志": "Update Logs",
     "微信支付": "WeChat Pay",
     "框架教程": "Framework Tutorial",
-    "行政区划": "Administrative Divisions"
+    "行政区划": "Administrative Divisions",
+    "微信支付下单Native":"WeChat Pay Native",
+    "查询退款信息":"Query Refund Info",
+    "获取支付订单详情(本地库)":"Get Payment Order Details(Local Library)",
+    "获取支付订单详情(微信接口)":"Get Payment Order Details(WeChat Interface)",
+    "退款申请":"Refund Application"
 }
