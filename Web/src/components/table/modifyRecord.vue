@@ -2,55 +2,58 @@
 	<el-popover placement="bottom" width="300" trigger="hover">
 		<template #reference>
 			<el-text type="primary" class="cursor-default">
-				<el-icon><ele-InfoFilled /></el-icon>详情
+				<el-icon><ele-InfoFilled /></el-icon>{{ t('message.list.detail') }}
 			</el-text>
 		</template>
 		<el-descriptions direction="vertical" :column="2" border>
 			<el-descriptions-item width="140">
 				<template #label>
 					<el-text>
-						<el-icon><ele-UserFilled /></el-icon>创建者
+						<el-icon><ele-UserFilled /></el-icon>{{ t('message.list.creator') }}
 					</el-text>
 				</template>
-				<el-tag>{{ props.data.createUserName ?? '无' }}</el-tag>
+				<el-tag>{{ props.data.createUserName ?? t('message.list.none') }}</el-tag>
 			</el-descriptions-item>
 			<el-descriptions-item>
 				<template #label>
 					<el-text>
-						<el-icon><ele-Calendar /></el-icon>创建时间
+						<el-icon><ele-Calendar /></el-icon>{{ t('message.list.createTime') }}
 					</el-text>
 				</template>
-				<el-tag>{{ props.data.createTime ?? '无' }}</el-tag>
+				<el-tag>{{ props.data.createTime ?? t('message.list.none') }}</el-tag>
 			</el-descriptions-item>
 			<el-descriptions-item>
 				<template #label>
 					<el-text>
-						<el-icon><ele-UserFilled /></el-icon>修改者
+						<el-icon><ele-UserFilled /></el-icon>{{ t('message.list.modifier') }}
 					</el-text>
 				</template>
-				<el-tag>{{ props.data.updateUserName ?? '无' }}</el-tag>
+				<el-tag>{{ props.data.updateUserName ?? t('message.list.none') }}</el-tag>
 			</el-descriptions-item>
 			<el-descriptions-item>
 				<template #label>
 					<el-text>
-						<el-icon><ele-Calendar /></el-icon>修改时间
+						<el-icon><ele-Calendar /></el-icon>{{ t('message.list.modifyTime') }}
 					</el-text>
 				</template>
-				<el-tag>{{ props.data.updateTime ?? '无' }}</el-tag>
+				<el-tag>{{ props.data.updateTime ?? t('message.list.none') }}</el-tag>
 			</el-descriptions-item>
 			<el-descriptions-item v-if="'remark' in props.data">
 				<template #label>
 					<el-text>
-						<el-icon><ele-Tickets /></el-icon>备注
+						<el-icon><ele-Tickets /></el-icon>{{ t('message.list.remark') }}
 					</el-text>
 				</template>
-				{{ props.data.remark ?? '无' }}
+				{{ props.data.remark ?? t('message.list.none') }}
 			</el-descriptions-item>
 		</el-descriptions>
 	</el-popover>
 </template>
 
 <script lang="ts" setup>
+import { useI18n } from 'vue-i18n';
+
+const { t } = useI18n();
 const props = defineProps<{
 	data: ModifyRecord;
 }>();

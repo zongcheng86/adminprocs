@@ -6,10 +6,11 @@
 					<th v-for="(citem, ci) in $props.columns" :key="ci" v-show="citem.ifShow == undefined ? true : citem.ifShow" style="text-align: center">
 						{{ citem.label }}
 					</th>
-					<th style="text-align: center" v-show="!$props.disabled">操作</th>
+					<th style="text-align: center" v-show="!$props.disabled">{{ t('message.list.operation') }}</th>
 				</tr>
 			</thead>
 			<tbody class="el-table-tbody">
+
 				<tr v-for="(item, index) in vm.value" :key="index">
 					<td v-for="(citem, ci) in $props.columns" :key="ci" style="text-align: center" v-show="citem.ifShow == undefined ? true : citem.ifShow">
 						<component v-if="citem.component != 'el-select'" :is="citem.component" v-model="item[citem.field]" v-bind="renderComponentProp(citem)" :disabled="$props.disabled" />
@@ -18,10 +19,11 @@
 						</el-select>
 					</td>
 					<td style="text-align: center" v-show="!$props.disabled">
-						<el-button type="danger" @click="del(item, index)">删除</el-button>
+						<el-button type="danger" @click="del(item, index)">{{ t('message.list.delete') }}</el-button>
 					</td>
 				</tr>
 			</tbody>
+
 			<tfoot>
 				<tr>
 					<td v-for="(citem, ci) in $props.columns" :key="ci" style="text-align: center" v-show="citem.ifShow == undefined ? true : citem.ifShow">
@@ -31,10 +33,11 @@
 						</el-select>
 					</td>
 					<td class="el-table-cell el-table-cell-ellipsis" style="text-align: center" v-show="!$props.disabled">
-						<el-button type="primary" @click="add">添加</el-button>
+						<el-button type="primary" @click="add">{{ t('message.list.add') }}</el-button>
 					</td>
 				</tr>
 			</tfoot>
+
 		</table>
 	</div>
 </template>
@@ -44,6 +47,9 @@ import { reactive } from 'vue';
 import { ElMessage, dayjs } from 'element-plus';
 import AsyncValidator from 'async-validator';
 import { isDate, isString } from 'lodash-es';
+import { useI18n } from 'vue-i18n';
+
+const { t } = useI18n();
 
 const props = defineProps({
 	value: {
