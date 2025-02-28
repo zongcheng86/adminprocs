@@ -21,19 +21,19 @@
 					</div>
 					<div class="account-center-org">
 						<p>
-							<el-icon><ele-School /></el-icon> <span>{{ userInfos.orgName ?? '组织' }}</span>
+							<el-icon><ele-School /></el-icon> <span>{{ userInfos.orgName ?? $t('message.list.organizationNameText') }}</span>
 						</p>
 						<p>
-							<el-icon><ele-Mug /></el-icon> <span>{{ userInfos.posName ?? '职位' }}</span>
+							<el-icon><ele-Mug /></el-icon> <span>{{ userInfos.posName ?? $t('message.list.positionText') }}</span>
 						</p>
 						<p>
-							<el-icon><ele-LocationInformation /></el-icon> <span>{{ userInfos.address ?? '地址' }}</span>
+							<el-icon><ele-LocationInformation /></el-icon> <span>{{ userInfos.address ?? $t('message.list.address') }}</span>
 						</p>
 					</div>
 					<div class="image-signature">
-						<el-image :src="userInfos.signature" fit="contain" alt="电子签名" loading="lazy" style="width: 100%; height: 100%"> </el-image>
+						<el-image :src="userInfos.signature" fit="contain" :alt="t('message.list.electronicSignatureText')" loading="lazy" style="width: 100%; height: 100%"> </el-image>
 					</div>
-					<el-button icon="ele-Edit" type="primary" @click="openSignDialog" v-auth="'sysFile/uploadSignature'"> 电子签名 </el-button>
+					<el-button icon="ele-Edit" type="primary" @click="openSignDialog" v-auth="'sysFile/uploadSignature'"> {{ $t('message.list.electronicSignatureText') }} </el-button>
 					<el-upload
 						ref="uploadSignRef"
 						action
@@ -45,7 +45,7 @@
 						:on-exceed="uploadSignFileExceed"
 						style="display: inline-block; margin-left: 12px; position: absolute"
 					>
-						<el-button icon="ele-UploadFilled" v-auth="'sysFile/uploadSignature'">上传手写签名</el-button>
+						<el-button icon="ele-UploadFilled" v-auth="'sysFile/uploadSignature'">{{ $t('message.list.uploadHandwrittenSignatureText') }}</el-button>
 					</el-upload>
 				</el-card>
 			</el-col>
@@ -53,81 +53,91 @@
 			<el-col :span="16" :xs="24">
 				<el-card shadow="hover">
 					<el-tabs>
-						<el-tab-pane label="基础信息" v-loading="state.loading">
+						<el-tab-pane :label="t('message.list.basicInfo')" v-loading="state.loading">
 							<el-form :model="state.ruleFormBase" ref="ruleFormBaseRef" label-width="auto">
 								<el-row :gutter="10">
 									<el-col :xs="24" :sm="12" :md="12" :lg="12" :xl="12" class="mb20">
-										<el-form-item label="真实姓名" prop="realName" :rules="[{ required: true, message: '真实姓名不能为空', trigger: 'blur' }]">
-											<el-input v-model="state.ruleFormBase.realName" placeholder="真实姓名" clearable />
+										<el-form-item :label="t('message.list.realNameText')" prop="realName" :rules="[{ required: true, message: t('message.list.realNameRequired'), trigger: 'blur' }]">
+											<el-input v-model="state.ruleFormBase.realName" :placeholder="t('message.list.realNameText')" clearable />
+
+
 										</el-form-item>
 									</el-col>
 									<el-col :xs="24" :sm="12" :md="12" :lg="12" :xl="12" class="mb20">
-										<el-form-item label="昵称">
-											<el-input v-model="state.ruleFormBase.nickName" placeholder="昵称" clearable />
+										<el-form-item :label="t('message.list.nickname')">
+											<el-input v-model="state.ruleFormBase.nickName" :placeholder="t('message.list.nickname')" clearable />
+										</el-form-item>
+									</el-col>
+
+									<el-col :xs="24" :sm="12" :md="12" :lg="12" :xl="12" class="mb20">
+										<el-form-item :label="t('message.list.phoneNumber')" prop="phone" :rules="[{ required: true, message: t('message.list.phoneRequired'), trigger: 'blur' }]">
+											<el-input v-model="state.ruleFormBase.phone" :placeholder="t('message.list.phoneNumber')" clearable />
+
 										</el-form-item>
 									</el-col>
 									<el-col :xs="24" :sm="12" :md="12" :lg="12" :xl="12" class="mb20">
-										<el-form-item label="手机号码" prop="phone" :rules="[{ required: true, message: '手机号码不能为空', trigger: 'blur' }]">
-											<el-input v-model="state.ruleFormBase.phone" placeholder="手机号码" clearable />
+										<el-form-item :label="t('message.list.email')">
+											<el-input v-model="state.ruleFormBase.email" :placeholder="t('message.list.email')" clearable />
+										</el-form-item>
+									</el-col>
+
+									<el-col :xs="24" :sm="12" :md="12" :lg="12" :xl="12" class="mb20">
+										<el-form-item :label="t('message.list.birthDate')" prop="birthday" :rules="[{ required: true, message: t('message.list.birthDateRequired'), trigger: 'blur' }]">
+											<el-date-picker v-model="state.ruleFormBase.birthday" type="date" :placeholder="t('message.list.birthDate')" format="YYYY-MM-DD" value-format="YYYY-MM-DD" class="w100" />
 										</el-form-item>
 									</el-col>
 									<el-col :xs="24" :sm="12" :md="12" :lg="12" :xl="12" class="mb20">
-										<el-form-item label="邮箱">
-											<el-input v-model="state.ruleFormBase.email" placeholder="邮箱" clearable />
-										</el-form-item>
-									</el-col>
-									<el-col :xs="24" :sm="12" :md="12" :lg="12" :xl="12" class="mb20">
-										<el-form-item label="出生日期" prop="birthday" :rules="[{ required: true, message: '出生日期不能为空', trigger: 'blur' }]">
-											<el-date-picker v-model="state.ruleFormBase.birthday" type="date" placeholder="出生日期" format="YYYY-MM-DD" value-format="YYYY-MM-DD" class="w100" />
-										</el-form-item>
-									</el-col>
-									<el-col :xs="24" :sm="12" :md="12" :lg="12" :xl="12" class="mb20">
-										<el-form-item label="性别">
+										<el-form-item :label="t('message.list.gender')">
 											<el-radio-group v-model="state.ruleFormBase.sex">
-												<el-radio :value="1">男</el-radio>
-												<el-radio :value="2">女</el-radio>
+												<el-radio :value="1">{{ t('message.list.male') }}</el-radio>
+												<el-radio :value="2">{{ t('message.list.female') }}</el-radio>
 											</el-radio-group>
 										</el-form-item>
+
 									</el-col>
 									<el-col :xs="24" :sm="24" :md="24" :lg="24" :xl="24" class="mb20">
-										<el-form-item label="地址">
-											<el-input v-model="state.ruleFormBase.address" placeholder="地址" clearable type="textarea" />
+										<el-form-item :label="t('message.list.address')">
+											<el-input v-model="state.ruleFormBase.address" :placeholder="t('message.list.address')" clearable type="textarea" />
 										</el-form-item>
 									</el-col>
+
 									<el-col :xs="24" :sm="24" :md="24" :lg="24" :xl="24" class="mb20">
-										<el-form-item label="备注">
-											<el-input v-model="state.ruleFormBase.remark" placeholder="备注" clearable type="textarea" />
+										<el-form-item :label="t('message.list.remark')">
+											<el-input v-model="state.ruleFormBase.remark" :placeholder="t('message.list.remark')" clearable type="textarea" />
 										</el-form-item>
 									</el-col>
+
 									<el-col :xs="24" :sm="24" :md="24" :lg="24" :xl="24" class="mb10">
 										<el-form-item>
-											<el-button icon="ele-SuccessFilled" type="primary" @click="submitUserBase" v-auth="'sysUser/baseInfo'"> 保存基本信息 </el-button>
+											<el-button icon="ele-SuccessFilled" type="primary" @click="submitUserBase" v-auth="'sysUser/baseInfo'"> {{ $t('message.list.saveBasicInfo') }} </el-button>
 										</el-form-item>
 									</el-col>
 								</el-row>
 							</el-form>
 						</el-tab-pane>
-						<el-tab-pane label="组织机构">
+						<el-tab-pane :label="t('message.list.organizationStructure')">
 							<OrgTree ref="orgTreeRef" />
 						</el-tab-pane>
-						<el-tab-pane label="修改密码">
+						<el-tab-pane :label="t('message.list.changePassword')">
+
 							<div style="color: red; padding: 10px 10px; background: #faecd8; margin-bottom: 15px">
 								<el-icon style="transform: translateY(2px)"><ele-Bell /></el-icon>
-								<span> 密码安全策略：必须包含大小写字母、数字和特殊字符的组合，长度在6-16之间。 </span>
+								<span> {{ $t('message.list.passwordPolicy') }} </span>
+
 							</div>
 							<el-form ref="ruleFormPasswordRef" :model="state.ruleFormPassword" label-width="auto" class="mb10">
-								<el-form-item label="当前密码" prop="passwordOld" :rules="[{ required: true, message: '当前密码不能为空', trigger: 'blur' }]">
+								<el-form-item :label="t('message.list.currentPassword')" prop="passwordOld" :rules="[{ required: true, message: t('message.list.currentPasswordRequired'), trigger: 'blur' }]">
 									<el-input v-model="state.ruleFormPassword.passwordOld" type="password" autocomplete="off" show-password />
 								</el-form-item>
-								<el-form-item label="新密码" prop="passwordNew" :rules="[{ required: true, message: '新密码不能为空', trigger: 'blur' }]">
+								<el-form-item :label="t('message.list.newPassword')" prop="passwordNew" :rules="[{ required: true, message: t('message.list.newPasswordRequired'), trigger: 'blur' }]">
 									<el-input v-model="state.ruleFormPassword.passwordNew" type="password" autocomplete="off" show-password />
 								</el-form-item>
-								<el-form-item label="确认密码" prop="passwordNew2" :rules="[{ validator: validatePassword, required: true, trigger: 'blur' }]">
+								<el-form-item :label="t('message.list.confirmPassword')" prop="passwordNew2" :rules="[{ validator: validatePassword, required: true, trigger: 'blur' }]">
 									<el-input v-model="state.passwordNew2" type="password" autocomplete="off" show-password />
 								</el-form-item>
 								<el-form-item>
-									<el-button icon="ele-Refresh" @click="resetPassword">重 置</el-button>
-									<el-button icon="ele-CircleCheckFilled" type="primary" @click="submitPassword" v-auth="'sysUser/changePwd'">确 定</el-button>
+									<el-button icon="ele-Refresh" @click="resetPassword">{{ $t('message.list.reset') }}</el-button>
+									<el-button icon="ele-CircleCheckFilled" type="primary" @click="submitPassword" v-auth="'sysUser/changePwd'">{{ $t('message.list.confirmButtonText') }}</el-button>
 								</el-form-item>
 							</el-form>
 						</el-tab-pane>
@@ -140,21 +150,21 @@
 			<template #header>
 				<div style="color: #fff">
 					<el-icon size="16" style="margin-right: 3px; display: inline; vertical-align: middle"> <ele-EditPen /> </el-icon>
-					<span> 电子签名 </span>
+					<span> {{ $t('message.list.electronicSignatureText') }} </span>
 				</div>
 			</template>
 			<div style="border: 1px dashed gray; width: 100%; height: 250px">
 				<VueSignaturePad ref="signaturePadRef" :options="state.signOptions" />
 			</div>
 			<div style="margin-top: 10px">
-				<div style="display: inline">画笔粗细：<el-input-number v-model="state.signOptions.minWidth" :min="0.5" :max="2.5" :step="0.1" size="small" /></div>
-				<div style="display: inline; margin-left: 30px">画笔颜色：<el-color-picker v-model="state.signOptions.penColor" color-format="hex" size="default"> </el-color-picker></div>
+				<div style="display: inline">{{ $t('message.list.brushThickness') }}：<el-input-number v-model="state.signOptions.minWidth" :min="0.5" :max="2.5" :step="0.1" size="small" /></div>
+				<div style="display: inline; margin-left: 30px">{{ $t('message.list.brushColor') }}：<el-color-picker v-model="state.signOptions.penColor" color-format="hex" size="default"> </el-color-picker></div>
 			</div>
 			<template #footer>
 				<span class="dialog-footer">
-					<el-button @click="unDoSign">撤销</el-button>
-					<el-button @click="clearSign">清屏</el-button>
-					<el-button type="primary" @click="saveUploadSign">保存</el-button>
+					<el-button @click="unDoSign">{{ $t('message.list.undo') }}</el-button>
+					<el-button @click="clearSign">{{ $t('message.list.clearScreen') }}</el-button>
+					<el-button type="primary" @click="saveUploadSign">{{ $t('message.list.save') }}</el-button>
 				</span>
 			</template>
 		</el-dialog>
@@ -175,10 +185,12 @@ import CropperDialog from '/@/components/cropper/index.vue';
 import VueGridLayout from 'vue-grid-layout';
 import { sm2 } from 'sm-crypto-v2';
 import { clearAccessTokens, getAPI } from '/@/utils/axios-utils';
+import { useI18n } from 'vue-i18n';
 
 import { SysFileApi, SysUserApi } from '/@/api-services/api';
 import { ChangePwdInput, SysUser, SysFile } from '/@/api-services/models';
 
+const { t } = useI18n();
 const stores = useUserInfo();
 const { userInfos } = storeToRefs(stores);
 const uploadSignRef = ref<UploadInstance>();
@@ -272,9 +284,9 @@ const handleChangeSignFile = (_file: any, fileList: []) => {
 const submitUserBase = () => {
 	ruleFormBaseRef.value?.validate(async (valid: boolean) => {
 		if (!valid) return;
-		ElMessageBox.confirm('确定修改个人基础信息？', '提示', {
-			confirmButtonText: '确定',
-			cancelButtonText: '取消',
+		ElMessageBox.confirm(t('message.list.confirmModifyBasicInfo'), t('message.list.hint'), {
+			confirmButtonText: t('message.list.confirmButtonText'),
+			cancelButtonText: t('message.list.cancelButtonText'),
 			type: 'warning',
 		}).then(async () => {
 			await getAPI(SysUserApi).apiSysUserUpdateBaseInfoPost(state.ruleFormBase);
@@ -285,7 +297,7 @@ const submitUserBase = () => {
 // 密码验证
 const validatePassword = (_rule: any, value: any, callback: any) => {
 	if (state.passwordNew2 != state.ruleFormPassword.passwordNew) {
-		callback(new Error('两次密码不一致！'));
+		callback(new Error(t('message.list.passwordNotMatch')));
 	} else {
 		callback();
 	}
@@ -311,9 +323,9 @@ const submitPassword = () => {
 		await getAPI(SysUserApi).apiSysUserChangePwdPost(cpwd);
 
 		// 退出系统
-		ElMessageBox.confirm('密码已修改，是否重新登录系统？', '提示', {
-			confirmButtonText: '确定',
-			cancelButtonText: '取消',
+		ElMessageBox.confirm(t('message.list.passwordModifiedConfirmRelogin'), t('message.list.hint'), {
+			confirmButtonText: t('message.list.confirmButtonText'),
+			cancelButtonText: t('message.list.cancelButtonText'),
 			type: 'warning',
 		}).then(async () => {
 			clearAccessTokens();
@@ -323,7 +335,7 @@ const submitPassword = () => {
 
 // 打开裁剪弹窗
 const openCropperDialog = () => {
-	state.cropperTitle = '更换头像';
+	state.cropperTitle = t('message.list.changeAvatar');
 	cropperDialogRef.value?.openDialog(userInfos.value.avatar);
 };
 

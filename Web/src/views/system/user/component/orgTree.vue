@@ -1,7 +1,7 @@
 <template>
 	<div v-loading="state.loading">
 		<div style="text-align: right">
-			<div style="margin-right: 10px"><el-switch v-model="state.horizontal"></el-switch> 横向/纵向</div>
+			<div style="margin-right: 10px"><el-switch v-model="state.horizontal"></el-switch> {{ $t('message.list.layout') }}</div>
 		</div>
 		<div style="height: 500px">
 			<vue3-tree-org
@@ -19,7 +19,7 @@
 				<template v-slot="{ node }">
 					<div class="tree-org-node__text node-label">
 						<div class="node-title">{{ node.label }}</div>
-						<div class="node-id">编码：{{ node.id }}</div>
+						<div class="node-id">{{ $t('message.list.code') }}：{{ node.id }}</div>
 					</div>
 				</template>
 				<template v-slot:expand="{ node }">

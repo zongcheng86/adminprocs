@@ -4,27 +4,27 @@
 			<template #header>
 				<div style="color: #fff">
 					<el-icon size="16" style="margin-right: 3px; display: inline; vertical-align: middle"> <ele-View /> </el-icon>
-					<span> 修改密码 </span>
+					<span> {{ t('message.list.changePassword') }} </span>
 				</div>
 			</template>
 			<div style="color: red; padding: 10px 10px; background: #faecd8; margin-bottom: 30px">
 				<el-icon style="transform: translateY(2px)"><ele-Bell /></el-icon>
-				<span> 密码安全策略：必须包含大小写字母、数字和特殊字符的组合，长度在6-16之间。 </span>
+				<span> {{ t('message.list.passwordPolicy') }} </span>
 			</div>
 			<el-form :model="state.ruleForm" ref="ruleFormRef" label-width="auto">
 				<el-row :gutter="10">
 					<el-col :xs="24" :sm="24" :md="24" :lg="24" :xl="24" class="mb20">
-						<el-form-item label="当前密码" prop="passwordOld" :rules="[{ required: true, message: '当前密码不能为空', trigger: 'blur' }]">
+						<el-form-item :label="t('message.list.currentPassword')" prop="passwordOld" :rules="[{ required: true, message: t('message.list.currentPasswordRequired'), trigger: 'blur' }]">
 							<el-input v-model="state.ruleForm.passwordOld" type="password" autocomplete="off" show-password />
 						</el-form-item>
 					</el-col>
 					<el-col :xs="24" :sm="24" :md="24" :lg="24" :xl="24" class="mb20">
-						<el-form-item label="新密码" prop="passwordNew" :rules="[{ required: true, message: '新密码不能为空', trigger: 'blur' }]">
+						<el-form-item :label="t('message.list.newPassword')" prop="passwordNew" :rules="[{ required: true, message: t('message.list.newPasswordRequired'), trigger: 'blur' }]">
 							<el-input v-model="state.ruleForm.passwordNew" type="password" autocomplete="off" show-password />
 						</el-form-item>
 					</el-col>
 					<el-col :xs="24" :sm="24" :md="24" :lg="24" :xl="24" class="mb20">
-						<el-form-item label="确认密码" prop="passwordNew2" :rules="[{ validator: validatePassword, required: true, trigger: 'blur' }]">
+						<el-form-item :label="t('message.list.confirmPassword')" prop="passwordNew2" :rules="[{ validator: validatePassword, required: true, trigger: 'blur' }]">
 							<el-input v-model="state.passwordNew2" type="password" autocomplete="off" show-password />
 						</el-form-item>
 					</el-col>
@@ -32,8 +32,8 @@
 			</el-form>
 			<template #footer>
 				<span class="dialog-footer">
-					<el-button type="danger" plain @click="logout">退 出</el-button>
-					<el-button type="primary" icon="ele-CircleCheckFilled" @click="submit">确 定</el-button>
+					<el-button type="danger" plain @click="logout">{{ t('message.list.cancelButtonText') }}</el-button>
+					<el-button type="primary" icon="ele-CircleCheckFilled" @click="submit">{{ t('message.list.confirmButtonText') }}</el-button>
 				</span>
 			</template>
 		</el-dialog>
@@ -48,6 +48,9 @@ import { sm2 } from 'sm-crypto-v2';
 import { clearAccessTokens, getAPI } from '/@/utils/axios-utils';
 import { SysUserApi } from '/@/api-services/api';
 import { ChangePwdInput } from '/@/api-services/models';
+import { useI18n } from 'vue-i18n';
+
+const { t } = useI18n();
 
 const ruleFormRef = ref();
 const state = reactive({
@@ -79,7 +82,7 @@ const submit = () => {
 		cpwd.passwordNew = sm2.doEncrypt(state.ruleForm.passwordNew, publicKey, 1);
 		await getAPI(SysUserApi).apiSysUserChangePwdPost(cpwd);
 
-		ElMessage.success('密码已修改，请重新登录系统！');
+		ElMessage.success(t('message.list.passwordChangedNeedRelogin'));
 		state.isShowDialog = false;
 		clearAccessTokens();
 	});
@@ -88,7 +91,7 @@ const submit = () => {
 // 密码验证
 const validatePassword = (_rule: any, value: any, callback: any) => {
 	if (state.passwordNew2 != state.ruleForm.passwordNew) {
-		callback(new Error('两次密码不一致！'));
+		callback(new Error(t('message.list.passwordNotMatch')));
 	} else {
 		callback();
 	}
