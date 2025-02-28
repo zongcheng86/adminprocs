@@ -1,14 +1,14 @@
 <template>
-	<el-card shadow="hover" header="项目进度">
+	<el-card shadow="hover" :header="$t('message.list.projectProgress')">
 		<template #header>
 			<el-icon style="display: inline; vertical-align: middle"> <ele-Odometer /> </el-icon>
-			<span> 项目进度 </span>
+			<span> {{ $t('message.list.projectProgress') }} </span>
 		</template>
 		<div class="progress">
 			<el-progress type="dashboard" :percentage="99.9" :width="160" color="var(--el-color-primary)">
 				<template #default="{ percentage }">
 					<div class="percentage-value">{{ percentage }}%</div>
-					<div class="percentage-label">当前进度</div>
+					<div class="percentage-label">{{ $t('message.list.currentProgress') }}</div>
 				</template>
 			</el-progress>
 		</div>

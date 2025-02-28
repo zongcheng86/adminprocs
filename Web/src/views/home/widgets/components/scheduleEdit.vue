@@ -10,33 +10,33 @@
 			<el-form :model="state.ruleForm" ref="ruleFormRef" label-width="auto">
 				<el-row :gutter="35">
 					<el-col :xs="8" :sm="8" :md="8" :lg="8" :xl="8" class="mb20 time-padding-right">
-						<el-form-item label="日程时间" prop="scheduleTime" :rules="[{ required: true, message: '日程时间不能为空', trigger: 'blur' }]">
-							<el-date-picker v-model="state.ruleForm.scheduleTime" type="datetime" placeholder="请选择日程日期" format="YYYY-MM-DD" value-format="YYYY-MM-DD HH:mm:ss" class="w100" />
+						<el-form-item :label="t('message.list.scheduleTime')" prop="scheduleTime" :rules="[{ required: true, message: t('message.list.scheduleTimeRequired'), trigger: 'blur' }]">
+							<el-date-picker v-model="state.ruleForm.scheduleTime" type="datetime" :placeholder="t('message.list.scheduleTimePlaceholder')" format="YYYY-MM-DD" value-format="YYYY-MM-DD HH:mm:ss" class="w100" />
 						</el-form-item>
 					</el-col>
 					<el-col :xs="5" :sm="5" :md="5" :lg="5" :xl="5" class="mb20 time-padding">
-						<el-form-item prop="startTime" :rules="[{ required: true, message: '开始时间不能为空', trigger: 'blur' }]">
+						<el-form-item prop="startTime" :rules="[{ required: true, message: t('message.list.startTimeRequired'), trigger: 'blur' }]">
 							<el-time-select v-model="state.ruleForm.startTime" format="HH:mm" start="00:00" end="23:45" step="00:15" class="w100" clearable @change="ChangeEndTime()" />
 						</el-form-item>
 					</el-col>
-					<span>至</span>
+					<span>{{ t('message.list.to') }}</span>
 					<el-col :xs="5" :sm="5" :md="5" :lg="5" :xl="5" class="mb20 time-padding">
-						<el-form-item prop="endTime" :rules="[{ required: true, message: '结束时间不能为空', trigger: 'blur' }]">
+						<el-form-item prop="endTime" :rules="[{ required: true, message: t('message.list.endTimeRequired'), trigger: 'blur' }]">
 							<el-time-select v-model="state.ruleForm.endTime" :min-time="state.ruleForm.startTime" format="HH:mm" start="00:00" end="23:45" step="00:15" class="w100" clearable />
 						</el-form-item>
 					</el-col>
 					<el-col :xs="24" :sm="24" :md="24" :lg="24" :xl="24" class="mb20">
-						<el-form-item label="日程内容" prop="content" :rules="[{ required: true, message: '内容内容不能为空', trigger: 'blur' }]">
-							<el-input v-model="state.ruleForm.content" placeholder="内容内容" clearable type="textarea" />
+						<el-form-item :label="t('message.list.scheduleContent')" prop="content" :rules="[{ required: true, message: t('message.list.scheduleContentRequired'), trigger: 'blur' }]">
+							<el-input v-model="state.ruleForm.content" :placeholder="t('message.list.scheduleContentRequired')" clearable type="textarea" />
 						</el-form-item>
 					</el-col>
 				</el-row>
 			</el-form>
 			<template #footer>
 				<span class="dialog-footer">
-					<el-button v-if="state.showRemove" @click="remove">删除</el-button>
-					<el-button icon="ele-CircleCloseFilled" @click="cancel">取 消</el-button>
-					<el-button type="primary" icon="ele-CircleCheckFilled" @click="submit">确 定</el-button>
+					<el-button v-if="state.showRemove" @click="remove">{{ $t('message.list.delete') }}</el-button>
+					<el-button icon="ele-CircleCloseFilled" @click="cancel">{{ $t('message.list.cancelButtonText') }}</el-button>
+					<el-button type="primary" icon="ele-CircleCheckFilled" @click="submit">{{ $t('message.list.confirmButtonText') }}</el-button>
 				</span>
 			</template>
 		</el-dialog>
@@ -50,6 +50,9 @@ import { dayjs, ElMessageBox, ElMessage } from 'element-plus';
 import { getAPI } from '/@/utils/axios-utils';
 import { SysScheduleApi } from '/@/api-services/api';
 import { SysSchedule } from '/@/api-services/models';
+import { useI18n } from 'vue-i18n';
+
+const { t } = useI18n();
 
 const props = defineProps({
 	title: String,
@@ -102,15 +105,15 @@ const submit = () => {
 
 // 删除
 const remove = () => {
-	ElMessageBox.confirm(`确定删除吗?`, '提示', {
-		confirmButtonText: '确定',
-		cancelButtonText: '取消',
+	ElMessageBox.confirm(`${t('message.list.confirmDeleteSchedule')}`, t('message.list.hint'), {
+		confirmButtonText: t('message.list.confirmButtonText'),
+		cancelButtonText: t('message.list.cancelButtonText'),
 		type: 'warning',
 	})
 		.then(async () => {
 			await getAPI(SysScheduleApi).apiSysScheduleDeletePost(state.ruleForm);
 			closeDialog();
-			ElMessage.success('操作成功');
+			ElMessage.success(t('message.list.successSetStatus'));
 		})
 		.catch(() => {});
 };

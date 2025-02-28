@@ -45,8 +45,8 @@ other.elSvg(app);
 app.component('GSysDict', sysDict);
 
 app.use(pinia)
-    .use(router)
     .use(i18n)
+    .use(router)
     .use(ElementPlus)
     .use(setupVXETable)
     .use(VueGridLayout)
