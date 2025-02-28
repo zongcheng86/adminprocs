@@ -28,8 +28,7 @@ public class LoginInput
     /// <summary>
     /// 租户Id
     /// </summary>
-    //[Required(ErrorMessage = "租户Id不能为空")]
-    public long TenantId { get; set; }
+    public long TenantId { get; set; } = SqlSugarConst.DefaultTenantId;
 
     /// <summary>
     /// 验证码Id
