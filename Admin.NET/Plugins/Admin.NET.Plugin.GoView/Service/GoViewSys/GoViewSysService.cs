@@ -13,14 +13,17 @@ namespace Admin.NET.Plugin.GoView.Service;
 [ApiDescriptionSettings(GoViewConst.GroupName, Module = "goview", Name = "sys", Order = 100, Description = "系统登录")]
 public class GoViewSysService : IDynamicApiController
 {
-    private readonly SysAuthService _sysAuthService;
     private readonly SqlSugarRepository<SysUser> _sysUserRep;
+    private readonly SysAuthService _sysAuthService;
+    private readonly SysCacheService _sysCacheService;
 
-    public GoViewSysService(SysAuthService sysAuthService,
-        SqlSugarRepository<SysUser> sysUserRep)
+    public GoViewSysService(SqlSugarRepository<SysUser> sysUserRep,
+        SysAuthService sysAuthService,
+        SysCacheService sysCacheService)
     {
-        _sysAuthService = sysAuthService;
         _sysUserRep = sysUserRep;
+        _sysAuthService = sysAuthService;
+        _sysCacheService = sysCacheService;
     }
 
     /// <summary>
@@ -34,12 +37,22 @@ public class GoViewSysService : IDynamicApiController
         // 设置默认租户
         input.TenantId ??= SqlSugarConst.DefaultTenantId;
 
+        // 关闭默认租户验证码验证
+        var tenantList = _sysCacheService.Get<List<SysTenant>>(CacheConst.KeyTenant);
+        var tenant = tenantList.FirstOrDefault(u => u.Id == SqlSugarConst.DefaultTenantId);
+        tenant.Captcha = false;
+        _sysCacheService.Set(CacheConst.KeyTenant, tenantList);
+
         input.Password = CryptogramUtil.SM2Encrypt(input.Password);
         var loginResult = await _sysAuthService.Login(new LoginInput()
         {
             Account = input.Username,
             Password = input.Password,
         });
+
+        // 启用默认租户验证码验证
+        tenant.Captcha = true;
+        _sysCacheService.Set(CacheConst.KeyTenant, tenantList);
 
         var sysUser = await _sysUserRep.AsQueryable().ClearFilter().FirstAsync(u => u.Account.Equals(input.Username));
         return new GoViewLoginOutput()

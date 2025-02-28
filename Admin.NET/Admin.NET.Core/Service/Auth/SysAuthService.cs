@@ -58,7 +58,7 @@ public class SysAuthService : IDynamicApiController, ITransient
         if (passwordMaxErrorTimes < 1) passwordMaxErrorTimes = 5;
         if (passwordErrorTimes > passwordMaxErrorTimes) throw Oops.Oh(ErrorCodeEnum.D1027);
 
-        // 判断是否开启验证码并校验        
+        // 判断是否开启验证码并校验
         var tenant = _sysCacheService.Get<List<SysTenant>>(CacheConst.KeyTenant)?.WhereIF(input.TenantId > 0, u => u.Id == input.TenantId).FirstOrDefault();
         if (tenant.Captcha == true && !_captcha.Validate(input.CodeId.ToString(), input.Code))
             throw Oops.Oh(ErrorCodeEnum.D0008);
@@ -387,12 +387,22 @@ public class SysAuthService : IDynamicApiController, ITransient
     {
         try
         {
+            // 关闭默认租户验证码验证
+            var tenantList = _sysCacheService.Get<List<SysTenant>>(CacheConst.KeyTenant);
+            var tenant = tenantList.FirstOrDefault(u => u.Id == SqlSugarConst.DefaultTenantId);
+            tenant.Captcha = false;
+            _sysCacheService.Set(CacheConst.KeyTenant, tenantList);
+
             await Login(new LoginInput
             {
                 Account = auth.UserName,
                 Password = CryptogramUtil.SM2Encrypt(auth.Password),
                 TenantId = SqlSugarConst.DefaultTenantId
             });
+
+            // 启用默认租户验证码验证
+            tenant.Captcha = true;
+            _sysCacheService.Set(CacheConst.KeyTenant, tenantList);
 
             return 200;
         }
