@@ -347,5 +347,6 @@ export default {
 		realTimeIncome:"リアルタイム収入",
 		projectProgress:"プロジェクト進捗",
 		currentProgress:"現在の進捗",
+		welcomein:'Admin.NETの使用へようこそ - 一般的な権限開発フレームワーク',
 	}
 };

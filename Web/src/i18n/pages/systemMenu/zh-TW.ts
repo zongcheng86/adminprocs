@@ -347,6 +347,7 @@ export default {
 		realTimeIncome:"實時收入",
 		projectProgress:"項目進度",
 		currentProgress:"當前進度",
+		welcomein:'歡迎使用 Admin.NET - 通用權限開發框架',
 	}
 };
 

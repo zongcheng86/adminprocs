@@ -347,5 +347,6 @@ export default {
 		realTimeIncome:"Real-Time Inntekter",
 		projectProgress:"Prosjekt Fortschritt",
 		currentProgress:"Nåværende Fortschritt",
+		welcomein:'Velkommen til bruk av Admin.NET - Et generelt tillatelsessystem for utvikling',
 	}	
 };

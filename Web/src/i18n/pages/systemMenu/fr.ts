@@ -347,6 +347,7 @@ export default {
 		realTimeIncome:"Revenu en temps réel",
 		projectProgress:"Progression du projet",
 		currentProgress:"Progression actuelle",
+		welcomein:'Bienvenue à l\'utilisation de Admin.NET - Un système de développement de permission général',
 	}
 };
 

@@ -347,5 +347,6 @@ export default {
 		realTimeIncome:"실시간 수입",
 		projectProgress:"프로젝트 진행",
 		currentProgress:"현재 진행",
+		welcomein:'Admin.NET의 사용을 환영합니다 - 일반 권한 개발 프레임워크',
 	}
 };

@@ -347,6 +347,7 @@ export default {
 		realTimeIncome:"Ingresos en tiempo real",
 		projectProgress:"Progreso del proyecto",
 		currentProgress:"Progreso actual",
+		welcomein:'Bienvenido a la Verwendung von'
 	}
 };
 

@@ -347,5 +347,6 @@ export default {
 		realTimeIncome:"Real-Time Tulot",
 		projectProgress:"Projektin edistyminen",
 		currentProgress:"Nykyinen edistyminen",
+		welcomein:'Tervetuloa käyttämään Admin.NET - Yleinen lupauksen kehityssysteemi'
 	}
 };
