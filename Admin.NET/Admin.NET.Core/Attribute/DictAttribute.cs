@@ -76,7 +76,7 @@ public class DictAttribute : ValidationAttribute, ITransient
         var dictDataList = sysDictDataService.GetDataList(DictTypeCode).GetAwaiter().GetResult();
 
         // 使用 HashSet 来提高查找效率
-        var dictHash = new HashSet<string>(dictDataList.Select(u => u.Code));
+        var dictHash = new HashSet<string>(dictDataList.Select(u => u.Value));
 
         if (!dictHash.Contains(valueAsString)) return new ValidationResult($"提示：{ErrorMessage}|字典【{DictTypeCode}】不包含【{valueAsString}】！");
 

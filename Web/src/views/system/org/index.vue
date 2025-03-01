@@ -123,7 +123,7 @@ const options = useVxeTable<SysOrg>(
 				field: 'type',
 				title: i18n.t('message.list.organizationType'),
 				minWidth: 80,
-				formatter: ({ cellValue }: any) => state.orgTypeList.find((u: any) => u.code == cellValue)?.value,
+				formatter: ({ cellValue }: any) => state.orgTypeList.find((u: any) => u.value == cellValue)?.label,
 				showOverflow: 'tooltip',
 			},
 			{ field: 'orderNo', title: i18n.t('message.list.orderNo'), width: 80, showOverflow: 'tooltip' },
