@@ -197,7 +197,7 @@ export interface SysCodeGenConfig {
     dictTypeCode?: string | null;
 
     /**
-     * 列表是否缩进（字典）
+     * 是否缩进列表（字典）
      *
      * @type {string}
      * @memberof SysCodeGenConfig
@@ -227,6 +227,14 @@ export interface SysCodeGenConfig {
      * @memberof SysCodeGenConfig
      */
     statistical?: string | null;
+
+    /**
+     * 是否是分组字段
+     *
+     * @type {string}
+     * @memberof SysCodeGenConfig
+     */
+    isGroupBy?: string | null;
 
     /**
      * 是否是查询条件

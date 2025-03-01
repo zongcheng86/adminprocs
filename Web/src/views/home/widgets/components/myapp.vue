@@ -20,7 +20,7 @@
 
 		<el-drawer :title="$t('message.list.addApp')" v-model="modsDrawer" :size="520" destroy-on-close :before-close="beforeClose">
 			<div class="setMods mt15">
-				<h4> {{ $t('message.list.myoffenuse') }} ( {{ myMods.length }} )</h4>
+				<h4>{{ $t('message.list.myoffenuse') }} ( {{ myMods.length }} )</h4>
 				<VueDraggable tag="ul" v-model="myMods" :animation="200" group="app" class="draggable-box">
 					<li v-for="item in myMods" :key="item.id">
 						<SvgIcon :name="item.meta?.icon" style="font-size: 18px" />
@@ -29,7 +29,7 @@
 				</VueDraggable>
 			</div>
 			<div class="setMods">
-				<h4> {{ $t('message.list.allApp') }} ( {{ filterMods.length }} )</h4>
+				<h4>{{ $t('message.list.allApp') }} ( {{ filterMods.length }} )</h4>
 				<VueDraggable tag="ul" v-model="filterMods" :animation="200" group="app" class="draggable-box-all">
 					<li v-for="item in filterMods" :key="item.id" :style="{ background: '#909399' }">
 						<SvgIcon :name="item.meta?.icon" style="font-size: 18px" />

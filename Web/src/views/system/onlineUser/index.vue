@@ -4,7 +4,7 @@
 			<template #header>
 				<div style="color: #fff">
 					<el-icon size="16" style="margin-right: 3px; display: inline; vertical-align: middle"> <ele-UserFilled /> </el-icon>
-					<span> {{$t('message.list.onlineUserList')}} </span>
+					<span> {{ $t('message.list.onlineUserList') }} </span>
 				</div>
 			</template>
 			<el-card shadow="hover" :body-style="{ padding: '5px 5px 0 5px', display: 'flex', width: '100%', height: '100%', alignItems: 'start' }">
@@ -18,10 +18,8 @@
 
 						<el-col class="mb5" :xs="24" :sm="12" :md="12" :lg="12" :xl="12">
 							<el-form-item :label="$t('message.list.realName')" prop="realName">
-
 								<el-input v-model="state.queryParams.realName" :placeholder="$t('message.list.realName')" clearable @keyup.enter.native="handleQuery(true)" />
 							</el-form-item>
-
 						</el-col>
 					</el-row>
 				</el-form>
@@ -31,8 +29,8 @@
 				<el-row>
 					<el-col>
 						<el-button-group>
-							<el-button type="primary" icon="ele-Search" @click="handleQuery(true)" :loading="options.loading"> {{$t('message.list.query')}} </el-button>
-							<el-button icon="ele-Refresh" @click="resetQuery" :loading="options.loading"> {{$t('message.list.reset')}} </el-button>
+							<el-button type="primary" icon="ele-Search" @click="handleQuery(true)" :loading="options.loading"> {{ $t('message.list.query') }} </el-button>
+							<el-button icon="ele-Refresh" @click="resetQuery" :loading="options.loading"> {{ $t('message.list.reset') }} </el-button>
 						</el-button-group>
 					</el-col>
 				</el-row>
@@ -50,7 +48,6 @@
 							<el-button icon="ele-Position" text type="primary" @click="openSendMessage(row)"> </el-button>
 						</el-tooltip>
 						<el-tooltip :content="$t('message.list.forceOffline')" placement="top">
-
 							<el-button icon="ele-CircleCloseFilled" text type="danger" v-auth="'sysOnlineUser/forceOffline'" @click="forceOffline(row)"> </el-button>
 						</el-tooltip>
 					</template>
@@ -61,7 +58,6 @@
 		<SendMessage ref="sendMessageRef" :title="$t('message.list.sendMessage')" />
 	</div>
 </template>
-
 
 <script lang="ts" setup>
 import { onMounted, reactive, ref } from 'vue';
@@ -117,7 +113,6 @@ const options = useVxeTable<SysOnlineUser>(
 			// { field: 'connectionId', title: '连接Id', minWidth: 160, showOverflow: 'tooltip', sortable: true },
 			{ field: 'time', title: t('message.list.loginTime'), minWidth: 120, showOverflow: 'tooltip' },
 			{ title: t('message.list.operation'), fixed: 'right', width: 100, showOverflow: true, slots: { default: 'row_buttons' } },
-
 		],
 	},
 	// vxeGrid配置参数(此处可覆写任何参数)，参考vxe-table官方文档

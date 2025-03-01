@@ -21,7 +21,7 @@
 				align-items: center;
 				z-index: 9999;
 			}
-			
+
 			.loading-wrapper.hide {
 				display: none;
 			}
@@ -30,8 +30,8 @@
 				height: 20px;
 				border-radius: 20px;
 				background:
-				repeating-linear-gradient(135deg,#010101 0 10px,#f9d62b 0 20px) 0/0%   no-repeat,
-				repeating-linear-gradient(135deg,#ddd    0 10px,#eee    0 20px) 0/100%;
+					repeating-linear-gradient(135deg, #010101 0 10px, #f9d62b 0 20px) 0/0% no-repeat,
+					repeating-linear-gradient(135deg, #ddd 0 10px, #eee 0 20px) 0/100%;
 				animation: l3 2s infinite;
 			}
 			.loading-text {
@@ -39,9 +39,11 @@
 				font-size: 16px;
 				color: #666;
 			}
-@keyframes l3 {
-    100% {background-size:100%}
-}
+			@keyframes l3 {
+				100% {
+					background-size: 100%;
+				}
+			}
 		</style>
 	</head>
 
@@ -54,7 +56,7 @@
 		<script src="/config.js"></script>
 		<script type="module" src="/src/main.ts"></script>
 		<script>
-			window.addEventListener('load', function() {
+			window.addEventListener('load', function () {
 				document.querySelector('.loading-wrapper').classList.add('hide');
 			});
 		</script>

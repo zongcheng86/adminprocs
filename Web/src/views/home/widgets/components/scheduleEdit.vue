@@ -11,7 +11,14 @@
 				<el-row :gutter="35">
 					<el-col :xs="8" :sm="8" :md="8" :lg="8" :xl="8" class="mb20 time-padding-right">
 						<el-form-item :label="t('message.list.scheduleTime')" prop="scheduleTime" :rules="[{ required: true, message: t('message.list.scheduleTimeRequired'), trigger: 'blur' }]">
-							<el-date-picker v-model="state.ruleForm.scheduleTime" type="datetime" :placeholder="t('message.list.scheduleTimePlaceholder')" format="YYYY-MM-DD" value-format="YYYY-MM-DD HH:mm:ss" class="w100" />
+							<el-date-picker
+								v-model="state.ruleForm.scheduleTime"
+								type="datetime"
+								:placeholder="t('message.list.scheduleTimePlaceholder')"
+								format="YYYY-MM-DD"
+								value-format="YYYY-MM-DD HH:mm:ss"
+								class="w100"
+							/>
 						</el-form-item>
 					</el-col>
 					<el-col :xs="5" :sm="5" :md="5" :lg="5" :xl="5" class="mb20 time-padding">

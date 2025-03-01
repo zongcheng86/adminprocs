@@ -18,22 +18,18 @@
 					</template>
 					<el-empty :description="$t('message.list.empty')" v-else></el-empty>
 				</div>
-				<div class="notice-foot" @click="goToNotice" v-if="noticeList.length > 0"> {{ $t('message.list.goToNotice') }} </div>
+				<div class="notice-foot" @click="goToNotice" v-if="noticeList.length > 0">{{ $t('message.list.goToNotice') }}</div>
 			</el-tab-pane>
-
 
 			<el-tab-pane :label="$t('message.list.my')">
 				<template #label>
 					<el-icon><ele-Position /></el-icon>
 					<span style="margin-left: 5px">{{ $t('message.list.my') }}</span>
-
 				</template>
 				<div style="height: 400px; overflow-y: auto; padding-right: 10px">
 					<el-empty :description="$t('message.list.empty')"></el-empty>
-
 				</div>
 			</el-tab-pane>
-
 		</el-tabs>
 		<el-dialog v-model="state.dialogVisible" draggable width="769px">
 			<template #header>
@@ -51,7 +47,6 @@
 				</span>
 			</template>
 		</el-dialog>
-
 	</div>
 </template>
 

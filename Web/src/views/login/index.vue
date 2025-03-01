@@ -318,7 +318,7 @@ onMounted(async () => {
 		}
 
 		/* 保持原有内容可见，放置在伪元素下方 */
-		.login-right-warp>* {
+		.login-right-warp > * {
 			position: relative;
 			z-index: 2;
 		}
@@ -352,7 +352,6 @@ onMounted(async () => {
 }
 
 @media screen and (max-width: 1200px) {
-
 	.copyright,
 	.icp {
 		left: 50%;
@@ -367,7 +366,6 @@ onMounted(async () => {
 }
 
 @media screen and (max-width: 580px) {
-
 	.copyright,
 	.icp {
 		left: 50%;

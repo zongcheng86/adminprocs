@@ -651,7 +651,7 @@ export const SysWechatPayApiAxiosParamCreator = function (configuration?: Config
         },
         /**
          * 
-         * @summary 根据支付Id获取退款信息列表
+         * @summary 根据支付Id获取退款信息列表 🔖
          * @param {string} [transactionId] 
          * @param {string} [outTradeNumber] 
          * @param {*} [options] Override http request option.
@@ -940,7 +940,7 @@ export const SysWechatPayApiFp = function(configuration?: Configuration) {
         },
         /**
          * 
-         * @summary 根据支付Id获取退款信息列表
+         * @summary 根据支付Id获取退款信息列表 🔖
          * @param {string} [transactionId] 
          * @param {string} [outTradeNumber] 
          * @param {*} [options] Override http request option.
@@ -1105,7 +1105,7 @@ export const SysWechatPayApiFactory = function (configuration?: Configuration, b
         },
         /**
          * 
-         * @summary 根据支付Id获取退款信息列表
+         * @summary 根据支付Id获取退款信息列表 🔖
          * @param {string} [transactionId] 
          * @param {string} [outTradeNumber] 
          * @param {*} [options] Override http request option.
@@ -1276,7 +1276,7 @@ export class SysWechatPayApi extends BaseAPI {
     }
     /**
      * 
-     * @summary 根据支付Id获取退款信息列表
+     * @summary 根据支付Id获取退款信息列表 🔖
      * @param {string} [transactionId] 
      * @param {string} [outTradeNumber] 
      * @param {*} [options] Override http request option.

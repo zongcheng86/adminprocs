@@ -68,7 +68,6 @@ const openDrawer = async (row: any) => {
 	state.roleId = row.id;
 	state.drawerTitle = t('message.list.setApiBlacklist', { name: row.name });
 
-
 	state.loading = true;
 	treeRef.value?.setCheckedKeys([]); // 清空选中值
 	if (row.id != undefined) {

@@ -10,7 +10,6 @@
 				</tr>
 			</thead>
 			<tbody class="el-table-tbody">
-
 				<tr v-for="(item, index) in vm.value" :key="index">
 					<td v-for="(citem, ci) in $props.columns" :key="ci" style="text-align: center" v-show="citem.ifShow == undefined ? true : citem.ifShow">
 						<component v-if="citem.component != 'el-select'" :is="citem.component" v-model="item[citem.field]" v-bind="renderComponentProp(citem)" :disabled="$props.disabled" />
@@ -37,7 +36,6 @@
 					</td>
 				</tr>
 			</tfoot>
-
 		</table>
 	</div>
 </template>

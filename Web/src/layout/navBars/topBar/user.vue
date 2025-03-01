@@ -14,17 +14,17 @@
 		</el-dropdown>
 		<el-dropdown :show-timeout="70" :hide-timeout="50" trigger="click" @command="onLanguageChange">
 			<div class="layout-navbars-breadcrumb-user-icon">
-				<FlagIcon :code="currentCountryCode" square :size="12" :title="$t('message.user.title1')"/>
+				<FlagIcon :code="currentCountryCode" square :size="12" :title="$t('message.user.title1')" />
 			</div>
 			<template #dropdown>
 				<el-dropdown-menu>
-					<el-dropdown-item v-for="(value,key) in languageList" :key="key" :command="key" :disabled="state.disabledI18n === key">
+					<el-dropdown-item v-for="(value, key) in languageList" :key="key" :command="key" :disabled="state.disabledI18n === key">
 						<div class="flex items-center">
 							<div class="mr-2">
 								<FlagIcon :code="getCountryCode(key)" :size="18" />
 							</div>
-							<div style="margin-left:10px;">
-								{{value}}
+							<div style="margin-left: 10px">
+								{{ value }}
 							</div>
 						</div>
 					</el-dropdown-item>
@@ -64,12 +64,12 @@
 			<span class="layout-navbars-breadcrumb-user-link">
 				<el-tooltip effect="dark" placement="left">
 					<template #content>
-						{{$t('message.list.account')}}：{{ userInfos.account }}<br />
-						{{$t('message.list.realName')}}：{{ userInfos.realName }}<br />
-						{{$t('message.list.phone')}}：{{ userInfos.phone }}<br />
-						{{$t('message.list.email')}}：{{ userInfos.email }}<br />
-						{{$t('message.list.orgName')}}：{{ userInfos.orgName }}<br />
-						{{$t('message.list.positionText')}}：{{ userInfos.posName }}<br />
+						{{ $t('message.list.account') }}：{{ userInfos.account }}<br />
+						{{ $t('message.list.realName') }}：{{ userInfos.realName }}<br />
+						{{ $t('message.list.phone') }}：{{ userInfos.phone }}<br />
+						{{ $t('message.list.email') }}：{{ userInfos.email }}<br />
+						{{ $t('message.list.orgName') }}：{{ userInfos.orgName }}<br />
+						{{ $t('message.list.positionText') }}：{{ userInfos.posName }}<br />
 					</template>
 
 					<img :src="userInfos.avatar" class="layout-navbars-breadcrumb-user-link-photo mr5" />
@@ -116,9 +116,9 @@ import { Avatar, CircleCloseFilled, Loading, Lock } from '@element-plus/icons-vu
 
 import { clearAccessTokens, getAPI } from '/@/utils/axios-utils';
 import { SysAuthApi, SysNoticeApi, SysUpgradeApi, SysUserApi } from '/@/api-services/api';
-import { languageList,getCountryCode } from '/@/i18n';
-import FlagIcon from 'vue3-flag-icons'
-import type { CountryCode } from 'vue3-flag-icons'
+import { languageList, getCountryCode } from '/@/i18n';
+import FlagIcon from 'vue3-flag-icons';
+import type { CountryCode } from 'vue3-flag-icons';
 
 // 引入组件
 const UserNews = defineAsyncComponent(() => import('/@/layout/navBars/topBar/userNews.vue'));

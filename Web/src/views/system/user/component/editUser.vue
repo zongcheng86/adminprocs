@@ -101,7 +101,15 @@
 													<el-button icon="ele-Delete" type="danger" circle plain size="small" @click="deleteExtOrgRow(k)" />
 													<span class="ml5">{{ $t('message.list.organization') }}</span>
 												</template>
-												<el-cascader :options="props.orgData" :props="cascaderProps" :placeholder="$t('message.list.organization')" clearable filterable class="w100" v-model="state.ruleForm.extOrgIdList[k].orgId">
+												<el-cascader
+													:options="props.orgData"
+													:props="cascaderProps"
+													:placeholder="$t('message.list.organization')"
+													clearable
+													filterable
+													class="w100"
+													v-model="state.ruleForm.extOrgIdList[k].orgId"
+												>
 													<template #default="{ node, data }">
 														<span>{{ data.name }}</span>
 														<span v-if="!node.isLeaf"> ({{ data.children.length }}) </span>
@@ -110,7 +118,11 @@
 											</el-form-item>
 										</el-col>
 										<el-col :xs="24" :sm="12" :md="12" :lg="12" :xl="12" class="mb20">
-											<el-form-item :label="$t('message.list.jobTitle')" :prop="`extOrgIdList[${k}].posId`" :rules="[{ required: true, message: $t('message.list.positionRequired'), trigger: 'blur' }]">
+											<el-form-item
+												:label="$t('message.list.jobTitle')"
+												:prop="`extOrgIdList[${k}].posId`"
+												:rules="[{ required: true, message: $t('message.list.positionRequired'), trigger: 'blur' }]"
+											>
 												<el-select v-model="state.ruleForm.extOrgIdList[k].posId" :placeholder="$t('message.list.jobTitle')" class="w100">
 													<el-option v-for="d in state.posData" :key="d.id" :label="d.name" :value="d.id" />
 												</el-select>
@@ -124,12 +136,7 @@
 					</el-form>
 				</el-tab-pane>
 				<el-tab-pane :label="$t('message.list.roleAuth')" style="height: 550px; overflow-y: auto; overflow-x: hidden">
-					<Transfer 
-						:left-title="$t('message.list.unauthorized')" 
-						:right-title="$t('message.list.authorized')" 
-						v-model:leftData="state.availableRoles" 
-						v-model:rightData="state.grantedRoles" 
-					/>
+					<Transfer :left-title="$t('message.list.unauthorized')" :right-title="$t('message.list.authorized')" v-model:leftData="state.availableRoles" v-model:rightData="state.grantedRoles" />
 				</el-tab-pane>
 				<el-tab-pane :label="$t('message.list.profileInfo')" style="height: 550px; overflow-y: auto; overflow-x: hidden">
 					<el-form :model="state.ruleForm" label-width="auto">

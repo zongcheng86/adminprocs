@@ -69,7 +69,6 @@ import { useI18n } from 'vue-i18n';
 
 const { t } = useI18n();
 
-
 const filterText = ref('');
 const treeRef = ref<InstanceType<typeof ElTree>>();
 const state = reactive({
@@ -108,8 +107,6 @@ const openDrawer = async (row: any) => {
 	state.selectedTabName = 0;
 	state.roleId = row.id;
 	state.drawerTitle = t('message.list.setApiBlacklist', { name: row.name });
-
-
 
 	state.loading = true;
 	// 获取已有接口资源

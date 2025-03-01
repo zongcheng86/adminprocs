@@ -484,6 +484,7 @@ export * from './visual-db-table';
 export * from './visual-table';
 export * from './wechat-pay-output';
 export * from './wechat-pay-para-input';
+export * from './wechat-pay-para-output';
 export * from './wechat-pay-transaction-input';
 export * from './wechat-user-login';
 export * from './wx-open-id-login-input';

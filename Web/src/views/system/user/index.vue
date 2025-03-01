@@ -30,7 +30,6 @@
 									<el-input v-model="state.queryParams.phone" :placeholder="$t('message.list.phoneNumber')" clearable @keyup.enter.native="handleQuery(true)" />
 								</el-form-item>
 							</el-col>
-
 						</el-row>
 					</el-form>
 
@@ -44,7 +43,6 @@
 							</el-button-group>
 						</el-col>
 					</el-row>
-
 				</el-card>
 
 				<el-card class="full-table" shadow="hover" style="margin-top: 5px; flex: 1">
@@ -54,7 +52,6 @@
 						</template>
 						<template #toolbar_tools> </template>
 						<template #empty>
-
 							<el-empty :image-size="200" />
 						</template>
 						<!-- <template #row_avatar="{ row }">
@@ -96,7 +93,6 @@
 							<el-button icon="ele-Unlock" text type="primary" v-auth="'sysUser/unlockLogin'" @click="handleUnlock(row)">{{ $t('message.list.unlockAccount') }}</el-button>
 						</template>
 					</vxe-grid>
-
 				</el-card>
 			</pane>
 		</splitpanes>
@@ -177,7 +173,6 @@ const options = useVxeTable<UserOutput>(
 
 			{ field: 'record', title: t('message.list.record'), width: 100, showOverflow: 'tooltip', slots: { default: 'row_record' } },
 			{ field: 'buttons', title: t('message.list.operation'), fixed: 'right', width: 300, showOverflow: true, slots: { default: 'row_buttons' } },
-
 		],
 	},
 	// vxeGrid配置参数(此处可覆写任何参数)，参考vxe-table官方文档
@@ -246,7 +241,6 @@ const handleEdit = (row: any) => {
 	editUserRef.value?.openDialog(row);
 };
 
-
 // 打开复制页面
 const openCopyMenu = (row: any) => {
 	state.title = t('message.list.copyAccount');
@@ -256,14 +250,12 @@ const openCopyMenu = (row: any) => {
 	editUserRef.value?.openDialog(copyRow);
 };
 
-
 // 删除
 const handleDelete = (row: any) => {
 	ElMessageBox.confirm(t('message.list.confirmDeleteAccount', { account: row.account }), t('message.list.hint'), {
 		confirmButtonText: t('message.list.confirmButtonText'),
 		cancelButtonText: t('message.list.cancelButtonText'),
 		type: 'warning',
-
 	})
 		.then(async () => {
 			await getAPI(SysUserApi).apiSysUserDeletePost({ id: row.id });
@@ -271,7 +263,6 @@ const handleDelete = (row: any) => {
 			ElMessage.success(t('message.list.successDelete'));
 		})
 		.catch(() => {});
-
 };
 
 // 表格事件
@@ -298,7 +289,6 @@ const changeStatus = (row: any) => {
 		.catch(() => {
 			row.status = row.status == 1 ? 2 : 1;
 		});
-
 };
 
 // 重置密码
@@ -307,10 +297,6 @@ const resetQueryPwd = async (row: any) => {
 		confirmButtonText: t('message.list.confirmButtonText'),
 		cancelButtonText: t('message.list.cancelButtonText'),
 		type: 'warning',
-
-
-
-
 	})
 		.then(async () => {
 			await getAPI(SysUserApi)
@@ -318,7 +304,6 @@ const resetQueryPwd = async (row: any) => {
 				.then((res) => {
 					ElMessage.success(t('message.list.passwordResetSuccess', { password: res.data.result }));
 				});
-
 		})
 		.catch(() => {});
 };
@@ -329,7 +314,6 @@ const handleUnlock = async (row: any) => {
 		confirmButtonText: t('message.list.confirmButtonText'),
 		cancelButtonText: t('message.list.cancelButtonText'),
 		type: 'warning',
-
 	})
 		.then(async () => {
 			await getAPI(SysUserApi)
@@ -337,7 +321,6 @@ const handleUnlock = async (row: any) => {
 				.then(() => {
 					ElMessage.success(t('message.list.unlockSuccess'));
 				});
-
 		})
 		.catch(() => {});
 };

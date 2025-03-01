@@ -62,11 +62,10 @@ onMounted(async () => {
 	state.menuData = res.data.result ?? [];
 	recurenceMenuData(state.menuData);
 	state.loading = false;
-
 });
 
 const recurenceMenuData = (menuData: Array<SysMenu>) => {
-	menuData.forEach(item => {
+	menuData.forEach((item) => {
 		item.title = item.i18nName ?? item.title;
 		if (item.children) {
 			recurenceMenuData(item.children);
@@ -74,13 +73,10 @@ const recurenceMenuData = (menuData: Array<SysMenu>) => {
 	});
 };
 
-
 // 打开页面
 const openDrawer = async (row: any) => {
-
 	state.roleId = row.id;
 	state.drawerTitle = t('message.list.grantRoleMenuWithName', { name: row.name });
-
 
 	state.loading = true;
 	treeRef.value?.setCheckedKeys([]); // 清空选中值

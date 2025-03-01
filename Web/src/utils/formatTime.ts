@@ -125,7 +125,7 @@ export function formatPast(param: string | Date, format: string = 'YYYY-mm-dd'):
  */
 export function formatAxis(param: Date, t?: Function): string {
 	let hour: number = new Date(param).getHours();
-	
+
 	// 如果没有传入翻译函数，使用默认中文
 	const defaultMessages = {
 		dawnGreeting: '凌晨好',
@@ -135,7 +135,7 @@ export function formatAxis(param: Date, t?: Function): string {
 		pmGreeting: '下午好',
 		duskGreeting: '傍晚好',
 		eveningGreeting: '晚上好',
-		nightGreeting: '夜里好'
+		nightGreeting: '夜里好',
 	};
 
 	const getMessage = (key: string) => {

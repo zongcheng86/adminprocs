@@ -59,8 +59,6 @@
 									<el-col :xs="24" :sm="12" :md="12" :lg="12" :xl="12" class="mb20">
 										<el-form-item :label="t('message.list.realNameText')" prop="realName" :rules="[{ required: true, message: t('message.list.realNameRequired'), trigger: 'blur' }]">
 											<el-input v-model="state.ruleFormBase.realName" :placeholder="t('message.list.realNameText')" clearable />
-
-
 										</el-form-item>
 									</el-col>
 									<el-col :xs="24" :sm="12" :md="12" :lg="12" :xl="12" class="mb20">
@@ -72,7 +70,6 @@
 									<el-col :xs="24" :sm="12" :md="12" :lg="12" :xl="12" class="mb20">
 										<el-form-item :label="t('message.list.phoneNumber')" prop="phone" :rules="[{ required: true, message: t('message.list.phoneRequired'), trigger: 'blur' }]">
 											<el-input v-model="state.ruleFormBase.phone" :placeholder="t('message.list.phoneNumber')" clearable />
-
 										</el-form-item>
 									</el-col>
 									<el-col :xs="24" :sm="12" :md="12" :lg="12" :xl="12" class="mb20">
@@ -93,7 +90,6 @@
 												<el-radio :value="2">{{ t('message.list.female') }}</el-radio>
 											</el-radio-group>
 										</el-form-item>
-
 									</el-col>
 									<el-col :xs="24" :sm="24" :md="24" :lg="24" :xl="24" class="mb20">
 										<el-form-item :label="t('message.list.address')">
@@ -119,11 +115,9 @@
 							<OrgTree ref="orgTreeRef" />
 						</el-tab-pane>
 						<el-tab-pane :label="t('message.list.changePassword')">
-
 							<div style="color: red; padding: 10px 10px; background: #faecd8; margin-bottom: 15px">
 								<el-icon style="transform: translateY(2px)"><ele-Bell /></el-icon>
 								<span> {{ $t('message.list.passwordPolicy') }} </span>
-
 							</div>
 							<el-form ref="ruleFormPasswordRef" :model="state.ruleFormPassword" label-width="auto" class="mb10">
 								<el-form-item :label="t('message.list.currentPassword')" prop="passwordOld" :rules="[{ required: true, message: t('message.list.currentPasswordRequired'), trigger: 'blur' }]">
@@ -158,7 +152,9 @@
 			</div>
 			<div style="margin-top: 10px">
 				<div style="display: inline">{{ $t('message.list.brushThickness') }}：<el-input-number v-model="state.signOptions.minWidth" :min="0.5" :max="2.5" :step="0.1" size="small" /></div>
-				<div style="display: inline; margin-left: 30px">{{ $t('message.list.brushColor') }}：<el-color-picker v-model="state.signOptions.penColor" color-format="hex" size="default"> </el-color-picker></div>
+				<div style="display: inline; margin-left: 30px">
+					{{ $t('message.list.brushColor') }}：<el-color-picker v-model="state.signOptions.penColor" color-format="hex" size="default"> </el-color-picker>
+				</div>
 			</div>
 			<template #footer>
 				<span class="dialog-footer">

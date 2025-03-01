@@ -12,19 +12,14 @@
 					<el-col :xs="24" :sm="12" :md="12" :lg="12" :xl="12" class="mb20">
 						<el-form-item :label="$t('message.list.recipient')" prop="receiveUserName" :rules="[{ required: true, message: $t('message.list.recipientRequired'), trigger: 'blur' }]">
 							<el-input v-model="state.ruleForm.receiveUserName" :placeholder="$t('message.list.recipient')" disabled />
-
-
-
 						</el-form-item>
 					</el-col>
 					<el-col :xs="24" :sm="12" :md="12" :lg="12" :xl="12" class="mb20">
 						<el-form-item :label="$t('message.list.title')" prop="title" :rules="[{ required: true, message: $t('message.list.titleRequired'), trigger: 'blur' }]">
-
 							<el-input v-model="state.ruleForm.title" :placeholder="$t('message.list.title')" clearable />
 						</el-form-item>
 					</el-col>
 					<el-col :xs="24" :sm="24" :md="24" :lg="24" :xl="24" class="mb20">
-
 						<el-form-item :label="$t('message.list.content')" prop="message" :rules="[{ required: true, message: $t('message.list.contentRequired'), trigger: 'blur' }]">
 							<Editor v-model:get-html="state.ruleForm.message" />
 						</el-form-item>
@@ -33,11 +28,10 @@
 			</el-form>
 			<template #footer>
 				<span class="dialog-footer">
-					<el-button type="primary" icon="ele-Position" @click="submit"> {{$t('message.list.send')}} </el-button>
+					<el-button type="primary" icon="ele-Position" @click="submit"> {{ $t('message.list.send') }} </el-button>
 				</span>
 			</template>
 		</el-dialog>
-
 	</div>
 </template>
 

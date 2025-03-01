@@ -119,7 +119,6 @@ export async function getBackEndControlRoutes() {
 	let resData = res.data.result;
 	recursive(resData);
 
-	
 	return resData;
 }
 

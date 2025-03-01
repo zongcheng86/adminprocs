@@ -64,7 +64,6 @@ const state = reactive({
 const openDialog = async (row: any) => {
 	state.title = t('message.list.authRoleDataScopeWithName', { name: row.name });
 
-
 	state.ruleForm = JSON.parse(JSON.stringify(row));
 	var res = await getAPI(SysRoleApi).apiSysRoleOwnOrgListGet(row.id);
 	setTimeout(() => {

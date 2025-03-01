@@ -12,13 +12,10 @@
 					<el-col class="mb5" :xs="24" :sm="12" :md="8" :lg="6" :xl="6">
 						<el-form-item :label="$t('message.list.type')" prop="type">
 							<el-select v-model="state.queryParams.type" :placeholder="$t('message.list.type')" clearable @clear="state.queryParams.type = undefined">
-
 								<el-option :label="$t('message.list.notice')" :value="1" />
 								<el-option :label="$t('message.list.announcement')" :value="2" />
 							</el-select>
-
 						</el-form-item>
-
 					</el-col>
 				</el-row>
 			</el-form>
@@ -28,12 +25,11 @@
 			<el-row>
 				<el-col>
 					<el-button-group>
-						<el-button type="primary" icon="ele-Search" @click="handleQuery(true)" :loading="options.loading"> {{$t('message.list.query')}} </el-button>
-						<el-button icon="ele-Refresh" @click="resetQuery" :loading="options.loading"> {{$t('message.list.reset')}} </el-button>
+						<el-button type="primary" icon="ele-Search" @click="handleQuery(true)" :loading="options.loading"> {{ $t('message.list.query') }} </el-button>
+						<el-button icon="ele-Refresh" @click="resetQuery" :loading="options.loading"> {{ $t('message.list.reset') }} </el-button>
 					</el-button-group>
 				</el-col>
 			</el-row>
-
 		</el-card>
 
 		<el-card class="full-table" shadow="hover" style="margin-top: 5px">
@@ -56,7 +52,6 @@
 						<el-button icon="ele-InfoFilled" text type="primary" @click="handleView(row)"> </el-button>
 					</el-tooltip>
 				</template>
-
 			</vxe-grid>
 		</el-card>
 
@@ -121,7 +116,6 @@ const options = useVxeTable<SysNoticeUser>(
 			// { type: 'checkbox', width: 40, fixed: 'left' },
 			{ field: 'seq', type: 'seq', title: t('message.list.seq'), width: 60, fixed: 'left' },
 
-
 			{ field: 'sysNotice.title', title: t('message.list.title'), minWidth: 200, showOverflow: 'tooltip' },
 			{ field: 'sysNotice.content', title: t('message.list.content'), minWidth: 180, showOverflow: 'tooltip', slots: { default: (scope: any) => removeHtml(scope.row.sysNotice.content) } },
 
@@ -133,7 +127,6 @@ const options = useVxeTable<SysNoticeUser>(
 			{ field: 'sysNotice.publicTime', title: t('message.list.publishTime'), minWidth: 150, showOverflow: 'tooltip' },
 
 			{ field: 'buttons', title: t('message.list.operation'), fixed: 'right', width: 100, showOverflow: true, slots: { default: 'row_buttons' } },
-
 		],
 	},
 	// vxeGrid配置参数(此处可覆写任何参数)，参考vxe-table官方文档

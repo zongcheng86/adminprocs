@@ -37,10 +37,9 @@
 </template>
 
 <script setup lang="ts" name="welcome">
-
 const godoc = () => {
 	window.open('http://101.43.53.74:5050/');
-}
+};
 </script>
 
 <script lang="ts">
@@ -51,13 +50,11 @@ const storesThemeConfig = useThemeConfig();
 const { themeConfig } = storeToRefs(storesThemeConfig);
 
 export default {
-	title: "Welcome",
+	title: 'Welcome',
 	icon: 'ele-Promotion',
-	description: "项目特色以及文档链接",
+	description: '项目特色以及文档链接',
 };
 </script>
-
-
 
 <style scoped>
 .welcome .logo {

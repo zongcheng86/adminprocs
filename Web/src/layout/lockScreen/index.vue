@@ -33,7 +33,7 @@
 						<div class="layout-lock-screen-login-box-name">{{ userInfos.account }}</div>
 						<div v-if="state.showMessage" class="layout-lock-screen-login-box-message">
 							<span>{{ state.message }}</span>
-							<el-button style="max-width: 80px; margin-top: 20px" size="default" @click="hideMessage"> {{$t('message.layout.confirm')}} </el-button>
+							<el-button style="max-width: 80px; margin-top: 20px" size="default" @click="hideMessage"> {{ $t('message.layout.confirm') }} </el-button>
 						</div>
 						<div v-else class="layout-lock-screen-login-box-value">
 							<el-input
@@ -87,7 +87,7 @@ import { useRoute } from 'vue-router';
 import { loadSysInfo } from '/@/utils/sysInfo';
 import { useI18n } from 'vue-i18n';
 
-const { t,locale } = useI18n();
+const { t, locale } = useI18n();
 
 const needPassword = ref('');
 needPassword.value = t('message.layout.needPassword');
@@ -252,7 +252,7 @@ const hideMessage = () => {
 	});
 };
 // 页面加载时
-onMounted(async() => {
+onMounted(async () => {
 	initGetElement();
 	initSetTime();
 	initLockScreen();
