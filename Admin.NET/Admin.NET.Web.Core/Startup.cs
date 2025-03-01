@@ -118,6 +118,7 @@ public class Startup : AppStartup
             {
                 options.JsonSerializerOptions.Encoder = JavaScriptEncoder.Create(UnicodeRanges.All); // 禁止Unicode转码
             });
+
         // SqlSugar
         services.AddSqlSugar();
 

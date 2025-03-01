@@ -5,11 +5,11 @@
     "version": "0.2.0",
     "configurations": [
 	        {
-            "name": "C#: Admin.NET.Web.Entry [Admin.NET.Web.Entry - net9.0]",
+            "name": "C#: Admin.NET.Web.Entry [Admin.NET.Web.Entry - net8.0]",
             "type": "dotnet",
             "request": "launch",
             "projectPath": "${workspaceFolder}\\Admin.NET.Web.Entry\\Admin.NET.Web.Entry.csproj",
-            "launchConfigurationId": "TargetFramework=net9.0;Admin.NET.Web.Entry"
+            "launchConfigurationId": "TargetFramework=net8.0;Admin.NET.Web.Entry"
         }
 	]
 }

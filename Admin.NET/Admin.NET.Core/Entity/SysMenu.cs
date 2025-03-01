@@ -132,9 +132,13 @@ public partial class SysMenu : EntityBase
     /// 国际化名称
     /// </summary>
     [SugarColumn(IsIgnore = true, ColumnDescription = "国际化名称")]
-    public string? I18nName { get {
-        return String.IsNullOrEmpty(Title) ? Title : L.Text[Title];
-    } }
+    public string? I18nName
+    {
+        get
+        {
+            return string.IsNullOrEmpty(Title) ? Title : L.Text[Title];
+        }
+    }
 
     /// <summary>
     /// 菜单子项
