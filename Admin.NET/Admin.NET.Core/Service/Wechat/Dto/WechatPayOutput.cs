@@ -68,23 +68,23 @@ public class CreatePayTransactionOutput
 {
     public string PrepayId { get; set; }
     public string OutTradeNumber { get; set; }
-    //public WechatPayParaOutput SingInfo { get; set; }
+    public WechatPayParaOutput SingInfo { get; set; }
 }
 
-//public class WechatPayParaOutput
-//{
-//    public string AppId { get; set; }
+public class WechatPayParaOutput
+{
+    public string AppId { get; set; }
 
-//    public string TimeStamp { get; set; }
+    public string TimeStamp { get; set; }
 
-//    public string NonceStr { get; set; }
+    public string NonceStr { get; set; }
 
-//    public string Package { get; set; }
+    public string Package { get; set; }
 
-//    public string SignType { get; set; }
+    public string SignType { get; set; }
 
-//    public string PaySign { get; set; }
-//}
+    public string PaySign { get; set; }
+}
 
 public class CreatePayTransactionNativeOutput
 {
