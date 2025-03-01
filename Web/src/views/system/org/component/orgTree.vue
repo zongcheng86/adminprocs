@@ -4,7 +4,7 @@
 			<div class="card-header">
 				<div class="tree-h-flex">
 					<div class="tree-h-left">
-						<el-input :prefix-icon="Search" v-model.lazy="filterText" clearable placeholder="机构名称" />
+						<el-input :prefix-icon="Search" v-model.lazy="filterText" clearable :placeholder="$t('message.list.organizationName')" />
 					</div>
 					<div class="tree-h-right">
 						<el-dropdown @command="handleCommand">
@@ -15,15 +15,15 @@
 							</el-button>
 							<template #dropdown>
 								<el-dropdown-menu>
-									<el-dropdown-item command="expandAll">全部展开</el-dropdown-item>
-									<el-dropdown-item command="collapseAll">全部折叠</el-dropdown-item>
-									<el-dropdown-item command="rootNode">根节点</el-dropdown-item>
-									<el-dropdown-item command="refresh">刷新</el-dropdown-item>
+									<el-dropdown-item command="expandAll">{{ $t('message.list.allExpand') }}</el-dropdown-item>
+									<el-dropdown-item command="collapseAll">{{ $t('message.list.allFold') }}</el-dropdown-item>
+									<el-dropdown-item command="rootNode">{{ $t('message.list.rootNode') }}</el-dropdown-item>
+									<el-dropdown-item command="refresh">{{ $t('message.list.refresh') }}</el-dropdown-item>
 								</el-dropdown-menu>
 							</template>
 						</el-dropdown>
 					</div>
-					<el-checkbox v-if="!props.checkStrictly && state.isShowCheckbox" v-model="state.strictly" label="联动" style="margin-left: 8px" border />
+					<el-checkbox v-if="!props.checkStrictly && state.isShowCheckbox" v-model="state.strictly" :label="$t('message.list.linkage')" style="margin-left: 8px" border />
 				</div>
 			</div>
 		</template>

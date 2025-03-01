@@ -1,9 +1,9 @@
 <template>
-	<el-card shadow="hover" header="更新记录">
+	<el-card shadow="hover" :header="$t('message.list.updateRecord')">
 		<template #header>
 			<el-icon style="display: inline; vertical-align: middle"> <ele-DocumentCopy /> </el-icon>
-			<span> 更新记录 </span>
-			<el-button type="primary" icon="ele-Refresh" round plain @click="refresh" style="float: right">更新记录</el-button>
+			<span> {{ $t('message.list.updateRecord') }} </span>
+			<el-button type="primary" icon="ele-Refresh" round plain @click="refresh" style="float: right">{{ $t('message.list.updateRecord') }}</el-button>
 		</template>
 		<div class="commit" v-loading="state.loading">
 			<el-timeline style="max-width: 600px" v-if="state.list.length > 0">
@@ -11,7 +11,7 @@
 					<el-link style="white-space: pre-line; word-break: break-all" :href="item.html_url" target="_blank"> {{ item.commit.message }}</el-link>
 				</el-timeline-item>
 			</el-timeline>
-			<el-empty v-else description="空"></el-empty>
+			<el-empty v-else :description="$t('message.list.empty')"></el-empty>
 		</div>
 	</el-card>
 </template>

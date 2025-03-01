@@ -1,5 +1,5 @@
 <template>
-	<el-card shadow="hover" header="实时收入" v-loading="loading">
+	<el-card shadow="hover" :header="$t('message.list.realTimeIncome')" v-loading="loading">
 		<scEcharts ref="c1" height="300px" :option="option"></scEcharts>
 	</el-card>
 </template>

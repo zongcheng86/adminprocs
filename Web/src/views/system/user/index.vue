@@ -9,25 +9,28 @@
 					<el-form :model="state.queryParams" ref="queryForm" :show-message="false" :inlineMessage="true" label-width="auto" style="flex: 1 1 0%">
 						<el-row :gutter="10">
 							<el-col class="mb5" :xs="24" :sm="12" :md="8" :lg="6" :xl="6">
-								<el-form-item label="账号" prop="account">
-									<el-input v-model="state.queryParams.account" placeholder="账号" clearable @keyup.enter.native="handleQuery(true)" />
+								<el-form-item :label="$t('message.list.account')" prop="account">
+									<el-input v-model="state.queryParams.account" :placeholder="$t('message.list.account')" clearable @keyup.enter.native="handleQuery(true)" />
+								</el-form-item>
+							</el-col>
+
+							<el-col class="mb5" :xs="24" :sm="12" :md="8" :lg="6" :xl="6">
+								<el-form-item :label="$t('message.list.realName')" prop="realName">
+									<el-input v-model="state.queryParams.realName" :placeholder="$t('message.list.realName')" clearable @keyup.enter.native="handleQuery(true)" />
 								</el-form-item>
 							</el-col>
 							<el-col class="mb5" :xs="24" :sm="12" :md="8" :lg="6" :xl="6">
-								<el-form-item label="姓名" prop="realName">
-									<el-input v-model="state.queryParams.realName" placeholder="姓名" clearable @keyup.enter.native="handleQuery(true)" />
+								<el-form-item :label="$t('message.list.jobTitle')" prop="posName">
+									<el-input v-model="state.queryParams.posName" :placeholder="$t('message.list.jobTitle')" clearable />
 								</el-form-item>
 							</el-col>
+
 							<el-col class="mb5" :xs="24" :sm="12" :md="8" :lg="6" :xl="6">
-								<el-form-item label="职位名称">
-									<el-input v-model="state.queryParams.posName" placeholder="职位名称" clearable />
+								<el-form-item :label="$t('message.list.phoneNumber')" prop="phone">
+									<el-input v-model="state.queryParams.phone" :placeholder="$t('message.list.phoneNumber')" clearable @keyup.enter.native="handleQuery(true)" />
 								</el-form-item>
 							</el-col>
-							<el-col class="mb5" :xs="24" :sm="12" :md="8" :lg="6" :xl="6">
-								<el-form-item label="手机号码" prop="phone">
-									<el-input v-model="state.queryParams.phone" placeholder="手机号码" clearable @keyup.enter.native="handleQuery(true)" />
-								</el-form-item>
-							</el-col>
+
 						</el-row>
 					</el-form>
 
@@ -36,37 +39,42 @@
 					<el-row>
 						<el-col>
 							<el-button-group>
-								<el-button type="primary" icon="ele-Search" @click="handleQuery(true)" v-auth="'sysUser/page'" :loading="options.loading"> 查询 </el-button>
-								<el-button icon="ele-Refresh" @click="resetQuery" :loading="options.loading"> 重置 </el-button>
+								<el-button type="primary" icon="ele-Search" @click="handleQuery(true)" v-auth="'sysUser/page'" :loading="options.loading"> {{ $t('message.list.query') }} </el-button>
+								<el-button icon="ele-Refresh" @click="resetQuery" :loading="options.loading"> {{ $t('message.list.reset') }} </el-button>
 							</el-button-group>
 						</el-col>
 					</el-row>
+
 				</el-card>
 
 				<el-card class="full-table" shadow="hover" style="margin-top: 5px; flex: 1">
 					<vxe-grid ref="xGrid" class="xGrid-style" v-bind="options" v-on="gridEvents">
 						<template #toolbar_buttons>
-							<el-button type="primary" icon="ele-Plus" @click="handleAdd" v-auth="'sysUser/add'"> 新增 </el-button>
+							<el-button type="primary" icon="ele-Plus" @click="handleAdd" v-auth="'sysUser/add'"> {{ $t('message.list.add') }} </el-button>
 						</template>
 						<template #toolbar_tools> </template>
 						<template #empty>
+
 							<el-empty :image-size="200" />
 						</template>
-						<template #row_avatar="{ row }">
+						<!-- <template #row_avatar="{ row }">
 							<el-avatar :src="row.avatar" size="small"> {{ row.nickName?.slice(0, 1) ?? row.realName?.slice(0, 1) }} </el-avatar>
-						</template>
+						</template> -->
 						<template #row_sex="{ row }">
-							<el-tag v-if="row.sex === 1" type="success">男</el-tag>
-							<el-tag v-else-if="row.sex === 2" type="danger">女</el-tag>
-							<el-tag v-else-if="row.sex === 0" type="info">未知</el-tag>
-							<el-tag v-else-if="row.sex === 9" type="info">未说明</el-tag>
+							<el-tag v-if="row.sex === 1" type="success"> {{ $t('message.list.male') }} </el-tag>
+							<el-tag v-else-if="row.sex === 2" type="danger"> {{ $t('message.list.female') }} </el-tag>
+							<el-tag v-else-if="row.sex === 0" type="info"> {{ $t('message.list.unknown') }} </el-tag>
+
+							<el-tag v-else-if="row.sex === 9" type="info"> {{ $t('message.list.unspecified') }} </el-tag>
 						</template>
 						<template #row_accountType="{ row }">
-							<el-tag v-if="row.accountType === 888">系统管理员</el-tag>
-							<el-tag v-else-if="row.accountType === 777">普通账号</el-tag>
-							<el-tag v-else-if="row.accountType === 666">会员</el-tag>
-							<el-tag v-else>其他</el-tag>
+							<el-tag v-if="row.accountType === 888"> {{ $t('message.list.systemAdmin') }} </el-tag>
+
+							<el-tag v-else-if="row.accountType === 777"> {{ $t('message.list.normalAccount') }} </el-tag>
+							<el-tag v-else-if="row.accountType === 666"> {{ $t('message.list.member') }} </el-tag>
+							<el-tag v-else> {{ $t('message.list.other') }} </el-tag>
 						</template>
+
 						<template #row_status="{ row }">
 							<el-switch v-model="row.status" :active-value="1" :inactive-value="2" size="small" @change="changeStatus(row)" v-auth="'sysUser/setStatus'" />
 						</template>
@@ -74,19 +82,21 @@
 							<ModifyRecord :data="row" />
 						</template>
 						<template #row_buttons="{ row }">
-							<el-tooltip content="编辑" placement="top">
+							<el-tooltip :content="$t('message.list.edit')" placement="top">
 								<el-button icon="ele-Edit" text type="primary" v-auth="'sysUser/update'" @click="handleEdit(row)"> </el-button>
 							</el-tooltip>
-							<el-tooltip content="删除" placement="top">
+							<el-tooltip :content="$t('message.list.delete')" placement="top">
 								<el-button icon="ele-Delete" text type="danger" v-auth="'sysUser/delete'" @click="handleDelete(row)"> </el-button>
 							</el-tooltip>
-							<el-tooltip content="复制" placement="top">
+							<el-tooltip :content="$t('message.list.copy')" placement="top">
 								<el-button icon="ele-CopyDocument" text type="primary" v-auth="'sysUser/add'" @click="openCopyMenu(row)"> </el-button>
 							</el-tooltip>
-							<el-button icon="ele-RefreshLeft" text type="danger" v-auth="'sysUser/resetPwd'" @click="resetQueryPwd(row)">重置密码</el-button>
-							<el-button icon="ele-Unlock" text type="primary" v-auth="'sysUser/unlockLogin'" @click="handleUnlock(row)">解除锁定</el-button>
+
+							<el-button icon="ele-RefreshLeft" text type="danger" v-auth="'sysUser/resetPwd'" @click="resetQueryPwd(row)">{{ $t('message.list.resetPassword') }}</el-button>
+							<el-button icon="ele-Unlock" text type="primary" v-auth="'sysUser/unlockLogin'" @click="handleUnlock(row)">{{ $t('message.list.unlockAccount') }}</el-button>
 						</template>
 					</vxe-grid>
+
 				</el-card>
 			</pane>
 		</splitpanes>
@@ -112,6 +122,9 @@ import ModifyRecord from '/@/components/table/modifyRecord.vue';
 import { getAPI } from '/@/utils/axios-utils';
 import { SysUserApi, SysOrgApi } from '/@/api-services/api';
 import { SysOrg, PageTenantInput, UserOutput, UpdateUserInput } from '/@/api-services/models';
+import { useI18n } from 'vue-i18n';
+
+const { t } = useI18n();
 
 const xGrid = ref<VxeGridInstance>();
 // const treeRef = ref<InstanceType<typeof OrgTree>>();
@@ -139,25 +152,32 @@ const localPageParamKey = 'localPageParam:sysUser';
 const options = useVxeTable<UserOutput>(
 	{
 		id: 'sysUser',
-		name: '账号',
+		name: t('message.list.account'),
 		columns: [
 			// { type: 'checkbox', width: 40, fixed: 'left' },
-			{ field: 'seq', type: 'seq', title: '序号', width: 60, fixed: 'left' },
-			{ field: 'avatar', title: '头像', minWidth: 80, showOverflow: 'tooltip', slots: { default: 'row_avatar' } },
-			{ field: 'account', title: '账号', minWidth: 120, showOverflow: 'tooltip' },
-			{ field: 'nickName', title: '昵称', minWidth: 120, showOverflow: 'tooltip' },
-			{ field: 'realName', title: '姓名', minWidth: 120, showOverflow: 'tooltip' },
-			{ field: 'phone', title: '手机号码', minWidth: 120, showOverflow: 'tooltip' },
-			{ field: 'birthday', title: '出生日期', minWidth: 100, showOverflow: 'tooltip', formatter: ({ cellValue }: any) => XEUtils.toDateString(cellValue, 'yyyy-MM-dd') },
-			{ field: 'sex', title: '性别', minWidth: 70, showOverflow: 'tooltip', slots: { default: 'row_sex' } },
-			{ field: 'accountType', title: '账号类型', minWidth: 100, showOverflow: 'tooltip', slots: { default: 'row_accountType' } },
-			{ field: 'roleName', title: '角色集合', minWidth: 130, showOverflow: 'tooltip' },
-			{ field: 'orgName', title: '所属机构', minWidth: 120, showOverflow: 'tooltip' },
-			{ field: 'posName', title: '职位名称', minWidth: 120, showOverflow: 'tooltip' },
-			{ field: 'status', title: '状态', width: 80, showOverflow: 'tooltip', slots: { default: 'row_status' } },
-			{ field: 'orderNo', title: '排序', width: 80, showOverflow: 'tooltip' },
-			{ field: 'record', title: '修改记录', width: 100, showOverflow: 'tooltip', slots: { default: 'row_record' } },
-			{ field: 'buttons', title: '操作', fixed: 'right', width: 300, showOverflow: true, slots: { default: 'row_buttons' } },
+			{ field: 'seq', type: 'seq', title: t('message.list.seq'), width: 60, fixed: 'left' },
+
+			// { field: 'avatar', title: t('message.list.avatar'), minWidth: 80, showOverflow: 'tooltip', slots: { default: 'row_avatar' } },
+			{ field: 'account', title: t('message.list.account'), minWidth: 120, showOverflow: 'tooltip' },
+			{ field: 'nickName', title: t('message.list.nickname'), minWidth: 120, showOverflow: 'tooltip' },
+
+			{ field: 'realName', title: t('message.list.realName'), minWidth: 120, showOverflow: 'tooltip' },
+			{ field: 'phone', title: t('message.list.phoneNumber'), minWidth: 120, showOverflow: 'tooltip' },
+
+			{ field: 'birthday', title: t('message.list.birthDate'), minWidth: 100, showOverflow: 'tooltip', formatter: ({ cellValue }: any) => XEUtils.toDateString(cellValue, 'yyyy-MM-dd') },
+			{ field: 'sex', title: t('message.list.gender'), minWidth: 70, showOverflow: 'tooltip', slots: { default: 'row_sex' } },
+
+			{ field: 'accountType', title: t('message.list.accountType'), minWidth: 100, showOverflow: 'tooltip', slots: { default: 'row_accountType' } },
+			{ field: 'roleName', title: t('message.list.roleSet'), minWidth: 130, showOverflow: 'tooltip' },
+			{ field: 'orgName', title: t('message.list.organization'), minWidth: 120, showOverflow: 'tooltip' },
+
+			{ field: 'posName', title: t('message.list.jobTitle'), minWidth: 120, showOverflow: 'tooltip' },
+			{ field: 'status', title: t('message.list.status'), width: 80, showOverflow: 'tooltip', slots: { default: 'row_status' } },
+			{ field: 'orderNo', title: t('message.list.orderNo'), width: 80, showOverflow: 'tooltip' },
+
+			{ field: 'record', title: t('message.list.record'), width: 100, showOverflow: 'tooltip', slots: { default: 'row_record' } },
+			{ field: 'buttons', title: t('message.list.operation'), fixed: 'right', width: 300, showOverflow: true, slots: { default: 'row_buttons' } },
+
 		],
 	},
 	// vxeGrid配置参数(此处可覆写任何参数)，参考vxe-table官方文档
@@ -216,38 +236,42 @@ const fetchOrgData = async () => {
 
 // 打开新增页面
 const handleAdd = () => {
-	state.title = '添加账号';
+	state.title = t('message.list.addAccount');
 	editUserRef.value?.openDialog({ id: undefined, birthday: '2000-01-01', sex: 1, orderNo: 100, cardType: 0, cultureLevel: 5 });
 };
 
 // 打开编辑页面
 const handleEdit = (row: any) => {
-	state.title = '编辑账号';
+	state.title = t('message.list.editAccount');
 	editUserRef.value?.openDialog(row);
 };
 
+
 // 打开复制页面
 const openCopyMenu = (row: any) => {
-	state.title = '复制账号';
+	state.title = t('message.list.copyAccount');
 	var copyRow = JSON.parse(JSON.stringify(row)) as UpdateUserInput;
 	copyRow.id = 0;
 	copyRow.account = '';
 	editUserRef.value?.openDialog(copyRow);
 };
 
+
 // 删除
 const handleDelete = (row: any) => {
-	ElMessageBox.confirm(`确定删除账号：【${row.account}】?`, '提示', {
-		confirmButtonText: '确定',
-		cancelButtonText: '取消',
+	ElMessageBox.confirm(t('message.list.confirmDeleteAccount', { account: row.account }), t('message.list.hint'), {
+		confirmButtonText: t('message.list.confirmButtonText'),
+		cancelButtonText: t('message.list.cancelButtonText'),
 		type: 'warning',
+
 	})
 		.then(async () => {
 			await getAPI(SysUserApi).apiSysUserDeletePost({ id: row.id });
 			await handleQuery();
-			ElMessage.success('删除成功');
+			ElMessage.success(t('message.list.successDelete'));
 		})
 		.catch(() => {});
+
 };
 
 // 表格事件
@@ -269,43 +293,51 @@ const changeStatus = (row: any) => {
 	getAPI(SysUserApi)
 		.apiSysUserSetStatusPost({ id: row.id, status: row.status })
 		.then(() => {
-			ElMessage.success('账号状态设置成功');
+			ElMessage.success(t('message.list.accountStatusUpdateSuccess'));
 		})
 		.catch(() => {
 			row.status = row.status == 1 ? 2 : 1;
 		});
+
 };
 
 // 重置密码
 const resetQueryPwd = async (row: any) => {
-	ElMessageBox.confirm(`确定重置密码：【${row.account}】?`, '提示', {
-		confirmButtonText: '确定',
-		cancelButtonText: '取消',
+	ElMessageBox.confirm(t('message.list.confirmResetPassword', { account: row.account }), t('message.list.hint'), {
+		confirmButtonText: t('message.list.confirmButtonText'),
+		cancelButtonText: t('message.list.cancelButtonText'),
 		type: 'warning',
+
+
+
+
 	})
 		.then(async () => {
 			await getAPI(SysUserApi)
 				.apiSysUserResetPwdPost({ id: row.id })
 				.then((res) => {
-					ElMessage.success(`密码重置成功为：${res.data.result}`);
+					ElMessage.success(t('message.list.passwordResetSuccess', { password: res.data.result }));
 				});
+
 		})
 		.catch(() => {});
 };
 
 // 解除登录锁定
 const handleUnlock = async (row: any) => {
-	ElMessageBox.confirm(`确定解除登录锁定：【${row.account}】?`, '提示', {
-		confirmButtonText: '确定',
-		cancelButtonText: '取消',
+	ElMessageBox.confirm(t('message.list.confirmUnlockAccount', { account: row.account }), t('message.list.hint'), {
+		confirmButtonText: t('message.list.confirmButtonText'),
+		cancelButtonText: t('message.list.cancelButtonText'),
 		type: 'warning',
+
 	})
 		.then(async () => {
 			await getAPI(SysUserApi)
 				.apiSysUserUnlockLoginPost({ id: row.id })
 				.then(() => {
-					ElMessage.success('解除登录锁定成功');
+					ElMessage.success(t('message.list.unlockSuccess'));
 				});
+
 		})
 		.catch(() => {});
 };

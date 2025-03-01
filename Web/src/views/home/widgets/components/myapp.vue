@@ -2,7 +2,7 @@
 	<el-card shadow="hover" header="快捷入口">
 		<template #header>
 			<el-icon style="display: inline; vertical-align: middle"> <ele-Guide /> </el-icon>
-			<span> 快捷入口 </span>
+			<span> {{ $t('message.list.shortcut') }} </span>
 		</template>
 		<ul class="myMods">
 			<li v-for="mod in myMods" :key="mod.path!">
@@ -18,9 +18,9 @@
 			</li>
 		</ul>
 
-		<el-drawer title="添加应用" v-model="modsDrawer" :size="520" destroy-on-close :before-close="beforeClose">
+		<el-drawer :title="$t('message.list.addApp')" v-model="modsDrawer" :size="520" destroy-on-close :before-close="beforeClose">
 			<div class="setMods mt15">
-				<h4>我的常用 ( {{ myMods.length }} )</h4>
+				<h4> {{ $t('message.list.myoffenuse') }} ( {{ myMods.length }} )</h4>
 				<VueDraggable tag="ul" v-model="myMods" :animation="200" group="app" class="draggable-box">
 					<li v-for="item in myMods" :key="item.id">
 						<SvgIcon :name="item.meta?.icon" style="font-size: 18px" />
@@ -29,7 +29,7 @@
 				</VueDraggable>
 			</div>
 			<div class="setMods">
-				<h4>全部应用 ( {{ filterMods.length }} )</h4>
+				<h4> {{ $t('message.list.allApp') }} ( {{ filterMods.length }} )</h4>
 				<VueDraggable tag="ul" v-model="filterMods" :animation="200" group="app" class="draggable-box-all">
 					<li v-for="item in filterMods" :key="item.id" :style="{ background: '#909399' }">
 						<SvgIcon :name="item.meta?.icon" style="font-size: 18px" />
@@ -39,8 +39,8 @@
 			</div>
 			<template #footer>
 				<div style="margin: 0 20px 20px 0">
-					<el-button @click="beforeClose">取消</el-button>
-					<el-button type="primary" @click="saveMods">保存</el-button>
+					<el-button @click="beforeClose"> {{ $t('message.list.cancelButtonText') }} </el-button>
+					<el-button type="primary" @click="saveMods"> {{ $t('message.list.save') }} </el-button>
 				</div>
 			</template>
 		</el-drawer>
@@ -49,7 +49,7 @@
 
 <script lang="ts">
 export default {
-	title: '快捷入口',
+	title: 'Shortcut',
 	icon: 'ele-Guide',
 	description: '可以配置的快捷入口',
 };

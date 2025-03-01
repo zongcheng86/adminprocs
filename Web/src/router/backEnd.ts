@@ -116,7 +116,22 @@ export async function getBackEndControlRoutes() {
 	// 		window.location.reload();
 	// 	}, 3000);
 	// }
-	return res.data.result;
+	let resData = res.data.result;
+	recursive(resData);
+
+	
+	return resData;
+}
+
+function recursive(resData: any) {
+	if (resData && resData.length > 0) {
+		resData.forEach((item: any) => {
+			item.meta.title = item.i18nName;
+			if (item.children && item.children.length > 0) {
+				recursive(item.children);
+			}
+		});
+	}
 }
 
 /**

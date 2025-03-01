@@ -226,4 +226,5 @@ export interface SysMenu {
      * @memberof SysMenu
      */
     children?: Array<SysMenu> | null;
+    i18nName?: string | null;
 }

@@ -5,7 +5,7 @@
 				<slot name="command"></slot>
 			</div>
 			<div v-loading="state.exportLoading" class="table-footer-tool">
-				<SvgIcon v-if="!config.hideRefresh" name="iconfont icon-shuaxin" :size="22" title="刷新" @click="onRefreshTable" />
+				<SvgIcon v-if="!config.hideRefresh" name="iconfont icon-shuaxin" :size="22" :title="t('message.list.refresh')" @click="onRefreshTable" />
 				<el-tooltip effect="light" :content="state.switchFixedContent" placement="bottom-start" :show-after="200" v-if="state.haveFixed">
 					<el-icon :style="{ color: state.fixedIconColor }" @click="switchFixed"><ele-Switch /></el-icon>
 				</el-tooltip>
@@ -13,24 +13,24 @@
 					<SvgIcon name="iconfont icon-yunxiazai_o" :size="22" title="导出" />
 					<template #dropdown>
 						<el-dropdown-menu>
-							<el-dropdown-item @click="onExportTable">导出本页数据</el-dropdown-item>
-							<el-dropdown-item @click="onExportTableAll">导出全部数据</el-dropdown-item>
+							<el-dropdown-item @click="onExportTable">{{ t('message.list.exportCurrentPage') }}</el-dropdown-item>
+							<el-dropdown-item @click="onExportTableAll">{{ t('message.list.exportAll') }}</el-dropdown-item>
 						</el-dropdown-menu>
 					</template>
 				</el-dropdown>
-				<SvgIcon v-if="!config.hidePrint" name="iconfont icon-dayin" :size="19" title="打印" @click="onPrintTable" />
+				<SvgIcon v-if="!config.hidePrint" name="iconfont icon-dayin" :size="19" :title="t('message.list.print')" @click="onPrintTable" />
 				<el-popover v-if="!config.hideSet" placement="bottom-end" trigger="click" transition="el-zoom-in-top" popper-class="table-tool-popper" :width="300" :persistent="false" @show="onSetTable">
 					<template #reference>
-						<SvgIcon name="iconfont icon-quanjushezhi_o" :size="22" title="设置" />
+						<SvgIcon name="iconfont icon-quanjushezhi_o" :size="22" :title="t('message.list.settings')" />
 					</template>
 					<template #default>
 						<div class="tool-box">
-							<el-tooltip content="拖动进行排序" placement="top-start">
+							<el-tooltip :content="t('message.list.dragToSort')" placement="top-start">
 								<SvgIcon name="fa fa-question-circle-o" :size="17" class="ml11" color="#909399" />
 							</el-tooltip>
-							<el-checkbox v-model="state.checkListAll" :indeterminate="state.checkListIndeterminate" class="ml10 mr1" label="列显示" @change="onCheckAllChange" />
-							<el-checkbox v-model="getConfig.isSerialNo" class="ml12 mr1" label="序号" />
-							<el-checkbox v-if="getConfig.showSelection" v-model="getConfig.isSelection" class="ml12 mr1" label="多选" />
+							<el-checkbox v-model="state.checkListAll" :indeterminate="state.checkListIndeterminate" class="ml10 mr1" :label="t('message.list.columnDisplay')" @change="onCheckAllChange" />
+							<el-checkbox v-model="getConfig.isSerialNo" class="ml12 mr1" :label="t('message.list.seq')" />
+							<el-checkbox v-if="getConfig.showSelection" v-model="getConfig.isSelection" class="ml12 mr1" :label="t('message.list.multiSelect')" />
 						</div>
 						<el-scrollbar>
 							<div ref="toolSetRef" class="tool-sortable">
@@ -110,7 +110,7 @@
 				</el-table-column>
 			</el-table-column>
 			<template #empty>
-				<el-empty description="暂无数据" />
+				<el-empty :description="t('message.list.noData')" />
 			</template>
 		</el-table>
 		<div v-if="!config.hidePagination && state.showPagination" class="table-footer mt15">
@@ -141,6 +141,7 @@ import { exportExcel } from '/@/utils/exportExcel';
 // import '/@/theme/tableTool.scss';
 import printJs from 'print-js';
 import formatter from '/@/components/table/formatter.vue';
+import { useI18n } from 'vue-i18n';
 
 // 定义父组件传过来的值
 const props = defineProps({
@@ -188,6 +189,7 @@ const toolSetRef = ref();
 const tableRef = ref();
 const storesThemeConfig = useThemeConfig();
 const { themeConfig } = storeToRefs(storesThemeConfig);
+const { t } = useI18n();
 const state = reactive({
 	data: [] as Array<EmptyObjectType>,
 	loading: false,
@@ -208,7 +210,7 @@ const state = reactive({
 	haveFixed: false,
 	currentFixed: false,
 	serialNoFixed: false,
-	switchFixedContent: '取消固定列',
+	switchFixedContent: t('message.list.unfixColumn'),
 	fixedIconColor: themeConfig.value.primary,
 });
 
@@ -284,12 +286,12 @@ const pageReset = () => {
 };
 // 导出当前页
 const onExportTable = () => {
-	if (setHeader.value.length <= 0) return ElMessage.error('没有勾选要导出的列');
+	if (setHeader.value.length <= 0) return ElMessage.error(t('message.list.noSelectedColumns'));
 	exportData(state.data);
 };
 // 全部导出
 const onExportTableAll = async () => {
-	if (setHeader.value.length <= 0) return ElMessage.error('没有勾选要导出的列');
+	if (setHeader.value.length <= 0) return ElMessage.error(t('message.list.noSelectedColumns'));
 	state.exportLoading = true;
 	const param = Object.assign({}, props.param, { page: 1, pageSize: 9999999 });
 	const res = await props.getData(param);
@@ -299,7 +301,7 @@ const onExportTableAll = async () => {
 };
 // 导出方法
 const exportData = (data: Array<EmptyObjectType>) => {
-	if (data.length <= 0) return ElMessage.error('没有数据可以导出');
+	if (data.length <= 0) return ElMessage.error(t('message.list.noDataToExport'));
 	state.exportLoading = true;
 	let exportData = JSON.parse(JSON.stringify(data));
 	if (props.exportChangeData) {
@@ -311,7 +313,7 @@ const exportData = (data: Array<EmptyObjectType>) => {
 		setHeader.value.filter((item) => {
 			return item.type != 'action';
 		}),
-		'导出数据'
+		t('message.list.exportData')
 	);
 	state.exportLoading = false;
 };
@@ -434,7 +436,7 @@ const clearFixed = () => {
 
 const switchFixed = () => {
 	state.currentFixed = !state.currentFixed;
-	state.switchFixedContent = state.currentFixed ? '取消固定列' : '启用固定列';
+	state.switchFixedContent = state.currentFixed ? t('message.list.unfixColumn') : t('message.list.fixColumn');
 	if (state.currentFixed) {
 		state.fixedIconColor = themeConfig.value.primary;
 		state.columns = JSON.parse(JSON.stringify(state.oldColumns));

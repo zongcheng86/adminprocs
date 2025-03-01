@@ -1,9 +1,9 @@
 <template>
-	<el-card shadow="hover" header="我的日程" class="item-background">
+	<el-card shadow="hover" :header="$t('message.list.mySchedule')" class="item-background">
 		<template #header>
 			<el-icon style="display: inline; vertical-align: middle"> <ele-Calendar /> </el-icon>
-			<span> 我的日程 </span>
-			<el-button type="primary" icon="ele-CirclePlus" round plain @click="openAddSchedule" style="float: right">添加日程</el-button>
+			<span> {{ $t('message.list.mySchedule') }} </span>
+			<el-button type="primary" icon="ele-CirclePlus" round plain @click="openAddSchedule" style="float: right"> {{ $t('message.list.addSchedule') }} </el-button>
 		</template>
 
 		<div class="custome-canlendar">
@@ -11,9 +11,9 @@
 				<template #header="{ date }">
 					<span>{{ date }}</span>
 					<el-button-group>
-						<el-button size="small" @click="selectDate('prev-month')"> 上个月 </el-button>
-						<el-button size="small" @click="selectDate('today')">今天</el-button>
-						<el-button size="small" @click="selectDate('next-month')"> 下个月 </el-button>
+						<el-button size="small" @click="selectDate('prev-month')"> {{ $t('message.list.lastMonth2') }} </el-button>
+						<el-button size="small" @click="selectDate('today')"> {{ $t('message.list.today2') }} </el-button>
+						<el-button size="small" @click="selectDate('next-month')"> {{ $t('message.list.nextMonth2') }} </el-button>
 					</el-button-group>
 				</template>
 				<template #date-cell="{ data }">
@@ -52,7 +52,7 @@
 
 <script lang="ts">
 export default {
-	title: '日程',
+	title: 'Schedule',
 	icon: 'ele-Calendar',
 	description: '日程演示',
 };
@@ -63,12 +63,15 @@ import { reactive, onMounted, ref } from 'vue';
 import { dayjs, ElMessage, ElMessageBox } from 'element-plus';
 import type { CalendarDateType, CalendarInstance } from 'element-plus';
 import calendarCom from '/@/utils/calendar.js';
+import { useI18n } from 'vue-i18n';
 
 import EditSchedule from '/@/views/home/widgets/components/scheduleEdit.vue';
 
 import { getAPI } from '/@/utils/axios-utils';
 import { SysScheduleApi } from '/@/api-services/api';
 import { SysSchedule } from '/@/api-services/models';
+
+const { t } = useI18n();
 
 const calendar = ref<CalendarInstance>();
 const editScheduleRef = ref<InstanceType<typeof EditSchedule>>();
@@ -112,15 +115,15 @@ const selectDate = async (val: CalendarDateType) => {
 };
 // 删除
 const delItem = (row: any) => {
-	ElMessageBox.confirm(`确定删日程：${row.startTime}-${row.endTime}【${row.content}】?`, '提示', {
-		confirmButtonText: '确定',
-		cancelButtonText: '取消',
+	ElMessageBox.confirm(`${t('message.list.confirmDeleteSchedule')}：${row.startTime}-${row.endTime}【${row.content}】?`, t('message.list.hint'), {
+		confirmButtonText: t('message.list.confirmButtonText'),
+		cancelButtonText: t('message.list.cancelButtonText'),
 		type: 'warning',
 	})
 		.then(async () => {
 			await getAPI(SysScheduleApi).apiSysScheduleDeletePost(row);
 			await handleQuery();
-			ElMessage.success('删除成功');
+			ElMessage.success(t('message.list.successDelete'));
 		})
 		.catch(() => {});
 };
@@ -131,10 +134,10 @@ const changeStatus = async (row: any) => {
 		.apiSysScheduleSetStatusPost({ id: row.id, status: row.status == 1 ? 0 : 1 })
 		.then(() => {
 			row.status = row.status == 1 ? 0 : 1;
-			ElMessage.success('日程状态设置成功');
+			ElMessage.success(t('message.list.successSetStatus'));
 		})
 		.catch(() => {
-			ElMessage.success('日程状态设置异常');
+			ElMessage.success(t('message.list.errorSetStatus'));
 		});
 };
 
@@ -159,14 +162,14 @@ const handleQueryByDate = async (date: any) => {
 const openAddSchedule = () => {
 	var timerange = GetRecentTime();
 
-	state.editTitle = '添加日程';
+	state.editTitle = t('message.list.addSchedule');
 	editScheduleRef.value?.openDialog({ id: undefined, status: 0, orderNo: 100, scheduleTime: state.queryParams.scheduleTime, startTime: timerange.startTime, endTime: timerange.endTime });
 };
 
 // 打开编辑页面
 const openEditSchedule = async (row: any) => {
 	if (row.status == 1) return;
-	state.editTitle = '编辑日程';
+	state.editTitle = t('message.list.editSchedule');
 	editScheduleRef.value?.openDialog(row, true);
 };
 

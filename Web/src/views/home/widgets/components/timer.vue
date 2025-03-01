@@ -1,8 +1,8 @@
 <template>
-	<el-card shadow="hover" header="当前时钟" class="item-background">
+	<el-card shadow="hover" :header="$t('message.list.currentClock')" class="item-background">
 		<template #header>
 			<el-icon style="display: inline; vertical-align: middle"> <ele-Clock /> </el-icon>
-			<span> 当前时钟 </span>
+			<span> {{ $t('message.list.currentClock') }} </span>
 		</template>
 		<div class="time">
 			<h2>{{ time }}</h2>
@@ -13,7 +13,7 @@
 
 <script lang="ts">
 export default {
-	title: '时钟',
+	title: 'Clock',
 	icon: 'ele-Timer',
 	description: '时钟原子组件演示',
 };
@@ -39,7 +39,7 @@ onUnmounted(() => {
 
 const showTime = () => {
 	time.value = formatDate(new Date(), 'HH:MM:SS');
-	day.value = formatDate(new Date(), 'YYYY年mm月dd日');
+	day.value = formatDate(new Date(), 'YYYY-MM-dd');
 };
 </script>
 

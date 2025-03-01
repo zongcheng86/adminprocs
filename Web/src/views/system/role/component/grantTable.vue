@@ -8,7 +8,7 @@
 				</div>
 			</template>
 			<div>
-				<NoticeBar leftIcon="iconfont icon-tongzhi2" text="非超管角色禁止授权系统核心模块表格资源！！！" :scrollable="true" style="margin: 5px" />
+				<NoticeBar leftIcon="iconfont icon-tongzhi2" :text="$t('message.list.noAuthForCoreMenu')" :scrollable="true" style="margin: 5px" />
 			</div>
 			<div v-loading="state.loading">
 				<el-tree
@@ -25,8 +25,8 @@
 			</div>
 			<template #footer>
 				<div style="margin-bottom: 20px; margin-right: 20px">
-					<el-button icon="ele-CircleCloseFilled" @click="cancel">取 消</el-button>
-					<el-button type="primary" icon="ele-CircleCheckFilled" @click="submit">确 定</el-button>
+					<el-button icon="ele-CircleCloseFilled" @click="cancel">{{ $t('message.list.cancelButtonText') }}</el-button>
+					<el-button type="primary" icon="ele-CircleCheckFilled" @click="submit">{{ $t('message.list.confirmButtonText') }}</el-button>
 				</div>
 			</template>
 		</el-drawer>
@@ -37,6 +37,7 @@
 import { reactive, onMounted, ref } from 'vue';
 import type { ElTree } from 'element-plus';
 import NoticeBar from '/@/components/noticeBar/index.vue';
+import { useI18n } from 'vue-i18n';
 
 import { getAPI } from '/@/utils/axios-utils';
 import { SysRoleApi } from '/@/api-services/api';
@@ -52,6 +53,8 @@ const state = reactive({
 	roleTableData: [] as Array<RoleTableOutput>, // 表格字段数据
 });
 
+const { t } = useI18n();
+
 // 页面初始化
 onMounted(async () => {
 	state.loading = true;
@@ -63,7 +66,8 @@ onMounted(async () => {
 // 打开页面
 const openDrawer = async (row: any) => {
 	state.roleId = row.id;
-	state.drawerTitle = '设置角色字段黑名单【' + row.name + '】';
+	state.drawerTitle = t('message.list.setApiBlacklist', { name: row.name });
+
 
 	state.loading = true;
 	treeRef.value?.setCheckedKeys([]); // 清空选中值

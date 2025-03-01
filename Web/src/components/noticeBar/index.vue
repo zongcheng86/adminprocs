@@ -4,7 +4,7 @@
 			<i v-if="leftIcon" class="notice-bar-warp-left-icon" :class="leftIcon"></i>
 			<div class="notice-bar-warp-text-box">
 				<div class="notice-bar-warp-text" ref="noticeBarTextRef">
-					<div v-html="text" data-slate-editor />
+					<div v-html="displayText" data-slate-editor />
 				</div>
 			</div>
 			<!-- <SvgIcon :name="rightIcon" v-if="rightIcon" class="notice-bar-warp-right-icon" @click="onRightIconClick" /> -->
@@ -14,10 +14,16 @@
 
 <script setup lang="ts" name="noticeBar">
 import { reactive, ref, onMounted, nextTick } from 'vue';
+import { useI18n } from 'vue-i18n';
+
+const { t } = useI18n();
+
+const defaultText = t('message.list.welcomein') + ' <a href="https://gitee.com/zuohuaijun/Admin.NET" target="_blank">https://gitee.com/zuohuaijun/Admin.NET</a>';
+
 
 const props = defineProps({
 	mode: { type: String, default: '' }, // 通知栏模式，可选值为 closeable link
-	text: { type: String, default: '欢迎使用 Admin.NET 通用权限开发框架 <a href="https://gitee.com/zuohuaijun/Admin.NET" target="_blank">https://gitee.com/zuohuaijun/Admin.NET</a>' }, // 通知文本内容
+	text: { type: String, default: ''}, // 通知文本内容
 	color: { type: String, default: 'var(--el-color-warning)' }, // 通知文本颜色
 	background: { type: String, default: 'var(--el-color-warning-light-9)' }, // 通知背景色
 	size: { type: [Number, String], default: 14 }, // 字体大小，单位px
@@ -28,6 +34,7 @@ const props = defineProps({
 	leftIcon: { type: String, default: 'iconfont icon-tongzhi2' }, // 自定义左侧图标
 	rightIcon: { type: String, default: '' }, // 自定义右侧图标
 });
+const displayText = ref(props.text || defaultText);
 
 const emit = defineEmits(['close', 'link']);
 const noticeBarWarpRef = ref<HTMLDivElement | null>(null);
@@ -44,6 +51,7 @@ onMounted(() => {
 	if (!props.scrollable) {
 		initAnimation();
 	}
+	displayText.value = defaultText;
 });
 
 // 初始化动画

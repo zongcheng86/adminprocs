@@ -4,6 +4,8 @@
 //
 // 不得利用本项目从事危害国家安全、扰乱社会秩序、侵犯他人合法权益等法律法规禁止的活动！任何基于本项目二次开发而产生的一切法律纠纷和责任，我们不承担任何责任！
 
+using Furion.Localization;
+
 namespace Admin.NET.Core.Service;
 
 /// <summary>
@@ -42,6 +44,9 @@ public class SysMenuService : IDynamicApiController, ITransient
     [DisplayName("获取登录菜单树")]
     public async Task<List<MenuOutput>> GetLoginMenuTree()
     {
+        // var test = App.HttpContext.Request.Headers["Accept-Language"];
+        // Console.WriteLine($"接收到的accept-language: {test}");
+        // Console.WriteLine($"翻译: {L.Text["差异日志"]}");
         if (_userManager.SuperAdmin)
         {
             var menuList = await _sysMenuRep.AsQueryable()

@@ -9,7 +9,7 @@
 							label-width="auto"
 							:label="val.label"
 							:prop="val.prop"
-							:rules="[{ required: val.required, message: `${val.label}不能为空`, trigger: val.type === 'input' ? 'blur' : 'change' }]"
+							:rules="[{ required: val.required, message: `${val.label}${t('message.list.required')}`, trigger: val.type === 'input' ? 'blur' : 'change' }]"
 						>
 							<el-input
 								v-model="state.innerModelValue[val.prop]"
@@ -47,9 +47,9 @@
 								v-bind="val.comProps"
 								type="daterange"
 								value-format="YYYY/MM/DD"
-								range-separator="至"
-								start-placeholder="开始日期"
-								end-placeholder="结束日期"
+								:range-separator="t('message.list.to')"
+								:start-placeholder="t('message.list.startDate')"
+								:end-placeholder="t('message.list.endDate')"
 								:clearable="!val.required"
 								:shortcuts="shortcuts"
 								:default-time="defaultTime"
@@ -89,8 +89,8 @@
 						<div>
 							<!-- 使用el-button-group会导致具有type属性的按钮的右边框无法显示 -->
 							<!-- <el-button-group> -->
-							<el-button plain type="primary" icon="ele-Search" @click="onSearch(tableSearchRef)"> 查询 </el-button>
-							<el-button icon="ele-Refresh" @click="onReset(tableSearchRef)" style="margin-left: 12px"> 重置 </el-button>
+							<el-button plain type="primary" icon="ele-Search" @click="onSearch(tableSearchRef)"> {{ t('message.list.query') }} </el-button>
+							<el-button icon="ele-Refresh" @click="onReset(tableSearchRef)" style="margin-left: 12px"> {{ t('message.list.reset') }} </el-button>
 							<!-- </el-button-group> -->
 						</div>
 					</el-form-item>
@@ -107,6 +107,9 @@
 import { reactive, ref, watch } from 'vue';
 import type { FormInstance } from 'element-plus';
 import { dayjs } from 'element-plus';
+import { useI18n } from 'vue-i18n';
+
+const { t } = useI18n();
 
 // 定义父组件传过来的值
 const props = defineProps({
@@ -174,7 +177,7 @@ const defaultTime = ref<[Date, Date]>([new Date(2000, 1, 1, 0, 0, 0), new Date(2
 /** 时间范围快捷选择 */
 const shortcuts = [
 	{
-		text: '7天内',
+		text: t('message.list.last7Days'),
 		value: () => {
 			const end = dayjs().endOf('day').toDate();
 			const start = dayjs().startOf('day').add(-7, 'day').toDate();
@@ -182,7 +185,7 @@ const shortcuts = [
 		},
 	},
 	{
-		text: '1个月内',
+		text: t('message.list.lastMonth'),
 		value: () => {
 			const end = dayjs().endOf('day').toDate();
 			const start = dayjs().startOf('day').add(-1, 'month').toDate();
@@ -190,7 +193,7 @@ const shortcuts = [
 		},
 	},
 	{
-		text: '3个月内',
+		text: t('message.list.last3Months'),
 		value: () => {
 			const end = dayjs().endOf('day').toDate();
 			const start = dayjs().startOf('day').add(-3, 'month').toDate();

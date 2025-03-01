@@ -59,8 +59,18 @@ onMounted(async () => {
 	state.loading = true;
 	var res = await getAPI(SysMenuApi).apiSysMenuListGet();
 	state.menuData = res.data.result;
+	recurenceMenuData(state.menuData);
 	state.loading = false;
 });
+
+const recurenceMenuData = (menuData: Array<SysMenu>) => {
+	menuData.forEach(item => {
+		item.title = item.i18nName ?? item.title;
+		if (item.children) {
+			recurenceMenuData(item.children);
+		}
+	});
+};
 
 // 打开弹窗
 const openDialog = async (row: any) => {

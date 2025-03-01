@@ -8,7 +8,7 @@
 				</div>
 			</template>
 			<div>
-				<NoticeBar leftIcon="iconfont icon-tongzhi2" text="非超管角色禁止授权系统核心模块菜单资源！！！" :scrollable="true" style="margin: 5px" />
+				<NoticeBar leftIcon="iconfont icon-tongzhi2" :text="$t('message.list.noAuthForCoreMenu')" :scrollable="true" style="margin: 5px" />
 			</div>
 			<div v-loading="state.loading">
 				<el-tree
@@ -25,8 +25,8 @@
 			</div>
 			<template #footer>
 				<div style="margin-bottom: 20px; margin-right: 20px">
-					<el-button icon="ele-CircleCloseFilled" @click="cancel">取 消</el-button>
-					<el-button type="primary" icon="ele-CircleCheckFilled" @click="submit">确 定</el-button>
+					<el-button icon="ele-CircleCloseFilled" @click="cancel">{{ $t('message.list.cancelButtonText') }}</el-button>
+					<el-button type="primary" icon="ele-CircleCheckFilled" @click="submit">{{ $t('message.list.confirmButtonText') }}</el-button>
 				</div>
 			</template>
 		</el-drawer>
@@ -41,6 +41,9 @@ import NoticeBar from '/@/components/noticeBar/index.vue';
 import { getAPI } from '/@/utils/axios-utils';
 import { SysMenuApi, SysRoleApi } from '/@/api-services/api';
 import { SysMenu } from '/@/api-services/models';
+import { useI18n } from 'vue-i18n';
+
+const { t } = useI18n();
 
 const treeRef = ref<InstanceType<typeof ElTree>>();
 const state = reactive({
@@ -57,13 +60,27 @@ onMounted(async () => {
 	state.loading = true;
 	var res = await getAPI(SysMenuApi).apiSysMenuListGet();
 	state.menuData = res.data.result ?? [];
+	recurenceMenuData(state.menuData);
 	state.loading = false;
+
 });
+
+const recurenceMenuData = (menuData: Array<SysMenu>) => {
+	menuData.forEach(item => {
+		item.title = item.i18nName ?? item.title;
+		if (item.children) {
+			recurenceMenuData(item.children);
+		}
+	});
+};
+
 
 // 打开页面
 const openDrawer = async (row: any) => {
+
 	state.roleId = row.id;
-	state.drawerTitle = '授权角色菜单【' + row.name + '】';
+	state.drawerTitle = t('message.list.grantRoleMenuWithName', { name: row.name });
+
 
 	state.loading = true;
 	treeRef.value?.setCheckedKeys([]); // 清空选中值
