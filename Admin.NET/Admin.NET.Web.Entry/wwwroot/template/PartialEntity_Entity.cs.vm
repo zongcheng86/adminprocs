@@ -13,12 +13,6 @@ public partial class @(@Model.ClassName)Output
     /// count
     /// </summary>
     public int count { get; set; }
-	@foreach (var par in Model.TableInoutpar.Where(m => m.inouttype == "Input").ToList()){
-    @:/// <summary>
-    @:/// @(@par.Name)
-    @:/// </summary>
-    @:public  @(@par.DataType)  @(@par.parameter) { get; set; }
-    }
 
 	@if(Model.TableField.FirstOrDefault(u => u.ColumnName.ToLower() == "name") == null){
     @:/// <summary>
@@ -50,11 +44,5 @@ public partial class Page@(@Model.ClassName)Input
     public string[] GroupBy { get; set; }
     public string[] Sum { get; set; }
     public IEnumerable<AggregationConfig> Aggregations { get; set; }
-    @foreach (var par in Model.TableInoutpar.Where(m => m.inouttype == "Output").ToList()){
-    @:/// <summary>
-    @:/// @(@par.Name)
-    @:/// </summary>
-    @:public  @(@par.DataType)  @(@par.parameter) { get; set; }
-}
 
 }
