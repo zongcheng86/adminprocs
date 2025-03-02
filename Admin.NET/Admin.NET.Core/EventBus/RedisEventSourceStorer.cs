@@ -31,9 +31,9 @@ public sealed class RedisEventSourceStorer : IEventSourceStorer, IDisposable
     /// </summary>
     private readonly Channel<IEventSource> _channel;
 
-    private IProducerConsumer<ChannelEventSource> _queueSingle;
+    private readonly IProducerConsumer<ChannelEventSource> _queueSingle;
 
-    private RedisStream<string> _queueBroadcast;
+    private readonly RedisStream<string> _queueBroadcast;
 
     /// <summary>
     /// 构造函数
@@ -111,8 +111,7 @@ public sealed class RedisEventSourceStorer : IEventSourceStorer, IDisposable
     public async ValueTask WriteAsync(IEventSource eventSource, CancellationToken cancellationToken)
     {
         // 空检查
-        if (eventSource == default)
-            throw new ArgumentNullException(nameof(eventSource));
+        ArgumentNullException.ThrowIfNull(eventSource);
 
         // 这里判断是否是 ChannelEventSource 或者 自定义的 EventSource
         if (eventSource is ChannelEventSource source)

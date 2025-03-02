@@ -154,7 +154,7 @@ public class SysCacheService : IDynamicApiController, ISingleton
     /// <param name="key"></param>
     /// <returns></returns>
     [NonAction]
-    public TimeSpan GetExpire(string key)
+    public static TimeSpan GetExpire(string key)
     {
         return _cacheProvider.Cache.GetExpire(key);
     }
@@ -274,7 +274,7 @@ public class SysCacheService : IDynamicApiController, ISingleton
     /// <param name="key"></param>
     /// <returns></returns>
     [NonAction]
-    public IDictionary<String, T> GetHashMap<T>(string key)
+    public static IDictionary<String, T> GetHashMap<T>(string key)
     {
         return _cacheProvider.Cache.GetDictionary<T>(key);
     }
@@ -287,7 +287,7 @@ public class SysCacheService : IDynamicApiController, ISingleton
     /// <param name="dic"></param>
     /// <returns></returns>
     [NonAction]
-    public bool HashSet<T>(string key, Dictionary<string, T> dic)
+    public static bool HashSet<T>(string key, Dictionary<string, T> dic)
     {
         var hash = GetHashMap<T>(key);
         foreach (var v in dic)
@@ -305,7 +305,7 @@ public class SysCacheService : IDynamicApiController, ISingleton
     /// <param name="hashKey"></param>
     /// <param name="value"></param>
     [NonAction]
-    public void HashAdd<T>(string key, string hashKey, T value)
+    public static void HashAdd<T>(string key, string hashKey, T value)
     {
         var hash = GetHashMap<T>(key);
         hash.Add(hashKey, value);
@@ -319,7 +319,7 @@ public class SysCacheService : IDynamicApiController, ISingleton
     /// <param name="hashKey"></param>
     /// <param name="value"></param>
     [NonAction]
-    public void HashAddOrUpdate<T>(string key, string hashKey, T value)
+    public static void HashAddOrUpdate<T>(string key, string hashKey, T value)
     {
         var hash = GetHashMap<T>(key);
         if (hash.ContainsKey(hashKey))
@@ -336,7 +336,7 @@ public class SysCacheService : IDynamicApiController, ISingleton
     /// <param name="fields"></param>
     /// <returns></returns>
     [NonAction]
-    public List<T> HashGet<T>(string key, params string[] fields)
+    public static List<T> HashGet<T>(string key, params string[] fields)
     {
         var hash = GetHashMap<T>(key);
         return hash.Where(t => fields.Any(c => t.Key == c)).Select(t => t.Value).ToList();
@@ -350,7 +350,7 @@ public class SysCacheService : IDynamicApiController, ISingleton
     /// <param name="field"></param>
     /// <returns></returns>
     [NonAction]
-    public T HashGetOne<T>(string key, string field)
+    public static T HashGetOne<T>(string key, string field)
     {
         var hash = GetHashMap<T>(key);
         return hash.TryGetValue(field, out T value) ? value : default;
@@ -363,7 +363,7 @@ public class SysCacheService : IDynamicApiController, ISingleton
     /// <param name="key"></param>
     /// <returns></returns>
     [NonAction]
-    public IDictionary<string, T> HashGetAll<T>(string key)
+    public static IDictionary<string, T> HashGetAll<T>(string key)
     {
         var hash = GetHashMap<T>(key);
         return hash;
@@ -377,7 +377,7 @@ public class SysCacheService : IDynamicApiController, ISingleton
     /// <param name="fields"></param>
     /// <returns></returns>
     [NonAction]
-    public int HashDel<T>(string key, params string[] fields)
+    public static int HashDel<T>(string key, params string[] fields)
     {
         var hash = GetHashMap<T>(key);
         fields.ToList().ForEach(t => hash.Remove(t));

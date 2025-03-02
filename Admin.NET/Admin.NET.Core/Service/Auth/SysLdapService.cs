@@ -163,7 +163,7 @@ public class SysLdapService : IDynamicApiController, ITransient
     public async Task<List<SysUserLdap>> SyncUserTenant(long tenantId)
     {
         var sysLdap = await _sysLdapRep.GetFirstAsync(c => c.TenantId == tenantId && c.IsDelete == false && c.Status == StatusEnum.Enable) ?? throw Oops.Oh(ErrorCodeEnum.D1002);
-        return await SyncUser(sysLdap);
+        return await SysLdapService.SyncUser(sysLdap);
     }
 
     /// <summary>
@@ -175,7 +175,7 @@ public class SysLdapService : IDynamicApiController, ITransient
     public async Task<List<SysUserLdap>> SyncUser(SyncSysLdapInput input)
     {
         var sysLdap = await _sysLdapRep.GetByIdAsync(input.Id) ?? throw Oops.Oh(ErrorCodeEnum.D1002);
-        return await SyncUser(sysLdap);
+        return await SysLdapService.SyncUser(sysLdap);
     }
 
     /// <summary>
@@ -183,7 +183,7 @@ public class SysLdapService : IDynamicApiController, ITransient
     /// </summary>
     /// <param name="sysLdap"></param>
     /// <returns></returns>
-    private async Task<List<SysUserLdap>> SyncUser(SysLdap sysLdap)
+    private static async Task<List<SysUserLdap>> SyncUser(SysLdap sysLdap)
     {
         if (sysLdap == null) throw Oops.Oh(ErrorCodeEnum.D1002);
         var ldapConn = new LdapConnection();

@@ -25,7 +25,7 @@ public class CaptchaDistributedCache : IDistributedCache
     /// </summary>
     /// <param name="key"></param>
     /// <returns></returns>
-    private string GetKey(string key)
+    private static string GetKey(string key)
     {
         return $"Captcha:{key}";
     }

@@ -36,7 +36,7 @@ public static class YitIdHelperExtension
         //    return;
         //}
 
-        var maxLength = Math.Pow(2, _options.WorkerIdBitLength.ParseToDouble());
+        var maxLength = Math.Pow(2, _options.WorkerIdBitLength.ToLong());
         for (int i = 0; i < maxLength; i++)
         {
             _workIds.Add(i.ToString());
@@ -54,7 +54,7 @@ public static class YitIdHelperExtension
         var valueKey = $"{_options.WorkerPrefix}{MainValueKey}";
 
         var minWorkId = 0;
-        var maxWorkId = Math.Pow(2, _options.WorkerIdBitLength.ParseToDouble());
+        var maxWorkId = Math.Pow(2, _options.WorkerIdBitLength.ToLong());
 
         var cache = App.GetRequiredService<ICacheProvider>().Cache;
         var redisLock = cache.AcquireLock(lockName, 10000, 15000, true);
@@ -85,7 +85,7 @@ public static class YitIdHelperExtension
 
                 Console.WriteLine($"############ 当前应用雪花WorkId:【{workIdStr}】############");
 
-                long workId = workIdStr.ParseToLong();
+                long workId = workIdStr.ToLong();
                 if (workId < minWorkId || workId > maxWorkId)
                     continue;
 

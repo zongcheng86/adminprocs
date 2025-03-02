@@ -132,7 +132,7 @@ public class SelectTable : ISingleton
             }
             else if (key.Equals("func"))
             {
-                ExecFunc(resultObj, item);
+                SelectTable.ExecFunc(resultObj, item);
             }
             else if (key.Equals("total@") || key.Equals("total"))
             {
@@ -181,7 +181,7 @@ public class SelectTable : ISingleton
             }
             else if (key.Equals("func"))
             {
-                ExecFunc(resultObj, item);
+                SelectTable.ExecFunc(resultObj, item);
             }
             else if (key.Equals("total@") || key.Equals("total"))
             {
@@ -396,7 +396,7 @@ public class SelectTable : ISingleton
     }
 
     // 执行方法
-    private void ExecFunc(JObject resultObj, KeyValuePair<string, JToken> item)
+    private static void ExecFunc(JObject resultObj, KeyValuePair<string, JToken> item)
     {
         var jb = JObject.Parse(item.Value.ToString());
 
@@ -478,7 +478,7 @@ public class SelectTable : ISingleton
                     if (ziduan[1].Length > 20)
                         throw new Exception("别名不能超过20个字符");
 
-                    str.Append(ziduan[0] + " as `" + ReplaceSQLChar(ziduan[1]) + "`,");
+                    str.Append(ziduan[0] + " as `" + SelectTable.ReplaceSQLChar(ziduan[1]) + "`,");
                 }
                 // 不对函数加``，解决sum(*)、Count(1)等不能使用的问题
                 else if (ziduan[0].Contains('('))
@@ -835,7 +835,7 @@ public class SelectTable : ISingleton
     }
 
     // 处理sql注入
-    private string ReplaceSQLChar(string str)
+    private static string ReplaceSQLChar(string str)
     {
         if (string.IsNullOrWhiteSpace(str))
             return string.Empty;

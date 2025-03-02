@@ -49,7 +49,7 @@ public class SysServerService : IDynamicApiController, ITransient
         var programStartTime = Process.GetCurrentProcess().StartTime;
         var totalMilliseconds = (DateTime.Now - programStartTime).TotalMilliseconds.ToString();
         var ts = totalMilliseconds.Contains('.') ? totalMilliseconds.Split('.')[0] : totalMilliseconds;
-        var programRunTime = DateTimeUtil.FormatTime(ts.ParseToLong());
+        var programRunTime = DateTimeUtil.FormatTime(ts.ToLong());
 
         var memoryMetrics = ComputerUtil.GetComputerInfo();
         return new

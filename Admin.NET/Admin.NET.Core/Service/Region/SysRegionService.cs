@@ -263,7 +263,7 @@ public class SysRegionService : IDynamicApiController, ITransient
         await _sysRegionRep.Context.Fastest<SysRegion>().BulkCopyAsync(regionList);
     }
 
-    private void GetChildren(List<SysRegion> regionList, List<GDRegionResponse> responses, int level, long pid)
+    private static void GetChildren(List<SysRegion> regionList, List<GDRegionResponse> responses, int level, long pid)
     {
         foreach (var region in responses)
         {

@@ -17,7 +17,7 @@ public class FuncList
     /// <param name="a"></param>
     /// <param name="b"></param>
     /// <returns></returns>
-    public string Merge(object a, object b)
+    public static string Merge(object a, object b)
     {
         return a.ToString() + b.ToString();
     }
@@ -28,7 +28,7 @@ public class FuncList
     /// <param name="a"></param>
     /// <param name="b"></param>
     /// <returns></returns>
-    public object MergeObj(object a, object b)
+    public static object MergeObj(object a, object b)
     {
         return new { a, b };
     }
@@ -39,7 +39,7 @@ public class FuncList
     /// <param name="a"></param>
     /// <param name="b"></param>
     /// <returns></returns>
-    public bool IsContain(object a, object b)
+    public static bool IsContain(object a, object b)
     {
         return a.ToString().Split(',').Contains(b);
     }
@@ -54,13 +54,13 @@ public class FuncList
         JTokenType jTokenType = jToken.Type;
         return jTokenType switch
         {
-            JTokenType.Integer => jToken.ToObject(typeof(long)),
-            JTokenType.Float => jToken.ToObject(typeof(decimal)),
-            JTokenType.Boolean => jToken.ToObject(typeof(bool)),
-            JTokenType.Date => jToken.ToObject(typeof(DateTime)),
-            JTokenType.Bytes => jToken.ToObject(typeof(byte)),
-            JTokenType.Guid => jToken.ToObject(typeof(Guid)),
-            JTokenType.TimeSpan => jToken.ToObject(typeof(TimeSpan)),
+            JTokenType.Integer => jToken.ToObject<long>(),
+            JTokenType.Float => jToken.ToObject<decimal>(),
+            JTokenType.Boolean => jToken.ToObject<bool>(),
+            JTokenType.Date => jToken.ToObject<DateTime>(),
+            JTokenType.Bytes => jToken.ToObject<byte>(),
+            JTokenType.Guid => jToken.ToObject<Guid>(),
+            JTokenType.TimeSpan => jToken.ToObject<TimeSpan>(),
             JTokenType.Array => TransJArrayToSugarPara(jToken),
             _ => jToken
         };
