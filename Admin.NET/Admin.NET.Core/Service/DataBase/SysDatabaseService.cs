@@ -5,7 +5,6 @@
 // 不得利用本项目从事危害国家安全、扰乱社会秩序、侵犯他人合法权益等法律法规禁止的活动！任何基于本项目二次开发而产生的一切法律纠纷和责任，我们不承担任何责任！
 
 using Admin.NET.Core;
-using Newtonsoft.Json.Converters;
 using Npgsql;
 
 namespace Admin.NET.Core.Service;
@@ -473,7 +472,7 @@ public class SysDatabaseService : IDynamicApiController, ITransient
             for (var j = i; j > 0; j--) propertyList[j] = propertyList[j - 1];
             propertyList[0] = temp;
         }
-        var timeConverter = new IsoDateTimeConverter { DateTimeFormat = "yyyy-MM-dd HH:mm:ss" };
+        // var timeConverter = new IsoDateTimeConverter { DateTimeFormat = "yyyy-MM-dd HH:mm:ss" };
         // var recordList = JsonConvert.SerializeObject(records, Formatting.Indented, timeConverter);
 
         // 拼接种子数据
