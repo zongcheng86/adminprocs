@@ -166,6 +166,7 @@ public class SysWxOpenService : IDynamicApiController, ITransient
         var wxUser = await _sysOAuthUserRep.GetFirstAsync(u => u.OpenId == input.OpenId);
         if (wxUser == null)
             throw Oops.Oh("未找到用户信息设置失败");
+
         wxUser.NickName = input.NickName;
         await _sysOAuthUserRep.AsUpdateable(wxUser).IgnoreColumns(true).ExecuteCommandAsync();
         return;
@@ -182,6 +183,7 @@ public class SysWxOpenService : IDynamicApiController, ITransient
         var wxUser = await _sysOAuthUserRep.GetFirstAsync(u => u.OpenId == openid);
         if (wxUser == null)
             throw Oops.Oh("未找到用户信息获取失败");
+
         return new { nickName = wxUser.NickName, avator = wxUser.Avatar };
     }
 
@@ -269,7 +271,7 @@ public class SysWxOpenService : IDynamicApiController, ITransient
     [ApiDescriptionSettings(Name = "GenerateQRImage")]
     public async Task<GenerateQRImageOutput> GenerateQRImageAsync(GenerateQRImageInput input)
     {
-        GenerateQRImageOutput generateQRImageOutInput = new GenerateQRImageOutput();
+        GenerateQRImageOutput generateQRImageOutInput = new();
         if (input.PagePath.IsNullOrEmpty())
         {
             generateQRImageOutInput.Success = false;

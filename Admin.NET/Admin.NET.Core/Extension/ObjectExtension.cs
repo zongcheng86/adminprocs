@@ -66,7 +66,7 @@ public static partial class ObjectExtension
     public static string ToJson(this object obj)
     {
         return JSON.GetJsonSerializer().Serialize(obj);
-    } 
+    }
 
     /// <summary>
     /// 将 string 时间日期格式转换成字符串 如 {yyyy} => 2024

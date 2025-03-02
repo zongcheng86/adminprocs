@@ -4,9 +4,6 @@
 //
 // 不得利用本项目从事危害国家安全、扰乱社会秩序、侵犯他人合法权益等法律法规禁止的活动！任何基于本项目二次开发而产生的一切法律纠纷和责任，我们不承担任何责任！
 
-using NewLife.Remoting;
-using NewLife.Serialization;
-
 namespace Admin.NET.Core.Service;
 
 /// <summary>
@@ -163,7 +160,7 @@ public class SysRegionService : IDynamicApiController, ITransient
 
         var html = await _httpRemoteService.GetAsStringAsync("http://xzqh.mca.gov.cn/map");
         var municipalityList = new List<string> { "北京", "天津", "上海", "重庆" };
-        var provList = Regex.Match(html, @"(?<=var json = )(\[\{.*?\}\])(?=;)").Value.ToJsonEntity<List<Dictionary<string, string>>>();
+        var provList = JSON.Deserialize<List<Dictionary<string, string>>>(Regex.Match(html, @"(?<=var json = )(\[\{.*?\}\])(?=;)").Value);
         foreach (var dict1 in provList)
         {
             var list = new List<SysRegion>();
@@ -229,7 +226,7 @@ public class SysRegionService : IDynamicApiController, ITransient
                 shengji = prov,
                 diji = prefecture,
             }));
-            return json.ToJsonEntity<List<Dictionary<string, string>>>();
+            return JSON.Deserialize<List<Dictionary<string, string>>>(json);
         }
     }
 
@@ -284,8 +281,7 @@ public class SysRegionService : IDynamicApiController, ITransient
     {
         var url = $"https://dmfw.mca.gov.cn/9095/xzqh/getList?code={code}&maxLevel=4";
 
-        var httpClient = new HttpClient();
-        var regionLevel0 = await httpClient.GetAsync<SysRegion>(url);
+        var regionLevel0 = await _httpRemoteService.GetAsAsync<SysRegion>(url);
         if (regionLevel0 == null) return 0;
 
         var areaList = new List<SysRegion>();
@@ -380,8 +376,7 @@ public class SysRegionService : IDynamicApiController, ITransient
         // 接口说明及地址：http://lbs.tianditu.gov.cn/server/administrative2.html
         var url = $"http://api.tianditu.gov.cn/v2/administrative?keyword={input.Keyword}&childLevel={input.ChildLevel}&extensions={input.Extensions}&tk={input.Tk}";
 
-        var httpClient = new HttpClient();
-        var res = await httpClient.GetAsync<TiandituDto>(url);
+        var res = await _httpRemoteService.GetAsAsync<TiandituDto>(url);
         if (res == null) return 0;
 
         var parent = res.District[0];

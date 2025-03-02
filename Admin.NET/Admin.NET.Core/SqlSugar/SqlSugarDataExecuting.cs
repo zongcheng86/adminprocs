@@ -22,7 +22,7 @@ public class SqlSugarDataExecuting
         var items = _cache.Get<List<IDataExecuting>>(cacheKey);
         if (items == null)
         {
-            items = new List<IDataExecuting>();
+            items = [];
 
             // 获取自定义实体过滤器
             var ides = App.EffectiveTypes.Where(u => !u.IsInterface && !u.IsAbstract && u.IsClass && u.GetInterfaces().Any(i => i.HasImplementedRawGeneric(typeof(IDataExecuting))));

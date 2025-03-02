@@ -201,7 +201,7 @@ public class SysDatabaseService : IDynamicApiController, ITransient
     [DisplayName("增加表")]
     public void AddTable(DbTableInput input)
     {
-        if (input.DbColumnInfoList == null || !input.DbColumnInfoList.Any())
+        if (input.DbColumnInfoList == null || input.DbColumnInfoList.Count == 0)
             throw Oops.Oh(ErrorCodeEnum.db1000);
 
         if (input.DbColumnInfoList.GroupBy(u => u.DbColumnName).Any(u => u.Count() > 1))
@@ -382,7 +382,7 @@ public class SysDatabaseService : IDynamicApiController, ITransient
         var records = ((IEnumerable)await query.ToListAsync()).ToDynamicList();
 
         // 过滤已存在的数据
-        if (input.FilterExistingData && records.Any())
+        if (input.FilterExistingData && records.Count != 0)
         {
             // 获取实体类型-所有种数据数据类型
             var entityTypes = App.EffectiveTypes.Where(u => !u.IsInterface && !u.IsAbstract && u.IsClass && u.IsDefined(typeof(SugarTable), false) && u.FullName.EndsWith("." + input.EntityName))

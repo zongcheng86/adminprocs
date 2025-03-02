@@ -12,7 +12,7 @@ namespace Admin.NET.Core.Service;
 [ApiDescriptionSettings(Order = 210, Description = "微信支付")]
 public class SysWechatPayService : IDynamicApiController, ITransient
 {
-    private static readonly List<WechatPayEventInterceptor> wechatPayEventHandlers = new List<WechatPayEventInterceptor>();
+    private static readonly List<WechatPayEventInterceptor> wechatPayEventHandlers = [];
 
     /// <summary>
     /// 注册支付记录变化事件处理器
@@ -523,9 +523,8 @@ public class SysWechatPayService : IDynamicApiController, ITransient
     {
         var vechatPay = await _sysWechatPayRep.GetFirstAsync(u => u.OutTradeNumber == input.OutTradeNumber);
         if (vechatPay == null)
-        {
             throw Oops.Bah("没有相应支付记录");
-        }
+
         var request = new CreateRefundDomesticRefundRequest()
         {
             OutTradeNumber = input.OutTradeNumber,

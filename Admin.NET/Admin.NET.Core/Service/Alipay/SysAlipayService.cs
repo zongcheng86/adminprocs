@@ -10,7 +10,6 @@ using Aop.Api.Request;
 using Aop.Api.Response;
 using Aop.Api.Util;
 using Microsoft.AspNetCore.Hosting;
-using NewLife.Reflection;
 
 namespace Admin.NET.Core.Service;
 
@@ -86,7 +85,7 @@ public class SysAlipayService : IDynamicApiController, ITransient
         var entity = _db.Queryable<SysAlipayAuthInfo>().First(u =>
             (!string.IsNullOrWhiteSpace(u.UserId) && u.UserId == info.UserId) ||
             (!string.IsNullOrWhiteSpace(u.OpenId) && u.OpenId == info.OpenId)) ?? new();
-        entity.Copy(info, excludes: [nameof(SysAlipayAuthInfo.Gender), nameof(SysAlipayAuthInfo.Age)]);
+        //entity.Copy(info, excludes: [nameof(SysAlipayAuthInfo.Gender), nameof(SysAlipayAuthInfo.Age)]);
         entity.Age = int.Parse(info.Age);
         entity.Gender = info.Gender switch
         {
