@@ -75,6 +75,7 @@ public class CodeGenOutput
     /// 树控件名称
     /// </summary>
     public string? TreeName { get; set; }
+
     /// <summary>
     /// 树控件key
     /// </summary>
