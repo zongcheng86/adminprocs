@@ -163,6 +163,14 @@ export interface PageCodeGenInput {
     treeName?: string | null;
 
     /**
+     * 树控件key
+     *
+     * @type {string}
+     * @memberof PageCodeGenInput
+     */
+    treeKey?: string | null;
+
+    /**
      * 命名空间
      *
      * @type {string}

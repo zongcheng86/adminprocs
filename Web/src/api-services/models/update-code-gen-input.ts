@@ -139,6 +139,14 @@ export interface UpdateCodeGenInput {
     treeName?: string | null;
 
     /**
+     * 树控件key
+     *
+     * @type {string}
+     * @memberof UpdateCodeGenInput
+     */
+    treeKey?: string | null;
+
+    /**
      * 功能名（数据库表名称）
      *
      * @type {string}
@@ -321,6 +329,14 @@ export interface UpdateCodeGenInput {
      * @memberof UpdateCodeGenInput
      */
     template?: string | null;
+
+    /**
+     * 表类型
+     *
+     * @type {string}
+     * @memberof UpdateCodeGenInput
+     */
+    tabType?: string | null;
 
     /**
      * 代码生成器Id

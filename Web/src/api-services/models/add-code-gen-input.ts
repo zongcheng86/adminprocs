@@ -139,6 +139,14 @@ export interface AddCodeGenInput {
     treeName?: string | null;
 
     /**
+     * 树控件key
+     *
+     * @type {string}
+     * @memberof AddCodeGenInput
+     */
+    treeKey?: string | null;
+
+    /**
      * 功能名（数据库表名称）
      *
      * @type {string}
@@ -321,4 +329,12 @@ export interface AddCodeGenInput {
      * @memberof AddCodeGenInput
      */
     template?: string | null;
+
+    /**
+     * 表类型
+     *
+     * @type {string}
+     * @memberof AddCodeGenInput
+     */
+    tabType?: string | null;
 }

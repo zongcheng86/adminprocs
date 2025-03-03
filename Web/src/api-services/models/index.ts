@@ -131,6 +131,7 @@ export * from './admin-netresult-sys-user';
 export * from './admin-netresult-sys-wechat-pay';
 export * from './admin-netresult-visual-db-table';
 export * from './admin-netresult-wechat-pay-output';
+export * from './admin-netresult-wechat-pay-para-output';
 export * from './admin-netresult-wx-open-id-output';
 export * from './admin-netresult-wx-phone-output';
 export * from './alipay-pre-create-input';

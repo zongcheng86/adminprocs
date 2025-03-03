@@ -295,6 +295,22 @@ export interface SysCodeGen {
     template?: string | null;
 
     /**
+     * 表类型
+     *
+     * @type {string}
+     * @memberof SysCodeGen
+     */
+    tabType?: string | null;
+
+    /**
+     * 树控件PidKey字段
+     *
+     * @type {string}
+     * @memberof SysCodeGen
+     */
+    treeKey?: string | null;
+
+    /**
      * 是否使用 Api Service
      *
      * @type {boolean}

@@ -118,15 +118,15 @@ public class SysLdapService : IDynamicApiController, ITransient
         var ldapConn = new LdapConnection();
         try
         {
-            ldapConn.Connect(sysLdap.Host, sysLdap.Port);
+            await ldapConn.ConnectAsync(sysLdap.Host, sysLdap.Port);
             string bindPass = CryptogramUtil.Decrypt(sysLdap.BindPass);
-            ldapConn.Bind(sysLdap.Version, sysLdap.BindDn, bindPass);
-            var ldapSearchResults = ldapConn.Search(sysLdap.BaseDn, LdapConnection.ScopeSub, sysLdap.AuthFilter.Replace("%s", account), null, false);
+            await ldapConn.BindAsync(sysLdap.Version, sysLdap.BindDn, bindPass);
+            var ldapSearchResults = await ldapConn.SearchAsync(sysLdap.BaseDn, LdapConnection.ScopeSub, sysLdap.AuthFilter.Replace("%s", account), null, false);
             string dn = string.Empty;
-            while (ldapSearchResults.HasMore())
+            while (await ldapSearchResults.HasMoreAsync())
             {
-                var ldapEntry = ldapSearchResults.Next();
-                var sAmAccountName = ldapEntry.GetAttribute(sysLdap.BindAttrAccount)?.StringValue;
+                var ldapEntry = await ldapSearchResults.NextAsync();
+                var sAmAccountName = ldapEntry.GetAttributeSet().GetAttribute(sysLdap.BindAttrAccount)?.StringValue;
                 if (string.IsNullOrEmpty(sAmAccountName)) continue;
                 dn = ldapEntry.Dn;
                 break;
@@ -134,7 +134,7 @@ public class SysLdapService : IDynamicApiController, ITransient
 
             if (string.IsNullOrEmpty(dn)) throw Oops.Oh(ErrorCodeEnum.D1002);
             // var attr = new LdapAttribute("userPassword", password);
-            ldapConn.Bind(dn, password);
+            await ldapConn.BindAsync(dn, password);
         }
         catch (LdapException e)
         {
@@ -189,17 +189,17 @@ public class SysLdapService : IDynamicApiController, ITransient
         var ldapConn = new LdapConnection();
         try
         {
-            ldapConn.Connect(sysLdap.Host, sysLdap.Port);
+            await ldapConn.ConnectAsync(sysLdap.Host, sysLdap.Port);
             string bindPass = CryptogramUtil.Decrypt(sysLdap.BindPass);
-            ldapConn.Bind(sysLdap.Version, sysLdap.BindDn, bindPass);
-            var ldapSearchResults = ldapConn.Search(sysLdap.BaseDn, LdapConnection.ScopeOne, "(objectClass=*)", null, false);
+            await ldapConn.BindAsync(sysLdap.Version, sysLdap.BindDn, bindPass);
+            var ldapSearchResults = await ldapConn.SearchAsync(sysLdap.BaseDn, LdapConnection.ScopeOne, "(objectClass=*)", null, false);
             var userLdapList = new List<SysUserLdap>();
-            while (ldapSearchResults.HasMore())
+            while (await ldapSearchResults.HasMoreAsync())
             {
                 LdapEntry ldapEntry;
                 try
                 {
-                    ldapEntry = ldapSearchResults.Next();
+                    ldapEntry = await ldapSearchResults.NextAsync();
                     if (ldapEntry == null) continue;
                 }
                 catch (LdapException)
@@ -211,7 +211,7 @@ public class SysLdapService : IDynamicApiController, ITransient
                 var deptCode = GetDepartmentCode(attrs, sysLdap.BindAttrCode);
                 if (attrs.Count == 0 || attrs.ContainsKey("OU"))
                 {
-                    SearchDnLdapUser(ldapConn, sysLdap, userLdapList, ldapEntry.Dn, deptCode);
+                    await SearchDnLdapUser(ldapConn, sysLdap, userLdapList, ldapEntry.Dn, deptCode);
                 }
                 else
                 {
@@ -290,15 +290,15 @@ public class SysLdapService : IDynamicApiController, ITransient
     /// <param name="userLdapList"></param>
     /// <param name="baseDn"></param>
     /// <param name="deptCode"></param>
-    private static void SearchDnLdapUser(LdapConnection ldapConn, SysLdap sysLdap, List<SysUserLdap> userLdapList, string baseDn, string deptCode)
+    private static async Task SearchDnLdapUser(LdapConnection ldapConn, SysLdap sysLdap, List<SysUserLdap> userLdapList, string baseDn, string deptCode)
     {
-        var ldapSearchResults = ldapConn.Search(baseDn, LdapConnection.ScopeOne, "(objectClass=*)", null, false);
-        while (ldapSearchResults.HasMore())
+        var ldapSearchResults = await ldapConn.SearchAsync(baseDn, LdapConnection.ScopeOne, "(objectClass=*)", null, false);
+        while (await ldapSearchResults.HasMoreAsync())
         {
             LdapEntry ldapEntry;
             try
             {
-                ldapEntry = ldapSearchResults.Next();
+                ldapEntry = await ldapSearchResults.NextAsync();
                 if (ldapEntry == null) continue;
             }
             catch (LdapException)
@@ -310,7 +310,7 @@ public class SysLdapService : IDynamicApiController, ITransient
             deptCode = GetDepartmentCode(attrs, sysLdap.BindAttrCode);
 
             if (attrs.Count == 0 || attrs.ContainsKey("OU"))
-                SearchDnLdapUser(ldapConn, sysLdap, userLdapList, ldapEntry.Dn, deptCode);
+                await SearchDnLdapUser(ldapConn, sysLdap, userLdapList, ldapEntry.Dn, deptCode);
             else
             {
                 var sysUserLdap = CreateSysUserLdap(attrs, sysLdap.BindAttrAccount, sysLdap.BindAttrEmployeeId, deptCode);
@@ -334,17 +334,17 @@ public class SysLdapService : IDynamicApiController, ITransient
         var ldapConn = new LdapConnection();
         try
         {
-            ldapConn.Connect(sysLdap.Host, sysLdap.Port);
+            await ldapConn.ConnectAsync(sysLdap.Host, sysLdap.Port);
             string bindPass = CryptogramUtil.Decrypt(sysLdap.BindPass);
-            ldapConn.Bind(sysLdap.Version, sysLdap.BindDn, bindPass);
-            var ldapSearchResults = ldapConn.Search(sysLdap.BaseDn, LdapConnection.ScopeOne, "(objectClass=*)", null, false);
+            await ldapConn.BindAsync(sysLdap.Version, sysLdap.BindDn, bindPass);
+            var ldapSearchResults = await ldapConn.SearchAsync(sysLdap.BaseDn, LdapConnection.ScopeOne, "(objectClass=*)", null, false);
             var orgList = new List<SysOrg>();
-            while (ldapSearchResults.HasMore())
+            while (await ldapSearchResults.HasMoreAsync())
             {
                 LdapEntry ldapEntry;
                 try
                 {
-                    ldapEntry = ldapSearchResults.Next();
+                    ldapEntry = await ldapSearchResults.NextAsync();
                     if (ldapEntry == null) continue;
                 }
                 catch (LdapException)
@@ -358,7 +358,7 @@ public class SysLdapService : IDynamicApiController, ITransient
                 var sysOrg = CreateSysOrg(attrs, sysLdap, orgList, new SysOrg { Id = 0, Level = 0 });
                 orgList.Add(sysOrg);
 
-                SearchDnLdapDept(ldapConn, sysLdap, orgList, ldapEntry.Dn, sysOrg);
+                await SearchDnLdapDept(ldapConn, sysLdap, orgList, ldapEntry.Dn, sysOrg);
             }
 
             if (orgList.Count == 0)
@@ -388,15 +388,15 @@ public class SysLdapService : IDynamicApiController, ITransient
     /// <param name="listOrgs"></param>
     /// <param name="baseDn"></param>
     /// <param name="org"></param>
-    private static void SearchDnLdapDept(LdapConnection ldapConn, SysLdap sysLdap, List<SysOrg> listOrgs, string baseDn, SysOrg org)
+    private static async Task SearchDnLdapDept(LdapConnection ldapConn, SysLdap sysLdap, List<SysOrg> listOrgs, string baseDn, SysOrg org)
     {
-        var ldapSearchResults = ldapConn.Search(baseDn, LdapConnection.ScopeOne, "(objectClass=*)", null, false);
-        while (ldapSearchResults.HasMore())
+        var ldapSearchResults = await ldapConn.SearchAsync(baseDn, LdapConnection.ScopeOne, "(objectClass=*)", null, false);
+        while (await ldapSearchResults.HasMoreAsync())
         {
             LdapEntry ldapEntry;
             try
             {
-                ldapEntry = ldapSearchResults.Next();
+                ldapEntry = await ldapSearchResults.NextAsync();
                 if (ldapEntry == null) continue;
             }
             catch (LdapException)
@@ -410,7 +410,7 @@ public class SysLdapService : IDynamicApiController, ITransient
             var sysOrg = CreateSysOrg(attrs, sysLdap, listOrgs, org);
             listOrgs.Add(sysOrg);
 
-            SearchDnLdapDept(ldapConn, sysLdap, listOrgs, ldapEntry.Dn, sysOrg);
+            await SearchDnLdapDept(ldapConn, sysLdap, listOrgs, ldapEntry.Dn, sysOrg);
         }
     }
 
