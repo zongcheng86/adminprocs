@@ -194,6 +194,19 @@ public partial class SysCodeGen : EntityBase
     public string? Template { get; set; }
 
     /// <summary>
+    /// 表类型
+    /// </summary>
+    [SugarColumn(ColumnDescription = "表类型", Length = 64)]
+    public string TabType { get; set; }
+
+    /// <summary>
+    /// 树控件PidKey字段
+    /// </summary>
+    [SugarColumn(ColumnDescription = "树控件PidKey字段", Length = 64)]
+    [MaxLength(64)]
+    public string? TreeKey { get; set; }
+
+    /// <summary>
     /// 是否使用 Api Service
     /// </summary>
     [SugarColumn(ColumnDescription = "是否使用 Api Service")]

@@ -74,6 +74,11 @@
 								</el-form-item>
 							</el-col>
 							<el-col :xs="24" :sm="12" :md="12" :lg="12" :xl="12" class="mb20">
+								<el-form-item label="表类型" prop="busName" :rules="[{ required: true, message: '表类型不能为空', trigger: 'blur' }]">
+									<g-sys-dict v-model="state.ruleForm.tabType" code="code_gen_tab_type" render-as="select" />
+								</el-form-item>
+							</el-col>
+							<el-col :xs="24" :sm="12" :md="12" :lg="12" :xl="12" class="mb20">
 								<el-form-item label="业务名" prop="busName" :rules="[{ required: true, message: '业务名不能为空', trigger: 'blur' }]">
 									<el-input v-model="state.ruleForm.busName" placeholder="请输入" clearable />
 								</el-form-item>
@@ -93,6 +98,25 @@
 									</el-select>
 								</el-form-item>
 							</el-col>
+							<el-col :xs="24" :sm="12" :md="12" :lg="12" :xl="12" class="mb20">
+						    <el-form-item label="树key字段" prop="treeKey">
+							<template v-slot:label>
+								<div>
+									PidKey字段
+									<el-tooltip raw-content content="本表作为树控件的树属性父ID，PidKey字段字段，没有就请留空。" placement="top">
+										<el-icon size="16"
+											style="margin-right: 3px; display: inline; vertical-align: middle"><ele-QuestionFilled /></el-icon>
+									</el-tooltip>
+								</div>
+							</template>
+							<el-select v-model="state.ruleForm.treeKey" @change="treeKeyChanged" value-key="value"
+								filterable clearable class="w100">
+								<el-option v-for="item in state.columnData" :key="item.columnName"
+									:label="item.columnName + ' ( ' + item.columnName + ' ) [' + item.columnComment + ']'"
+									:value="item" />
+							</el-select>
+						    </el-form-item>
+					        </el-col>
 							<el-col :xs="24" :sm="12" :md="12" :lg="12" :xl="12" class="mb20">
 								<el-form-item label="生成菜单" prop="generateMenu">
 									<el-radio-group v-model="state.ruleForm.generateMenu">
@@ -472,10 +496,17 @@ const tableChanged = (item: any) => {
 	state.ruleForm.tableUniqueList = [];
 	getColumnInfoList(item);
 };
+
+const tabTypeChanged = async (item: any) => {
+	state.ruleForm.tabType = item;
+}
 const treeNameChanged = (item: any) => {
 	state.ruleForm.treeName = item.columnName;
 };
 
+const treeKeyChanged = (item: any) => {
+	state.ruleForm.treeKey = item.columnName;
+};
 const leftTableChanged = (item: any) => {
 	state.ruleForm.leftTab = item.entityName;
 	console.log('leftTableChanged--', JSON.stringify(item));
