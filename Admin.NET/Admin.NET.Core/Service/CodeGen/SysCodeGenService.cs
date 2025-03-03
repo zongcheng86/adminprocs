@@ -448,6 +448,7 @@ public class SysCodeGenService : IDynamicApiController, ITransient
             LowerBottomTab = input.BottomTab?.ToFirstLetterLowerCase() ?? "", // 首字母小写
             LowerBottomKey = input.BottomKey?.ToFirstLetterLowerCase() ?? "", // 首字母小写
             LowerBottomPrimaryKey = input.BottomPrimaryKey?.ToFirstLetterLowerCase() ?? "", // 首字母小写
+            TabType = input.TabType ?? "",
         };
     }
 
@@ -471,6 +472,15 @@ public class SysCodeGenService : IDynamicApiController, ITransient
             filename = string.IsNullOrEmpty(input.LeftTab) ? filename : "web_views_LeftTree.vue.vm"; // 左树右列表
             filename = (!string.IsNullOrEmpty(input.LeftTab) && !string.IsNullOrEmpty(input.BottomTab)) ? "web_views_BottomIndx.vue.vm" : filename; // 左树右上列表下列表属性
             filename = (string.IsNullOrEmpty(input.LeftTab) && !string.IsNullOrEmpty(input.BottomTab)) ? "web_views_UDIndx.vue.vm" : filename; // 右上列表下列表属性
+        }
+        //更改list控件
+        if (filename == "web_views_List.vue.vm")
+        {
+            filename = data.TabType switch
+            {
+                "Tree" => "web_views_TreeList.vue.vm",
+                _ => "web_views_List.vue.vm" // 默认列表
+            };
         }
         var templateFilePath = Path.Combine(templatePath, filename);
         if (!File.Exists(templateFilePath)) return null;

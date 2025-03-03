@@ -42,6 +42,11 @@ public class CodeGenOutput
     public string TableName { get; set; }
 
     /// <summary>
+    /// 表类型
+    /// </summary>
+    public string TabType { get; set; }
+
+    /// <summary>
     /// 包名
     /// </summary>
     public string PackageName { get; set; }
@@ -65,6 +70,15 @@ public class CodeGenOutput
     /// 是否生成菜单
     /// </summary>
     public bool GenerateMenu { get; set; }
+
+    /// <summary>
+    /// 树控件名称
+    /// </summary>
+    public string? TreeName { get; set; }
+    /// <summary>
+    /// 树控件key
+    /// </summary>
+    public string? TreeKey { get; set; }
 
     /// <summary>
     /// 菜单父级

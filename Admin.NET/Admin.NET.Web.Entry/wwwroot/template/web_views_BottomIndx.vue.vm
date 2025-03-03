@@ -86,7 +86,7 @@ const handleNodeChange = async (node: any) => {
 	state.queryParams["@(@Model.LowerLeftPrimaryKey)"] = node.data.@(@Model.LowerLeftKey);//树主表关联字段=树关联字段
 	console.log('handleNodeChange--', state.queryParams.@(@Model.LowerLeftPrimaryKey));
 	await indexListRef.value?.listhandleQuery(state.queryParams);
-	await @(@Model.LowerBottomTab)BottomRef.value?.listhandleQuery({@(@Model.LowerBottomKey):'0'});//重置下表一个不可能有的条件
+	await @(@Model.LowerBottomTab)BottomRef.value?.listhandleQuery({@(@Model.LowerBottomKey):'1'});//重置下表一个不可能有的条件
 };
 // 主表List组件点击
 const handleIndexChange = async (row: any,column: any) => {

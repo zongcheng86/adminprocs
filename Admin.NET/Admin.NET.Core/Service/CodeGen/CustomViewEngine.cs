@@ -46,6 +46,7 @@ public class CustomViewEngine : ViewEngineModel
     }
 
     public string? TreeName { get; set; }
+    public string? TreeKey { get; set; }
     public string? LowerTreeName { get; set; }
     public string? LeftTab { get; set; }
     public string? LowerLeftTab { get; set; }
@@ -60,6 +61,7 @@ public class CustomViewEngine : ViewEngineModel
     public string? BottomPrimaryKey { get; set; }
     public string? LowerBottomKey { get; set; }
     public string? LowerBottomPrimaryKey { get; set; }
+    public string TabType { get; set; }
     public string PagePath { get; set; } = "main";
 
     public bool IsJoinTable { get; set; }

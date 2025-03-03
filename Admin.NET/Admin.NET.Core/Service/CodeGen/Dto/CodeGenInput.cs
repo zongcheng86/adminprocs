@@ -62,6 +62,11 @@ public class PageCodeGenInput : BasePageInput
     public string? TreeName { get; set; }
 
     /// <summary>
+    /// 树控件key
+    /// </summary>
+    public string? TreeKey { get; set; }
+
+    /// <summary>
     /// 命名空间
     /// </summary>
     public virtual string NameSpace { get; set; }
@@ -222,6 +227,11 @@ public class AddCodeGenInput : PageCodeGenInput
     /// 模板
     /// </summary>
     public string? Template { get; set; }
+
+    /// <summary>
+    /// 表类型
+    /// </summary>
+    public string TabType { get; set; }
 }
 
 public class DeleteCodeGenInput
