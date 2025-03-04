@@ -289,10 +289,14 @@ if (@column.ColumnKey == "True"){
         @:{
         @:    query = query.Having(string.Join(" AND ", aggregator.HavingConditions));
         @:}
+        
+        @:// 执行查询
+        @:return await query.Select<@(@Model.ClassName)Output>(string.Join(", ", selectParts)).ToListAsync();
         }
-        // 执行查询
-        return await query.Select<@(@Model.ClassName)Output>(string.Join(", ", selectParts))
-            .ToListAsync();
+        else
+        {
+        @:return await query.ToListAsync();
+        }
     }
     
 @foreach (var column in Model.TableField){
