@@ -41,8 +41,10 @@ public partial class @(@Model.ClassName)Output
 /// </summary>
 public partial class Page@(@Model.ClassName)Input
 {
-    public string[] GroupBy { get; set; }
-    public string[] Sum { get; set; }
-    public IEnumerable<AggregationConfig> Aggregations { get; set; }
+    @if(@Model.TableField.Any(x=>x.Statistical == "Y")){
+    @:public string[] GroupBy { get; set; }
+    @:public string[] Sum { get; set; }
+    @:public IEnumerable<AggregationConfig> Aggregations { get; set; }
+    }
 
 }
