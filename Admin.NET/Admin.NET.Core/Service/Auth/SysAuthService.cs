@@ -59,12 +59,12 @@ public class SysAuthService : IDynamicApiController, ITransient
         if (passwordErrorTimes > passwordMaxErrorTimes) throw Oops.Oh(ErrorCodeEnum.D1027);
 
         // 判断是否开启验证码并校验
-        var tenant = _sysCacheService.Get<List<SysTenant>>(CacheConst.KeyTenant)?.WhereIF(input.TenantId > 0, u => u.Id == input.TenantId).FirstOrDefault();
-        // 缓存被清服务不重启这里tenant会为空,出错
-        if (tenant==null && input.TenantId==0)
-        {            
-            await App.GetRequiredService<SysTenantService>().CacheTenant();
-            tenant = _sysCacheService.Get<List<SysTenant>>(CacheConst.KeyTenant)?.WhereIF(input.TenantId > 0, u => u.Id == input.TenantId).FirstOrDefault();
+        var tenant = _sysCacheService.Get<List<SysTenant>>(CacheConst.KeyTenant)?.FirstOrDefault(u => u.Id == input.TenantId);
+        if (tenant == null)
+        {
+            await App.GetRequiredService<SysTenantService>().CacheTenant(); // 重新生成租户列表缓存
+            tenant = _sysCacheService.Get<List<SysTenant>>(CacheConst.KeyTenant)?.FirstOrDefault(u => u.Id == input.TenantId);
+            if (tenant == null) throw Oops.Oh(ErrorCodeEnum.D0007);
         }
         if (tenant.Captcha == true && !_captcha.Validate(input.CodeId.ToString(), input.Code))
             throw Oops.Oh(ErrorCodeEnum.D0008);

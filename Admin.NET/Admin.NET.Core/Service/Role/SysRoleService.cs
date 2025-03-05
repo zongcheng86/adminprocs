@@ -360,7 +360,7 @@ public class SysRoleService : IDynamicApiController, ITransient
         var apiList = _sysCacheService.Get<List<List<string>>>(CacheConst.KeyUserApi + userId);
         if (apiList != null) return apiList;
 
-        apiList = new List<List<string>>() { new(), new() };
+        apiList = [[], []];
         // 超管账号获取所有接口
         if (_userManager.SuperAdmin)
         {
@@ -393,9 +393,11 @@ public class SysRoleService : IDynamicApiController, ITransient
             var roleApiList = await _sysRoleApiService.GetRoleApiList(roleIdList);
             apiList[1].AddRange(roleApiList);
         }
+
+        // 排序接口名称
+        apiList[0].Sort();
+        apiList[1].Sort();
         _sysCacheService.Set(CacheConst.KeyUserApi + userId, apiList, TimeSpan.FromDays(7)); // 缓存7天
-        foreach (var lst in apiList)
-            lst.Sort();
         return apiList;
     }
 

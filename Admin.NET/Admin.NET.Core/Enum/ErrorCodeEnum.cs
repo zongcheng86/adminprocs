@@ -14,6 +14,12 @@ namespace Admin.NET.Core;
 public enum ErrorCodeEnum
 {
     /// <summary>
+    /// 租户不存在
+    /// </summary>
+    [ErrorCodeItemMetadata("租户不存在")]
+    D0007,
+
+    /// <summary>
     /// 验证码错误
     /// </summary>
     [ErrorCodeItemMetadata("验证码错误")]
