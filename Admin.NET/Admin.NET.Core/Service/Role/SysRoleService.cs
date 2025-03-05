@@ -394,6 +394,8 @@ public class SysRoleService : IDynamicApiController, ITransient
             apiList[1].AddRange(roleApiList);
         }
         _sysCacheService.Set(CacheConst.KeyUserApi + userId, apiList, TimeSpan.FromDays(7)); // 缓存7天
+        foreach (var lst in apiList)
+            lst.Sort();
         return apiList;
     }
 
