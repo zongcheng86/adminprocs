@@ -86,8 +86,9 @@ const vxe = {
 };
 
 export const languageList = {
-	'de': 'Deutsch',
+	'zh-CN': '简体中文',
 	'en': 'English',
+	'de': 'Deutsch',
 	'es': 'Español',
 	'fi': 'Suomeksi',
 	'fr': 'Français',
@@ -98,7 +99,6 @@ export const languageList = {
 	'pl': 'Polski',
 	'pt': 'Português',
 	'ru': 'Русский',
-	'zh-CN': '简体中文',
 	'zh-TW': '繁體中文(台灣)',
 	'zh-HK': '繁體中文(香港)',
 };
