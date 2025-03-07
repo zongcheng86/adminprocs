@@ -62,6 +62,7 @@
 					<el-button icon="ele-OfficeBuilding" size="small" text type="primary" @click="openGrantData(row)" v-auth="'sysRole/grantDataScope'">{{ $t('message.list.authData') }}</el-button>
 					<el-button icon="ele-Grid" size="small" text type="primary" @click="openGrantTable(row)" v-auth="'sysRole/grantTable'">{{ $t('message.list.fieldBlacklist') }}</el-button>
 					<el-button icon="ele-Link" size="small" text type="primary" @click="openGrantApi(row)" v-auth="'sysRole/grantApi'">{{ $t('message.list.apiBlacklist') }}</el-button>
+					<el-button icon="ele-User" size="small" text type="primary" @click="openGrantUser(row)" v-auth="'sysRole/grantApi'"> 授权账号 </el-button>
 				</template>
 			</vxe-grid>
 		</el-card>
@@ -71,6 +72,7 @@
 		<GrantTable ref="grantTableRef" />
 		<GrantData ref="grantDataRef" @handleQuery="handleQuery" />
 		<GrantApi ref="grantApiRef" />
+		<GrantUser v-model:visible="state.grantUserVisible" @change="closeGrantUser" />
 	</div>
 </template>
 
@@ -87,6 +89,7 @@ import GrantMenu from '/@/views/system/role/component/grantMenu.vue';
 import GrantTable from '/@/views/system/role/component/grantTable.vue';
 import GrantData from '/@/views/system/role/component/grantData.vue';
 import GrantApi from '/@/views/system/role/component/grantApi.vue';
+import GrantUser from '/@/components/selector/userSelectorDialog.vue';
 import ModifyRecord from '/@/components/table/modifyRecord.vue';
 
 import { getAPI } from '/@/utils/axios-utils';
@@ -110,6 +113,8 @@ const state = reactive({
 	},
 	visible: false,
 	title: '',
+	grantUserVisible: false, // 账号选择器
+	roleRow: {} as any, // 当前选择的角色
 });
 
 const i18n = useI18n();
@@ -131,7 +136,7 @@ const options = useVxeTable<PageRoleOutput>(
 			{ field: 'orderNo', title: i18n.t('message.list.orderNo'), width: 80, showOverflow: 'tooltip' },
 			{ field: 'status', title: i18n.t('message.list.status'), width: 80, showOverflow: 'tooltip', slots: { default: 'row_status' } },
 			{ field: 'record', title: i18n.t('message.list.record'), width: 100, showOverflow: 'tooltip', slots: { default: 'row_record' } },
-			{ field: 'buttons', title: i18n.t('message.list.operation'), fixed: 'right', width: 440, showOverflow: true, slots: { default: 'row_buttons' } },
+			{ field: 'buttons', title: i18n.t('message.list.operation'), fixed: 'right', width: 520, showOverflow: true, slots: { default: 'row_buttons' } },
 		],
 	},
 	// vxeGrid配置参数(此处可覆写任何参数)，参考vxe-table官方文档
@@ -231,5 +236,18 @@ const openGrantData = (row: any) => {
 // 打开授权接口资源页面
 const openGrantApi = (row: any) => {
 	grantApiRef.value?.openDrawer(row);
+};
+
+// 打开授权账号页面
+const openGrantUser = (row: any) => {
+	state.roleRow = row;
+	state.grantUserVisible = true;
+};
+
+// 关闭授权账号页面并授权
+const closeGrantUser = (data: any) => {
+	var userIds = data.map((u: any) => u.id);
+	getAPI(SysRoleApi).apiSysRoleGrantUserPost({ id: state.roleRow.id, userIdList: userIds });
+	state.grantUserVisible = false;
 };
 </script>

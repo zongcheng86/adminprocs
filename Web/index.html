@@ -6,7 +6,7 @@
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 		<link rel="stylesheet" type="text/css" media="print" href="/print-lock.css" />
 		<link rel="icon" id="favicon" href="data:;base64,=" />
-		<title>Loading...</title>
+		<title>loading</title>
 		<style>
 			.loading-wrapper {
 				position: fixed;
@@ -25,23 +25,29 @@
 			.loading-wrapper.hide {
 				display: none;
 			}
+
 			.loader {
-				width: 120px;
-				height: 20px;
-				border-radius: 20px;
-				background:
-					repeating-linear-gradient(135deg, #010101 0 10px, #f9d62b 0 20px) 0/0% no-repeat,
-					repeating-linear-gradient(135deg, #ddd 0 10px, #eee 0 20px) 0/100%;
-				animation: l3 2s infinite;
+				width: 15px;
+				aspect-ratio: 1;
+				background: #000;
+				border-radius: 50%;
+				animation: l6 1s infinite linear alternate;
 			}
-			.loading-text {
-				margin-top: 20px;
-				font-size: 16px;
-				color: #666;
-			}
-			@keyframes l3 {
+			@keyframes l6 {
+				0% {
+					box-shadow:
+						15px 0,
+						-25px 0;
+				}
+				50% {
+					box-shadow:
+						15px 0,
+						-15px 0;
+				}
 				100% {
-					background-size: 100%;
+					box-shadow:
+						25px 0,
+						-15px 0;
 				}
 			}
 		</style>
@@ -50,7 +56,6 @@
 	<body>
 		<div class="loading-wrapper">
 			<div class="loader"></div>
-			<div class="loading-text">Loading......</div>
 		</div>
 		<div id="app"></div>
 		<script src="/config.js"></script>
