@@ -58,8 +58,5 @@
   <ItemGroup>
     <Compile Include="Controllers\AliWebApiController.cs" />
   </ItemGroup>
-  <ItemGroup>
-    <ProjectReference Include="..\..\..\Admin.NET.Plugin.Core\Admin.NET.Plugin.Core.csproj" />
-  </ItemGroup>
 
 </Project>

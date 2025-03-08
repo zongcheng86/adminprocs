@@ -14,6 +14,7 @@
 
 import { Filter } from './filter';
 import { Search } from './search';
+import { YesNoEnum } from './yes-no-enum';
  /**
  * 
  *
@@ -97,4 +98,10 @@ export interface PageDictTypeInput {
      * @memberof PageDictTypeInput
      */
     code?: string | null;
+
+    /**
+     * @type {YesNoEnum}
+     * @memberof PageDictTypeInput
+     */
+    sysFlag?: YesNoEnum;
 }

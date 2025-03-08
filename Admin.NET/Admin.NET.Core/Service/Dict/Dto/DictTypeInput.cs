@@ -21,6 +21,11 @@ public class PageDictTypeInput : BasePageInput
     /// 编码
     /// </summary>
     public string Code { get; set; }
+
+    /// <summary>
+    /// 是否是内置字典（Y-是，N-否）
+    /// </summary>
+    public YesNoEnum SysFlag { get; set; }
 }
 
 public class AddDictTypeInput : SysDictType
