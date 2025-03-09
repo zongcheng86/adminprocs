@@ -47,7 +47,7 @@
 
 .vxe-pager.size--mini {
 	height: 30px;
-	margin-top: 4px;
+	margin-top: 2px;
 }
 
 // 在El-Dialog中的表格存在下拉选择框时，要加这个类 popupClassName: 'zIndex2023' (Vxe4.5.0生效) 否则弹出的下拉容器会被覆盖
@@ -94,3 +94,23 @@
 // :deep(.xGrid-style .vxe-body--row.success-row) {
 // 	background-color: var(--el-color-success-light-9);
 // }
+
+// pager
+.vxe-pager {
+	.vxe-pager--prev-btn,
+	.vxe-pager--num-btn,
+	.vxe-pager--next-btn {
+		border: 0 !important;
+	}
+	.vxe-pager--num-btn {
+		&:not(.is--disabled) {
+			&.is--active {
+				background-color: var(--el-color-primary) !important;
+				color: var(--el-color-white) !important;
+			}
+			&:focus {
+				box-shadow: none !important;
+			}
+		}
+	}
+}
