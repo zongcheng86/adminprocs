@@ -4,9 +4,6 @@
 //
 // 不得利用本项目从事危害国家安全、扰乱社会秩序、侵犯他人合法权益等法律法规禁止的活动！任何基于本项目二次开发而产生的一切法律纠纷和责任，我们不承担任何责任！
 
-using NewLife;
-using Newtonsoft.Json;
-
 namespace Admin.NET.Core.Service;
 
 /// <summary>
@@ -171,6 +168,7 @@ public class SysCacheService : IDynamicApiController, ISingleton
     {
         return _cacheProvider.Cache.Get<T>($"{_cacheOptions.Prefix}{key}");
     }
+
     /// <summary>
     /// 批量获取缓存值（普通键值结构）🔖
     /// </summary>
@@ -183,6 +181,7 @@ public class SysCacheService : IDynamicApiController, ISingleton
         var prefixedKeys = keys.Select(k => $"{_cacheOptions.Prefix}{k}");
         return prefixedKeys.Select(k => _cacheProvider.Cache.Get<T>(k)).ToList();
     }
+
     /// <summary>
     /// 批量设置缓存项（兼容现有键规则）❄️，方法只对雪花Id有效
     /// </summary>
@@ -302,9 +301,10 @@ public class SysCacheService : IDynamicApiController, ISingleton
 
         // 5. 按原始顺序返回
         return idList.Select(id => resultDict.TryGetValue(id, out var item)
-            ? (item ==null ? null : item)
+            ? (item == null ? null : item)
             : null).ToList();
     }
+
     /// <summary>
     /// 批量获取（自动加载缺失数据+缓存回填）🔁
     /// </summary>
@@ -367,13 +367,13 @@ public class SysCacheService : IDynamicApiController, ISingleton
 
             //SetList(toCache, cacheNull ? (nullExpire ?? TimeSpan.FromMinutes(5)) : null);
             // 将默认过期时间改为null（一直存储）
-            
-            if(toCache.Count>0) SetList(toCache, cacheNull ? nullExpire : null);
+
+            if (toCache.Count > 0) SetList(toCache, cacheNull ? nullExpire : null);
         }
 
         // 5. 按原始顺序返回
         return idList.Select(id => resultDict.TryGetValue(id, out var item)
-            ? (item ==null ? null : item)
+            ? (item == null ? null : item)
             : null).ToList();
     }
 
@@ -402,6 +402,7 @@ public class SysCacheService : IDynamicApiController, ISingleton
 
         return keys.Select(k => _cacheProvider.Cache.Get<T>(k)).ToList();
     }
+
     // <summary>
     /// 批量获取哈希缓存字段值（哈希结构）🔖
     /// </summary>
@@ -415,6 +416,7 @@ public class SysCacheService : IDynamicApiController, ISingleton
         var hash = GetHashMap<T>($"{_cacheOptions.Prefix}{key}");
         return fields.Select(f => hash.TryGetValue(f, out T val) ? val : default).ToList();
     }
+
     /// <summary>
     /// 删除缓存 🔖
     /// </summary>
@@ -505,7 +507,7 @@ public class SysCacheService : IDynamicApiController, ISingleton
     /// <param name="expire">过期时间，单位秒</param>
     /// <returns></returns>
     [NonAction]
-    public  T GetOrAdd<T>(string key, Func<string, T> callback, int expire = -1)
+    public T GetOrAdd<T>(string key, Func<string, T> callback, int expire = -1)
     {
         if (string.IsNullOrWhiteSpace(key)) return default;
         return _cacheProvider.Cache.GetOrAdd($"{_cacheOptions.Prefix}{key}", callback, expire);
@@ -599,6 +601,7 @@ public class SysCacheService : IDynamicApiController, ISingleton
         var hash = GetHashMap<T>(key);
         return hash.TryGetValue(field, out T value) ? value : default;
     }
+
     // 新增方法：获取哈希表所有键
     public static List<string> HashGetAllKeys(string key)
     {
@@ -621,6 +624,7 @@ public class SysCacheService : IDynamicApiController, ISingleton
         }
         return true;
     }
+
     // 异步批量设置哈希，目前没有，先保留扩展
     public static async Task<bool> HashSetAsync<T>(string key, Dictionary<string, T> items, TimeSpan? expiry = null)
     {
@@ -637,7 +641,7 @@ public class SysCacheService : IDynamicApiController, ISingleton
     }
 
     // 异步设置过期时间
-   
+
     /// <summary>
     /// 根据KEY获取所有HASH
     /// </summary>
@@ -695,6 +699,7 @@ public class SysCacheService : IDynamicApiController, ISingleton
     //    return hash.Search(pattern, count).ToList();
     //}
 }
+
 public class CacheItem<T>
 {
     public T Value { get; set; }
