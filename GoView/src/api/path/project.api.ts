@@ -97,3 +97,16 @@ export const uploadFile = async (data: object) => {
     httpErrorHandle()
   }
 }
+
+// * 上传背景文件
+export const uploadBackGroundFile = async (data: object) => {
+  try {
+    const res = await http(RequestHttpEnum.POST)<{
+      fileName: string,
+      fileurl: string,
+    }>(`${ModuleTypeEnum.PROJECT}/uploadBackGround`, data, ContentTypeEnum.FORM_DATA)
+    return res
+  } catch {
+    httpErrorHandle()
+  }
+}
