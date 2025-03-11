@@ -50,6 +50,30 @@ public class SysRegionService : IDynamicApiController, ITransient
     }
 
     /// <summary>
+    /// 获取指定层级行政区划子树 🔖
+    /// </summary>
+    /// <param name="pid"></param>
+    /// <param name="level"></param>
+    /// <returns></returns>
+    [DisplayName("获取指定层级行政区划子树")]
+    public async Task<List<SysRegion>> GetChildTree(long pid, int level)
+    {
+        var iSugarQueryable = _sysRegionRep.AsQueryable().OrderBy(u => new { u.OrderNo });
+        return await iSugarQueryable.Where(u => u.Level < level).ToTreeAsync(u => u.Children, u => u.Pid, pid);
+    }
+
+    /// <summary>
+    /// 获取指定层级行政区划子列表 🔖
+    /// </summary>
+    /// <param name="pid"></param>
+    /// <returns></returns>
+    [DisplayName("获取指定层级行政区划子列表")]
+    public async Task<List<SysRegion>> GetChildList(long pid)
+    {
+        return await _sysRegionRep.AsQueryable().Where(u => u.Pid == pid).OrderBy(u => new { u.OrderNo }).ToListAsync();
+    }
+
+    /// <summary>
     /// 查询行政区划列表 🔖
     /// </summary>
     /// <param name="input"></param>

@@ -84,6 +84,110 @@ export const SysRegionApiAxiosParamCreator = function (configuration?: Configura
         },
         /**
          * 
+         * @summary 获取指定层级行政区划子列表 🔖
+         * @param {number} pid 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        apiSysRegionChildListPidGet: async (pid: number, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'pid' is not null or undefined
+            if (pid === null || pid === undefined) {
+                throw new RequiredError('pid','Required parameter pid was null or undefined when calling apiSysRegionChildListPidGet.');
+            }
+            const localVarPath = `/api/sysRegion/childList/{pid}`
+                .replace(`{${"pid"}}`, encodeURIComponent(String(pid)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, 'https://example.com');
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+            const localVarRequestOptions :AxiosRequestConfig = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication Bearer required
+            // http bearer authentication required
+            if (configuration && configuration.accessToken) {
+                const accessToken = typeof configuration.accessToken === 'function'
+                    ? await configuration.accessToken()
+                    : await configuration.accessToken;
+                localVarHeaderParameter["Authorization"] = "Bearer " + accessToken;
+            }
+
+            const query = new URLSearchParams(localVarUrlObj.search);
+            for (const key in localVarQueryParameter) {
+                query.set(key, localVarQueryParameter[key]);
+            }
+            for (const key in options.params) {
+                query.set(key, options.params[key]);
+            }
+            localVarUrlObj.search = (new URLSearchParams(query)).toString();
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: localVarUrlObj.pathname + localVarUrlObj.search + localVarUrlObj.hash,
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
+         * @summary 获取指定层级行政区划子树 🔖
+         * @param {number} pid 
+         * @param {number} level 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        apiSysRegionChildTreePidLevelGet: async (pid: number, level: number, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'pid' is not null or undefined
+            if (pid === null || pid === undefined) {
+                throw new RequiredError('pid','Required parameter pid was null or undefined when calling apiSysRegionChildTreePidLevelGet.');
+            }
+            // verify required parameter 'level' is not null or undefined
+            if (level === null || level === undefined) {
+                throw new RequiredError('level','Required parameter level was null or undefined when calling apiSysRegionChildTreePidLevelGet.');
+            }
+            const localVarPath = `/api/sysRegion/childTree/{pid}/{level}`
+                .replace(`{${"pid"}}`, encodeURIComponent(String(pid)))
+                .replace(`{${"level"}}`, encodeURIComponent(String(level)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, 'https://example.com');
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+            const localVarRequestOptions :AxiosRequestConfig = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication Bearer required
+            // http bearer authentication required
+            if (configuration && configuration.accessToken) {
+                const accessToken = typeof configuration.accessToken === 'function'
+                    ? await configuration.accessToken()
+                    : await configuration.accessToken;
+                localVarHeaderParameter["Authorization"] = "Bearer " + accessToken;
+            }
+
+            const query = new URLSearchParams(localVarUrlObj.search);
+            for (const key in localVarQueryParameter) {
+                query.set(key, localVarQueryParameter[key]);
+            }
+            for (const key in options.params) {
+                query.set(key, options.params[key]);
+            }
+            localVarUrlObj.search = (new URLSearchParams(query)).toString();
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: localVarUrlObj.pathname + localVarUrlObj.search + localVarUrlObj.hash,
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
          * @summary 删除行政区划 🔖
          * @param {DeleteRegionInput} [body] 
          * @param {*} [options] Override http request option.
@@ -588,6 +692,35 @@ export const SysRegionApiFp = function(configuration?: Configuration) {
         },
         /**
          * 
+         * @summary 获取指定层级行政区划子列表 🔖
+         * @param {number} pid 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async apiSysRegionChildListPidGet(pid: number, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => Promise<AxiosResponse<AdminNETResultListSysRegion>>> {
+            const localVarAxiosArgs = await SysRegionApiAxiosParamCreator(configuration).apiSysRegionChildListPidGet(pid, options);
+            return (axios: AxiosInstance = globalAxios, basePath: string = BASE_PATH) => {
+                const axiosRequestArgs :AxiosRequestConfig = {...localVarAxiosArgs.options, url: basePath + localVarAxiosArgs.url};
+                return axios.request(axiosRequestArgs);
+            };
+        },
+        /**
+         * 
+         * @summary 获取指定层级行政区划子树 🔖
+         * @param {number} pid 
+         * @param {number} level 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async apiSysRegionChildTreePidLevelGet(pid: number, level: number, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => Promise<AxiosResponse<AdminNETResultListSysRegion>>> {
+            const localVarAxiosArgs = await SysRegionApiAxiosParamCreator(configuration).apiSysRegionChildTreePidLevelGet(pid, level, options);
+            return (axios: AxiosInstance = globalAxios, basePath: string = BASE_PATH) => {
+                const axiosRequestArgs :AxiosRequestConfig = {...localVarAxiosArgs.options, url: basePath + localVarAxiosArgs.url};
+                return axios.request(axiosRequestArgs);
+            };
+        },
+        /**
+         * 
          * @summary 删除行政区划 🔖
          * @param {DeleteRegionInput} [body] 
          * @param {*} [options] Override http request option.
@@ -746,6 +879,27 @@ export const SysRegionApiFactory = function (configuration?: Configuration, base
         },
         /**
          * 
+         * @summary 获取指定层级行政区划子列表 🔖
+         * @param {number} pid 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async apiSysRegionChildListPidGet(pid: number, options?: AxiosRequestConfig): Promise<AxiosResponse<AdminNETResultListSysRegion>> {
+            return SysRegionApiFp(configuration).apiSysRegionChildListPidGet(pid, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
+         * @summary 获取指定层级行政区划子树 🔖
+         * @param {number} pid 
+         * @param {number} level 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async apiSysRegionChildTreePidLevelGet(pid: number, level: number, options?: AxiosRequestConfig): Promise<AxiosResponse<AdminNETResultListSysRegion>> {
+            return SysRegionApiFp(configuration).apiSysRegionChildTreePidLevelGet(pid, level, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
          * @summary 删除行政区划 🔖
          * @param {DeleteRegionInput} [body] 
          * @param {*} [options] Override http request option.
@@ -863,6 +1017,29 @@ export class SysRegionApi extends BaseAPI {
      */
     public async apiSysRegionAddPost(body?: AddRegionInput, options?: AxiosRequestConfig) : Promise<AxiosResponse<AdminNETResultInt64>> {
         return SysRegionApiFp(this.configuration).apiSysRegionAddPost(body, options).then((request) => request(this.axios, this.basePath));
+    }
+    /**
+     * 
+     * @summary 获取指定层级行政区划子列表 🔖
+     * @param {number} pid 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof SysRegionApi
+     */
+    public async apiSysRegionChildListPidGet(pid: number, options?: AxiosRequestConfig) : Promise<AxiosResponse<AdminNETResultListSysRegion>> {
+        return SysRegionApiFp(this.configuration).apiSysRegionChildListPidGet(pid, options).then((request) => request(this.axios, this.basePath));
+    }
+    /**
+     * 
+     * @summary 获取指定层级行政区划子树 🔖
+     * @param {number} pid 
+     * @param {number} level 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof SysRegionApi
+     */
+    public async apiSysRegionChildTreePidLevelGet(pid: number, level: number, options?: AxiosRequestConfig) : Promise<AxiosResponse<AdminNETResultListSysRegion>> {
+        return SysRegionApiFp(this.configuration).apiSysRegionChildTreePidLevelGet(pid, level, options).then((request) => request(this.axios, this.basePath));
     }
     /**
      * 

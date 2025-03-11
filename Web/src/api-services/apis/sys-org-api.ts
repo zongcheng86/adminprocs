@@ -78,7 +78,7 @@ export const SysOrgApiAxiosParamCreator = function (configuration?: Configuratio
         },
         /**
          * 
-         * @summary 获取指定层级机构树 🔖
+         * @summary 获取指定层级机构子树 🔖
          * @param {number} pid 
          * @param {number} level 
          * @param {*} [options] Override http request option.
@@ -319,7 +319,7 @@ export const SysOrgApiFp = function(configuration?: Configuration) {
         },
         /**
          * 
-         * @summary 获取指定层级机构树 🔖
+         * @summary 获取指定层级机构子树 🔖
          * @param {number} pid 
          * @param {number} level 
          * @param {*} [options] Override http request option.
@@ -398,7 +398,7 @@ export const SysOrgApiFactory = function (configuration?: Configuration, basePat
         },
         /**
          * 
-         * @summary 获取指定层级机构树 🔖
+         * @summary 获取指定层级机构子树 🔖
          * @param {number} pid 
          * @param {number} level 
          * @param {*} [options] Override http request option.
@@ -463,7 +463,7 @@ export class SysOrgApi extends BaseAPI {
     }
     /**
      * 
-     * @summary 获取指定层级机构树 🔖
+     * @summary 获取指定层级机构子树 🔖
      * @param {number} pid 
      * @param {number} level 
      * @param {*} [options] Override http request option.
