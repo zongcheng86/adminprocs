@@ -278,12 +278,12 @@ public class Startup : AppStartup
             // 隐藏服务器信息
             context.Response.Headers.Append("Server", "none");
             // 防止浏览器 MIME 类型嗅探，确保内容按照声明的类型处理
-            context.Response.Headers.Append("X-Content-Type-Options", "nosniff");
+            //context.Response.Headers.Append("X-Content-Type-Options", "nosniff");
             // 防止点击劫持，确保页面内容不被其他页面覆盖
             // DENY：表示该页面不允许在 frame 中展示，即便是在相同域名的页面中嵌套也不允许
             // SAMEORIGIN：表示该页面可以在相同域名页面的 frame 中展示
             // ALLOW-FROM uri：表示该页面可以在指定来源的 frame 中展示
-            context.Response.Headers.Append("X-Frame-Options", "ALLOW-FROM " + App.GetConfig<string>("Urls", true));
+            //context.Response.Headers.Append("X-Frame-Options", "ALLOW-FROM " + App.GetConfig<string>("Urls", true));
             // 启用 XSS 保护，防止跨站脚本注入
             context.Response.Headers.Append("X-XSS-Protection", "1; mode=block");
             // 控制在请求中发送的来源信息，减少潜在的隐私泄露

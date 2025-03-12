@@ -157,15 +157,7 @@ public class SysFileService : IDynamicApiController, ITransient
     [DisplayName("下载指定文件Base64格式")]
     public async Task<string> DownloadFileBase64([FromBody] string url)
     {
-        var db = _sysFileRep.CopyNew();
-        db.Context.QueryFilter.Clear();
-        var sysFile = await db.GetFirstAsync(u => u.Url == url);
-        if (sysFile==null)
-        {
-            $"文件{url}不存在,数据库记录中".LogError();
-            throw Oops.Oh($"文件不存在");
-        }
-        
+        var sysFile = await _sysFileRep.AsQueryable().ClearFilter().FirstAsync(u => u.Url == url) ?? throw Oops.Oh($"文件不存在");
         return await _customFileProvider.DownloadFileBase64Async(sysFile);
     }
 

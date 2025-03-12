@@ -112,7 +112,7 @@
 							</el-form>
 						</el-tab-pane>
 						<el-tab-pane :label="t('message.list.organizationStructure')">
-							<OrgTree ref="orgTreeRef" />
+							<OrgTree ref="orgTreeRef" :isAllOrg="true" />
 						</el-tab-pane>
 						<el-tab-pane :label="t('message.list.changePassword')">
 							<div style="color: red; padding: 10px 10px; background: #faecd8; margin-bottom: 15px">
