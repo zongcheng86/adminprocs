@@ -92,8 +92,8 @@ const submit = () => {
 		state.loading = true;
 		await getAPI(SysRegionApi).apiSysRegionSyncRegionTiandituPost(state.ruleForm);
 		closeDialog();
-
 		ElMessage.success('生成成功');
+		state.loading = false;
 	});
 };
 

@@ -11,7 +11,14 @@
 				<el-row :gutter="10">
 					<el-col :xs="24" :sm="24" :md="24" :lg="24" :xl="24" class="mb20">
 						<el-form-item label="指定区划代码 (0或不输入，导入全部数据)" prop="code">
-							<el-input v-model="state.ruleForm.code" placeholder="指定区划代码" clearable />
+							<el-input-number v-model="state.ruleForm.code" placeholder="指定区划代码" class="w100" />
+						</el-form-item>
+					</el-col>
+				</el-row>
+				<el-row :gutter="10">
+					<el-col :xs="24" :sm="24" :md="24" :lg="24" :xl="24" class="mb20">
+						<el-form-item label="行政区级数（最大查询深度，最多支持2级深度，不支持村级）">
+							<el-input-number v-model="state.ruleForm.level" placeholder="行政区级数" class="w100" />
 						</el-form-item>
 					</el-col>
 				</el-row>
@@ -44,13 +51,16 @@ const emits = defineEmits(['handleQuery']);
 const ruleFormRef = ref();
 const state = reactive({
 	loading: false,
-	ruleForm: {} as any,
+	ruleForm: {
+		code: 120000000000,
+		level: 2,
+	} as any,
 	isShowDialog: false,
 });
 
 // 打开弹窗
 const openDialog = () => {
-	state.ruleForm.code = '';
+	state.ruleForm.code = 120000000000;
 	ruleFormRef.value?.resetFields();
 	state.isShowDialog = true;
 };
@@ -78,17 +88,10 @@ const submit = () => {
 			position: 'bottom-right',
 		});
 		state.loading = true;
-		try {
-			if (state.ruleForm.code == '') {
-				await getAPI(SysRegionApi).apiSysRegionSyncRegionMcaCodePost(0);
-			} else {
-				await getAPI(SysRegionApi).apiSysRegionSyncRegionMcaCodePost(state.ruleForm.code);
-			}
-			closeDialog();
-			ElMessage.success('生成成功');
-		} finally {
-			state.loading = false;
-		}
+		await getAPI(SysRegionApi).apiSysRegionSyncRegionMcaPost(state.ruleForm);
+		closeDialog();
+		ElMessage.success('生成成功');
+		state.loading = false;
 	});
 };
 

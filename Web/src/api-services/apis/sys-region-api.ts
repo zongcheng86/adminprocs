@@ -23,7 +23,10 @@ import { AdminNETResultInt64 } from '../models';
 import { AdminNETResultListSysRegion } from '../models';
 import { AdminNETResultSqlSugarPagedListSysRegion } from '../models';
 import { DeleteRegionInput } from '../models';
+import { GDInput } from '../models';
 import { GenOrgInput } from '../models';
+import { McaInput } from '../models';
+import { MzbInput } from '../models';
 import { PageRegionInput } from '../models';
 import { QueryRegionInput } from '../models';
 import { TiandituInput } from '../models';
@@ -433,17 +436,12 @@ export const SysRegionApiAxiosParamCreator = function (configuration?: Configura
         /**
          * 
          * @summary 同步行政区划（高德） 🔖
-         * @param {string} key 
+         * @param {GDInput} [body] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        apiSysRegionSyncRegionGDKeyPost: async (key: string, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
-            // verify required parameter 'key' is not null or undefined
-            if (key === null || key === undefined) {
-                throw new RequiredError('key','Required parameter key was null or undefined when calling apiSysRegionSyncRegionGDKeyPost.');
-            }
-            const localVarPath = `/api/sysRegion/syncRegionGD/{key}`
-                .replace(`{${"key"}}`, encodeURIComponent(String(key)));
+        apiSysRegionSyncRegionGDPost: async (body?: GDInput, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/api/sysRegion/syncRegionGD`;
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, 'https://example.com');
             let baseOptions;
@@ -463,6 +461,8 @@ export const SysRegionApiAxiosParamCreator = function (configuration?: Configura
                 localVarHeaderParameter["Authorization"] = "Bearer " + accessToken;
             }
 
+            localVarHeaderParameter['Content-Type'] = 'application/json-patch+json';
+
             const query = new URLSearchParams(localVarUrlObj.search);
             for (const key in localVarQueryParameter) {
                 query.set(key, localVarQueryParameter[key]);
@@ -473,6 +473,8 @@ export const SysRegionApiAxiosParamCreator = function (configuration?: Configura
             localVarUrlObj.search = (new URLSearchParams(query)).toString();
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            const needsSerialization = (typeof body !== "string") || localVarRequestOptions.headers['Content-Type'] === 'application/json';
+            localVarRequestOptions.data =  needsSerialization ? JSON.stringify(body !== undefined ? body : {}) : (body || "");
 
             return {
                 url: localVarUrlObj.pathname + localVarUrlObj.search + localVarUrlObj.hash,
@@ -482,17 +484,12 @@ export const SysRegionApiAxiosParamCreator = function (configuration?: Configura
         /**
          * 
          * @summary 同步行政区划数据（国家地名信息库，最多支持2级深度） 🔖
-         * @param {number} code 
+         * @param {McaInput} [body] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        apiSysRegionSyncRegionMcaCodePost: async (code: number, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
-            // verify required parameter 'code' is not null or undefined
-            if (code === null || code === undefined) {
-                throw new RequiredError('code','Required parameter code was null or undefined when calling apiSysRegionSyncRegionMcaCodePost.');
-            }
-            const localVarPath = `/api/sysRegion/syncRegionMca/{code}`
-                .replace(`{${"code"}}`, encodeURIComponent(String(code)));
+        apiSysRegionSyncRegionMcaPost: async (body?: McaInput, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/api/sysRegion/syncRegionMca`;
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, 'https://example.com');
             let baseOptions;
@@ -512,6 +509,8 @@ export const SysRegionApiAxiosParamCreator = function (configuration?: Configura
                 localVarHeaderParameter["Authorization"] = "Bearer " + accessToken;
             }
 
+            localVarHeaderParameter['Content-Type'] = 'application/json-patch+json';
+
             const query = new URLSearchParams(localVarUrlObj.search);
             for (const key in localVarQueryParameter) {
                 query.set(key, localVarQueryParameter[key]);
@@ -522,6 +521,8 @@ export const SysRegionApiAxiosParamCreator = function (configuration?: Configura
             localVarUrlObj.search = (new URLSearchParams(query)).toString();
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            const needsSerialization = (typeof body !== "string") || localVarRequestOptions.headers['Content-Type'] === 'application/json';
+            localVarRequestOptions.data =  needsSerialization ? JSON.stringify(body !== undefined ? body : {}) : (body || "");
 
             return {
                 url: localVarUrlObj.pathname + localVarUrlObj.search + localVarUrlObj.hash,
@@ -531,10 +532,11 @@ export const SysRegionApiAxiosParamCreator = function (configuration?: Configura
         /**
          * 
          * @summary 同步行政区划（民政部） 🔖
+         * @param {MzbInput} [body] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        apiSysRegionSyncRegionMzbPost: async (options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
+        apiSysRegionSyncRegionMzbPost: async (body?: MzbInput, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
             const localVarPath = `/api/sysRegion/syncRegionMzb`;
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, 'https://example.com');
@@ -555,6 +557,8 @@ export const SysRegionApiAxiosParamCreator = function (configuration?: Configura
                 localVarHeaderParameter["Authorization"] = "Bearer " + accessToken;
             }
 
+            localVarHeaderParameter['Content-Type'] = 'application/json-patch+json';
+
             const query = new URLSearchParams(localVarUrlObj.search);
             for (const key in localVarQueryParameter) {
                 query.set(key, localVarQueryParameter[key]);
@@ -565,6 +569,8 @@ export const SysRegionApiAxiosParamCreator = function (configuration?: Configura
             localVarUrlObj.search = (new URLSearchParams(query)).toString();
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            const needsSerialization = (typeof body !== "string") || localVarRequestOptions.headers['Content-Type'] === 'application/json';
+            localVarRequestOptions.data =  needsSerialization ? JSON.stringify(body !== undefined ? body : {}) : (body || "");
 
             return {
                 url: localVarUrlObj.pathname + localVarUrlObj.search + localVarUrlObj.hash,
@@ -792,12 +798,12 @@ export const SysRegionApiFp = function(configuration?: Configuration) {
         /**
          * 
          * @summary 同步行政区划（高德） 🔖
-         * @param {string} key 
+         * @param {GDInput} [body] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async apiSysRegionSyncRegionGDKeyPost(key: string, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => Promise<AxiosResponse<void>>> {
-            const localVarAxiosArgs = await SysRegionApiAxiosParamCreator(configuration).apiSysRegionSyncRegionGDKeyPost(key, options);
+        async apiSysRegionSyncRegionGDPost(body?: GDInput, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => Promise<AxiosResponse<void>>> {
+            const localVarAxiosArgs = await SysRegionApiAxiosParamCreator(configuration).apiSysRegionSyncRegionGDPost(body, options);
             return (axios: AxiosInstance = globalAxios, basePath: string = BASE_PATH) => {
                 const axiosRequestArgs :AxiosRequestConfig = {...localVarAxiosArgs.options, url: basePath + localVarAxiosArgs.url};
                 return axios.request(axiosRequestArgs);
@@ -806,12 +812,12 @@ export const SysRegionApiFp = function(configuration?: Configuration) {
         /**
          * 
          * @summary 同步行政区划数据（国家地名信息库，最多支持2级深度） 🔖
-         * @param {number} code 
+         * @param {McaInput} [body] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async apiSysRegionSyncRegionMcaCodePost(code: number, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => Promise<AxiosResponse<AdminNETResultInt32>>> {
-            const localVarAxiosArgs = await SysRegionApiAxiosParamCreator(configuration).apiSysRegionSyncRegionMcaCodePost(code, options);
+        async apiSysRegionSyncRegionMcaPost(body?: McaInput, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => Promise<AxiosResponse<AdminNETResultInt32>>> {
+            const localVarAxiosArgs = await SysRegionApiAxiosParamCreator(configuration).apiSysRegionSyncRegionMcaPost(body, options);
             return (axios: AxiosInstance = globalAxios, basePath: string = BASE_PATH) => {
                 const axiosRequestArgs :AxiosRequestConfig = {...localVarAxiosArgs.options, url: basePath + localVarAxiosArgs.url};
                 return axios.request(axiosRequestArgs);
@@ -820,11 +826,12 @@ export const SysRegionApiFp = function(configuration?: Configuration) {
         /**
          * 
          * @summary 同步行政区划（民政部） 🔖
+         * @param {MzbInput} [body] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async apiSysRegionSyncRegionMzbPost(options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => Promise<AxiosResponse<void>>> {
-            const localVarAxiosArgs = await SysRegionApiAxiosParamCreator(configuration).apiSysRegionSyncRegionMzbPost(options);
+        async apiSysRegionSyncRegionMzbPost(body?: MzbInput, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => Promise<AxiosResponse<void>>> {
+            const localVarAxiosArgs = await SysRegionApiAxiosParamCreator(configuration).apiSysRegionSyncRegionMzbPost(body, options);
             return (axios: AxiosInstance = globalAxios, basePath: string = BASE_PATH) => {
                 const axiosRequestArgs :AxiosRequestConfig = {...localVarAxiosArgs.options, url: basePath + localVarAxiosArgs.url};
                 return axios.request(axiosRequestArgs);
@@ -951,31 +958,32 @@ export const SysRegionApiFactory = function (configuration?: Configuration, base
         /**
          * 
          * @summary 同步行政区划（高德） 🔖
-         * @param {string} key 
+         * @param {GDInput} [body] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async apiSysRegionSyncRegionGDKeyPost(key: string, options?: AxiosRequestConfig): Promise<AxiosResponse<void>> {
-            return SysRegionApiFp(configuration).apiSysRegionSyncRegionGDKeyPost(key, options).then((request) => request(axios, basePath));
+        async apiSysRegionSyncRegionGDPost(body?: GDInput, options?: AxiosRequestConfig): Promise<AxiosResponse<void>> {
+            return SysRegionApiFp(configuration).apiSysRegionSyncRegionGDPost(body, options).then((request) => request(axios, basePath));
         },
         /**
          * 
          * @summary 同步行政区划数据（国家地名信息库，最多支持2级深度） 🔖
-         * @param {number} code 
+         * @param {McaInput} [body] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async apiSysRegionSyncRegionMcaCodePost(code: number, options?: AxiosRequestConfig): Promise<AxiosResponse<AdminNETResultInt32>> {
-            return SysRegionApiFp(configuration).apiSysRegionSyncRegionMcaCodePost(code, options).then((request) => request(axios, basePath));
+        async apiSysRegionSyncRegionMcaPost(body?: McaInput, options?: AxiosRequestConfig): Promise<AxiosResponse<AdminNETResultInt32>> {
+            return SysRegionApiFp(configuration).apiSysRegionSyncRegionMcaPost(body, options).then((request) => request(axios, basePath));
         },
         /**
          * 
          * @summary 同步行政区划（民政部） 🔖
+         * @param {MzbInput} [body] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async apiSysRegionSyncRegionMzbPost(options?: AxiosRequestConfig): Promise<AxiosResponse<void>> {
-            return SysRegionApiFp(configuration).apiSysRegionSyncRegionMzbPost(options).then((request) => request(axios, basePath));
+        async apiSysRegionSyncRegionMzbPost(body?: MzbInput, options?: AxiosRequestConfig): Promise<AxiosResponse<void>> {
+            return SysRegionApiFp(configuration).apiSysRegionSyncRegionMzbPost(body, options).then((request) => request(axios, basePath));
         },
         /**
          * 
@@ -1099,34 +1107,35 @@ export class SysRegionApi extends BaseAPI {
     /**
      * 
      * @summary 同步行政区划（高德） 🔖
-     * @param {string} key 
+     * @param {GDInput} [body] 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      * @memberof SysRegionApi
      */
-    public async apiSysRegionSyncRegionGDKeyPost(key: string, options?: AxiosRequestConfig) : Promise<AxiosResponse<void>> {
-        return SysRegionApiFp(this.configuration).apiSysRegionSyncRegionGDKeyPost(key, options).then((request) => request(this.axios, this.basePath));
+    public async apiSysRegionSyncRegionGDPost(body?: GDInput, options?: AxiosRequestConfig) : Promise<AxiosResponse<void>> {
+        return SysRegionApiFp(this.configuration).apiSysRegionSyncRegionGDPost(body, options).then((request) => request(this.axios, this.basePath));
     }
     /**
      * 
      * @summary 同步行政区划数据（国家地名信息库，最多支持2级深度） 🔖
-     * @param {number} code 
+     * @param {McaInput} [body] 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      * @memberof SysRegionApi
      */
-    public async apiSysRegionSyncRegionMcaCodePost(code: number, options?: AxiosRequestConfig) : Promise<AxiosResponse<AdminNETResultInt32>> {
-        return SysRegionApiFp(this.configuration).apiSysRegionSyncRegionMcaCodePost(code, options).then((request) => request(this.axios, this.basePath));
+    public async apiSysRegionSyncRegionMcaPost(body?: McaInput, options?: AxiosRequestConfig) : Promise<AxiosResponse<AdminNETResultInt32>> {
+        return SysRegionApiFp(this.configuration).apiSysRegionSyncRegionMcaPost(body, options).then((request) => request(this.axios, this.basePath));
     }
     /**
      * 
      * @summary 同步行政区划（民政部） 🔖
+     * @param {MzbInput} [body] 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      * @memberof SysRegionApi
      */
-    public async apiSysRegionSyncRegionMzbPost(options?: AxiosRequestConfig) : Promise<AxiosResponse<void>> {
-        return SysRegionApiFp(this.configuration).apiSysRegionSyncRegionMzbPost(options).then((request) => request(this.axios, this.basePath));
+    public async apiSysRegionSyncRegionMzbPost(body?: MzbInput, options?: AxiosRequestConfig) : Promise<AxiosResponse<void>> {
+        return SysRegionApiFp(this.configuration).apiSysRegionSyncRegionMzbPost(body, options).then((request) => request(this.axios, this.basePath));
     }
     /**
      * 

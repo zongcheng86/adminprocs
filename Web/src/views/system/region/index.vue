@@ -271,6 +271,7 @@ const syncMzbRegion = async () => {
 	await getAPI(SysRegionApi).apiSysRegionSyncRegionMzbPost();
 	options.loading = false;
 	ElMessage.success('生成成功');
+	options.loading = false;
 };
 
 // 生成组织架构

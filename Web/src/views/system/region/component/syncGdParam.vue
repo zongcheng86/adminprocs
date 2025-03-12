@@ -19,6 +19,20 @@
 						</el-form-item>
 					</el-col>
 				</el-row>
+				<el-row :gutter="10">
+					<el-col :xs="24" :sm="24" :md="24" :lg="24" :xl="24" class="mb20">
+						<el-form-item label="查询关键字（行政区名称、citycode、adcode）">
+							<el-input v-model="state.ruleForm.keywords" placeholder="查询关键字" clearable />
+						</el-form-item>
+					</el-col>
+				</el-row>
+				<el-row :gutter="10">
+					<el-col :xs="24" :sm="24" :md="24" :lg="24" :xl="24" class="mb20">
+						<el-form-item label="行政区级数（不支持村级）">
+							<el-input-number v-model="state.ruleForm.level" placeholder="行政区级数" class="w100" />
+						</el-form-item>
+					</el-col>
+				</el-row>
 			</el-form>
 			<template #footer>
 				<span class="dialog-footer">
@@ -45,7 +59,10 @@ const emits = defineEmits(['handleQuery']);
 const ruleFormRef = ref();
 const state = reactive({
 	loading: false,
-	ruleForm: {} as any,
+	ruleForm: {
+		keywords: '天津市',
+		level: 5,
+	} as any,
 	isShowDialog: false,
 });
 
@@ -83,10 +100,10 @@ const submit = () => {
 			position: 'bottom-right',
 		});
 		state.loading = true;
-		await getAPI(SysRegionApi).apiSysRegionSyncRegionGDKeyPost(state.ruleForm.key);
+		await getAPI(SysRegionApi).apiSysRegionSyncRegionGDPost(state.ruleForm);
 		closeDialog();
-
 		ElMessage.success('生成成功');
+		state.loading = false;
 	});
 };
 
