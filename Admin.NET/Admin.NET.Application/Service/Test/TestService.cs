@@ -45,8 +45,10 @@ public class TestService : IDynamicApiController
     /// <returns></returns>
     public string GetCulture()
     {
-        L.SetCulture("en-US", true);
+        //L.SetCulture("en-US", true);
 
-        return L.GetSelectCulture().Culture.Name;
+        var cultureName = L.GetSelectCulture().Culture.Name;
+
+        return L.Text["Admin.NET 通用权限开发平台"];
     }
 }

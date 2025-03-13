@@ -33,7 +33,11 @@ public class Startup : AppStartup
                     ConnectionString = dbOptions.ConnectionConfigs[0].ConnectionString
                 }
             },
-            UiOptions = new UiOptions() { DefaultIndexSource = "/index.html" },
+            UiOptions = new UiOptions()
+            {
+                DefaultIndexSource = "/index.html", // 默认页面
+                ShowNativeApiDocument = false // 不显示多余页面
+            },
             InterfaceOptions = new InterfaceOptions()
             {
                 AuthorizationLocalStorageName = reZeroOpt.AccessTokenKey, // 浏览器本地存储LocalStorage存储Token的键名
