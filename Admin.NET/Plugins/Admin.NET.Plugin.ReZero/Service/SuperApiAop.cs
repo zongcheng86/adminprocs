@@ -6,10 +6,7 @@
 
 using Admin.NET.Core;
 using Furion.DataEncryption;
-using Furion.FriendlyException;
 using Furion.JsonSerialization;
-using Microsoft.AspNetCore.Authentication;
-using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Http;
 using Microsoft.Extensions.Logging;
 using ReZero.SuperAPI;
@@ -23,17 +20,17 @@ public class SuperApiAop : DefaultSuperApiAop
 {
     public override async Task OnExecutingAsync(InterfaceContext aopContext)
     {
-        //if (aopContext.InterfaceType == InterfaceType.DynamicApi)
-        //{
-        var authenticateResult = await aopContext.HttpContext.AuthenticateAsync(JwtBearerDefaults.AuthenticationScheme);
-        if (!authenticateResult.Succeeded)
-            throw Oops.Oh("没权限 Unauthorized");
-        //}
+        ////if (aopContext.InterfaceType == InterfaceType.DynamicApi)
+        ////{
+        //var authenticateResult = await aopContext.HttpContext.AuthenticateAsync(JwtBearerDefaults.AuthenticationScheme);
+        //if (!authenticateResult.Succeeded)
+        //    throw Oops.Oh("没权限 Unauthorized");
+        ////}
 
-        var accessToken = aopContext.HttpContext.Request.Headers.Authorization.ToString();
-        var (isValid, tokenData, validationResult) = JWTEncryption.Validate(accessToken.Replace("Bearer ", ""));
-        if (!isValid)
-            throw Oops.Oh("Token 无效");
+        //var accessToken = aopContext.HttpContext.Request.Headers.Authorization.ToString();
+        //var (isValid, tokenData, validationResult) = JWTEncryption.Validate(accessToken.Replace("Bearer ", ""));
+        //if (!isValid)
+        //    throw Oops.Oh("Token 无效");
 
         await base.OnExecutingAsync(aopContext);
     }
