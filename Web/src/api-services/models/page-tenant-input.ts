@@ -97,4 +97,12 @@ export interface PageTenantInput {
      * @memberof PageTenantInput
      */
     phone?: string | null;
+
+    /**
+     * 是否包括默认
+     *
+     * @type {boolean}
+     * @memberof PageTenantInput
+     */
+    includeDefault?: boolean;
 }

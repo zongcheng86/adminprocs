@@ -25,6 +25,11 @@ public class PageTenantInput : BasePageInput
     /// 电话
     /// </summary>
     public virtual string Phone { get; set; }
+
+    /// <summary>
+    /// 是否包括默认
+    /// </summary>
+    public bool IncludeDefault { get; set; } = false;
 }
 
 public class AddTenantInput : TenantOutput

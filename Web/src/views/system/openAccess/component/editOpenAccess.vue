@@ -33,7 +33,12 @@
 					<el-col :xs="24" :sm="12" :md="12" :lg="12" :xl="12" class="mb20">
 						<el-form-item label="绑定用户" prop="bindUserId" :rules="[{ required: true, message: '绑定用户不能为空', trigger: 'blur' }]">
 							<el-select v-model="state.ruleForm.bindUserId" placeholder="绑定用户" filterable default-first-option style="width: 100%">
-								<el-option v-for="item in state.userData" :key="item.id" :label="`${item.account}(${item.realName})`" :value="item.id" />
+								<el-option v-for="item in state.userData" :key="item.id" :label="`${item.account}【${item.realName}】`" :value="item.id">
+									<span style="float: left">{{ item.account }}</span>
+									<span style="float: right; color: var(--el-text-color-secondary)">
+										{{ item.realName }}
+									</span>
+								</el-option>
 							</el-select>
 						</el-form-item>
 					</el-col>
@@ -69,7 +74,7 @@ const state = reactive({
 });
 
 onMounted(async () => {
-	let res = await getAPI(SysTenantApi).apiSysTenantPagePost({ page: 1, pageSize: 10000 });
+	let res = await getAPI(SysTenantApi).apiSysTenantPagePost({ page: 1, pageSize: 10000, includeDefault: true });
 	state.tenantData = res.data.result?.items ?? [];
 });
 
