@@ -27,7 +27,7 @@ Swagger Codegen 读取 swagger.json 生成 typescript-axios 客户端后，直�
 - 设置 JAVA_HOME 环境变量
 - 下载 Swagger Codegen
 
-  - 3.0.41 下载地址：https://repo1.maven.org/maven2/io/swagger/codegen/v3/swagger-codegen-cli/3.0.41/swagger-codegen-cli-3.0.41.jar
+  - 3.0.68 下载地址：https://repo1.maven.org/maven2/io/swagger/codegen/v3/swagger-codegen-cli/3.0.68/swagger-codegen-cli-3.0.68.jar
   - 可自行下载其他更高版本
   - 下载后，将文件重命名为 `swagger-codegen-cli.jar` 并放到当前目录下
 
