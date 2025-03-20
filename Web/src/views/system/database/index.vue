@@ -6,7 +6,7 @@
 					<el-col class="mb5" :xs="24" :sm="12" :md="8" :lg="6" :xl="6">
 						<el-form-item label="库名" prop="configId">
 							<el-select v-model="state.configId" placeholder="库名" filterable @change="handleQueryTable">
-								<el-option v-for="item in state.dbData" :key="item" :label="item" :value="item" />
+								<el-option v-for="item in state.dbData" :key="item.configId" :label="`${item.dbName}(${item.configId})`" :value="item.configId" />
 							</el-select>
 						</el-form-item>
 					</el-col>

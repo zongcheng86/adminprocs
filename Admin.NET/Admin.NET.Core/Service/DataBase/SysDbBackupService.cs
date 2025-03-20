@@ -4,6 +4,8 @@
 //
 // 不得利用本项目从事危害国家安全、扰乱社会秩序、侵犯他人合法权益等法律法规禁止的活动！任何基于本项目二次开发而产生的一切法律纠纷和责任，我们不承担任何责任！
 
+using DbType = SqlSugar.DbType;
+
 namespace Admin.NET.Core.Service;
 
 /// <summary>
@@ -12,13 +14,15 @@ namespace Admin.NET.Core.Service;
 [ApiDescriptionSettings(Order = 255, Description = "数据库备份")]
 public class SysDbBackupService : IDynamicApiController, ITransient
 {
-    private readonly SqlSugarRepository<SysUser> _sysUserRep;
-    private readonly string backupDir;
+    private readonly ISqlSugarClient _db;
+    private readonly string _backupDir;
+    private readonly SysDatabaseService _databaseService;
 
-    public SysDbBackupService(SqlSugarRepository<SysUser> sysUserRep)
+    public SysDbBackupService(ISqlSugarClient db, SysDatabaseService databaseService)
     {
-        _sysUserRep = sysUserRep;
-        backupDir = Path.Combine(App.WebHostEnvironment.WebRootPath, "DbBackup");
+        _db = db;
+        _databaseService = databaseService;
+        _backupDir = Path.Combine(App.WebHostEnvironment.WebRootPath, "DbBackup");
     }
 
     /// <summary>
@@ -30,9 +34,9 @@ public class SysDbBackupService : IDynamicApiController, ITransient
     {
         try
         {
-            if (!Directory.Exists(backupDir))
-                Directory.CreateDirectory(backupDir);
-            var fileList = Directory.GetFiles(backupDir);
+            if (!Directory.Exists(_backupDir))
+                Directory.CreateDirectory(_backupDir);
+            var fileList = Directory.GetFiles(_backupDir);
 
             var dbBackupList = new List<DbBackupOutput>();
             foreach (var item in fileList)
@@ -45,6 +49,7 @@ public class SysDbBackupService : IDynamicApiController, ITransient
                     CreateTime = info.CreationTime
                 });
             }
+
             return dbBackupList;
         }
         catch
@@ -59,9 +64,9 @@ public class SysDbBackupService : IDynamicApiController, ITransient
     /// <returns></returns>
     [ApiDescriptionSettings(Name = "Add"), HttpPost]
     [DisplayName("备份数据库")]
-    public async Task AddBackup()
+    public async Task AddBackup([FromQuery] string configId)
     {
-        await Backup();
+        await Backup(configId);
     }
 
     /// <summary>
@@ -72,7 +77,7 @@ public class SysDbBackupService : IDynamicApiController, ITransient
     [DisplayName("删除备份")]
     public void DeleteBackup([FromQuery] string fileName)
     {
-        var path = Path.Combine(backupDir, fileName);
+        var path = Path.Combine(_backupDir, fileName);
         File.Delete(path);
     }
 
@@ -81,24 +86,50 @@ public class SysDbBackupService : IDynamicApiController, ITransient
     /// </summary>
     /// <returns></returns>
     [NonAction]
-    public async Task Backup()
+    public async Task Backup(string configId)
     {
-        await Task.Run(() =>
-        {
-            var options = App.GetOptions<DbConnectionOptions>();
-            foreach (var option in options.ConnectionConfigs)
-            {
-                var configId = option.ConfigId == null || string.IsNullOrWhiteSpace(option.ConfigId.ToString())
-                    ? SqlSugarConst.MainConfigId : option.ConfigId.ToString();
+        var options = App.GetOptions<DbConnectionOptions>();
+        var option = options.ConnectionConfigs.FirstOrDefault(u => u.ConfigId + "" == configId) ?? throw Oops.Bah(ErrorCodeEnum.D1002);
+        var db = _db.AsTenant().GetConnectionScope(configId);
 
-                // 备份mysql  其他数据库自行扩展
-                if (option?.DbType == SqlSugar.DbType.MySql)
+        // 扩展名
+        var ext = "bak";
+        switch (option.DbType)
+        {
+            case DbType.MySql:
+                ext = "sql";
+                break;
+            case DbType.SqlServer:
+                ext = "bak";
+                break;
+            case DbType.Sqlite:
+                ext = "db";
+                break;
+            case DbType.PostgreSQL:
+                ext = "sql";
+                break;
+        }
+
+        var path = Path.Combine(_backupDir, $"{db.Ado.Connection.Database}_{DateTime.Now:yyyyMMddHHmmss}.{ext}");
+
+        // 备份数据库
+        switch (option.DbType)
+        {
+            case DbType.MySql or DbType.Sqlite or DbType.SqlServer:
+                await Task.Run(() => { db.DbMaintenance.BackupDataBase(db.Ado.Connection.Database, path); });
+                break;
+            case DbType.PostgreSQL:
                 {
-                    var path = Path.Combine(backupDir, $"{configId}-{DateTime.Now:yyyyMMddHHmmss}.sql");
-                    _sysUserRep.Context.DbMaintenance.BackupDataBase(_sysUserRep.Context.Ado.Connection.Database, path);
+                    var fileStreamResult = (FileStreamResult)(await _databaseService.BackupDatabase());
+                    // 将 fileStreamResult 保存为文件
+                    await using var fileStream = new FileStream(path, FileMode.Create);
+                    await fileStreamResult.FileStream.CopyToAsync(fileStream);
+                    await fileStream.FlushAsync();
+                    break;
                 }
-            }
-        });
+            default:
+                throw Oops.Bah(ErrorCodeEnum.db1004, option.DbType);
+        }
     }
 
     /// <summary>
@@ -108,7 +139,7 @@ public class SysDbBackupService : IDynamicApiController, ITransient
     [NonAction]
     public void DeleteExpiredDbFile(int day = 7)
     {
-        var list = Directory.GetFiles(backupDir);
+        var list = Directory.GetFiles(_backupDir);
         foreach (var item in list)
         {
             var info = new FileInfo(item);
@@ -120,7 +151,7 @@ public class SysDbBackupService : IDynamicApiController, ITransient
                 }
                 catch (Exception)
                 {
-                    continue;
+                    // ignored
                 }
             }
         }

@@ -758,7 +758,7 @@ public enum ErrorCodeEnum
     db1001,
 
     /// <summary>
-    /// 数据表不存在
+    /// 不允许添加相同字段名
     /// </summary>
     [ErrorCodeItemMetadata("不允许添加相同字段名")]
     db1002,
@@ -768,6 +768,12 @@ public enum ErrorCodeEnum
     /// </summary>
     [ErrorCodeItemMetadata("实体文件不存在或匹配不到。如果是刚刚生成的实体，请重启服务后再试")]
     db1003,
+    
+    /// <summary>
+    /// 数据库类型：{0} 不支持备份
+    /// </summary>
+    [ErrorCodeItemMetadata("数据库类型：{0} 不支持备份")]
+    db1004,
 
     /// <summary>
     /// 父节点不存在

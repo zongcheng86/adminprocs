@@ -3,10 +3,21 @@
 		<el-card class="full-table" shadow="hover" style="margin-top: 5px">
 			<vxe-grid ref="xGrid" class="xGrid-style" v-bind="options">
 				<template #toolbar_buttons>
-					<el-button type="primary" icon="ele-Plus" @click="handleAdd" v-auth="'dbBackup/add'" :loading="loading"> 新增 </el-button>
+					<el-form :inlineMessage="true" label-width="auto" style="flex: 1 1 0%">
+						<el-row :gutter="10">
+							<el-col class="mb5" :xs="24" :sm="12" :md="8" :lg="6" :xl="6">
+								<el-form-item label="库名" prop="configId">
+									<el-select v-model="state.configId" placeholder="库名" filterable>
+										<el-option v-for="item in state.dbData" :key="item.configId" :label="`${item.dbName}(${item.configId})`" :value="item.configId" />
+									</el-select>
+								</el-form-item>
+							</el-col>
+							<el-col class="mb5" :xs="24" :sm="12" :md="8" :lg="6" :xl="6">
+								<el-button type="primary" icon="ele-Plus" @click="handleAdd" v-auth="'dbBackup/add'" :loading="state.loading"> 新增 </el-button>
+							</el-col>
+						</el-row>
+					</el-form>
 				</template>
-				<template #toolbar_tools> </template>
-
 				<template #row_createTime="{ row }">
 					<el-tooltip :content="row.createTime" placement="top">
 						<span>{{ formatPast(row.createTime) }}</span>
@@ -16,9 +27,7 @@
 					<span>{{ (row.size / 1024 / 1024).toFixed(2) }} MB</span>
 				</template>
 				<template #row_buttons="{ row }">
-					<el-tooltip content="删除" placement="top">
-						<el-button icon="ele-Delete" text type="danger" v-auth="'dbBackup/delete'" @click="handleDelete(row)"> </el-button>
-					</el-tooltip>
+					<el-button icon="ele-Delete" text type="danger" v-auth="'dbBackup/delete'" @click="handleDelete(row)"> 删除 </el-button>
 				</template>
 			</vxe-grid>
 		</el-card>
@@ -26,16 +35,22 @@
 </template>
 
 <script setup lang="ts">
-import { ref } from 'vue';
+import { onMounted, reactive, ref } from 'vue';
 import { VxeGridInstance } from 'vxe-table';
 import { useVxeTable } from '/@/hooks/useVxeTableOptionsHook';
 import { formatPast } from '/@/utils/formatTime';
-
 import { getAPI } from '/@/utils/axios-utils';
-import { SysDbBackupApi } from '/@/api-services/api';
+import { SysDatabaseApi, SysDbBackupApi } from '/@/api-services/api';
+import { ElMessage, ElMessageBox } from 'element-plus';
 
 const xGrid = ref<VxeGridInstance>();
-const loading = ref(false);
+
+const state = reactive({
+	loading: false,
+	dbData: [] as any,
+	configId: '',
+});
+
 // 表格参数配置
 const options = useVxeTable(
 	{
@@ -56,29 +71,61 @@ const options = useVxeTable(
 		// 分页配置
 		pagerConfig: { enabled: false },
 		// 工具栏配置
-		toolbarConfig: { enabled: false },
+		toolbarConfig: { enabled: true },
 	}
 );
+
+// 页面初始化
+onMounted(async () => {
+	options.loading = true;
+	let res = await getAPI(SysDatabaseApi).apiSysDatabaseListGet();
+	state.dbData = res.data.result;
+
+	options.loading = false;
+});
 
 // 查询api
 const handleQueryApi = async () => {
 	return await getAPI(SysDbBackupApi).apiSysDbBackupListGet();
 };
 
-// 增加备份
+// 新增备份
 const handleAdd = async () => {
-	loading.value = true;
-	await getAPI(SysDbBackupApi).apiSysDbBackupAddPost();
-	loading.value = false;
-	await xGrid.value?.commitProxy('reload');
+	try {
+		if (!state.configId) {
+			ElMessage.warning('请选择库名');
+			return;
+		}
+
+		await ElMessageBox.confirm('确定要新增备份吗？', '提示', {
+			confirmButtonText: '确定',
+			cancelButtonText: '取消',
+			type: 'warning',
+		});
+
+		state.loading = true;
+		await getAPI(SysDbBackupApi).apiSysDbBackupAddPost(state.configId);
+		await xGrid.value?.commitProxy('reload');
+	} finally {
+		state.loading = false;
+	}
 };
 
 // 删除备份
 const handleDelete = async (row: any) => {
-	loading.value = true;
-	await getAPI(SysDbBackupApi).apiSysDbBackupDeletePost(row.fileName);
-	loading.value = false;
-	await xGrid.value?.commitProxy('reload');
+	try {
+		await ElMessageBox.confirm(`确定要删除备份：【${row.fileName}】吗？`, '提示', {
+			confirmButtonText: '确定',
+			cancelButtonText: '取消',
+			type: 'warning',
+		});
+
+		state.loading = true;
+		await getAPI(SysDbBackupApi).apiSysDbBackupDeletePost(row.fileName);
+		await xGrid.value?.commitProxy('reload');
+	} finally {
+		state.loading = false;
+	}
 };
 </script>
 

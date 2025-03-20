@@ -27,10 +27,11 @@ export const SysDbBackupApiAxiosParamCreator = function (configuration?: Configu
         /**
          * 
          * @summary 备份数据库 🔖
+         * @param {string} [configId] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        apiSysDbBackupAddPost: async (options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
+        apiSysDbBackupAddPost: async (configId?: string, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
             const localVarPath = `/api/sysDbBackup/add`;
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, 'https://example.com');
@@ -49,6 +50,10 @@ export const SysDbBackupApiAxiosParamCreator = function (configuration?: Configu
                     ? await configuration.accessToken()
                     : await configuration.accessToken;
                 localVarHeaderParameter["Authorization"] = "Bearer " + accessToken;
+            }
+
+            if (configId !== undefined) {
+                localVarQueryParameter['configId'] = configId;
             }
 
             const query = new URLSearchParams(localVarUrlObj.search);
@@ -170,11 +175,12 @@ export const SysDbBackupApiFp = function(configuration?: Configuration) {
         /**
          * 
          * @summary 备份数据库 🔖
+         * @param {string} [configId] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async apiSysDbBackupAddPost(options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => Promise<AxiosResponse<void>>> {
-            const localVarAxiosArgs = await SysDbBackupApiAxiosParamCreator(configuration).apiSysDbBackupAddPost(options);
+        async apiSysDbBackupAddPost(configId?: string, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => Promise<AxiosResponse<void>>> {
+            const localVarAxiosArgs = await SysDbBackupApiAxiosParamCreator(configuration).apiSysDbBackupAddPost(configId, options);
             return (axios: AxiosInstance = globalAxios, basePath: string = BASE_PATH) => {
                 const axiosRequestArgs :AxiosRequestConfig = {...localVarAxiosArgs.options, url: basePath + localVarAxiosArgs.url};
                 return axios.request(axiosRequestArgs);
@@ -219,11 +225,12 @@ export const SysDbBackupApiFactory = function (configuration?: Configuration, ba
         /**
          * 
          * @summary 备份数据库 🔖
+         * @param {string} [configId] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async apiSysDbBackupAddPost(options?: AxiosRequestConfig): Promise<AxiosResponse<void>> {
-            return SysDbBackupApiFp(configuration).apiSysDbBackupAddPost(options).then((request) => request(axios, basePath));
+        async apiSysDbBackupAddPost(configId?: string, options?: AxiosRequestConfig): Promise<AxiosResponse<void>> {
+            return SysDbBackupApiFp(configuration).apiSysDbBackupAddPost(configId, options).then((request) => request(axios, basePath));
         },
         /**
          * 
@@ -257,12 +264,13 @@ export class SysDbBackupApi extends BaseAPI {
     /**
      * 
      * @summary 备份数据库 🔖
+     * @param {string} [configId] 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      * @memberof SysDbBackupApi
      */
-    public async apiSysDbBackupAddPost(options?: AxiosRequestConfig) : Promise<AxiosResponse<void>> {
-        return SysDbBackupApiFp(this.configuration).apiSysDbBackupAddPost(options).then((request) => request(this.axios, this.basePath));
+    public async apiSysDbBackupAddPost(configId?: string, options?: AxiosRequestConfig) : Promise<AxiosResponse<void>> {
+        return SysDbBackupApiFp(this.configuration).apiSysDbBackupAddPost(configId, options).then((request) => request(this.axios, this.basePath));
     }
     /**
      * 

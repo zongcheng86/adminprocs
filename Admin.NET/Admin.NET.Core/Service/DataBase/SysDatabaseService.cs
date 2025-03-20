@@ -33,9 +33,21 @@ public class SysDatabaseService : IDynamicApiController, ITransient
     /// </summary>
     /// <returns></returns>
     [DisplayName("获取库列表")]
-    public List<string> GetList()
+    public List<DbOutput> GetList()
     {
-        return App.GetOptions<DbConnectionOptions>().ConnectionConfigs.Select(u => u.ConfigId.ToString()).ToList();
+        var dbOutputs = new List<DbOutput>();
+        var configIds = App.GetOptions<DbConnectionOptions>().ConnectionConfigs.Select(u => u.ConfigId.ToString()).ToList();
+        foreach (var config in configIds)
+        {
+            var db = _db.AsTenant().GetConnectionScope(config);
+            dbOutputs.Add(new DbOutput
+            {
+                ConfigId = config,
+                DbName = db.Ado.Connection.Database
+            });
+        }
+
+        return dbOutputs;
     }
 
     /// <summary>
@@ -305,7 +317,9 @@ public class SysDatabaseService : IDynamicApiController, ITransient
     {
         var config = App.GetOptions<DbConnectionOptions>().ConnectionConfigs.FirstOrDefault(u => u.ConfigId.ToString() == input.ConfigId);
         input.Position = string.IsNullOrWhiteSpace(input.Position) ? "Admin.NET.Application" : input.Position;
-        input.EntityName = string.IsNullOrWhiteSpace(input.EntityName) ? (config.DbSettings.EnableUnderLine ? CodeGenUtil.CamelColumnName(input.TableName, null) : input.TableName) : input.EntityName;
+        input.EntityName = string.IsNullOrWhiteSpace(input.EntityName)
+            ? (config.DbSettings.EnableUnderLine ? CodeGenUtil.CamelColumnName(input.TableName, null) : input.TableName)
+            : input.EntityName;
         string[] dbColumnNames = Array.Empty<string>();
         // Entity.cs.vm中是允许创建没有基类的实体的，所以这里也要做出相同的判断
         if (!string.IsNullOrWhiteSpace(input.BaseClassName))
@@ -325,7 +339,8 @@ public class SysDatabaseService : IDynamicApiController, ITransient
         if (_codeGenOptions.BaseEntityNames.Contains(input.BaseClassName, StringComparer.OrdinalIgnoreCase))
             dbColumnInfos = dbColumnInfos.Where(u => !dbColumnNames.Contains(u.PropertyName, StringComparer.OrdinalIgnoreCase)).ToList();
 
-        var dbTableInfo = db.DbMaintenance.GetTableInfoList(false).FirstOrDefault(u => u.Name == input.TableName || u.Name == input.TableName.ToLower()) ?? throw Oops.Oh(ErrorCodeEnum.db1001);
+        var dbTableInfo = db.DbMaintenance.GetTableInfoList(false).FirstOrDefault(u => u.Name == input.TableName || u.Name == input.TableName.ToLower()) ??
+                          throw Oops.Oh(ErrorCodeEnum.db1001);
         var templatePath = GetEntityTemplatePath();
         var tContent = File.ReadAllText(templatePath);
         var tResult = _viewEngine.RunCompileFromCached(tContent, new
@@ -365,6 +380,7 @@ public class SysDatabaseService : IDynamicApiController, ITransient
             entityType = item.Type;
             break;
         }
+
         if (entityType == null) throw Oops.Oh(ErrorCodeEnum.db1003);
 
         input.EntityName = entityType.Name;
@@ -385,7 +401,8 @@ public class SysDatabaseService : IDynamicApiController, ITransient
         if (input.FilterExistingData && records.Count != 0)
         {
             // 获取实体类型-所有种数据数据类型
-            var entityTypes = App.EffectiveTypes.Where(u => !u.IsInterface && !u.IsAbstract && u.IsClass && u.IsDefined(typeof(SugarTable), false) && u.FullName.EndsWith("." + input.EntityName))
+            var entityTypes = App.EffectiveTypes.Where(u =>
+                    !u.IsInterface && !u.IsAbstract && u.IsClass && u.IsDefined(typeof(SugarTable), false) && u.FullName.EndsWith("." + input.EntityName))
                 .Where(u => !u.GetCustomAttributes<IgnoreTableAttribute>().Any())
                 .ToList();
             if (entityTypes.Count == 1) // 只有一个实体匹配才能过滤
@@ -424,6 +441,7 @@ public class SysDatabaseService : IDynamicApiController, ITransient
                                 recordsToRemove.Add(record);
                             }
                         }
+
                         foreach (var itemToRemove in recordsToRemove)
                         {
                             records.Remove(itemToRemove);
@@ -436,7 +454,8 @@ public class SysDatabaseService : IDynamicApiController, ITransient
         // 检查有没有 System.Text.Json.Serialization.JsonIgnore 或 Newtonsoft.Json.JsonIgnore 的属性
         // 如果 JsonIgnore 和 SugarColumn 都存在，那么后成序更化时就生成这了这些字段，就需要在这里另外补充（以处理用户表SysUser中的Password为例）
         var jsonIgnoreProperties = entityType.GetProperties().Where(p => (p.GetAttribute<System.Text.Json.Serialization.JsonIgnoreAttribute>() != null ||
-             p.GetAttribute<Newtonsoft.Json.JsonIgnoreAttribute>() != null) && p.GetAttribute<SugarColumn>() != null).ToList();
+                                                                          p.GetAttribute<Newtonsoft.Json.JsonIgnoreAttribute>() != null) && p.GetAttribute<SugarColumn>() != null)
+            .ToList();
         var jsonIgnoreInfo = new List<List<JsonIgnoredPropertyData>>();
         if (jsonIgnoreProperties.Count > 0)
         {
@@ -456,8 +475,10 @@ public class SysDatabaseService : IDynamicApiController, ITransient
                         else if (v.GetType() == typeof(DateTime))
                             strValue = "DateTime.Parse(\"" + ((DateTime)v).ToString("yyyy-MM-dd HH:mm:ss") + "\")";
                     }
+
                     record.Add(new JsonIgnoredPropertyData { RecordIndex = recordIndex, Name = item.Name, Value = strValue });
                 }
+
                 recordIndex++;
                 jsonIgnoreInfo.Add(record);
             }
@@ -497,6 +518,7 @@ public class SysDatabaseService : IDynamicApiController, ITransient
             {
                 value = $"DateTime.Parse(\"{((DateTime)value):yyyy-MM-dd HH:mm:ss.fff}\")";
             }
+
             return $"{prop.Name}={value}";
         }))).ToList();
 
@@ -556,6 +578,7 @@ public class SysDatabaseService : IDynamicApiController, ITransient
             {
                 description = ((DescriptionAttribute)des[0]).Description;
             }
+
             entityInfos.Add(new EntityInfo()
             {
                 EntityName = c.Name,
@@ -564,6 +587,7 @@ public class SysDatabaseService : IDynamicApiController, ITransient
                 Type = c
             });
         }
+
         return await Task.FromResult(entityInfos);
 
         bool IsMyAttribute(Attribute[] o)
@@ -630,7 +654,8 @@ public class SysDatabaseService : IDynamicApiController, ITransient
             throw Oops.Oh("只支持 PostgreSQL 数据库 😁");
 
         var npgsqlConn = new NpgsqlConnectionStringBuilder(_db.CurrentConnectionConfig.ConnectionString);
-        if (npgsqlConn == null || string.IsNullOrWhiteSpace(npgsqlConn.Host) || string.IsNullOrWhiteSpace(npgsqlConn.Username) || string.IsNullOrWhiteSpace(npgsqlConn.Password) || string.IsNullOrWhiteSpace(npgsqlConn.Database))
+        if (npgsqlConn == null || string.IsNullOrWhiteSpace(npgsqlConn.Host) || string.IsNullOrWhiteSpace(npgsqlConn.Username) || string.IsNullOrWhiteSpace(npgsqlConn.Password) ||
+            string.IsNullOrWhiteSpace(npgsqlConn.Database))
             throw Oops.Oh("PostgreSQL 数据库配置错误");
 
         // 确保备份目录存在
