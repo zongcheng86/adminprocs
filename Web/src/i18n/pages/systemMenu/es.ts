@@ -345,9 +345,11 @@ export default {
 		scheduleContentRequired:"El contenido de agenda no puede estar vacío",
 		updateRecord:"Registro de actualización",
 		realTimeIncome:"Ingresos en tiempo real",
-		projectProgress:"Progreso del proyecto",
+		projectProgress:"Progreso del proyecto",	
 		currentProgress:"Progreso actual",
-		welcomein:'Bienvenido a la Verwendung von'
+		welcomein:'Bienvenido a la Verwendung von',
+		emailRequired:"El correo electrónico no puede estar vacío",
+		emailNotMatch:"El correo electrónico debe ser el mismo que la cuenta"
 	}
 };
 

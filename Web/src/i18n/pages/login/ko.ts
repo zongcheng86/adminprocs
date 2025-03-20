@@ -14,12 +14,12 @@ export default {
 		accountPlaceholder3: '인증 코드를 입력해 주세요',
 		accountBtnText: '로그인',
 		lockTag: '대문자 잠금 활성화',
-		accountneed: '사용자 이름을 입력해 주세요',
+		accountneed: '이메일을 입력해 주세요',
 		passwordneed: '비밀번호를 입력해 주세요',
 		codeNeed: '인증 코드를 입력해 주세요',
 		splitslive: '슬라이더를 누르세요',
 		success: '인증 성공',
-		loginfail: '로그인에 실패했습니다. 계정 이름과 비밀번호를 확인해 주세요',
+		loginfail: '로그인에 실패했습니다. 이메일 또는 비밀번호를 확인해 주세요',
 		notprivilege: '죄송합니다. 로그인 권한이 없습니다',
 		captchaExpired: '코드가 만료됨',
 	},
@@ -37,4 +37,7 @@ export default {
 		text: '휴대폰으로 스캔하여 빠르게 로그인/회원가입',
 	},
 	signInText: '환영합니다!',
+	email: {
+		emailPlaceholder: '이메일을 입력해 주세요',
+	}
 };

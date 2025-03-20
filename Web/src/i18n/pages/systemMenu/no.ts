@@ -348,5 +348,7 @@ export default {
 		projectProgress:"Prosjekt Fortschritt",
 		currentProgress:"Nåværende Fortschritt",
 		welcomein:'Velkommen til bruk av Admin.NET - Et generelt tillatelsessystem for utvikling',
+		emailRequired:"E-post kan ikke være tom",
+		emailNotMatch:"E-post må være det samme som kontoen"
 	}	
 };

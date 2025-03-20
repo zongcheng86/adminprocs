@@ -347,6 +347,8 @@ export default {
 		realTimeIncome:"Real-Time Income",
 		projectProgress:"Project Progress",
 		currentProgress:"Current Progress",
-		welcomein:'Welcome to use Admin.NET - A general permission development framework'
+		welcomein:'Welcome to use Admin.NET - A general permission development framework',
+		emailRequired:'Email cannot be empty',
+		emailNotMatch:'Email must be the same as the account'
 	}
 };

@@ -14,12 +14,12 @@ export default {
 		accountPlaceholder3: 'Bitte geben Sie den Verifizierungscode ein',
 		accountBtnText: 'Anmelden',
 		lockTag: 'Großbuchstabenblockierung aktiviert',
-		accountneed: 'Bitte geben Sie den Benutzernamen ein',
+		accountneed: 'Bitte geben Sie die E-Mail-Adresse ein',
 		passwordneed: 'Bitte geben Sie das Passwort ein',
 		codeNeed: 'Bitte geben Sie den Verifizierungscode ein',
 		splitslive: 'Bitte halten Sie den Schieberegler fest',
 		success: 'Überprüfung erfolgreich',
-		loginfail: 'Anmeldung fehlgeschlagen, bitte überprüfen Sie Ihre Anmeldeinformationen',
+		loginfail: 'Anmeldung fehlgeschlagen, bitte überprüfen Sie Ihre E-Mail-Adresse oder Ihr Passwort',
 		notprivilege: 'Entschuldigung, Sie haben keine Anmeldeberechtigung',
 		captchaExpired: 'Code abgelaufen',
 	},
@@ -37,4 +37,7 @@ export default {
 		text: 'Öffnen Sie Ihr Mobiltelefon zum Scannen und melden Sie sich schnell an / registrieren Sie sich',
 	},
 	signInText: 'Willkommen zurück!',
+	email: {
+		emailPlaceholder: 'Bitte geben Sie die E-Mail-Adresse ein',
+	}
 };

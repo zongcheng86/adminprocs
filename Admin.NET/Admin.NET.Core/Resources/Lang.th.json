@@ -214,7 +214,5 @@
     "邮箱已经存在": "อีเมลมีอยู่แล้ว",
     "邮箱不能为空": "อีเมลไม่สามารถว่างเปล่าได้",
     "发送唯一验证码": "ส่งรหัสยืนยันที่เป็นหนึ่งเดียว",
-    "验证邮箱验证码": "ยืนยันรหัสยืนยันอีเมล",
-    "EmailRegisterSuccess":"ยินดีต้อนรับเข้าสู่ Project Zoom",
-    "EmailRegisterSuccessHtmlBody":"<table role='presentation' width='100%' cellspacing='0' cellpadding='0' border='0' style='background-color:#d2cfcf; padding:20px;'><tr><td align='center'><table role='presentation' width='100%' cellspacing='0' cellpadding='0' border='0' style='background-color:#fff; border-radius:10px; padding:20px;'><tr><td align='center'><img src='https://api.projectzoom.com.au/upload/1300000000001/logo.jpg' alt='Project Zoom Logo' width='128' height='128' style='display:block; margin:0 auto;'></td></tr><tr><td align='center' style='padding:20px;'><h2>ขอแสดงความยินดี! การลงทะเบียน ProjectZoom สำเร็จ!</h2><p style='color:#666; line-height:30px;text-align:start;'>ProjectZoom ให้บริการวิธีการที่ช่วยให้เอกสาร การสื่อสาร และรายงานในโครงการการก่อสร้าง การพัฒนาอสังหาริมทรัพย์ และการจัดการสิ่งอำนวยความสะดวกง่ายขึ้น ทำให้การทำงานของคุณมีประสิทธิภาพและชาญฉลาดมากขึ้น</p><hr style='border-top:1px solid #666;'><p>โปรดจดจำบัญชีของคุณ: {0} รหัสผ่าน: {1} โปรดเก็บอีเมลนี้ไว้เพื่อใช้ดูเมื่อคุณลืมข้อมูล</p><p style='color:#666;'>คุณสามารถดาวน์โหลดแอปพลิเคชันหรือเวอร์ชันเดสก์ท็อปจากเว็บไซต์</p><p><a style='text-decoration: none;' href='https://www.projectzoom.com.au' target='_blank'>👉 ดูเพิ่มเติม</a></p></td></tr></table></td></tr></table>"
+    "验证邮箱验证码": "ยืนยันรหัสยืนยันอีเมล"
 }

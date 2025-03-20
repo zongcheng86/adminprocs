@@ -14,12 +14,12 @@ export default {
 		accountPlaceholder3: 'Vennligst skriv inn bekreftelseskoden',
 		accountBtnText: 'Logg inn',
 		lockTag: 'Stor bokstav låsning aktivert',
-		accountneed: 'Vennligst skriv inn brukernavnet',
+		accountneed: 'Vennligst skriv inn email',
 		passwordneed: 'Vennligst skriv inn passordet',
 		codeNeed: 'Vennligst skriv inn bekreftelseskoden',
 		splitslive: 'Vennligst trykk på skjermen',
 		success: 'Bekreftelse vellykket',
-		loginfail: 'Innlogging feilet, vennligst sjekk ditt brukernavn og passord',
+		loginfail: 'Innlogging feilet, vennligst sjekk ditt brukernavn eller passord',
 		notprivilege: 'Beklager, du har ikke tilgang til å logge inn',
 		captchaExpired: 'koden utløpt',
 	},
@@ -37,4 +37,7 @@ export default {
 		text: 'Åpne mobiltelefonen for å skanne og logge inn/registrere deg raskt',
 	},
 	signInText: 'Velkommen tilbake!',
+	email: {
+		emailPlaceholder: 'Vennligst skriv inn e-postadressen',
+	}
 };

@@ -14,12 +14,12 @@ export default {
 		accountPlaceholder3: 'Inserisci il codice di verifica',
 		accountBtnText: 'Accedi',
 		lockTag: 'Blocco maiuscole attivato',
-		accountneed: 'Inserisci il nome utente',
+		accountneed: 'Inserisci l\'email',
 		passwordneed: 'Inserisci la password',
 		codeNeed: 'Inserisci il codice di verifica',
 		splitslive: 'Tieni premuto lo scorrimento',
 		success: 'Verifica superata',
-		loginfail: 'Accesso fallito, per favore controlla le tue credenziali',
+		loginfail: 'Accesso fallito, per favore controlla email o password',
 		notprivilege: 'Scusa, non hai permesso di accesso',
 		captchaExpired: 'codice scaduto',
 	},
@@ -37,4 +37,7 @@ export default {
 		text: 'Apri il cellulare per scansionare e accedere/registrarti rapidamente',
 	},
 	signInText: 'Bentornato!',
+	email: {
+		emailPlaceholder: 'Inserisci l\'indirizzo email',
+	}
 };

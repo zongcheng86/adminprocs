@@ -14,12 +14,12 @@ export default {
 		accountPlaceholder3: 'Please enter the verification code',
 		accountBtnText: 'Sign in',
 		lockTag: 'Caps lock is on',
-		accountneed: 'Please enter the account',
+		accountneed: 'Please enter the email',
 		passwordneed: 'Please enter the password',
 		codeNeed: 'Please enter the verification code',
 		splitslive: 'Please hold down the slider to drag',
 		success: 'Verification passed',
-		loginfail: 'Login failed, please check your account password!',
+		loginfail: 'Login failed, please check your email or password!',
 		notprivilege: 'Sorry, you do not have login permission',
 		captchaExpired: 'code expired',
 	},
@@ -37,4 +37,7 @@ export default {
 		text: 'Open the mobile phone to scan and quickly log in / register',
 	},
 	signInText: 'welcome back!',
+	email: {
+		emailPlaceholder: 'Please enter the email',
+	}
 };

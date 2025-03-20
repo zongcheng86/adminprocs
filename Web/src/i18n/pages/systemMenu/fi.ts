@@ -347,6 +347,8 @@ export default {
 		realTimeIncome:"Real-Time Tulot",
 		projectProgress:"Projektin edistyminen",
 		currentProgress:"Nykyinen edistyminen",
-		welcomein:'Tervetuloa käyttämään Admin.NET - Yleinen lupauksen kehityssysteemi'
+		welcomein:'Tervetuloa käyttämään Admin.NET - Yleinen lupauksen kehityssysteemi',
+		emailRequired:"Sähköposti ei voi olla tyhjä",
+		emailNotMatch:"Sähköposti ei voi olla tyhjä"
 	}
 };

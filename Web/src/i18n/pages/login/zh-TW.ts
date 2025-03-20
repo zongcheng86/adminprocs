@@ -14,12 +14,12 @@ export default {
 		accountPlaceholder3: '請輸入驗證碼',
 		accountBtnText: '登入',
 		lockTag: '大寫鎖定已打開',
-		accountneed: '請輸入帳號',
+		accountneed: '請輸入電子郵件',
 		passwordneed: '請輸入密碼',
 		codeNeed: '請輸入驗證碼',
 		splitslive: '請按住滑塊拖動',
 		success: '驗證通過',
-		loginfail: '登入失敗，請檢查帳號密碼！',
+		loginfail: '登入失敗，請檢查帳號或密碼！',
 		notprivilege: '抱歉，您沒有登入權限',
 		captchaExpired: '驗證碼已過期',
 	},
@@ -36,4 +36,7 @@ export default {
 		text: '打開手機掃一掃，快速登錄/注册',
 	},
 	signInText: '歡迎回來！',
+	email: {
+		emailPlaceholder: '請輸入電子郵件',
+	}
 };

@@ -14,7 +14,7 @@ export default {
 		accountPlaceholder3: 'Syötä vahvistuskoodi',
 		accountBtnText: 'Kirjaudu sisään',
 		lockTag: 'Iskeytynyt suuret kirjaimet',
-		accountneed: 'Syötä käyttäjänimi',
+		accountneed: 'Syötä sähköpostiosoite',
 		passwordneed: 'Syötä salasana',
 		codeNeed: 'Syötä vahvistuskoodi',
 		splitslive: 'Sulje liukusäädin',
@@ -37,4 +37,7 @@ export default {
 		text: 'Avaa matkapuhelin skannataksesi ja kirjautuaksesi/rekisteröityäksesi nopeasti',
 	},
 	signInText: 'Tervetuloa takaisin!',
+	email: {
+		emailPlaceholder: 'Syötä sähköpostiosoite',
+	}
 };

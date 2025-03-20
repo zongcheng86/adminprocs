@@ -14,12 +14,12 @@ export default {
 		accountPlaceholder3: 'Proszę wprowadzić kod weryfikacyjny',
 		accountBtnText: 'Zaloguj się',
 		lockTag: 'Blokowanie dużych liter aktywowane',
-		accountneed: 'Proszę wprowadzić nazwę użytkownika',
+		accountneed: 'Proszę wprowadzić email',
 		passwordneed: 'Proszę wprowadzić hasło',
 		codeNeed: 'Proszę wprowadzić kod weryfikacyjny',
 		splitslive: 'Proszę nacisnąć ekran',
 		success: 'Weryfikacja przeszła pomyślnie',
-		loginfail: 'Logowanie nie powiodło się, sprawdź swoje poświadczenia',
+		loginfail: 'Logowanie nie powiodło się, sprawdź swoją nazwę użytkownika lub hasło',
 		notprivilege: 'Przepraszamy, nie masz uprawnień do logowania',
 		captchaExpired: 'kod wygasł',
 	},
@@ -37,4 +37,7 @@ export default {
 		text: 'Otwórz telefon komórkowy, aby zeskanować i szybko się zalogować/zarejestrować',
 	},
 	signInText: 'Witamy z powrotem!',
+	email: {
+		emailPlaceholder: 'Proszę wprowadzić adres e-mail',
+	}
 };

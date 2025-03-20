@@ -29,6 +29,9 @@ import ruLocale from 'element-plus/es/locale/lang/ru';
 import zhcnLocale from 'element-plus/es/locale/lang/zh-cn';
 import zhtwLocale from 'element-plus/es/locale/lang/zh-tw';
 import zhhkLocale from 'element-plus/es/locale/lang/zh-tw';
+import ththLocale from 'element-plus/es/locale/lang/th';
+import idIDLocale from 'element-plus/es/locale/lang/id';
+import msMYLocale from 'element-plus/es/locale/lang/ms';
 
 import enUS from 'vxe-table/lib/locale/lang/en-US';
 import deDE from 'vxe-table/lib/locale/lang/de-DE.js';
@@ -45,7 +48,9 @@ import ruRU from 'vxe-table/lib/locale/lang/ru-RU';
 import zhCN from 'vxe-table/lib/locale/lang/zh-CN';
 import zhHK from 'vxe-table/lib/locale/lang/zh-HK';
 import zhTW from 'vxe-table/lib/locale/lang/zh-TW';
-
+import thTH from 'vxe-table/lib/locale/lang/th-TH';
+import idID from 'vxe-table/lib/locale/lang/en-US';
+import msMY from 'vxe-table/lib/locale/lang/en-US';
 
 // 定义变量内容
 const messages = {};
@@ -65,6 +70,9 @@ const element ={
 	pl: plLocale,
 	pt: ptLocale,
 	ru: ruLocale,
+	th: ththLocale,
+	id: idIDLocale,
+	ms: msMYLocale,
 };
 
 const vxe = { 
@@ -83,12 +91,14 @@ const vxe = {
 	pl: plPL,
 	pt: ptBR,
 	ru: ruRU,
+	th: thTH,
+	id: idID,
+	ms: msMY,
 };
 
 export const languageList = {
-	'zh-CN': '简体中文',
-	'en': 'English',
 	'de': 'Deutsch',
+	'en': 'English',
 	'es': 'Español',
 	'fi': 'Suomeksi',
 	'fr': 'Français',
@@ -99,11 +109,15 @@ export const languageList = {
 	'pl': 'Polski',
 	'pt': 'Português',
 	'ru': 'Русский',
+	'zh-CN': '简体中文',
 	'zh-TW': '繁體中文(台灣)',
 	'zh-HK': '繁體中文(香港)',
+	'th': 'ไทย',
+	'id': 'Indonesia',
+	'ms': 'Malaysia',
 };
 
-const itemize = { en: [], 'zh-CN': [], 'zh-TW': [], 'zh-HK': [], de: [], es: [], fi: [], fr: [], it: [], ja: [], ko: [], no: [], pl: [], pt: [], ru: [] };
+const itemize = { en: [], 'zh-CN': [], 'zh-TW': [], 'zh-HK': [], de: [], es: [], fi: [], fr: [], it: [], ja: [], ko: [], no: [], pl: [], pt: [], ru: [], th: [], id: [], ms: [] };
 const modules: Record<string, any> = import.meta.glob('./**/*.ts', { eager: true });
 
 // 对自动引入的 modules 进行分类 en、zh-cn、zh-tw
@@ -168,6 +182,9 @@ export const iso_3166_1_CountryList = {
 	'zh-CN': 'cn',
 	'zh-TW': 'tw',
 	'zh-HK': 'hk',
+	'th': 'th',
+	'id': 'id',
+	'ms': 'ms',
 }
 
 /**

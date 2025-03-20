@@ -343,6 +343,8 @@ export default {
 		realTimeIncome:"Real-Time Einkommen",
 		projectProgress:"Projektfortschritt",
 		currentProgress:"Aktueller Fortschritt",
-		welcomein:'Willkommen bei der Verwendung von Admin.NET - Ein allgemeines Berechtigungsentwicklungssystem'
+		welcomein:'Willkommen bei der Verwendung von Admin.NET - Ein allgemeines Berechtigungsentwicklungssystem',
+		emailRequired:"E-Mail darf nicht leer sein",
+		emailNotMatch:"E-Mail muss mit dem Konto übereinstimmen"
 	}
 };

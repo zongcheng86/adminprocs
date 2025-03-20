@@ -14,12 +14,12 @@ export default {
 		accountPlaceholder3: '認証コードを入力してください',
 		accountBtnText: 'ログイン',
 		lockTag: '大文字ロックが有効',
-		accountneed: 'ユーザー名を入力してください',
+		accountneed: 'メールアドレスを入力してください',
 		passwordneed: 'パスワードを入力してください',
 		codeNeed: '認証コードを入力してください',
 		splitslive: 'スライダーを押してください',
 		success: '認証成功',
-		loginfail: 'ログインに失敗しました。アカウント名とパスワードを確認してください',
+		loginfail: 'ログインに失敗しました。メールアドレスとパスワードを確認してください',
 		notprivilege: '申し訳ありません。ログイン権限がありません',
 		captchaExpired: 'コードが期限切れ',
 	},
@@ -37,4 +37,7 @@ export default {
 		text: 'スマートフォンでスキャンして、すぐにログイン/登録',
 	},
 	signInText: 'お帰りなさい！',
+	email: {
+		emailPlaceholder: 'メールアドレスを入力してください',
+	}
 };

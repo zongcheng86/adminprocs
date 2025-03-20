@@ -348,6 +348,8 @@ export default {
 		projectProgress:"Progression du projet",
 		currentProgress:"Progression actuelle",
 		welcomein:'Bienvenue à l\'utilisation de Admin.NET - Un système de développement de permission général',
+		emailRequired:"L'e-mail ne peut pas être vide",
+		emailNotMatch:"L'e-mail doit être le même que le compte"
 	}
 };
 

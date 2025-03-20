@@ -348,6 +348,8 @@ export default {
 		projectProgress:"Postęp projektu",
 		currentProgress:"Aktualny postęp",
 		welcomein:'Witaj w użyciu Admin.NET - Ogólny system rozwoju uprawnień',
+		emailRequired:"Email nie może być pusty",
+		emailNotMatch:"Email musi być taki sam jak konto"
 	}
 };
 

@@ -348,5 +348,7 @@ export default {
 		projectProgress:"프로젝트 진행",
 		currentProgress:"현재 진행",
 		welcomein:'Admin.NET의 사용을 환영합니다 - 일반 권한 개발 프레임워크',
+		emailRequired:"이메일은 비어 있을 수 없습니다.",
+		emailNotMatch:"이메일은 계정과 동일해야 합니다."
 	}
 };

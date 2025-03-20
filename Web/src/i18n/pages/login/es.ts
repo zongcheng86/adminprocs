@@ -14,12 +14,12 @@ export default {
 		accountPlaceholder3: 'Por favor, introduce el código de verificación',
 		accountBtnText: 'Iniciar sesión',
 		lockTag: 'Bloqueo de mayúsculas activado',
-		accountneed: 'Por favor, introduce el nombre de usuario',
+		accountneed: 'Por favor, introduce el correo electrónico',
 		passwordneed: 'Por favor, introduce la contraseña',
 		codeNeed: 'Por favor, introduce el código de verificación',
 		splitslive: 'Por favor, mantén el deslizador',
 		success: 'Verificación superada',
-		loginfail: 'Inicio de sesión fallido, por favor, verifica tus credenciales',
+		loginfail: 'Inicio de sesión fallido, por favor, verifica tu correo electrónico o contraseña',
 		notprivilege: 'Lo siento, no tienes permiso para iniciar sesión',
 		captchaExpired: 'código expirado',
 	},
@@ -37,4 +37,7 @@ export default {
 		text: 'Abre el teléfono móvil para escanear y iniciar sesión/registrarte rápidamente',
 	},
 	signInText: '¡Bienvenido de nuevo!',
+	email: {
+		emailPlaceholder: 'Por favor, introduce el correo electrónico',
+	}
 };

@@ -14,12 +14,12 @@ export default {
 		accountPlaceholder3: 'Veuillez saisir le code de vérification',
 		accountBtnText: 'Se connecter',
 		lockTag: 'Blocage de majuscules activé',
-		accountneed: 'Veuillez saisir le nom d\'utilisateur',
+		accountneed: 'Veuillez saisir l\'adresse email',
 		passwordneed: 'Veuillez saisir le mot de passe',
 		codeNeed: 'Veuillez saisir le code de vérification',
 		splitslive: 'Veuillez maintenir le curseur',
 		success: 'Vérification réussie',
-		loginfail: 'Connexion échouée, veuillez vérifier vos informations de connexion',
+		loginfail: 'La connexion a échoué, veuillez vérifier votre email ou votre mot de passe',
 		notprivilege: 'Désolé, vous n\'avez pas de permission de connexion',
 		captchaExpired: 'code expiré',
 	},
@@ -37,4 +37,7 @@ export default {
 		text: 'Ouvrez votre téléphone mobile pour scanner et vous connecter/vous inscrire rapidement',
 	},
 	signInText: 'Bon retour parmi nous !',
+	email: {
+		emailPlaceholder: 'Veuillez saisir l\'adresse email',
+	}
 };

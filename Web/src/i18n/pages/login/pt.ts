@@ -14,12 +14,12 @@ export default {
 		accountPlaceholder3: 'Por favor, insira o código de verificação',
 		accountBtnText: 'Entrar',
 		lockTag: 'Bloqueio de maiúsculas ativado',
-		accountneed: 'Por favor, insira o nome de usuário',
+		accountneed: 'Por favor, insira o email',
 		passwordneed: 'Por favor, insira a senha',
 		codeNeed: 'Por favor, insira o código de verificação',
 		splitslive: 'Por favor, mantenha o deslizador',
 		success: 'Verificação superada',
-		loginfail: 'Login falhou, por favor, verifique suas credenciais',
+		loginfail: 'Login falhou, por favor, verifique seu email ou senha',
 		notprivilege: 'Desculpe, você não tem permissão para fazer login',
 		captchaExpired: 'código expirado',
 	},
@@ -37,4 +37,7 @@ export default {
 		text: 'Abra o celular para escanear e fazer login/cadastro rapidamente',
 	},
 	signInText: 'Bem-vindo de volta!',
+	email: {
+		emailPlaceholder: 'Por favor, insira o endereço de e-mail',
+	}
 };

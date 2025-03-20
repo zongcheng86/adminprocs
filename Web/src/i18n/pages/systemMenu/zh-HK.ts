@@ -348,6 +348,8 @@ export default {
 		projectProgress:"項目進度",
 		currentProgress:"當前進度",
 		welcomein:'歡迎使用 Admin.NET - 通用權限開發框架',
+		emailRequired:"電子郵件不能為空",
+		emailNotMatch:"電子郵件與帳號必須相同"
 	}	
 };
 

@@ -347,6 +347,8 @@ export default {
 		realTimeIncome:"实时收入",
 		projectProgress:"项目进度",
 		currentProgress:"当前进度",
-		welcomein:'欢迎使用 Admin.NET 通用权限开发框架'
+		welcomein:'欢迎使用 Admin.NET 通用权限开发框架',
+		emailRequired:"邮箱不能为空",
+		emailNotMatch:"邮箱与账号必须要相同"
 	}
 };
