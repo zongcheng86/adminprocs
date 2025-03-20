@@ -214,7 +214,5 @@
     "邮箱已经存在":"Email existiert bereits",
     "邮箱不能为空":"Email darf nicht leer sein",
     "发送唯一验证码":"Senden Sie einen einzigartigen Bestätigungscode",
-    "验证邮箱验证码":"Bestätigen Sie den Email-Bestätigungscode",
-    "EmailRegisterSuccess":"Glückwunsch! ProjectZoom-Registrierung erfolgreich!",
-    "EmailRegisterSuccessHtmlBody":"<table role='presentation' width='100%' cellspacing='0' cellpadding='0' border='0' style='background-color:#d2cfcf; padding:20px;'><tr><td align='center'><table role='presentation' width='100%' cellspacing='0' cellpadding='0' border='0' style='background-color:#fff; border-radius:10px; padding:20px;'><tr><td align='center'><img src='https://api.projectzoom.com.au/upload/1300000000001/logo.jpg' alt='Project Zoom Logo' width='128' height='128' style='display:block; margin:0 auto;'></td></tr><tr><td align='center' style='padding:20px;'><h2>Glückwunsch! ProjectZoom-Registrierung erfolgreich!</h2><p style='color:#666; line-height:30px;text-align:start;'>ProjectZoom bietet Ihnen eine vereinfachte Möglichkeit zur Verwaltung von Dokumentationen, Kommunikation und Berichten für Bau-, Immobilien- und Facility-Management-Projekte, damit Ihre Arbeit effizienter und intelligenter wird.</p><hr style='border-top:1px solid #666;'><p>Bitte merken Sie sich Ihr Konto: {0}, Passwort: {1}. Bitte bewahren Sie diese E-Mail auf, um sie bei Bedarf nachzulesen.<br></p><p style='color:#666;'>Sie können auch die Desktop-Version und die App auf der Website herunterladen.</p><p><a style='text-decoration: none;' href='https://www.projectzoom.com.au' target='_blank'>👉 Jetzt ansehen</a></p></td></tr></table></td></tr></table>"
+    "验证邮箱验证码":"Bestätigen Sie den Email-Bestätigungscode"
 }
