@@ -101,12 +101,15 @@ public class SysDbBackupService : IDynamicApiController, ITransient
             case DbType.MySql:
                 ext = "sql";
                 break;
+
             case DbType.SqlServer:
                 ext = "bak";
                 break;
+
             case DbType.Sqlite:
                 ext = "db";
                 break;
+
             case DbType.PostgreSQL:
                 ext = "sql";
                 break;
@@ -120,6 +123,7 @@ public class SysDbBackupService : IDynamicApiController, ITransient
             case DbType.MySql or DbType.Sqlite or DbType.SqlServer:
                 await Task.Run(() => { db.DbMaintenance.BackupDataBase(db.Ado.Connection.Database, path); });
                 break;
+
             case DbType.PostgreSQL:
                 {
                     var fileStreamResult = (FileStreamResult)(await _databaseService.BackupDatabase());
@@ -158,7 +162,7 @@ public class SysDbBackupService : IDynamicApiController, ITransient
             }
         }
     }
-    
+
     /// <summary>
     /// 下载备份 🔖
     /// </summary>

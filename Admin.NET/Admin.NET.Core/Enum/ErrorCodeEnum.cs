@@ -768,7 +768,7 @@ public enum ErrorCodeEnum
     /// </summary>
     [ErrorCodeItemMetadata("实体文件不存在或匹配不到。如果是刚刚生成的实体，请重启服务后再试")]
     db1003,
-    
+
     /// <summary>
     /// 数据库类型：{0} 不支持备份
     /// </summary>
