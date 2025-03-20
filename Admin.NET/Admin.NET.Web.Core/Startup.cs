@@ -62,7 +62,7 @@ public class Startup : AppStartup
                     return Task.CompletedTask;
                 }
             };
-        }).AddSignatureAuthentication(options =>  // 添加 Signature 身份验证
+        }).AddSignatureAuthentication(options => // 添加 Signature 身份验证
         {
             options.Events = SysOpenAccessService.GetSignatureAuthenticationEventImpl();
         });
@@ -106,7 +106,6 @@ public class Startup : AppStartup
             // setting.DateParseHandling = DateParseHandling.None; // 解决DateTimeOffset异常
             // setting.Converters.Add(new IsoDateTimeConverter { DateTimeStyles = DateTimeStyles.AssumeUniversal }); // 解决DateTimeOffset异常
         }
-        ;
 
         services.AddControllersWithViews()
             .AddAppLocalization(settings => { services.AddJsonLocalization(options => options.ResourcesPath = settings.ResourcesPath); }) // 集成第三方多语言配置
@@ -183,10 +182,7 @@ public class Startup : AppStartup
                     HostName = eventBusOpt.RabbitMQ.HostName,
                     Port = eventBusOpt.RabbitMQ.Port
                 }, "adminnet_eventsource_queue", 3000);
-                options.ReplaceStorerOrFallback(serviceProvider =>
-                {
-                    return rbmqEventSourceStorer;
-                });
+                options.ReplaceStorerOrFallback(serviceProvider => { return rbmqEventSourceStorer; });
             }
         });
 
@@ -245,7 +241,7 @@ public class Startup : AppStartup
                 "application/xhtml+xml",
                 "application/atom+xml",
                 "image/svg+xml"
-             ]);
+            ]);
         });
 
         // 注册虚拟文件系统服务
@@ -322,7 +318,7 @@ public class Startup : AppStartup
                 {
                     FileProvider = new PhysicalFileProvider(Path.Combine(env.ContentRootPath, "wwwroot")),
                     // RequestPath = "/static",
-                    ServeUnknownFileTypes = true,  // 允许服务未知文件类型，以便能处理.dll这种非默认的静态文件类型
+                    ServeUnknownFileTypes = true, // 允许服务未知文件类型，以便能处理.dll这种非默认的静态文件类型
                     // DefaultContentType = "application/octet-stream" // 为未知文件类型设置一个通用的内容类型
                     DefaultContentType = value
                 });
@@ -385,7 +381,7 @@ public class Startup : AppStartup
         // 任务调度看板
         app.UseScheduleUI(options =>
         {
-            options.RequestPath = "/schedule";  // 必须以 / 开头且不以 / 结尾
+            options.RequestPath = "/schedule"; // 必须以 / 开头且不以 / 结尾
             options.DisableOnProduction = true; // 生产环境关闭
             options.DisplayEmptyTriggerJobs = true; // 是否显示空作业触发器的作业
             options.DisplayHead = false; // 是否显示页头

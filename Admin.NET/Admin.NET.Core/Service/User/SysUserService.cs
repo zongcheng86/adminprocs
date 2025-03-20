@@ -195,7 +195,7 @@ public class SysUserService : IDynamicApiController, ITransient
         if (isOpenAccessUser) throw Oops.Oh(ErrorCodeEnum.D1030);
 
         // 设置账号Token黑名单
-        await SetUserBalckList(user, StatusEnum.Disable);
+        await SetUserBlackList(user, StatusEnum.Disable);
 
         await _sysUserRep.DeleteAsync(user);
 
@@ -256,7 +256,7 @@ public class SysUserService : IDynamicApiController, ITransient
             throw Oops.Oh(ErrorCodeEnum.D3005);
 
         // 设置账号Token黑名单
-        await SetUserBalckList(user, input.Status);
+        await SetUserBlackList(user, input.Status);
 
         user.Status = input.Status;
         var rows = await _sysUserRep.AsUpdateable(user).UpdateColumns(u => new { u.Status }).ExecuteCommandAsync();
@@ -274,7 +274,7 @@ public class SysUserService : IDynamicApiController, ITransient
     /// <param name="status"></param>
     /// <returns></returns>
     [NonAction]
-    private async Task SetUserBalckList(SysUser user, StatusEnum status)
+    private async Task SetUserBlackList(SysUser user, StatusEnum status)
     {
         // 禁用账号则增加黑名单，启用账号则移除黑名单
         var sysCacheService = App.GetRequiredService<SysCacheService>();

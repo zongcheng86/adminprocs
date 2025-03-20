@@ -127,11 +127,6 @@ public class ConfigConst
     public const string SysDefaultGroup = "Default";
 
     /// <summary>
-    /// WebConfig 分组
-    /// </summary>
-    public const string SysWebConfigGroup = "WebConfig";
-
-    /// <summary>
     /// 系统图标
     /// </summary>
     public const string SysWebLogo = "sys_web_logo";

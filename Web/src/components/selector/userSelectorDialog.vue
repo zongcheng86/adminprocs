@@ -56,7 +56,7 @@
 			</el-col>
 			<el-col :span="6">
 				<p class="tip">已选中列表</p>
-				<el-table ref="selectedTable" :data="checkedUsersList" border style="height: 60vh">
+				<el-table ref="selectedTable" :data="checkedUsersList" border class="boxHeight">
 					<el-table-column label="操作" width="60" align="center" class-name="small-padding fixed-width">
 						<template #default="scope">
 							<div @click="handleRemove(scope.row)" style="border: 1px dashed red">
@@ -225,7 +225,7 @@ const closeDialog = () => {
 }
 
 .boxHeight {
-	height: 60vh;
+	height: calc(100% - 40px);
 	overflow-y: scroll;
 	overflow-x: hidden;
 }
