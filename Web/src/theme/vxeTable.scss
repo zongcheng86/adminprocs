@@ -125,3 +125,13 @@
 	background-color: var(--el-color-primary) !important;
 	color: white !important;
 }
+
+.vxe-modal--container {
+	margin: -1px !important;
+}
+
+.vxe-modal--zoom-btn:hover,
+.vxe-modal--close-btn:hover {
+	color: red !important;
+}
+
