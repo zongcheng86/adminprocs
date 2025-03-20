@@ -28,6 +28,7 @@
 				</template>
 				<template #row_buttons="{ row }">
 					<el-button icon="ele-Delete" text type="danger" v-auth="'dbBackup/delete'" @click="handleDelete(row)"> 删除 </el-button>
+					<el-button icon="ele-Download" text type="primary" @click="handleDownload(row)"> 下载 </el-button>
 				</template>
 			</vxe-grid>
 		</el-card>
@@ -126,6 +127,23 @@ const handleDelete = async (row: any) => {
 	} finally {
 		state.loading = false;
 	}
+};
+
+// 下载备份
+const handleDownload = (row: any) => {
+	const baseUrl = import.meta.env.VITE_API_URL;
+	let url = `${baseUrl}/api/sysDbBackup/download/${row.fileName}`;
+
+	const tempLink = document.createElement('a');
+	tempLink.style.display = 'none';
+	tempLink.href = url;
+	tempLink.setAttribute('download', row.fileName);
+	if (typeof tempLink.download === 'undefined') {
+		tempLink.setAttribute('target', '_blank');
+	}
+	document.body.appendChild(tempLink);
+	tempLink.click();
+	document.body.removeChild(tempLink);
 };
 </script>
 

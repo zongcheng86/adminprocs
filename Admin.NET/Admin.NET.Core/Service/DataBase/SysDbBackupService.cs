@@ -50,6 +50,8 @@ public class SysDbBackupService : IDynamicApiController, ITransient
                 });
             }
 
+            dbBackupList = dbBackupList.OrderByDescending(u => u.CreateTime).ToList();
+
             return dbBackupList;
         }
         catch
@@ -155,5 +157,20 @@ public class SysDbBackupService : IDynamicApiController, ITransient
                 }
             }
         }
+    }
+    
+    /// <summary>
+    /// 下载备份 🔖
+    /// </summary>
+    /// <param name="fileName"></param>
+    [ApiDescriptionSettings(Name = "Download"), HttpGet]
+    [DisplayName("下载备份")]
+    [AllowAnonymous]
+    [NonUnify]
+    public IActionResult Download(string fileName)
+    {
+        var path = Path.Combine(_backupDir, fileName);
+        var fs = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.ReadWrite);
+        return new FileStreamResult(fs, "application/octet-stream") { FileDownloadName = fileName };
     }
 }
