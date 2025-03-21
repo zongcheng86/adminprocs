@@ -137,7 +137,7 @@ export const useThemeConfig = defineStore('themeConfig', {
 			// 网站主标题（菜单导航、浏览器当前网页标题）
 			globalTitle: 'Admin.NET.Pro',
 			// 网站副标题（登录页顶部文字）
-			globalViceTitle: 'Admin.NET.Pro',
+			globalViceTitle: 'Admin.NET',
 			// 网站副标题（登录页顶部文字）
 			globalViceTitleMsg: '站在巨人肩膀上的 .NET 通用权限开发框架',
 			// 版权和备案文字

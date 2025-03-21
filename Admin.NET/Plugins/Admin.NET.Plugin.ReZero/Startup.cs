@@ -50,6 +50,9 @@ public class Startup : AppStartup
         {
             api.EnableSuperApi(superAPIOption);
         });
+
+        // 初始化Admin.NET默认模板
+        RezeroTemplate.InitTemplate();
     }
 
     public void Configure(IApplicationBuilder app, IWebHostEnvironment env)
