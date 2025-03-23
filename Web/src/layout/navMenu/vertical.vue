@@ -1,6 +1,5 @@
 <template>
-	<el-menu router :default-active="state.defaultActive" background-color="transparent" :collapse="state.isCollapse"
-		:unique-opened="getThemeConfig.isUniqueOpened" :collapse-transition="false">
+	<el-menu router :default-active="state.defaultActive" background-color="transparent" :collapse="state.isCollapse" :unique-opened="getThemeConfig.isUniqueOpened" :collapse-transition="false">
 		<template v-for="val in menuLists">
 			<el-sub-menu :index="val.path" v-if="val.children && val.children.length > 0" :key="val.path">
 				<template #title>

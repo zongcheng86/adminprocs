@@ -69,15 +69,14 @@
 			<div class="font12 mt30 login-animation4 login-msg">{{ $t('message.mobile.msgText') }}</div>
 			<div class="change-language">
 				<div class="change-language-title">{{ $t('message.account.changeLanguage') }}:</div>
-				<div style="cursor: pointer;">
+				<div style="cursor: pointer">
 					<el-dropdown size="small" :show-timeout="70" :hide-timeout="50" trigger="click" @command="onLanguageChange" placement="top-end">
-						<div class="layout-navbars-breadcrumb-user-icon" style="margin-left: 5px;">
-							<FlagIcon :code="currentCountryCode"  :size="18" :title="$t('message.user.title1')" />
+						<div class="layout-navbars-breadcrumb-user-icon" style="margin-left: 5px">
+							<FlagIcon :code="currentCountryCode" :size="18" :title="$t('message.user.title1')" />
 						</div>
 						<template #dropdown>
 							<el-dropdown-menu>
-								<el-dropdown-item v-for="(value, key) in languageList" :key="key" :command="key"
-									:disabled="state.disabledI18n === key">
+								<el-dropdown-item v-for="(value, key) in languageList" :key="key" :command="key" :disabled="state.disabledI18n === key">
 									<div class="flex items-center">
 										<div class="mr-2">
 											<FlagIcon :code="getCountryCode(key)" :size="18" />

@@ -56,11 +56,11 @@ import viVN from 'vxe-table/lib/locale/lang/vi-VN';
 
 // 定义变量内容
 const messages = {};
-const element ={ 
-	en: enLocale, 
-	'zh-CN': zhcnLocale, 
+const element = {
+	'zh-CN': zhcnLocale,
 	'zh-TW': zhtwLocale,
 	'zh-HK': zhhkLocale,
+	en: enLocale,
 	de: deLocale,
 	es: esLocale,
 	fi: fiLocale,
@@ -78,11 +78,11 @@ const element ={
 	vi: viVNLocale,
 };
 
-const vxe = { 
-	en: enUS, 
-	'zh-CN': zhCN, 
+const vxe = {
+	'zh-CN': zhCN,
 	'zh-TW': zhTW,
 	'zh-HK': zhHK,
+	en: enUS,
 	de: deDE,
 	es: esES,
 	fi: fiFI,
@@ -101,25 +101,25 @@ const vxe = {
 };
 
 export const languageList = {
-	'de': 'Deutsch',
-	'en': 'English',
-	'es': 'Español',
-	'fi': 'Suomeksi',
-	'fr': 'Français',
-	'it': 'Italiano',
-	'ja': '日本語',
-	'ko': '한국어',
-	'no': 'Norsk',
-	'pl': 'Polski',
-	'pt': 'Português',
-	'ru': 'Русский',
 	'zh-CN': '简体中文',
 	'zh-TW': '繁體中文(台灣)',
 	'zh-HK': '繁體中文(香港)',
-	'th': 'ไทย',
-	'id': 'Indonesia',
-	'ms': 'Malaysia',
-	'vi': 'Việt Nam',
+	en: 'English',
+	de: 'Deutsch',
+	es: 'Español',
+	fi: 'Suomeksi',
+	fr: 'Français',
+	it: 'Italiano',
+	ja: '日本語',
+	ko: '한국어',
+	no: 'Norsk',
+	pl: 'Polski',
+	pt: 'Português',
+	ru: 'Русский',
+	th: 'ไทย',
+	id: 'Indonesia',
+	ms: 'Malaysia',
+	vi: 'Việt Nam',
 };
 
 const itemize = { en: [], 'zh-CN': [], 'zh-TW': [], 'zh-HK': [], de: [], es: [], fi: [], fr: [], it: [], ja: [], ko: [], no: [], pl: [], pt: [], ru: [], th: [], id: [], ms: [], vi: [] };
@@ -151,7 +151,6 @@ for (const key in itemize) {
 	};
 }
 
-
 // 读取 pinia 默认语言
 const stores = useThemeConfig(pinia);
 const { themeConfig } = storeToRefs(stores);
@@ -165,33 +164,33 @@ export const i18n = createI18n({
 	silentFallbackWarn: true,
 	fallbackWarn: false,
 	locale: themeConfig.value.globalI18n,
-	fallbackLocale: "zh-CN",
+	fallbackLocale: 'zh-CN',
 	messages,
 	globalInjection: true,
 });
 
 //iso 3166-1 国家代码
 export const iso_3166_1_CountryList = {
-	'de': 'de',
-	'en': 'us',
-	'es': 'es',
-	'fi': 'fi',
-	'fr': 'fr',
-	'it': 'it',
-	'ja': 'jp',
-	'ko': 'kr',
-	'no': 'no',
-	'pl': 'pl',
-	'pt': 'pt',
-	'ru': 'ru',
+	de: 'de',
+	en: 'us',
+	es: 'es',
+	fi: 'fi',
+	fr: 'fr',
+	it: 'it',
+	ja: 'jp',
+	ko: 'kr',
+	no: 'no',
+	pl: 'pl',
+	pt: 'pt',
+	ru: 'ru',
 	'zh-CN': 'cn',
 	'zh-TW': 'tw',
 	'zh-HK': 'hk',
-	'th': 'th',
-	'id': 'id',
-	'ms': 'ms',
-	'vi': 'vi',
-}
+	th: 'th',
+	id: 'id',
+	ms: 'ms',
+	vi: 'vi',
+};
 
 /**
  * 获取国家代码
@@ -200,4 +199,4 @@ export const iso_3166_1_CountryList = {
  */
 export const getCountryCode = (locale: string) => {
 	return iso_3166_1_CountryList[locale as keyof typeof iso_3166_1_CountryList] as CountryCode;
-}
+};
