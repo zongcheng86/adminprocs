@@ -117,11 +117,15 @@ export async function getBackEndControlRoutes() {
 	// 	}, 3000);
 	// }
 	let resData = res.data.result;
-	recursive(resData);
+	// recursive(resData);
 
 	return resData;
 }
 
+/**
+ * 改成前端国际化，此方法作废
+ * @param resData
+ */
 function recursive(resData: any) {
 	if (resData && resData.length > 0) {
 		resData.forEach((item: any) => {

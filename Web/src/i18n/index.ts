@@ -32,6 +32,7 @@ import zhhkLocale from 'element-plus/es/locale/lang/zh-tw';
 import ththLocale from 'element-plus/es/locale/lang/th';
 import idIDLocale from 'element-plus/es/locale/lang/id';
 import msMYLocale from 'element-plus/es/locale/lang/ms';
+import viVNLocale from 'element-plus/es/locale/lang/vi';
 
 import enUS from 'vxe-table/lib/locale/lang/en-US';
 import deDE from 'vxe-table/lib/locale/lang/de-DE.js';
@@ -51,6 +52,7 @@ import zhTW from 'vxe-table/lib/locale/lang/zh-TW';
 import thTH from 'vxe-table/lib/locale/lang/th-TH';
 import idID from 'vxe-table/lib/locale/lang/en-US';
 import msMY from 'vxe-table/lib/locale/lang/en-US';
+import viVN from 'vxe-table/lib/locale/lang/vi-VN';
 
 // 定义变量内容
 const messages = {};
@@ -73,6 +75,7 @@ const element ={
 	th: ththLocale,
 	id: idIDLocale,
 	ms: msMYLocale,
+	vi: viVNLocale,
 };
 
 const vxe = { 
@@ -94,6 +97,7 @@ const vxe = {
 	th: thTH,
 	id: idID,
 	ms: msMY,
+	vi: viVN,
 };
 
 export const languageList = {
@@ -115,9 +119,10 @@ export const languageList = {
 	'th': 'ไทย',
 	'id': 'Indonesia',
 	'ms': 'Malaysia',
+	'vi': 'Việt Nam',
 };
 
-const itemize = { en: [], 'zh-CN': [], 'zh-TW': [], 'zh-HK': [], de: [], es: [], fi: [], fr: [], it: [], ja: [], ko: [], no: [], pl: [], pt: [], ru: [], th: [], id: [], ms: [] };
+const itemize = { en: [], 'zh-CN': [], 'zh-TW': [], 'zh-HK': [], de: [], es: [], fi: [], fr: [], it: [], ja: [], ko: [], no: [], pl: [], pt: [], ru: [], th: [], id: [], ms: [], vi: [] };
 const modules: Record<string, any> = import.meta.glob('./**/*.ts', { eager: true });
 
 // 对自动引入的 modules 进行分类 en、zh-cn、zh-tw
@@ -185,6 +190,7 @@ export const iso_3166_1_CountryList = {
 	'th': 'th',
 	'id': 'id',
 	'ms': 'ms',
+	'vi': 'vi',
 }
 
 /**
