@@ -22,6 +22,7 @@ export default {
 		loginfail: '登入失敗，請檢查帳號或密碼！',
 		notprivilege: '抱歉，您沒有登入權限',
 		captchaExpired: '驗證碼已過期',
+		changeLanguage: '切換語言',
 	},
 	mobile: {
 		placeholder1: '請輸入手機號',

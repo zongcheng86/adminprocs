@@ -22,6 +22,7 @@ export default {
 		loginfail: 'Login gagal, silakan periksa email atau kata sandi Anda!',
 		notprivilege: 'Maaf, Anda tidak memiliki izin login',
 		captchaExpired: 'kode kedaluwarsa',
+		changeLanguage: 'Ubah bahasa',
 	},
 	mobile: {
 		placeholder1: 'Silakan masukkan nomor ponsel',

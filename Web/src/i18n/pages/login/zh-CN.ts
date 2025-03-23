@@ -22,6 +22,7 @@ export default {
 		notprivilege: '抱歉，您没有登录权限',
 		success: '验证通过',
 		captchaExpired: '验证码已过期',
+		changeLanguage: '切换语言',
 	},
 	mobile: {
 		placeholder1: '请输入手机号',

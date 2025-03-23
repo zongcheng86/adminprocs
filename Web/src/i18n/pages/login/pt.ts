@@ -22,6 +22,7 @@ export default {
 		loginfail: 'Login falhou, por favor, verifique seu email ou senha',
 		notprivilege: 'Desculpe, você não tem permissão para fazer login',
 		captchaExpired: 'código expirado',
+		changeLanguage: 'Mudar idioma',
 	},
 	mobile: {
 		placeholder1: 'Por favor, insira o número do celular',

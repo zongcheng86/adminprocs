@@ -22,6 +22,7 @@ export default {
 		loginfail: 'Login failed, please check your email or password!',
 		notprivilege: 'Sorry, you do not have login permission',
 		captchaExpired: 'code expired',
+		changeLanguage: 'Change Language',
 	},
 	mobile: {
 		placeholder1: 'Please input mobile phone number',

@@ -22,6 +22,7 @@ export default {
 		loginfail: 'Kirjautuminen epäonnistui, tarkista käyttäjätunnus ja salasana',
 		notprivilege: 'Anteeksi, sinulla ei ole kirjautumisluottoa',
 		captchaExpired: 'koodi vanhentunut',
+		changeLanguage: 'Kieli vaihtaa',
 	},
 	mobile: {
 		placeholder1: 'Syötä matkapuhelinnumero',

@@ -22,6 +22,7 @@ export default {
 		loginfail: 'Innlogging feilet, vennligst sjekk ditt brukernavn eller passord',
 		notprivilege: 'Beklager, du har ikke tilgang til å logge inn',
 		captchaExpired: 'koden utløpt',
+		changeLanguage: 'Endre språk',
 	},
 	mobile: {
 		placeholder1: 'Vennligst skriv inn mobilnummer',

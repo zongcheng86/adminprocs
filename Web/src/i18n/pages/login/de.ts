@@ -22,6 +22,7 @@ export default {
 		loginfail: 'Anmeldung fehlgeschlagen, bitte überprüfen Sie Ihre E-Mail-Adresse oder Ihr Passwort',
 		notprivilege: 'Entschuldigung, Sie haben keine Anmeldeberechtigung',
 		captchaExpired: 'Code abgelaufen',
+		changeLanguage: 'Sprache wechseln',
 	},
 	mobile: {
 		placeholder1: 'Bitte Mobiltelefonnummer eingeben',

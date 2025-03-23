@@ -22,6 +22,7 @@ export default {
 		loginfail: 'Logowanie nie powiodło się, sprawdź swoją nazwę użytkownika lub hasło',
 		notprivilege: 'Przepraszamy, nie masz uprawnień do logowania',
 		captchaExpired: 'kod wygasł',
+		changeLanguage: 'Zmień język',
 	},
 	mobile: {
 		placeholder1: 'Proszę wprowadzić numer telefonu komórkowego',

@@ -22,6 +22,7 @@ export default {
 		loginfail: 'Inicio de sesión fallido, por favor, verifica tu correo electrónico o contraseña',
 		notprivilege: 'Lo siento, no tienes permiso para iniciar sesión',
 		captchaExpired: 'código expirado',
+		changeLanguage: 'Cambiar idioma',
 	},
 	mobile: {
 		placeholder1: 'Por favor, introduce el número de teléfono móvil',

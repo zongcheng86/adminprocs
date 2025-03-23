@@ -22,6 +22,7 @@ export default {
 		loginfail: 'ログインに失敗しました。メールアドレスとパスワードを確認してください',
 		notprivilege: '申し訳ありません。ログイン権限がありません',
 		captchaExpired: 'コードが期限切れ',
+		changeLanguage: '言語を変更',
 	},
 	mobile: {
 		placeholder1: '携帯電話番号を入力してください',

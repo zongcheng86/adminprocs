@@ -22,6 +22,7 @@ export default {
 		loginfail: '로그인에 실패했습니다. 이메일 또는 비밀번호를 확인해 주세요',
 		notprivilege: '죄송합니다. 로그인 권한이 없습니다',
 		captchaExpired: '코드가 만료됨',
+		changeLanguage: '언어 변경',
 	},
 	mobile: {
 		placeholder1: '휴대폰 번호를 입력해 주세요',

@@ -22,6 +22,7 @@ export default {
 		loginfail: 'Accesso fallito, per favore controlla email o password',
 		notprivilege: 'Scusa, non hai permesso di accesso',
 		captchaExpired: 'codice scaduto',
+		changeLanguage: 'Cambia lingua',
 	},
 	mobile: {
 		placeholder1: 'Inserisci il numero di cellulare',

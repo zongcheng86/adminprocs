@@ -22,6 +22,7 @@ export default {
 		loginfail: 'La connexion a échoué, veuillez vérifier votre email ou votre mot de passe',
 		notprivilege: 'Désolé, vous n\'avez pas de permission de connexion',
 		captchaExpired: 'code expiré',
+		changeLanguage: 'Changer de langue',
 	},
 	mobile: {
 		placeholder1: 'Veuillez saisir le numéro de téléphone mobile',

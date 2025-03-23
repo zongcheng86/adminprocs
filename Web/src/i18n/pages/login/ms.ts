@@ -21,6 +21,7 @@ export default {
 		loginfail: 'Log masuk gagal, sila periksa email atau kata laluan anda!',
 		notprivilege: 'Maaf, anda tidak mempunyai kebenaran log masuk',
 		captchaExpired: 'kod tamat tempoh',
+		changeLanguage: 'Tukar bahasa',
 	},
 	mobile: {
 		placeholder1: 'Sila masukkan nombor telefon bimbit',
