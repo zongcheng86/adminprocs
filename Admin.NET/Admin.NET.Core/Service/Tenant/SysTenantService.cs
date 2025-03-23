@@ -23,6 +23,7 @@ public class SysTenantService : IDynamicApiController, ITransient
     private readonly SqlSugarRepository<SysUserRole> _userRoleRep;
     private readonly SqlSugarRepository<SysFile> _fileRep;
     private readonly SysUserRoleService _sysUserRoleService;
+    private readonly SysRoleService _sysRoleService;
     private readonly SysRoleMenuService _sysRoleMenuService;
     private readonly SysConfigService _sysConfigService;
     private readonly SysCacheService _sysCacheService;
@@ -40,6 +41,7 @@ public class SysTenantService : IDynamicApiController, ITransient
         SqlSugarRepository<SysUserRole> userRoleRep,
         SqlSugarRepository<SysFile> fileRep,
         SysUserRoleService sysUserRoleService,
+        SysRoleService sysRoleService,
         SysRoleMenuService sysRoleMenuService,
         SysConfigService sysConfigService,
         SysCacheService sysCacheService,
@@ -57,6 +59,7 @@ public class SysTenantService : IDynamicApiController, ITransient
         _userRoleRep = userRoleRep;
         _fileRep = fileRep;
         _sysUserRoleService = sysUserRoleService;
+        _sysRoleService = sysRoleService;
         _sysRoleMenuService = sysRoleMenuService;
         _sysConfigService = sysConfigService;
         _sysCacheService = sysCacheService;
@@ -345,6 +348,7 @@ public class SysTenantService : IDynamicApiController, ITransient
             default:
                 throw Oops.Oh(ErrorCodeEnum.D3004);
         }
+
         // 从库配置判断
         if (input.TenantType == TenantTypeEnum.Db && !string.IsNullOrWhiteSpace(input.SlaveConnections) && !JSON.IsValid(input.SlaveConnections, true))
             throw Oops.Oh(ErrorCodeEnum.D1302);
@@ -379,6 +383,8 @@ public class SysTenantService : IDynamicApiController, ITransient
 
         input.Id = adminRole.Id; // 重置租户管理员角色Id
         await _sysRoleMenuService.GrantRoleMenu(input);
+
+        await _sysRoleService.ClearUserApiCache(input.Id);
     }
 
     /// <summary>
@@ -440,6 +446,7 @@ public class SysTenantService : IDynamicApiController, ITransient
             if (!string.IsNullOrWhiteSpace(tenant.Connection))
                 tenant.Connection = CryptogramUtil.SM2Encrypt(tenant.Connection);
         }
+
         _sysCacheService.Set(CacheConst.KeyTenant, tenantList);
     }
 
