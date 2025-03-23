@@ -57,6 +57,18 @@ export default {
         账号管理: 'Gestione Account',
         通知公告: 'Annunci',
         配置参数: 'Parametri di Configurazione',
-        重置密码: 'Reimposta Password'
+        重置密码: 'Reimposta Password',
+        三方账号: 'Account di Terze Parti',
+        AD域配置: 'Configurazione Dominio AD',
+        系统监控: 'Monitoraggio Sistema',
+        行政区划: 'Divisioni Amministrative',
+        动态插件: 'Plugin Dinamici',
+        更新日志: 'Registro Aggiornamenti',
+        微信支付: 'Pagamento WeChat',
+        超级API: 'Super API',
+        帮助文档: 'Aiuto',
+        框架教程: 'Tutorial Framework',
+        SqlSugar: 'SqlSugar',
+        关于项目: 'Info'
     }
 }

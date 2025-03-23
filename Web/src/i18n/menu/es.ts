@@ -57,6 +57,18 @@ export default {
         账号管理: 'Gestión de Cuentas',
         通知公告: 'Anuncios',
         配置参数: 'Parámetros de Configuración',
-        重置密码: 'Restablecer Contraseña'
+        重置密码: 'Restablecer Contraseña',
+        三方账号: 'Cuenta de Terceros',
+        AD域配置: 'Configuración de Dominio AD',
+        系统监控: 'Monitoreo del Sistema',
+        行政区划: 'Divisiones Administrativas',
+        动态插件: 'Plugins Dinámicos',
+        更新日志: 'Registro de Actualizaciones',
+        微信支付: 'Pago WeChat',
+        超级API: 'Super API',
+        帮助文档: 'Ayuda',
+        框架教程: 'Tutorial del Framework',
+        SqlSugar: 'SqlSugar',
+        关于项目: 'Acerca de'
     }
 }

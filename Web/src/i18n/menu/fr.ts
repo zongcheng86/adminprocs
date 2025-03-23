@@ -57,6 +57,18 @@ export default {
         账号管理: 'Gestion des Comptes',
         通知公告: 'Annonces',
         配置参数: 'Paramètres de Configuration',
-        重置密码: 'Réinitialiser le Mot de Passe'
+        重置密码: 'Réinitialiser le Mot de Passe',
+        三方账号: 'Compte Tiers',
+        AD域配置: 'Configuration du Domaine AD',
+        系统监控: 'Surveillance du Système',
+        行政区划: 'Divisions Administratives',
+        动态插件: 'Plugins Dynamiques',
+        更新日志: 'Journal des Mises à Jour',
+        微信支付: 'Paiement WeChat',
+        超级API: 'Super API',
+        帮助文档: 'Aide',
+        框架教程: 'Tutoriel du Framework',
+        SqlSugar: 'SqlSugar',
+        关于项目: 'À Propos'
     }
 }

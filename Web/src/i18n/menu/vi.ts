@@ -57,6 +57,18 @@ export default {
         账号管理: 'Quản lý tài khoản',
         通知公告: 'Thông báo',
         配置参数: 'Tham số cấu hình',
-        重置密码: 'Đặt lại mật khẩu'
+        重置密码: 'Đặt lại mật khẩu',
+        三方账号: 'Tài khoản bên thứ ba',
+        AD域配置: 'Cấu hình miền AD',
+        系统监控: 'Giám sát hệ thống',
+        行政区划: 'Phân chia hành chính',
+        动态插件: 'Plugin động',
+        更新日志: 'Nhật ký cập nhật',
+        微信支付: 'Thanh toán WeChat',
+        超级API: 'Super API',
+        帮助文档: 'Trợ giúp',
+        框架教程: 'Hướng dẫn framework',
+        SqlSugar: 'SqlSugar',
+        关于项目: 'Giới thiệu'
     }
 }

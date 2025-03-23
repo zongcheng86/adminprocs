@@ -57,6 +57,18 @@ export default {
         账号管理: 'Kontoadministrasjon',
         通知公告: 'Kunngjøringer',
         配置参数: 'Konfigurasjonsparametere',
-        重置密码: 'Tilbakestill passord'
+        重置密码: 'Tilbakestill passord',
+        三方账号: 'Tredjepartskonto',
+        AD域配置: 'AD-domenekonfigurasjon',
+        系统监控: 'Systemovervåking',
+        行政区划: 'Administrative inndelinger',
+        动态插件: 'Dynamiske plugins',
+        更新日志: 'Oppdateringslogg',
+        微信支付: 'WeChat-betaling',
+        超级API: 'Super-API',
+        帮助文档: 'Hjelp',
+        框架教程: 'Rammeverktutorial',
+        SqlSugar: 'SqlSugar',
+        关于项目: 'Om'
     }
 }

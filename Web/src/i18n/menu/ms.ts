@@ -57,6 +57,18 @@ export default {
         账号管理: 'Pengurusan Akaun',
         通知公告: 'Pengumuman',
         配置参数: 'Parameter Konfigurasi',
-        重置密码: 'Tetapkan Semula Kata Laluan'
+        重置密码: 'Tetapkan Semula Kata Laluan',
+        三方账号: 'Akaun Pihak Ketiga',
+        AD域配置: 'Konfigurasi Domain AD',
+        系统监控: 'Pemantauan Sistem',
+        行政区划: 'Pembahagian Pentadbiran',
+        动态插件: 'Plugin Dinamik',
+        更新日志: 'Log Kemaskini',
+        微信支付: 'Pembayaran WeChat',
+        超级API: 'Super API',
+        帮助文档: 'Bantuan',
+        框架教程: 'Tutorial Rangka Kerja',
+        SqlSugar: 'SqlSugar',
+        关于项目: 'Tentang'
     }
 }
