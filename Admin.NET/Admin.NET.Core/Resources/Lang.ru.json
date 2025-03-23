@@ -214,5 +214,8 @@
     "邮箱已经存在": "Email уже существует",
     "邮箱不能为空": "Email не может быть пустым",
     "发送唯一验证码": "Отправить уникальный код подтверждения",
-    "验证邮箱验证码": "Проверить код подтверждения электронной почты"
+    "验证邮箱验证码": "Проверить код подтверждения электронной почты",
+    "EmailRegisterSuccess":"Добро пожаловать в Project Zoom",
+    "EmailRegisterSuccessHtmlBody":"<table role='presentation' width='100%' cellspacing='0' cellpadding='0' border='0' style='background-color:#d2cfcf; padding:20px;'><tr><td align='center'><table role='presentation' width='100%' cellspacing='0' cellpadding='0' border='0' style='background-color:#fff; border-radius:10px; padding:20px;'><tr><td align='center'><img src='https://api.projectzoom.com.au/upload/1300000000001/logo.jpg' alt='Project Zoom Logo' width='128' height='128' style='display:block; margin:0 auto;'></td></tr><tr><td align='center' style='padding:20px;'><h2>Поздравляем! Регистрация на ProjectZoom прошла успешно!</h2><p style='color:#666; line-height:30px;text-align:start;'>ProjectZoom предоставляет вам способ упрощенного документооборота, коммуникации и отчетности для строительных, недвижимых и управляющих проектами объектов, что делает вашу работу более эффективной и умной.</p><hr style='border-top:1px solid #666;'><p>Пожалуйста, запомните ваш аккаунт: {0}, пароль: {1}, сохраните это письмо для дальнейшего использования, если забудете. <br></p><p style='color:#666;'>Вы также можете скачать десктопную версию и мобильное приложение с сайта</p><p><a style='text-decoration: none;' href='https://www.projectzoom.com.au' target='_blank'>👉 Посмотреть</a></p></td></tr></table></td></tr></table>"
+    
 }

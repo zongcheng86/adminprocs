@@ -214,5 +214,8 @@
     "邮箱已经存在": "メールアドレスはすでに存在します",
     "邮箱不能为空": "メールアドレスを空にすることはできません",
     "发送唯一验证码": "一意の検証コードを送信する",
-    "验证邮箱验证码": "メール検証コードを検証する"
+    "验证邮箱验证码": "メール検証コードを検証する",
+    "EmailRegisterSuccess":"Project Zoomへようこそ",
+    "EmailRegisterSuccessHtmlBody":"<table role='presentation' width='100%' cellspacing='0' cellpadding='0' border='0' style='background-color:#d2cfcf; padding:20px;'><tr><td align='center'><table role='presentation' width='100%' cellspacing='0' cellpadding='0' border='0' style='background-color:#fff; border-radius:10px; padding:20px;'><tr><td align='center'><img src='https://api.projectzoom.com.au/upload/1300000000001/logo.jpg' alt='Project Zoom Logo' width='128' height='128' style='display:block; margin:0 auto;'></td></tr><tr><td align='center' style='padding:20px;'><h2>おめでとうございます！ProjectZoomの登録が成功しました！</h2><p style='color:#666; line-height:30px;text-align:start;'>ProjectZoomは、建設、不動産、施設管理プロジェクトのドキュメント、コミュニケーション、およびレポートを簡素化する方法を提供し、あなたの仕事をより効率的でスマートにします。</p><hr style='border-top:1px solid #666;'><p>アカウント：{0}、パスワード：{1}を覚えておいてください。このメールを保存して、忘れた時に確認できるようにしてください。<br></p><p style='color:#666;'>また、ウェブサイトからデスクトップ版とアプリをダウンロードできます。</p><p><a style='text-decoration: none;' href='https://www.projectzoom.com.au' target='_blank'>👉 見てみる</a></p></td></tr></table></td></tr></table>"
+    
 }

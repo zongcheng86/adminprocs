@@ -214,5 +214,8 @@
     "邮箱已经存在": "Email sudah ada",
     "邮箱不能为空": "Email tidak boleh kosong",
     "发送唯一验证码": "Kirim kode verifikasi unik",
-    "验证邮箱验证码": "Verifikasi kode verifikasi email"
+    "验证邮箱验证码": "Verifikasi kode verifikasi email",
+    "EmailRegisterSuccess":"Selamat Datang di Project Zoom",
+    "EmailRegisterSuccessHtmlBody":"<table role='presentation' width='100%' cellspacing='0' cellpadding='0' border='0' style='background-color:#d2cfcf; padding:20px;'><tr><td align='center'><table role='presentation' width='100%' cellspacing='0' cellpadding='0' border='0' style='background-color:#fff; border-radius:10px; padding:20px;'><tr><td align='center'><img src='https://api.projectzoom.com.au/upload/1300000000001/logo.jpg' alt='Project Zoom Logo' width='128' height='128' style='display:block; margin:0 auto;'></td></tr><tr><td align='center' style='padding:20px;'><h2>Selamat! Pendaftaran ProjectZoom Berhasil!</h2><p style='color:#666; line-height:30px;text-align:start;'>ProjectZoom memberi Anda cara yang lebih sederhana untuk mendokumentasikan, berkomunikasi, dan melaporkan proyek dalam bidang konstruksi, real estat, dan manajemen fasilitas, sehingga pekerjaan Anda menjadi lebih efisien dan lebih cerdas.</p><hr style='border-top:1px solid #666;'><p>Harap ingat akun Anda: {0}, kata sandi: {1}, harap simpan email ini untuk referensi jika Anda lupa informasi login.<br></p><p style='color:#666;'>Anda juga dapat mengunduh aplikasi desktop dan seluler dari situs web kami.</p><p><a style='text-decoration: none;' href='https://www.projectzoom.com.au' target='_blank'>👉 Lihat sekarang</a></p></td></tr></table></td></tr></table>"
+    
 }

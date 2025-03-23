@@ -214,5 +214,7 @@
     "邮箱已经存在":"邮箱已经存在",
     "邮箱不能为空":"邮箱不能为空",
     "发送唯一验证码":"发送唯一验证码",
-    "验证邮箱验证码":"验证邮箱验证码"
- }
+    "验证邮箱验证码":"验证邮箱验证码",
+    "EmailRegisterSuccess":"恭喜！ProjectZoom注册成功！",
+    "EmailRegisterSuccessHtmlBody":"<table role='presentation' width='100%' cellspacing='0' cellpadding='0' border='0' style='background-color:#d2cfcf; padding:20px;'><tr><td align='center'><table role='presentation' width='100%' cellspacing='0' cellpadding='0' border='0' style='background-color:#fff; border-radius:10px; padding:20px;'><tr><td align='center'><img src='https://api.projectzoom.com.au/upload/1300000000001/logo.jpg' alt='Project Zoom Logo' width='128' height='128' style='display:block; margin:0 auto;'></td></tr><tr><td align='center' style='padding:20px;'><h2>恭喜！ProjectZoom注册成功！</h2><p style='color:#666; line-height:30px;text-align:start;'>ProjectZoom 为您提供了一种简化建筑、房地产和设施管理项目文档、沟通和报告的方式，让您的工作更加高效、更智能。</p><hr style='border-top:1px solid #666;'><p>请记住您的账号：{0}，密码:{1},请保留此邮件,以便遗忘时查看。<br></p><p style='color:#666;'>你也可以至网站下载桌面端与APP</p><p><a style='text-decoration: none;' href='https://www.projectzoom.com.au' target='_blank'>👉 去看看</a></p></td></tr></table></td></tr></table>"   
+}

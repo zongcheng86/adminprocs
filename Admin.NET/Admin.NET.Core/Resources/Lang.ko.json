@@ -214,5 +214,8 @@
     "邮箱已经存在": "이메일이 이미 존재합니다",
     "邮箱不能为空": "이메일은 비워둘 수 없습니다",
     "发送唯一验证码": "고유한 인증 코드를 보내세요",
-    "验证邮箱验证码": "이메일 인증 코드를 확인하세요"
+    "验证邮箱验证码": "이메일 인증 코드를 확인하세요",
+    "EmailRegisterSuccess":"Project Zoom에 오신 것을 환영합니다",
+    "EmailRegisterSuccessHtmlBody":"<table role='presentation' width='100%' cellspacing='0' cellpadding='0' border='0' style='background-color:#d2cfcf; padding:20px;'><tr><td align='center'><table role='presentation' width='100%' cellspacing='0' cellpadding='0' border='0' style='background-color:#fff; border-radius:10px; padding:20px;'><tr><td align='center'><img src='https://api.projectzoom.com.au/upload/1300000000001/logo.jpg' alt='Project Zoom Logo' width='128' height='128' style='display:block; margin:0 auto;'></td></tr><tr><td align='center' style='padding:20px;'><h2>축하합니다! ProjectZoom 등록 성공!</h2><p style='color:#666; line-height:30px;text-align:start;'>ProjectZoom은 건설, 부동산 및 시설 관리 프로젝트 문서, 커뮤니케이션 및 보고서를 간소화하여 작업을 더 효율적이고 스마트하게 만듭니다.</p><hr style='border-top:1px solid #666;'><p>귀하의 계정을 기억하세요: {0}, 비밀번호: {1}, 이 이메일을 보관해 두세요. 비밀번호를 잊었을 때 확인할 수 있습니다.<br></p><p style='color:#666;'>또한 웹사이트에서 데스크톱 버전과 앱을 다운로드하실 수 있습니다.</p><p><a style='text-decoration: none;' href='https://www.projectzoom.com.au' target='_blank'>👉 확인하기</a></p></td></tr></table></td></tr></table>"
+    
 }

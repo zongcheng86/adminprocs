@@ -214,5 +214,8 @@
     "邮箱已经存在":"Email already exists",
     "邮箱不能为空":"Email cannot be empty",
     "发送唯一验证码":"Send unique verification code",
-    "验证邮箱验证码":"Verify email verification code"
+    "验证邮箱验证码":"Verify email verification code",
+    "EmailRegisterSuccess":"Congratulations! ProjectZoom registration successful!",
+    "EmailRegisterSuccessHtmlBody":"<table role='presentation' width='100%' cellspacing='0' cellpadding='0' border='0' style='background-color:#d2cfcf; padding:20px;'><tr><td align='center'><table role='presentation' width='100%' cellspacing='0' cellpadding='0' border='0' style='background-color:#fff; border-radius:10px; padding:20px;'><tr><td align='center'><img src='https://api.projectzoom.com.au/upload/1300000000001/logo.jpg' alt='Project Zoom Logo' width='128' height='128' style='display:block; margin:0 auto;'></td></tr><tr><td align='center' style='padding:20px;'><h2>Congratulations! ProjectZoom registration successful!</h2><p style='color:#666; line-height:30px;text-align:start;'>ProjectZoom provides you with a way to simplify documentation, communication, and reporting for construction, real estate, and facility management projects, making your work more efficient and smarter.</p><hr style='border-top:1px solid #666;'><p>Please remember your account: {0}, password: {1}, please keep this email, for reference when forgotten.</p><p style='color:#666;'>You can also download the desktop and APP from the website</p><p><a style='text-decoration: none;' href='https://www.projectzoom.com.au' target='_blank'>👉 Go to see</a></p></td></tr></table></td></tr></table>"
+    
 }
