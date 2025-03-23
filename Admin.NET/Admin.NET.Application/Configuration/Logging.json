@@ -7,7 +7,8 @@
       "Microsoft.AspNetCore": "Warning",
       "Microsoft.EntityFrameworkCore": "Information",
       "AspNetCoreRateLimit": "None",
-      "System.Net.Http.HttpClient": "Warning"
+      "System.Net.Http.HttpClient": "Warning",
+      "ReZero.SuperAPI.SuperAPIMiddleware": "Warning"
     },
     "File": {
       "Enabled": true, // 启用文件日志
