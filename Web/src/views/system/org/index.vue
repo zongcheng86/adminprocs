@@ -9,19 +9,19 @@
 					<el-form :model="state.queryParams" ref="queryForm" :show-message="false" :inlineMessage="true" label-width="auto" style="flex: 1 1 0%">
 						<el-row :gutter="10">
 							<el-col class="mb5" :xs="24" :sm="12" :md="8" :lg="6" :xl="6">
-								<el-form-item :label="$t('message.list.organizationName')" prop="name">
+								<el-form-item :label="$t('message.list.organizationName')">
 									<el-input v-model="state.queryParams.name" :placeholder="$t('message.list.organizationName')" clearable @keyup.enter.native="handleQuery" />
 								</el-form-item>
 							</el-col>
 							<el-col class="mb5" :xs="24" :sm="12" :md="8" :lg="6" :xl="6">
-								<el-form-item :label="$t('message.list.organizationCode')" prop="code">
+								<el-form-item :label="$t('message.list.organizationCode')">
 									<el-input v-model="state.queryParams.code" :placeholder="$t('message.list.organizationCode')" clearable @keyup.enter.native="handleQuery" />
 								</el-form-item>
 							</el-col>
 							<el-col class="mb5" :xs="24" :sm="12" :md="8" :lg="6" :xl="6">
-								<el-form-item :label="$t('message.list.organizationType')" prop="type">
+								<el-form-item :label="$t('message.list.organizationType')">
 									<el-select v-model="state.queryParams.type" filterable clearable class="w100" @clear="state.queryParams.type = undefined">
-										<el-option v-for="item in state.orgTypeList" :key="item.value" :label="item.value" :value="item.code" />
+										<el-option v-for="item in state.orgTypeList" :key="item.id" :label="item.label" :value="item.value" />
 									</el-select>
 								</el-form-item>
 							</el-col>
