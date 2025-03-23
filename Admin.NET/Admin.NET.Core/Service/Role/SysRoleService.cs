@@ -104,8 +104,10 @@ public class SysRoleService : IDynamicApiController, ITransient
         var roleId = await _sysRoleRep.AsInsertable(input.Adapt<SysRole>()).ExecuteReturnSnowflakeIdAsync();
 
         // 授权角色基础菜单集合
-        var menuIdList = new List<long> { 1300000000111,1300000000121, // 工作台
-            1310000000161,1310000000162,1310000000163,1310000000164,1310000000165, // 个人中心
+        var menuIdList = new List<long>
+        {
+            1300000000111, 1300000000121, // 工作台
+            1310000000161, 1310000000162, 1310000000163, 1310000000164, 1310000000165, // 个人中心
         };
         await _sysRoleMenuService.GrantRoleMenu(new RoleMenuInput() { Id = roleId, MenuIdList = menuIdList });
     }
@@ -229,6 +231,7 @@ public class SysRoleService : IDynamicApiController, ITransient
                             if (orgIdList.Count < 1) throw Oops.Oh(ErrorCodeEnum.D1016);
                             if (!grantOrgIdList.All(u => orgIdList.Any(c => c == u))) throw Oops.Oh(ErrorCodeEnum.D1016);
                         }
+
                         break;
                     }
 
@@ -236,6 +239,7 @@ public class SysRoleService : IDynamicApiController, ITransient
                     break;
             }
         }
+
         role.DataScope = (DataScopeEnum)dataScope;
         await _sysRoleRep.AsUpdateable(role).UpdateColumns(u => new { u.DataScope }).ExecuteCommandAsync();
         await _sysRoleOrgService.GrantRoleOrg(input);
@@ -436,10 +440,10 @@ public class SysRoleService : IDynamicApiController, ITransient
     private async Task<List<string>> GetButtonList(List<long> menuIds = null, bool isAll = true)
     {
         return await _sysRoleRep.ChangeRepository<SqlSugarRepository<SysMenu>>().AsQueryable()
-                .WhereIF(menuIds != null && menuIds.Count > 0, u => menuIds.Contains(u.Id))
-                .WhereIF(!isAll, u => u.Status == StatusEnum.Enable)
-                .Where(u => u.Type == MenuTypeEnum.Btn)
-                .Select(u => u.Permission).ToListAsync();
+            .WhereIF(menuIds != null && menuIds.Count > 0, u => menuIds.Contains(u.Id))
+            .WhereIF(!isAll, u => u.Status == StatusEnum.Enable)
+            .Where(u => u.Type == MenuTypeEnum.Btn)
+            .Select(u => u.Permission).ToListAsync();
     }
 
     /// <summary>
@@ -447,7 +451,8 @@ public class SysRoleService : IDynamicApiController, ITransient
     /// </summary>
     /// <param name="roleId"></param>
     /// <returns></returns>
-    private async Task ClearUserApiCache(long roleId)
+    [NonAction]
+    public async Task ClearUserApiCache(long roleId)
     {
         var userIdList = await _sysUserRoleService.GetUserIdList(roleId);
         foreach (var userId in userIdList)

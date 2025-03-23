@@ -5,14 +5,14 @@
 				<template #toolbar_buttons>
 					<el-form :inlineMessage="true" label-width="auto" style="flex: 1 1 0%">
 						<el-row :gutter="10">
-							<el-col class="mb5" :xs="24" :sm="12" :md="8" :lg="6" :xl="6">
+							<el-col :xs="24" :sm="12" :md="8" :lg="6" :xl="6">
 								<el-form-item label="库名" prop="configId">
 									<el-select v-model="state.configId" placeholder="库名" filterable>
 										<el-option v-for="item in state.dbData" :key="item.configId" :label="`${item.dbName}(${item.configId})`" :value="item.configId" />
 									</el-select>
 								</el-form-item>
 							</el-col>
-							<el-col class="mb5" :xs="24" :sm="12" :md="8" :lg="6" :xl="6">
+							<el-col :xs="24" :sm="12" :md="8" :lg="6" :xl="6">
 								<el-button type="primary" icon="ele-Plus" @click="handleAdd" v-auth="'dbBackup/add'" :loading="state.loading"> 新增 </el-button>
 							</el-col>
 						</el-row>
