@@ -67,30 +67,6 @@
 				</el-button>
 			</el-form-item>
 			<div class="font12 mt30 login-animation4 login-msg">{{ $t('message.mobile.msgText') }}</div>
-			<div class="change-language">
-				<div class="change-language-title">{{ $t('message.account.changeLanguage') }}:</div>
-				<div style="cursor: pointer">
-					<el-dropdown size="small" :show-timeout="70" :hide-timeout="50" trigger="click" @command="onLanguageChange" placement="top-end">
-						<div class="layout-navbars-breadcrumb-user-icon" style="margin-left: 5px">
-							<FlagIcon :code="currentCountryCode" :size="18" :title="$t('message.user.title1')" />
-						</div>
-						<template #dropdown>
-							<el-dropdown-menu>
-								<el-dropdown-item v-for="(value, key) in languageList" :key="key" :command="key" :disabled="state.disabledI18n === key">
-									<div class="flex items-center">
-										<div class="mr-2">
-											<FlagIcon :code="getCountryCode(key)" :size="18" />
-										</div>
-										<div style="margin-left: 10px">
-											{{ value }}
-										</div>
-									</div>
-								</el-dropdown-item>
-							</el-dropdown-menu>
-						</template>
-					</el-dropdown>
-				</div>
-			</div>
 			<!-- <el-button type="primary" round v-waves @click="weixinSignIn" :loading="state.loading.signIn"></el-button> -->
 		</el-form>
 	</el-tooltip>
@@ -126,9 +102,6 @@ import { storeToRefs } from 'pinia';
 
 import { accessTokenKey, clearTokens, feature, getAPI } from '/@/utils/axios-utils';
 import { SysAuthApi } from '/@/api-services/api';
-import { languageList, getCountryCode } from '/@/i18n';
-import FlagIcon from 'vue3-flag-icons';
-import type { CountryCode } from 'vue3-flag-icons';
 
 // 旋转图片滑块组件
 // import verifyImg from '/@/assets/logo-mini.svg';
@@ -152,7 +125,6 @@ const loginFail = t('message.account.loginfail');
 const notPrivilege = t('message.account.notprivilege');
 
 const dragRef: any = ref(null);
-const currentCountryCode = ref<CountryCode>(getCountryCode(themeConfig.value.globalI18n));
 const state = reactive({
 	isShowPassword: false,
 	ruleForm: {
@@ -178,22 +150,7 @@ const state = reactive({
 	isPassRotate: false,
 	capsLockVisible: false,
 	expirySeconds: 60 as any, // 验证码过期时间
-	disabledI18n: 'zh-CN',
 });
-
-const onLanguageChange = (lang: string) => {
-	Local.remove('themeConfig');
-	themeConfig.value.globalI18n = lang;
-	Local.set('themeConfig', themeConfig.value);
-	currentCountryCode.value = getCountryCode(lang);
-	locale.value = lang;
-	initI18nOrSize('globalI18n', 'disabledI18n');
-};
-
-// 初始化组件大小/i18n
-const initI18nOrSize = (value: string, attr: string) => {
-	(<any>state)[attr] = Local.get('themeConfig')[value];
-};
 
 // 验证码过期计时器
 let timer: any = null;
@@ -472,18 +429,6 @@ defineExpose({ saveTokenAndInitRoutes });
 
 	.login-msg {
 		color: var(--el-text-color-placeholder);
-	}
-	.change-language {
-		display: flex;
-		justify-content: flex-end;
-		align-items: center;
-		margin-top: 5px;
-		margin-right: 20px;
-
-		.change-language-title {
-			font-size: 12px;
-			color: var(--el-text-color-placeholder);
-		}
 	}
 }
 </style>

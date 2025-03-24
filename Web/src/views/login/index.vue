@@ -5,7 +5,8 @@
 				<img :src="getThemeConfig.logoUrl" />
 				<div class="login-left-logo-text">
 					<span>{{ getThemeConfig.globalViceTitle }}</span>
-					<span class="login-left-logo-text-msg">{{ getThemeConfig.globalViceTitleMsg }}</span>
+					<!-- <span class="login-left-logo-text-msg">{{ getThemeConfig.globalViceTitleMsg }}</span> -->
+					<span class="login-left-logo-text-msg">{{ $t('message.viceDesc') }}</span>
 				</div>
 			</div>
 			<el-carousel height="500px" class="login-carousel">
@@ -45,6 +46,30 @@
 					</div>
 				</div>
 			</div>
+			<div class="change-language">
+				<!-- <div class="change-language-title">{{ $t('message.account.changeLanguage') }}:</div> -->
+				<div style="cursor: pointer">
+					<el-dropdown @command="onLanguageChange">
+						<div class="layout-navbars-breadcrumb-user-icon">
+							<FlagIcon :code="currentCountryCode" :size="18" :title="$t('message.user.title1')" />
+						</div>
+						<template #dropdown>
+							<el-dropdown-menu>
+								<el-dropdown-item v-for="(value, key) in languageList" :key="key" :command="key" :disabled="state.disabledI18n === key">
+									<div class="flex items-center">
+										<div class="mr-2">
+											<FlagIcon :code="getCountryCode(key)" :size="18" />
+										</div>
+										<div style="margin-left: 10px">
+											{{ value }}
+										</div>
+									</div>
+								</el-dropdown-item>
+							</el-dropdown-menu>
+						</template>
+					</el-dropdown>
+				</div>
+			</div>
 		</div>
 		<div class="copyright" :class="[getThemeConfig.icp ? 'mb25' : 'mt5']">{{ getThemeConfig.copyright }}</div>
 		<div v-if="getThemeConfig.icp" class="icp mt5">
@@ -54,18 +79,24 @@
 </template>
 
 <script setup lang="ts" name="loginIndex">
-import { defineAsyncComponent, onMounted, reactive, computed } from 'vue';
+import { defineAsyncComponent, onMounted, reactive, computed, ref } from 'vue';
 import { storeToRefs } from 'pinia';
 import { useRoute } from 'vue-router';
+import { useI18n } from 'vue-i18n';
 import { useThemeConfig } from '/@/stores/themeConfig';
 import { NextLoading } from '/@/utils/loading';
-// import logoMini from '/@/assets/logo-mini.svg';
+// 引入轮播图
 import loginIconTwo from '/@/assets/login-icon-two.svg';
 import loginIconTwo1 from '/@/assets/login-icon-two1.svg';
 import loginIconTwo2 from '/@/assets/login-icon-two2.svg';
-// 加载系统信息
+// 引入系统信息
 import { loadSysInfo } from '/@/utils/sysInfo';
 import { Local } from '/@/utils/storage';
+// 引入多语言
+import { languageList, getCountryCode } from '/@/i18n';
+import FlagIcon from 'vue3-flag-icons';
+import type { CountryCode } from 'vue3-flag-icons';
+const { locale } = useI18n();
 
 // 引入组件
 const Account = defineAsyncComponent(() => import('/@/views/login/component/account.vue'));
@@ -75,14 +106,17 @@ const Scan = defineAsyncComponent(() => import('/@/views/login/component/scan.vu
 const route = useRoute();
 const storesThemeConfig = useThemeConfig();
 const { themeConfig } = storeToRefs(storesThemeConfig);
+const currentCountryCode = ref<CountryCode>(getCountryCode(themeConfig.value.globalI18n));
 const state = reactive({
 	tabsActiveName: 'account',
 	isScan: false,
+	disabledI18n: 'zh-CN',
 });
 // 获取布局配置信息
 const getThemeConfig = computed(() => {
 	return themeConfig.value;
 });
+
 // 页面加载时
 onMounted(async () => {
 	// 获取租户Id标识
@@ -97,6 +131,21 @@ onMounted(async () => {
 
 	NextLoading.done();
 });
+
+// 切换语言
+const onLanguageChange = (lang: string) => {
+	Local.remove('themeConfig');
+	themeConfig.value.globalI18n = lang;
+	Local.set('themeConfig', themeConfig.value);
+	currentCountryCode.value = getCountryCode(lang);
+	locale.value = lang;
+	initI18nOrSize('globalI18n', 'disabledI18n');
+};
+
+// 初始化组件大小/i18n
+const initI18nOrSize = (value: string, attr: string) => {
+	(<any>state)[attr] = Local.get('themeConfig')[value];
+};
 </script>
 
 <style scoped lang="scss">
@@ -321,6 +370,18 @@ onMounted(async () => {
 		.login-right-warp > * {
 			position: relative;
 			z-index: 2;
+		}
+
+		// 多语言
+		.change-language {
+			position: relative;
+			margin-top: 30px;
+			margin-right: 30px;
+
+			// .change-language-title {
+			// 	font-size: 12px;
+			// 	color: var(--el-text-color-placeholder);
+			// }
 		}
 	}
 }

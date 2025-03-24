@@ -39,5 +39,6 @@ export default {
 	signInText: '欢迎回来！',
 	email: {
 		emailPlaceholder: '请输入邮箱',
-	}
+	},
+	viceDesc: '站在巨人肩膀上的 .NET 通用权限开发框架',
 };

@@ -148,7 +148,6 @@ const state = reactive({
 	tagsViewList: [],
 	tagsViewRoutesList: [],
 });
-const emit = defineEmits(['currentContextmenuClick']);
 // 设置分割样式
 const layoutUserFlexNum = computed(() => {
 	let num: string | number = '';
@@ -250,12 +249,8 @@ const onLanguageChange = (lang: string) => {
 	other.useTitle();
 	initI18nOrSize('globalI18n', 'disabledI18n');
 	// window.location.reload();
-	// 关闭全部tabpage.
-	closeAllTagsView();
-};
-
-const closeAllTagsView = () => {
-
+	// 关闭全部标签页
+	// mittBus.emit('onCurrentContextmenuClick', { contextMenuClickId: 3 });
 };
 
 // 初始化组件大小/i18n

@@ -31,8 +31,7 @@ export default {
 		btnText: 'Sign in',
 		loginfail: 'Login failed, please check your account!',
 		retry: '{duration} seconds after the code is requested again',
-		msgText:
-			'Warm tip: it is recommended to use Google, Microsoft edge, version 79.0.1072.62 and above browsers, and 360 browser, please use speed mode',
+		msgText: 'Warm tip: it is recommended to use Google, Microsoft edge, version 79.0.1072.62 and above browsers, and 360 browser, please use speed mode',
 	},
 	scan: {
 		text: 'Open the mobile phone to scan and quickly log in / register',
@@ -40,5 +39,6 @@ export default {
 	signInText: 'welcome back!',
 	email: {
 		emailPlaceholder: 'Please enter the email',
-	}
+	},
+	viceDesc: 'Standing on the shoulders of giants NET Universal Permission Development Framework',
 };
