@@ -6,7 +6,7 @@
 			</el-form-item>
 			<el-tabs>
 				<el-tab-pane label="基本信息">
-					<el-row :gutter="35">
+					<el-row :gutter="10">
 						<el-col :xs="24" :sm="24" :md="24" :lg="24" :xl="24" class="mb20">
 							<el-form-item label="编号" prop="id">
 								<el-input v-model="nodeData.id" placeholder="请输入编号" maxlength="32" readonly show-word-limit clearable />
@@ -20,7 +20,7 @@
 					</el-row>
 				</el-tab-pane>
 				<el-tab-pane label="扩展信息">
-					<el-row :gutter="35"></el-row>
+					<el-row :gutter="10"></el-row>
 				</el-tab-pane>
 			</el-tabs>
 		</el-form>

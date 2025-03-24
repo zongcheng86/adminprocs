@@ -8,7 +8,7 @@
 				</div>
 			</template>
 			<el-form :model="state.ruleForm" ref="ruleFormRef" label-width="auto">
-				<el-row :gutter="35">
+				<el-row :gutter="10">
 					<el-form-item style="display: none !important">
 						<el-input v-model="state.ruleForm.id" />
 					</el-form-item>

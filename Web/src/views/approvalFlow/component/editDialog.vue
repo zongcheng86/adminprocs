@@ -10,7 +10,7 @@
 			<el-form :model="state.ruleForm" ref="ruleFormRef" label-width="auto" :rules="rules">
 				<el-tabs>
 					<el-tab-pane label="基本信息">
-						<el-row :gutter="35">
+						<el-row :gutter="10">
 							<el-form-item v-show="false">
 								<el-input v-model="state.ruleForm.id" />
 							</el-form-item>
@@ -39,7 +39,7 @@
 						</el-row>
 					</el-tab-pane>
 					<el-tab-pane label="扩展信息">
-						<el-row :gutter="35">
+						<el-row :gutter="10">
 							<el-col :xs="24" :sm="24" :md="24" :lg="24" :xl="24" class="mb20">
 								<el-form-item label="表单" prop="formJson">
 									<el-input v-model="state.ruleForm.formJson" placeholder="请输入表单" type="textarea" maxlength="0" show-word-limit clearable />

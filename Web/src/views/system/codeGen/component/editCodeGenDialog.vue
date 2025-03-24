@@ -207,7 +207,7 @@
 	</el-col>
 	<el-col :xs="24" :sm="24" :md="24" :lg="24" :xl="24" class="mb20">
 		<template v-if="state.ruleForm.tableUniqueList != undefined && state.ruleForm.tableUniqueList.length > 0">
-			<el-row :gutter="35" v-for="(v, k) in state.ruleForm.tableUniqueList" :key="k">
+			<el-row :gutter="10" v-for="(v, k) in state.ruleForm.tableUniqueList" :key="k">
 				<el-col :xs="24" :sm="14" :md="14" :lg="14" :xl="14" class="mb20">
 					<el-form-item label="字段" :prop="`tableUniqueList[${k}].columns`" :rules="[{ required: true, message: `字段不能为空`, trigger: 'blur' }]">
 						<template #label>

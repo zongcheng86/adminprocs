@@ -7,7 +7,7 @@
 		<splitpanes>
 			<pane size="20" class="vh100" style="overflow: auto">
 				<el-card class="vh80" shadow="hover" header="" v-loading="state.loading">
-					<el-row :gutter="35">
+					<el-row :gutter="10">
 						<el-col :xs="24" :sm="24" :md="24" :lg="24" :xl="24" class="mb10">
 							<el-select v-model="state.swaggerUrl" placeholder="接口分组" @change="queryTreeNode()">
 								<el-option v-for="(item, index) in state.apiGroupList" :key="index" :label="item.name" :value="item.url" />
