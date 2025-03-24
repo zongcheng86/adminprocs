@@ -33,10 +33,6 @@ import 'vue3-flag-icons/styles';
 
 disAutoConnect();
 
-// // 加载系统信息
-// import { loadSysInfo } from '/@/utils/sysInfo';
-// loadSysInfo();
-
 const app = createApp(App);
 directive(app);
 other.elSvg(app);

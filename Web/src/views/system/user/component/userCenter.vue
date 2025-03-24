@@ -183,7 +183,7 @@ import { sm2 } from 'sm-crypto-v2';
 import { clearAccessTokens, getAPI } from '/@/utils/axios-utils';
 import { useI18n } from 'vue-i18n';
 
-import { SysFileApi, SysUserApi } from '/@/api-services/api';
+import { SysConfigApi, SysFileApi, SysUserApi } from '/@/api-services/api';
 import { ChangePwdInput, SysUser, SysFile } from '/@/api-services/models';
 
 const { t } = useI18n();
@@ -312,8 +312,12 @@ const submitPassword = () => {
 		if (!valid) return;
 
 		// SM2加密密码
-		const cpwd: ChangePwdInput = { passwordOld: '', passwordNew: '' };
-		const publicKey = window.__env__.VITE_SM_PUBLIC_KEY;
+		var cpwd: ChangePwdInput = { passwordOld: '', passwordNew: '' };
+		var publicKey = window.__env__.VITE_SM_PUBLIC_KEY;
+		if (publicKey == '') {
+			var res = await getAPI(SysConfigApi).apiSysConfigSmPublicKeyGet();
+			publicKey = window.__env__.VITE_SM_PUBLIC_KEY = res.data.result ?? '';
+		}
 		cpwd.passwordOld = sm2.doEncrypt(state.ruleFormPassword.passwordOld, publicKey, 1);
 		cpwd.passwordNew = sm2.doEncrypt(state.ruleFormPassword.passwordNew, publicKey, 1);
 		await getAPI(SysUserApi).apiSysUserChangePwdPost(cpwd);

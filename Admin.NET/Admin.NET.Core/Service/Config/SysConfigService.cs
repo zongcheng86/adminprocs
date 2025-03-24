@@ -262,6 +262,15 @@ public class SysConfigService : IDynamicApiController, ITransient
     }
 
     /// <summary>
+    /// 获取密码加解密公钥
+    /// </summary>
+    /// <returns></returns>
+    public string GetSmPublicKey()
+    {
+        return App.GetConfig<string>("Cryptogram:PublicKey", true);
+    }
+
+    /// <summary>
     /// 清除配置缓存
     /// </summary>
     /// <param name="config"></param>

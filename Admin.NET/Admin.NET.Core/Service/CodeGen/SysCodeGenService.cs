@@ -249,7 +249,7 @@ public class SysCodeGenService : IDynamicApiController, ITransient
 
         foreach (var column in columnList)
         {
-            var property = properties.First(u => u.ColumnName == column.ColumnName);
+            var property = properties.FirstOrDefault(u => u.ColumnName == column.ColumnName);
             column.ColumnComment ??= property?.ColumnComment;
             column.PropertyName = property?.PropertyName;
         }
