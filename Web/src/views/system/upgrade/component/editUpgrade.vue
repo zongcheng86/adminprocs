@@ -15,8 +15,10 @@
 				</el-form>
 			</template>
 			<template #footer>
-				<vxe-button icon="vxe-icon-error-circle-fill" @click="cancel">取 消</vxe-button>
-				<vxe-button status="primary" icon="vxe-icon-success-circle-fill" @click="submit">确 定</vxe-button>
+				<!-- <vxe-button icon="vxe-icon-error-circle-fill" @click="cancel">取 消</vxe-button> -->
+				<!-- <vxe-button status="primary" icon="vxe-icon-success-circle-fill" @click="submit">确 定</vxe-button> -->
+				<el-button icon="ele-CircleCloseFilled" @click="cancel">取 消</el-button>
+				<el-button type="primary" icon="ele-CircleCheckFilled" @click="submit">确 定</el-button>
 			</template>
 		</vxe-modal>
 	</div>
