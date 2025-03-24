@@ -119,6 +119,7 @@ import { SysAuthApi, SysNoticeApi, SysUpgradeApi, SysUserApi } from '/@/api-serv
 import { languageList, getCountryCode } from '/@/i18n';
 import FlagIcon from 'vue3-flag-icons';
 import type { CountryCode } from 'vue3-flag-icons';
+import { useRoutesList } from '/@/stores/routesList';
 
 // 引入组件
 const UserNews = defineAsyncComponent(() => import('/@/layout/navBars/topBar/userNews.vue'));
@@ -126,6 +127,7 @@ const Search = defineAsyncComponent(() => import('/@/layout/navBars/topBar/searc
 const OnlineUser = defineAsyncComponent(() => import('/@/views/system/onlineUser/index.vue'));
 const ChangePassword = defineAsyncComponent(() => import('/@/views/system/user/component/changePassword.vue'));
 const UpgradeInfo = defineAsyncComponent(() => import('/@/views/system/upgrade/component/upgradeInfo.vue'));
+const routeStores = useRoutesList();
 
 // 定义变量内容
 const { locale, t } = useI18n();
@@ -248,9 +250,12 @@ const onLanguageChange = (lang: string) => {
 	locale.value = lang;
 	other.useTitle();
 	initI18nOrSize('globalI18n', 'disabledI18n');
-	// window.location.reload();
-	// 关闭全部标签页
-	// mittBus.emit('onCurrentContextmenuClick', { contextMenuClickId: 3 });
+	refreshCurrentTabpage();
+};
+
+//刷新当前tabpage.
+const refreshCurrentTabpage = () => {
+	mittBus.emit('onCurrentContextmenuClick', { ...routeStores.currentRoute, contextMenuClickId: 0 });
 };
 
 // 初始化组件大小/i18n

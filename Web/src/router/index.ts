@@ -24,6 +24,7 @@ import { initBackEndControlRoutes } from '/@/router/backEnd';
 const storesThemeConfig = useThemeConfig(pinia);
 const { themeConfig } = storeToRefs(storesThemeConfig);
 const { isRequestRoutes } = themeConfig.value;
+const routeStores = useRoutesList();
 
 /**
  * 创建一个可以被 Vue 应用程序使用的路由实例
@@ -95,6 +96,7 @@ export function formatTwoStageRoutes(arr: any) {
 // 路由加载前
 router.beforeEach(async (to, from, next) => {
 	NProgress.configure({ showSpinner: false });
+	routeStores.setCurrentRoute(to as unknown as RouteItem);  //记录最新当前路由对象.
 	if (to.meta.title) NProgress.start();
 	const token = Session.get('token');
 	if (to.meta.isPublic && !token) {
