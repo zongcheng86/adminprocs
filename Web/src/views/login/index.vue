@@ -5,8 +5,8 @@
 				<img :src="getThemeConfig.logoUrl" />
 				<div class="login-left-logo-text">
 					<span>{{ getThemeConfig.globalViceTitle }}</span>
-					<!-- <span class="login-left-logo-text-msg">{{ getThemeConfig.globalViceTitleMsg }}</span> -->
-					<span class="login-left-logo-text-msg">{{ $t('message.viceDesc') }}</span>
+					<span class="login-left-logo-text-msg">{{ getThemeConfig.globalViceTitleMsg }}</span>
+					<!-- <span class="login-left-logo-text-msg">{{ $t('message.viceDesc') }}</span> -->
 				</div>
 			</div>
 			<el-carousel height="500px" class="login-carousel">
