@@ -40,6 +40,7 @@ declare interface RoutesListState<T = any> {
 	routesList: T[];
 	isColumnsMenuHover: Boolean;
 	isColumnsNavHover: Boolean;
+	currentRoute: T;
 }
 
 // 布局配置

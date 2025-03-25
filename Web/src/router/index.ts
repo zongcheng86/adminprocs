@@ -96,7 +96,7 @@ export function formatTwoStageRoutes(arr: any) {
 // 路由加载前
 router.beforeEach(async (to, from, next) => {
 	NProgress.configure({ showSpinner: false });
-	routeStores.setCurrentRoute(to as unknown as RouteItem);  //记录最新当前路由对象.
+	routeStores.setCurrentRoute(to as unknown as RouteItem); // 记录最新当前路由对象
 	if (to.meta.title) NProgress.start();
 	const token = Session.get('token');
 	if (to.meta.isPublic && !token) {

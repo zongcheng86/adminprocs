@@ -253,7 +253,7 @@ const onLanguageChange = (lang: string) => {
 	refreshCurrentTabpage();
 };
 
-//刷新当前tabpage.
+// 刷新当前标签页
 const refreshCurrentTabpage = () => {
 	mittBus.emit('onCurrentContextmenuClick', { ...routeStores.currentRoute, contextMenuClickId: 0 });
 };
