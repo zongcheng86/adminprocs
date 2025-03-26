@@ -17,8 +17,8 @@ public partial class SysNotice : EntityTenant
     /// <summary>
     /// 标题
     /// </summary>
-    [SugarColumn(ColumnDescription = "标题", Length = 128)]
-    [Required, MaxLength(32)]
+    [SugarColumn(ColumnDescription = "标题", Length = 256)]
+    [Required, MaxLength(256)]
     [SensitiveDetection('*')]
     public virtual string Title { get; set; }
 
