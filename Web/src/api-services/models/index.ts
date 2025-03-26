@@ -241,6 +241,7 @@ export * from './gen-org-input';
 export * from './gender-enum';
 export * from './generate-qrimage-input';
 export * from './generate-qrimage-output';
+export * from './generate-qrimage-un-limit-input';
 export * from './generate-signature-input';
 export * from './generic-parameter-attributes';
 export * from './get-refund-domestic-refund-by-out-refund-number-response';

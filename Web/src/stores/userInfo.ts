@@ -38,20 +38,7 @@ export const useUserInfo = defineStore('userInfo', {
 			var dictList = await getAPI(SysDictTypeApi)
 				.apiSysDictTypeAllDictListGet()
 				.then((res) => res.data.result ?? {});
-			var dictListTemp = JSON.parse(JSON.stringify(dictList));
-
-			// await Promise.all(
-			// 	Object.keys(dictList).map(async (key) => {
-			// 		dictList[key].forEach((da: any, index: any) => {
-			// 			setDictLangMessageAsync(dictListTemp[key][index]);
-			// 		});
-			// 		// 如果 key 以 "Enum" 结尾，则转换 value 为数字
-			// 		if (key.endsWith('Enum')) {
-			// 			dictListTemp[key].forEach((e: any) => (e.value = Number(e.value)));
-			// 		}
-			// 	})
-			// );
-			this.dictList = dictListTemp;
+			this.dictList = JSON.parse(JSON.stringify(dictList));
 		},
 
 		// 存储用户表格列到浏览器缓存
@@ -178,10 +165,3 @@ export const useUserInfo = defineStore('userInfo', {
 		},
 	},
 });
-
-// 处理字典国际化, 默认显示字典中的label值
-const setDictLangMessageAsync = async (dict: any) => {
-	dict.langMessage = `message.dictType.${dict.typeCode}_${dict.value}`;
-	const text = t(dict.langMessage);
-	dict.label = text !== dict.langMessage ? text : dict.label;
-};
