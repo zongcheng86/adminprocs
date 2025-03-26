@@ -40,17 +40,17 @@ export const useUserInfo = defineStore('userInfo', {
 				.then((res) => res.data.result ?? {});
 			var dictListTemp = JSON.parse(JSON.stringify(dictList));
 
-			await Promise.all(
-				Object.keys(dictList).map(async (key) => {
-					dictList[key].forEach((da: any, index: any) => {
-						setDictLangMessageAsync(dictListTemp[key][index]);
-					});
-					// 如果 key 以 "Enum" 结尾，则转换 value 为数字
-					if (key.endsWith('Enum')) {
-						dictListTemp[key].forEach((e: any) => (e.value = Number(e.value)));
-					}
-				})
-			);
+			// await Promise.all(
+			// 	Object.keys(dictList).map(async (key) => {
+			// 		dictList[key].forEach((da: any, index: any) => {
+			// 			setDictLangMessageAsync(dictListTemp[key][index]);
+			// 		});
+			// 		// 如果 key 以 "Enum" 结尾，则转换 value 为数字
+			// 		if (key.endsWith('Enum')) {
+			// 			dictListTemp[key].forEach((e: any) => (e.value = Number(e.value)));
+			// 		}
+			// 	})
+			// );
 			this.dictList = dictListTemp;
 		},
 

@@ -172,6 +172,35 @@ public class SysNoticeService : IDynamicApiController, ITransient
     }
 
     /// <summary>
+    /// 获取最新的通知公告标题
+    /// </summary>
+    /// <returns></returns>
+    [DisplayName("获取最新的通知公告标题")]
+    public async Task<NoticeOutput> GetNoticeTitle()
+    {
+        return await _sysNoticeRep.AsQueryable()
+            .OrderBy(u => u.CreateTime, OrderByType.Desc)
+            .Select(u => new NoticeOutput
+            {
+                Id = u.Id,
+                Title = u.Title,
+                CreateTime = u.CreateTime
+            })
+            .FirstAsync();
+    }
+
+    /// <summary>
+    /// 获取通知公告详情
+    /// </summary>
+    /// <param name="input"></param>
+    /// <returns></returns>
+    [DisplayName("获取通知公告详情")]
+    public async Task<SysNotice> GetNotice(NoticeInput input)
+    {
+        return await _sysNoticeRep.GetFirstAsync(u => u.Id == input.Id);
+    }
+
+    /// <summary>
     /// 初始化通知公告信息
     /// </summary>
     /// <param name="notice"></param>
