@@ -4,7 +4,7 @@
 			<i v-if="leftIcon" class="notice-bar-warp-left-icon" :class="leftIcon"></i>
 			<div class="notice-bar-warp-text-box">
 				<div class="notice-bar-warp-text" ref="noticeBarTextRef">
-					<div v-html="state.noticeTitle" data-slate-editor />
+					<div v-html="props.text" data-slate-editor />
 				</div>
 			</div>
 			<!-- <SvgIcon :name="rightIcon" v-if="rightIcon" class="notice-bar-warp-right-icon" @click="onRightIconClick" /> -->
@@ -15,9 +15,6 @@
 <script setup lang="ts" name="noticeBar">
 import { reactive, ref, onMounted, nextTick } from 'vue';
 import { useI18n } from 'vue-i18n';
-
-import { getAPI } from '/@/utils/axios-utils';
-import { SysNoticeApi } from '/@/api-services/api';
 
 const i18n = useI18n();
 
@@ -34,7 +31,6 @@ const props = defineProps({
 	leftIcon: { type: String, default: 'iconfont icon-tongzhi2' }, // 自定义左侧图标
 	rightIcon: { type: String, default: '' }, // 自定义右侧图标
 });
-const displayText = ref(undefined);
 
 const emit = defineEmits(['close', 'link']);
 const noticeBarWarpRef = ref<HTMLDivElement | null>(null);
@@ -44,16 +40,11 @@ const state = reactive({
 	warpOWidth: 0,
 	textOWidth: 0,
 	animationDuration: 0,
-	noticeTitle: '',
 });
 
 // 页面初始化
 onMounted(async () => {
 	if (!props.scrollable) initAnimation();
-
-	// 获取最新的通知公告标题
-	var res = await getAPI(SysNoticeApi).apiSysNoticeNoticeTitleGet();
-	state.noticeTitle = res.data.result?.title ?? ''; // i18n.t(res.data.result?.title ?? '');
 });
 
 // 初始化动画

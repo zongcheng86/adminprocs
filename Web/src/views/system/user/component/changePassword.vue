@@ -46,7 +46,7 @@ import { ElMessage } from 'element-plus';
 import { sm2 } from 'sm-crypto-v2';
 
 import { clearAccessTokens, getAPI } from '/@/utils/axios-utils';
-import { SysUserApi } from '/@/api-services/api';
+import { SysConfigApi, SysUserApi } from '/@/api-services/api';
 import { ChangePwdInput } from '/@/api-services/models';
 import { useI18n } from 'vue-i18n';
 
@@ -76,8 +76,12 @@ const submit = () => {
 		if (!valid) return;
 
 		// SM2加密密码
-		const cpwd: ChangePwdInput = { passwordOld: '', passwordNew: '' };
-		const publicKey = window.__env__.VITE_SM_PUBLIC_KEY;
+		var cpwd: ChangePwdInput = { passwordOld: '', passwordNew: '' };
+		var publicKey = window.__env__.VITE_SM_PUBLIC_KEY;
+		if (publicKey == '') {
+			var res = await getAPI(SysConfigApi).apiSysConfigSmPublicKeyGet();
+			publicKey = window.__env__.VITE_SM_PUBLIC_KEY = res.data.result ?? '';
+		}
 		cpwd.passwordOld = sm2.doEncrypt(state.ruleForm.passwordOld, publicKey, 1);
 		cpwd.passwordNew = sm2.doEncrypt(state.ruleForm.passwordNew, publicKey, 1);
 		await getAPI(SysUserApi).apiSysUserChangePwdPost(cpwd);

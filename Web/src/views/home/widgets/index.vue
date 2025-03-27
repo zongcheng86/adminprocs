@@ -1,7 +1,7 @@
 <template>
 	<div style="height: 100vh; overflow: hidden">
 		<div class="noticebar" style="display: flex">
-			<NoticeBar />
+			<NoticeBar :text="noticeTitle" />
 			<div class="editlayout">
 				<el-tooltip content="编辑/保存布局" placement="bottom">
 					<el-button v-if="customizing" type="warning" icon="ele-Check" circle plain @click="save"></el-button>
@@ -140,9 +140,13 @@
 import { ref, computed, onMounted, nextTick } from 'vue';
 import { VueDraggable } from 'vue-draggable-plus';
 import { clone } from '/@/utils/arrayOperation';
-import allComps from './components/index';
 import { Local } from '/@/utils/storage';
+
+import allComps from './components/index';
 import NoticeBar from '/@/components/noticeBar/index.vue';
+
+import { getAPI } from '/@/utils/axios-utils';
+import { SysNoticeApi } from '/@/api-services';
 
 interface Grid {
 	layout: number[];
@@ -161,12 +165,17 @@ const customizing = ref<boolean>(false);
 const allCompsList = ref(allComps);
 const widgetsRef = ref<HTMLElement | null>(null);
 const grid = ref<Grid>(clone(defaultGrid));
+const noticeTitle = ref<string>('');
 
-onMounted(() => {
+onMounted(async () => {
 	const savedGrid = Local.get('grid');
 	if (savedGrid) {
 		grid.value = savedGrid;
 	}
+
+	// 获取最新的通知公告标题
+	var res = await getAPI(SysNoticeApi).apiSysNoticeNoticeTitleGet();
+	noticeTitle.value = res.data.result?.title ?? ''; // i18n.t(res.data.result?.title ?? '');
 });
 
 const availableCompsList = computed(() => {

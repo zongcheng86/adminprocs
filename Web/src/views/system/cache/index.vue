@@ -55,11 +55,12 @@
 <script lang="ts" setup name="sysCache">
 import { defineAsyncComponent, onMounted, reactive, ref } from 'vue';
 import { ElMessageBox, ElMessage, ElTree } from 'element-plus';
-import NoticeBar from '/@/components/noticeBar/index.vue';
 import VueJsonPretty from 'vue-json-pretty';
 import 'vue-json-pretty/lib/styles.css';
 import { Splitpanes, Pane } from 'splitpanes';
 import 'splitpanes/dist/splitpanes.css';
+
+import NoticeBar from '/@/components/noticeBar/index.vue';
 
 const scEcharts = defineAsyncComponent(() => import('/@/components/scEcharts/index.vue'));
 

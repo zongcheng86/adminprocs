@@ -4,10 +4,13 @@
 //
 // 不得利用本项目从事危害国家安全、扰乱社会秩序、侵犯他人合法权益等法律法规禁止的活动！任何基于本项目二次开发而产生的一切法律纠纷和责任，我们不承担任何责任！
 
+global using Admin.NET.Application.Entity;
 global using Admin.NET.Core;
+global using Admin.NET.Core.Service;
 global using Furion;
 global using Furion.DependencyInjection;
 global using Furion.DynamicApiController;
+global using Furion.EventBus;
 global using Furion.FriendlyException;
 global using Mapster;
 global using Microsoft.AspNetCore.Authorization;

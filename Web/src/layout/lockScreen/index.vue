@@ -75,17 +75,18 @@
 
 <script setup lang="ts" name="layoutLockScreen">
 import { nextTick, onMounted, reactive, ref, onUnmounted } from 'vue';
-import { formatDate } from '/@/utils/formatTime';
-import { Local } from '/@/utils/storage';
 import { storeToRefs } from 'pinia';
+import { useRoute } from 'vue-router';
+import { useI18n } from 'vue-i18n';
 import { useThemeConfig } from '/@/stores/themeConfig';
 import { useUserInfo } from '/@/stores/userInfo';
 import { sm2 } from 'sm-crypto-v2';
-import { feature, getAPI } from '/@/utils/axios-utils';
-import { SysAuthApi } from '/@/api-services';
-import { useRoute } from 'vue-router';
 import { loadSysInfo } from '/@/utils/sysInfo';
-import { useI18n } from 'vue-i18n';
+import { formatDate } from '/@/utils/formatTime';
+import { Local } from '/@/utils/storage';
+
+import { feature, getAPI } from '/@/utils/axios-utils';
+import { SysAuthApi, SysConfigApi } from '/@/api-services';
 
 const { t, locale } = useI18n();
 
@@ -224,7 +225,11 @@ const onLockScreenSubmit = async () => {
 				return;
 			}
 			// SM2加密密码
-			const publicKey = window.__env__.VITE_SM_PUBLIC_KEY;
+			var publicKey = window.__env__.VITE_SM_PUBLIC_KEY;
+			if (publicKey == '') {
+				var res1 = await getAPI(SysConfigApi).apiSysConfigSmPublicKeyGet();
+				publicKey = window.__env__.VITE_SM_PUBLIC_KEY = res1.data.result ?? '';
+			}
 			const password = sm2.doEncrypt(state.lockScreenPassword, publicKey, 1);
 			const [err, res] = await feature(getAPI(SysAuthApi).apiSysAuthUnLockScreenPost(password));
 			if (err) {

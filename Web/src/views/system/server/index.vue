@@ -113,7 +113,7 @@
 						<el-tag size="large" round style="border: 1 solid var(--el-border-color)">
 							<div style="display: inline-flex">
 								<div>{{ d.name }}</div>
-								<div style="color: red; font-size: 9px; margin-left: 3px">v{{ d.version }}</div>
+								<div style="color: red; font-size: 10px; margin-left: 3px">v{{ d.version }}</div>
 							</div>
 						</el-tag>
 					</div>

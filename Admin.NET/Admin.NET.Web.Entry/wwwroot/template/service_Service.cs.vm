@@ -203,7 +203,7 @@ if (@column.ColumnKey == "True"){
         }
           .Select(it => new @(@Model.ClassName)Output
           {
-              count = SqlFunc.AggregateCount(it.Id),
+              // count = SqlFunc.AggregateCount(it.Id),
         @foreach (var column in Model.TableField){
         if (@column.IsGroupBy == "Y"){
         @:      @(@column.PropertyName) = it.@(@column.PropertyName),
