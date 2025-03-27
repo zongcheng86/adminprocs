@@ -476,6 +476,25 @@
 	color: var(--el-color-danger) !important;
 }
 
+// 级联选择-点击文本也生效
+.el-cascader-panel .el-radio {
+	width: 100%;
+	height: 100%;
+	z-index: 10;
+	position: absolute;
+	top: 0px;
+	right: -8px;
+}
+
+.el-cascader-panel .el-checkbox {
+	width: 100%;
+	height: 100%;
+	z-index: 10;
+	position: absolute;
+	top: 0px;
+	right: 0px;
+}
+
 $--el-table-text-color: #fb6d49;
 
 // hack列表页

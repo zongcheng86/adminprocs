@@ -397,6 +397,7 @@ public class SysAuthService : IDynamicApiController, ITransient
             // 关闭默认租户验证码验证
             var tenantList = _sysCacheService.Get<List<SysTenant>>(CacheConst.KeyTenant);
             var tenant = tenantList.FirstOrDefault(u => u.Id == SqlSugarConst.DefaultTenantId);
+            var tmpCaptcha = tenant.Captcha;
             tenant.Captcha = false;
             _sysCacheService.Set(CacheConst.KeyTenant, tenantList);
 
@@ -407,8 +408,8 @@ public class SysAuthService : IDynamicApiController, ITransient
                 TenantId = SqlSugarConst.DefaultTenantId
             });
 
-            // 启用默认租户验证码验证
-            tenant.Captcha = true;
+            // 恢复默认租户验证码状态
+            tenant.Captcha = tmpCaptcha;
             _sysCacheService.Set(CacheConst.KeyTenant, tenantList);
 
             return 200;

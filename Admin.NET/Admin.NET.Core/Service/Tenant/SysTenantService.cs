@@ -683,6 +683,12 @@ public class SysTenantService : IDynamicApiController, ITransient
             u.Captcha,
             u.SecondVer
         }).ExecuteCommandAsync();
+
+        // 更新租户缓存
+        var tenantList = _sysCacheService.Get<List<SysTenant>>(CacheConst.KeyTenant);
+        var tmpTenant = tenantList.FirstOrDefault(u => u.Id == tenant.Id);
+        tmpTenant = tenant;
+        _sysCacheService.Set(CacheConst.KeyTenant, tenantList);
     }
 
     /// <summary>

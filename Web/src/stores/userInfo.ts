@@ -39,8 +39,7 @@ export const useUserInfo = defineStore('userInfo', {
 				.apiSysDictTypeAllDictListGet()
 				.then((res) => res.data.result ?? {});
 			var dictListTemp = JSON.parse(JSON.stringify(dictList));
-			console.log('dictListTemp', JSON.stringify(dictList));
-			console.log(dictListTemp);
+
 			await Promise.all(
 				Object.keys(dictList).map(async (key) => {
 					dictList[key].forEach((da: any, index: any) => {
@@ -187,5 +186,5 @@ export const useUserInfo = defineStore('userInfo', {
 const setDictLangMessageAsync = async (dict: any) => {
 	dict.langMessage = `message.dictType.${dict.typeCode}_${dict.value}`;
 	const text = t(dict.langMessage);
-	dict.label = ((text !== dict.langMessage) && (!text.endsWith(`${dict.typeCode}_${dict.value}`))) ? text : dict.label;
+	dict.label = text !== dict.langMessage && !text.endsWith(`${dict.typeCode}_${dict.value}`) ? text : dict.label;
 };
