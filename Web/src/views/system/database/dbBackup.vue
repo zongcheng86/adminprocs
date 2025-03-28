@@ -105,7 +105,7 @@ const handleAdd = async () => {
 		});
 
 		state.loading = true;
-		await getAPI(SysDbBackupApi).apiSysDbBackupAddPost(state.configId);
+		await getAPI(SysDbBackupApi).apiSysDbBackupAddPost(state.configId, { timeout: 0 /**永不超时 */ });
 		await xGrid.value?.commitProxy('reload');
 	} finally {
 		state.loading = false;
