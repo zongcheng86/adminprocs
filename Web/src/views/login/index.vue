@@ -46,7 +46,7 @@
 					</div>
 				</div>
 			</div>
-			<div class="change-language">
+			<div v-if="getThemeConfig.i18NSwitch" class="change-language">
 				<!-- <div class="change-language-title">{{ $t('message.account.changeLanguage') }}:</div> -->
 				<div style="cursor: pointer">
 					<el-dropdown @command="onLanguageChange">

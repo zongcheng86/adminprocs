@@ -117,6 +117,11 @@ public class ConfigConst
     public const string SysUpgrade = "sys_upgrade";
 
     /// <summary>
+    /// 开启多语言切换
+    /// </summary>
+    public const string SysI18NSwitch = "sys_i18n_switch";
+
+    /// <summary>
     /// 支付宝授权页面地址
     /// </summary>
     public const string AlipayAuthPageUrl = "alipay_auth_page_url_";

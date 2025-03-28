@@ -54,6 +54,8 @@ export async function loadSysInfo(tenantid: number) {
 		themeConfig.value.forceChangePassword = data.forceChangePassword;
 		// 是否验证密码有效期
 		themeConfig.value.passwordExpirationTime = data.passwordExpirationTime;
+		// 开启多语言切换
+		themeConfig.value.i18NSwitch = data.i18NSwitch;
 		// 密码加解密公匙
 		window.__env__.VITE_SM_PUBLIC_KEY = data.publicKey;
 

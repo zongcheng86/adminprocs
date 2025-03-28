@@ -99,10 +99,11 @@ declare interface ThemeConfigState {
 		logoUrl: string; // 系统 logo 地址
 		icp: string; // Icp备案号
 		icpUrl: string; // Icp地址
-		version: string; // 版本号
-		secondVer: boolean; // 是否开启二级验证
-		captcha: boolean; // 是否开启验证码
-		forceChangePassword: boolean; // 是否开启强制修改密码
-		passwordExpirationTime: number; // 是否验证密码有效期
+		version?: string; // 版本号
+		secondVer?: boolean; // 是否开启二级验证
+		captcha?: boolean; // 是否开启验证码
+		forceChangePassword?: boolean; // 是否开启强制修改密码
+		passwordExpirationTime?: number; // 是否验证密码有效期
+		i18NSwitch: boolean; // 是否开启多语言切换
 	};
 }

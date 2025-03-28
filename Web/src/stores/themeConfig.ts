@@ -152,6 +152,8 @@ export const useThemeConfig = defineStore('themeConfig', {
 			icp: '省ICP备12345678号',
 			// Icp地址
 			icpUrl: 'https://beian.miit.gov.cn',
+			// 是否开启多语言切换
+			i18NSwitch: true,
 		},
 	}),
 	actions: {
