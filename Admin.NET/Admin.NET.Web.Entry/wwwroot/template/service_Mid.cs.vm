@@ -87,7 +87,7 @@ public partial class @(@Model.ClassName)Mid
             @:   var key = $"@(@column.FkEntityName)_{t.@(@column.PropertyName)}";
             @:   if (!sysCacheService.ExistKey(key))
             @:   {
-            @:       var m = db.ForTenant<@(@column.FkEntityName)>().Queryable<@(@column.FkEntityName)>().FirstAsync(f => f.@(@column.FkLinkColumnName) == t.@(@column.PropertyName));
+            @:       var m = db.ForTenant<@(@column.FkEntityName)>().Queryable<@(@column.FkEntityName)>().First(f => f.@(@column.FkLinkColumnName) == t.@(@column.PropertyName));
             @:       if (m != null) sysCacheService.Set(key, m);
             @:   }
             @:   t.@(@column.PropertyName)@(@column.FkColumnName) = sysCacheService.Get<@(@column.FkEntityName)>(key)?.@(@column.FkColumnName);
