@@ -152,7 +152,7 @@ public class SysUserService : IDynamicApiController, ITransient
         var user = await _sysUserRep.AsQueryable().ClearFilter().FirstAsync(u => u.Id == input.Id);
         var roleIds = await _sysUserRoleService.GetUserRoleIdList(input.Id);
         if (input.OrgId != user.OrgId || !input.RoleIdList.OrderBy(u => u).SequenceEqual(roleIds.OrderBy(u => u)))
-            await _sysOnlineUserService.ForceOffline(input.Id);
+            await _sysOnlineUserService.ForceOfflineByUserId(input.Id);
         // 更新域账号
         await _sysUserLdapService.AddUserLdap(user.TenantId!.Value, user.Id, user.Account, input.DomainAccount);
 
@@ -196,6 +196,9 @@ public class SysUserService : IDynamicApiController, ITransient
 
         // 设置账号Token黑名单
         await SetUserBlackList(user, StatusEnum.Disable);
+
+        // 强制账号下线
+        await _sysOnlineUserService.ForceOfflineByUserId(user.Id);
 
         await _sysUserRep.DeleteAsync(user);
 
@@ -281,7 +284,7 @@ public class SysUserService : IDynamicApiController, ITransient
         if (status != StatusEnum.Enable)
         {
             sysCacheService.Set($"{CacheConst.KeyUserBlacklist}{user.Id}", $"{user.RealName}-{user.Phone}");
-            await _sysOnlineUserService.ForceOffline(user.Id); // 强制账号下线
+            await _sysOnlineUserService.ForceOfflineByUserId(user.Id); // 强制账号下线
         }
         else
         {
@@ -303,6 +306,9 @@ public class SysUserService : IDynamicApiController, ITransient
         //    throw Oops.Oh(ErrorCodeEnum.D1022);
 
         await _sysUserRoleService.GrantUserRole(input);
+
+        // 强制账号下线
+        await _sysOnlineUserService.ForceOfflineByUserId(input.UserId);
 
         // 发布更新用户角色事件
         await _eventPublisher.PublishAsync(UserEventTypeEnum.UpdateRole, input);
@@ -366,6 +372,9 @@ public class SysUserService : IDynamicApiController, ITransient
         // 发布修改用户密码事件
         await _eventPublisher.PublishAsync(UserEventTypeEnum.ChangePwd, input);
 
+        // 强制账号下线
+        await _sysOnlineUserService.ForceOfflineByUserId(user.Id);
+
         return rows;
     }
 
@@ -386,6 +395,9 @@ public class SysUserService : IDynamicApiController, ITransient
         // 清空密码错误次数
         var keyPasswordErrorTimes = $"{CacheConst.KeyPasswordErrorTimes}{user.Account}";
         _sysCacheService.Remove(keyPasswordErrorTimes);
+
+        // 强制账号下线
+        await _sysOnlineUserService.ForceOfflineByUserId(user.Id);
 
         // 发布重置用户密码事件
         await _eventPublisher.PublishAsync(UserEventTypeEnum.ResetPwd, input);

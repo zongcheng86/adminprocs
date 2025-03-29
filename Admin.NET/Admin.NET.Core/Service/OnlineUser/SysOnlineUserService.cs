@@ -99,7 +99,7 @@ public class SysOnlineUserService : IDynamicApiController, ITransient
     /// <param name="userId"></param>
     /// <returns></returns>
     [NonAction]
-    public async Task ForceOffline(long userId)
+    public async Task ForceOfflineByUserId(long userId)
     {
         var users = await _sysOnlineUerRep.GetListAsync(u => u.UserId == userId);
         foreach (var user in users)
