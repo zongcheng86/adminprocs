@@ -68,7 +68,7 @@ export const useVxeTable = <T>(opt: iVxeOption, extras?: VxeGridProps<T>) => {
 		pagerConfig: {
 			enabled: true,
 			size: vxeSize,
-			pageSize: 20,
+			pageSize: 50,
 		},
 		printConfig: { sheetName: '' },
 		// proxyConfig: {

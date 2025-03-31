@@ -322,14 +322,15 @@ const submitPassword = () => {
 		cpwd.passwordNew = sm2.doEncrypt(state.ruleFormPassword.passwordNew, publicKey, 1);
 		await getAPI(SysUserApi).apiSysUserChangePwdPost(cpwd);
 
-		// 退出系统
-		ElMessageBox.confirm(t('message.list.passwordModifiedConfirmRelogin'), t('message.list.hint'), {
-			confirmButtonText: t('message.list.confirmButtonText'),
-			cancelButtonText: t('message.list.cancelButtonText'),
-			type: 'warning',
-		}).then(async () => {
-			clearAccessTokens();
-		});
+		// 修改密码后后端会强制下线，无需弹出确认重新登录提示
+		// // 退出系统
+		// ElMessageBox.confirm(t('message.list.passwordModifiedConfirmRelogin'), t('message.list.hint'), {
+		// 	confirmButtonText: t('message.list.confirmButtonText'),
+		// 	cancelButtonText: t('message.list.cancelButtonText'),
+		// 	type: 'warning',
+		// }).then(async () => {
+		// 	clearAccessTokens();
+		// });
 	});
 };
 
