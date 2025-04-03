@@ -13,7 +13,7 @@
  */
 
  /**
- * 生成带参数小程序二维码(获取不受限制的小程序码)
+ * 生成带参数小程序二维码（获取不受限制的小程序码）
  *
  * @export
  * @interface GenerateQRImageUnLimitInput

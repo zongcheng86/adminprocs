@@ -36,10 +36,10 @@ public class SysOpenAccessService : IDynamicApiController, ITransient
     [DisplayName("生成签名")]
     public GenerateSignatureOutput GenerateSignature(GenerateSignatureInput input)
     {
-        if (input.Timestamp==0)
-        {
+        // 时间戳
+        if (input.Timestamp == 0)        
             input.Timestamp = DateTimeUtil.ToUnixTimestampByMilliseconds(DateTime.Now);
-        }
+        
         // 密钥
         var appSecretByte = Encoding.UTF8.GetBytes(input.AccessSecret);
 
