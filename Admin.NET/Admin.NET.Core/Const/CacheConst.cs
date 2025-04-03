@@ -12,6 +12,11 @@ namespace Admin.NET.Core;
 public class CacheConst
 {
     /// <summary>
+    /// 用户Token版本缓存
+    /// </summary>
+    public const string KeyUserToken = "sys_user_token:";
+
+    /// <summary>
     /// 用户接口缓存（接口集合）
     /// </summary>
     public const string KeyUserApi = "sys_user_api:";
@@ -80,16 +85,6 @@ public class CacheConst
     /// 开放接口身份随机数缓存
     /// </summary>
     public const string KeyOpenAccessNonce = "sys_open_access_nonce:";
-
-    /// <summary>
-    /// 用户黑名单
-    /// </summary>
-    public const string KeyUserBlacklist = "sys_user_blacklist:";
-
-    /// <summary>
-    /// token黑名单
-    /// </summary>
-    public const string KeyTokenBlacklist = "sys_token_blacklist:";
 
     /// <summary>
     /// 系统配置缓存

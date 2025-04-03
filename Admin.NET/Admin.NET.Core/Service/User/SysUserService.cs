@@ -140,19 +140,24 @@ public class SysUserService : IDynamicApiController, ITransient
         if (await query.AnyAsync(u => u.Account == input.Account)) throw Oops.Oh(ErrorCodeEnum.D1003);
         if (!string.IsNullOrWhiteSpace(input.Phone) && await query.AnyAsync(u => u.Phone == input.Phone)) throw Oops.Oh(ErrorCodeEnum.D1032);
 
-        await _sysUserRep.AsUpdateable(input.Adapt<SysUser>()).IgnoreColumns(true)
-            .IgnoreColumns(u => new { u.Password, u.Status, u.TenantId }).ExecuteCommandAsync();
+        input.TokenVersion++;
+        var user = input.Adapt<SysUser>();
+        await _sysUserRep.AsUpdateable(user).IgnoreColumns(true).IgnoreColumns(u => new { u.Password, u.Status, u.TenantId }).ExecuteCommandAsync();
 
+        // 更新用户附属机构
         await UpdateRoleAndExtOrg(input);
 
         // 删除用户机构缓存
         SqlSugarFilter.DeleteUserOrgCache(input.Id, _sysUserRep.Context.CurrentConnectionConfig.ConfigId.ToString());
 
         // 若账号的角色和组织架构发生变化,则强制下线账号进行权限更新
-        var user = await _sysUserRep.AsQueryable().ClearFilter().FirstAsync(u => u.Id == input.Id);
         var roleIds = await _sysUserRoleService.GetUserRoleIdList(input.Id);
         if (input.OrgId != user.OrgId || !input.RoleIdList.OrderBy(u => u).SequenceEqual(roleIds.OrderBy(u => u)))
-            await _sysOnlineUserService.ForceOfflineByUserId(input.Id);
+        {
+            // 强制下线账号和失效Token
+            await OfflineAndExpireToken(user);
+        }
+
         // 更新域账号
         await _sysUserLdapService.AddUserLdap(user.TenantId!.Value, user.Id, user.Account, input.DomainAccount);
 
@@ -194,12 +199,10 @@ public class SysUserService : IDynamicApiController, ITransient
         var isOpenAccessUser = await _sysUserRep.ChangeRepository<SqlSugarRepository<SysOpenAccess>>().IsAnyAsync(u => u.BindUserId == input.Id);
         if (isOpenAccessUser) throw Oops.Oh(ErrorCodeEnum.D1030);
 
-        // 设置账号Token黑名单
-        await SetUserBlackList(user, StatusEnum.Disable);
+        // 强制下线账号和失效Token
+        await OfflineAndExpireToken(user);
 
-        // 强制账号下线
-        await _sysOnlineUserService.ForceOfflineByUserId(user.Id);
-
+        // 删除用户
         await _sysUserRep.DeleteAsync(user);
 
         // 删除用户角色
@@ -258,8 +261,11 @@ public class SysUserService : IDynamicApiController, ITransient
         if (!Enum.IsDefined(typeof(StatusEnum), input.Status))
             throw Oops.Oh(ErrorCodeEnum.D3005);
 
-        // 设置账号Token黑名单
-        await SetUserBlackList(user, input.Status);
+        if (input.Status != StatusEnum.Enable)
+        {
+            // 强制下线账号和失效Token
+            await OfflineAndExpireToken(user);
+        }
 
         user.Status = input.Status;
         var rows = await _sysUserRep.AsUpdateable(user).UpdateColumns(u => new { u.Status }).ExecuteCommandAsync();
@@ -271,28 +277,6 @@ public class SysUserService : IDynamicApiController, ITransient
     }
 
     /// <summary>
-    /// 设置账号Token黑名单
-    /// </summary>
-    /// <param name="user"></param>
-    /// <param name="status"></param>
-    /// <returns></returns>
-    [NonAction]
-    private async Task SetUserBlackList(SysUser user, StatusEnum status)
-    {
-        // 禁用账号则增加黑名单，启用账号则移除黑名单
-        var sysCacheService = App.GetRequiredService<SysCacheService>();
-        if (status != StatusEnum.Enable)
-        {
-            sysCacheService.Set($"{CacheConst.KeyUserBlacklist}{user.Id}", $"{user.RealName}-{user.Phone}");
-            await _sysOnlineUserService.ForceOfflineByUserId(user.Id); // 强制账号下线
-        }
-        else
-        {
-            sysCacheService.Remove($"{CacheConst.KeyUserBlacklist}{user.Id}");
-        }
-    }
-
-    /// <summary>
     /// 授权用户角色 🔖
     /// </summary>
     /// <param name="input"></param>
@@ -301,14 +285,12 @@ public class SysUserService : IDynamicApiController, ITransient
     [DisplayName("授权用户角色")]
     public async Task GrantRole(UserRoleInput input)
     {
-        //var user = await _sysUserRep.GetByIdAsync(input.UserId) ?? throw Oops.Oh(ErrorCodeEnum.D0009);
-        //if (user.AccountType == AccountTypeEnum.SuperAdmin)
-        //    throw Oops.Oh(ErrorCodeEnum.D1022);
+        var user = await _sysUserRep.GetByIdAsync(input.UserId) ?? throw Oops.Oh(ErrorCodeEnum.D0009);
 
         await _sysUserRoleService.GrantUserRole(input);
 
-        // 强制账号下线
-        await _sysOnlineUserService.ForceOfflineByUserId(input.UserId);
+        // 强制下线账号和失效Token
+        await OfflineAndExpireToken(user);
 
         // 发布更新用户角色事件
         await _eventPublisher.PublishAsync(UserEventTypeEnum.UpdateRole, input);
@@ -367,13 +349,14 @@ public class SysUserService : IDynamicApiController, ITransient
 
         // 更新密码和最新修改时间
         user.LastChangePasswordTime = DateTime.Now;
-        var rows = await _sysUserRep.AsUpdateable(user).UpdateColumns(u => new { u.Password, u.LastChangePasswordTime }).ExecuteCommandAsync();
+        user.TokenVersion = user.TokenVersion + 1;
+        var rows = await _sysUserRep.AsUpdateable(user).UpdateColumns(u => new { u.Password, u.LastChangePasswordTime, u.TokenVersion }).ExecuteCommandAsync();
+
+        // 强制下线账号和失效Token
+        await OfflineAndExpireToken(user);
 
         // 发布修改用户密码事件
         await _eventPublisher.PublishAsync(UserEventTypeEnum.ChangePwd, input);
-
-        // 强制账号下线
-        await _sysOnlineUserService.ForceOfflineByUserId(user.Id);
 
         return rows;
     }
@@ -390,14 +373,14 @@ public class SysUserService : IDynamicApiController, ITransient
         var password = await _sysConfigService.GetConfigValueByCode<string>(ConfigConst.SysPassword);
         user.Password = CryptogramUtil.Encrypt(password);
         user.LastChangePasswordTime = null;
-        await _sysUserRep.AsUpdateable(user).UpdateColumns(u => new { u.Password, u.LastChangePasswordTime }).ExecuteCommandAsync();
+        user.TokenVersion = user.TokenVersion + 1;
+        await _sysUserRep.AsUpdateable(user).UpdateColumns(u => new { u.Password, u.LastChangePasswordTime, u.TokenVersion }).ExecuteCommandAsync();
 
-        // 清空密码错误次数
-        var keyPasswordErrorTimes = $"{CacheConst.KeyPasswordErrorTimes}{user.Account}";
-        _sysCacheService.Remove(keyPasswordErrorTimes);
+        // 清空密码错误次数缓存
+        _sysCacheService.Remove($"{CacheConst.KeyPasswordErrorTimes}{user.Account}");
 
-        // 强制账号下线
-        await _sysOnlineUserService.ForceOfflineByUserId(user.Id);
+        // 强制下线账号和失效Token
+        await OfflineAndExpireToken(user);
 
         // 发布重置用户密码事件
         await _eventPublisher.PublishAsync(UserEventTypeEnum.ResetPwd, input);
@@ -470,5 +453,18 @@ public class SysUserService : IDynamicApiController, ITransient
     public async Task<List<SysUserExtOrg>> GetOwnExtOrgList(long userId)
     {
         return await _sysUserExtOrgService.GetUserExtOrgList(userId);
+    }
+
+    /// <summary>
+    /// 强制下线账号和失效Token
+    /// </summary>
+    /// <param name="user"></param>
+    private async Task OfflineAndExpireToken(SysUser user)
+    {
+        // 更新Token版本缓存
+        _sysCacheService.Set($"{CacheConst.KeyUserToken}{user.Id}", $"{user.TokenVersion + 1}");
+
+        // 强制下线账号
+        await _sysOnlineUserService.ForceOfflineByUserId(user.Id);
     }
 }

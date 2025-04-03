@@ -38,26 +38,17 @@ namespace Admin.NET.Web.Core
         {
             // var serviceProvider = context.GetCurrentHttpContext().RequestServices;
             using var serviceScope = _serviceProvider.CreateScope();
-
-            // 验证账号黑名单有则授权失败
             var sysCacheService = serviceScope.ServiceProvider.GetRequiredService<SysCacheService>();
-            if (sysCacheService.ExistKey($"{CacheConst.KeyUserBlacklist}{context.User.FindFirst(ClaimConst.UserId)?.Value}"))
-            {
-                context.Fail(new AuthorizationFailureReason(this, "账号已经黑名单，请联系相关管理人员。"));
-                context.GetCurrentHttpContext().SignoutToSwagger();
-                return;
-            }
-
-            // 验证Token黑名单有则授权失败
-            var accessToken = httpContext.Request.Headers.Authorization.ToString();
-            if (sysCacheService.ExistKey($"{CacheConst.KeyTokenBlacklist}{MD5Encryption.Encrypt(accessToken)}"))
-            {
-                context.Fail(new AuthorizationFailureReason(this, "Token已失效，请重新登录。"));
-                context.GetCurrentHttpContext().SignoutToSwagger();
-                return;
-            }
 
             // 验证Token版本号
+            var userId = context.User.FindFirst(ClaimConst.UserId)?.Value;
+            var tokenVersion = context.User.FindFirst(ClaimConst.TokenVersion)?.Value;
+            if (sysCacheService.Get<string>($"{CacheConst.KeyUserToken}{userId}") != tokenVersion)
+            {
+                context.Fail(new AuthorizationFailureReason(this, "令牌已失效，请重新登录。"));
+                context.GetCurrentHttpContext().SignoutToSwagger();
+                return;
+            }
 
             // 验证租户有效期
             var tenantId = context.User.FindFirst(ClaimConst.TenantId)?.Value;
@@ -66,7 +57,7 @@ namespace Admin.NET.Web.Core
                 var tenant = sysCacheService.Get<List<SysTenant>>(CacheConst.KeyTenant)?.FirstOrDefault(u => u.Id == long.Parse(tenantId));
                 if (tenant != null && tenant.ExpirationTime != null && DateTime.Now > tenant.ExpirationTime)
                 {
-                    context.Fail(new AuthorizationFailureReason(this, "租户已过期，请联系相关管理人员。"));
+                    context.Fail(new AuthorizationFailureReason(this, "租户已过期，请联系管理员。"));
                     context.GetCurrentHttpContext().SignoutToSwagger();
                     return;
                 }

@@ -122,7 +122,7 @@ public class SysAuthService : IDynamicApiController, ITransient
         _ = user ?? throw Oops.Oh(ErrorCodeEnum.D0009);
 
         // 判断账号是否被冻结
-        if (user.Status == StatusEnum.Disable) throw Oops.Oh(ErrorCodeEnum.D1017);
+        if (user.Status != StatusEnum.Enable) throw Oops.Oh(ErrorCodeEnum.D1017);
 
         // 判断租户是否存在及状态
         var tenant = await _sysUserRep.ChangeRepository<SqlSugarRepository<SysTenant>>().GetFirstAsync(u => u.Id == user.TenantId);
@@ -267,6 +267,9 @@ public class SysAuthService : IDynamicApiController, ITransient
             u.LastLoginDevice,
         }).ExecuteCommandAsync();
 
+        // 缓存用户Token版本
+        _sysCacheService.Set($"{CacheConst.KeyUserToken}{user.Id}", $"{user.TokenVersion}");
+
         // 发布系统登录事件
         await _eventPublisher.PublishAsync(UserEventTypeEnum.Login, user);
 
@@ -343,10 +346,14 @@ public class SysAuthService : IDynamicApiController, ITransient
         if (string.IsNullOrWhiteSpace(_userManager.Account))
             throw Oops.Oh(ErrorCodeEnum.D1011);
 
-        // 增加无效Token黑名单
-        var tokenExpire = await _sysConfigService.GetTokenExpire();
-        var accessToken = _httpContextAccessor.HttpContext.Request.Headers.Authorization.ToString();
-        _sysCacheService.Set($"{CacheConst.KeyTokenBlacklist}{MD5Encryption.Encrypt(accessToken)}", $"{_userManager.UserId}-{_userManager.Account}-{_userManager.RealName}-{DateTime.Now}", TimeSpan.FromMinutes(tokenExpire));
+        //// 更新用户Token版本号
+        //await _sysUserRep.AsUpdateable()
+        //    .SetColumns(u => u.TokenVersion == u.TokenVersion + 1)
+        //    .Where(u => u.Id == _userManager.UserId)
+        //    .ExecuteCommandAsync();
+
+        // 更新用户Token版本缓存
+        _sysCacheService.Set($"{CacheConst.KeyUserToken}{_userManager.UserId}", $"{_userManager.TokenVersion + 1}");
 
         // 发布系统退出事件
         await _eventPublisher.PublishAsync(UserEventTypeEnum.Logout, _userManager);
