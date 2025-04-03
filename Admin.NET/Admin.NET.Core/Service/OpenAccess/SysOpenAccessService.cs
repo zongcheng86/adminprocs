@@ -34,8 +34,12 @@ public class SysOpenAccessService : IDynamicApiController, ITransient
     /// <param name="input"></param>
     /// <returns></returns>
     [DisplayName("生成签名")]
-    public string GenerateSignature(GenerateSignatureInput input)
+    public GenerateSignatureOutput GenerateSignature(GenerateSignatureInput input)
     {
+        if (input.Timestamp==0)
+        {
+            input.Timestamp = DateTimeUtil.ToUnixTimestampByMilliseconds(DateTime.Now);
+        }
         // 密钥
         var appSecretByte = Encoding.UTF8.GetBytes(input.AccessSecret);
 
@@ -45,7 +49,11 @@ public class SysOpenAccessService : IDynamicApiController, ITransient
         using HMAC hmac = new HMACSHA256();
         hmac.Key = appSecretByte;
         var sign = Convert.ToBase64String(hmac.ComputeHash(Encoding.UTF8.GetBytes(parameter)));
-        return sign;
+        return new GenerateSignatureOutput
+        {
+            Timestamp = input.Timestamp,
+            Signature = sign
+        };
     }
 
     /// <summary>
