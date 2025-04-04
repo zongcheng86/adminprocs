@@ -44,6 +44,9 @@ export const setupVXETable = (app: App) => {
 				isCurrent: true, // 当鼠标点击行时，是否要高亮当前行
 				isHover: true, // 当鼠标移到行时，是否要高亮当前行
 			},
+			currentRowConfig: {
+				isFollowSelected: true, // 是否跟随单元格选中而移动高亮行
+			},
 			radioConfig: {
 				strict: true, // 严格模式，选中后不能取消
 				highlight: true, // 高亮选中行
