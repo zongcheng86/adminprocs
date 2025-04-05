@@ -111,7 +111,7 @@
 		"vite-plugin-cdn-import": "^1.0.1",
 		"vite-plugin-compression2": "^1.3.3",
 		"vite-plugin-vue-setup-extend": "^0.4.0",
-		"vue-eslint-parser": "^10.1.2"
+		"vue-eslint-parser": "^10.1.3"
 	},
 	"pnpm": {
 		"onlyBuiltDependencies": [
