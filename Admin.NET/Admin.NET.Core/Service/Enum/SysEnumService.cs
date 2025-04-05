@@ -123,31 +123,22 @@ public class SysEnumService : IDynamicApiController, ITransient
         var newEnumType = enumTypeList.Where(u => !updatedEnumCodes.Contains(u.TypeName)).ToList();
         var (newDictTypes, newDictDatas) = GetNewSysDicts(newEnumType);
 
-        // 执行数据库操作
+        // 需要更新的字典类型
         if (updatedDictTypes.Count > 0)
-            await _db.Updateable(updatedDictTypes).ExecuteCommandAsync();
-
+            await _db.Fastest<SysDictType>().PageSize(300).BulkMergeAsync(updatedDictTypes);
+        // 需要更新的字典数据
         if (updatedDictDatas.Count > 0)
-            await _db.Updateable(updatedDictDatas).ExecuteCommandAsync();
+            await _db.Fastest<SysDictData>().PageSize(300).BulkMergeAsync(updatedDictDatas);
 
+        // 需要新增的字典数据
         if (newSysDictDatas.Count > 0)
-        {
-            // 达梦：用db.Insertable(newDictTypes).ExecuteCommandAsync(stoppingToken)；插入400条以上会内容溢出错误，所以改用逐条插入
-            // 达梦：不支持storageable2.BulkUpdateAsync 功能
-            foreach (var dd in newSysDictDatas)
-                await _db.Insertable(dd).ExecuteCommandAsync();
-        }
-
+            await _db.Fastest<SysDictData>().PageSize(300).BulkMergeAsync(newSysDictDatas);
+        // 需要新增的字典类型
         if (newDictTypes.Count > 0)
-            await _db.Insertable(newDictTypes).ExecuteCommandAsync();
-
+            await _db.Fastest<SysDictType>().PageSize(300).BulkMergeAsync(newDictTypes);
+        // 需要新增的字典数据
         if (newDictDatas.Count > 0)
-        {
-            // 达梦：用db.Insertable(newDictTypes).ExecuteCommandAsync(stoppingToken)；插入400条以上会内容溢出错误，所以改用逐条插入
-            // 达梦：不支持storageable2.BulkUpdateAsync 功能
-            foreach (var dd in newDictDatas)
-                await _db.Insertable(dd).ExecuteCommandAsync();
-        }
+            await _db.Fastest<SysDictData>().PageSize(300).BulkMergeAsync(newDictDatas);
     }
 
     /// <summary>
