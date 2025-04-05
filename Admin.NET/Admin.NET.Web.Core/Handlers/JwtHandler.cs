@@ -12,6 +12,7 @@ using Furion.DataEncryption;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.Extensions.DependencyInjection;
+using SqlSugar;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -42,8 +43,16 @@ namespace Admin.NET.Web.Core
 
             // 验证Token版本号
             var userId = context.User.FindFirst(ClaimConst.UserId)?.Value;
-            var tokenVersion = context.User.FindFirst(ClaimConst.TokenVersion)?.Value;
-            if (sysCacheService.Get<string>($"{CacheConst.KeyUserToken}{userId}") != tokenVersion)
+            var tokenVersion1 = context.User.FindFirst(ClaimConst.TokenVersion)?.Value;
+            var tokenVersion2 = sysCacheService.Get<string>($"{CacheConst.KeyUserToken}{userId}");
+            if (string.IsNullOrWhiteSpace(tokenVersion2))
+            {
+                // 查库并缓存用户Token版本
+                var user = await serviceScope.ServiceProvider.GetRequiredService<ISqlSugarClient>().Queryable<SysUser>().FirstAsync(u => u.Id == long.Parse(userId));
+                sysCacheService.Set($"{CacheConst.KeyUserToken}{user.Id}", $"{user.TokenVersion}");
+                tokenVersion2 = user.TokenVersion.ToString();
+            }
+            if (tokenVersion1 != tokenVersion2)
             {
                 context.Fail(new AuthorizationFailureReason(this, "令牌已失效，请重新登录。"));
                 context.GetCurrentHttpContext().SignoutToSwagger();
@@ -72,13 +81,11 @@ namespace Admin.NET.Web.Core
             }
             else
             {
-                context.Fail(); // 授权失败
+                // 授权失败
+                context.Fail();
                 var currentHttpContext = context.GetCurrentHttpContext();
-                if (currentHttpContext == null)
-                    return;
-                // 跳过由于 SignatureAuthentication 引发的失败
-                if (currentHttpContext.Items.ContainsKey(SignatureAuthenticationDefaults.AuthenticateFailMsgKey))
-                    return;
+                // 跳过签名 SignatureAuthentication 引发的失败
+                if (currentHttpContext.Items.ContainsKey(SignatureAuthenticationDefaults.AuthenticateFailMsgKey)) return;
                 currentHttpContext.SignoutToSwagger();
             }
         }
