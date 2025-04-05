@@ -72,4 +72,21 @@ public class SysRoleOrgService : ITransient
     {
         await _sysRoleOrgRep.DeleteAsync(u => u.RoleId == roleId);
     }
+
+    /// <summary>
+    /// 根据角色Id复制角色机构
+    /// </summary>
+    /// <param name="roleId"></param>
+    /// <param name="newRoleId"></param>
+    /// <returns></returns>
+    public async Task CopyRoleOrgByRoleId(long roleId, long newRoleId)
+    {
+        var roleOrgList = await _sysRoleOrgRep.GetListAsync(u => u.RoleId == roleId);
+        roleOrgList.ForEach(u =>
+        {
+            u.Id = 0;
+            u.RoleId = newRoleId;
+        });
+        await _sysRoleOrgRep.InsertRangeAsync(roleOrgList);
+    }
 }

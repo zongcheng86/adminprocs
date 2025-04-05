@@ -59,4 +59,21 @@ public class SysRoleApiService : ITransient
     {
         await _sysRoleApiRep.DeleteAsync(u => u.RoleId == roleId);
     }
+
+    /// <summary>
+    /// 根据角色Id复制角色接口
+    /// </summary>
+    /// <param name="roleId"></param>
+    /// <param name="newRoleId"></param>
+    /// <returns></returns>
+    public async Task CopyRoleApiByRoleId(long roleId, long newRoleId)
+    {
+        var roleApiList = await _sysRoleApiRep.GetListAsync(u => u.RoleId == roleId);
+        roleApiList.ForEach(u =>
+        {
+            u.Id = 0;
+            u.RoleId = newRoleId;
+        });
+        await _sysRoleApiRep.InsertRangeAsync(roleApiList);
+    }
 }

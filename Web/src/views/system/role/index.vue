@@ -58,11 +58,14 @@
 					<el-tooltip :content="$t('message.list.delete')" placement="top">
 						<el-button icon="ele-Delete" size="small" text type="danger" @click="handleDelete(row)" v-auth="'sysRole/delete'"></el-button>
 					</el-tooltip>
+					<el-tooltip :content="$t('message.list.copy')" placement="top">
+						<el-button icon="ele-CopyDocument" text type="primary" @click="handleCopy(row)" v-auth="'sysRole/add'"></el-button>
+					</el-tooltip>
 					<el-button icon="ele-Menu" size="small" text type="primary" @click="openGrantMenu(row)" v-auth="'sysRole/grantMenu'">{{ $t('message.list.authMenu') }}</el-button>
 					<el-button icon="ele-OfficeBuilding" size="small" text type="primary" @click="openGrantData(row)" v-auth="'sysRole/grantDataScope'">{{ $t('message.list.authData') }}</el-button>
 					<el-button icon="ele-Grid" size="small" text type="primary" @click="openGrantTable(row)" v-auth="'sysRole/grantTable'">{{ $t('message.list.fieldBlacklist') }}</el-button>
 					<el-button icon="ele-Link" size="small" text type="primary" @click="openGrantApi(row)" v-auth="'sysRole/grantApi'">{{ $t('message.list.apiBlacklist') }}</el-button>
-					<el-button icon="ele-User" size="small" text type="primary" @click="openGrantUser(row)" v-auth="'sysRole/grantApi'"> 授权账号 </el-button>
+					<el-button icon="ele-User" size="small" text type="primary" @click="openGrantUser(row)" v-auth="'sysRole/grantApi'">{{ $t('message.list.authAccount') }}</el-button>
 				</template>
 			</vxe-grid>
 		</el-card>
@@ -136,7 +139,7 @@ const options = useVxeTable<PageRoleOutput>(
 			{ field: 'orderNo', title: i18n.t('message.list.orderNo'), width: 80, showOverflow: 'tooltip' },
 			{ field: 'status', title: i18n.t('message.list.status'), width: 80, showOverflow: 'tooltip', slots: { default: 'row_status' } },
 			{ field: 'record', title: i18n.t('message.list.record'), width: 100, showOverflow: 'tooltip', slots: { default: 'row_record' } },
-			{ field: 'buttons', title: i18n.t('message.list.operation'), fixed: 'right', width: 520, showOverflow: true, slots: { default: 'row_buttons' } },
+			{ field: 'buttons', title: i18n.t('message.list.operation'), fixed: 'right', width: 540, showOverflow: true, slots: { default: 'row_buttons' } },
 		],
 	},
 	// vxeGrid配置参数(此处可覆写任何参数)，参考vxe-table官方文档
@@ -200,6 +203,21 @@ const handleDelete = (row: any) => {
 			await getAPI(SysRoleApi).apiSysRoleDeletePost({ id: row.id });
 			await handleQuery();
 			ElMessage.success(i18n.t('message.list.successDelete'));
+		})
+		.catch(() => {});
+};
+
+// 复制
+const handleCopy = (row: any) => {
+	ElMessageBox.confirm(i18n.t('message.list.confirmCopyRole', { roleName: row.name }), i18n.t('message.list.hint'), {
+		confirmButtonText: i18n.t('message.list.confirmButtonText'),
+		cancelButtonText: i18n.t('message.list.cancelButtonText'),
+		type: 'warning',
+	})
+		.then(async () => {
+			await getAPI(SysRoleApi).apiSysRoleCopyPost({ id: row.id });
+			await handleQuery();
+			ElMessage.success(i18n.t('message.list.successCopy'));
 		})
 		.catch(() => {});
 };

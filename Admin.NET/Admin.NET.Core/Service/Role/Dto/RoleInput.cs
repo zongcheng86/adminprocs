@@ -43,3 +43,7 @@ public class UpdateRoleInput : AddRoleInput
 public class DeleteRoleInput : BaseIdInput
 {
 }
+
+public class CopyRoleInput : BaseIdInput
+{
+}

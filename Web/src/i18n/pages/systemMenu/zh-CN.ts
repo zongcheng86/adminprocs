@@ -349,6 +349,9 @@ export default {
 		currentProgress:"当前进度",
 		welcomein:'欢迎使用 Admin.NET 通用权限开发框架',
 		emailRequired:"邮箱不能为空",
-		emailNotMatch:"邮箱与账号必须要相同"
+		emailNotMatch:"邮箱与账号必须要相同",
+		confirmCopyRole: '确定复制角色：【{roleName}】?',
+		authAccount: '授权账号',
+		successCopy: '复制成功',
 	}
 };

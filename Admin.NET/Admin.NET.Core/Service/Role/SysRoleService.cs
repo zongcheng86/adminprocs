@@ -159,6 +159,48 @@ public class SysRoleService : IDynamicApiController, ITransient
 
         // 级联删除角色接口数据
         await _sysRoleApiService.DeleteRoleApiByRoleId(sysRole.Id);
+
+        // 级联删除角色表格数据
+        await _sysRoleTableService.DeleteRolTableByRoleId(sysRole.Id);
+    }
+
+    /// <summary>
+    /// 复制角色 🔖
+    /// </summary>
+    /// <param name="input"></param>
+    /// <returns></returns>
+    [UnitOfWork]
+    [ApiDescriptionSettings(Name = "Copy"), HttpPost]
+    [DisplayName("复制角色")]
+    public async Task CopyRole(CopyRoleInput input)
+    {
+        // 查找角色
+        var sysRole = await _sysRoleRep.GetByIdAsync(input.Id) ?? throw Oops.Oh(ErrorCodeEnum.D1002);
+
+        // 新增角色
+        var newRoleId = YitIdHelper.NextId();
+        sysRole.Id = newRoleId;
+        sysRole.Code = $"{sysRole.Code} - copy";
+        sysRole.Name = $"{sysRole.Name} - copy";
+        sysRole.CreateTime = DateTime.Now;
+        sysRole.CreateUserId = null;
+        sysRole.CreateUserName = null;
+        sysRole.UpdateTime = null;
+        sysRole.UpdateUserId = null;
+        sysRole.UpdateUserName = null;
+        await _sysRoleRep.InsertAsync(sysRole);
+
+        // 复制角色数据范围
+        await _sysRoleOrgService.CopyRoleOrgByRoleId(input.Id, newRoleId);
+
+        // 复制角色菜单数据
+        await _sysRoleMenuService.CopyRoleMenuByRoleId(input.Id, newRoleId);
+
+        // 复制角色接口数据
+        await _sysRoleApiService.CopyRoleApiByRoleId(input.Id, newRoleId);
+
+        // 复制角色表格数据
+        await _sysRoleTableService.CopyRolTableByRoleId(input.Id, newRoleId);
     }
 
     /// <summary>

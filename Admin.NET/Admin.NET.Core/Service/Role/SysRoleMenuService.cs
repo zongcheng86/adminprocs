@@ -65,4 +65,21 @@ public class SysRoleMenuService : ITransient
     {
         await _sysRoleMenuRep.DeleteAsync(u => u.RoleId == roleId);
     }
+
+    /// <summary>
+    /// 根据角色Id复制角色菜单
+    /// </summary>
+    /// <param name="roleId"></param>
+    /// <param name="newRoleId"></param>
+    /// <returns></returns>
+    public async Task CopyRoleMenuByRoleId(long roleId, long newRoleId)
+    {
+        var roleMenuList = await _sysRoleMenuRep.GetListAsync(u => u.RoleId == roleId);
+        roleMenuList.ForEach(u =>
+        {
+            u.Id = 0;
+            u.RoleId = newRoleId;
+        });
+        await _sysRoleMenuRep.InsertRangeAsync(roleMenuList);
+    }
 }
