@@ -136,7 +136,7 @@ public partial class SysMenu : EntityBase
     {
         get
         {
-            return string.IsNullOrEmpty(Title) ? Title : L.Text[Title];
+            return string.IsNullOrWhiteSpace(Title) ? Title : L.Text[Title];
         }
     }
 
