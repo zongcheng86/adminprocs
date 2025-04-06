@@ -162,6 +162,7 @@ export * from './column-relation';
 export * from './compare-info';
 export * from './const-output';
 export * from './constructor-info';
+export * from './copy-role-input';
 export * from './create-entity-input';
 export * from './create-pay-transaction-native-output';
 export * from './create-pay-transaction-output';

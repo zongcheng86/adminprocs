@@ -59,6 +59,7 @@ public class SysRoleTableService : ITransient
                 sysRoleTableList.Add(sysRoleTable);
             }
         }
+
         await _sysRoleTableRep.InsertRangeAsync(sysRoleTableList);
     }
 
@@ -139,10 +140,12 @@ public class SysRoleTableService : ITransient
                     };
                     columnList.Add(column);
                 }
+
                 table.Columns = columnList;
                 roleTableList.Add(table);
             }
         }
+
         return roleTableList;
     }
 
@@ -154,5 +157,32 @@ public class SysRoleTableService : ITransient
     private static string PropertyNameToLower(string propertyName)
     {
         return string.IsNullOrWhiteSpace(propertyName) ? null : propertyName[..1].ToLower() + propertyName[1..];
+    }
+
+    /// <summary>
+    /// 根据角色Id删除角色表格
+    /// </summary>
+    /// <param name="roleId"></param>
+    /// <returns></returns>
+    public async Task DeleteRolTableByRoleId(long roleId)
+    {
+        await _sysRoleTableRep.DeleteAsync(u => u.RoleId == roleId);
+    }
+
+    /// <summary>
+    /// 根据角色Id复制角色表格
+    /// </summary>
+    /// <param name="roleId"></param>
+    /// <param name="newRoleId"></param>
+    /// <returns></returns>
+    public async Task CopyRolTableByRoleId(long roleId, long newRoleId)
+    {
+        var roleTableList = await _sysRoleTableRep.GetListAsync(u => u.RoleId == roleId);
+        roleTableList.ForEach(u =>
+        {
+            u.Id = 0;
+            u.RoleId = newRoleId;
+        });
+        await _sysRoleTableRep.InsertRangeAsync(roleTableList);
     }
 }
