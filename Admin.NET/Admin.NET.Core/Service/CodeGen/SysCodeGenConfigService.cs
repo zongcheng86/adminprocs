@@ -15,17 +15,14 @@ public class SysCodeGenConfigService : IDynamicApiController, ITransient
     private readonly ISqlSugarClient _db;
     private readonly CodeGenOptions _codeGenOptions;
     private readonly DbConnectionOptions _dbConnectionOptions;
-    private readonly SysDatabaseService _databaseService;
 
     public SysCodeGenConfigService(ISqlSugarClient db,
-        SysDatabaseService databaseService,
-        IOptions<DbConnectionOptions> dbConnectionOptions,
-        IOptions<CodeGenOptions> codeGenOptions)
+        IOptions<CodeGenOptions> codeGenOptions,
+        IOptions<DbConnectionOptions> dbConnectionOptions)
     {
         _db = db;
-        _dbConnectionOptions = dbConnectionOptions.Value;
         _codeGenOptions = codeGenOptions.Value;
-        _databaseService = databaseService;
+        _dbConnectionOptions = dbConnectionOptions.Value;
     }
 
     /// <summary>

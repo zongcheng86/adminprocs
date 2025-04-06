@@ -96,8 +96,8 @@ public class SysOAuthService : IDynamicApiController, ITransient
                 Email = email,
                 Avatar = avatarUrl,
                 Phone = mobilePhone,
-                OrgId = 1300000000101, // 根组织架构
-                RoleIdList = new List<long> { 1300000000104 } // 仅本人数据角色
+                OrgId = SqlSugarConst.DefaultTenantId, // 根组织架构
+                RoleIdList = [1300000000104] // 仅本人数据角色
             });
 
             await _sysOAuthUserRep.InsertAsync(new SysOAuthUser()
@@ -114,7 +114,6 @@ public class SysOAuthService : IDynamicApiController, ITransient
 
         // 构建Token令牌，默认回调登录为PC模式
         var token = await App.GetRequiredService<SysAuthService>().CreateToken(wechatUser.SysUser);
-
         return new RedirectResult($"{redirectUrl}/#/login?token={token.AccessToken}");
     }
 }

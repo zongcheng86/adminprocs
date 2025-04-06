@@ -223,7 +223,7 @@ public class SysAuthService : IDynamicApiController, ITransient
     /// <param name="loginMode"></param>
     /// <returns></returns>
     [NonAction]
-    internal async Task<LoginOutput> CreateToken(SysUser user, LoginModeEnum loginMode = LoginModeEnum.PC)
+    public async Task<LoginOutput> CreateToken(SysUser user, LoginModeEnum loginMode = LoginModeEnum.PC)
     {
         // 单用户登录
         await App.GetRequiredService<SysOnlineUserService>().SingleLogin(user.Id, loginMode);

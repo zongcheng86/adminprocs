@@ -19,23 +19,19 @@ namespace Admin.NET.Core.Service;
 [ApiDescriptionSettings(Order = 240)]
 public class SysAlipayService : IDynamicApiController, ITransient
 {
-    private readonly IWebHostEnvironment _webHostEnvironment;
-    private readonly SysConfigService _sysConfigService;
-    private readonly List<IAopClient> _alipayClientList;
-    private readonly IHttpContextAccessor _httpContext;
-    private readonly AlipayOptions _option;
     private readonly ISqlSugarClient _db;
+    private readonly IHttpContextAccessor _httpContext;
+    private readonly IWebHostEnvironment _webHostEnvironment;
+    private readonly List<IAopClient> _alipayClientList;
+    private readonly AlipayOptions _option;
 
-    public SysAlipayService(
-        ISqlSugarClient db,
+    public SysAlipayService(ISqlSugarClient db,
         IHttpContextAccessor httpContext,
-        SysConfigService sysConfigService,
         IWebHostEnvironment webHostEnvironment,
         IOptions<AlipayOptions> alipayOptions)
     {
         _db = db;
         _httpContext = httpContext;
-        _sysConfigService = sysConfigService;
         _option = alipayOptions.Value;
         _webHostEnvironment = webHostEnvironment;
 

@@ -15,8 +15,8 @@ namespace Admin.NET.Core.Service;
 public class SysDbBackupService : IDynamicApiController, ITransient
 {
     private readonly ISqlSugarClient _db;
-    private readonly string _backupDir;
     private readonly SysDatabaseService _databaseService;
+    private readonly string _backupDir;
 
     public SysDbBackupService(ISqlSugarClient db, SysDatabaseService databaseService)
     {

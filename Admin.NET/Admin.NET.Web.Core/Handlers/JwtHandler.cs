@@ -45,14 +45,14 @@ namespace Admin.NET.Web.Core
             var userId = context.User.FindFirst(ClaimConst.UserId)?.Value;
             var tokenVersion1 = context.User.FindFirst(ClaimConst.TokenVersion)?.Value;
             var tokenVersion2 = sysCacheService.Get<string>($"{CacheConst.KeyUserToken}{userId}");
-            if (string.IsNullOrWhiteSpace(tokenVersion2))
+            if (string.IsNullOrWhiteSpace(tokenVersion2) && !string.IsNullOrWhiteSpace(userId))
             {
                 // 查库并缓存用户Token版本
                 var user = await serviceScope.ServiceProvider.GetRequiredService<ISqlSugarClient>().Queryable<SysUser>().FirstAsync(u => u.Id == long.Parse(userId));
                 sysCacheService.Set($"{CacheConst.KeyUserToken}{user.Id}", $"{user.TokenVersion}");
                 tokenVersion2 = user.TokenVersion.ToString();
             }
-            if (tokenVersion1 != tokenVersion2)
+            if (string.IsNullOrWhiteSpace(tokenVersion1) || tokenVersion1 != tokenVersion2)
             {
                 context.Fail(new AuthorizationFailureReason(this, "令牌已失效，请重新登录。"));
                 context.GetCurrentHttpContext().SignoutToSwagger();

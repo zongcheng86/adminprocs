@@ -41,4 +41,10 @@ public enum PlatformTypeEnum
     /// </summary>
     [Description("支付宝")]
     Alipay = 5,
+
+    /// <summary>
+    /// 其他
+    /// </summary>
+    [Description("其他")]
+    Other = 99,
 }

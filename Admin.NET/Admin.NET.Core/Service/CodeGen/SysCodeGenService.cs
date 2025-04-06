@@ -16,23 +16,20 @@ namespace Admin.NET.Core.Service;
 public class SysCodeGenService : IDynamicApiController, ITransient
 {
     private readonly ISqlSugarClient _db;
-    private readonly DbConnectionOptions _dbConnectionOptions;
     private readonly CodeGenOptions _codeGenOptions;
-    private readonly SqlSugarRepository<SysCodeGenTemplate> _codeGetTemplateRep;
+    private readonly DbConnectionOptions _dbConnectionOptions;
     private readonly SysCodeGenConfigService _codeGenConfigService;
     private readonly IViewEngine _viewEngine;
 
     public SysCodeGenService(ISqlSugarClient db,
+        IOptions<CodeGenOptions> codeGenOptions,
         IOptions<DbConnectionOptions> dbConnectionOptions,
-        SqlSugarRepository<SysCodeGenTemplate> codeGetTemplateRep,
         SysCodeGenConfigService codeGenConfigService,
-        IViewEngine viewEngine,
-        IOptions<CodeGenOptions> codeGenOptions)
+        IViewEngine viewEngine)
     {
         _db = db;
         _dbConnectionOptions = dbConnectionOptions.Value;
         _codeGenOptions = codeGenOptions.Value;
-        _codeGetTemplateRep = codeGetTemplateRep;
         _codeGenConfigService = codeGenConfigService;
         _viewEngine = viewEngine;
     }
@@ -801,7 +798,7 @@ public class SysCodeGenService : IDynamicApiController, ITransient
         //TODO: 只获取选中的模板
         if (input.GenerateType!.Substring(1, 1).Contains('1'))
         {
-            return _codeGetTemplateRep.AsQueryable()
+            return _db.Queryable<SysCodeGenTemplate>()
                 .Where(u => u.Type == CodeGenTypeEnum.Frontend)
                 .Where(u => u.Id == SqlFunc.Subqueryable<SysCodeGenTemplateRelation>().Where(s => s.CodeGenId == input.Id).GroupBy(s => s.TemplateId).Select(s => s.TemplateId))
                 .ToList();
@@ -809,14 +806,14 @@ public class SysCodeGenService : IDynamicApiController, ITransient
 
         if (input.GenerateType.Substring(1, 1).Contains('2'))
         {
-            return _codeGetTemplateRep.AsQueryable()
+            return _db.Queryable<SysCodeGenTemplate>()
                 .Where(u => u.Type == CodeGenTypeEnum.Backend)
                 .Where(u => u.Id == SqlFunc.Subqueryable<SysCodeGenTemplateRelation>().Where(s => s.CodeGenId == input.Id).GroupBy(s => s.TemplateId).Select(s => s.TemplateId))
                 .ToList();
         }
         else
         {
-            return _codeGetTemplateRep.AsQueryable()
+            return _db.Queryable<SysCodeGenTemplate>()
                 .Where(u => u.Id == SqlFunc.Subqueryable<SysCodeGenTemplateRelation>().Where(s => s.CodeGenId == input.Id).GroupBy(s => s.TemplateId).Select(s => s.TemplateId))
                 .ToList();
         }
