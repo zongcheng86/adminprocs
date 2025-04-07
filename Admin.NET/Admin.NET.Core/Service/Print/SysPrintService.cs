@@ -29,7 +29,7 @@ public class SysPrintService : IDynamicApiController, ITransient
     {
         return await _sysPrintRep.AsQueryable()
             .WhereIF(!string.IsNullOrWhiteSpace(input.Name), u => u.Name.Contains(input.Name))
-            .OrderBy(u => new { u.OrderNo, u.Id })
+            .OrderBy(u => new { u.OrderNo, u.Name })
             .ToPagedListAsync(input.Page, input.PageSize);
     }
 
@@ -72,6 +72,23 @@ public class SysPrintService : IDynamicApiController, ITransient
         if (isExist) throw Oops.Oh(ErrorCodeEnum.D1800);
 
         await _sysPrintRep.AsUpdateable(input.Adapt<SysPrint>()).IgnoreColumns(true).ExecuteCommandAsync();
+    }
+
+    /// <summary>
+    /// 复制打印模板
+    /// </summary>
+    /// <param name="input"></param>
+    /// <returns></returns>
+    [ApiDescriptionSettings(Name = "Copy"), HttpPost]
+    [DisplayName("复制打印模板")]
+    public async Task CopyPrint(DeletePrintInput input)
+    {
+        var print = await _sysPrintRep.AsQueryable().Where(u => u.Id == input.Id).FirstAsync();
+        if (print == null)
+            throw Oops.Bah("模板不存在");
+        print.Name = print.Name + "_Copy_" + DateTime.Now.ToString("ddHHmmss");
+        print.Id = 0;
+        await AddPrint(print.Adapt<AddPrintInput>());
     }
 
     /// <summary>
