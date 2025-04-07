@@ -79,7 +79,7 @@ export const SysPrintApiAxiosParamCreator = function (configuration?: Configurat
         },
         /**
          * 
-         * @summary 复制打印模板
+         * @summary 复制打印模板 🖨️
          * @param {DeletePrintInput} [body] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -343,7 +343,7 @@ export const SysPrintApiFp = function(configuration?: Configuration) {
         },
         /**
          * 
-         * @summary 复制打印模板
+         * @summary 复制打印模板 🖨️
          * @param {DeletePrintInput} [body] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -432,7 +432,7 @@ export const SysPrintApiFactory = function (configuration?: Configuration, baseP
         },
         /**
          * 
-         * @summary 复制打印模板
+         * @summary 复制打印模板 🖨️
          * @param {DeletePrintInput} [body] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -503,7 +503,7 @@ export class SysPrintApi extends BaseAPI {
     }
     /**
      * 
-     * @summary 复制打印模板
+     * @summary 复制打印模板 🖨️
      * @param {DeletePrintInput} [body] 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}

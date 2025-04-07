@@ -161,7 +161,6 @@ const handleCopy = async (row: any) => {
 	ElMessage.success('复制成功');
 };
 
-
 // 删除
 const handleDelete = (row: any) => {
 	ElMessageBox.confirm(`确定删除打印模板：【${row.name}】?`, '提示', {
