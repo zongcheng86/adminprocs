@@ -346,15 +346,6 @@ public class SysAuthService : IDynamicApiController, ITransient
         if (string.IsNullOrWhiteSpace(_userManager.Account))
             throw Oops.Oh(ErrorCodeEnum.D1011);
 
-        //// 更新用户Token版本号
-        //await _sysUserRep.AsUpdateable()
-        //    .SetColumns(u => u.TokenVersion == u.TokenVersion + 1)
-        //    .Where(u => u.Id == _userManager.UserId)
-        //    .ExecuteCommandAsync();
-
-        //// 更新用户Token版本缓存  退出系统不用更新系统缓存，更新后其他已登录机全都要重新登录。
-        //_sysCacheService.Set($"{CacheConst.KeyUserToken}{_userManager.UserId}", $"{_userManager.TokenVersion + 1}");
-
         // 发布系统退出事件
         await _eventPublisher.PublishAsync(UserEventTypeEnum.Logout, _userManager);
 

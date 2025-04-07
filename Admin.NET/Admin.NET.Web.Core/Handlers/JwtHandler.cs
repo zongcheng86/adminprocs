@@ -49,9 +49,9 @@ namespace Admin.NET.Web.Core
             {
                 // 查库并缓存用户Token版本
                 var user = await serviceScope.ServiceProvider.GetRequiredService<ISqlSugarClient>().Queryable<SysUser>().FirstAsync(u => u.Id == long.Parse(userId));
-                if (user == null || user.IsDelete)
+                if (user == null || user.Status == StatusEnum.Disable)
                 {
-                    context.Fail(new AuthorizationFailureReason(this, "账户失效或被禁止"));
+                    context.Fail(new AuthorizationFailureReason(this, "账号不存在或已被停用，请联系管理员。"));
                     context.GetCurrentHttpContext().SignoutToSwagger();
                     return;
                 }
