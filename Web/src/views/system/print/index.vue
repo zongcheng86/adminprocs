@@ -43,6 +43,9 @@
 					<el-tooltip content="编辑" placement="top">
 						<el-button icon="ele-Edit" text type="primary" v-auth="'sysPrint/update'" @click="handleEdit(row)"> </el-button>
 					</el-tooltip>
+					<el-tooltip content="复制" placement="top">
+						<el-button icon="ele-DocumentCopy" text type="primary" v-auth="'sysPrint/add'" @click="handleCopy(row)"> </el-button>
+					</el-tooltip>
 					<el-tooltip content="删除" placement="top">
 						<el-button icon="ele-Delete" text type="danger" v-auth="'sysPrint/delete'" @click="handleDelete(row)"> </el-button>
 					</el-tooltip>
@@ -150,6 +153,14 @@ const handleEdit = (row: any) => {
 	state.title = '编辑打印模板';
 	editPrintRef.value?.openDialog(row);
 };
+
+// 复制
+const handleCopy = async (row: any) => {
+	var res = await getAPI(SysPrintApi).apiSysPrintCopyPost({ id: row.id });
+	handleQuery();
+	ElMessage.success('复制成功');
+};
+
 
 // 删除
 const handleDelete = (row: any) => {
