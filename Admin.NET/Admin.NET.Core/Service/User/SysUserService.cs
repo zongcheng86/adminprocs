@@ -140,7 +140,8 @@ public class SysUserService : IDynamicApiController, ITransient
         if (await query.AnyAsync(u => u.Account == input.Account)) throw Oops.Oh(ErrorCodeEnum.D1003);
         if (!string.IsNullOrWhiteSpace(input.Phone) && await query.AnyAsync(u => u.Phone == input.Phone)) throw Oops.Oh(ErrorCodeEnum.D1032);
 
-        input.TokenVersion++;
+        ////更新用户普通信息时不因更新TokenVersion
+        //input.TokenVersion++;
         var user = input.Adapt<SysUser>();
         await _sysUserRep.AsUpdateable(user).IgnoreColumns(true).IgnoreColumns(u => new { u.Password, u.Status, u.TenantId }).ExecuteCommandAsync();
 
@@ -287,13 +288,16 @@ public class SysUserService : IDynamicApiController, ITransient
     {
         var user = await _sysUserRep.GetByIdAsync(input.UserId) ?? throw Oops.Oh(ErrorCodeEnum.D0009);
 
-        await _sysUserRoleService.GrantUserRole(input);
-
-        // 强制下线账号和失效Token
-        await OfflineAndExpireToken(user);
-
-        // 发布更新用户角色事件
-        await _eventPublisher.PublishAsync(UserEventTypeEnum.UpdateRole, input);
+        // 若账号的角色发生变化,才更新
+        var roles = await _sysUserRoleService.GetUserRoleIdList(input.UserId);
+        if(!roles.SequenceEqual(input.RoleIdList))
+        {
+            await _sysUserRoleService.GrantUserRole(input);
+            // 强制下线账号和失效Token
+            await OfflineAndExpireToken(user);
+            // 发布更新用户角色事件
+            await _eventPublisher.PublishAsync(UserEventTypeEnum.UpdateRole, input);
+        }
     }
 
     /// <summary>
@@ -461,8 +465,8 @@ public class SysUserService : IDynamicApiController, ITransient
     /// <param name="user"></param>
     private async Task OfflineAndExpireToken(SysUser user)
     {
-        // 更新Token版本缓存
-        _sysCacheService.Set($"{CacheConst.KeyUserToken}{user.Id}", $"{user.TokenVersion + 1}");
+        // 更新Token版本缓存，当角色、机构、密码、重置、删除、状态改变时，Token版本清0
+        _sysCacheService.Remove($"{CacheConst.KeyUserToken}{user.Id}");
 
         // 强制下线账号
         await _sysOnlineUserService.ForceOfflineByUserId(user.Id);

@@ -352,8 +352,8 @@ public class SysAuthService : IDynamicApiController, ITransient
         //    .Where(u => u.Id == _userManager.UserId)
         //    .ExecuteCommandAsync();
 
-        // 更新用户Token版本缓存
-        _sysCacheService.Set($"{CacheConst.KeyUserToken}{_userManager.UserId}", $"{_userManager.TokenVersion + 1}");
+        //// 更新用户Token版本缓存  退出系统不用更新系统缓存，更新后其他已登录机全都要重新登录。
+        //_sysCacheService.Set($"{CacheConst.KeyUserToken}{_userManager.UserId}", $"{_userManager.TokenVersion + 1}");
 
         // 发布系统退出事件
         await _eventPublisher.PublishAsync(UserEventTypeEnum.Logout, _userManager);
