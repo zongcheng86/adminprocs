@@ -39,7 +39,7 @@ onUnmounted(() => {
 
 const showTime = () => {
 	time.value = formatDate(new Date(), 'HH:MM:SS');
-	day.value = formatDate(new Date(), 'YYYY-MM-dd');
+	day.value = formatDate(new Date(), 'YYYY-mm-dd');
 };
 </script>
 
