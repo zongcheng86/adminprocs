@@ -134,7 +134,7 @@ const cancel = () => {
 
 // 授权角色接口资源
 const submit = async () => {
-	state.ownApiList = treeRef.value?.getCheckedKeys() as Array<string>;
+	state.ownApiList = treeRef.value?.getCheckedKeys(true) as Array<string>;
 	await getAPI(SysRoleApi).apiSysRoleGrantApiPost({ id: state.roleId, apiList: state.ownApiList });
 	cancel();
 };

@@ -91,7 +91,7 @@ const cancel = () => {
 
 // 提交
 const submit = async () => {
-	state.ruleForm.menuIdList = treeRef.value?.getCheckedKeys() as Array<number>;
+	state.ruleForm.menuIdList = treeRef.value?.getCheckedKeys(true) as Array<number>;
 	await getAPI(SysTenantApi).apiSysTenantGrantMenuPost(state.ruleForm);
 	state.isShowDialog = false;
 };
