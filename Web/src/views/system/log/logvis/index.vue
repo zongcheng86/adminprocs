@@ -88,6 +88,7 @@
 				</template>
 				<template #row_status="{ row }">
 					<el-tag v-if="row.status === '200'" type="success">成功</el-tag>
+					<el-tag v-else-if="row.status === '304'" type="warning">成功</el-tag>
 					<el-tag v-else type="danger">失败</el-tag>
 				</template>
 			</vxe-grid>
