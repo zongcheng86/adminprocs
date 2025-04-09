@@ -187,17 +187,19 @@ public class SysRegionService : IDynamicApiController, ITransient
             var html = await _httpRemoteService.GetAsStringAsync("http://xzqh.mca.gov.cn/map");
             var municipalityList = new List<string> { "北京", "天津", "上海", "重庆" };
 
-            var provList = JSON.Deserialize<List<Dictionary<string, string>>>(Regex.Match(html, @"(?<=var json = )(\[\{.*?\}\])(?=;)").Value);
-            foreach (var dict1 in provList)
+            var aa = Regex.Match(html, @"(?<=var json = )(\[\{.*?\}\])(?=;)").Value;
+            dynamic provList = Clay.Parse(aa);
+
+            var list = new List<SysRegion>();
+            foreach (var proItem in provList)
             {
-                var list = new List<SysRegion>();
-                var provName = dict1.GetValueOrDefault("shengji");
+                var provName = proItem.shengji;
                 var province = new SysRegion
                 {
                     Id = YitIdHelper.NextId(),
                     Name = Regex.Replace(provName, "[(（].*?[）)]", ""),
-                    Code = dict1.GetValueOrDefault("quHuaDaiMa"),
-                    CityCode = dict1.GetValueOrDefault("quhao"),
+                    Code = proItem.quHuaDaiMa,
+                    CityCode = proItem.quhao,
                     Level = 1,
                     Pid = 0,
                 };
@@ -206,17 +208,17 @@ public class SysRegionService : IDynamicApiController, ITransient
 
                 if (input.Level <= 1) continue;
 
-                var prefList = await GetSelectList(provName);
-                foreach (var dict2 in prefList)
+                var cityList = await GetSelectList(provName);
+                foreach (var cityItem in cityList)
                 {
-                    var prefName = dict2.GetValueOrDefault("diji");
+                    var cityName = cityItem.diji;
                     var city = new SysRegion
                     {
                         Id = YitIdHelper.NextId(),
-                        Code = dict2.GetValueOrDefault("quHuaDaiMa"),
-                        CityCode = dict2.GetValueOrDefault("quhao"),
+                        Code = cityItem.quHuaDaiMa,
+                        CityCode = cityItem.quhao,
                         Pid = province.Id,
-                        Name = prefName,
+                        Name = cityName,
                         Level = 2
                     };
                     if (municipalityList.Any(m => city.Name.StartsWith(m))) city.Name += "(地)";
@@ -224,23 +226,31 @@ public class SysRegionService : IDynamicApiController, ITransient
 
                     if (input.Level <= 2) continue;
 
-                    var countyList = await GetSelectList(provName, prefName);
-                    foreach (var dict3 in countyList)
+                    var countyList = await GetSelectList(provName, cityName);
+                    foreach (var countyItem in countyList)
                     {
-                        var countyName = dict3.GetValueOrDefault("xianji");
+                        var countyName = countyItem.xianji;
                         var county = new SysRegion
                         {
                             Id = YitIdHelper.NextId(),
-                            Code = dict3.GetValueOrDefault("quHuaDaiMa"),
-                            CityCode = dict3.GetValueOrDefault("quhao"),
+                            Code = countyItem.quHuaDaiMa,
+                            CityCode = countyItem.quhao,
                             Name = countyName,
                             Pid = city.Id,
                             Level = 3
                         };
+                        if (city.Code.IsNullOrEmpty())
+                        {
+                            // 省直辖县级行政单位 节点无Code编码处理
+                            city.Code = county.Code.Substring(0, 3).PadRight(6, '0');
+                        }
                         list.Add(county);
                     }
                 }
+            }
 
+            if (list.Count > 0)
+            {
                 await _sysRegionRep.AsDeleteable().ExecuteCommandAsync();
                 await _sysRegionRep.Context.Fastest<SysRegion>().BulkCopyAsync(list);
             }
@@ -251,14 +261,14 @@ public class SysRegionService : IDynamicApiController, ITransient
         }
 
         // 获取选择数据
-        async Task<List<Dictionary<string, string>>> GetSelectList(string prov, string prefecture = null)
+        async Task<Clay> GetSelectList(string prov, string prefecture = null)
         {
             var json = await _httpRemoteService.PostAsStringAsync("http://xzqh.mca.gov.cn/selectJson", builder => builder.SetJsonContent(new
             {
                 shengji = prov,
                 diji = prefecture,
             }));
-            return JSON.Deserialize<List<Dictionary<string, string>>>(json);
+            return Clay.Parse(json);
         }
     }
 
