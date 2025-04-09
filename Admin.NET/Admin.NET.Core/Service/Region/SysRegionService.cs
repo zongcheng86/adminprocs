@@ -187,8 +187,8 @@ public class SysRegionService : IDynamicApiController, ITransient
             var html = await _httpRemoteService.GetAsStringAsync("http://xzqh.mca.gov.cn/map");
             var municipalityList = new List<string> { "北京", "天津", "上海", "重庆" };
 
-            var aa = Regex.Match(html, @"(?<=var json = )(\[\{.*?\}\])(?=;)").Value;
-            dynamic provList = Clay.Parse(aa);
+            var proJson = Regex.Match(html, @"(?<=var json = )(\[\{.*?\}\])(?=;)").Value;
+            dynamic provList = Clay.Parse(proJson);
 
             var list = new List<SysRegion>();
             foreach (var proItem in provList)
