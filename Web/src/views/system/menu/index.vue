@@ -70,7 +70,7 @@
 			</vxe-grid>
 		</el-card>
 
-		<EditMenu ref="editMenuRef" :title="state.title" :menuData="state.menuData" @handleQuery="handleQuery" />
+		<EditMenu ref="editMenuRef" :title="state.title" :menuData="state.menuData" @handleQuery="handleQuery(false)" />
 	</div>
 </template>
 
@@ -131,7 +131,11 @@ const options = useVxeTable<SysMenu>(
 		// 工具栏配置
 		toolbarConfig: { export: false },
 		// 树形配置
-		treeConfig: { expandAll: false },
+		treeConfig: { expandAll: false, reserve: true },
+		// 行配置信息
+		rowConfig: {
+			keyField: 'id',
+		},
 	}
 );
 
