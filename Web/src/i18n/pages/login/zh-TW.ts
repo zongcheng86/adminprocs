@@ -14,7 +14,7 @@ export default {
 		accountPlaceholder3: '請輸入驗證碼',
 		accountBtnText: '登入',
 		lockTag: '大寫鎖定已打開',
-		accountneed: '請輸入電子郵件',
+		accountneed: '請輸入用戶名',
 		passwordneed: '請輸入密碼',
 		codeNeed: '請輸入驗證碼',
 		splitslive: '請按住滑塊拖動',

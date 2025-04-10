@@ -14,7 +14,7 @@ export default {
 		accountPlaceholder3: 'Please enter the verification code',
 		accountBtnText: 'Sign in',
 		lockTag: 'Caps lock is on',
-		accountneed: 'Please enter the email',
+		accountneed: 'Please enter the user name',
 		passwordneed: 'Please enter the password',
 		codeNeed: 'Please enter the verification code',
 		splitslive: 'Please hold down the slider to drag',
