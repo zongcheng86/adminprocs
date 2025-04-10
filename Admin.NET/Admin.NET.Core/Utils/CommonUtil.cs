@@ -39,8 +39,9 @@ public static class CommonUtil
             return Math.Abs(hash1 + (hash2 * 1566083941));
         }
     }
+
     /// <summary>
-    /// 将版本号转换为长整型，版本格式要求 x.xx.xxxxxx，比如 v1.2.5=>102000005    V3.10.42=>310000042
+    /// 将版本号转换为长整型，版本格式要求 x.xx.xxxxxx，比如 v1.2.5=>102000005 V3.10.42=>310000042
     /// </summary>
     /// <param name="version">x.xx.xxxxxx</param>
     /// <returns></returns>
@@ -82,6 +83,7 @@ public static class CommonUtil
             throw new ArgumentException("版本号转换失败，结果超出 long 范围。");
         }
     }
+
     /// <summary>
     /// 生成百分数
     /// </summary>

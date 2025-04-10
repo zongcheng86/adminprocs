@@ -30,20 +30,36 @@ namespace Admin.NET.Web.Core
         }
 
         /// <summary>
-        /// 自动刷新Token
+        /// 令牌/Token校验核心逻辑
         /// </summary>
         /// <param name="context"></param>
         /// <param name="httpContext"></param>
         /// <returns></returns>
         public override async Task HandleAsync(AuthorizationHandlerContext context, DefaultHttpContext httpContext)
         {
-            // var serviceProvider = context.GetCurrentHttpContext().RequestServices;
             using var serviceScope = _serviceProvider.CreateScope();
             var sysCacheService = serviceScope.ServiceProvider.GetRequiredService<SysCacheService>();
 
+            var sysConfigService = serviceScope.ServiceProvider.GetRequiredService<SysConfigService>();
+            var tokenExpire = await sysConfigService.GetTokenExpire();
+            var refreshTokenExpire = await sysConfigService.GetRefreshTokenExpire();
+            if (JWTEncryption.AutoRefreshToken(context, context.GetCurrentHttpContext(), tokenExpire, refreshTokenExpire))
+            {
+                await AuthorizeHandleAsync(context);
+            }
+            else
+            {
+                context.Fail(new AuthorizationFailureReason(this, "登录已过期，请重新登录。"));
+                var currentHttpContext = context.GetCurrentHttpContext();
+                // 跳过签名 SignatureAuthentication 引发的失败
+                if (currentHttpContext.Items.ContainsKey(SignatureAuthenticationDefaults.AuthenticateFailMsgKey)) return;
+                currentHttpContext.SignoutToSwagger();
+                return;
+            }
+
             // 验证Token版本号
-            var userId = context.User.FindFirst(ClaimConst.UserId)?.Value;
-            var tokenVersion1 = context.User.FindFirst(ClaimConst.TokenVersion)?.Value;
+            var userId = httpContext.User.FindFirst(ClaimConst.UserId)?.Value;
+            var tokenVersion1 = httpContext.User.FindFirst(ClaimConst.TokenVersion)?.Value;
             var tokenVersion2 = sysCacheService.Get<string>($"{CacheConst.KeyUserToken}{userId}");
             if (string.IsNullOrWhiteSpace(tokenVersion2) && !string.IsNullOrWhiteSpace(userId))
             {
@@ -66,7 +82,7 @@ namespace Admin.NET.Web.Core
             }
 
             // 验证租户有效期
-            var tenantId = context.User.FindFirst(ClaimConst.TenantId)?.Value;
+            var tenantId = httpContext.User.FindFirst(ClaimConst.TenantId)?.Value;
             if (!string.IsNullOrWhiteSpace(tenantId))
             {
                 var tenant = sysCacheService.Get<List<SysTenant>>(CacheConst.KeyTenant)?.FirstOrDefault(u => u.Id == long.Parse(tenantId));
@@ -74,25 +90,7 @@ namespace Admin.NET.Web.Core
                 {
                     context.Fail(new AuthorizationFailureReason(this, "租户已过期，请联系管理员。"));
                     context.GetCurrentHttpContext().SignoutToSwagger();
-                    return;
                 }
-            }
-
-            var sysConfigService = serviceScope.ServiceProvider.GetRequiredService<SysConfigService>();
-            var tokenExpire = await sysConfigService.GetTokenExpire();
-            var refreshTokenExpire = await sysConfigService.GetRefreshTokenExpire();
-            if (JWTEncryption.AutoRefreshToken(context, context.GetCurrentHttpContext(), tokenExpire, refreshTokenExpire))
-            {
-                await AuthorizeHandleAsync(context);
-            }
-            else
-            {
-                // 授权失败
-                context.Fail();
-                var currentHttpContext = context.GetCurrentHttpContext();
-                // 跳过签名 SignatureAuthentication 引发的失败
-                if (currentHttpContext.Items.ContainsKey(SignatureAuthenticationDefaults.AuthenticateFailMsgKey)) return;
-                currentHttpContext.SignoutToSwagger();
             }
         }
 

@@ -293,15 +293,11 @@ const changeStatus = (row: any) => {
 
 // 重置密码
 const resetQueryPwd = async (row: any) => {
-	ElMessageBox.prompt(
-		t('message.list.confirmResetPassword', { account: row.account }),
-		t('message.list.resetPassword'),
-		{
-			confirmButtonText: t('message.list.confirmButtonText'),
-			cancelButtonText: t('message.list.cancelButtonText'),
-			type: 'warning',
-		}
-	)
+	ElMessageBox.prompt(t('message.list.confirmResetPassword', { account: row.account }), t('message.list.resetPassword'), {
+		confirmButtonText: t('message.list.confirmButtonText'),
+		cancelButtonText: t('message.list.cancelButtonText'),
+		type: 'warning',
+	})
 		.then(async ({ value }) => {
 			await getAPI(SysUserApi)
 				.apiSysUserResetPwdPost({ id: row.id, newPassword: value })

@@ -29,7 +29,7 @@ export interface ResetPwdUserInput {
     id: number;
 
     /**
-     * 新密码(如果为空使用系统配置的默认密码)
+     * 新密码（若空则用默认密码）
      *
      * @type {string}
      * @memberof ResetPwdUserInput

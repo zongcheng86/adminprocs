@@ -373,7 +373,7 @@ public class SysUserService : IDynamicApiController, ITransient
     public virtual async Task<string> ResetPwd(ResetPwdUserInput input)
     {
         var user = await _sysUserRep.GetByIdAsync(input.Id) ?? throw Oops.Oh(ErrorCodeEnum.D0009);
-        string password = await _sysConfigService.GetConfigValueByCode<string>(ConfigConst.SysPassword);
+        var password = await _sysConfigService.GetConfigValueByCode<string>(ConfigConst.SysPassword);
         if (!string.IsNullOrEmpty(input.NewPassword))
             password = input.NewPassword;
         user.Password = CryptogramUtil.Encrypt(password);

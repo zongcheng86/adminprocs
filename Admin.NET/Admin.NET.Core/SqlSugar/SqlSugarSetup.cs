@@ -352,11 +352,6 @@ public static class SqlSugarSetup
         };
     }
 
-    private static int GetStartupOrder(Type type)
-    {
-        return !type.IsDefined(typeof(AppStartupAttribute), true) ? 0 : type.GetCustomAttribute<AppStartupAttribute>(true).Order;
-    }
-
     /// <summary>
     /// 初始化数据库
     /// </summary>
@@ -373,45 +368,8 @@ public static class SqlSugarSetup
             if (config.DbType != SqlSugar.DbType.Oracle) dbProvider.DbMaintenance.CreateDatabase();
         }
 
-        // 扫描所有继承 AppStartup 的类
-        var startups = App.EffectiveTypes
-            .Where(u => typeof(AppStartup).IsAssignableFrom(u) && u.IsClass && !u.IsAbstract && !u.IsGenericType)
-            .OrderByDescending(u => GetStartupOrder(u));
-        //数据库前处理
-        long oldVerion = 0, currentVersion = 0;
-        SysConfig versionCfg = null;
-        try
-        {
-            //获取旧版本号
-            try
-            {
-                if (dbProvider.CurrentConnectionConfig.ConfigId.ToString() == SqlSugarConst.MainConfigId)
-                {
-                    versionCfg = dbProvider.Queryable<SysConfig>().Where(n => n.Code == ConfigConst.SysVersion).First();
-                    oldVerion = versionCfg != null ? CommonUtil.ConvertVersionToLong(versionCfg.Value) : 0;
-                }
-                else
-                {
-                    oldVerion = -1;
-                }
-            }
-            catch (Exception ex) { }
-            finally
-            {
-                currentVersion = CommonUtil.ConvertVersionToLong(ConfigConst.SysCurrentVersion);
-            }
-            //执行
-            foreach (var type in startups)
-            {
-                var startup = Activator.CreateInstance(type) as AppStartup;
-                var initDataMethod = type.GetMethod("BeforeInitTable");
-                initDataMethod?.Invoke(startup, new[] { (object)dbProvider, oldVerion, currentVersion });
-            }
-        }
-        catch (Exception ex)
-        {
-            Log.Information($"数据库前处理有错 {config.DbType} - {config.ConfigId} : {ex.Message}");
-        }
+        // 初始化表结构之前——系统版本号
+        var (startups, oldVerion, currentVersion) = BeforeInitTable(dbProvider, config);
 
         // 初始化表结构
         if (config.TableSettings.EnableInitTable)
@@ -454,34 +412,99 @@ public static class SqlSugarSetup
         // 初始化种子数据
         if (config.SeedSettings.EnableInitSeed) InitSeedData(db, config);
 
-        //数据后处理
+        // 初始化种子数据之后——系统版本号
+        AfterInitSeed(dbProvider, config, startups, oldVerion, currentVersion);
+    }
+
+    /// <summary>
+    /// 初始化表结构之前（版本号）
+    /// </summary>
+    /// <param name="dbProvider"></param>
+    /// <param name="config"></param>
+    /// <returns></returns>
+    private static (IOrderedEnumerable<Type> startups, long oldVerion, long currentVersion) BeforeInitTable(SqlSugarScopeProvider dbProvider, DbConnectionConfig config)
+    {
+        // 扫描所有继承 AppStartup 的类（排序执行顺序）
+        var startups = App.EffectiveTypes
+            .Where(u => typeof(AppStartup).IsAssignableFrom(u) && u.IsClass && !u.IsAbstract && !u.IsGenericType && u.GetMethod("BeforeInitTable") != null)
+            .OrderByDescending(u => !u.IsDefined(typeof(AppStartupAttribute), true) ? 0 : u.GetCustomAttribute<AppStartupAttribute>(true).Order);
+        if (startups == null || !startups.Any()) return (startups, 0, 0);
+
+        long oldVerion = 0, currentVersion = 0;
+        SysConfig versionCfg = null;
         try
         {
-            //执行后处理
+            try
+            {
+                // 获取系统版本号
+                if (dbProvider.CurrentConnectionConfig.ConfigId.ToString() == SqlSugarConst.MainConfigId)
+                {
+                    versionCfg = dbProvider.Queryable<SysConfig>().Where(u => u.Code == ConfigConst.SysVersion).First();
+                    oldVerion = versionCfg != null ? CommonUtil.ConvertVersionToLong(versionCfg.Value) : 0;
+                }
+                else
+                {
+                    oldVerion = -1;
+                }
+            }
+            catch { }
+            finally
+            {
+                currentVersion = CommonUtil.ConvertVersionToLong(ConfigConst.SysCurrentVersion);
+            }
+            foreach (var type in startups)
+            {
+                var startup = Activator.CreateInstance(type) as AppStartup;
+                var initDataMethod = type.GetMethod("BeforeInitTable");
+                initDataMethod?.Invoke(startup, [dbProvider, oldVerion, currentVersion]);
+            }
+        }
+        catch (Exception ex)
+        {
+            Log.Information($"数据库初始化表结构之前有错 {config.DbType} - {config.ConfigId} : {ex.Message}");
+        }
+
+        return (startups, oldVerion, currentVersion);
+    }
+
+    /// <summary>
+    /// 初始化种子数据之后（版本号）
+    /// </summary>
+    /// <param name="dbProvider"></param>
+    /// <param name="config"></param>
+    /// <param name="startups"></param>
+    /// <param name="oldVerion"></param>
+    /// <param name="currentVersion"></param>
+    private static void AfterInitSeed(SqlSugarScopeProvider dbProvider, DbConnectionConfig config, IOrderedEnumerable<Type> startups, long oldVerion, long currentVersion)
+    {
+        if (startups == null || !startups.Any()) return;
+
+        try
+        {
             foreach (var type in startups)
             {
                 var startup = Activator.CreateInstance(type) as AppStartup;
                 if (startup == null) continue;
                 var initDataMethod = type.GetMethod("AfterInitSeed");
                 if (initDataMethod == null) continue;
-                initDataMethod?.Invoke(startup, new[] { (object)dbProvider, oldVerion, currentVersion });
+                initDataMethod?.Invoke(startup, [dbProvider, oldVerion, currentVersion]);
             }
         }
         catch (Exception ex)
         {
-            string errr = $"数据库后处理有错 {config.DbType} - {config.ConfigId} : {ex.Message}";
+            string errr = $"数据库初始化种子数据之后有错 {config.DbType} - {config.ConfigId} : {ex.Message}";
             Log.Information(errr);
             Console.WriteLine(errr);
             Console.WriteLine(ex.StackTrace);
         }
         finally
         {
-            //最后更新版本
+            // 更新系统版本号
             if (dbProvider.CurrentConnectionConfig.ConfigId.ToString() == SqlSugarConst.MainConfigId)
             {
                 IEnumerable<SysConfig> cfgs =
                 [
-                    new SysConfig{ Id=1300000000999, Name="系统版本", Code=ConfigConst.SysVersion, Value=ConfigConst.SysCurrentVersion, SysFlag=YesNoEnum.Y, Remark= "系统版本，用于自动升级，请勿手动填写", OrderNo=1000, GroupCode=ConfigConst.SysDefaultGroup, CreateTime=DateTime.Parse("2022-02-10 00:00:00") }
+                    new SysConfig{ Id=1300000000999, Name="系统版本号", Code=ConfigConst.SysVersion, Value=ConfigConst.SysCurrentVersion, SysFlag=YesNoEnum.Y, Remark= "系统版本号，用于自动升级，请勿手动填写", OrderNo=1000, GroupCode=ConfigConst.SysDefaultGroup, CreateTime=DateTime.Parse("2025-04-10 00:00:00") }
                 ];
                 var storage = dbProvider.StorageableByObject(cfgs.ToList()).ToStorage();
                 storage.AsInsertable.ExecuteCommand();

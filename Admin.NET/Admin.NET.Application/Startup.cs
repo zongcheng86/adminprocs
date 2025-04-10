@@ -19,6 +19,7 @@ public class Startup : AppStartup
     public void Configure(IApplicationBuilder app, IWebHostEnvironment env)
     {
     }
+
     /// <summary>
     /// 初始化与升级数据，在初始化表结构之前调用
     /// </summary>
@@ -27,8 +28,9 @@ public class Startup : AppStartup
     /// <param name="currentVersion">当前版本，由ConfigConst.SysCurrentVersion转换的整数版本</param>
     public void BeforeInitTable(SqlSugarScopeProvider dbProvider, long oldVerion, long currentVersion)
     {
-        //比较版本号对数据库进行升级结构、种子数据等
+        // 比较版本号对数据库进行升级结构、种子数据等
     }
+
     /// <summary>
     /// 初始化与升级数据，在初始化种子数据之后调用
     /// </summary>
@@ -37,7 +39,7 @@ public class Startup : AppStartup
     /// <param name="currentVersion">当前版本，由ConfigConst.SysCurrentVersion转换的整数版本</param>
     public void AfterInitSeed(SqlSugarScopeProvider dbProvider, long oldVerion, long currentVersion)
     {
-        //比较版本号对数据库进行升级结构、种子数据等
+        // 比较版本号对数据库进行升级结构、种子数据等
     }
 }
 
@@ -55,8 +57,9 @@ public class TestStartup : AppStartup
     /// <param name="currentVersion">当前版本，由ConfigConst.SysCurrentVersion转换的整数版本</param>
     public void BeforeInitTable(SqlSugarScopeProvider dbProvider, long oldVerion, long currentVersion)
     {
-        //比较版本号对数据库进行升级结构、种子数据等
+        // 比较版本号对数据库进行升级结构、种子数据等
     }
+
     /// <summary>
     /// 初始化与升级数据，在初始化种子数据之后调用
     /// </summary>
@@ -65,6 +68,6 @@ public class TestStartup : AppStartup
     /// <param name="currentVersion">当前版本，由ConfigConst.SysCurrentVersion转换的整数版本</param>
     public void AfterInitSeed(SqlSugarScopeProvider dbProvider, long oldVerion, long currentVersion)
     {
-        //比较版本号对数据库进行升级结构、种子数据等
+        // 比较版本号对数据库进行升级结构、种子数据等
     }
 }

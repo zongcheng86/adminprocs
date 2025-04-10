@@ -15,8 +15,9 @@ public class ConfigConst
     /// 系统版本code
     /// </summary>
     public const string SysVersion = "sys_version";
+
     /// <summary>
-    /// 当前系统版本值，标准版本号为 x.xx.xxxxxx。比如 1.01.250409，也可以是变体，比如 1.2.5   v1.2.5
+    /// 当前系统版本值，标准版本号为 x.xx.xxxxxx。比如 1.01.250409，也可以是变体，比如 1.2.5 => v1.2.5
     /// </summary>
     public const string SysCurrentVersion = "1.01.000001";
 
