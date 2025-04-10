@@ -93,7 +93,7 @@ export default {
 		member: 'Member',
 		other: 'Other',
 		accountStatusUpdateSuccess: 'Account status updated successfully',
-		confirmResetPassword: 'Are you sure to reset password for: [{account}]?',
+		confirmResetPassword: 'Please enter a new password for [{account}], default password will be used if left empty',
 		passwordResetSuccess: 'Password has been reset to: {password}',
 		confirmUnlockAccount: 'Are you sure to unlock account: [{account}]?',
 		unlockSuccess: 'Account unlocked successfully',
