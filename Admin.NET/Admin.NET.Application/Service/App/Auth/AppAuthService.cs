@@ -180,6 +180,7 @@ public class AppAuthService : IDynamicApiController, ITransient
             { AppClaimConst.OrgType, user.SysOrg?.Type },
             { AppClaimConst.OrgLevel, user.SysOrg?.Level },
             { ClaimConst.LoginMode, loginMode },
+            { ClaimConst.TokenVersion, user.TokenVersion },
         }, tokenExpire);
 
         // 生成刷新Token令牌
