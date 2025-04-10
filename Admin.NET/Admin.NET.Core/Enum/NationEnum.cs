@@ -16,55 +16,55 @@ public enum NationEnum
     /// 汉族
     /// </summary>
     [Description("汉族")]
-    HanZu = 01,
+    HanZu = 1,
 
     /// <summary>
     /// 壮族
     /// </summary>
     [Description("壮族")]
-    ZhuangZu = 02,
+    ZhuangZu = 2,
 
     /// <summary>
     /// 满族
     /// </summary>
     [Description("满族")]
-    ManZu = 03,
+    ManZu = 3,
 
     /// <summary>
     /// 回族
     /// </summary>
     [Description("回族")]
-    HuiZu = 04,
+    HuiZu = 4,
 
     /// <summary>
     /// 苗族
     /// </summary>
     [Description("苗族")]
-    MiaoZu = 05,
+    MiaoZu = 5,
 
     /// <summary>
     /// 维吾尔族
     /// </summary>
     [Description("维吾尔族")]
-    WeiWuErZu = 06,
+    WeiWuErZu = 6,
 
     /// <summary>
     /// 土家族
     /// </summary>
     [Description("土家族")]
-    TuJiaZu = 07,
+    TuJiaZu = 7,
 
     /// <summary>
     /// 彝族
     /// </summary>
     [Description("彝族")]
-    YiZu = 08,
+    YiZu = 8,
 
     /// <summary>
     /// 蒙古族
     /// </summary>
     [Description("蒙古族")]
-    MengGuZu = 09,
+    MengGuZu = 9,
 
     /// <summary>
     /// 藏族
