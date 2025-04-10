@@ -103,8 +103,7 @@ public class SysAuthService : IDynamicApiController, ITransient
     /// <param name="account"></param>
     /// <param name="phone"></param>
     /// <returns></returns>
-    [NonAction]
-    public async Task<SysUser> GetLoginUser(long tenantId, string account = null, string phone = null)
+    private async Task<SysUser> GetLoginUser(long tenantId, string account = null, string phone = null)
     {
         //// 若没有传值租户Id，则从请求页URL参数中获取租户Id（空则默认租户）
         //if (tenantId < 1)
