@@ -19,4 +19,52 @@ public class Startup : AppStartup
     public void Configure(IApplicationBuilder app, IWebHostEnvironment env)
     {
     }
+    /// <summary>
+    /// 初始化与升级数据，在初始化表结构之前调用
+    /// </summary>
+    /// <param name="dbProvider"></param>
+    /// <param name="oldVerion">旧版本，0表示从来没有设置过，-1表示当前连接不是主数据库，从SysConfig表获取的</param>
+    /// <param name="currentVersion">当前版本，由ConfigConst.SysCurrentVersion转换的整数版本</param>
+    public void BeforeInitTable(SqlSugarScopeProvider dbProvider, long oldVerion, long currentVersion)
+    {
+        //比较版本号对数据库进行升级结构、种子数据等
+    }
+    /// <summary>
+    /// 初始化与升级数据，在初始化种子数据之后调用
+    /// </summary>
+    /// <param name="dbProvider"></param>
+    /// <param name="oldVerion">旧版本，0表示从来没有设置过，-1表示当前连接不是主数据库，从SysConfig表获取的</param>
+    /// <param name="currentVersion">当前版本，由ConfigConst.SysCurrentVersion转换的整数版本</param>
+    public void AfterInitSeed(SqlSugarScopeProvider dbProvider, long oldVerion, long currentVersion)
+    {
+        //比较版本号对数据库进行升级结构、种子数据等
+    }
+}
+
+/// <summary>
+/// 测试InitDatas，Order越大，InitDatas执行越靠前
+/// </summary>
+[AppStartup(1000)]
+public class TestStartup : AppStartup
+{
+    /// <summary>
+    /// 初始化与升级数据，在初始化表结构之前调用
+    /// </summary>
+    /// <param name="dbProvider"></param>
+    /// <param name="oldVerion">旧版本，0表示从来没有设置过，-1表示当前连接不是主数据库，从SysConfig表获取的</param>
+    /// <param name="currentVersion">当前版本，由ConfigConst.SysCurrentVersion转换的整数版本</param>
+    public void BeforeInitTable(SqlSugarScopeProvider dbProvider, long oldVerion, long currentVersion)
+    {
+        //比较版本号对数据库进行升级结构、种子数据等
+    }
+    /// <summary>
+    /// 初始化与升级数据，在初始化种子数据之后调用
+    /// </summary>
+    /// <param name="dbProvider"></param>
+    /// <param name="oldVerion">旧版本，0表示从来没有设置过，-1表示当前连接不是主数据库，从SysConfig表获取的</param>
+    /// <param name="currentVersion">当前版本，由ConfigConst.SysCurrentVersion转换的整数版本</param>
+    public void AfterInitSeed(SqlSugarScopeProvider dbProvider, long oldVerion, long currentVersion)
+    {
+        //比较版本号对数据库进行升级结构、种子数据等
+    }
 }

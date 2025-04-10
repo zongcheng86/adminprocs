@@ -39,7 +39,49 @@ public static class CommonUtil
             return Math.Abs(hash1 + (hash2 * 1566083941));
         }
     }
+    /// <summary>
+    /// 将版本号转换为长整型，版本格式要求 x.xx.xxxxxx，比如 v1.2.5=>102000005    V3.10.42=>310000042
+    /// </summary>
+    /// <param name="version">x.xx.xxxxxx</param>
+    /// <returns></returns>
+    /// <exception cref="ArgumentException"></exception>
+    public static long ConvertVersionToLong(string version)
+    {
+        // 1. 移除所有字母（不区分大小写）
+        string noLetters = Regex.Replace(version, "[a-zA-Z]", "");
 
+        // 2. 按 '.' 分割版本号
+        string[] parts = noLetters.Split(new[] { '.' }, StringSplitOptions.RemoveEmptyEntries);
+
+        // 3. 确保至少有3部分，不足则补 "0"
+        if (parts.Length < 3)
+        {
+            Array.Resize(ref parts, 3);
+            for (int i = 0; i < parts.Length; i++)
+            {
+                parts[i] = string.IsNullOrEmpty(parts[i]) ? "0" : parts[i];
+            }
+        }
+
+        // 4. 格式化各部分：
+        //    - part1: 至少1位（直接取）
+        //    - part2: 补齐到2位（如 "2" → "02"）
+        //    - part3: 补齐到6位（如 "5" → "000005"）
+        string part1 = parts[0];
+        string part2 = parts[1].PadLeft(2, '0');
+        string part3 = parts[2].PadLeft(6, '0');
+
+        // 5. 拼接所有部分并转换为 long
+        string combined = $"{part1}{part2}{part3}";
+        if (long.TryParse(combined, out long result))
+        {
+            return result;
+        }
+        else
+        {
+            throw new ArgumentException("版本号转换失败，结果超出 long 范围。");
+        }
+    }
     /// <summary>
     /// 生成百分数
     /// </summary>
