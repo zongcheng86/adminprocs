@@ -93,7 +93,7 @@ export default {
 		member: '会员',
 		other: '其他',
 		accountStatusUpdateSuccess: '账号状态设置成功',
-		confirmResetPassword: '确定重置密码：【{account}】?',
+		confirmResetPassword: '请输入【{account}】的新密码，如果不填将使用默认密码',
 		passwordResetSuccess: '密码重置成功为：{password}',
 		confirmUnlockAccount: '确定解除登录锁定：【{account}】?',
 		unlockSuccess: '解除登录锁定成功',

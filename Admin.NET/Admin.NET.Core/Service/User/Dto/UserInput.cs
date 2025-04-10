@@ -100,6 +100,10 @@ public class DeleteUserInput : BaseIdInput
 /// </summary>
 public class ResetPwdUserInput : BaseIdInput
 {
+    /// <summary>
+    /// 新密码(如果为空使用系统配置的默认密码)
+    /// </summary>
+    public string NewPassword { get; set; }
 }
 
 /// <summary>

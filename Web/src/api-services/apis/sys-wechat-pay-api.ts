@@ -703,7 +703,7 @@ export const SysWechatPayApiAxiosParamCreator = function (configuration?: Config
             };
         },
         /**
-         * 
+         * 必填字段：OutTradeNumber，Reason
          * @summary 退款申请 🔖  https://pay.weixin.qq.com/docs/merchant/apis/mini-program-payment/create.html
          * @param {RefundRequestInput} [body] 
          * @param {*} [options] Override http request option.
@@ -954,7 +954,7 @@ export const SysWechatPayApiFp = function(configuration?: Configuration) {
             };
         },
         /**
-         * 
+         * 必填字段：OutTradeNumber，Reason
          * @summary 退款申请 🔖  https://pay.weixin.qq.com/docs/merchant/apis/mini-program-payment/create.html
          * @param {RefundRequestInput} [body] 
          * @param {*} [options] Override http request option.
@@ -1115,7 +1115,7 @@ export const SysWechatPayApiFactory = function (configuration?: Configuration, b
             return SysWechatPayApiFp(configuration).apiSysWechatPayRefundListGet(transactionId, outTradeNumber, options).then((request) => request(axios, basePath));
         },
         /**
-         * 
+         * 必填字段：OutTradeNumber，Reason
          * @summary 退款申请 🔖  https://pay.weixin.qq.com/docs/merchant/apis/mini-program-payment/create.html
          * @param {RefundRequestInput} [body] 
          * @param {*} [options] Override http request option.
@@ -1287,7 +1287,7 @@ export class SysWechatPayApi extends BaseAPI {
         return SysWechatPayApiFp(this.configuration).apiSysWechatPayRefundListGet(transactionId, outTradeNumber, options).then((request) => request(this.axios, this.basePath));
     }
     /**
-     * 
+     * 必填字段：OutTradeNumber，Reason
      * @summary 退款申请 🔖  https://pay.weixin.qq.com/docs/merchant/apis/mini-program-payment/create.html
      * @param {RefundRequestInput} [body] 
      * @param {*} [options] Override http request option.
