@@ -5,6 +5,7 @@ import logoImg from '/@/assets/logo.png';
 
 import { SysTenantApi } from '/@/api-services';
 import { feature, getAPI } from '/@/utils/axios-utils';
+import { updateIdleTimeout } from './idleTimeout';
 
 const storesThemeConfig = useThemeConfig();
 const { themeConfig } = storeToRefs(storesThemeConfig);
@@ -56,11 +57,16 @@ export async function loadSysInfo(tenantid: number) {
 		themeConfig.value.passwordExpirationTime = data.passwordExpirationTime;
 		// 开启多语言切换
 		themeConfig.value.i18NSwitch = data.i18NSwitch;
+		// 闲置超时时间
+		themeConfig.value.idleTimeout = data.idleTimeout;
 		// 密码加解密公匙
 		window.__env__.VITE_SM_PUBLIC_KEY = data.publicKey;
 
 		// 更新 favicon
 		updateFavicon(data.logo);
+
+		// 更新空闲超时时间
+		updateIdleTimeout(themeConfig.value.idleTimeout ?? 0);
 
 		// 保存配置
 		Local.remove('themeConfig');

@@ -154,6 +154,8 @@ export const useThemeConfig = defineStore('themeConfig', {
 			icpUrl: 'https://beian.miit.gov.cn',
 			// 是否开启多语言切换
 			i18NSwitch: true,
+			// 闲置超时时间
+			idleTimeout: 0,
 		},
 	}),
 	actions: {

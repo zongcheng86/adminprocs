@@ -132,6 +132,11 @@ public class ConfigConst
     public const string SysI18NSwitch = "sys_i18n_switch";
 
     /// <summary>
+    /// 闲置超时时间
+    /// </summary>
+    public const string SysIdleTimeout = "sys_idle_timeout";
+
+    /// <summary>
     /// 支付宝授权页面地址
     /// </summary>
     public const string AlipayAuthPageUrl = "alipay_auth_page_url_";

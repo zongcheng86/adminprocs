@@ -21,6 +21,7 @@ import { Local, Session } from '/@/utils/storage';
 import mittBus from '/@/utils/mitt';
 import setIntroduction from '/@/utils/setIconfont';
 // import Watermark from '/@/utils/watermark';
+import { initIdleTimeout } from './utils/idleTimeout';
 
 // 引入组件
 const LockScreen = defineAsyncComponent(() => import('/@/layout/lockScreen/index.vue'));
@@ -102,6 +103,11 @@ document.body.ondrop = function (event) {
 	event.preventDefault();
 	event.stopPropagation();
 };
+
+// 初始化全局空闲超时
+initIdleTimeout({
+	timeout: themeConfig.value.idleTimeout,
+});
 </script>
 
 <style lang="scss">

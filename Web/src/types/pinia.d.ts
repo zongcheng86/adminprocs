@@ -105,5 +105,6 @@ declare interface ThemeConfigState {
 		forceChangePassword?: boolean; // 是否开启强制修改密码
 		passwordExpirationTime?: number; // 是否验证密码有效期
 		i18NSwitch: boolean; // 是否开启多语言切换
+		idleTimeout: number; // 闲置超时时间
 	};
 }
