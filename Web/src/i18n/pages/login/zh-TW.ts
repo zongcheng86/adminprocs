@@ -39,5 +39,5 @@ export default {
 	signInText: '歡迎回來！',
 	email: {
 		emailPlaceholder: '請輸入電子郵件',
-	}
+	},
 };

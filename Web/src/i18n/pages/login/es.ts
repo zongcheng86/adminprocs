@@ -31,8 +31,7 @@ export default {
 		btnText: 'Iniciar sesión',
 		loginfail: 'Inicio de sesión fallido, por favor, verifica tus credenciales',
 		retry: '{duration} segundos después de que se solicite el código nuevamente',
-		msgText:
-			'Consejo importante: se recomienda usar Google, Microsoft Edge versión 79.0.1072.62 o superior y el navegador 360 en modo rápido',
+		msgText: 'Consejo importante: se recomienda usar Google, Microsoft Edge versión 79.0.1072.62 o superior y el navegador 360 en modo rápido',
 	},
 	scan: {
 		text: 'Abre el teléfono móvil para escanear y iniciar sesión/registrarte rápidamente',
@@ -40,5 +39,5 @@ export default {
 	signInText: '¡Bienvenido de nuevo!',
 	email: {
 		emailPlaceholder: 'Por favor, introduce el correo electrónico',
-	}
+	},
 };

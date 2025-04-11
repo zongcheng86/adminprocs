@@ -31,8 +31,7 @@ export default {
 		btnText: 'Entrar',
 		loginfail: 'Login falhou, por favor, verifique suas credenciais',
 		retry: '{duration} segundos após o código ser solicitado novamente',
-		msgText:
-			'Aviso importante: recomenda-se usar o Google, Microsoft Edge versão 79.0.1072.62 ou superior e o navegador 360 no modo rápido',
+		msgText: 'Aviso importante: recomenda-se usar o Google, Microsoft Edge versão 79.0.1072.62 ou superior e o navegador 360 no modo rápido',
 	},
 	scan: {
 		text: 'Abra o celular para escanear e fazer login/cadastro rapidamente',
@@ -40,5 +39,5 @@ export default {
 	signInText: 'Bem-vindo de volta!',
 	email: {
 		emailPlaceholder: 'Por favor, insira o endereço de e-mail',
-	}
+	},
 };

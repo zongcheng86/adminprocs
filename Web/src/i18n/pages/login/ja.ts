@@ -31,8 +31,7 @@ export default {
 		btnText: 'ログイン',
 		loginfail: 'ログインに失敗しました。アカウント名を確認してください',
 		retry: '{duration}秒後にコードを再要求します',
-		msgText:
-			'重要なお知らせ：Google、Microsoft Edge バージョン79.0.1072.62以上、および360ブラウザの高速モードの使用を推奨します',
+		msgText: '重要なお知らせ：Google、Microsoft Edge バージョン79.0.1072.62以上、および360ブラウザの高速モードの使用を推奨します',
 	},
 	scan: {
 		text: 'スマートフォンでスキャンして、すぐにログイン/登録',
@@ -40,5 +39,5 @@ export default {
 	signInText: 'お帰りなさい！',
 	email: {
 		emailPlaceholder: 'メールアドレスを入力してください',
-	}
+	},
 };

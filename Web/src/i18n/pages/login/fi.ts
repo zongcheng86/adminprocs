@@ -31,8 +31,7 @@ export default {
 		btnText: 'Kirjaudu sisään',
 		loginfail: 'Kirjautuminen epäonnistui, tarkista käyttäjätunnus',
 		retry: '{duration} sekunnin kuluttua koodi pyydetään uudestaan',
-		msgText:
-			'Tärkeä huomautus: on suositeltavaa käyttää Google-, Microsoft Edge -versiota 79.0.1072.62 tai uudempaa ja 360-selainta nopeustilassa',
+		msgText: 'Tärkeä huomautus: on suositeltavaa käyttää Google-, Microsoft Edge -versiota 79.0.1072.62 tai uudempaa ja 360-selainta nopeustilassa',
 	},
 	scan: {
 		text: 'Avaa matkapuhelin skannataksesi ja kirjautuaksesi/rekisteröityäksesi nopeasti',
@@ -40,5 +39,5 @@ export default {
 	signInText: 'Tervetuloa takaisin!',
 	email: {
 		emailPlaceholder: 'Syötä sähköpostiosoite',
-	}
+	},
 };

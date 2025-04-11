@@ -29,8 +29,7 @@ export default {
 		placeholder2: 'Bitte geben Sie den Verifizierungscode ein',
 		codeText: 'Code anfordern',
 		btnText: 'Anmelden',
-		msgText:
-			'Wichtiger Hinweis: Es wird empfohlen, Google, Microsoft Edge Version 79.0.1072.62 oder höher und den 360-Browser im Schnellmodus zu verwenden',
+		msgText: 'Wichtiger Hinweis: Es wird empfohlen, Google, Microsoft Edge Version 79.0.1072.62 oder höher und den 360-Browser im Schnellmodus zu verwenden',
 		loginfail: 'Anmeldung fehlgeschlagen, bitte überprüfen Sie Ihre Anmeldeinformationen',
 		retry: '{duration} Sekunden nachdem der Code erneut angefordert wird',
 	},
@@ -40,5 +39,5 @@ export default {
 	signInText: 'Willkommen zurück!',
 	email: {
 		emailPlaceholder: 'Bitte geben Sie die E-Mail-Adresse ein',
-	}
+	},
 };

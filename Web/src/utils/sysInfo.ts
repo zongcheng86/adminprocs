@@ -5,7 +5,7 @@ import logoImg from '/@/assets/logo.png';
 
 import { SysTenantApi } from '/@/api-services';
 import { feature, getAPI } from '/@/utils/axios-utils';
-import { updateIdleTimeout } from './idleTimeout';
+import { updateIdleTimeout } from '/@/utils/idleTimeout';
 
 const storesThemeConfig = useThemeConfig();
 const { themeConfig } = storeToRefs(storesThemeConfig);

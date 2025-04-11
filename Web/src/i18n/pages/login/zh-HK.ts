@@ -31,8 +31,7 @@ export default {
 		btnText: '登入',
 		loginfail: '登入失敗，請檢查帳號！',
 		retry: '{duration}秒後重新獲取',
-		msgText:
-			'溫馨提示：建議使用 Google、Microsoft Edge 79.0.1072.62 或以上版本，以及 360 瀏覽器的極速模式',
+		msgText: '溫馨提示：建議使用 Google、Microsoft Edge 79.0.1072.62 或以上版本，以及 360 瀏覽器的極速模式',
 	},
 	scan: {
 		text: '開啟手機掃描，快速登入/註冊',
@@ -40,5 +39,5 @@ export default {
 	signInText: '歡迎回來！',
 	email: {
 		emailPlaceholder: '請輸入電子郵件',
-	}
+	},
 };

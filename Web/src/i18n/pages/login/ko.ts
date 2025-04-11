@@ -31,8 +31,7 @@ export default {
 		btnText: '로그인',
 		loginfail: '로그인에 실패했습니다. 계정 이름을 확인해 주세요',
 		retry: '{duration}초 후 코드를 다시 요청합니다',
-		msgText:
-			'중요 안내: Google, Microsoft Edge 버전 79.0.1072.62 이상 및 360 브라우저의 고속 모드 사용을 권장합니다',
+		msgText: '중요 안내: Google, Microsoft Edge 버전 79.0.1072.62 이상 및 360 브라우저의 고속 모드 사용을 권장합니다',
 	},
 	scan: {
 		text: '휴대폰으로 스캔하여 빠르게 로그인/회원가입',
@@ -40,5 +39,5 @@ export default {
 	signInText: '환영합니다!',
 	email: {
 		emailPlaceholder: '이메일을 입력해 주세요',
-	}
+	},
 };

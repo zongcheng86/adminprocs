@@ -118,7 +118,7 @@ export default {
 	},
 	notFound: {
 		foundTitle: 'Indirizzo errato, per favore reinserisci~',
-		foundMsg: 'Puoi verificare l\'indirizzo web prima, poi reinserirlo o darci il tuo feedback.',
+		foundMsg: "Puoi verificare l'indirizzo web prima, poi reinserirlo o darci il tuo feedback.",
 		foundBtn: 'torna alla home',
 	},
 	noAccess: {
@@ -202,8 +202,8 @@ export default {
 	},
 	upgrade: {
 		title: 'Nuova versione',
-		msg: 'È disponibile una nuova versione, aggiorna ora! Non preoccuparti, l\'aggiornamento è veloce!',
-		desc: 'Nota: L\'aggiornamento ripristinerà la configurazione predefinita',
+		msg: "È disponibile una nuova versione, aggiorna ora! Non preoccuparti, l'aggiornamento è veloce!",
+		desc: "Nota: L'aggiornamento ripristinerà la configurazione predefinita",
 		btnOne: 'Rifiuta',
 		btnTwo: 'Aggiorna ora',
 		btnTwoLoading: 'Aggiornamento in corso',

@@ -31,8 +31,7 @@ export default {
 		btnText: 'Zaloguj się',
 		loginfail: 'Logowanie nie powiodło się, sprawdź swoje poświadczenia',
 		retry: '{duration} sekund po ponownym żądaniu kodu',
-		msgText:
-			'Ważna informacja: zaleca się korzystanie z przeglądarki Google, Microsoft Edge w wersji 79.0.1072.62 lub nowszej oraz przeglądarki 360 w trybie szybkim',
+		msgText: 'Ważna informacja: zaleca się korzystanie z przeglądarki Google, Microsoft Edge w wersji 79.0.1072.62 lub nowszej oraz przeglądarki 360 w trybie szybkim',
 	},
 	scan: {
 		text: 'Otwórz telefon komórkowy, aby zeskanować i szybko się zalogować/zarejestrować',
@@ -40,5 +39,5 @@ export default {
 	signInText: 'Witamy z powrotem!',
 	email: {
 		emailPlaceholder: 'Proszę wprowadzić adres e-mail',
-	}
+	},
 };

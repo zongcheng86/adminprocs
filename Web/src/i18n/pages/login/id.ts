@@ -31,8 +31,7 @@ export default {
 		btnText: 'Masuk',
 		loginfail: 'Login gagal, silakan periksa akun Anda!',
 		retry: '{duration} detik setelah kode diminta lagi',
-		msgText:
-			'Tips hangat: disarankan untuk menggunakan Google, Microsoft edge, versi 79.0.1072.62 dan browser di atasnya, dan browser 360, silakan gunakan mode kecepatan',
+		msgText: 'Tips hangat: disarankan untuk menggunakan Google, Microsoft edge, versi 79.0.1072.62 dan browser di atasnya, dan browser 360, silakan gunakan mode kecepatan',
 	},
 	scan: {
 		text: 'Buka ponsel untuk memindai dan login/mendaftar dengan cepat',
@@ -40,5 +39,5 @@ export default {
 	signInText: 'selamat datang kembali!',
 	email: {
 		emailPlaceholder: 'Silakan masukkan email',
-	}
+	},
 };

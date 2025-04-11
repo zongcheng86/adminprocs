@@ -30,8 +30,7 @@ export default {
 		btnText: 'Log masuk',
 		loginfail: 'Log masuk gagal, sila periksa akaun anda!',
 		retry: '{duration} saat selepas kod diminta lagi',
-		msgText:
-			'Petua hangat: adalah disyorkan untuk menggunakan Google, Microsoft edge, versi 79.0.1072.62 dan ke atas pelayar, dan pelayar 360, sila gunakan mod kelajuan',
+		msgText: 'Petua hangat: adalah disyorkan untuk menggunakan Google, Microsoft edge, versi 79.0.1072.62 dan ke atas pelayar, dan pelayar 360, sila gunakan mod kelajuan',
 	},
 	scan: {
 		text: 'Buka telefon bimbit untuk mengimbas dan log masuk/mendaftar dengan cepat',
@@ -39,5 +38,5 @@ export default {
 	signInText: 'selamat kembali!',
 	email: {
 		emailPlaceholder: 'Sila masukkan email',
-	}
+	},
 };

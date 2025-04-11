@@ -14,7 +14,7 @@ export default {
 		accountPlaceholder3: 'Inserisci il codice di verifica',
 		accountBtnText: 'Accedi',
 		lockTag: 'Blocco maiuscole attivato',
-		accountneed: 'Inserisci l\'email',
+		accountneed: "Inserisci l'email",
 		passwordneed: 'Inserisci la password',
 		codeNeed: 'Inserisci il codice di verifica',
 		splitslive: 'Tieni premuto lo scorrimento',
@@ -31,14 +31,13 @@ export default {
 		btnText: 'Accedi',
 		loginfail: 'Accesso fallito, per favore controlla le tue credenziali',
 		retry: '{duration} secondi dopo che il codice viene richiesto di nuovo',
-		msgText:
-			'Suggerimento importante: si consiglia di utilizzare Google, Microsoft Edge versione 79.0.1072.62 o superiore e il browser 360 in modalità veloce',
+		msgText: 'Suggerimento importante: si consiglia di utilizzare Google, Microsoft Edge versione 79.0.1072.62 o superiore e il browser 360 in modalità veloce',
 	},
 	scan: {
 		text: 'Apri il cellulare per scansionare e accedere/registrarti rapidamente',
 	},
 	signInText: 'Bentornato!',
 	email: {
-		emailPlaceholder: 'Inserisci l\'indirizzo email',
-	}
+		emailPlaceholder: "Inserisci l'indirizzo email",
+	},
 };

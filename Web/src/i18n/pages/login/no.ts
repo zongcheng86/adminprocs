@@ -31,8 +31,7 @@ export default {
 		btnText: 'Logg inn',
 		loginfail: 'Innlogging feilet, vennligst sjekk ditt brukernavn',
 		retry: '{duration} sekunder etter at koden blir bedt om igjen',
-		msgText:
-			'Viktig merknad: det anbefales å bruke Google, Microsoft Edge versjon 79.0.1072.62 eller nyere, og 360-nettleseren i hurtigmodus',
+		msgText: 'Viktig merknad: det anbefales å bruke Google, Microsoft Edge versjon 79.0.1072.62 eller nyere, og 360-nettleseren i hurtigmodus',
 	},
 	scan: {
 		text: 'Åpne mobiltelefonen for å skanne og logge inn/registrere deg raskt',
@@ -40,5 +39,5 @@ export default {
 	signInText: 'Velkommen tilbake!',
 	email: {
 		emailPlaceholder: 'Vennligst skriv inn e-postadressen',
-	}
+	},
 };

@@ -7,7 +7,7 @@ export default {
 	},
 	formI18nPlaceholder: {
 		name: 'Entrez votre nom',
-		email: 'Entrez le département de l\'utilisateur',
+		email: "Entrez le département de l'utilisateur",
 		autograph: 'Entrez le nom du compte de connexion',
 	},
 };
