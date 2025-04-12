@@ -106,9 +106,10 @@ public class DateTimeUtil
     /// <summary>
     /// 毫秒转天时分秒
     /// </summary>
-    /// <param name="ms"></param>
+    /// <param name="ms">TotalMilliseconds</param>
+    /// <param name="isSimplify">是否简化显示</param>
     /// <returns></returns>
-    public static string FormatTime(long ms)
+    public static string FormatTime(long ms, bool isSimplify = false)
     {
         int ss = 1000;
         int mi = ss * 60;
@@ -128,7 +129,23 @@ public class DateTimeUtil
         //string sMilliSecond = milliSecond < 10 ? "0" + milliSecond : "" + milliSecond;//毫秒
         //sMilliSecond = milliSecond < 100 ? "0" + sMilliSecond : "" + sMilliSecond;
 
-        return $"{sDay} 天 {sHour} 小时 {sMinute} 分 {sSecond} 秒";
+        if (!isSimplify)
+            return $"{sDay} 天 {sHour} 小时 {sMinute} 分 {sSecond} 秒";
+        else
+        {
+            string result = string.Empty;
+            if (day > 0)
+                result = $"{sDay}天";
+            if (hour > 0)
+                result = $"{result}{sHour}小时";
+            if (minute > 0)
+                result = $"{result}{sMinute}分";
+            if (!result.IsNullOrEmpty())
+                result = $"{result}{sSecond}秒";
+            else
+                result = $"{sSecond}秒";
+            return result;
+        }
     }
 
     /// <summary>
