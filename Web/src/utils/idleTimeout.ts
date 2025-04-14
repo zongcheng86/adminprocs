@@ -125,6 +125,7 @@ class IdleTimeoutManager {
 		Session.clear();
 
 		ElMessageBox.alert(i18n.global.t('message.list.idleTimeoutMessage'), i18n.global.t('message.list.sysMessage'), {
+			type: 'warning',
 			draggable: true,
 			callback: () => {
 				window.location.reload();

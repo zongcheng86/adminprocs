@@ -355,6 +355,6 @@ export default {
 		authAccount: '授权账号',
 		successCopy: '复制成功',
 		sysMessage: '系统消息',
-		idleTimeoutMessage: '长时间未操作，已退出系统',
+		idleTimeoutMessage: '长时间未操作，已退出系统。',
 	},
 };
