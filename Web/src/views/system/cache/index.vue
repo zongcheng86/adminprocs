@@ -4,7 +4,7 @@
 			<NoticeBar text="系统缓存数据管理，请慎重操作！！！" style="margin: 4px" />
 		</div>
 
-		<splitpanes>
+		<splitpanes class="default-theme">
 			<pane size="20">
 				<el-card shadow="hover" header="缓存列表" v-loading="state.loading" style="height: 100%" body-style="height: calc(100% - 60px); overflow:auto">
 					<template #header>

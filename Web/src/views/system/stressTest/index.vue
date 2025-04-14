@@ -4,7 +4,7 @@
 			<NoticeBar text="接口压测会占用服务器大量的系统资源（内存、带宽），请慎重操作！！！" style="margin: 4px" />
 		</div>
 
-		<splitpanes>
+		<splitpanes class="default-theme">
 			<pane size="20" class="vh100" style="overflow: auto">
 				<el-card class="vh80" shadow="hover" header="" v-loading="state.loading">
 					<el-row :gutter="10">
