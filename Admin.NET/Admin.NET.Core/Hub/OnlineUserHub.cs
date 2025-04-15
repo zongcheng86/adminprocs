@@ -20,20 +20,14 @@ public class OnlineUserHub : Hub<IOnlineUserHub>
     private readonly SqlSugarRepository<SysOnlineUser> _sysOnlineUerRep;
     private readonly SysMessageService _sysMessageService;
     private readonly IHubContext<OnlineUserHub, IOnlineUserHub> _onlineUserHubContext;
-    private readonly SysCacheService _sysCacheService;
-    private readonly SysConfigService _sysConfigService;
 
     public OnlineUserHub(SqlSugarRepository<SysOnlineUser> sysOnlineUerRep,
         SysMessageService sysMessageService,
-        IHubContext<OnlineUserHub, IOnlineUserHub> onlineUserHubContext,
-        SysCacheService sysCacheService,
-        SysConfigService sysConfigService)
+        IHubContext<OnlineUserHub, IOnlineUserHub> onlineUserHubContext)
     {
         _sysOnlineUerRep = sysOnlineUerRep;
         _sysMessageService = sysMessageService;
         _onlineUserHubContext = onlineUserHubContext;
-        _sysCacheService = sysCacheService;
-        _sysConfigService = sysConfigService;
     }
 
     /// <summary>
@@ -50,6 +44,7 @@ public class OnlineUserHub : Hub<IOnlineUserHub>
         var loginMode = (LoginModeEnum)(httpContext.User.FindFirst(ClaimConst.LoginMode)?.Value).ToInt();
         loginMode = loginMode == 0 ? LoginModeEnum.PC : loginMode; // 默认PC登录模式
         var device = httpContext.GetClientDeviceInfo().Trim();
+        var ipAddress = httpContext.Request.Headers["X-Forwarded-For"].FirstOrDefault();
 
         if (userId < 0 || string.IsNullOrWhiteSpace(account)) return;
         var user = new SysOnlineUser
@@ -59,7 +54,7 @@ public class OnlineUserHub : Hub<IOnlineUserHub>
             UserName = account,
             RealName = realName,
             Time = DateTime.Now,
-            Ip = httpContext.GetRemoteIpAddressToIPv4(true),
+            Ip = string.IsNullOrWhiteSpace(ipAddress) ? httpContext.GetRemoteIpAddressToIPv4(true) : ipAddress,
             Browser = httpContext.GetClientBrowser(),
             Os = httpContext.GetClientOs(),
             TenantId = tenantId,

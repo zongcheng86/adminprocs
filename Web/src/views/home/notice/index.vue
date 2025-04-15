@@ -177,7 +177,7 @@ const handleView = async (row: any) => {
 };
 
 // 表格事件
-const gridEvents: VxeGridListeners<PagePosOutput> = {
+const gridEvents: VxeGridListeners<SysNoticeUser> = {
 	// 只对 pager-config 配置时有效，分页发生改变时会触发该事件
 	async pageChange({ pageSize }) {
 		state.localPageParam.pageSize = pageSize;

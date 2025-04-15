@@ -182,5 +182,11 @@ public class DbJobPersistence : IJobPersistence
 
         var jobTriggerRecord = context.Timeline.Adapt<SysJobTriggerRecord>();
         await db.Insertable(jobTriggerRecord).ExecuteCommandAsync();
+
+        //// 清空过期的作业触发器运行记录
+        //int keepRecords = 100; // 保留记录条数
+        //await db.Deleteable<SysJobTriggerRecord>().In(it => it.Id,
+        //    db.Queryable<SysJobTriggerRecord>().Skip(keepRecords).OrderByDescending(u => u.LastRunTime).Where(u => u.JobId == jobTriggerRecord.JobId && u.TriggerId == jobTriggerRecord.TriggerId).Select(u => u.Id))  // 注意Select不要ToList(), ToList就2次查询了
+        //    .ExecuteCommandAsync();
     }
 }

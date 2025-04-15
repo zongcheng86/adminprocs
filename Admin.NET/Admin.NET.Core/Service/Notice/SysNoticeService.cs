@@ -195,7 +195,7 @@ public class SysNoticeService : IDynamicApiController, ITransient
     /// <param name="input"></param>
     /// <returns></returns>
     [DisplayName("获取通知公告详情")]
-    public async Task<SysNotice> GetNotice(NoticeInput input)
+    public async Task<SysNotice> GetNotice([FromQuery] NoticeInput input)
     {
         return await _sysNoticeRep.GetFirstAsync(u => u.Id == input.Id);
     }
