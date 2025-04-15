@@ -1,6 +1,6 @@
 import { debounce } from 'lodash-es';
 import { Local, Session } from '/@/utils/storage';
-import { signalR } from '/@/views/system/onlineUser/signalR';
+// import { signalR } from '/@/views/system/onlineUser/signalR';
 import { ElMessageBox } from 'element-plus';
 import { accessTokenKey, refreshAccessTokenKey } from '/@/utils/axios-utils';
 import { i18n } from '/@/i18n';
@@ -113,7 +113,7 @@ class IdleTimeoutManager {
 		const appEl = document.getElementById('app')!;
 		appEl?.remove();
 		// 关闭连接
-		signalR.stop();
+		// signalR.stop();
 
 		// TODO: 如果要改成调用 logout 登出接口，需要调整 clearAccessTokens 会 reload 页面的问题
 

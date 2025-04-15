@@ -39,14 +39,15 @@ public class OnlineUserHub : Hub<IOnlineUserHub>
         var httpContext = Context.GetHttpContext();
         var userId = (httpContext.User.FindFirst(ClaimConst.UserId)?.Value).ToLong();
         var account = httpContext.User.FindFirst(ClaimConst.Account)?.Value;
+        if (userId < 0 || string.IsNullOrWhiteSpace(account)) return;
+
         var realName = httpContext.User.FindFirst(ClaimConst.RealName)?.Value;
         var tenantId = (httpContext.User.FindFirst(ClaimConst.TenantId)?.Value).ToLong();
         var loginMode = (LoginModeEnum)(httpContext.User.FindFirst(ClaimConst.LoginMode)?.Value).ToInt();
         loginMode = loginMode == 0 ? LoginModeEnum.PC : loginMode; // 默认PC登录模式
         var device = httpContext.GetClientDeviceInfo().Trim();
         var ipAddress = httpContext.Request.Headers["X-Forwarded-For"].FirstOrDefault();
-
-        if (userId < 0 || string.IsNullOrWhiteSpace(account)) return;
+        
         var user = new SysOnlineUser
         {
             ConnectionId = Context.ConnectionId,

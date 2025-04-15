@@ -112,7 +112,7 @@ const options = useVxeTable<SysOnlineUser>(
 			{ field: 'browser', title: t('message.list.browser'), minWidth: 160, showOverflow: 'tooltip' },
 			// { field: 'connectionId', title: '连接Id', minWidth: 160, showOverflow: 'tooltip', sortable: true },
 			{ field: 'time', title: t('message.list.loginTime'), minWidth: 120, showOverflow: 'tooltip' },
-			{ title: t('message.list.operation'), fixed: 'right', width: 100, showOverflow: true, slots: { default: 'row_buttons' } },
+			{ field: 'buttons', title: t('message.list.operation'), fixed: 'right', width: 100, showOverflow: true, slots: { default: 'row_buttons' } },
 		],
 	},
 	// vxeGrid配置参数(此处可覆写任何参数)，参考vxe-table官方文档
@@ -133,13 +133,16 @@ onMounted(async () => {
 	state.localPageParam = Local.get(localPageParamKey) || state.localPageParam;
 	// 在线用户列表
 	signalR.off('OnlineUserList');
-	signalR.on('OnlineUserList', (data: any) => {
+	signalR.on('OnlineUserList', async (data: any) => {
 		state.onlineUserList = data.userList;
 		state.lastUserState = {
 			online: data.online,
 			realName: data.realName,
 		};
 		notificationThrottle();
+
+		// // 自动查询一次
+		// await handleQuery();
 	});
 	// 强制下线
 	signalR.off('ForceOffline');
@@ -155,12 +158,12 @@ onMounted(async () => {
 // 通知提示节流
 const notificationThrottle = throttle(
 	function () {
-		// ElNotification({
-		// 	title: '提示',
-		// 	message: `${state.lastUserState.online ? `【${state.lastUserState.realName}】上线了` : `【${state.lastUserState.realName}】离开了`}`,
-		// 	type: `${state.lastUserState.online ? 'info' : 'error'}`,
-		// 	position: 'bottom-right',
-		// });
+		ElNotification({
+			title: '提示',
+			message: `${state.lastUserState.online ? `【${state.lastUserState.realName}】上线了` : `【${state.lastUserState.realName}】离开了`}`,
+			type: `${state.lastUserState.online ? 'info' : 'error'}`,
+			position: 'bottom-right',
+		});
 	},
 	3000,
 	{
@@ -170,9 +173,9 @@ const notificationThrottle = throttle(
 );
 
 // 打开页面
-const openDrawer = () => {
+const openDrawer = async () => {
 	state.isVisible = true;
-	handleQuery();
+	await handleQuery();
 };
 
 // 查询api
@@ -189,10 +192,10 @@ const handleQuery = async (reset = false) => {
 };
 
 // 重置操作
-const resetQuery = () => {
+const resetQuery = async () => {
 	state.queryParams.userName = undefined;
 	state.queryParams.realName = undefined;
-	handleQuery();
+	await handleQuery();
 };
 
 // 表格事件
