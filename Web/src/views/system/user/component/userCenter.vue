@@ -286,6 +286,7 @@ const submitUserBase = () => {
 			type: 'warning',
 		}).then(async () => {
 			await getAPI(SysUserApi).apiSysUserUpdateBaseInfoPost(state.ruleFormBase);
+			ElMessage.success(t('message.list.successSave'));
 		});
 	});
 };
