@@ -123,14 +123,14 @@ public class SysEnumService : IDynamicApiController, ITransient
         var newEnumType = enumTypeList.Where(u => !updatedEnumCodes.Contains(u.TypeName)).ToList();
         var (newDictTypes, newDictDatas) = GetNewSysDicts(newEnumType);
 
-        // 若是Sqlite、PostgreSQL、MySql、SqlServer、GaussDB、Kdbndp则采用批量处理
+        // 若是Sqlite、PostgreSQL、SqlServer、MySql、GaussDB、Kdbndp则采用批量处理
         bool enableBulk = _db.CurrentConnectionConfig.DbType == SqlSugar.DbType.Sqlite
             || _db.CurrentConnectionConfig.DbType == SqlSugar.DbType.PostgreSQL
-            || _db.CurrentConnectionConfig.DbType == SqlSugar.DbType.MySql
-            || _db.CurrentConnectionConfig.DbType == SqlSugar.DbType.MySqlConnector
-            || _db.CurrentConnectionConfig.DbType == SqlSugar.DbType.SqlServer
-            || _db.CurrentConnectionConfig.DbType == SqlSugar.DbType.GaussDB
-            || _db.CurrentConnectionConfig.DbType == SqlSugar.DbType.Kdbndp;
+            || _db.CurrentConnectionConfig.DbType == SqlSugar.DbType.SqlServer;
+            //|| _db.CurrentConnectionConfig.DbType == SqlSugar.DbType.MySql
+            //|| _db.CurrentConnectionConfig.DbType == SqlSugar.DbType.MySqlConnector            
+            //|| _db.CurrentConnectionConfig.DbType == SqlSugar.DbType.GaussDB
+            //|| _db.CurrentConnectionConfig.DbType == SqlSugar.DbType.Kdbndp;
 
         // 执行数据库操作
         if (updatedDictTypes.Count > 0)

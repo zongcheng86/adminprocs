@@ -265,6 +265,7 @@ public class SysConfigService : IDynamicApiController, ITransient
     /// 获取密码加解密公钥
     /// </summary>
     /// <returns></returns>
+    [DisplayName("获取密码加解密公钥")]
     public string GetSmPublicKey()
     {
         return App.GetConfig<string>("Cryptogram:PublicKey", true);
