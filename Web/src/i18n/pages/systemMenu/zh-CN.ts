@@ -356,5 +356,6 @@ export default {
 		successCopy: '复制成功',
 		sysMessage: '系统消息',
 		idleTimeoutMessage: '长时间未操作，已退出系统。',
+		successSave: '保存成功',
 	},
 };
