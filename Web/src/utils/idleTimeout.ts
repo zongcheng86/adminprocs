@@ -129,6 +129,8 @@ class IdleTimeoutManager {
 			signalR.stop();
 		});
 
+		// TODO: 如果要改成调用 logout 登出接口，需要调整 clearAccessTokens 会 reload 页面的问题
+
 		// 清除 token
 		Local.remove(accessTokenKey);
 		Local.remove(refreshAccessTokenKey);
