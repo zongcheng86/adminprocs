@@ -69,7 +69,7 @@
 									<el-input v-model="state.httpJobMessage.requestUri" placeholder="请求地址" clearable />
 								</el-form-item>
 							</el-col>
-							<el-col :xs="24" :sm="24" :md="24" :lg="24" :xl="24" class="mb20" v-if="isHttpCreateType">
+							<el-col :xs="24" :sm="12" :md="12" :lg="12" :xl="12" class="mb20" v-if="isHttpCreateType">
 								<el-form-item label="请求方法">
 									<el-radio-group v-model="state.httpJobMessage.httpMethod">
 										<el-radio :value="httpMethodDef.get">Get</el-radio>
@@ -77,6 +77,19 @@
 										<el-radio :value="httpMethodDef.put">Put</el-radio>
 										<el-radio :value="httpMethodDef.delete">Delete</el-radio>
 									</el-radio-group>
+								</el-form-item>
+							</el-col>
+							<el-col :xs="24" :sm="12" :md="12" :lg="12" :xl="12" class="mb20" v-if="isHttpCreateType">
+								<el-form-item>
+									<template v-slot:label>
+										<div>
+											超时时间(ms)
+											<el-tooltip raw-content content="设为 -1 表示无限等待，留空默认值是 100,000 毫秒（100 秒）" placement="top">
+												<SvgIcon name="fa fa-question-circle-o" :size="16" style="vertical-align: middle" />
+											</el-tooltip>
+										</div>
+									</template>
+									<el-input-number v-model="state.httpJobMessage.timeout" placeholder="超时时间(ms)" :min="-1" :step="1000" class="w100" />
 								</el-form-item>
 							</el-col>
 							<el-col :xs="24" :sm="24" :md="24" :lg="24" :xl="24" class="mb20" v-if="isHttpCreateType">
@@ -117,7 +130,7 @@ const httpMethodDef = {
 	post: '{"Method":"POST"}',
 	put: '{"Method":"PUT"}',
 	delete: '{"Method":"DELETE"}',
-};
+} as EmptyObjectType;
 
 const props = defineProps({
 	title: String,
@@ -184,7 +197,7 @@ const openDialog = (row: any) => {
 	ruleFormRef.value?.resetFields();
 
 	// Http请求
-	if (row.id && state.ruleForm.createType === JobCreateTypeEnum.NUMBER_2) {
+	if (state.ruleForm.createType === JobCreateTypeEnum.NUMBER_2) {
 		state.httpJobMessage = getHttpJobMessage(state.ruleForm.properties);
 	}
 
@@ -226,6 +239,7 @@ const submit = () => {
 				RequestUri: state.httpJobMessage.requestUri,
 				HttpMethod: JSON.parse(state.httpJobMessage.httpMethod + ''),
 				Body: state.httpJobMessage.body,
+				Timeout: state.httpJobMessage.timeout == 0 ? -1 : state.httpJobMessage.timeout, // 0 用户填写0，转换为 -1，HttpClient 不支持设置超时时间为 0
 				ClientName: 'HttpJob',
 				EnsureSuccessStatusCode: true,
 			});
@@ -244,7 +258,11 @@ const submit = () => {
 
 // 根据任务属性获取 HttpJobMessage
 const getHttpJobMessage = (properties: string | undefined | null): HttpJobMessage => {
-	if (properties === undefined || properties === null || properties === '') return {};
+	if (properties === undefined || properties === null || properties === '')
+		return {
+			httpMethod: httpMethodDef.get,
+			timeout: 100000,
+		};
 
 	const propData = JSON.parse(properties);
 	const httpJobMessageNet = JSON.parse(propData['HttpJob']); // 后端大写开头的 HttpJobMessage
@@ -253,6 +271,7 @@ const getHttpJobMessage = (properties: string | undefined | null): HttpJobMessag
 		requestUri: httpJobMessageNet.RequestUri,
 		httpMethod: JSON.stringify(httpJobMessageNet.HttpMethod),
 		body: httpJobMessageNet.Body,
+		timeout: httpJobMessageNet.Timeout,
 	};
 };
 

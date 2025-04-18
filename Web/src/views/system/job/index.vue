@@ -174,6 +174,9 @@
 								<el-descriptions-item label="请求报文体" label-align="right" label-class-name="job-index-descriptions-label-style">
 									{{ getHttpJobMessage((row as JobDetailOutput).jobDetail?.properties).body }}
 								</el-descriptions-item>
+								<el-descriptions-item label="超时时间" label-align="right" label-class-name="job-index-descriptions-label-style">
+									{{ getHttpJobMessage((row as JobDetailOutput).jobDetail?.properties).timeout }}
+								</el-descriptions-item>
 							</el-descriptions>
 						</el-popover>
 					</div>
@@ -503,14 +506,7 @@ const openJobDashboard = () => {
 
 // 根据任务属性获取 HttpJobMessage
 const getHttpJobMessage = (properties: string | undefined | null): HttpJobMessage => {
-	if (properties === undefined || properties === null || properties === '') return {};
-	const propData = JSON.parse(properties);
-	const httpJobMessageNet = JSON.parse(propData['HttpJob']); // 后端大写开头的 HttpJobMessage
-	return {
-		requestUri: httpJobMessageNet.RequestUri,
-		httpMethod: JSON.stringify(httpJobMessageNet.HttpMethod),
-		body: httpJobMessageNet.Body,
-	};
+	return editJobDetailRef.value?.getHttpJobMessage(properties)!;
 };
 
 // 获取请求方法的对应描述

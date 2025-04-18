@@ -355,6 +355,7 @@ interface HttpJobMessage {
 	requestUri?: string | null;
 	httpMethod?: string | null;
 	body?: string | null;
+	timeout?: number | null;
 }
 
 // 修改记录相关字段定义
