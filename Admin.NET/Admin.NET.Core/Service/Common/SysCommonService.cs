@@ -291,6 +291,7 @@ public class SysCommonService : IDynamicApiController, ITransient
     /// <param name="code">区划编码</param>
     /// <param name="level">级数（从当前code所在级别往下级数）</param>
     /// <returns></returns>
+    [DisplayName("从 china.sqlite 中获取区划数据")]
     public async Task GetRegionTree(string code, int level)
     {
         level = level > 5 ? 5 : level;

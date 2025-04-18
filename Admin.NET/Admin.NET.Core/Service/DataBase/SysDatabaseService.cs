@@ -296,14 +296,17 @@ public class SysDatabaseService : IDynamicApiController, ITransient
     /// <param name="Position"></param>
     /// <param name="BaseClassName"></param>
     /// <returns></returns>
+    [DisplayName("创建实体文件内容")]
     public string GenerateEntity(string ConfigId, string TableName, string Position, string BaseClassName)
     {
-        var input = new CreateEntityInput();
-        input.TableName = TableName;
-        input.EntityName = TableName.ToFirstLetterUpperCase();
-        input.ConfigId = ConfigId;
-        input.Position = string.IsNullOrWhiteSpace(Position) ? "Admin.NET.Application" : Position;
-        input.BaseClassName = string.IsNullOrWhiteSpace(BaseClassName) ? "EntityBaseId" : BaseClassName;
+        var input = new CreateEntityInput
+        {
+            TableName = TableName,
+            EntityName = TableName.ToFirstLetterUpperCase(),
+            ConfigId = ConfigId,
+            Position = string.IsNullOrWhiteSpace(Position) ? "Admin.NET.Application" : Position,
+            BaseClassName = string.IsNullOrWhiteSpace(BaseClassName) ? "EntityBaseId" : BaseClassName
+        };
         return GenerateEntity(input);
     }
 
@@ -312,6 +315,7 @@ public class SysDatabaseService : IDynamicApiController, ITransient
     /// </summary>
     /// <param name="input"></param>
     /// <returns></returns>
+    [DisplayName("创建实体文件内容")]
     public string GenerateEntity(CreateEntityInput input)
     {
         var config = App.GetOptions<DbConnectionOptions>().ConnectionConfigs.FirstOrDefault(u => u.ConfigId.ToString() == input.ConfigId);

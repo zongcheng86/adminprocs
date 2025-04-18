@@ -160,7 +160,7 @@ public class SysWxOpenService : IDynamicApiController, ITransient
     /// <param name="input"></param>
     /// <returns></returns>
     [AllowAnonymous]
-    [HttpPost]
+    [DisplayName("设置小程序用户昵称"), HttpPost]
     public async Task SetNickName(SetNickNameInput input)
     {
         var wxUser = await _sysOAuthUserRep.GetFirstAsync(u => u.OpenId == input.OpenId);
@@ -178,6 +178,7 @@ public class SysWxOpenService : IDynamicApiController, ITransient
     /// <param name="openid"></param>
     /// <returns></returns>
     [AllowAnonymous]
+    [DisplayName("获取小程序用户信息")]
     public async Task<dynamic> GetUserInfo(string openid)
     {
         var wxUser = await _sysOAuthUserRep.GetFirstAsync(u => u.OpenId == openid);

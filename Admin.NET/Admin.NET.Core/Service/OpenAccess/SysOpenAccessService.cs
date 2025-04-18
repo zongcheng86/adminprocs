@@ -37,9 +37,9 @@ public class SysOpenAccessService : IDynamicApiController, ITransient
     public GenerateSignatureOutput GenerateSignature(GenerateSignatureInput input)
     {
         // 时间戳
-        if (input.Timestamp == 0)        
+        if (input.Timestamp == 0)
             input.Timestamp = DateTimeUtil.ToUnixTimestampByMilliseconds(DateTime.Now);
-        
+
         // 密钥
         var appSecretByte = Encoding.UTF8.GetBytes(input.AccessSecret);
 

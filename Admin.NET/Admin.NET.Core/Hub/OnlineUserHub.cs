@@ -47,7 +47,7 @@ public class OnlineUserHub : Hub<IOnlineUserHub>
         loginMode = loginMode == 0 ? LoginModeEnum.PC : loginMode; // 默认PC登录模式
         var device = httpContext.GetClientDeviceInfo().Trim();
         var ipAddress = httpContext.Request.Headers["X-Forwarded-For"].FirstOrDefault();
-        
+
         var user = new SysOnlineUser
         {
             ConnectionId = Context.ConnectionId,

@@ -29,6 +29,7 @@ public class SysCodeGenConfigService : IDynamicApiController, ITransient
     /// 获取数据表列（实体属性）集合
     /// </summary>
     /// <returns></returns>
+    [DisplayName("获取数据表列（实体属性）集合")]
     public List<ColumnOuput> GetColumnList([FromQuery] AddCodeGenInput input)
     {
         return GetColumnList(input.TableName, input.ConfigId);
@@ -40,6 +41,7 @@ public class SysCodeGenConfigService : IDynamicApiController, ITransient
     /// <param name="EntityName"></param>
     /// <param name="ConfigId"></param>
     /// <returns></returns>
+    [DisplayName("获取数据表列（实体属性）集合")]
     public List<ColumnOuput> GetColumnList(string EntityName, string ConfigId)
     {
         var entityType = GetEntityInfos().GetAwaiter().GetResult().FirstOrDefault(u => u.EntityName == EntityName);
@@ -105,6 +107,7 @@ public class SysCodeGenConfigService : IDynamicApiController, ITransient
     /// </summary>
     /// <param name="excludeSysTable">是否排除带SysTable属性的表</param>
     /// <returns></returns>
+    [DisplayName("获取库表信息")]
     public async Task<IEnumerable<EntityInfo>> GetEntityInfos(bool excludeSysTable = false)
     {
         var types = new List<Type>();
