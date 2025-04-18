@@ -1,6 +1,5 @@
 import { debounce } from 'lodash-es';
 import { Local, Session } from '/@/utils/storage';
-// import { signalR } from '/@/views/system/onlineUser/signalR';
 import { ElMessageBox } from 'element-plus';
 import { accessTokenKey, refreshAccessTokenKey } from '/@/utils/axios-utils';
 import { i18n } from '/@/i18n';
@@ -15,6 +14,18 @@ type IdleTimeoutConfig = {
 	/** 监听事件防抖间隔（毫秒），默认 200，设为0表示不启用防抖 */
 	debounceInterval?: number;
 };
+
+// 动态导入 signalR
+let signalR: any;
+
+/** 动态导入 signalR */
+async function loadSignalR() {
+	if (!signalR) {
+		const module = await import('/@/views/system/onlineUser/signalR');
+		signalR = module.signalR;
+	}
+	return signalR;
+}
 
 class IdleTimeoutManager {
 	private timerId: number | null = null;
@@ -112,10 +123,11 @@ class IdleTimeoutManager {
 		// 移除 app 元素，即清空主界面
 		const appEl = document.getElementById('app')!;
 		appEl?.remove();
-		// 关闭连接
-		// signalR.stop();
 
-		// TODO: 如果要改成调用 logout 登出接口，需要调整 clearAccessTokens 会 reload 页面的问题
+		// 动态加载 signalR 并调用 stop 方法
+		loadSignalR().then((signalR) => {
+			signalR.stop();
+		});
 
 		// 清除 token
 		Local.remove(accessTokenKey);
