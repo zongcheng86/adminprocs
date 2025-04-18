@@ -21,6 +21,12 @@ public class OnlineUserJob(IServiceScopeFactory serviceScopeFactory) : IJob
 
         var sysOnlineUserService = serviceScope.ServiceProvider.GetRequiredService<SysOnlineUserService>();
         await sysOnlineUserService.ClearOnline();
-        LoggingWriter.LogInformation($"【定时任务】清理系统在线用户 {DateTime.Now}");
+
+        var originColor = Console.ForegroundColor;
+        Console.ForegroundColor = ConsoleColor.Green;
+        var message = $"【定时任务】清理系统在线用户 {DateTime.Now}";
+        Console.WriteLine(message);
+        Log.Information(message);
+        Console.ForegroundColor = originColor;
     }
 }

@@ -234,6 +234,7 @@ public class MqttHostedService(IOptions<MqttOptions> mqttOptions) : IHostedServi
     protected void Logging(string msg)
     {
         if (!_mqttOptions.Logging) return;
-        LoggingWriter.LogInformation(msg);
+        Console.WriteLine(msg);
+        Log.Information(msg);
     }
 }

@@ -115,6 +115,7 @@ public class MqttEventInterceptor
     protected static void Logging(string msg)
     {
         if (!App.GetOptions<MqttOptions>().Logging) return;
-        LoggingWriter.LogInformation(msg);
+        Console.WriteLine(msg);
+        Log.Information(msg);
     }
 }

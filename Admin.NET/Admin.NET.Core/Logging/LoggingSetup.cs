@@ -17,8 +17,8 @@ public static class LoggingSetup
         // 日志监听
         services.AddMonitorLogging(options =>
         {
-            options.IgnorePropertyNames = new[] { "Byte" };
-            options.IgnorePropertyTypes = new[] { typeof(byte[]) };
+            options.IgnorePropertyNames = ["Byte"];
+            options.IgnorePropertyTypes = [typeof(byte[])];
         });
 
         // 控制台日志
@@ -38,7 +38,7 @@ public static class LoggingSetup
         if (App.GetConfig<bool>("Logging:File:Enabled", true))
         {
             var loggingMonitorSettings = App.GetConfig<LoggingMonitorSettings>("Logging:Monitor", true);
-            Array.ForEach(new[] { LogLevel.Information, LogLevel.Warning, LogLevel.Error }, logLevel =>
+            Array.ForEach([LogLevel.Information, LogLevel.Warning, LogLevel.Error], logLevel =>
             {
                 services.AddFileLogging(options =>
                 {

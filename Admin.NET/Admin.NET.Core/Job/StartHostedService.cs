@@ -19,19 +19,30 @@ public class StartHostedService(IServiceScopeFactory serviceScopeFactory) : IHos
         {
             using var serviceScope = _serviceScopeFactory.CreateScope();
 
+            var originColor = Console.ForegroundColor;
+            Console.ForegroundColor = ConsoleColor.Green;
+
             // 枚举转字典
             var sysEnumService = serviceScope.ServiceProvider.GetRequiredService<SysEnumService>();
             await sysEnumService.EnumToDict();
-            LoggingWriter.LogInformation($"【启动任务】系统枚举转换字典 {DateTime.Now}");
+            var message = $"【启动任务】系统枚举转换字典 {DateTime.Now}";
+            Console.WriteLine(message);
+            Log.Information(message);
 
             // 缓存租户列表
             await serviceScope.ServiceProvider.GetRequiredService<SysTenantService>().CacheTenant();
-            LoggingWriter.LogInformation($"【启动任务】缓存系统租户列表  {DateTime.Now}");
+            message = $"【启动任务】缓存系统租户列表  {DateTime.Now}";
+            Console.WriteLine(message);
+            Log.Information(message);
 
             // 清理在线用户
             var db = serviceScope.ServiceProvider.GetRequiredService<ISqlSugarClient>().CopyNew();
             await db.Deleteable<SysOnlineUser>().ExecuteCommandAsync(cancellationToken);
-            LoggingWriter.LogInformation($"【启动任务】清理系统在线用户 {DateTime.Now}");
+            message = $"【启动任务】清理系统在线用户 {DateTime.Now}";
+            Console.WriteLine(message);
+            Log.Information(message);
+
+            Console.ForegroundColor = originColor;
         }, cancellationToken);
     }
 

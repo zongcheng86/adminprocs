@@ -33,6 +33,11 @@ public class LogJob(IServiceScopeFactory serviceScopeFactory) : IJob
         // 删除作业触发器运行记录
         await db.Deleteable<SysJobTriggerRecord>().Where(u => u.CreatedTime < DateTime.Now.AddDays(-daysAgo)).ExecuteCommandAsync(stoppingToken);
 
-        LoggingWriter.LogInformation($"【定时任务】清理系统日志成功，清理 {daysAgo} 天前的日志数据 {DateTime.Now}");
+        var originColor = Console.ForegroundColor;
+        Console.ForegroundColor = ConsoleColor.Green;
+        var message = $"【定时任务】清理系统日志成功，清理 {daysAgo} 天前的日志数据 {DateTime.Now}";
+        Console.WriteLine(message);
+        Log.Information(message);
+        Console.ForegroundColor = originColor;
     }
 }
