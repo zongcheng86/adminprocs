@@ -4,6 +4,7 @@
 //
 // 不得利用本项目从事危害国家安全、扰乱社会秩序、侵犯他人合法权益等法律法规禁止的活动！任何基于本项目二次开发而产生的一切法律纠纷和责任，我们不承担任何责任！
 
+using System.IO.Compression;
 using DbType = SqlSugar.DbType;
 
 namespace Admin.NET.Core.Service;
@@ -176,7 +177,7 @@ public class SysDbBackupService : IDynamicApiController, ITransient
     /// <summary>
     /// 下载备份 🔖
     /// </summary>
-    /// <param name="fileName"></param>
+    /// <param name="fileName">备份文件名</param>
     [ApiDescriptionSettings(Name = "Download"), HttpGet]
     [DisplayName("下载备份")]
     [AllowAnonymous]
@@ -186,5 +187,46 @@ public class SysDbBackupService : IDynamicApiController, ITransient
         var path = Path.Combine(_backupDir, fileName);
         var fs = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.ReadWrite);
         return new FileStreamResult(fs, "application/octet-stream") { FileDownloadName = fileName };
+    }
+
+    /// <summary>
+    /// 压缩备份 🔖
+    /// </summary>
+    /// <param name="fileName">备份文件名</param>
+    /// <returns>压缩后的文件路径</returns>
+    [ApiDescriptionSettings(Name = "Compress"), HttpPost]
+    [DisplayName("压缩备份文件")]
+    public async Task Compress([FromQuery] string fileName)
+    {
+        var sourcePath = Path.Combine(_backupDir, fileName);
+        if (!File.Exists(sourcePath)) return;
+
+        // 生成临时文件路径
+        var tempPath = Path.Combine(Path.GetTempPath(), $"{Path.GetFileNameWithoutExtension(fileName)}.zip");
+        var finalPath = Path.Combine(_backupDir, $"{Path.GetFileNameWithoutExtension(fileName)}.zip");
+
+        try
+        {
+            // 使用临时路径进行压缩
+            await Task.Run(() =>
+            {
+                using var zip = new ZipArchive(new FileStream(tempPath, FileMode.Create), ZipArchiveMode.Create);
+                var entry = zip.CreateEntry(fileName);
+                using var entryStream = entry.Open();
+                using var fileStream = new FileStream(sourcePath, FileMode.Open, FileAccess.Read);
+                fileStream.CopyTo(entryStream);
+            });
+
+            // 压缩成功后，将临时文件移动到目标路径
+            File.Move(tempPath, finalPath);
+        }
+        catch (Exception ex)
+        {
+            // 清理临时文件
+            if (File.Exists(tempPath))
+                File.Delete(tempPath);
+
+            throw;
+        }
     }
 }

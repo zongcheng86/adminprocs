@@ -28,6 +28,7 @@
 				</template>
 				<template #row_buttons="{ row }">
 					<el-button icon="ele-Delete" text type="danger" v-auth="'dbBackup/delete'" @click="handleDelete(row)"> 删除 </el-button>
+					<el-button icon="ele-Files" text type="primary" @click="handleCompress(row)" v-if="!row.fileName.endsWith('.zip')"> 压缩 </el-button>
 					<el-button icon="ele-Download" text type="primary" @click="handleDownload(row)"> 下载 </el-button>
 				</template>
 			</vxe-grid>
@@ -63,7 +64,7 @@ const options = useVxeTable(
 			{ field: 'fileName', title: '文件名称', minWidth: 200, showOverflow: 'tooltip' },
 			{ field: 'size', title: '文件大小', width: 150, showOverflow: 'tooltip', slots: { default: 'row_size' } },
 			{ field: 'createTime', title: '备份时间', width: 200, showOverflow: 'tooltip', slots: { default: 'row_createTime' } },
-			{ field: 'buttons', title: '操作', fixed: 'right', width: 150, showOverflow: true, slots: { default: 'row_buttons' } },
+			{ field: 'buttons', title: '操作', fixed: 'right', width: 200, showOverflow: true, slots: { default: 'row_buttons' } },
 		],
 	},
 	{
@@ -144,6 +145,23 @@ const handleDownload = (row: any) => {
 	document.body.appendChild(tempLink);
 	tempLink.click();
 	document.body.removeChild(tempLink);
+};
+
+// 压缩备份
+const handleCompress = async (row: any) => {
+	try {
+		await ElMessageBox.confirm(`确定要压缩备份：【${row.fileName}】吗？`, '提示', {
+			confirmButtonText: '确定',
+			cancelButtonText: '取消',
+			type: 'info',
+		});
+
+		state.loading = true;
+		await getAPI(SysDbBackupApi).apiSysDbBackupCompressPost(row.fileName, { timeout: 0 /**永不超时 */ });
+		await xGrid.value?.commitProxy('reload');
+	} finally {
+		state.loading = false;
+	}
 };
 </script>
 
