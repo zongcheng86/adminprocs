@@ -41,6 +41,16 @@ public class Startup : AppStartup
     {
         // 比较版本号对数据库进行升级结构、种子数据等
     }
+    /// <summary>
+    /// 构建 WebApplication 对象过程中装载中间件
+    /// </summary>
+    /// <param name="app"></param>
+    /// <param name="env"></param>
+    /// <param name="componentContext"></param>
+    public void LoadAppComponent(IApplicationBuilder app, IWebHostEnvironment env, ComponentContext componentContext)
+    {
+        WebApplication application = app as WebApplication;
+    }
 }
 
 /// <summary>
