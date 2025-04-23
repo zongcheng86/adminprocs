@@ -64,7 +64,7 @@ import { TreeNode } from '/@/api-services/models';
 import { TreeKey } from 'element-plus/es/components/tree/src/tree.type';
 
 const props = defineProps({
-	checkStrictly: { type: Boolean, defaul: true },
+	checkStrictly: { type: Boolean, default: true },
 });
 
 const filterText = ref('');

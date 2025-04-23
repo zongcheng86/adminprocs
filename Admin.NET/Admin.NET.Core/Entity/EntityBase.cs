@@ -93,7 +93,7 @@ public abstract class EntityBaseData : EntityBase, IOrgIdFilter
     /// 创建者部门Id
     /// </summary>
     [OwnerOrg]
-    [SugarColumn(ColumnDescription = "创建者部门Id", IsOnlyIgnoreUpdate = true)]
+    [SugarColumn(ColumnDescription = "创建者部门Id")]
     public virtual long? CreateOrgId { get; set; }
 
     /// <summary>
@@ -107,7 +107,7 @@ public abstract class EntityBaseData : EntityBase, IOrgIdFilter
     /// <summary>
     /// 创建者部门名称
     /// </summary>
-    [SugarColumn(ColumnDescription = "创建者部门名称", Length = 64, IsOnlyIgnoreUpdate = true)]
+    [SugarColumn(ColumnDescription = "创建者部门名称", Length = 64)]
     public virtual string? CreateOrgName { get; set; }
 }
 
