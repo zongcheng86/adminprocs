@@ -29,6 +29,17 @@ public class SysUserExtOrgService : ITransient
     }
 
     /// <summary>
+    /// 获取用户扩展机构集合
+    /// </summary>
+    /// <param name="orgId"></param>
+    /// <returns></returns>
+    [NonAction]
+    public async Task<List<SysUserExtOrg>> GetUserExtOrgListForOrg(long orgId)
+    {
+        return await _sysUserExtOrgRep.GetListAsync(u => u.OrgId == orgId);
+    }
+
+    /// <summary>
     /// 更新用户扩展机构
     /// </summary>
     /// <param name="userId"></param>
