@@ -75,7 +75,7 @@ export async function loadSysInfo(tenantid: number) {
 }
 
 // 更新 favicon
-const updateFavicon = (url: string): void => {
+export const updateFavicon = (url: string): void => {
 	const favicon = document.getElementById('favicon') as HTMLAnchorElement;
 	favicon!.href = url ? url : 'data:;base64,=';
 };
