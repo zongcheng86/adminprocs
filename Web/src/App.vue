@@ -22,7 +22,7 @@ import mittBus from '/@/utils/mitt';
 import setIntroduction from '/@/utils/setIconfont';
 // import Watermark from '/@/utils/watermark';
 import { initIdleTimeout } from '/@/utils/idleTimeout';
-import { updateFavicon } from '/@/utils/sysInfo'
+import { updateFavicon } from '/@/utils/sysInfo';
 // 引入组件
 const LockScreen = defineAsyncComponent(() => import('/@/layout/lockScreen/index.vue'));
 const Settings = defineAsyncComponent(() => import('/@/layout/navBars/topBar/settings.vue'));
