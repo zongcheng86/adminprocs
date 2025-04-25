@@ -22,7 +22,7 @@ import mittBus from '/@/utils/mitt';
 import setIntroduction from '/@/utils/setIconfont';
 // import Watermark from '/@/utils/watermark';
 import { initIdleTimeout } from '/@/utils/idleTimeout';
-
+import { updateFavicon } from '/@/utils/sysInfo'
 // 引入组件
 const LockScreen = defineAsyncComponent(() => import('/@/layout/lockScreen/index.vue'));
 const Settings = defineAsyncComponent(() => import('/@/layout/navBars/topBar/settings.vue'));
@@ -74,6 +74,12 @@ onMounted(() => {
 		if (Local.get('themeConfig')) {
 			storesThemeConfig.setThemeConfig({ themeConfig: Local.get('themeConfig') });
 			document.documentElement.style.cssText = Local.get('themeConfigStyle');
+
+			// 从本地存储恢复favicon
+			const storedConfig = Local.get('themeConfig');
+			if (storedConfig && storedConfig.logoUrl) {
+				updateFavicon(storedConfig.logoUrl);
+			}
 		}
 		// 获取缓存中的全屏配置
 		if (Session.get('isTagsViewCurrenFull')) {
