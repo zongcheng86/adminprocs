@@ -67,4 +67,15 @@ public class TestService : IDynamicApiController
 
         _logger.LogWarning($"信息{DateTime.Now}");
     }
+
+    /// <summary>
+    /// 匿名上传文件测试
+    /// </summary>
+    /// <param name="input"></param>
+    /// <returns></returns>
+    [AllowAnonymous]
+    public async Task<SysFile> UploadFile([FromForm] UploadFileInput input)
+    {
+        return await App.GetRequiredService<SysFileService>().UploadFile(input);
+    }
 }
