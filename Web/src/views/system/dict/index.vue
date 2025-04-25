@@ -213,7 +213,7 @@ const optionsDictType = useVxeTable<SysDictType>(
 		// 分页配置
 		pagerConfig: { pageSize: Local.get(localPageParamKey)?.pageSize || state.localPageParamDictType.pageSize },
 		// 工具栏配置
-		toolbarConfig: { export: false },
+		toolbarConfig: { export: true },
 		// 行配置
 		rowConfig: { isCurrent: true, isHover: true },
 		// 多选配置
@@ -320,7 +320,7 @@ const optionsDictData = useVxeTable<SysDictData>(
 		// // 分页配置
 		// pagerConfig: { pageSize: Local.get(localPageParamKey)?.pageSize || state.localPageParam.pageSize },
 		// 工具栏配置
-		toolbarConfig: { export: false },
+		toolbarConfig: { export: true },
 		// 等待
 		loading: false,
 		// 行配置

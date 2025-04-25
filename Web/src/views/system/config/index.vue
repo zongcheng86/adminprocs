@@ -129,7 +129,7 @@ const options = useVxeTable<SysConfig>(
 		// 分页配置
 		pagerConfig: { pageSize: Local.get(localPageParamKey)?.pageSize || state.localPageParam.pageSize },
 		// 工具栏配置
-		toolbarConfig: { export: false },
+		toolbarConfig: { export: true },
 	}
 );
 

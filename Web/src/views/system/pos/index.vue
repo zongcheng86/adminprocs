@@ -128,13 +128,13 @@ const options = useVxeTable<PagePosOutput>(
 	// vxeGrid配置参数(此处可覆写任何参数)，参考vxe-table官方文档
 	{
 		// 代理配置
-		proxyConfig: { autoLoad: true, ajax: { query: ({ page, sort }) => handleQueryApi(page, sort) } },
+		proxyConfig: { autoLoad: true, ajax: { query: ({ page, sort }) => handleQueryApi(page, sort), queryAll: () => handleQueryAllApi() } },
 		// 排序配置
 		sortConfig: { defaultSort: Local.get(localPageParamKey)?.defaultSort || state.localPageParam.defaultSort },
 		// 分页配置
 		pagerConfig: { pageSize: Local.get(localPageParamKey)?.pageSize || state.localPageParam.pageSize },
 		// 工具栏配置
-		toolbarConfig: { export: false },
+		toolbarConfig: { export: true },
 	}
 );
 
@@ -147,6 +147,11 @@ onMounted(() => {
 const handleQueryApi = async (page: VxeGridPropTypes.ProxyAjaxQueryPageParams, sort: VxeGridPropTypes.ProxyAjaxQuerySortCheckedParams) => {
 	const params = Object.assign(state.queryParams, { page: page.currentPage, pageSize: page.pageSize, field: sort.field, order: sort.order, descStr: 'desc' }) as PagePosInput;
 	return getAPI(SysPosApi).apiSysPosPagePost(params);
+};
+
+// 查询所有api
+const handleQueryAllApi = async () => {
+	return getAPI(SysPosApi).apiSysPosListGet();
 };
 
 // 查询操作

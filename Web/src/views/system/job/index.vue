@@ -330,7 +330,7 @@ const optionsJob = useVxeTable<JobDetailOutput>(
 		// 分页配置
 		pagerConfig: { pageSize: state.jobPageParam.pageSize },
 		// 工具栏配置
-		toolbarConfig: { export: false },
+		toolbarConfig: { export: true },
 	}
 );
 
@@ -563,7 +563,7 @@ const optionsRecord = useVxeTable<SysJobTriggerRecord>(
 		// 分页配置
 		pagerConfig: { pageSize: state.jobPageParam.pageSize },
 		// 工具栏配置
-		toolbarConfig: { export: false },
+		toolbarConfig: { export: true },
 	}
 );
 
