@@ -26,6 +26,8 @@
 		"@vue-office/excel": "^1.7.14",
 		"@vue-office/pdf": "^2.0.9",
 		"@vueuse/core": "^13.1.0",
+		"@vxe-ui/plugin-export-xlsx": "^4.2.0",
+		"@vxe-ui/plugin-render-element": "^4.0.10",
 		"@wangeditor/editor": "^5.1.23",
 		"@wangeditor/editor-for-vue": "^5.1.12",
 		"animate.css": "^4.1.1",
@@ -79,8 +81,6 @@
 		"vue3-tree-org": "^4.2.2",
 		"vxe-pc-ui": "^4.5.30",
 		"vxe-table": "^4.13.11",
-		"vxe-table-plugin-element": "^4.0.4",
-		"vxe-table-plugin-export-xlsx": "^4.0.7",
 		"xe-utils": "^3.7.4",
 		"xlsx-js-style": "^1.2.0"
 	},

@@ -1,10 +1,10 @@
 import { App } from 'vue';
 // VXETable
 import VxeUITable from 'vxe-table';
-import VXETablePluginElement from 'vxe-table-plugin-element';
-import VXETablePluginExportXLSX from 'vxe-table-plugin-export-xlsx';
+import VxeUIPluginRenderElement from '@vxe-ui/plugin-render-element';
+import VxeUIPluginExportXLSX from '@vxe-ui/plugin-export-xlsx';
 // import 'vxe-table/lib/style.css'; // 已在theme/vxe.scss引入
-import 'vxe-table-plugin-element/dist/style.css';
+import '@vxe-ui/plugin-render-element/dist/style.css';
 // Vxe UI 组件库
 import VxeUI, { VxeComponentSizeType } from 'vxe-pc-ui';
 import { i18n } from '/@/i18n';
@@ -14,8 +14,8 @@ const vxeSize: VxeComponentSizeType = useThemeConfig().themeConfig.globalCompone
 
 export const setupVXETable = (app: App<Element>) => {
 	// 加载插件
-	VxeUITable.use(VXETablePluginElement);
-	VxeUITable.use(VXETablePluginExportXLSX, { ExcelJS: ExcelJS });
+	VxeUITable.use(VxeUIPluginRenderElement);
+	VxeUITable.use(VxeUIPluginExportXLSX, { ExcelJS: ExcelJS });
 	VxeUITable.setTheme('light'); // 主题颜色
 	// VXETable全局配置https://vxetable.cn/v4.7/#/table/start/global
 	VxeUITable.setConfig({
