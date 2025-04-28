@@ -46,6 +46,7 @@
 		"install": "^0.13.0",
 		"js-cookie": "^3.0.5",
 		"js-table2excel": "^1.1.2",
+		"json-editor-vue": "^0.18.1",
 		"jsplumb": "^2.15.6",
 		"jwchat": "^2.0.3",
 		"lodash-es": "^4.17.21",
