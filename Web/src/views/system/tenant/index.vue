@@ -270,7 +270,7 @@ const createTenantData = (row: any) => {
 	})
 		.then(async () => {
 			await getAPI(SysTenantApi).apiSysTenantInitTenantDataPost({ id: row.id });
-			ElMessage.success('创建/更新租户数据库成功');
+			ElMessage.success('创建/更新租户数据成功');
 		})
 		.catch(() => {});
 };
