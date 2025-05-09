@@ -72,7 +72,17 @@ public class Startup : AppStartup
         // 远程请求
         services.AddHttpRemote();
         // 任务队列
-        services.AddTaskQueue();
+        services.AddTaskQueue(builder =>
+        {
+            builder.NumRetries = 0; // 默认重试 0 次
+            //builder.RetryTimeout = 1000; // 每次重试间隔 1000ms
+            
+            // 订阅 TaskQueue 意外未捕获异常
+            builder.UnobservedTaskExceptionHandler = (obj, args) =>
+            {
+                Log.Error($"任务队列异常：{args.Exception?.Message}", args.Exception);
+            };
+        });
         // 作业调度
         services.AddSchedule(options =>
         {
