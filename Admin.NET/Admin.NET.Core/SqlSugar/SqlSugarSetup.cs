@@ -391,7 +391,7 @@ public static class SqlSugarSetup
             else
                 entityTypes = entityTypes.Where(u => u.GetCustomAttribute<TenantAttribute>()?.configId.ToString() == config.ConfigId.ToString()).ToList(); // 自定义的库
 
-            var semaphore = new SemaphoreSlim(8); // 并发限制数量
+            var semaphore = new SemaphoreSlim(CommonConst.MaxConcurrent); // 并发限制数量
             int taskIndex = 0, size = entityTypes.Count;
             var taskList = entityTypes.Select(entityType => Task.Run(() =>
             {
@@ -525,7 +525,8 @@ public static class SqlSugarSetup
             .WhereIF(config.SeedSettings.EnableIncreSeed, u => u.IsDefined(typeof(IncreSeedAttribute), false))
             .OrderBy(u => u.GetCustomAttributes(typeof(SeedDataAttribute), false).Length > 0 ? ((SeedDataAttribute)u.GetCustomAttributes(typeof(SeedDataAttribute), false)[0]).Order : 0).ToList();
 
-        var semaphore = new SemaphoreSlim(8); // 并发限制数量
+        
+        var semaphore = new SemaphoreSlim(CommonConst.MaxConcurrent); // 并发限制数量
         int taskIndex = 0, size = seedDataTypes.Count;
         var taskList = seedDataTypes.Select(seedType => Task.Run(() =>
         {

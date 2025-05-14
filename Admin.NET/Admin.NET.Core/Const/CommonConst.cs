@@ -21,6 +21,11 @@ public class CommonConst
     /// 日志分组名称
     /// </summary>
     public const string SysLogCategoryName = "System.Logging.LoggingMonitor";
+    
+    /// <summary>
+    /// 最大并发数
+    /// </summary>
+    public const int MaxConcurrent = 8;
 
     /// <summary>
     /// 事件-增加异常日志
