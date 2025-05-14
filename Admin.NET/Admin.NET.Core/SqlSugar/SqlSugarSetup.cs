@@ -392,7 +392,7 @@ public static class SqlSugarSetup
                 entityTypes = entityTypes.Where(u => u.GetCustomAttribute<TenantAttribute>()?.configId.ToString() == config.ConfigId.ToString()).ToList(); // 自定义的库
 
             var semaphore = new SemaphoreSlim(8); // 并发限制数量
-            int taskIndex = 0, entityTypeCount = entityTypes.Count;
+            int taskIndex = 0, size = entityTypes.Count;
             var taskList = entityTypes.Select(entityType => Task.Run(() =>
             {
                 semaphore.Wait(); // 获取信号量许可
@@ -405,7 +405,7 @@ public static class SqlSugarSetup
                     stopWatch.Stop(); // 停止计时
 
                     Console.ForegroundColor = ConsoleColor.Green;
-                    Console.WriteLine($"初始化表 {entityType,-64} ({config.ConfigId} - {Interlocked.Increment(ref taskIndex):D003}/{entityTypeCount:D003}) 用时:{stopWatch.ElapsedMilliseconds}ms");
+                    Console.WriteLine($"初始化表 {entityType,-64} ({config.ConfigId} - {Interlocked.Increment(ref taskIndex):D003}/{size:D003}) 耗时：{stopWatch.ElapsedMilliseconds} ms");
                 }
                 finally
                 {
@@ -519,89 +519,36 @@ public static class SqlSugarSetup
     /// <param name="config"></param>
     private static void InitSeedData(SqlSugarScope db, DbConnectionConfig config)
     {
-        SqlSugarScopeProvider dbProvider = db.GetConnectionScope(config.ConfigId);
-
         Log.Information($"初始化种子数据 {config.DbType} - {config.ConfigId}");
         var seedDataTypes = App.EffectiveTypes.Where(u => !u.IsInterface && !u.IsAbstract && u.IsClass && u.GetInterfaces().Any(i => i.HasImplementedRawGeneric(typeof(ISqlSugarEntitySeedData<>))))
             .Where(u => !u.IsDefined(typeof(TenantSeedAttribute), false))
             .WhereIF(config.SeedSettings.EnableIncreSeed, u => u.IsDefined(typeof(IncreSeedAttribute), false))
             .OrderBy(u => u.GetCustomAttributes(typeof(SeedDataAttribute), false).Length > 0 ? ((SeedDataAttribute)u.GetCustomAttributes(typeof(SeedDataAttribute), false)[0]).Order : 0).ToList();
 
-        int taskIndex = 0, seedDataTypeCount = seedDataTypes.Count;
-        foreach (var seedType in seedDataTypes)
+        var semaphore = new SemaphoreSlim(8); // 并发限制数量
+        int taskIndex = 0, size = seedDataTypes.Count;
+        var taskList = seedDataTypes.Select(seedType => Task.Run(() =>
         {
-            var entityType = seedType.GetInterfaces().First().GetGenericArguments().First();
-            if (config.ConfigId.ToString() == SqlSugarConst.MainConfigId) // 默认库（有系统表特性、没有日志表和租户表特性）
+            semaphore.Wait(); // 获取信号量许可
+            try
             {
-                if (entityType.GetCustomAttribute<SysTableAttribute>() == null && (entityType.GetCustomAttribute<LogTableAttribute>() != null || entityType.GetCustomAttribute<TenantAttribute>() != null))
-                    return;
-            }
-            else if (config.ConfigId.ToString() == SqlSugarConst.LogConfigId) // 日志库
-            {
-                if (entityType.GetCustomAttribute<LogTableAttribute>() == null)
-                    return;
-            }
-            else
-            {
-                var att = entityType.GetCustomAttribute<TenantAttribute>(); // 自定义的库
-                if (att == null || att.configId.ToString() != config.ConfigId.ToString()) return;
-            }
+                var stopWatch = Stopwatch.StartNew(); // 开始计时
 
-            var instance = Activator.CreateInstance(seedType);
-            var hasDataMethod = seedType.GetMethod("HasData");
-            var seedData = ((IEnumerable)hasDataMethod?.Invoke(instance, null))?.Cast<object>();
-            if (seedData == null) return;
+                // 种子数据初始化
+                var tuple = db.InitTableSeedData(seedType);
+                if (tuple == null) return;
 
-            // 若实体包含Id字段，则设置为当前租户Id递增1
-            var entityInfo = dbProvider.EntityMaintenance.GetEntityInfo(entityType);
-            if (entityInfo.Columns.Any(u => u.PropertyName == nameof(EntityBaseId.Id)))
-            {
-                var seedId = config.ConfigId.ToLong();
-                foreach (var sd in seedData)
-                {
-                    var id = sd.GetType().GetProperty(nameof(EntityBaseId.Id))!.GetValue(sd, null);
-                    if (id != null && (id.ToString() == "0" || string.IsNullOrWhiteSpace(id.ToString())))
-                        sd.GetType().GetProperty(nameof(EntityBaseId.Id))!.SetValue(sd, ++seedId);
-                }
-            }
+                stopWatch.Stop(); // 停止计时
 
-            if (entityType.GetCustomAttribute<SplitTableAttribute>(true) != null)
-            {
-                // 拆分表的操作需要实体类型，而通过反射很难实现
-                // 所以，这里将Init方法写在“种子数据类”内部，再传入 db 反射调用
-                var hasInitMethod = seedType.GetMethod("Init");
-                var parameters = new object[] { db };
-                hasInitMethod?.Invoke(instance, parameters);
-            }
-            else
-            {
-                var seedDataList = seedData.ToList();
-                int updateCount = 0, insertCount = 0;
-                // 按主键进行批量增加和更新
-                if (entityInfo.Columns.Any(u => u.IsPrimarykey))
-                {
-                    // 先修改再插入，否则会更新修改时间字段
-                    var storage = dbProvider.StorageableByObject(seedDataList).ToStorage();
-                    if (seedType.GetCustomAttribute<IgnoreUpdateSeedAttribute>() == null) // 有忽略更新种子特性时则不更新
-                    {
-                        updateCount = storage.AsUpdateable.IgnoreColumns(entityInfo.Columns.Where(u => u.PropertyInfo.GetCustomAttribute<IgnoreUpdateSeedColumnAttribute>() != null)
-                            .Select(u => u.PropertyName).ToArray()).ExecuteCommand();
-                    }
-                    insertCount = storage.AsInsertable.ExecuteCommand();
-                }
-                // 无主键则只进行插入
-                else
-                {
-                    if (!dbProvider.Queryable(entityInfo.DbTableName, entityInfo.DbTableName).Any())
-                    {
-                        insertCount = seedDataList.Count;
-                        dbProvider.InsertableByObject(seedDataList).ExecuteCommand();
-                    }
-                }
                 Console.ForegroundColor = ConsoleColor.Green;
-                Console.WriteLine($"初始化种子数据 {seedType.FullName,-58} ({config.ConfigId} - {Interlocked.Increment(ref taskIndex):D003}/{seedDataTypeCount:D003}，数据量：{seedDataList.Count:D003}，新增 {insertCount:D003} 条记录，更新 {updateCount:D003} 条记录)");
+                Console.WriteLine($"初始化种子数据 {seedType.FullName,-58} ({config.ConfigId} - {Interlocked.Increment(ref taskIndex):D003}/{size:D003}，数据量：{tuple.Value.Item1:D003}，新增 {tuple.Value.Item2:D003} 条记录，更新 {tuple.Value.Item3:D003} 条记录，耗时：{stopWatch.ElapsedMilliseconds:N0} ms)");
             }
-        }
+            finally
+            {
+                semaphore.Release(); // 释放信号量许可
+            }
+        }));
+        Task.WaitAll(taskList.ToArray());
     }
 
     /// <summary>
@@ -649,7 +596,7 @@ public static class SqlSugarSetup
         var seedDataTypes = App.EffectiveTypes.Where(u => !u.IsInterface && !u.IsAbstract && u.IsClass && u.GetInterfaces().Any(i => i.HasImplementedRawGeneric(typeof(ISqlSugarEntitySeedData<>))))
             .Where(u => u.IsDefined(typeof(TenantSeedAttribute), false))
             .OrderBy(u => u.GetCustomAttributes(typeof(SeedDataAttribute), false).Length > 0 ? ((SeedDataAttribute)u.GetCustomAttributes(typeof(SeedDataAttribute), false)[0]).Order : 0).ToList();
-        if (seedDataTypes == null || seedDataTypes.Count < 1) return;
+        if (seedDataTypes.Count < 1) return;
 
         var db = iTenant.GetConnectionScope(dbConfigId);
         foreach (var seedType in seedDataTypes)
