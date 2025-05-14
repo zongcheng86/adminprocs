@@ -391,26 +391,26 @@ public static class SqlSugarSetup
             else
                 entityTypes = entityTypes.Where(u => u.GetCustomAttribute<TenantAttribute>()?.configId.ToString() == config.ConfigId.ToString()).ToList(); // 自定义的库
 
+            var semaphore = new SemaphoreSlim(8); // 并发限制数量
             int taskIndex = 0, entityTypeCount = entityTypes.Count;
             var taskList = entityTypes.Select(entityType => Task.Run(() =>
             {
-                DateTime st = DateTime.Now;
-                if (entityType.GetCustomAttribute<SplitTableAttribute>() == null)
-                    dbProvider.CodeFirst.InitTables(entityType);
-                else
-                    dbProvider.CodeFirst.SplitTables().InitTables(entityType);
-                // 将不存在实体中的字段改为可空
-                var entityInfo = dbProvider.EntityMaintenance.GetEntityInfo(entityType);
-                var dbColumnInfos = dbProvider.DbMaintenance.GetColumnInfosByTableName(entityInfo.DbTableName) ?? [];
-                var tempDbColumnInfo = dbColumnInfos.Where(dbColumnInfo => !dbColumnInfo.IsPrimarykey && entityInfo.Columns.All(u => u.DbColumnName != null && u.DbColumnName?.ToLower() != dbColumnInfo.DbColumnName?.ToLower()));
-                foreach (var dbColumnInfo in tempDbColumnInfo)
+                semaphore.Wait(); // 获取信号量许可
+                try
                 {
-                    dbColumnInfo.IsNullable = true;
-                    dbProvider.DbMaintenance.UpdateColumn(entityInfo.DbTableName, dbColumnInfo);
+                    var stopWatch = Stopwatch.StartNew(); // 开始计时
+
+                    dbProvider.InitTable(entityType); // 同步表结构
+
+                    stopWatch.Stop(); // 停止计时
+
+                    Console.ForegroundColor = ConsoleColor.Green;
+                    Console.WriteLine($"初始化表 {entityType,-64} ({config.ConfigId} - {Interlocked.Increment(ref taskIndex):D003}/{entityTypeCount:D003}) 用时:{stopWatch.ElapsedMilliseconds}ms");
                 }
-                DateTime et = DateTime.Now;
-                Console.ForegroundColor = ConsoleColor.Green;
-                Console.WriteLine($"初始化表 {entityType,-64} ({config.ConfigId} - {Interlocked.Increment(ref taskIndex):D003}/{entityTypeCount:D003}) 用时:{et.Subtract(st).TotalMilliseconds}ms");
+                finally
+                {
+                    semaphore.Release(); // 释放信号量许可
+                }
             }));
             Task.WaitAll(taskList.ToArray());
         }

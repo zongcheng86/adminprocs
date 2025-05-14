@@ -444,4 +444,39 @@ public static class RepositoryExtension
             throw Oops.Oh(error);
         }
     }
+    
+    /// <summary>
+    /// 初始化表实体
+    /// </summary>
+    /// <param name="dbProvider"></param>
+    /// <typeparam name="T"></typeparam>
+    /// <returns></returns>
+    public static void InitTable<T>(this SqlSugarScopeProvider dbProvider) where T : class, new()
+    {
+        InitTable(dbProvider, typeof(T));
+    }
+    
+    /// <summary>
+    /// 初始化表实体
+    /// </summary>
+    /// <param name="entityType"></param>
+    /// <param name="dbProvider"></param>
+    /// <returns></returns>
+    public static void InitTable(this SqlSugarScopeProvider dbProvider, Type entityType)
+    {
+        // 初始化表实体，如果存在分表特性，需要额外处理
+        if (entityType.GetCustomAttribute<SplitTableAttribute>() == null)
+            dbProvider.CodeFirst.InitTables(entityType);
+        else
+            dbProvider.CodeFirst.SplitTables().InitTables(entityType);
+        
+        // 将不存在实体中的字段改为可空
+        var entityInfo = dbProvider.EntityMaintenance.GetEntityInfo(entityType);
+        var dbColumnInfos = dbProvider.DbMaintenance.GetColumnInfosByTableName(entityInfo.DbTableName) ?? [];
+        foreach (var dbColumnInfo in dbColumnInfos.Where(dbColumnInfo => !dbColumnInfo.IsPrimarykey && entityInfo.Columns.All(u => u.DbColumnName != dbColumnInfo.DbColumnName)))
+        {
+            dbColumnInfo.IsNullable = true;
+            dbProvider.DbMaintenance.UpdateColumn(entityInfo.DbTableName, dbColumnInfo);
+        }
+    }
 }
