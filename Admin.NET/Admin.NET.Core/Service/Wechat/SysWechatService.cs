@@ -119,15 +119,8 @@ public class SysWechatService : IDynamicApiController, ITransient
     [DisplayName("获取配置签名参数(wx.config)")]
     public async Task<dynamic> GenConfigPara(SignatureInput input)
     {
-        var resCgibinToken = await _wechatApiClient.ExecuteCgibinTokenAsync(new CgibinTokenRequest());
-        var request = new CgibinTicketGetTicketRequest()
-        {
-            AccessToken = resCgibinToken.AccessToken
-        };
-        var response = await _wechatApiClient.ExecuteCgibinTicketGetTicketAsync(request);
-        if (!response.IsSuccessful())
-            throw Oops.Oh(response.ErrorMessage);
-        return _wechatApiClient.GenerateParametersForJSSDKConfig(response.Ticket, input.Url);
+        string ticket = await _wechatApiClientFactory.TryGetWechatJsApiTicketAsync();
+        return _wechatApiClient.GenerateParametersForJSSDKConfig(ticket, input.Url);
     }
 
     /// <summary>
