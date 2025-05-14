@@ -41,9 +41,8 @@ connection.onreconnecting(() => {
 connection.onreconnected(() => {
 	console.log('重连成功');
 });
-
+// 用户列表
 connection.on('OnlineUserList', () => {});
-
 // 接收消息
 connection.on('ReceiveMessage', (message: any) => {
 	var tmpMsg = `<div style="white-space: pre-wrap;">${message.message}<div><br/>`;
