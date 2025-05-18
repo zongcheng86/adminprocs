@@ -7,7 +7,7 @@
 namespace Admin.NET.Application;
 
 /// <summary>
-/// 系统租户表种子数据
+/// 系统租户表种子数据（执行顺序大于0且Id与框架一致，则代表重写系统种子数据）
 /// </summary>
 [SeedData(500)]
 public class SysTenantSeedData : ISqlSugarEntitySeedData<SysTenant>
