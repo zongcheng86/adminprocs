@@ -68,6 +68,11 @@ public sealed class DbSettings
     public bool EnableInitDb { get; set; }
 
     /// <summary>
+    /// 启用视图初始化
+    /// </summary>
+    public bool EnableInitView { get; set; }
+
+    /// <summary>
     /// 启用库表差异日志
     /// </summary>
     public bool EnableDiffLog { get; set; }
