@@ -7,7 +7,7 @@
 namespace Admin.NET.Core;
 
 /// <summary>
-/// 枚举拓展
+/// 枚举拓展方法
 /// </summary>
 public static class EnumExtension
 {

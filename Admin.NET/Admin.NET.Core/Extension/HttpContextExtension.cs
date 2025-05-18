@@ -8,6 +8,9 @@ using Microsoft.AspNetCore.Authentication;
 
 namespace Admin.NET.Core;
 
+/// <summary>
+/// HttpContext 扩展方法
+/// </summary>
 public static class HttpContextExtension
 {
     public static async Task<AuthenticationScheme[]> GetExternalProvidersAsync(this HttpContext context)

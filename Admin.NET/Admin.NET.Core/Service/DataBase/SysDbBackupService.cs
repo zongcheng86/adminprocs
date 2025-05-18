@@ -220,7 +220,7 @@ public class SysDbBackupService : IDynamicApiController, ITransient
             // 压缩成功后，将临时文件移动到目标路径
             File.Move(tempPath, finalPath);
         }
-        catch (Exception ex)
+        catch
         {
             // 清理临时文件
             if (File.Exists(tempPath))

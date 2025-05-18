@@ -525,7 +525,6 @@ public static class SqlSugarSetup
             .WhereIF(config.SeedSettings.EnableIncreSeed, u => u.IsDefined(typeof(IncreSeedAttribute), false))
             .OrderBy(u => u.GetCustomAttributes(typeof(SeedDataAttribute), false).Length > 0 ? ((SeedDataAttribute)u.GetCustomAttributes(typeof(SeedDataAttribute), false)[0]).Order : 0).ToList();
 
-        
         var semaphore = new SemaphoreSlim(CommonConst.MaxConcurrent); // 并发限制数量
         int taskIndex = 0, size = seedDataTypes.Count;
         var taskList = seedDataTypes.Select(seedType => Task.Run(() =>

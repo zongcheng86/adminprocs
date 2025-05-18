@@ -7,7 +7,7 @@
 namespace Admin.NET.Core;
 
 /// <summary>
-/// 对象拓展
+/// 对象拓展方法
 /// </summary>
 public static partial class ObjectExtension
 {

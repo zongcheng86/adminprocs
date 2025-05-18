@@ -6,7 +6,10 @@
 
 namespace Admin.NET.Core;
 
-public static class ListExtensions
+/// <summary>
+/// List 扩展方法
+/// </summary>
+public static class ListExtension
 {
     public static async Task ForEachAsync<T>(this List<T> list, Func<T, Task> func)
     {

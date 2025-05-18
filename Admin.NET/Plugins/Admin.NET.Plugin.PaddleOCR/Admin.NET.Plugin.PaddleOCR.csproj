@@ -25,13 +25,8 @@
   </ItemGroup>
 	
   <ItemGroup>
-    <Compile Remove="OcrModel\**" />
-    <EmbeddedResource Remove="OcrModel\**" />
-    <None Remove="OcrModel\**" />
-  </ItemGroup>
-	
-  <ItemGroup>
     <PackageReference Include="PaddleOCRSharp" Version="4.5.0.1" />
+	<PackageReference Include="Paddle.Runtime.win_x64" Version="3.0.0" />
   </ItemGroup>
 
   <ItemGroup>
