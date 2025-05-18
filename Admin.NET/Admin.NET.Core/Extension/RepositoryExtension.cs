@@ -444,4 +444,146 @@ public static class RepositoryExtension
             throw Oops.Oh(error);
         }
     }
+    
+    /// <summary>
+    /// 初始化表实体
+    /// </summary>
+    /// <param name="dbProvider"></param>
+    /// <typeparam name="T"></typeparam>
+    /// <returns></returns>
+    public static void InitTable<T>(this SqlSugarScopeProvider dbProvider) where T : class, new()
+    {
+        InitTable(dbProvider, typeof(T));
+    }
+    
+    /// <summary>
+    /// 初始化表实体
+    /// </summary>
+    /// <param name="entityType"></param>
+    /// <param name="dbProvider"></param>
+    /// <returns></returns>
+    public static void InitTable(this SqlSugarScopeProvider dbProvider, Type entityType)
+    {
+        // 初始化表实体，如果存在分表特性，需要额外处理
+        if (entityType.GetCustomAttribute<SplitTableAttribute>() == null)
+            dbProvider.CodeFirst.InitTables(entityType);
+        else
+            dbProvider.CodeFirst.SplitTables().InitTables(entityType);
+        
+        // 将不存在实体中的字段改为可空
+        var entityInfo = dbProvider.EntityMaintenance.GetEntityInfo(entityType);
+        var dbColumnInfos = dbProvider.DbMaintenance.GetColumnInfosByTableName(entityInfo.DbTableName) ?? [];
+        foreach (var dbColumnInfo in dbColumnInfos.Where(dbColumnInfo => !dbColumnInfo.IsPrimarykey && entityInfo.Columns.All(u => u.DbColumnName != dbColumnInfo.DbColumnName)))
+        {
+            dbColumnInfo.IsNullable = true;
+            dbProvider.DbMaintenance.UpdateColumn(entityInfo.DbTableName, dbColumnInfo);
+        }
+    }
+
+    /// <summary>
+    /// 初始化表种子数据
+    /// </summary>
+    /// <param name="db"></param>
+    /// <param name="handleBefore"></param>
+    /// <returns></returns>
+    public static (int, int, int)? InitTableSeedData<T>(this SqlSugarScope db, Action<object> handleBefore = null)
+    {
+        return InitTableSeedData(db, typeof(T), handleBefore);
+    }
+    
+    /// <summary>
+    /// 初始化表种子数据
+    /// </summary>
+    /// <param name="db"></param>
+    /// <param name="seedType"></param>
+    /// <param name="handleBefore"></param>
+    /// <returns></returns>
+    public static (int, int, int)? InitTableSeedData(this SqlSugarScope db, Type seedType, Action<object> handleBefore = null)
+    {
+        var config = db.CurrentConnectionConfig;
+        var dbProvider = db.GetConnectionScope(config.ConfigId);
+        
+        // 获取表实体类型
+        var entityType = seedType.GetInterfaces().First().GetGenericArguments().First();
+        
+        if (config.ConfigId.ToString() == SqlSugarConst.MainConfigId) // 默认库（有系统表特性、没有日志表和租户表特性）
+        {
+            if (entityType.GetCustomAttribute<SysTableAttribute>() == null &&
+                (entityType.GetCustomAttribute<LogTableAttribute>() != null ||
+                 entityType.GetCustomAttribute<TenantAttribute>() != null))
+                return default;
+        }
+        else if (config.ConfigId.ToString() == SqlSugarConst.LogConfigId) // 日志库
+        {
+            if (entityType.GetCustomAttribute<LogTableAttribute>() == null) return default;
+        }
+        else
+        {
+            var att = entityType.GetCustomAttribute<TenantAttribute>(); // 自定义的库
+            if (att == null || att.configId.ToString() != config.ConfigId.ToString()) return default;
+        }
+
+        var instance = Activator.CreateInstance(seedType);
+        var hasDataMethod = seedType.GetMethod("HasData");
+        var seedData = ((IEnumerable)hasDataMethod?.Invoke(instance, null))?.Cast<object>().ToArray() ?? [];
+        if (!seedData.Any()) return default;
+
+        // 若实体包含Id字段，则设置为当前租户Id递增1
+        var idProp = entityType.GetProperty(nameof(EntityBaseId.Id));
+        var entityInfo = dbProvider.EntityMaintenance.GetEntityInfo(entityType);
+        if (idProp != null && entityInfo.Columns.Any(u => u.PropertyName == nameof(EntityBaseId.Id)))
+        {
+            var seedId = config.ConfigId.ToLong();
+            foreach (var sd in seedData)
+            {
+                var id = idProp!.GetValue(sd, null);
+                if (id == null || id.ToString() == "0" || string.IsNullOrWhiteSpace(id.ToString()))
+                    idProp.SetValue(sd, ++seedId);
+            }
+        }
+        
+        // 执行前处理种子数据
+        if (handleBefore != null) foreach (var sd in seedData) handleBefore(sd);
+
+        int total, insertCount = 0,  updateCount = 0;
+        if (entityType.GetCustomAttribute<SplitTableAttribute>(true) != null)
+        {
+            // 拆分表的操作需要实体类型，而通过反射很难实现
+            // 所以，这里将Init方法写在“种子数据类”内部，再传入 db 反射调用
+            var hasInitMethod = seedType.GetMethod("Init");
+            var parameters = new object[] { db };
+            var result = hasInitMethod?.Invoke(instance, parameters) as (int, int, int)?;
+            total = result?.Item1 ?? 0;
+            insertCount = result?.Item2 ?? 0;
+            updateCount = result?.Item3 ?? 0;
+        }
+        else
+        {
+            var seedDataList = seedData.ToList();
+            total = seedDataList.Count;
+            
+            // 按主键进行批量增加和更新
+            if (entityInfo.Columns.Any(u => u.IsPrimarykey))
+            {
+                // 先修改再插入，否则会更新修改时间字段
+                var storage = dbProvider.StorageableByObject(seedDataList).ToStorage();
+                if (seedType.GetCustomAttribute<IgnoreUpdateSeedAttribute>() == null) // 有忽略更新种子特性时则不更新
+                {
+                    updateCount = storage.AsUpdateable.IgnoreColumns(entityInfo.Columns.Where(u => u.PropertyInfo.GetCustomAttribute<IgnoreUpdateSeedColumnAttribute>() != null)
+                        .Select(u => u.PropertyName).ToArray()).ExecuteCommand();
+                }
+                insertCount = storage.AsInsertable.ExecuteCommand();
+            }
+            // 无主键则只进行插入
+            else
+            {
+                if (!dbProvider.Queryable(entityInfo.DbTableName, entityInfo.DbTableName).Any())
+                {
+                    insertCount = seedDataList.Count;
+                    dbProvider.InsertableByObject(seedDataList).ExecuteCommand();
+                }
+            }
+        }
+        return (total, insertCount, updateCount);
+    }
 }
