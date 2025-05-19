@@ -327,61 +327,6 @@ export const SysCommonApiAxiosParamCreator = function (configuration?: Configura
         },
         /**
          * 
-         * @summary 从 china.sqlite 中获取区划数据
-         * @param {string} code 区划编码
-         * @param {number} level 级数（从当前code所在级别往下级数）
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        apiSysCommonRegionTreeCodeLevelGet: async (code: string, level: number, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
-            // verify required parameter 'code' is not null or undefined
-            if (code === null || code === undefined) {
-                throw new RequiredError('code','Required parameter code was null or undefined when calling apiSysCommonRegionTreeCodeLevelGet.');
-            }
-            // verify required parameter 'level' is not null or undefined
-            if (level === null || level === undefined) {
-                throw new RequiredError('level','Required parameter level was null or undefined when calling apiSysCommonRegionTreeCodeLevelGet.');
-            }
-            const localVarPath = `/api/sysCommon/regionTree/{code}/{level}`
-                .replace(`{${"code"}}`, encodeURIComponent(String(code)))
-                .replace(`{${"level"}}`, encodeURIComponent(String(level)));
-            // use dummy base URL string because the URL constructor only accepts absolute URLs.
-            const localVarUrlObj = new URL(localVarPath, 'https://example.com');
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
-            }
-            const localVarRequestOptions :AxiosRequestConfig = { method: 'GET', ...baseOptions, ...options};
-            const localVarHeaderParameter = {} as any;
-            const localVarQueryParameter = {} as any;
-
-            // authentication Bearer required
-            // http bearer authentication required
-            if (configuration && configuration.accessToken) {
-                const accessToken = typeof configuration.accessToken === 'function'
-                    ? await configuration.accessToken()
-                    : await configuration.accessToken;
-                localVarHeaderParameter["Authorization"] = "Bearer " + accessToken;
-            }
-
-            const query = new URLSearchParams(localVarUrlObj.search);
-            for (const key in localVarQueryParameter) {
-                query.set(key, localVarQueryParameter[key]);
-            }
-            for (const key in options.params) {
-                query.set(key, options.params[key]);
-            }
-            localVarUrlObj.search = (new URLSearchParams(query)).toString();
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-
-            return {
-                url: localVarUrlObj.pathname + localVarUrlObj.search + localVarUrlObj.hash,
-                options: localVarRequestOptions,
-            };
-        },
-        /**
-         * 
          * @summary 国密SM2解密字符串 🔖
          * @param {string} cipherText 
          * @param {*} [options] Override http request option.
@@ -665,21 +610,6 @@ export const SysCommonApiFp = function(configuration?: Configuration) {
         },
         /**
          * 
-         * @summary 从 china.sqlite 中获取区划数据
-         * @param {string} code 区划编码
-         * @param {number} level 级数（从当前code所在级别往下级数）
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        async apiSysCommonRegionTreeCodeLevelGet(code: string, level: number, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => Promise<AxiosResponse<void>>> {
-            const localVarAxiosArgs = await SysCommonApiAxiosParamCreator(configuration).apiSysCommonRegionTreeCodeLevelGet(code, level, options);
-            return (axios: AxiosInstance = globalAxios, basePath: string = BASE_PATH) => {
-                const axiosRequestArgs :AxiosRequestConfig = {...localVarAxiosArgs.options, url: basePath + localVarAxiosArgs.url};
-                return axios.request(axiosRequestArgs);
-            };
-        },
-        /**
-         * 
          * @summary 国密SM2解密字符串 🔖
          * @param {string} cipherText 
          * @param {*} [options] Override http request option.
@@ -805,17 +735,6 @@ export const SysCommonApiFactory = function (configuration?: Configuration, base
         },
         /**
          * 
-         * @summary 从 china.sqlite 中获取区划数据
-         * @param {string} code 区划编码
-         * @param {number} level 级数（从当前code所在级别往下级数）
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        async apiSysCommonRegionTreeCodeLevelGet(code: string, level: number, options?: AxiosRequestConfig): Promise<AxiosResponse<void>> {
-            return SysCommonApiFp(configuration).apiSysCommonRegionTreeCodeLevelGet(code, level, options).then((request) => request(axios, basePath));
-        },
-        /**
-         * 
          * @summary 国密SM2解密字符串 🔖
          * @param {string} cipherText 
          * @param {*} [options] Override http request option.
@@ -929,18 +848,6 @@ export class SysCommonApi extends BaseAPI {
      */
     public async apiSysCommonMachineSerialKeyGet(options?: AxiosRequestConfig) : Promise<AxiosResponse<AdminNETResultString>> {
         return SysCommonApiFp(this.configuration).apiSysCommonMachineSerialKeyGet(options).then((request) => request(this.axios, this.basePath));
-    }
-    /**
-     * 
-     * @summary 从 china.sqlite 中获取区划数据
-     * @param {string} code 区划编码
-     * @param {number} level 级数（从当前code所在级别往下级数）
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     * @memberof SysCommonApi
-     */
-    public async apiSysCommonRegionTreeCodeLevelGet(code: string, level: number, options?: AxiosRequestConfig) : Promise<AxiosResponse<void>> {
-        return SysCommonApiFp(this.configuration).apiSysCommonRegionTreeCodeLevelGet(code, level, options).then((request) => request(this.axios, this.basePath));
     }
     /**
      * 

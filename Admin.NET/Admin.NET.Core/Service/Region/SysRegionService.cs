@@ -538,4 +538,195 @@ public class SysRegionService : IDynamicApiController, ITransient
         }
         return regionList;
     }
+
+    /// <summary>
+    /// 从 china.sqlite 中获取区划数据
+    /// </summary>
+    /// <param name="code">区划编码</param>
+    /// <param name="level">级数（从当前code所在级别往下级数）</param>
+    /// <returns></returns>
+    [DisplayName("从 china.sqlite 中获取区划数据")]
+    public async Task GetRegionTree(string code, int level)
+    {
+        level = level > 5 ? 5 : level;
+
+        var sqlitePath = "C:\\china.sqlite";
+        var db = new SqlSugarScope(new ConnectionConfig()
+        {
+            ConnectionString = $"Data Source={sqlitePath};Cache=Shared",
+            DbType = SqlSugar.DbType.Sqlite,
+            IsAutoCloseConnection = true,
+            InitKeyType = InitKeyType.Attribute
+        });
+
+        var regionList = new List<SysRegion>();
+
+        // 判断编码所属层级
+        int startLevel = 1; // 省
+        switch (code.Length)
+        {
+            case 4:
+                startLevel = 2; // 市
+                break;
+
+            case 6:
+                startLevel = 3; // 区县
+                break;
+
+            case 9:
+                startLevel = 4; // 街道
+                break;
+
+            case 12:
+                startLevel = 5; // 社区/村
+                break;
+
+            default:
+                break;
+        }
+        var region1List = GetRegionList(code, startLevel, db);
+        if (region1List.Count == 0)
+            return;
+        region1List.ForEach(u => u.Pid = 0);
+        regionList.AddRange(region1List);
+
+        if (level == 1 || startLevel == 5)
+            goto result;
+        startLevel++;
+
+        var region2List = new List<SysRegion>();
+        foreach (var item in region1List)
+        {
+            region2List.AddRange(GetRegionList(item.Code, startLevel, db));
+        }
+        regionList.AddRange(region2List);
+
+        if (level == 2 || startLevel == 5 || region2List.Count == 0)
+            goto result;
+        startLevel++;
+
+        var region3List = new List<SysRegion>();
+        foreach (var item in region2List)
+        {
+            region3List.AddRange(GetRegionList(item.Code, startLevel, db));
+        }
+        regionList.AddRange(region3List);
+
+        if (level == 3 || startLevel == 5 || region3List.Count == 0)
+            goto result;
+        startLevel++;
+
+        var region4List = new List<SysRegion>();
+        foreach (var item in region3List)
+        {
+            region4List.AddRange(GetRegionList(item.Code, startLevel, db));
+        }
+        regionList.AddRange(region4List);
+
+        if (level == 4 || startLevel == 5 || region4List.Count == 0)
+            goto result;
+        startLevel++;
+
+        var region5List = new List<SysRegion>();
+        region5List.AddRange(GetVillageList(region4List.Select(u => u.Code).ToList(), db));
+        regionList.AddRange(region5List);
+
+    result:
+
+        // 保存行政区划树
+        var defaultDbConfig = App.GetOptions<DbConnectionOptions>().ConnectionConfigs[0];
+        db = new SqlSugarScope(new ConnectionConfig()
+        {
+            ConnectionString = defaultDbConfig.ConnectionString,
+            DbType = defaultDbConfig.DbType,
+            IsAutoCloseConnection = true,
+            InitKeyType = InitKeyType.Attribute
+        });
+        await db.Deleteable<SysRegion>().ExecuteCommandAsync();
+        await db.Insertable(regionList).ExecuteCommandAsync();
+    }
+
+    /// <summary>
+    /// 根据层级及父级编码获取区域集合
+    /// </summary>
+    /// <param name="pCode"></param>
+    /// <param name="level"></param>
+    /// <param name="db"></param>
+    /// <returns></returns>
+    private static List<SysRegion> GetRegionList(string pCode, int level, SqlSugarScope db)
+    {
+        string table = "";
+        switch (level)
+        {
+            case 1:
+                table = "province";
+                break;
+
+            case 2:
+                table = "city";
+                break;
+
+            case 3:
+                table = "area";
+                break;
+
+            case 4:
+                table = "street";
+                break;
+
+            case 5:
+                table = "village";
+                break;
+
+            default:
+                break;
+        }
+        if (string.IsNullOrWhiteSpace(table))
+            return [];
+
+        var condition = string.IsNullOrWhiteSpace(pCode) || pCode == "0" ? "" : $" and code like '{pCode}%'";
+        var sql = $"select * from {table} where 1=1 {condition}";
+        var regions = db.Ado.SqlQuery<SysRegion>(sql);
+        if (regions.Count == 0)
+            return [];
+
+        foreach (var item in regions)
+        {
+            item.Pid = string.IsNullOrWhiteSpace(pCode) || item.Code == pCode || level == 1 ? 0 : Convert.ToInt64(pCode);
+            item.Level = level;
+            item.Id = Convert.ToInt64(item.Code);
+        }
+
+        return regions;
+    }
+
+    /// <summary>
+    /// 获取社区/村集合
+    /// </summary>
+    /// <param name="pCodes"></param>
+    /// <param name="db"></param>
+    /// <returns></returns>
+    private static List<SysRegion> GetVillageList(List<string> pCodes, SqlSugarScope db)
+    {
+        var condition = pCodes == null || pCodes.Count == 0 ? "" : $" and streetCode in ('{pCodes.Join("','")}')";
+        var sql = $"select * from village where 1=1 {condition}";
+        var regions = db.Ado.SqlQuery<dynamic>(sql);
+        if (regions.Count == 0)
+            return [];
+
+        var regionList = new List<SysRegion>();
+        foreach (var item in regions)
+        {
+            var region = new SysRegion
+            {
+                Name = item.name,
+                Code = item.code,
+                Pid = Convert.ToInt64(item.streetCode),
+                Level = 5,
+                Id = Convert.ToInt64(item.code)
+            };
+            regionList.Add(region);
+        }
+        return regionList;
+    }
 }

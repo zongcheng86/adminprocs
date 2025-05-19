@@ -25,6 +25,7 @@ export interface Search {
      *
      * @type {Array<string>}
      * @memberof Search
+     * @example []
      */
     fields?: Array<string> | null;
 

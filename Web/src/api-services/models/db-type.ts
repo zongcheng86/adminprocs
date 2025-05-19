@@ -50,6 +50,7 @@ export enum DbType {
     NUMBER_29 = 29,
     NUMBER_30 = 30,
     NUMBER_31 = 31,
+    NUMBER_32 = 32,
     NUMBER_900 = 900
 }
 

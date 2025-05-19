@@ -34,6 +34,7 @@ export interface Filter {
      *
      * @type {Array<Filter>}
      * @memberof Filter
+     * @example []
      */
     filters?: Array<Filter> | null;
 

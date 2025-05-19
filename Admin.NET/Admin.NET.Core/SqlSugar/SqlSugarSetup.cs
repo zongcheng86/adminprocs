@@ -34,6 +34,7 @@ public static class SqlSugarSetup
         var dbOptions = App.GetConfig<DbConnectionOptions>("DbConnection", true);
         dbOptions.ConnectionConfigs.ForEach(SetDbConfig);
 
+        // 初始化SqlSugar
         SqlSugarScope sqlSugar = new(dbOptions.ConnectionConfigs.Adapt<List<ConnectionConfig>>(), db =>
         {
             dbOptions.ConnectionConfigs.ForEach(config =>
@@ -139,15 +140,15 @@ public static class SqlSugarSetup
     /// <summary>
     /// 配置Aop
     /// </summary>
-    /// <param name="db"></param>
+    /// <param name="dbProvider"></param>
     /// <param name="enableConsoleSql"></param>
-    public static void SetDbAop(SqlSugarScopeProvider db, bool enableConsoleSql)
+    public static void SetDbAop(SqlSugarScopeProvider dbProvider, bool enableConsoleSql)
     {
         // 设置超时时间
-        db.Ado.CommandTimeOut = 30;
+        dbProvider.Ado.CommandTimeOut = 30;
 
         // 打印SQL语句
-        db.Aop.OnError = ex =>
+        dbProvider.Aop.OnError = ex =>
         {
             if (ex.Parametres == null) return;
             var log = $"【{DateTime.Now}——错误SQL】\r\n{UtilMethods.GetNativeSql(ex.Sql, (SugarParameter[])ex.Parametres)}\r\n";
@@ -156,7 +157,7 @@ public static class SqlSugarSetup
         };
         if (enableConsoleSql)
         {
-            db.Aop.OnLogExecuting = (sql, pars) =>
+            dbProvider.Aop.OnLogExecuting = (sql, pars) =>
             {
                 //// 若参数值超过100个字符则进行截取
                 //foreach (var par in pars)
@@ -179,7 +180,7 @@ public static class SqlSugarSetup
                 App.PrintToMiniProfiler("SqlSugar", "Info", log);
             };
         }
-        db.Aop.OnLogExecuted = (sql, pars) =>
+        dbProvider.Aop.OnLogExecuted = (sql, pars) =>
         {
             //// 若参数值超过100个字符则进行截取
             //foreach (var par in pars)
@@ -190,18 +191,18 @@ public static class SqlSugarSetup
             //}
 
             // 执行时间超过5秒时
-            if (db.Ado.SqlExecutionTime.TotalSeconds <= 5) return;
+            if (dbProvider.Ado.SqlExecutionTime.TotalSeconds <= 5) return;
 
-            var fileName = db.Ado.SqlStackTrace.FirstFileName; // 文件名
-            var fileLine = db.Ado.SqlStackTrace.FirstLine; // 行号
-            var firstMethodName = db.Ado.SqlStackTrace.FirstMethodName; // 方法名
+            var fileName = dbProvider.Ado.SqlStackTrace.FirstFileName; // 文件名
+            var fileLine = dbProvider.Ado.SqlStackTrace.FirstLine; // 行号
+            var firstMethodName = dbProvider.Ado.SqlStackTrace.FirstMethodName; // 方法名
             var log = $"【{DateTime.Now}——超时SQL】\r\n【所在文件名】：{fileName}\r\n【代码行数】：{fileLine}\r\n【方法名】：{firstMethodName}\r\n" + $"【SQL语句】：{UtilMethods.GetNativeSql(sql, pars)}";
             Log.Warning(log);
             App.PrintToMiniProfiler("SqlSugar", "Slow", log);
         };
 
         // 数据审计
-        db.Aop.DataExecuting = (oldValue, entityInfo) =>
+        dbProvider.Aop.DataExecuting = (oldValue, entityInfo) =>
         {
             // 新增/插入 操作
             if (entityInfo.OperationType == DataFilterType.InsertByObject)
@@ -281,30 +282,30 @@ public static class SqlSugarSetup
             return;
 
         // 配置假删除过滤器
-        db.QueryFilter.AddTableFilter<IDeletedFilter>(u => u.IsDelete == false);
+        dbProvider.QueryFilter.AddTableFilter<IDeletedFilter>(u => u.IsDelete == false);
 
         // 配置租户过滤器
         var tenantId = App.User?.FindFirst(ClaimConst.TenantId)?.Value;
         if (!string.IsNullOrWhiteSpace(tenantId))
-            db.QueryFilter.AddTableFilter<ITenantIdFilter>(u => u.TenantId == long.Parse(tenantId));
+            dbProvider.QueryFilter.AddTableFilter<ITenantIdFilter>(u => u.TenantId == long.Parse(tenantId));
 
         // 配置用户机构（数据范围）过滤器
-        SqlSugarFilter.SetOrgEntityFilter(db);
+        SqlSugarFilter.SetOrgEntityFilter(dbProvider);
 
         // 配置自定义过滤器
-        SqlSugarFilter.SetCustomEntityFilter(db);
+        SqlSugarFilter.SetCustomEntityFilter(dbProvider);
     }
 
     /// <summary>
     /// 开启库表差异化日志
     /// </summary>
-    /// <param name="db"></param>
+    /// <param name="dbProvider"></param>
     /// <param name="config"></param>
-    private static void SetDbDiffLog(SqlSugarScopeProvider db, DbConnectionConfig config)
+    private static void SetDbDiffLog(SqlSugarScopeProvider dbProvider, DbConnectionConfig config)
     {
         if (!config.DbSettings.EnableDiffLog) return;
 
-        db.Aop.OnDiffLogEvent = async u =>
+        dbProvider.Aop.OnDiffLogEvent = async u =>
         {
             // 记录差异数据
             var diffData = new List<dynamic>();
@@ -359,7 +360,7 @@ public static class SqlSugarSetup
     /// <param name="config"></param>
     private static void InitDatabase(SqlSugarScope db, DbConnectionConfig config)
     {
-        SqlSugarScopeProvider dbProvider = db.GetConnectionScope(config.ConfigId);
+        var dbProvider = db.GetConnectionScope(config.ConfigId);
 
         // 若第一次启动系统则强制初始化数据库表和种子数据
         bool isFirstRun = false;
@@ -374,7 +375,7 @@ public static class SqlSugarSetup
         }
 
         // 初始化表结构之前——系统版本号
-        var (startups, oldVerion, currentVersion) = BeforeInitTable(dbProvider, config);
+        var (startups, oldVerion, currentVersion) = BeforeInitTable(dbProvider);
 
         // 初始化表结构
         if (config.TableSettings.EnableInitTable || isFirstRun)
@@ -407,22 +408,21 @@ public static class SqlSugarSetup
         }
 
         // 初始化视图
-        if (config.DbSettings.EnableInitView || isFirstRun) InitView(dbProvider, config);
+        if (config.DbSettings.EnableInitView || isFirstRun) InitView(dbProvider);
 
         // 初始化种子数据
-        if (config.SeedSettings.EnableInitSeed || isFirstRun) InitSeedData(db, config);
+        if (config.SeedSettings.EnableInitSeed || isFirstRun) InitSeedData(dbProvider, config.SeedSettings.EnableIncreSeed);
 
         // 初始化种子数据之后——系统版本号
-        AfterInitSeed(dbProvider, config, startups, oldVerion, currentVersion);
+        AfterInitSeed(dbProvider, startups, oldVerion, currentVersion);
     }
 
     /// <summary>
     /// 初始化表结构之前（版本号）
     /// </summary>
     /// <param name="dbProvider"></param>
-    /// <param name="config"></param>
     /// <returns></returns>
-    private static (IOrderedEnumerable<Type> startups, long oldVerion, long currentVersion) BeforeInitTable(SqlSugarScopeProvider dbProvider, DbConnectionConfig config)
+    private static (IOrderedEnumerable<Type> startups, long oldVerion, long currentVersion) BeforeInitTable(SqlSugarScopeProvider dbProvider)
     {
         // 扫描所有继承 AppStartup 的类（排序执行顺序）
         var startups = App.EffectiveTypes
@@ -454,7 +454,7 @@ public static class SqlSugarSetup
         }
         catch (Exception ex)
         {
-            Log.Information($"数据库初始化表结构之前有错 {config.DbType} - {config.ConfigId} : {ex.Message}");
+            Log.Information($"数据库初始化表结构之前有错 {dbProvider.CurrentConnectionConfig.DbType} - {dbProvider.CurrentConnectionConfig.ConfigId} : {ex.Message}");
         }
 
         return (startups, oldVerion, currentVersion);
@@ -464,11 +464,10 @@ public static class SqlSugarSetup
     /// 初始化种子数据之后（版本号）
     /// </summary>
     /// <param name="dbProvider"></param>
-    /// <param name="config"></param>
     /// <param name="startups"></param>
     /// <param name="oldVerion"></param>
     /// <param name="currentVersion"></param>
-    private static void AfterInitSeed(SqlSugarScopeProvider dbProvider, DbConnectionConfig config, IOrderedEnumerable<Type> startups, long oldVerion, long currentVersion)
+    private static void AfterInitSeed(SqlSugarScopeProvider dbProvider, IOrderedEnumerable<Type> startups, long oldVerion, long currentVersion)
     {
         if (startups == null || !startups.Any()) return;
 
@@ -485,7 +484,7 @@ public static class SqlSugarSetup
         }
         catch (Exception ex)
         {
-            string errr = $"数据库初始化种子数据之后有错 {config.DbType} - {config.ConfigId} : {ex.Message}";
+            string errr = $"数据库初始化种子数据之后有错 {dbProvider.CurrentConnectionConfig.DbType} - {dbProvider.CurrentConnectionConfig.ConfigId} : {ex.Message}";
             Log.Information(errr);
             Console.WriteLine(errr);
             Console.WriteLine(ex.StackTrace);
@@ -509,14 +508,14 @@ public static class SqlSugarSetup
     /// <summary>
     /// 初始化种子数据
     /// </summary>
-    /// <param name="db"></param>
-    /// <param name="config"></param>
-    private static void InitSeedData(SqlSugarScope db, DbConnectionConfig config)
+    /// <param name="dbProvider"></param>
+    /// <param name="enableIncreSeed"></param>
+    private static void InitSeedData(SqlSugarScopeProvider dbProvider, bool enableIncreSeed)
     {
-        Log.Information($"初始化种子数据 {config.DbType} - {config.ConfigId}");
+        Log.Information($"初始化种子数据 {dbProvider.CurrentConnectionConfig.DbType} - {dbProvider.CurrentConnectionConfig.ConfigId}");
         var seedDataTypes = App.EffectiveTypes.Where(u => !u.IsInterface && !u.IsAbstract && u.IsClass && u.GetInterfaces().Any(i => i.HasImplementedRawGeneric(typeof(ISqlSugarEntitySeedData<>))))
             .Where(u => !u.IsDefined(typeof(TenantSeedAttribute), false))
-            .WhereIF(config.SeedSettings.EnableIncreSeed, u => u.IsDefined(typeof(IncreSeedAttribute), false))
+            .WhereIF(enableIncreSeed, u => u.IsDefined(typeof(IncreSeedAttribute), false))
             .OrderBy(u => u.GetCustomAttributes(typeof(SeedDataAttribute), false).Length > 0 ? ((SeedDataAttribute)u.GetCustomAttributes(typeof(SeedDataAttribute), false)[0]).Order : 0).ToList();
 
         // 由于种子数据在应用层存在重写，必须保证应用层种子最后执行（多线程顺序会乱）
@@ -526,13 +525,13 @@ public static class SqlSugarSetup
             var stopWatch = Stopwatch.StartNew(); // 开始计时
 
             // 初始化种子数据
-            var tuple = db.InitTableSeedData(seedType);
+            var tuple = dbProvider.InitTableSeedData(seedType);
             if (tuple == null) return;
 
             stopWatch.Stop(); // 停止计时
 
             Console.ForegroundColor = ConsoleColor.Green;
-            Console.WriteLine($"初始化种子数据 {seedType.FullName,-58} ({config.ConfigId} - {Interlocked.Increment(ref taskIndex):D003}/{size:D003}，数据量：{tuple.Value.Item1:D003}，新增 {tuple.Value.Item2:D003} 条记录，更新 {tuple.Value.Item3:D003} 条记录，耗时：{stopWatch.ElapsedMilliseconds:N0} ms)");
+            Console.WriteLine($"初始化种子数据 {seedType.FullName,-58} ({dbProvider.CurrentConnectionConfig.ConfigId} - {Interlocked.Increment(ref taskIndex):D003}/{size:D003}，数据量：{tuple.Value.Item1:D003}，新增 {tuple.Value.Item2:D003} 条记录，更新 {tuple.Value.Item3:D003} 条记录，耗时：{stopWatch.ElapsedMilliseconds:N0} ms)");
         }
     }
 
@@ -540,10 +539,9 @@ public static class SqlSugarSetup
     /// 初始化视图
     /// </summary>
     /// <param name="dbProvider"></param>
-    /// <param name="config"></param>
-    private static void InitView(SqlSugarScopeProvider dbProvider, DbConnectionConfig config)
+    private static void InitView(SqlSugarScopeProvider dbProvider)
     {
-        Log.Information($"初始化视图 {config.DbType} - {config.ConfigId}");
+        Log.Information($"初始化视图 {dbProvider.CurrentConnectionConfig.DbType} - {dbProvider.CurrentConnectionConfig.ConfigId}");
         var viewTypeList = App.EffectiveTypes.Where(u => !u.IsInterface && !u.IsAbstract && u.IsClass && u.GetInterfaces().Any(i => i.HasImplementedRawGeneric(typeof(ISqlSugarView)))).ToList();
 
         int taskIndex = 0, size = viewTypeList.Count;
@@ -569,7 +567,7 @@ public static class SqlSugarSetup
             // 停止计时
             stopWatch.Stop();
             Console.ForegroundColor = ConsoleColor.Green;
-            Console.WriteLine($"初始化视图 {viewType.FullName,-58} ({config.ConfigId} - {Interlocked.Increment(ref taskIndex):D003}/{size:D003}，耗时：{stopWatch.ElapsedMilliseconds:N0} ms)");
+            Console.WriteLine($"初始化视图 {viewType.FullName,-58} ({dbProvider.CurrentConnectionConfig.ConfigId} - {Interlocked.Increment(ref taskIndex):D003}/{size:D003}，耗时：{stopWatch.ElapsedMilliseconds:N0} ms)");
         }));
         Task.WaitAll(taskList.ToArray());
     }

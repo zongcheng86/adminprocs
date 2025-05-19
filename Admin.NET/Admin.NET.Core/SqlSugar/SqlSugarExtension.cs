@@ -25,7 +25,7 @@ public static class SqlSugarExtension
     {
         var attr = typeof(TEntity).GetCustomAttribute<TenantAttribute>();
         var tenantId = attr != null ? GetConfigIdFromAttribute(attr) : SqlSugarConst.DefaultTenantId;
-        return db.AsTenant().GetConnection(tenantId ?? SqlSugarConst.DefaultTenantId);
+        return db.AsTenant().GetConnectionScope(tenantId ?? SqlSugarConst.DefaultTenantId);
     }
 
     private static object GetConfigIdFromAttribute(TenantAttribute attr)
@@ -361,7 +361,7 @@ public static class SqlSugarExtension
     /// <param name="db"></param>
     /// <param name="handleBefore"></param>
     /// <returns></returns>
-    public static (int, int, int)? InitTableSeedData<T>(this SqlSugarScope db, Action<object> handleBefore = null)
+    public static (int, int, int)? InitTableSeedData<T>(this SqlSugarScopeProvider db, Action<object> handleBefore = null)
     {
         return InitTableSeedData(db, typeof(T), handleBefore);
     }
@@ -369,14 +369,13 @@ public static class SqlSugarExtension
     /// <summary>
     /// 初始化表种子数据
     /// </summary>
-    /// <param name="db"></param>
+    /// <param name="dbProvider"></param>
     /// <param name="seedType"></param>
     /// <param name="handleBefore"></param>
     /// <returns></returns>
-    public static (int, int, int)? InitTableSeedData(this SqlSugarScope db, Type seedType, Action<object> handleBefore = null)
+    public static (int, int, int)? InitTableSeedData(this SqlSugarScopeProvider dbProvider, Type seedType, Action<object> handleBefore = null)
     {
-        var config = db.CurrentConnectionConfig;
-        var dbProvider = db.GetConnectionScope(config.ConfigId);
+        var config = dbProvider.CurrentConnectionConfig;
 
         // 获取表实体类型
         var entityType = seedType.GetInterfaces().First().GetGenericArguments().First();
@@ -426,7 +425,7 @@ public static class SqlSugarExtension
             // 拆分表的操作需要实体类型，而通过反射很难实现
             // 所以，这里将Init方法写在“种子数据类”内部，再传入 db 反射调用
             var hasInitMethod = seedType.GetMethod("Init");
-            var parameters = new object[] { db };
+            var parameters = new object[] { dbProvider };
             var result = hasInitMethod?.Invoke(instance, parameters) as (int, int, int)?;
             total = result?.Item1 ?? 0;
             insertCount = result?.Item2 ?? 0;
