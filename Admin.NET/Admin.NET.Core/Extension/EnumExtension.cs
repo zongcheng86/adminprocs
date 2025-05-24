@@ -151,8 +151,7 @@ public static class EnumExtension
     /// <returns></returns>
     public static string GetDescription(this Enum value)
     {
-        if (value == null) return "";
-        return value.GetType().GetField(value.ToString())?.GetCustomAttribute<DescriptionAttribute>()?.Description;
+        return value == null ? "" : (value.GetType().GetField(value.ToString())?.GetCustomAttribute<DescriptionAttribute>()?.Description);
     }
 
     /// <summary>
@@ -162,8 +161,7 @@ public static class EnumExtension
     /// <returns></returns>
     public static string GetDescription(this object value)
     {
-        if (value == null) return "";
-        return value.GetType().GetField(value.ToString()!)?.GetCustomAttribute<DescriptionAttribute>()?.Description;
+        return value == null ? "" : (value.GetType().GetField(value.ToString()!)?.GetCustomAttribute<DescriptionAttribute>()?.Description);
     }
 
     /// <summary>
@@ -173,8 +171,7 @@ public static class EnumExtension
     /// <returns></returns>
     public static string GetTheme(this object value)
     {
-        if (value == null) return "";
-        return value.GetType().GetField(value.ToString()!)?.GetCustomAttribute<ThemeAttribute>()?.Theme;
+        return value == null ? "" : (value.GetType().GetField(value.ToString()!)?.GetCustomAttribute<ThemeAttribute>()?.Theme);
     }
 
     /// <summary>

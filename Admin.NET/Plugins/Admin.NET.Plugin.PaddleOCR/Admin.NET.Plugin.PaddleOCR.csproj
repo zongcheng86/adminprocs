@@ -25,7 +25,7 @@
   </ItemGroup>
 	
   <ItemGroup>
-    <PackageReference Include="PaddleOCRSharp" Version="5.0.0" />
+    <PackageReference Include="PaddleOCRSharp" Version="5.0.0.1" />
 	<PackageReference Include="Paddle.Runtime.win_x64" Version="3.0.0" />
   </ItemGroup>
 
