@@ -100,7 +100,7 @@
 		"code-inspector-plugin": "^0.20.10",
 		"eslint": "^9.27.0",
 		"eslint-plugin-vue": "^10.1.0",
-		"globals": "^16.1.0",
+		"globals": "^16.2.0",
 		"less": "^4.3.0",
 		"openapi-ts-request": "^1.5.0",
 		"prettier": "^3.5.3",
@@ -119,6 +119,14 @@
 			"@vue-office/docx",
 			"@vue-office/excel",
 			"@vue-office/pdf"
+		],
+		"ignoredBuiltDependencies": [
+			"@parcel/watcher",
+			"core-js",
+			"es5-ext",
+			"esbuild",
+			"json-editor-vue",
+			"vue-demi"
 		]
 	},
 	"browserslist": [
