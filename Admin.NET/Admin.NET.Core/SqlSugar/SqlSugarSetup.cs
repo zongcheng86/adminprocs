@@ -369,10 +369,7 @@ public static class SqlSugarSetup
             dbProvider.DbMaintenance.IsAnySystemTablePermissions();
             isFirstRun = false;
         }
-        catch
-        {
-            // ignored
-        }
+        catch { }
 
         // 初始化/创建数据库
         if (config.DbSettings.EnableInitDb || isFirstRun)
@@ -555,7 +552,7 @@ public static class SqlSugarSetup
             Console.ForegroundColor = ConsoleColor.Green;
             Console.WriteLine($"初始化种子数据 {seedType.FullName,-58} ({dbProvider.CurrentConnectionConfig.ConfigId} - {Interlocked.Increment(ref taskIndex):D003}/{size:D003}，数据量：{tuple.Value.Item1:D003}，新增 {tuple.Value.Item2:D003} 条记录，更新 {tuple.Value.Item3:D003} 条记录，耗时：{stopWatch.ElapsedMilliseconds:N0} ms)");
         }
-        
+
         totalWatch.Stop(); // 停止总计时
         Console.ForegroundColor = ConsoleColor.Green;
         Console.WriteLine($"初始化种子数据 {dbProvider.CurrentConnectionConfig.DbType} - {dbProvider.CurrentConnectionConfig.ConfigId} 总耗时：{totalWatch.ElapsedMilliseconds:N0} ms");
@@ -597,7 +594,7 @@ public static class SqlSugarSetup
             Console.WriteLine($"初始化视图 {viewType.FullName,-58} ({dbProvider.CurrentConnectionConfig.ConfigId} - {Interlocked.Increment(ref taskIndex):D003}/{size:D003}，耗时：{stopWatch.ElapsedMilliseconds:N0} ms)");
         }));
         Task.WaitAll(taskList.ToArray());
-        
+
         totalWatch.Stop(); // 停止总计时
         Console.ForegroundColor = ConsoleColor.Green;
         Console.WriteLine($"初始化视图 {dbProvider.CurrentConnectionConfig.DbType} - {dbProvider.CurrentConnectionConfig.ConfigId} 总耗时：{totalWatch.ElapsedMilliseconds:N0} ms");
