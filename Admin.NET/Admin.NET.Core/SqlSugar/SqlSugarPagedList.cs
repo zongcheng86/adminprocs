@@ -124,10 +124,10 @@ public static class SqlSugarPagedExtensions
     {
         RefAsync<int> total = 0;
         var items = await query.ToPageListAsync(pageIndex, pageSize, total);
-        items.ForEach(x => x.MaskSensitiveData());
+        items.ForEach(u => u.MaskSensitiveData());
         return CreateSqlSugarPagedList(items, total, pageIndex, pageSize);
     }
-    
+
     /// <summary>
     /// 脱敏分页拓展
     /// </summary>
@@ -139,7 +139,7 @@ public static class SqlSugarPagedExtensions
     {
         var total = list.Count();
         var items = list.Skip((pageIndex - 1) * pageSize).Take(pageSize).ToList();
-        items.ForEach(x => x.MaskSensitiveData());
+        items.ForEach(u => u.MaskSensitiveData());
         return CreateSqlSugarPagedList(items, total, pageIndex, pageSize);
     }
 

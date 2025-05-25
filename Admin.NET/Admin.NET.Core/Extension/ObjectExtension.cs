@@ -15,7 +15,7 @@ public static partial class ObjectExtension
     /// 类型属性列表映射表
     /// </summary>
     private static readonly ConcurrentDictionary<Type, PropertyInfo[]> PropertyCache = new();
-    
+
     /// <summary>
     /// 脱敏特性缓存映射表
     /// </summary>
@@ -291,9 +291,9 @@ public static partial class ObjectExtension
         if (obj == null) return null;
 
         var type = typeof(T);
-    
+
         // 获取或缓存属性集合
-        var properties = PropertyCache.GetOrAdd(type, t => 
+        var properties = PropertyCache.GetOrAdd(type, t =>
             t.GetProperties(BindingFlags.Public | BindingFlags.Instance)
                 .Where(p => p.PropertyType == typeof(string) && p.GetCustomAttribute<DataMaskAttribute>() != null)
                 .ToArray());
@@ -302,10 +302,10 @@ public static partial class ObjectExtension
         Parallel.ForEach(properties, prop =>
         {
             if (!prop.CanWrite) return;
-        
+
             // 获取或缓存特性
             var maskAttr = AttributeCache.GetOrAdd(prop, p => p.GetCustomAttribute<DataMaskAttribute>());
-            
+
             if (maskAttr == null) return;
 
             // 处理非空字符串
