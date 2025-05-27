@@ -228,7 +228,7 @@ const initI18nOrSize = (value: string, attr: string) => {
 
 			.login-right-warp-one,
 			.login-right-warp-two {
-				position: absolute;
+				position: absolute !important;
 				display: block;
 				width: inherit;
 				height: inherit;
