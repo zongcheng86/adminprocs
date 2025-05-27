@@ -31,7 +31,7 @@ public class Filter
     /// <summary>
     /// 过滤条件
     /// </summary>
-    public FilterLogicEnum? Logic { get; set; }
+    public FilterLogicEnum Logic { get; set; }
 
     /// <summary>
     /// 筛选过滤条件子项
@@ -47,7 +47,7 @@ public class Filter
     /// <summary>
     /// 逻辑运算符
     /// </summary>
-    public FilterOperatorEnum? Operator { get; set; }
+    public FilterOperatorEnum Operator { get; set; }
 
     /// <summary>
     /// 字段值

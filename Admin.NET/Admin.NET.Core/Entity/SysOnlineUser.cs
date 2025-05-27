@@ -70,7 +70,7 @@ public partial class SysOnlineUser : EntityTenantId
     /// 登录模式
     /// </summary>
     [SugarColumn(ColumnDescription = "登录模式", DefaultValue = "1")]
-    public LoginModeEnum? LoginMode { get; set; } = LoginModeEnum.PC;
+    public LoginModeEnum LoginMode { get; set; } = LoginModeEnum.PC;
 
     /// <summary>
     /// 登录设备

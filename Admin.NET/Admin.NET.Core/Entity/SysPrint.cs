@@ -33,7 +33,7 @@ public partial class SysPrint : EntityTenant
     /// </summary>
     [SugarColumn(ColumnDescription = "打印类型", DefaultValue = "1")]
     [Required]
-    public virtual PrintTypeEnum? PrintType { get; set; } = PrintTypeEnum.Browser;
+    public virtual PrintTypeEnum PrintType { get; set; } = PrintTypeEnum.Browser;
 
     /// <summary>
     /// 客户端服务地址
