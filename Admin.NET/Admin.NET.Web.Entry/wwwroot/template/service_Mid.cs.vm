@@ -25,6 +25,7 @@
 @if(@Model.NameSpace != "Admin.NET.Core"){
 @:using Admin.NET.Core;
 }
+using Admin.NET.Core.Service;
 
 namespace @(@Model.NameSpace);
 public partial class @(@Model.ClassName)Mid
