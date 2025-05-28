@@ -153,6 +153,7 @@ public static class SqlSugarSetup
             if (ex.Parametres == null) return;
             var log = $"【{DateTime.Now}——错误SQL】\r\n{UtilMethods.GetNativeSql(ex.Sql, (SugarParameter[])ex.Parametres)}\r\n";
             Log.Error(log, ex);
+            App.PrintToMiniProfiler("SqlSugar", "Error", log);
         };
         if (enableConsoleSql)
         {
@@ -176,6 +177,7 @@ public static class SqlSugarSetup
                     Console.ForegroundColor = ConsoleColor.Red;
                 Console.WriteLine(log);
                 Console.ForegroundColor = originColor;
+                App.PrintToMiniProfiler("SqlSugar", "Info", log);
             };
         }
         dbProvider.Aop.OnLogExecuted = (sql, pars) =>
@@ -196,6 +198,7 @@ public static class SqlSugarSetup
             var firstMethodName = dbProvider.Ado.SqlStackTrace.FirstMethodName; // 方法名
             var log = $"【{DateTime.Now}——超时SQL】\r\n【所在文件名】：{fileName}\r\n【代码行数】：{fileLine}\r\n【方法名】：{firstMethodName}\r\n" + $"【SQL语句】：{UtilMethods.GetNativeSql(sql, pars)}";
             Log.Warning(log);
+            App.PrintToMiniProfiler("SqlSugar", "Slow", log);
         };
 
         // 数据审计
@@ -359,14 +362,10 @@ public static class SqlSugarSetup
     {
         var dbProvider = db.GetConnectionScope(config.ConfigId);
 
-        // 判断是否第一次启动
-        bool isFirstRun = true;
-        try
-        {
-            dbProvider.DbMaintenance.IsAnySystemTablePermissions();
-            isFirstRun = false;
-        }
-        catch { }
+        // 若第一次启动系统则强制初始化数据库表和种子数据
+        bool isFirstRun = false;
+        try { isFirstRun = dbProvider.CurrentConnectionConfig.ConfigId.ToString() == SqlSugarConst.MainConfigId && !dbProvider.DbMaintenance.IsAnyTable(dbProvider.EntityMaintenance.GetTableName(typeof(SysConfig))); }
+        catch { isFirstRun = true; }
 
         // 初始化/创建数据库
         if (config.DbSettings.EnableInitDb || isFirstRun)
@@ -381,7 +380,6 @@ public static class SqlSugarSetup
         // 初始化表结构
         if (config.TableSettings.EnableInitTable || isFirstRun)
         {
-            var totalWatch = Stopwatch.StartNew(); // 开始总计时
             Log.Information($"初始化表结构 {config.DbType} - {config.ConfigId}");
             var entityTypes = App.EffectiveTypes.Where(u => !u.IsInterface && !u.IsAbstract && u.IsClass && u.IsDefined(typeof(SugarTable), false))
                 .Where(u => !u.GetCustomAttributes<IgnoreTableAttribute>().Any())
@@ -393,15 +391,6 @@ public static class SqlSugarSetup
                 entityTypes = entityTypes.Where(u => u.GetCustomAttributes<LogTableAttribute>().Any()).ToList();
             else
                 entityTypes = entityTypes.Where(u => u.GetCustomAttribute<TenantAttribute>()?.configId.ToString() == config.ConfigId.ToString()).ToList(); // 自定义的库
-
-            // 删除视图再初始化表结构，防止因为视图导致无法同步表结构
-            var viewTypeList = App.EffectiveTypes.Where(u => !u.IsInterface && !u.IsAbstract && u.IsClass && u.GetInterfaces().Any(i => i.HasImplementedRawGeneric(typeof(ISqlSugarView)))).ToList();
-            foreach (var viewType in viewTypeList)
-            {
-                var entityInfo = dbProvider.EntityMaintenance.GetEntityInfo(viewType) ?? throw new Exception("获取视图实体配置有误");
-                if (dbProvider.DbMaintenance.GetViewInfoList(false).Any(it => it.Name.EqualIgnoreCase(entityInfo.DbTableName)))
-                    dbProvider.DbMaintenance.DropView(entityInfo.DbTableName);
-            }
 
             int taskIndex = 0, size = entityTypes.Count;
             var taskList = entityTypes.Select(entityType => Task.Run(() =>
@@ -416,10 +405,6 @@ public static class SqlSugarSetup
                 Console.WriteLine($"初始化表 {entityType,-64} ({config.ConfigId} - {Interlocked.Increment(ref taskIndex):D003}/{size:D003}) 耗时：{stopWatch.ElapsedMilliseconds} ms");
             }));
             Task.WaitAll(taskList.ToArray());
-
-            totalWatch.Stop(); // 停止总计时
-            Console.ForegroundColor = ConsoleColor.Green;
-            Console.WriteLine($"初始化表结构 {config.DbType} - {config.ConfigId} 总耗时：{totalWatch.ElapsedMilliseconds} ms");
         }
 
         // 初始化视图
@@ -527,7 +512,6 @@ public static class SqlSugarSetup
     /// <param name="enableIncreSeed"></param>
     private static void InitSeedData(SqlSugarScopeProvider dbProvider, bool enableIncreSeed)
     {
-        var totalWatch = Stopwatch.StartNew(); // 开始总计时
         Log.Information($"初始化种子数据 {dbProvider.CurrentConnectionConfig.DbType} - {dbProvider.CurrentConnectionConfig.ConfigId}");
         var seedDataTypes = App.EffectiveTypes.Where(u => !u.IsInterface && !u.IsAbstract && u.IsClass && u.GetInterfaces().Any(i => i.HasImplementedRawGeneric(typeof(ISqlSugarEntitySeedData<>))))
             .Where(u => !u.IsDefined(typeof(TenantSeedAttribute), false))
@@ -542,17 +526,13 @@ public static class SqlSugarSetup
 
             // 初始化种子数据
             var tuple = dbProvider.InitTableSeedData(seedType);
-            if (tuple == null) return;
+            if (tuple == null) continue;
 
             stopWatch.Stop(); // 停止计时
 
             Console.ForegroundColor = ConsoleColor.Green;
             Console.WriteLine($"初始化种子数据 {seedType.FullName,-58} ({dbProvider.CurrentConnectionConfig.ConfigId} - {Interlocked.Increment(ref taskIndex):D003}/{size:D003}，数据量：{tuple.Value.Item1:D003}，新增 {tuple.Value.Item2:D003} 条记录，更新 {tuple.Value.Item3:D003} 条记录，耗时：{stopWatch.ElapsedMilliseconds:N0} ms)");
         }
-
-        totalWatch.Stop(); // 停止总计时
-        Console.ForegroundColor = ConsoleColor.Green;
-        Console.WriteLine($"初始化种子数据 {dbProvider.CurrentConnectionConfig.DbType} - {dbProvider.CurrentConnectionConfig.ConfigId} 总耗时：{totalWatch.ElapsedMilliseconds:N0} ms");
     }
 
     /// <summary>
@@ -561,7 +541,6 @@ public static class SqlSugarSetup
     /// <param name="dbProvider"></param>
     private static void InitView(SqlSugarScopeProvider dbProvider)
     {
-        var totalWatch = Stopwatch.StartNew(); // 开始总计时
         Log.Information($"初始化视图 {dbProvider.CurrentConnectionConfig.DbType} - {dbProvider.CurrentConnectionConfig.ConfigId}");
         var viewTypeList = App.EffectiveTypes.Where(u => !u.IsInterface && !u.IsAbstract && u.IsClass && u.GetInterfaces().Any(i => i.HasImplementedRawGeneric(typeof(ISqlSugarView)))).ToList();
 
@@ -575,7 +554,7 @@ public static class SqlSugarSetup
             var entityInfo = dbProvider.EntityMaintenance.GetEntityInfo(viewType) ?? throw new Exception("获取视图实体配置有误");
 
             // 如果视图存在，则删除视图
-            if (dbProvider.DbMaintenance.GetViewInfoList(false).Any(it => it.Name.EqualIgnoreCase(entityInfo.DbTableName)))
+            if (dbProvider.DbMaintenance.GetViewInfoList().Any(it => it.Name.EqualIgnoreCase(entityInfo.DbTableName)))
                 dbProvider.DbMaintenance.DropView(entityInfo.DbTableName);
 
             // 获取初始化视图查询SQL
@@ -591,10 +570,6 @@ public static class SqlSugarSetup
             Console.WriteLine($"初始化视图 {viewType.FullName,-58} ({dbProvider.CurrentConnectionConfig.ConfigId} - {Interlocked.Increment(ref taskIndex):D003}/{size:D003}，耗时：{stopWatch.ElapsedMilliseconds:N0} ms)");
         }));
         Task.WaitAll(taskList.ToArray());
-
-        totalWatch.Stop(); // 停止总计时
-        Console.ForegroundColor = ConsoleColor.Green;
-        Console.WriteLine($"初始化视图 {dbProvider.CurrentConnectionConfig.DbType} - {dbProvider.CurrentConnectionConfig.ConfigId} 总耗时：{totalWatch.ElapsedMilliseconds:N0} ms");
     }
 
     /// <summary>
