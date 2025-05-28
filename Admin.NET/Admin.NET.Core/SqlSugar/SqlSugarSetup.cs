@@ -359,10 +359,14 @@ public static class SqlSugarSetup
     {
         var dbProvider = db.GetConnectionScope(config.ConfigId);
 
-        // 若第一次启动系统则强制初始化数据库表和种子数据
-        bool isFirstRun = false;
-        try { isFirstRun = dbProvider.CurrentConnectionConfig.ConfigId.ToString() == SqlSugarConst.MainConfigId && !dbProvider.DbMaintenance.IsAnyTable(dbProvider.EntityMaintenance.GetTableName(typeof(SysConfig))); }
-        catch { isFirstRun = true; }
+        // 判断是否第一次启动
+        bool isFirstRun = true;
+        try
+        {
+            dbProvider.DbMaintenance.IsAnySystemTablePermissions();
+            isFirstRun = false;
+        }
+        catch { }
 
         // 初始化/创建数据库
         if (config.DbSettings.EnableInitDb || isFirstRun)
