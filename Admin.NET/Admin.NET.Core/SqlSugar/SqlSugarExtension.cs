@@ -131,15 +131,15 @@ public static class SqlSugarExtension
 
             Expression binaryExpresioFilter;
 
-            if (filter.Logic.HasValue)
+            if (Enum.IsDefined(typeof(FilterLogicEnum), filter.Logic))
             {
                 if (filter.Filters is null) throw new ArgumentException("The Filters attribute is required when declaring a logic");
-                binaryExpresioFilter = CreateFilterExpression(filter.Logic.Value, filter.Filters, parameter);
+                binaryExpresioFilter = CreateFilterExpression(filter.Logic, filter.Filters, parameter);
             }
             else
             {
                 var filterValid = GetValidFilter(filter);
-                binaryExpresioFilter = CreateFilterExpression(filterValid.Field!, filterValid.Operator.Value, filterValid.Value, parameter);
+                binaryExpresioFilter = CreateFilterExpression(filterValid.Field!, filterValid.Operator, filterValid.Value, parameter);
             }
 
             var lambda = Expression.Lambda<Func<T, bool>>(binaryExpresioFilter, parameter);
@@ -175,15 +175,15 @@ public static class SqlSugarExtension
         {
             Expression bExpresionFilter;
 
-            if (filter.Logic.HasValue)
+            if (Enum.IsDefined(typeof(FilterLogicEnum), filter.Logic))
             {
                 if (filter.Filters is null) throw new ArgumentException("The Filters attribute is required when declaring a logic");
-                bExpresionFilter = CreateFilterExpression(filter.Logic.Value, filter.Filters, parameter);
+                bExpresionFilter = CreateFilterExpression(filter.Logic, filter.Filters, parameter);
             }
             else
             {
                 var filterValid = GetValidFilter(filter);
-                bExpresionFilter = CreateFilterExpression(filterValid.Field!, filterValid.Operator.Value, filterValid.Value, parameter);
+                bExpresionFilter = CreateFilterExpression(filterValid.Field!, filterValid.Operator, filterValid.Value, parameter);
             }
 
             filterExpression = filterExpression is null ? bExpresionFilter : CombineFilter(filterLogic, filterExpression, bExpresionFilter);
