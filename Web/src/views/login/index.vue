@@ -424,6 +424,10 @@ const initI18nOrSize = (value: string, attr: string) => {
 			color: var(--el-color-white);
 		}
 	}
+
+	.change-language {
+		display: none;
+	}
 }
 
 @media screen and (max-width: 580px) {
