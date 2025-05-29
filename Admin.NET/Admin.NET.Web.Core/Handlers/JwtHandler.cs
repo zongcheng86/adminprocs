@@ -57,6 +57,15 @@ namespace Admin.NET.Web.Core
                 return;
             }
 
+            // 验证Token黑名单
+            var accessToken = httpContext.Request.Headers.Authorization.ToString();
+            if (sysCacheService.ExistKey($"{CacheConst.KeyTokenBlacklist}:{accessToken}"))
+            {
+                context.Fail(new AuthorizationFailureReason(this, "令牌已失效，请重新登录。"));
+                context.GetCurrentHttpContext().SignoutToSwagger();
+                return;
+            }
+
             // 验证Token版本号
             var userId = httpContext.User.FindFirst(ClaimConst.UserId)?.Value;
             var tokenVersion1 = httpContext.User.FindFirst(ClaimConst.TokenVersion)?.Value;

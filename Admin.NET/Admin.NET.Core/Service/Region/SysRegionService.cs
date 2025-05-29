@@ -203,7 +203,7 @@ public class SysRegionService : IDynamicApiController, ITransient
                     Level = 1,
                     Pid = 0,
                 };
-                if (municipalityList.Any(m => province.Name.StartsWith(m))) province.Name += "(省)";
+                //if (municipalityList.Any(u => province.Name.StartsWith(u))) province.Name += "(省)";
                 list.Add(province);
 
                 if (input.Level <= 1) continue;
@@ -221,7 +221,11 @@ public class SysRegionService : IDynamicApiController, ITransient
                         Name = cityName,
                         Level = 2
                     };
-                    if (municipalityList.Any(m => city.Name.StartsWith(m))) city.Name += "(地)";
+                    if (municipalityList.Any(u => city.Name.StartsWith(u)))
+                    {
+                        city.Name = "市辖区";
+                        if (province.Code == city.Code) city.Code = province.Code.Substring(0, 2) + "0100";
+                    }
                     list.Add(city);
 
                     if (input.Level <= 2) continue;

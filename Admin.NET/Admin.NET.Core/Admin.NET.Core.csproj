@@ -31,7 +31,7 @@
     <PackageReference Include="Furion.Extras.Authentication.JwtBearer" Version="4.9.7.76" />
     <PackageReference Include="Furion.Extras.ObjectMapper.Mapster" Version="4.9.7.76" />
     <PackageReference Include="Furion.Pure" Version="4.9.7.76" />
-    <PackageReference Include="Hardware.Info" Version="101.0.1" />
+    <PackageReference Include="Hardware.Info" Version="101.0.1.1" />
     <PackageReference Include="Hashids.net" Version="1.7.0" />
     <PackageReference Include="IPTools.China" Version="1.6.0" />
     <PackageReference Include="IPTools.International" Version="1.6.0" />
@@ -54,9 +54,9 @@
     <PackageReference Include="SKIT.FlurlHttpClient.Wechat.TenpayV3" Version="3.12.0" />
     <PackageReference Include="SqlSugarCore" Version="5.1.4.193" />
     <PackageReference Include="SSH.NET" Version="2025.0.0" />
-    <PackageReference Include="System.Linq.Dynamic.Core" Version="1.6.4" />
+    <PackageReference Include="System.Linq.Dynamic.Core" Version="1.6.5" />
     <PackageReference Include="System.Net.Http" Version="4.3.4" />
-    <PackageReference Include="TencentCloudSDK.Sms" Version="3.0.1249" />
+    <PackageReference Include="TencentCloudSDK.Sms" Version="3.0.1250" />
     <PackageReference Include="UAParser" Version="3.1.47" />
     <PackageReference Include="Yitter.IdGenerator" Version="1.0.14" />
   </ItemGroup>

@@ -17,6 +17,11 @@ public class CacheConst
     public const string KeyUserToken = "sys_user_token:";
 
     /// <summary>
+    /// Token黑名单
+    /// </summary>
+    public const string KeyTokenBlacklist = "sys_token_blacklist:";
+
+    /// <summary>
     /// 用户接口缓存（接口集合）
     /// </summary>
     public const string KeyUserApi = "sys_user_api:";

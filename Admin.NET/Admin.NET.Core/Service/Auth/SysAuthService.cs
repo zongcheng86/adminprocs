@@ -343,8 +343,15 @@ public class SysAuthService : IDynamicApiController, ITransient
     [DisplayName("退出系统")]
     public async void Logout()
     {
-        if (string.IsNullOrWhiteSpace(_userManager.Account))
+        var httpContext = _httpContextAccessor.HttpContext ?? throw Oops.Oh(ErrorCodeEnum.D1016);
+
+        var accessToken = httpContext.Request.Headers.Authorization.ToString();
+        if (string.IsNullOrWhiteSpace(accessToken) || string.IsNullOrWhiteSpace(_userManager.Account))
             throw Oops.Oh(ErrorCodeEnum.D1011);
+
+        // 写入Token黑名单
+        var tokenExpire = await _sysConfigService.GetTokenExpire();
+        _sysCacheService.Set($"{CacheConst.KeyTokenBlacklist}:{accessToken}", _userManager.Account, TimeSpan.FromMinutes(tokenExpire));
 
         // 发布系统退出事件
         await _eventPublisher.PublishAsync(UserEventTypeEnum.Logout, _userManager);
