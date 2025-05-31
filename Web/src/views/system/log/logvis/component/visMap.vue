@@ -26,14 +26,17 @@ import { Heatmap as HeatmapLayer, Tile as TileLayer } from 'ol/layer';
 import Feature from 'ol/Feature';
 import { Geometry, Point } from 'ol/geom';
 import VectorSource from 'ol/source/Vector';
+import { transform } from 'ol/proj';
 
 import gcoord from 'gcoord';
 
 import { getAPI } from '/@/utils/axios-utils';
 import { SysLogVisApi } from '/@/api-services/api';
 
+const emits = defineEmits(['pickupCoord']);
 const props = defineProps({
 	title: String,
+	isPickupCoord: Boolean,
 });
 const state = reactive({
 	isShowDialog: false,
@@ -102,6 +105,13 @@ const initMap = () => {
 			zoom: 4, // 初始缩放级别
 		}),
 	});
+
+	// 拾取经纬度坐标
+	map.on('singleclick', function (e) {
+		let coordinate = transform(e.coordinate, 'EPSG:3857', 'EPSG:4326');
+		emits('pickupCoord', coordinate);
+		if (props.isPickupCoord) state.isShowDialog = false;
+	});
 };
 
 // 打开弹窗
@@ -112,12 +122,13 @@ const openDialog = () => {
 		nextTick(() => {
 			initMap();
 
-			loadVidLog();
+			// 拾取经纬度坐标模式不加载日志数据
+			if (!props.isPickupCoord) loadVidLog();
 		});
 	}
 };
 
-// 加载热力图-访问数据
+// 加载热力图-访问日志数据
 const loadVidLog = async () => {
 	var res = await getAPI(SysLogVisApi).apiSysLogVisListGet();
 	var pts = res.data.result ?? [];
