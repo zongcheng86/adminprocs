@@ -193,7 +193,7 @@
 import { nextTick, onMounted, reactive, ref } from 'vue';
 import { ElMessage, ElMessageBox, UploadInstance } from 'element-plus';
 import { fileToBase64 } from '/@/utils/base64Conver';
-import { Local, Session } from '/@/utils/storage';
+import { loadSysInfo } from '/@/utils/sysInfo';
 import chineseColors from '/@/layout/navBars/topBar/colors.json';
 
 import { getAPI } from '/@/utils/axios-utils';
@@ -239,9 +239,8 @@ const saveSysInfo = async () => {
 		state.logoFile = undefined;
 		ElMessage.success('保存成功');
 
-		// 清理浏览器缓存
-		Local.clear();
-		Session.clear();
+		// 更新系统信息
+		await loadSysInfo(state.sysInfo.tenantId);
 	} finally {
 		nextTick(() => {
 			state.isLoading = false;
