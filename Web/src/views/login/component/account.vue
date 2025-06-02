@@ -166,6 +166,9 @@ onMounted(async () => {
 	// 	window.location.reload();
 	// }
 
+	// 若配置为空则刷新页面
+	if (themeConfig.value.captcha == undefined) window.location.reload();
+
 	// 获取登录配置
 	state.secondVerEnabled = themeConfig.value.secondVer ?? false;
 	state.captchaEnabled = themeConfig.value.captcha ?? true;
