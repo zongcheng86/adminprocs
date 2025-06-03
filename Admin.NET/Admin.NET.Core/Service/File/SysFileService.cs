@@ -194,11 +194,14 @@ public class SysFileService : IDynamicApiController, ITransient
     /// 获取文件 🔖
     /// </summary>
     /// <param name="id"></param>
+    /// <param name="isClearFilter"></param>
     /// <returns></returns>
     [DisplayName("获取文件")]
-    public async Task<SysFile> GetFile([FromQuery] long id)
+    public async Task<SysFile> GetFile([FromQuery] long id, [FromQuery] bool isClearFilter = false)
     {
-        var file = await _sysFileRep.CopyNew().GetByIdAsync(id);
+        var file = isClearFilter
+            ? await _sysFileRep.CopyNew().AsQueryable().ClearFilter().FirstAsync(u => u.Id == id)
+            : await _sysFileRep.CopyNew().GetByIdAsync(id);
         return file ?? throw Oops.Oh(ErrorCodeEnum.D8000);
     }
 

@@ -229,10 +229,11 @@ export const SysFileApiAxiosParamCreator = function (configuration?: Configurati
          * 
          * @summary 获取文件 🔖
          * @param {number} [id] 
+         * @param {boolean} [isClearFilter] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        apiSysFileFileGet: async (id?: number, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
+        apiSysFileFileGet: async (id?: number, isClearFilter?: boolean, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
             const localVarPath = `/api/sysFile/file`;
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, 'https://example.com');
@@ -255,6 +256,10 @@ export const SysFileApiAxiosParamCreator = function (configuration?: Configurati
 
             if (id !== undefined) {
                 localVarQueryParameter['id'] = id;
+            }
+
+            if (isClearFilter !== undefined) {
+                localVarQueryParameter['isClearFilter'] = isClearFilter;
             }
 
             const query = new URLSearchParams(localVarUrlObj.search);
@@ -875,11 +880,12 @@ export const SysFileApiFp = function(configuration?: Configuration) {
          * 
          * @summary 获取文件 🔖
          * @param {number} [id] 
+         * @param {boolean} [isClearFilter] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async apiSysFileFileGet(id?: number, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => Promise<AxiosResponse<AdminNETResultSysFile>>> {
-            const localVarAxiosArgs = await SysFileApiAxiosParamCreator(configuration).apiSysFileFileGet(id, options);
+        async apiSysFileFileGet(id?: number, isClearFilter?: boolean, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => Promise<AxiosResponse<AdminNETResultSysFile>>> {
+            const localVarAxiosArgs = await SysFileApiAxiosParamCreator(configuration).apiSysFileFileGet(id, isClearFilter, options);
             return (axios: AxiosInstance = globalAxios, basePath: string = BASE_PATH) => {
                 const axiosRequestArgs :AxiosRequestConfig = {...localVarAxiosArgs.options, url: basePath + localVarAxiosArgs.url};
                 return axios.request(axiosRequestArgs);
@@ -1085,11 +1091,12 @@ export const SysFileApiFactory = function (configuration?: Configuration, basePa
          * 
          * @summary 获取文件 🔖
          * @param {number} [id] 
+         * @param {boolean} [isClearFilter] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async apiSysFileFileGet(id?: number, options?: AxiosRequestConfig): Promise<AxiosResponse<AdminNETResultSysFile>> {
-            return SysFileApiFp(configuration).apiSysFileFileGet(id, options).then((request) => request(axios, basePath));
+        async apiSysFileFileGet(id?: number, isClearFilter?: boolean, options?: AxiosRequestConfig): Promise<AxiosResponse<AdminNETResultSysFile>> {
+            return SysFileApiFp(configuration).apiSysFileFileGet(id, isClearFilter, options).then((request) => request(axios, basePath));
         },
         /**
          * 
@@ -1256,12 +1263,13 @@ export class SysFileApi extends BaseAPI {
      * 
      * @summary 获取文件 🔖
      * @param {number} [id] 
+     * @param {boolean} [isClearFilter] 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      * @memberof SysFileApi
      */
-    public async apiSysFileFileGet(id?: number, options?: AxiosRequestConfig) : Promise<AxiosResponse<AdminNETResultSysFile>> {
-        return SysFileApiFp(this.configuration).apiSysFileFileGet(id, options).then((request) => request(this.axios, this.basePath));
+    public async apiSysFileFileGet(id?: number, isClearFilter?: boolean, options?: AxiosRequestConfig) : Promise<AxiosResponse<AdminNETResultSysFile>> {
+        return SysFileApiFp(this.configuration).apiSysFileFileGet(id, isClearFilter, options).then((request) => request(this.axios, this.basePath));
     }
     /**
      * 
