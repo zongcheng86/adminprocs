@@ -205,10 +205,18 @@ export interface SysFile {
     fileAlias?: string | null;
 
     /**
-     * 是否公开  若为true则所有人都可以查看，默认只有自己或有权限的可以查看
+     * 是否公开
      *
      * @type {boolean}
      * @memberof SysFile
      */
     isPublic?: boolean;
+
+    /**
+     * 业务数据Id
+     *
+     * @type {number}
+     * @memberof SysFile
+     */
+    dataId?: number | null;
 }

@@ -55,11 +55,11 @@ public class SysFileService : IDynamicApiController, ITransient
     [DisplayName("获取文件分页列表")]
     public async Task<SqlSugarPagedList<SysFile>> Page(PageFileInput input)
     {
-        // 获取所有公开附件
+        // 获取所有公开文件
         var publicList = _sysFileRep.AsQueryable().ClearFilter().Where(u => u.IsPublic == true);
-        // 获取私有附件
+        // 获取私有文件
         var privateList = _sysFileRep.AsQueryable().Where(u => u.IsPublic == false);
-        // 合并公开和私有附件并分页
+        // 合并公开和私有并分页
         return await _sysFileRep.Context.UnionAll(publicList, privateList)
             .WhereIF(!string.IsNullOrWhiteSpace(input.FileName), u => u.FileName.Contains(input.FileName.Trim()))
             .WhereIF(!string.IsNullOrWhiteSpace(input.FilePath), u => u.FilePath.Contains(input.FilePath.Trim()))
@@ -344,46 +344,4 @@ public class SysFileService : IDynamicApiController, ITransient
         }
         return sysFile;
     }
-
-    ///// <summary>
-    ///// 修改附件关联对象 🔖
-    ///// </summary>
-    ///// <param name="ids"></param>
-    ///// <param name="relationName"></param>
-    ///// <param name="relationId"></param>
-    ///// <param name="belongId"></param>
-    ///// <returns></returns>
-    //[NonAction]
-    //public async Task<int> UpdateRelation(List<long> ids, string relationName, long relationId, long belongId = 0)
-    //{
-    //    if (ids == null || ids.Count == 0)
-    //        return 0;
-    //    return await _sysFileRep.AsUpdateable()
-    //        .SetColumns(u => u.RelationName == relationName)
-    //        .SetColumns(u => u.RelationId == relationId)
-    //        .SetColumns(u => u.BelongId == belongId)
-    //        .Where(u => ids.Contains(u.Id))
-    //        .ExecuteCommandAsync();
-    //}
-
-    ///// <summary>
-    ///// 根据关联查询附件 🔖
-    ///// </summary>
-    ///// <param name="input"></param>
-    ///// <returns></returns>
-    ///// <exception cref="ArgumentNullException"></exception>
-    //[DisplayName("根据关联查询附件")]
-    //public async Task<List<SysFile>> GetRelationFiles([FromQuery] RelationQueryInput input)
-    //{
-    //    return await _sysFileRep.AsQueryable()
-    //        .WhereIF(input.RelationId is > 0, u => u.RelationId == input.RelationId)
-    //        .WhereIF(input.BelongId is > 0, u => u.BelongId == input.BelongId.Value)
-    //        .WhereIF(!string.IsNullOrWhiteSpace(input.RelationName), u => u.RelationName == input.RelationName)
-    //        .WhereIF(!string.IsNullOrWhiteSpace(input.FileTypes), u => input.GetFileTypeBS().Contains(u.FileType))
-    //        .Select(u => new SysFile
-    //        {
-    //            Url = SqlFunc.MergeString("/api/sysFile/Preview/", u.Id.ToString()),
-    //        }, true)
-    //       .ToListAsync();
-    //}
 }
