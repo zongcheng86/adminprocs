@@ -37,6 +37,14 @@ export interface SysFileUploadFileBody {
     fileType?: string;
 
     /**
+     * 文件别名
+     *
+     * @type {string}
+     * @memberof SysFileUploadFileBody
+     */
+    fileAlias?: string;
+
+    /**
      * 是否公开
      *
      * @type {boolean}

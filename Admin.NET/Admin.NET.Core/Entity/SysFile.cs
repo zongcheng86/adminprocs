@@ -84,30 +84,18 @@ public partial class SysFile : EntityTenantBaseData
     public string? FileMd5 { get; set; }
 
     /// <summary>
-    /// 关联对象名称（如子对象）
-    /// </summary>
-    [SugarColumn(ColumnDescription = "关联对象名称", Length = 128)]
-    [MaxLength(128)]
-    public string? RelationName { get; set; }
-
-    /// <summary>
-    /// 关联对象Id
-    /// </summary>
-    [SugarColumn(ColumnDescription = "关联对象Id")]
-    public long? RelationId { get; set; }
-
-    /// <summary>
-    /// 所属Id（如主对象）
-    /// </summary>
-    [SugarColumn(ColumnDescription = "所属Id")]
-    public long? BelongId { get; set; }
-
-    /// <summary>
     /// 文件类别
     /// </summary>
     [SugarColumn(ColumnDescription = "文件类别", Length = 128)]
     [MaxLength(128)]
     public virtual string? FileType { get; set; }
+
+    /// <summary>
+    /// 文件别名
+    /// </summary>
+    [SugarColumn(ColumnDescription = "文件别名", Length = 128)]
+    [MaxLength(128)]
+    public string? FileAlias { get; set; }
 
     /// <summary>
     /// 是否公开

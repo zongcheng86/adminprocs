@@ -582,8 +582,8 @@ public class SysTenantService : IDynamicApiController, ITransient
         if (string.IsNullOrWhiteSpace(tenant.Title))
             tenant = await _sysTenantRep.GetFirstAsync(u => u.Id == SqlSugarConst.DefaultTenantId);
 
-        // 获取首页轮播图列表
-        var carouselFiles = await _fileRep.GetListAsync(u => u.BelongId == tenant.Id && u.RelationId == tenant.Id && u.FileType == "Carousel");
+        //// 获取首页轮播图列表
+        //var carouselFiles = await _fileRep.GetListAsync(u => u.BelongId == tenant.Id && u.RelationId == tenant.Id && u.FileType == "Carousel");
 
         var forceChangePassword = await _sysConfigService.GetConfigValueByCode<bool>(ConfigConst.SysForceChangePassword); // 强制修改密码
         var passwordExpirationTime = await _sysConfigService.GetConfigValueByCode<int>(ConfigConst.SysPasswordExpirationTime); // 密码有效期
@@ -611,7 +611,7 @@ public class SysTenantService : IDynamicApiController, ITransient
             ForceChangePassword = forceChangePassword,
             PasswordExpirationTime = passwordExpirationTime,
             PublicKey = publicKey,
-            CarouselFiles = carouselFiles,
+            //CarouselFiles = carouselFiles,
             I18NSwitch = i18NSwitch,
             IdleTimeout = idleTimeout,
         };
@@ -721,9 +721,9 @@ public class SysTenantService : IDynamicApiController, ITransient
         // 保存轮播图文件
         var sysFile = await _sysFileService.UploadFile(new UploadFileInput { File = file, FileType = "Carousel", SavePath = path });
 
-        // 保存轮播图配置
-        sysFile.BelongId = tenant.Id;
-        sysFile.RelationId = tenant.Id;
+        //// 保存轮播图配置
+        //sysFile.BelongId = tenant.Id;
+        //sysFile.RelationId = tenant.Id;
 
         await _sysFileService.UpdateFile(sysFile);
 

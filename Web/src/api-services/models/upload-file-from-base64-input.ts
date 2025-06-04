@@ -45,6 +45,30 @@ export interface UploadFileFromBase64Input {
     contentType?: string | null;
 
     /**
+     * 文件类别
+     *
+     * @type {string}
+     * @memberof UploadFileFromBase64Input
+     */
+    fileType?: string | null;
+
+    /**
+     * 文件别名
+     *
+     * @type {string}
+     * @memberof UploadFileFromBase64Input
+     */
+    fileAlias?: string | null;
+
+    /**
+     * 是否公开
+     *
+     * @type {boolean}
+     * @memberof UploadFileFromBase64Input
+     */
+    isPublic?: boolean;
+
+    /**
      * 保存路径
      *
      * @type {string}

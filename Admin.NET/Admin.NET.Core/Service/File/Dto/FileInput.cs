@@ -62,6 +62,11 @@ public class UploadFileInput
     public string FileType { get; set; }
 
     /// <summary>
+    /// 文件别名
+    /// </summary>
+    public string FileAlias { get; set; }
+
+    /// <summary>
     /// 是否公开
     /// </summary>
     public bool IsPublic { get; set; } = false;
@@ -103,42 +108,22 @@ public class UploadFileFromBase64Input
     public string ContentType { get; set; }
 
     /// <summary>
+    /// 文件类别
+    /// </summary>
+    public string FileType { get; set; }
+
+    /// <summary>
+    /// 文件别名
+    /// </summary>
+    public string FileAlias { get; set; }
+
+    /// <summary>
+    /// 是否公开
+    /// </summary>
+    public bool IsPublic { get; set; } = false;
+
+    /// <summary>
     /// 保存路径
     /// </summary>
     public string Path { get; set; }
-}
-
-/// <summary>
-/// 查询关联查询输入
-/// </summary>
-public class RelationQueryInput
-{
-    /// <summary>
-    /// 关联对象名称
-    /// </summary>
-    public string RelationName { get; set; }
-
-    /// <summary>
-    /// 关联对象Id
-    /// </summary>
-    public long? RelationId { get; set; }
-
-    /// <summary>
-    /// 文件类型：多个以","分割
-    /// </summary>
-    public string FileTypes { get; set; }
-
-    /// <summary>
-    /// 所属Id
-    /// </summary>
-    public long? BelongId { get; set; }
-
-    /// <summary>
-    /// 文件类型分割
-    /// </summary>
-    /// <returns></returns>
-    public string[] GetFileTypeBS()
-    {
-        return FileTypes.Split(',');
-    }
 }
