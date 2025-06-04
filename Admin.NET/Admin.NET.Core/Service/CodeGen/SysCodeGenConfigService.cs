@@ -124,17 +124,17 @@ public class SysCodeGenConfigService : IDynamicApiController, ITransient
                 }
             }
         }
-        var sugarTableType = typeof(SugarTable);
-        bool IsMyAttribute(Attribute[] o)
-        {
-            foreach (Attribute a in o)
-            {
-                if (a.GetType() == sugarTableType)
-                    return true;
-            }
-            return false;
-        }
-        Type[] cosType = types.Where(u => IsMyAttribute(Attribute.GetCustomAttributes(u, false))).ToArray();
+        //var sugarTableType = typeof(SugarTable);
+        //bool IsMyAttribute(Attribute[] o)
+        //{
+        //    foreach (Attribute a in o)
+        //    {
+        //        if (a.GetType() == sugarTableType)
+        //            return true;
+        //    }
+        //    return false;
+        //}
+        Type[] cosType = types.Where(u => u.IsDefined(typeof(SugarTable), false) && !u.GetCustomAttributes<IgnoreTableAttribute>().Any()).ToArray();
 
         var entityInfos = new List<EntityInfo>();
         foreach (var ct in cosType)
@@ -145,7 +145,7 @@ public class SysCodeGenConfigService : IDynamicApiController, ITransient
 
             var des = ct.GetCustomAttributes(typeof(DescriptionAttribute), false);
             var description = des.Length > 0 ? ((DescriptionAttribute)des[0]).Description : "";
-            var sugarAttribute = ct.GetCustomAttributes(sugarTableType, true).FirstOrDefault();
+            var sugarAttribute = ct.GetCustomAttributes(typeof(SugarTable), true).FirstOrDefault();
 
             entityInfos.Add(new EntityInfo()
             {

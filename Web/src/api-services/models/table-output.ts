@@ -67,4 +67,12 @@ export interface TableOutput {
      * @memberof TableOutput
      */
     tableComment?: string | null;
+
+    /**
+     * 程序集名称
+     *
+     * @type {string}
+     * @memberof TableOutput
+     */
+    assemblyName?: string | null;
 }

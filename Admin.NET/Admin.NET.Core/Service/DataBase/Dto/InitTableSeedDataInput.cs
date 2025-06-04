@@ -6,7 +6,7 @@
 
 namespace Admin.NET.Core.Service;
 
-public class DataInitInput
+public class InitTableSeedDataInput
 {
     public string ConfigId { get; set; }
 

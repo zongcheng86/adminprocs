@@ -188,8 +188,9 @@ public class SysCodeGenService : IDynamicApiController, ITransient
         foreach (var item in entityInfos)
         {
             var tbConfigId = item.Type.GetCustomAttribute<TenantAttribute>()?.configId as string ?? SqlSugarConst.MainConfigId;
-            if (item.Type.IsDefined(typeof(LogTableAttribute))) tbConfigId = SqlSugarConst.LogConfigId;
-            if (tbConfigId != configId) continue;
+            if (item.Type.IsDefined(typeof(LogTableAttribute)) && !item.Type.IsDefined(typeof(SysTableAttribute))) tbConfigId = SqlSugarConst.LogConfigId;
+            if (tbConfigId != configId)
+                continue;
 
             var dbTableName = item.DbTableName;
             int bracketIndex = dbTableName.IndexOf('{');
@@ -197,13 +198,14 @@ public class SysCodeGenService : IDynamicApiController, ITransient
                 dbTableName = dbTableName.Substring(0, bracketIndex);
 
             var table = dbTableInfos.FirstOrDefault(u => u.Name.ToLower().Equals((config != null && config.DbSettings.EnableUnderLine ? UtilMethods.ToUnderLine(dbTableName) : dbTableName).ToLower()));
-            if (table == null) continue;
+            //if (table == null) continue;
             tableOutputList.Add(new TableOutput
             {
                 ConfigId = configId,
                 EntityName = item.EntityName,
-                TableName = table.Name,
-                TableComment = item.TableDescription
+                TableName = table?.Name,
+                TableComment = item.TableDescription,
+                AssemblyName = item.Type.Assembly.ManifestModule.Name
             });
         }
         return tableOutputList;

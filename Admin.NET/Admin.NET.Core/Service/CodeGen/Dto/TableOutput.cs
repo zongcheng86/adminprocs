@@ -40,4 +40,9 @@ public class TableOutput
     /// 表名称描述（功能名）
     /// </summary>
     public string TableComment { get; set; }
+
+    /// <summary>
+    /// 程序集名称
+    /// </summary>
+    public string AssemblyName { get; set; }
 }

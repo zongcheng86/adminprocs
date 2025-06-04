@@ -4,7 +4,6 @@
 //
 // 不得利用本项目从事危害国家安全、扰乱社会秩序、侵犯他人合法权益等法律法规禁止的活动！任何基于本项目二次开发而产生的一切法律纠纷和责任，我们不承担任何责任！
 
-using Admin.NET.Core;
 using Npgsql;
 
 namespace Admin.NET.Core.Service;
@@ -15,14 +14,17 @@ namespace Admin.NET.Core.Service;
 [ApiDescriptionSettings(Order = 250, Description = "数据库管理")]
 public class SysDatabaseService : IDynamicApiController, ITransient
 {
+    private readonly UserManager _userManager;
     private readonly ISqlSugarClient _db;
     private readonly IViewEngine _viewEngine;
     private readonly CodeGenOptions _codeGenOptions;
 
-    public SysDatabaseService(ISqlSugarClient db,
+    public SysDatabaseService(UserManager userManager,
+        ISqlSugarClient db,
         IViewEngine viewEngine,
         IOptions<CodeGenOptions> codeGenOptions)
     {
+        _userManager = userManager;
         _db = db;
         _viewEngine = viewEngine;
         _codeGenOptions = codeGenOptions.Value;
@@ -543,6 +545,55 @@ public class SysDatabaseService : IDynamicApiController, ITransient
 
         var targetPath = GetSeedDataTargetPath(input);
         await File.WriteAllTextAsync(targetPath, tResult, Encoding.UTF8);
+    }
+
+    /// <summary>
+    /// 获取种子数据列表 🔖
+    /// </summary>
+    /// <param name="configId"></param>
+    /// <returns></returns>
+    [DisplayName("获取种子数据列表")]
+    public List<DataInitItemOutput> GetSeedDataList([FromQuery] string configId)
+    {
+        var seedDataTypes = App.EffectiveTypes.Where(u => !u.IsInterface && !u.IsAbstract && u.IsClass && u.GetInterfaces().Any(i => i.HasImplementedRawGeneric(typeof(ISqlSugarEntitySeedData<>))))
+            .Where(u => !u.IsDefined(typeof(TenantSeedAttribute), false))
+            .OrderBy(u => u.GetCustomAttributes(typeof(SeedDataAttribute), false).Length > 0 ? ((SeedDataAttribute)u.GetCustomAttributes(typeof(SeedDataAttribute), false)[0]).Order : 0).ToList();
+
+        var outputList = new List<DataInitItemOutput>();
+        foreach (var seedDataType in seedDataTypes)
+        {
+            var entityType = seedDataType.GetInterfaces().First().GetGenericArguments().First();
+            outputList.Add(new DataInitItemOutput() { Name = seedDataType.Name, AssemblyName = seedDataType.Assembly.ManifestModule.Name, Description = entityType.GetCustomAttribute<SugarTable>().TableDescription + "种子数据" });
+        }
+        return outputList;
+    }
+
+    /// <summary>
+    /// 初始化表结构 🔖
+    /// </summary>
+    /// <param name="input"></param>
+    [DisplayName("初始化表结构")]
+    public void InitTable(InitTableSeedDataInput input)
+    {
+        if (!_userManager.SuperAdmin)
+            throw Oops.Oh("只有超管才可以操作！");
+
+        var dbProvider = _db.AsTenant().GetConnectionScope(input.ConfigId);
+        SqlSugarSetup.InitTable(dbProvider, false, input.EntityNames);
+    }
+
+    /// <summary>
+    /// 初始化种子数据 🔖
+    /// </summary>
+    /// <param name="input"></param>
+    [DisplayName("初始化种子数据")]
+    public void InitSeedData(InitTableSeedDataInput input)
+    {
+        if (!_userManager.SuperAdmin)
+            throw Oops.Oh("只有超管才可以操作！");
+
+        var dbProvider = _db.AsTenant().GetConnectionScope(input.ConfigId);
+        SqlSugarSetup.InitSeedData(dbProvider, false, input.EntityNames);
     }
 
     /// <summary>

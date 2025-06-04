@@ -30,15 +30,16 @@
 						<el-button icon="ele-Delete" type="danger" @click="handleDeleteTable"> 删除表 </el-button>
 					</el-button-group>
 					<el-button-group style="padding-left: 12px; padding-right: 12px">
-						<el-button icon="ele-Plus" @click="showAddColumn"> 增加列 </el-button>
-						<el-button icon="ele-Plus" @click="showGenDialog"> 生成实体 </el-button>
+						<el-button icon="ele-CirclePlus" @click="showAddColumn"> 增加列 </el-button>
+						<el-button icon="ele-CirclePlus" @click="showGenDialog"> 生成实体 </el-button>
 						<el-popover placement="bottom" title="🔔提示" :width="220" trigger="hover" content="如果是刚刚生成的实体，请重启后台服务后再生成种子。">
 							<template #reference>
-								<el-button icon="ele-Plus" @click="showGenSeedDataDialog"> 生成种子 </el-button>
+								<el-button icon="ele-CirclePlus" @click="showGenSeedDataDialog"> 生成种子 </el-button>
 							</template>
 						</el-popover>
 					</el-button-group>
-					<el-button icon="ele-View" type="primary" @click="visualTable" plain> 可视化 </el-button>
+					<el-button icon="ele-Refresh" type="warning" @click="handleInitTableAndSeedData"> 初始化库表结构及种子数据 </el-button>
+					<el-button icon="ele-View" type="primary" plain @click="visualTable"> 库表关系可视化 </el-button>
 				</template>
 				<template #toolbar_tools> </template>
 				<template #empty>
@@ -73,6 +74,7 @@
 		<AddColumn ref="addColumnRef" @handleQueryColumn="handleQueryColumn" />
 		<GenEntity ref="genEntityRef" :applicationNamespaces="state.appNamespaces" />
 		<GenSeedData ref="genSeedDataRef" :applicationNamespaces="state.appNamespaces" />
+		<InitTableAndSeedData ref="initTableAndSeedDataRef" />
 	</div>
 </template>
 
@@ -89,6 +91,7 @@ import AddTable from '/@/views/system/database/component/addTable.vue';
 import AddColumn from '/@/views/system/database/component/addColumn.vue';
 import GenEntity from '/@/views/system/database/component/genEntity.vue';
 import GenSeedData from '/@/views/system/database/component/genSeedData.vue';
+import InitTableAndSeedData from '/@/views/system/database/component/initTableAndSeedData.vue';
 
 import { getAPI } from '/@/utils/axios-utils';
 import { SysDatabaseApi, SysCodeGenApi } from '/@/api-services/api';
@@ -101,6 +104,7 @@ const addTableRef = ref<InstanceType<typeof AddTable>>();
 const addColumnRef = ref<InstanceType<typeof AddColumn>>();
 const genEntityRef = ref<InstanceType<typeof GenEntity>>();
 const genSeedDataRef = ref<InstanceType<typeof GenSeedData>>();
+const initTableAndSeedDataRef = ref<InstanceType<typeof InitTableAndSeedData>>();
 const router = useRouter();
 const state = reactive({
 	loading: false,
@@ -335,6 +339,15 @@ const handleDeleteColumn = (row: any) => {
 			ElMessage.success('列删除成功');
 		})
 		.catch(() => {});
+};
+
+// 初始化库表结构及种子数据
+const handleInitTableAndSeedData = () => {
+	if (state.configId == '') {
+		ElMessage({ type: 'error', message: `请选择库名!` });
+		return;
+	}
+	initTableAndSeedDataRef.value?.openDialog(state.configId);
 };
 
 // 可视化表
