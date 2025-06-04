@@ -703,4 +703,96 @@ public static class SqlSugarSetup
             }
         }
     }
+
+    /// <summary>
+    /// 初始化表结构
+    /// </summary>
+    /// <param name="entityNames">实体名称列表</param>
+    public static void InitTables(string configId, List<string> entityNames)
+    {
+        var dbOptions = App.GetConfig<DbConnectionOptions>("DbConnection", true);
+        var config = dbOptions.ConnectionConfigs.FirstOrDefault(u => u.ConfigId.ToString() == configId);
+        var dbProvider = ITenant.GetConnectionScope(config.ConfigId);
+
+        // 初始化表结构之前——系统版本号
+        var (startups, oldVerion, currentVersion) = BeforeInitTable(dbProvider);
+
+        // 初始化表结构
+        var totalWatch = Stopwatch.StartNew(); // 开始总计时
+        Log.Information($"初始化表结构 {config.DbType} - {config.ConfigId}");
+        var entityTypes = App.EffectiveTypes.Where(u => !u.IsInterface && !u.IsAbstract && u.IsClass && u.IsDefined(typeof(SugarTable), false))
+            .Where(u => !u.GetCustomAttributes<IgnoreTableAttribute>().Any())
+            .WhereIF(config.TableSettings.EnableIncreTable, u => u.IsDefined(typeof(IncreTableAttribute), false)).ToList();
+
+        entityTypes = entityTypes.Where(u => entityNames.Contains(u.Name)).ToList();
+
+        // 删除视图再初始化表结构，防止因为视图导致无法同步表结构
+        var viewTypeList = App.EffectiveTypes.Where(u => !u.IsInterface && !u.IsAbstract && u.IsClass && u.GetInterfaces().Any(i => i.HasImplementedRawGeneric(typeof(ISqlSugarView)))).ToList();
+        foreach (var viewType in viewTypeList)
+        {
+            var entityInfo = dbProvider.EntityMaintenance.GetEntityInfo(viewType) ?? throw new Exception("获取视图实体配置有误");
+            if (dbProvider.DbMaintenance.GetViewInfoList(false).Any(it => it.Name.EqualIgnoreCase(entityInfo.DbTableName)))
+                dbProvider.DbMaintenance.DropView(entityInfo.DbTableName);
+        }
+
+        int taskIndex = 0, size = entityTypes.Count;
+        var taskList = entityTypes.Select(entityType => Task.Run(() =>
+        {
+            var stopWatch = Stopwatch.StartNew(); // 开始计时
+
+            dbProvider.InitTable(entityType); // 初始化表结构
+
+            stopWatch.Stop(); // 停止计时
+
+            Console.ForegroundColor = ConsoleColor.Green;
+            Console.WriteLine($"初始化表 {entityType,-64} ({config.ConfigId} - {Interlocked.Increment(ref taskIndex):D003}/{size:D003}) 耗时：{stopWatch.ElapsedMilliseconds} ms");
+        }));
+        Task.WaitAll(taskList.ToArray());
+
+        totalWatch.Stop(); // 停止总计时
+        Console.ForegroundColor = ConsoleColor.Green;
+        Console.WriteLine($"初始化表结构 {config.DbType} - {config.ConfigId} 总耗时：{totalWatch.ElapsedMilliseconds} ms");
+
+
+        // 初始化种子数据之后——系统版本号
+        AfterInitSeed(dbProvider, startups, oldVerion, currentVersion);
+    }
+
+    /// <summary>
+    /// 初始化种子数据
+    /// </summary>
+    /// <param name="entityNames">实体名称列表</param>
+    public static void InitSeedData(string configId, List<string> entityNames)
+    {
+        var dbOptions = App.GetConfig<DbConnectionOptions>("DbConnection", true);
+        var config = dbOptions.ConnectionConfigs.FirstOrDefault(u => u.ConfigId.ToString() == configId);
+        var dbProvider = ITenant.GetConnectionScope(config.ConfigId);
+
+        var totalWatch = Stopwatch.StartNew(); // 开始总计时
+        Log.Information($"初始化种子数据 {dbProvider.CurrentConnectionConfig.DbType} - {dbProvider.CurrentConnectionConfig.ConfigId}");
+        var seedDataTypes = App.EffectiveTypes.Where(u => !u.IsInterface && !u.IsAbstract && u.IsClass && u.GetInterfaces().Any(i => i.HasImplementedRawGeneric(typeof(ISqlSugarEntitySeedData<>))))
+            .Where(u => !u.IsDefined(typeof(TenantSeedAttribute), false))
+            .OrderBy(u => u.GetCustomAttributes(typeof(SeedDataAttribute), false).Length > 0 ? ((SeedDataAttribute)u.GetCustomAttributes(typeof(SeedDataAttribute), false)[0]).Order : 0).ToList();
+
+        seedDataTypes = seedDataTypes.Where(u => entityNames.Contains(u.Name)).ToList();
+
+        int taskIndex = 0, size = seedDataTypes.Count;
+        foreach (var seedType in seedDataTypes)
+        {
+            var stopWatch = Stopwatch.StartNew(); // 开始计时
+
+            // 初始化种子数据
+            var tuple = dbProvider.InitTableSeedData(seedType);
+            if (tuple == null) continue;
+
+            stopWatch.Stop(); // 停止计时
+
+            Console.ForegroundColor = ConsoleColor.Green;
+            Console.WriteLine($"初始化种子数据 {seedType.FullName,-58} ({dbProvider.CurrentConnectionConfig.ConfigId} - {Interlocked.Increment(ref taskIndex):D003}/{size:D003}，数据量：{tuple.Value.Item1:D003}，新增 {tuple.Value.Item2:D003} 条记录，更新 {tuple.Value.Item3:D003} 条记录，耗时：{stopWatch.ElapsedMilliseconds:N0} ms)");
+        }
+
+        totalWatch.Stop(); // 停止总计时
+        Console.ForegroundColor = ConsoleColor.Green;
+        Console.WriteLine($"初始化种子数据 {dbProvider.CurrentConnectionConfig.DbType} - {dbProvider.CurrentConnectionConfig.ConfigId} 总耗时：{totalWatch.ElapsedMilliseconds:N0} ms");
+    }
 }
