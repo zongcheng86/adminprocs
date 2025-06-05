@@ -30,6 +30,7 @@ public class SysLogDiffService : IDynamicApiController, ITransient
         return await _sysLogDiffRep.AsQueryable()
             .WhereIF(!string.IsNullOrWhiteSpace(input.StartTime.ToString()), u => u.CreateTime >= input.StartTime)
             .WhereIF(!string.IsNullOrWhiteSpace(input.EndTime.ToString()), u => u.CreateTime <= input.EndTime)
+            .IgnoreColumns(u => new { u.BeforeData, u.AfterData })
             .OrderBy(u => u.CreateTime, OrderByType.Desc)
             .ToPagedListAsync(input.Page, input.PageSize);
     }
@@ -44,4 +45,15 @@ public class SysLogDiffService : IDynamicApiController, ITransient
     {
         return await _sysLogDiffRep.GetByIdAsync(id);
     }
+
+    ///// <summary>
+    ///// 清空差异日志 🔖
+    ///// </summary>
+    ///// <returns></returns>
+    //[ApiDescriptionSettings(Name = "Clear"), HttpPost]
+    //[DisplayName("清空差异日志")]
+    //public void Clear()
+    //{
+    //    _sysLogDiffRep.AsSugarClient().DbMaintenance.TruncateTable<SysLogDiff>();
+    //}
 }

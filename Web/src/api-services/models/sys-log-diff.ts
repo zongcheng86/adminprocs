@@ -93,12 +93,20 @@ export interface SysLogDiff {
     tenantId?: number | null;
 
     /**
-     * 差异数据
+     * 操作前记录
      *
      * @type {string}
      * @memberof SysLogDiff
      */
-    diffData?: string | null;
+    beforeData?: string | null;
+
+    /**
+     * 操作后记录
+     *
+     * @type {string}
+     * @memberof SysLogDiff
+     */
+    afterData?: string | null;
 
     /**
      * Sql
@@ -109,7 +117,7 @@ export interface SysLogDiff {
     sql?: string | null;
 
     /**
-     * 参数  手动传入的参数
+     * 参数（手动传入的参数）
      *
      * @type {string}
      * @memberof SysLogDiff
