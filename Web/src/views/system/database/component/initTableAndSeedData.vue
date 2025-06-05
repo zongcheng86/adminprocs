@@ -116,7 +116,7 @@ const handleInitTable = async () => {
 		optionsEntity.loading = true;
 		const params = {
 			configId: state.configId,
-			entityNames: state.entitySelectedRows.map((row) => row.name),
+			entityNames: state.entitySelectedRows.map((row) => row.entityName),
 		};
 		await getAPI(SysDatabaseApi).apiSysDatabaseInitTablePost(params);
 		ElMessage.success('初始化表结构操作成功');
