@@ -9,6 +9,7 @@ namespace Admin.NET.Core;
 /// <summary>
 /// 系统用户角色表种子数据
 /// </summary>
+[IgnoreUpdateSeed]
 public class SysUserRoleSeedData : ISqlSugarEntitySeedData<SysUserRole>
 {
     /// <summary>

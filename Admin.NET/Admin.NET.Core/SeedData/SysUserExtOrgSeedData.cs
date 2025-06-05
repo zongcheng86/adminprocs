@@ -9,6 +9,7 @@ namespace Admin.NET.Core;
 /// <summary>
 /// 系统用户扩展机构表种子数据
 /// </summary>
+[IgnoreUpdateSeed]
 public class SysUserExtOrgSeedData : ISqlSugarEntitySeedData<SysUserExtOrg>
 {
     /// <summary>

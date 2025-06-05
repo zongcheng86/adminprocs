@@ -9,6 +9,7 @@ namespace Admin.NET.Core;
 /// <summary>
 /// 系统租户表种子数据
 /// </summary>
+[IgnoreUpdateSeed]
 public class SysTenantSeedData : ISqlSugarEntitySeedData<SysTenant>
 {
     /// <summary>

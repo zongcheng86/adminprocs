@@ -9,6 +9,7 @@ namespace Admin.NET.Core;
 /// <summary>
 /// 系统通知公告表种子数据
 /// </summary>
+[IgnoreUpdateSeed]
 public class SysNoticeSeedData : ISqlSugarEntitySeedData<SysNotice>
 {
     /// <summary>

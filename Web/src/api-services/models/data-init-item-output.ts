@@ -27,6 +27,12 @@ export interface DataInitItemOutput {
     name?: string | null;
 
     /**
+     * @type {number}
+     * @memberof DataInitItemOutput
+     */
+    count?: number;
+
+    /**
      * @type {string}
      * @memberof DataInitItemOutput
      */

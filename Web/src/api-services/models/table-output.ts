@@ -69,6 +69,14 @@ export interface TableOutput {
     tableComment?: string | null;
 
     /**
+     * 表字段个数
+     *
+     * @type {number}
+     * @memberof TableOutput
+     */
+    columnCount?: number;
+
+    /**
      * 程序集名称
      *
      * @type {string}

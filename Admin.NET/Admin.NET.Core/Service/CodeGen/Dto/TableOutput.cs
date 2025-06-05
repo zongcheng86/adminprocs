@@ -42,6 +42,11 @@ public class TableOutput
     public string TableComment { get; set; }
 
     /// <summary>
+    /// 表字段个数
+    /// </summary>
+    public int ColumnCount { get; set; }    
+
+    /// <summary>
     /// 程序集名称
     /// </summary>
     public string AssemblyName { get; set; }

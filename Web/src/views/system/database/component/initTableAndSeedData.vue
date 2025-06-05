@@ -9,6 +9,9 @@
 								初始化表结构<span v-if="state.entitySelectedRows.length > 0">({{ state.entitySelectedRows.length }})</span>
 							</el-button>
 						</template>
+						<template #row_columnCount="{ row }">
+							<el-tag type="primary"> {{ row.columnCount }} </el-tag>
+						</template>
 					</vxe-grid>
 				</pane>
 
@@ -18,6 +21,9 @@
 							<el-button type="warning" icon="ele-Refresh" @click="handleInitSeedData">
 								初始化种子数据<span v-if="state.seedSelectedRows.length > 0">({{ state.seedSelectedRows.length }})</span>
 							</el-button>
+						</template>
+						<template #row_count="{ row }">
+							<el-tag type="primary"> {{ row.count }} </el-tag>
 						</template>
 					</vxe-grid>
 				</pane>
@@ -57,10 +63,11 @@ const optionsEntity = useVxeTable(
 		columns: [
 			{ type: 'checkbox', width: 40, fixed: 'left' },
 			{ type: 'seq', title: '序号', width: 50, fixed: 'left' },
-			{ field: 'entityName', title: '实体名称', showOverflow: 'tooltip', sortable: false },
-			{ field: 'tableName', title: '表名称', showOverflow: 'tooltip', sortable: false },
-			{ field: 'tableComment', title: '描述', showOverflow: 'tooltip', sortable: false },
-			{ field: 'assemblyName', title: '程序集', showOverflow: 'tooltip', sortable: false },
+			{ field: 'entityName', title: '实体名称', showOverflow: 'tooltip', align: 'left' },
+			{ field: 'tableName', title: '库表名称', showOverflow: 'tooltip', align: 'left' },
+			{ field: 'tableComment', title: '描述', showOverflow: 'tooltip', align: 'left' },
+			{ field: 'columnCount', title: '字段个数', showOverflow: 'tooltip', slots: { default: 'row_columnCount' } },
+			{ field: 'assemblyName', title: '所属程序集', showOverflow: 'tooltip', align: 'left' },
 		],
 	},
 	{
@@ -128,9 +135,10 @@ const optionsSeed = useVxeTable(
 		columns: [
 			{ type: 'checkbox', width: 40, fixed: 'left' },
 			{ type: 'seq', title: '序号', width: 50, fixed: 'left' },
-			{ field: 'name', title: '种子名称', showOverflow: 'tooltip', sortable: false },
-			{ field: 'description', title: '描述', showOverflow: 'tooltip', sortable: false },
-			{ field: 'assemblyName', title: '程序集', showOverflow: 'tooltip', sortable: false },
+			{ field: 'name', title: '种子名称', showOverflow: 'tooltip', align: 'left' },
+			{ field: 'description', title: '描述', showOverflow: 'tooltip', align: 'left' },
+			{ field: 'count', title: '种子个数', showOverflow: 'tooltip', slots: { default: 'row_count' } },
+			{ field: 'assemblyName', title: '所属程序集', showOverflow: 'tooltip', align: 'left' },
 		],
 	},
 	{

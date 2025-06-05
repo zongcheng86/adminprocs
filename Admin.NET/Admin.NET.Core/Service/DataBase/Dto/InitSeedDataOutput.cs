@@ -10,6 +10,8 @@ public class DataInitItemOutput
 {
     public string Name { get; set; }
 
+    public int Count { get; set; }
+
     public string AssemblyName { get; set; }
 
     public string Description { get; set; }

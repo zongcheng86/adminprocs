@@ -181,8 +181,9 @@ public class SysCodeGenService : IDynamicApiController, ITransient
 
         var config = _dbConnectionOptions.ConnectionConfigs.FirstOrDefault(u => configId.Equals(u.ConfigId));
 
-        IEnumerable<EntityInfo> entityInfos = await _codeGenConfigService.GetEntityInfos(); // 获取所有实体定义
-        entityInfos = entityInfos.OrderBy(u => u.EntityName.StartsWith("Sys") ? 1 : 0).ThenBy(u => u.EntityName);
+        // 获取所有实体列表并按照程序集和实体名称进行排序
+        IEnumerable<EntityInfo> entityInfos = await _codeGenConfigService.GetEntityInfos();
+        entityInfos = entityInfos.OrderBy(u => u.Type.Assembly.ManifestModule.Name).ThenBy(u => u.EntityName);
 
         var tableOutputList = new List<TableOutput>();
         foreach (var item in entityInfos)
@@ -205,6 +206,7 @@ public class SysCodeGenService : IDynamicApiController, ITransient
                 EntityName = item.EntityName,
                 TableName = table?.Name,
                 TableComment = item.TableDescription,
+                ColumnCount = item.Type.GetProperties().Length,
                 AssemblyName = item.Type.Assembly.ManifestModule.Name
             });
         }

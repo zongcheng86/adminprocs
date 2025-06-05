@@ -124,18 +124,8 @@ public class SysCodeGenConfigService : IDynamicApiController, ITransient
                 }
             }
         }
-        //var sugarTableType = typeof(SugarTable);
-        //bool IsMyAttribute(Attribute[] o)
-        //{
-        //    foreach (Attribute a in o)
-        //    {
-        //        if (a.GetType() == sugarTableType)
-        //            return true;
-        //    }
-        //    return false;
-        //}
-        Type[] cosType = types.Where(u => u.IsDefined(typeof(SugarTable), false) && !u.GetCustomAttributes<IgnoreTableAttribute>().Any()).ToArray();
 
+        Type[] cosType = types.Where(u => u.IsDefined(typeof(SugarTable), false) && !u.GetCustomAttributes<IgnoreTableAttribute>().Any()).ToArray();
         var entityInfos = new List<EntityInfo>();
         foreach (var ct in cosType)
         {

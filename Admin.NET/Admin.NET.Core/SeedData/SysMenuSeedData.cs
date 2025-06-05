@@ -9,6 +9,7 @@ namespace Admin.NET.Core;
 /// <summary>
 /// 系统菜单表种子数据
 /// </summary>
+[IgnoreUpdateSeed]
 public class SysMenuSeedData : ISqlSugarEntitySeedData<SysMenu>
 {
     /// <summary>

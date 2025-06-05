@@ -9,6 +9,7 @@ namespace Admin.NET.Core.SeedData;
 /// <summary>
 /// 代码生成模板配置表 表种子数据
 /// </summary>
+[IgnoreUpdateSeed]
 public class SysCodeGenTemplateSeedData : ISqlSugarEntitySeedData<SysCodeGenTemplate>
 {
     /// <summary>

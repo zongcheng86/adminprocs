@@ -562,8 +562,12 @@ public class SysDatabaseService : IDynamicApiController, ITransient
         var outputList = new List<DataInitItemOutput>();
         foreach (var seedDataType in seedDataTypes)
         {
+            var instance = Activator.CreateInstance(seedDataType);
+            var hasDataMethod = seedDataType.GetMethod("HasData");
+            var seedData = ((IEnumerable)hasDataMethod?.Invoke(instance, null))?.Cast<object>().ToArray() ?? [];
+
             var entityType = seedDataType.GetInterfaces().First().GetGenericArguments().First();
-            outputList.Add(new DataInitItemOutput() { Name = seedDataType.Name, AssemblyName = seedDataType.Assembly.ManifestModule.Name, Description = entityType.GetCustomAttribute<SugarTable>().TableDescription + "种子数据" });
+            outputList.Add(new DataInitItemOutput() { Name = seedDataType.Name, Count = seedData.Length, AssemblyName = seedDataType.Assembly.ManifestModule.Name, Description = entityType.GetCustomAttribute<SugarTable>().TableDescription + "种子数据" });
         }
         return outputList;
     }

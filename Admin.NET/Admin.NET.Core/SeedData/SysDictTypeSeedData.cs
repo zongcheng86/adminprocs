@@ -9,6 +9,7 @@ namespace Admin.NET.Core;
 /// <summary>
 /// 系统字典类型表种子数据
 /// </summary>
+[IgnoreUpdateSeed]
 public class SysDictTypeSeedData : ISqlSugarEntitySeedData<SysDictType>
 {
     /// <summary>

@@ -9,6 +9,7 @@ namespace Admin.NET.Core;
 /// <summary>
 /// 系统配置表种子数据
 /// </summary>
+[IgnoreUpdateSeed]
 public class SysConfigSeedData : ISqlSugarEntitySeedData<SysConfig>
 {
     /// <summary>
