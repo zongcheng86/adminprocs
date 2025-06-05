@@ -11,9 +11,9 @@ namespace Admin.NET.Core;
 /// </summary>
 [SugarTable(null, "支付宝交易记录表")]
 [SysTable]
-[SugarIndex("index_{table}_U", nameof(UserId), OrderByType.Asc)]
-[SugarIndex("index_{table}_T", nameof(TradeNo), OrderByType.Asc)]
-[SugarIndex("index_{table}_O", nameof(OutTradeNo), OrderByType.Asc)]
+[SugarIndex("i_sysalipaytransaction_u", nameof(UserId), OrderByType.Asc)]
+[SugarIndex("i_sysalipaytransaction_t", nameof(TradeNo), OrderByType.Asc)]
+[SugarIndex("i_sysalipaytransaction_o", nameof(OutTradeNo), OrderByType.Asc)]
 public class SysAlipayTransaction : EntityBase
 {
     /// <summary>
