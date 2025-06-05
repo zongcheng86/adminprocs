@@ -567,7 +567,15 @@ public class SysDatabaseService : IDynamicApiController, ITransient
             var seedData = ((IEnumerable)hasDataMethod?.Invoke(instance, null))?.Cast<object>().ToArray() ?? [];
 
             var entityType = seedDataType.GetInterfaces().First().GetGenericArguments().First();
-            outputList.Add(new DataInitItemOutput() { Name = seedDataType.Name, Count = seedData.Length, AssemblyName = seedDataType.Assembly.ManifestModule.Name, Description = entityType.GetCustomAttribute<SugarTable>().TableDescription + "种子数据" });
+            var seedDataAtt = seedDataType.GetCustomAttribute<SeedDataAttribute>();
+            outputList.Add(new DataInitItemOutput()
+            {
+                Name = seedDataType.Name,
+                AssemblyName = seedDataType.Assembly.ManifestModule.Name,
+                Order = seedDataAtt != null ? seedDataAtt.Order : 0,
+                Count = seedData.Length,
+                Description = entityType.GetCustomAttribute<SugarTable>().TableDescription + "种子数据"
+            });
         }
         return outputList;
     }
@@ -577,7 +585,7 @@ public class SysDatabaseService : IDynamicApiController, ITransient
     /// </summary>
     /// <param name="input"></param>
     [DisplayName("初始化表结构")]
-    public void InitTable(InitTableSeedDataInput input)
+    public void InitTable(InitTableInput input)
     {
         if (!_userManager.SuperAdmin)
             throw Oops.Oh("只有超管才可以操作！");
@@ -591,13 +599,13 @@ public class SysDatabaseService : IDynamicApiController, ITransient
     /// </summary>
     /// <param name="input"></param>
     [DisplayName("初始化种子数据")]
-    public void InitSeedData(InitTableSeedDataInput input)
+    public void InitSeedData(InitSeedDataInput input)
     {
         if (!_userManager.SuperAdmin)
             throw Oops.Oh("只有超管才可以操作！");
 
         var dbProvider = _db.AsTenant().GetConnectionScope(input.ConfigId);
-        SqlSugarSetup.InitSeedData(dbProvider, false, input.EntityNames);
+        SqlSugarSetup.InitSeedData(dbProvider, false, input.SeedNames);
     }
 
     /// <summary>

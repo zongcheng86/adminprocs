@@ -16,19 +16,25 @@
  * 
  *
  * @export
- * @interface InitTableSeedDataInput
+ * @interface SeedType
  */
-export interface InitTableSeedDataInput {
+export interface SeedType {
 
     /**
      * @type {string}
-     * @memberof InitTableSeedDataInput
+     * @memberof SeedType
      */
-    configId?: string | null;
+    name?: string | null;
 
     /**
-     * @type {Array<string>}
-     * @memberof InitTableSeedDataInput
+     * @type {string}
+     * @memberof SeedType
      */
-    entityNames?: Array<string> | null;
+    assemblyName?: string | null;
+
+    /**
+     * @type {number}
+     * @memberof SeedType
+     */
+    order?: number;
 }

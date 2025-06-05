@@ -137,6 +137,7 @@ const optionsSeed = useVxeTable(
 			{ type: 'seq', title: '序号', width: 50, fixed: 'left' },
 			{ field: 'name', title: '种子名称', showOverflow: 'tooltip', align: 'left' },
 			{ field: 'description', title: '描述', showOverflow: 'tooltip', align: 'left' },
+			{ field: 'order', title: '执行顺序', showOverflow: 'tooltip' },
 			{ field: 'count', title: '种子个数', showOverflow: 'tooltip', slots: { default: 'row_count' } },
 			{ field: 'assemblyName', title: '所属程序集', showOverflow: 'tooltip', align: 'left' },
 		],
@@ -186,7 +187,11 @@ const handleInitSeedData = async () => {
 	try {
 		const params = {
 			configId: state.configId,
-			entityNames: state.seedSelectedRows.map((row) => row.name),
+			seedNames: state.seedSelectedRows.map((row) => ({
+				name: row.name,
+				assemblyName: row.assemblyName,
+				order: row.order,
+			})),
 		};
 		await getAPI(SysDatabaseApi).apiSysDatabaseInitSeedDataPost(params);
 		ElMessage.success('生成种子数据操作成功');

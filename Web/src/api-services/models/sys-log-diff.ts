@@ -133,7 +133,7 @@ export interface SysLogDiff {
     businessData?: string | null;
 
     /**
-     * 差异操作
+     * 操作类型（增删改）
      *
      * @type {string}
      * @memberof SysLogDiff

@@ -524,8 +524,8 @@ public static class SqlSugarSetup
     /// </summary>
     /// <param name="dbProvider"></param>
     /// <param name="enableIncreSeed"></param>
-    /// <param name="entityNames"></param>
-    public static void InitSeedData(SqlSugarScopeProvider dbProvider, bool enableIncreSeed, List<string> entityNames = null)
+    /// <param name="seedTypes"></param>
+    public static void InitSeedData(SqlSugarScopeProvider dbProvider, bool enableIncreSeed, List<SeedType> seedTypes = null)
     {
         var config = dbProvider.CurrentConnectionConfig;
 
@@ -536,9 +536,19 @@ public static class SqlSugarSetup
             .WhereIF(enableIncreSeed, u => u.IsDefined(typeof(IncreSeedAttribute), false))
             .OrderBy(u => u.GetCustomAttributes(typeof(SeedDataAttribute), false).Length > 0 ? ((SeedDataAttribute)u.GetCustomAttributes(typeof(SeedDataAttribute), false)[0]).Order : 0).ToList();
 
-        // 过滤指定实体
-        if (entityNames != null && entityNames.Count > 0)
-            seedDataTypes = seedDataTypes.Where(u => entityNames.Contains(u.Name)).ToList();
+        // 过滤指定程序集种子
+        if (seedTypes != null && seedTypes.Count > 0)
+        {
+            seedTypes = seedTypes.OrderBy(u => u.Order).ToList();
+            var tmpSeedTypes = new List<Type>();
+            foreach (var seedType in seedTypes)
+            {
+                var tmpSeedType = seedDataTypes.FirstOrDefault(u => u.Name == seedType.Name && u.Assembly.ManifestModule.Name == seedType.AssemblyName);
+                if (tmpSeedType != null) tmpSeedTypes.Add(tmpSeedType);
+            }
+            if (tmpSeedTypes.Count > 0)
+                seedDataTypes = tmpSeedTypes;
+        }
 
         // 由于种子数据在应用层存在重写，必须保证应用层种子最后执行（多线程顺序会乱）
         int taskIndex = 0, size = seedDataTypes.Count;

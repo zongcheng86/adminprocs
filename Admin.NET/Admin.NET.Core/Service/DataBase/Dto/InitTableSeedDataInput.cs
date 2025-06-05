@@ -6,9 +6,25 @@
 
 namespace Admin.NET.Core.Service;
 
-public class InitTableSeedDataInput
+public class InitTableInput
 {
     public string ConfigId { get; set; }
 
     public List<string> EntityNames { get; set; }
+}
+
+public class InitSeedDataInput
+{
+    public string ConfigId { get; set; }
+
+    public List<SeedType> SeedNames { get; set; }
+}
+
+public class SeedType
+{
+    public string Name { get; set; }
+
+    public string AssemblyName { get; set; }
+
+    public int Order { get; set; }
 }

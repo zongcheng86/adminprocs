@@ -27,16 +27,22 @@ export interface DataInitItemOutput {
     name?: string | null;
 
     /**
-     * @type {number}
-     * @memberof DataInitItemOutput
-     */
-    count?: number;
-
-    /**
      * @type {string}
      * @memberof DataInitItemOutput
      */
     assemblyName?: string | null;
+
+    /**
+     * @type {number}
+     * @memberof DataInitItemOutput
+     */
+    order?: number;
+
+    /**
+     * @type {number}
+     * @memberof DataInitItemOutput
+     */
+    count?: number;
 
     /**
      * @type {string}
