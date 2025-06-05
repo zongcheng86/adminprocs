@@ -11,8 +11,8 @@ namespace Admin.NET.Core;
 /// </summary>
 [SugarTable(null, "代码生成表")]
 [SysTable]
-[SugarIndex("index_{table}_B", nameof(BusName), OrderByType.Asc)]
-[SugarIndex("index_{table}_T", nameof(TableName), OrderByType.Asc)]
+[SugarIndex("i_{table}_b", nameof(BusName), OrderByType.Asc)]
+[SugarIndex("i_{table}_t", nameof(TableName), OrderByType.Asc)]
 public partial class SysCodeGen : EntityBase
 {
     /// <summary>

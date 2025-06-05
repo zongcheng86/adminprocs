@@ -13,8 +13,8 @@ namespace Admin.NET.Core;
 /// </summary>
 [SugarTable(null, "系统菜单表")]
 [SysTable]
-[SugarIndex("index_{table}_T", nameof(Title), OrderByType.Asc)]
-[SugarIndex("index_{table}_T2", nameof(Type), OrderByType.Asc)]
+[SugarIndex("i_{table}_t1", nameof(Title), OrderByType.Asc)]
+[SugarIndex("i_{table}_t2", nameof(Type), OrderByType.Asc)]
 public partial class SysMenu : EntityBase
 {
     /// <summary>

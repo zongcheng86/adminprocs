@@ -11,7 +11,7 @@ namespace Admin.NET.Core;
 /// </summary>
 [SugarTable(null, "开放接口身份表")]
 [SysTable]
-[SugarIndex("index_{table}_A", nameof(AccessKey), OrderByType.Asc)]
+[SugarIndex("i_{table}_a", nameof(AccessKey), OrderByType.Asc)]
 public partial class SysOpenAccess : EntityBase
 {
     /// <summary>

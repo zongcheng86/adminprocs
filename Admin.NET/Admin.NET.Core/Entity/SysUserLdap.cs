@@ -11,8 +11,8 @@ namespace Admin.NET.Core;
 /// </summary>
 [SugarTable(null, "系统用户域配置表")]
 [SysTable]
-[SugarIndex("index_{table}_A", nameof(Account), OrderByType.Asc)]
-[SugarIndex("index_{table}_U", nameof(UserId), OrderByType.Asc)]
+[SugarIndex("i_{table}_a", nameof(Account), OrderByType.Asc)]
+[SugarIndex("i_{table}_u", nameof(UserId), OrderByType.Asc)]
 public class SysUserLdap : EntityTenant
 {
     /// <summary>

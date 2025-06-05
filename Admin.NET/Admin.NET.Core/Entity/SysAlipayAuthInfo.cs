@@ -11,8 +11,8 @@ namespace Admin.NET.Core;
 /// </summary>
 [SugarTable(null, "支付宝授权记录表")]
 [SysTable]
-[SugarIndex("index_{table}_U", nameof(UserId), OrderByType.Asc)]
-[SugarIndex("index_{table}_T", nameof(OpenId), OrderByType.Asc)]
+[SugarIndex("i_{table}_u", nameof(UserId), OrderByType.Asc)]
+[SugarIndex("i_{table}_o", nameof(OpenId), OrderByType.Asc)]
 public class SysAlipayAuthInfo : EntityBase
 {
     /// <summary>

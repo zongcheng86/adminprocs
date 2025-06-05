@@ -11,9 +11,9 @@ namespace Admin.NET.Core;
 /// </summary>
 [SugarTable(null, "系统机构表")]
 [SysTable]
-[SugarIndex("index_{table}_N", nameof(Name), OrderByType.Asc)]
-[SugarIndex("index_{table}_C", nameof(Code), OrderByType.Asc)]
-[SugarIndex("index_{table}_T", nameof(Type), OrderByType.Asc)]
+[SugarIndex("i_{table}_n", nameof(Name), OrderByType.Asc)]
+[SugarIndex("i_{table}_c", nameof(Code), OrderByType.Asc)]
+[SugarIndex("i_{table}_t", nameof(Type), OrderByType.Asc)]
 public partial class SysOrg : EntityTenant
 {
     /// <summary>

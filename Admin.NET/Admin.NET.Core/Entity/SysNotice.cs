@@ -11,7 +11,7 @@ namespace Admin.NET.Core;
 /// </summary>
 [SugarTable(null, "系统通知公告表")]
 [SysTable]
-[SugarIndex("index_{table}_T", nameof(Type), OrderByType.Asc)]
+[SugarIndex("i_{table}_t", nameof(Type), OrderByType.Asc)]
 public partial class SysNotice : EntityTenant
 {
     /// <summary>

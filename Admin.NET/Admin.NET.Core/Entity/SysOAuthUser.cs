@@ -11,8 +11,8 @@ namespace Admin.NET.Core;
 /// </summary>
 [SugarTable(null, "系统三方用户表")]
 [SysTable]
-[SugarIndex("index_{table}_N", nameof(NickName), OrderByType.Asc)]
-[SugarIndex("index_{table}_M", nameof(Mobile), OrderByType.Asc)]
+[SugarIndex("i_{table}_n", nameof(NickName), OrderByType.Asc)]
+[SugarIndex("i_{table}_m", nameof(Mobile), OrderByType.Asc)]
 public partial class SysOAuthUser : EntityBase
 {
     /// <summary>

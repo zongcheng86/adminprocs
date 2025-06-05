@@ -11,8 +11,8 @@ namespace Admin.NET.Core;
 /// </summary>
 [SugarTable(null, "系统用户表")]
 [SysTable]
-[SugarIndex("index_{table}_A", nameof(Account), OrderByType.Asc)]
-[SugarIndex("index_{table}_P", nameof(Phone), OrderByType.Asc)]
+[SugarIndex("i_{table}_a", nameof(Account), OrderByType.Asc)]
+[SugarIndex("i_{table}_p", nameof(Phone), OrderByType.Asc)]
 public partial class SysUser : EntityTenant
 {
     /// <summary>

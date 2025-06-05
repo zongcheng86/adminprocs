@@ -11,8 +11,8 @@ namespace Admin.NET.Core;
 /// </summary>
 [SugarTable(null, "系统行政地区表")]
 [SysTable]
-[SugarIndex("index_{table}_N", nameof(Name), OrderByType.Asc)]
-[SugarIndex("index_{table}_C", nameof(Code), OrderByType.Asc, IsUnique = true)]
+[SugarIndex("i_{table}_n", nameof(Name), OrderByType.Asc)]
+[SugarIndex("i_{table}_c", nameof(Code), OrderByType.Asc, IsUnique = true)]
 public partial class SysRegion : EntityBaseId
 {
     /// <summary>

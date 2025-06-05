@@ -11,7 +11,7 @@ namespace Admin.NET.Core;
 /// </summary>
 [SugarTable(null, "系统作业信息表")]
 [SysTable]
-[SugarIndex("index_{table}_J", nameof(JobId), OrderByType.Asc)]
+[SugarIndex("i_{table}_j", nameof(JobId), OrderByType.Asc)]
 public partial class SysJobDetail : EntityBaseId
 {
     /// <summary>

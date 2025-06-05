@@ -11,8 +11,8 @@ namespace Admin.NET.Core;
 /// </summary>
 [SugarTable(null, "系统字典类型表")]
 [SysTable]
-[SugarIndex("index_{table}_N", nameof(Name), OrderByType.Asc)]
-[SugarIndex("index_{table}_C", nameof(Code), OrderByType.Asc)]
+[SugarIndex("i_{table}_n", nameof(Name), OrderByType.Asc)]
+[SugarIndex("i_{table}_c", nameof(Code), OrderByType.Asc)]
 public partial class SysDictType : EntityBase
 {
     /// <summary>

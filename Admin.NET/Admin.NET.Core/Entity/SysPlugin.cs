@@ -11,7 +11,7 @@ namespace Admin.NET.Core;
 /// </summary>
 [SugarTable(null, "系统动态插件表")]
 [SysTable]
-[SugarIndex("index_{table}_N", nameof(Name), OrderByType.Asc)]
+[SugarIndex("i_{table}_n", nameof(Name), OrderByType.Asc)]
 public partial class SysPlugin : EntityTenant
 {
     /// <summary>

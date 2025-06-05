@@ -45,9 +45,9 @@ public partial class SysLogDiff : EntityTenant
     public string? BusinessData { get; set; }
 
     /// <summary>
-    /// 差异操作
+    /// 操作类型（增删改）
     /// </summary>
-    [SugarColumn(ColumnDescription = "差异操作", ColumnDataType = StaticConfig.CodeFirst_BigString)]
+    [SugarColumn(ColumnDescription = "操作类型", ColumnDataType = StaticConfig.CodeFirst_BigString)]
     public string? DiffType { get; set; }
 
     /// <summary>
