@@ -59,6 +59,8 @@ export async function loadSysInfo(tenantid: number) {
 		themeConfig.value.i18NSwitch = data.i18NSwitch;
 		// 闲置超时时间
 		themeConfig.value.idleTimeout = data.idleTimeout;
+		// 上线下线通知
+		themeConfig.value.onlineNotice = data.onlineNotice;
 		// 密码加解密公匙
 		window.__env__.VITE_SM_PUBLIC_KEY = data.publicKey;
 

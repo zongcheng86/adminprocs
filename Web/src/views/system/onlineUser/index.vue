@@ -62,19 +62,23 @@
 <script lang="ts" setup>
 import { onMounted, reactive, ref } from 'vue';
 import { ElMessageBox, ElNotification } from 'element-plus';
-import { throttle } from 'lodash-es';
-import { signalR } from './signalR';
 import { VxeGridInstance, VxeGridListeners, VxeGridPropTypes } from 'vxe-table';
 import { useVxeTable } from '/@/hooks/useVxeTableOptionsHook';
+import { useThemeConfig } from '/@/stores/themeConfig';
+import { storeToRefs } from 'pinia';
 import { Local } from '/@/utils/storage';
+import { useI18n } from 'vue-i18n';
+import { throttle } from 'lodash-es';
+import { signalR } from './signalR';
 
 import SendMessage from '/@/views/system/onlineUser/component/sendMessage.vue';
 
 import { getAPI, clearAccessTokens } from '/@/utils/axios-utils';
 import { SysOnlineUserApi, SysAuthApi } from '/@/api-services/api';
 import { SysOnlineUser, PageOnlineUserInput } from '/@/api-services/models';
-import { useI18n } from 'vue-i18n';
 
+const storesThemeConfig = useThemeConfig();
+const { themeConfig } = storeToRefs(storesThemeConfig);
 const { t } = useI18n();
 
 const xGrid = ref<VxeGridInstance>();
@@ -139,7 +143,9 @@ onMounted(async () => {
 			online: data.online,
 			realName: data.realName,
 		};
-		notificationThrottle();
+
+		// 开启上线下线通知
+		if (themeConfig.value.onlineNotice) notificationThrottle();
 
 		// // 自动查询一次
 		// await handleQuery();

@@ -589,6 +589,7 @@ public class SysTenantService : IDynamicApiController, ITransient
         var passwordExpirationTime = await _sysConfigService.GetConfigValueByCode<int>(ConfigConst.SysPasswordExpirationTime); // 密码有效期
         var i18NSwitch = await _sysConfigService.GetConfigValueByCode<bool>(ConfigConst.SysI18NSwitch); // 开启多语言切换
         var idleTimeout = await _sysConfigService.GetConfigValueByCode<int>(ConfigConst.SysIdleTimeout); // 闲置超时时间
+        var onlineNotice = await _sysConfigService.GetConfigValueByCode<bool>(ConfigConst.SysOnlineNotice); // 上线下线通知
         var publicKey = App.GetConfig<string>("Cryptogram:PublicKey", true); // 获取密码加解密公钥配置
 
         return new
@@ -614,6 +615,7 @@ public class SysTenantService : IDynamicApiController, ITransient
             //CarouselFiles = carouselFiles,
             I18NSwitch = i18NSwitch,
             IdleTimeout = idleTimeout,
+            OnlineNotice = onlineNotice,
         };
     }
 

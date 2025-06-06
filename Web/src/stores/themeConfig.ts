@@ -156,6 +156,8 @@ export const useThemeConfig = defineStore('themeConfig', {
 			i18NSwitch: true,
 			// 闲置超时时间
 			idleTimeout: 0,
+			// 上线下线通知
+			onlineNotice: true,
 		},
 	}),
 	actions: {

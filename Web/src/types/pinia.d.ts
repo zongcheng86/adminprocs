@@ -106,5 +106,6 @@ declare interface ThemeConfigState {
 		passwordExpirationTime?: number; // 是否验证密码有效期
 		i18NSwitch: boolean; // 是否开启多语言切换
 		idleTimeout: number; // 闲置超时时间
+		onlineNotice: boolean; // 上线下线通知
 	};
 }
