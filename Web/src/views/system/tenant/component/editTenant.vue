@@ -54,7 +54,7 @@
 					</el-col>
 					<el-col :xs="24" :sm="24" :md="24" :lg="24" :xl="24" class="mb20">
 						<el-form-item label="绑定域名" :rules="[{ required: true, message: '绑定域名不能为空', trigger: 'blur' }]">
-							<el-input v-model="state.ruleForm.host" placeholder="例如：gitee.com" clearable :value="'https://gitee.com'" />
+							<el-input v-model="state.ruleForm.host" placeholder="例如：https://gitee.com" clearable />
 						</el-form-item>
 					</el-col>
 					<el-col :xs="24" :sm="12" :md="12" :lg="12" :xl="12" class="mb20">
