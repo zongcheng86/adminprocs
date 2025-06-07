@@ -14,14 +14,14 @@
 		</el-dropdown>
 		<el-dropdown v-if="themeConfig.i18NSwitch" :show-timeout="70" :hide-timeout="50" trigger="click" @command="onLanguageChange">
 			<div class="layout-navbars-breadcrumb-user-icon">
-				<FlagIcon :code="currentCountryCode" square :size="12" :title="$t('message.user.title1')" />
+				<span :class="`fi fi-${currentCountryCode}`"></span>
 			</div>
 			<template #dropdown>
 				<el-dropdown-menu>
 					<el-dropdown-item v-for="(value, key) in languageList" :key="key" :command="key" :disabled="state.disabledI18n === key">
 						<div class="flex items-center">
 							<div class="mr-2">
-								<FlagIcon :code="getCountryCode(key)" :size="18" />
+								<span :class="`fi fi-${getCountryCode(key)}`"></span>
 							</div>
 							<div style="margin-left: 10px">
 								{{ value }}
@@ -99,27 +99,27 @@
 
 <script setup lang="ts" name="layoutBreadcrumbUser">
 import { defineAsyncComponent, ref, computed, reactive, onMounted } from 'vue';
-import { useRouter } from 'vue-router';
 import { ElMessageBox, ElMessage, ElNotification } from 'element-plus';
+import { Avatar, CircleCloseFilled, Loading, Lock } from '@element-plus/icons-vue';
+import { useRouter } from 'vue-router';
 import screenfull from 'screenfull';
 import { useI18n } from 'vue-i18n';
 import { storeToRefs } from 'pinia';
 import { useUserInfo } from '/@/stores/userInfo';
 import { useThemeConfig } from '/@/stores/themeConfig';
+import { useRoutesList } from '/@/stores/routesList';
 import other from '/@/utils/other';
 import mittBus from '/@/utils/mitt';
 import { Local, Session } from '/@/utils/storage';
 import { decryptJWT } from '/@/utils/request';
 import Push from 'push.js';
 import { signalR } from '/@/views/system/onlineUser/signalR';
-import { Avatar, CircleCloseFilled, Loading, Lock } from '@element-plus/icons-vue';
+// 多语言
+import { languageList, getCountryCode } from '/@/i18n';
+import '/node_modules/flag-icons/css/flag-icons.min.css';
 
 import { clearAccessTokens, getAPI } from '/@/utils/axios-utils';
 import { SysAuthApi, SysNoticeApi, SysUpgradeApi, SysUserApi } from '/@/api-services/api';
-import { languageList, getCountryCode } from '/@/i18n';
-import FlagIcon from 'vue3-flag-icons';
-import type { CountryCode } from 'vue3-flag-icons';
-import { useRoutesList } from '/@/stores/routesList';
 
 // 引入组件
 const UserNews = defineAsyncComponent(() => import('/@/layout/navBars/topBar/userNews.vue'));
@@ -140,7 +140,7 @@ const searchRef = ref();
 const onlineUserRef = ref();
 const changePasswordRef = ref();
 const upgradeInfoRef = ref();
-const currentCountryCode = ref<CountryCode>(getCountryCode(themeConfig.value.globalI18n));
+const currentCountryCode = ref<string>(getCountryCode(themeConfig.value.globalI18n));
 const state = reactive({
 	isScreenfull: false,
 	disabledI18n: 'zh-cn',

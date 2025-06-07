@@ -51,14 +51,14 @@
 				<div style="cursor: pointer">
 					<el-dropdown @command="onLanguageChange">
 						<div class="layout-navbars-breadcrumb-user-icon">
-							<FlagIcon :code="currentCountryCode" :size="18" :title="$t('message.user.title1')" />
+							<span :class="`fi fi-${currentCountryCode}`"></span>
 						</div>
 						<template #dropdown>
 							<el-dropdown-menu>
 								<el-dropdown-item v-for="(value, key) in languageList" :key="key" :command="key" :disabled="state.disabledI18n === key">
 									<div class="flex items-center">
 										<div class="mr-2">
-											<FlagIcon :code="getCountryCode(key)" :size="18" />
+											<span :class="`fi fi-${getCountryCode(key)}`"></span>
 										</div>
 										<div style="margin-left: 10px">
 											{{ value }}
@@ -94,19 +94,18 @@ import { loadSysInfo } from '/@/utils/sysInfo';
 import { Local } from '/@/utils/storage';
 // 引入多语言
 import { languageList, getCountryCode } from '/@/i18n';
-import FlagIcon from 'vue3-flag-icons';
-import type { CountryCode } from 'vue3-flag-icons';
-const { locale } = useI18n();
+import '/node_modules/flag-icons/css/flag-icons.min.css';
 
 // 引入组件
 const Account = defineAsyncComponent(() => import('/@/views/login/component/account.vue'));
 const Mobile = defineAsyncComponent(() => import('/@/views/login/component/mobile.vue'));
 const Scan = defineAsyncComponent(() => import('/@/views/login/component/scan.vue'));
 
+const { locale } = useI18n();
 const route = useRoute();
 const storesThemeConfig = useThemeConfig();
 const { themeConfig } = storeToRefs(storesThemeConfig);
-const currentCountryCode = ref<CountryCode>(getCountryCode(themeConfig.value.globalI18n));
+const currentCountryCode = ref<string>(getCountryCode(themeConfig.value.globalI18n));
 const state = reactive({
 	tabsActiveName: 'account',
 	isScan: false,
