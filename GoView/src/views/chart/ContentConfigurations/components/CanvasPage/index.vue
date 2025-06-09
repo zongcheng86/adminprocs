@@ -180,7 +180,7 @@ const globalTabList = [
     title: 'VChart主题',
     icon: ColorPaletteIcon,
     render: VChartThemeColor
-  },
+  }
 ]
 
 const previewTypeList = [
