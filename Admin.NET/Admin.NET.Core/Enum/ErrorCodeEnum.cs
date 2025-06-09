@@ -530,9 +530,9 @@ public enum ErrorCodeEnum
     D8000,
 
     /// <summary>
-    /// 不允许的文件类型
+    /// 不允许的文件类型 
     /// </summary>
-    [ErrorCodeItemMetadata("不允许的文件类型")]
+    [ErrorCodeItemMetadata("不允许的文件类型：{0}")]
     D8001,
 
     /// <summary>
