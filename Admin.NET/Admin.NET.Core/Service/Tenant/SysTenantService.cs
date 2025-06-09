@@ -721,7 +721,7 @@ public class SysTenantService : IDynamicApiController, ITransient
             Directory.CreateDirectory(absoluteDirPath);
 
         // 保存轮播图文件
-        var sysFile = await _sysFileService.UploadFile(new UploadFileInput { File = file, FileType = "Carousel", SavePath = path });
+        var sysFile = await _sysFileService.UploadFile(new UploadFileInput { File = file, FileType = "Carousel" });
 
         //// 保存轮播图配置
         //sysFile.BelongId = tenant.Id;

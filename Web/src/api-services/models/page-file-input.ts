@@ -91,14 +91,6 @@ export interface PageFileInput {
     fileName?: string | null;
 
     /**
-     * 文件路径
-     *
-     * @type {string}
-     * @memberof PageFileInput
-     */
-    filePath?: string | null;
-
-    /**
      * 文件后缀
      *
      * @type {string}

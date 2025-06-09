@@ -17,13 +17,9 @@ public class PageFileInput : BasePageInput
     public string FileName { get; set; }
 
     /// <summary>
-    /// 文件路径
-    /// </summary>
-    public string FilePath { get; set; }
-
-    /// <summary>
     /// 文件后缀
     /// </summary>
+    /// <example></example>
     public string? Suffix { get; set; }
 
     /// <summary>
@@ -59,11 +55,13 @@ public class UploadFileInput
     /// <summary>
     /// 文件类别
     /// </summary>
+    /// <example></example>
     public string FileType { get; set; }
 
     /// <summary>
     /// 文件别名
     /// </summary>
+    /// <example></example>
     public string FileAlias { get; set; }
 
     /// <summary>
@@ -72,18 +70,9 @@ public class UploadFileInput
     public bool IsPublic { get; set; } = false;
 
     /// <summary>
-    /// 文件路径
-    /// </summary>
-    public string Path { get; set; }
-
-    /// <summary>
-    /// 文件保存路径
-    /// </summary>
-    public string SavePath { get; set; }
-
-    /// <summary>
     /// 允许格式：.jpeg.jpg.png.bmp.gif.tif
     /// </summary>
+    /// <example></example>
     public string AllowSuffix { get; set; }
 }
 
@@ -105,25 +94,23 @@ public class UploadFileFromBase64Input
     /// <summary>
     /// 文件类型( "image/jpeg",)
     /// </summary>
+    /// <example></example>
     public string ContentType { get; set; }
 
     /// <summary>
     /// 文件类别
     /// </summary>
+    /// <example></example>
     public string FileType { get; set; }
 
     /// <summary>
     /// 文件别名
     /// </summary>
+    /// <example></example>
     public string FileAlias { get; set; }
 
     /// <summary>
     /// 是否公开
     /// </summary>
     public bool IsPublic { get; set; } = false;
-
-    /// <summary>
-    /// 保存路径
-    /// </summary>
-    public string Path { get; set; }
 }
