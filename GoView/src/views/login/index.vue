@@ -17,6 +17,13 @@
     </div>
     <layout-header></layout-header>
     <div class="go-login">
+      <div class="go-login-titleBox">
+        <img :src="getImageUrl2()" />
+        <div class="go-login-titleBox-right">
+          <n-a style="font-size: 28px; font-weight: 700">{{ sysinfo?.viceTitle }}</n-a>
+          <n-a>{{ sysinfo?.viceDesc }}</n-a>
+        </div>
+      </div>
       <div class="go-login-carousel">
         <n-carousel autoplay dot-type="line" :interval="Number(carouselInterval)">
           <img
@@ -33,7 +40,7 @@
           <n-collapse-transition :appear="true" :show="show">
             <n-card class="login-account-card" :title="$t('login.desc')">
               <div class="login-account-top">
-                <img class="login-account-top-logo" src="~@/assets/images/login/input.png" alt="展示图片" />
+                <img class="login-account-top-logo" :src="getImageUrl2()" alt="展示图片" />
               </div>
               <n-form ref="formRef" label-placement="left" size="large" :model="formInline" :rules="rules">
                 <n-form-item path="username">
@@ -87,7 +94,7 @@
     </div>
 
     <div class="go-login-box-footer">
-      <layout-footer></layout-footer>
+      <layout-footer :sysinfo="sysinfo"></layout-footer>
     </div>
   </div>
 </template>
@@ -106,7 +113,7 @@ import { PageEnum } from '@/enums/pageEnum'
 import { StorageEnum } from '@/enums/storageEnum'
 import { icon } from '@/plugins'
 import { routerTurnByName } from '@/utils'
-import { loginApi } from '@/api/path'
+import { loginApi, sysInfoApi } from '@/api/path'
 
 const { PersonOutlineIcon, LockClosedOutlineIcon } = icon.ionicons5
 
@@ -116,6 +123,8 @@ const autoLogin = ref(true)
 const show = ref(false)
 const showBg = ref(false)
 const systemStore = useSystemStore()
+const sysinfo = ref()
+const basePath = import.meta.env.VITE_PRO_PATH
 
 const t = window['$t']
 
@@ -149,6 +158,12 @@ const bgList = ref(['bar_y', 'bar_x', 'line_gradient', 'line', 'funnel', 'heatma
 // 处理url获取
 const getImageUrl = (name: string, folder: string) => {
   return new URL(`../../assets/images/${folder}/${name}.png`, import.meta.url).href
+}
+
+// 处理服务器URL
+const getImageUrl2 = () => {
+  var logo = import.meta.env.VITE_PRO_PATH + sysinfo.value?.logo
+  return logo
 }
 
 // 打乱图片顺序
@@ -194,7 +209,7 @@ const handleSubmit = async (e: Event) => {
   })
 }
 
-onMounted(() => {
+onMounted(async () => {
   setTimeout(() => {
     show.value = true
   }, 300)
@@ -204,6 +219,11 @@ onMounted(() => {
   }, 100)
 
   shuffleHandle()
+
+  // 获取系统信息
+  const res = await sysInfoApi()
+  sysinfo.value = res?.data
+  console.log(res)
 })
 </script>
 
@@ -320,6 +340,23 @@ $carousel-image-height: 60vh;
   }
   .go-login-box-footer {
     position: relative;
+  }
+}
+
+.go-login-titleBox {
+  position: fixed;
+  top: 8%;
+  left: 2%;
+  display: flex;
+  img {
+    width: 80px;
+    height: 80px;
+  }
+  &-right {
+    margin-left: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
   }
 }
 </style>

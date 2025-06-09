@@ -16,14 +16,17 @@ public class GoViewSysService : IDynamicApiController
     private readonly SqlSugarRepository<SysUser> _sysUserRep;
     private readonly SysAuthService _sysAuthService;
     private readonly SysCacheService _sysCacheService;
+    private readonly SysTenantService _sysTenantService;
 
     public GoViewSysService(SqlSugarRepository<SysUser> sysUserRep,
         SysAuthService sysAuthService,
-        SysCacheService sysCacheService)
+        SysCacheService sysCacheService,
+        SysTenantService sysTenantService)
     {
         _sysUserRep = sysUserRep;
         _sysAuthService = sysAuthService;
         _sysCacheService = sysCacheService;
+        _sysTenantService = sysTenantService;
     }
 
     /// <summary>
@@ -89,5 +92,16 @@ public class GoViewSysService : IDynamicApiController
     public Task<GoViewOssUrlOutput> GetOssInfo()
     {
         return Task.FromResult(new GoViewOssUrlOutput { BucketURL = "" });
+    }
+
+    /// <summary>
+    /// 获取系统基本信息 🔖
+    /// </summary>
+    /// <returns></returns>
+    [AllowAnonymous]
+    [DisplayName("获取系统基本信息")]
+    public async Task<dynamic> GetSysInfo([FromQuery] long tenantId)
+    {
+        return await _sysTenantService.GetSysInfo(tenantId);
     }
 }

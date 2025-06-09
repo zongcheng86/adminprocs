@@ -37,3 +37,18 @@ export const ossUrlApi = async (data: object) => {
     httpErrorHandle()
   }
 }
+
+// * 获取系统基本信息
+export const sysInfoApi = async () => {
+  try {
+    const res = await http(RequestHttpEnum.GET)<{
+      /**
+       * 租户Id
+       */
+      tenantId?: 0
+    }>(`${ModuleTypeEnum.SYSTEM}/sysInfo`)
+    return res
+  } catch (err) {
+    httpErrorHandle()
+  }
+}

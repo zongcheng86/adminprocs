@@ -1,9 +1,13 @@
 <template>
   <n-layout-header bordered class="go-header">
     <header class="go-header-box" :class="{ 'is-project': isProject }">
+      <n-space v-if="isProject" style="padding-top: 13px">
+        <project-layout-create :collapsed="collapsed"></project-layout-create>
+      </n-space>
+      <n-space vertical class="go-project-sider-top"> </n-space>
       <div class="header-item left">
         <n-space>
-          <slot name="left"></slot>
+          <slot name="left"> </slot>
         </n-space>
       </div>
       <div class="header-item center">
@@ -23,13 +27,16 @@
 </template>
 
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, ref } from 'vue'
 import { useRoute } from 'vue-router'
 import { GoThemeSelect } from '@/components/GoThemeSelect'
 import { GoLangSelect } from '@/components/GoLangSelect'
 import { ThemeColorSelect } from '@/components/Pages/ThemeColorSelect'
 import { PageEnum } from '@/enums/pageEnum'
+// E:\信墨\养老\SmartElder\GoView\src\views\project\layout\components\ProjectLayoutCreate\index.vue
+import { ProjectLayoutCreate } from '@/views/project/layout/components/ProjectLayoutCreate/index'
 
+const collapsed = ref<boolean>(false)
 const route = useRoute()
 
 const isProject = computed(() => {
