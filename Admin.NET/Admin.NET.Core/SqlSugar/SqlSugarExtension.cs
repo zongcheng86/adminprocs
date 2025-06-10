@@ -318,7 +318,7 @@ public static class SqlSugarExtension
 
     #endregion 动态查询扩展方法
 
-    #region 切换数据库
+    #region 初始化库表结构和种子数据
 
     /// <summary>
     /// 初始化表实体
@@ -418,16 +418,16 @@ public static class SqlSugarExtension
         }
 
         // 若实体包含Id字段，则设置为当前租户Id递增1
-        var idProp = entityType.GetProperty(nameof(EntityBaseId.Id));
+        var idProperty = entityType.GetProperty(nameof(EntityBaseId.Id));
         var entityInfo = dbProvider.EntityMaintenance.GetEntityInfo(entityType);
-        if (idProp != null && entityInfo.Columns.Any(u => u.PropertyName == nameof(EntityBaseId.Id)))
+        if (idProperty != null && idProperty.PropertyType == typeof(long) && entityInfo.Columns.Any(u => u.PropertyName == nameof(EntityBaseId.Id)))
         {
             var seedId = config.ConfigId.ToLong();
             foreach (var sd in seedData)
             {
-                var id = idProp!.GetValue(sd, null);
+                var id = idProperty!.GetValue(sd, null);
                 if (id == null || id.ToString() == "0" || string.IsNullOrWhiteSpace(id.ToString()))
-                    idProp.SetValue(sd, ++seedId);
+                    idProperty.SetValue(sd, ++seedId);
             }
         }
 
@@ -476,7 +476,7 @@ public static class SqlSugarExtension
         return (total, insertCount, updateCount);
     }
 
-    #endregion 切换数据库
+    #endregion 初始化库表结构和种子数据
 
     #region 视图操作
 
