@@ -110,6 +110,7 @@ import { Local } from '/@/utils/storage';
 import XEUtils from 'xe-utils';
 import { Splitpanes, Pane } from 'splitpanes';
 import 'splitpanes/dist/splitpanes.css';
+import { useI18n } from 'vue-i18n';
 
 import OrgTree from '/@/views/system/org/component/orgTree.vue';
 import EditUser from '/@/views/system/user/component/editUser.vue';
@@ -118,10 +119,8 @@ import ModifyRecord from '/@/components/table/modifyRecord.vue';
 import { getAPI } from '/@/utils/axios-utils';
 import { SysUserApi, SysOrgApi } from '/@/api-services/api';
 import { SysOrg, PageTenantInput, UserOutput, UpdateUserInput } from '/@/api-services/models';
-import { useI18n } from 'vue-i18n';
 
 const { t } = useI18n();
-
 const xGrid = ref<VxeGridInstance>();
 // const treeRef = ref<InstanceType<typeof OrgTree>>();
 const editUserRef = ref<InstanceType<typeof EditUser>>();

@@ -7,6 +7,7 @@ export default {
 		button: '按钮',
 		query: '查询',
 		reset: '重置',
+		view: '查看',
 		add: '新增',
 		allExpand: '全部展开',
 		allFold: '全部折叠',

@@ -7,6 +7,7 @@ export default {
 		button: 'Button',
 		query: 'Query',
 		reset: 'Reset',
+		view: 'view',
 		add: 'Add',
 		allExpand: 'Expand All',
 		allFold: 'Collapse All',

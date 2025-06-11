@@ -133,11 +133,11 @@
 <script lang="ts" setup name="sysPluginCore">
 import { onMounted, reactive, ref } from 'vue';
 import { ElMessageBox, ElMessage, UploadInstance } from 'element-plus';
+import { auth } from '/@/utils/authFunction';
 
 import EditPlugin from './component/editPluginSetting.vue';
 import DetailsPluginDialog from './component/detailsPluginDialog.vue';
 
-import { auth } from '/@/utils/authFunction';
 import { getAPI } from '/@/utils/axios-utils';
 import { SysPluginCoreApi } from '/@/api-plugins/pluginCore/api';
 import { SysPluginCore } from '/@/api-plugins/pluginCore/models';

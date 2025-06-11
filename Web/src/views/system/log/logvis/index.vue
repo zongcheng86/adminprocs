@@ -94,7 +94,7 @@
 			</vxe-grid>
 		</el-card>
 
-		<VisMap ref="mapRef" :title="state.title"/>
+		<VisMap ref="mapRef" :title="state.title" />
 	</div>
 </template>
 

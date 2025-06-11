@@ -148,15 +148,7 @@ import ModifyRecord from '/@/components/table/modifyRecord.vue';
 
 import { getAPI } from '/@/utils/axios-utils';
 import { SysDictTypeApi, SysDictDataApi } from '/@/api-services/api';
-import {
-	SysDictType,
-	PageDictTypeInput,
-	SysDictData,
-	PageDictDataInput,
-	UpdateDictDataInput,
-	AccountTypeEnum
-} from '/@/api-services/models';
-import {auth} from "/@/utils/authFunction";
+import { SysDictType, PageDictTypeInput, SysDictData, PageDictDataInput, UpdateDictDataInput, AccountTypeEnum } from '/@/api-services/models';
 
 const userInfo = useUserInfo().userInfos;
 const xGridDictType = ref<VxeGridInstance>();

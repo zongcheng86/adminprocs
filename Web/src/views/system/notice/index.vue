@@ -76,6 +76,7 @@ import commonFunction from '/@/utils/commonFunction';
 import { VxeGridInstance, VxeGridListeners, VxeGridPropTypes } from 'vxe-table';
 import { useVxeTable } from '/@/hooks/useVxeTableOptionsHook';
 import { Local } from '/@/utils/storage';
+import { useI18n } from 'vue-i18n';
 
 import EditNotice from '/@/views/system/notice/component/editNotice.vue';
 import ModifyRecord from '/@/components/table/modifyRecord.vue';
@@ -83,10 +84,8 @@ import ModifyRecord from '/@/components/table/modifyRecord.vue';
 import { getAPI } from '/@/utils/axios-utils';
 import { SysNoticeApi } from '/@/api-services/api';
 import { SysNotice, PageNoticeInput } from '/@/api-services/models';
-import { useI18n } from 'vue-i18n';
 
 const i18n = useI18n();
-
 const xGrid = ref<VxeGridInstance>();
 const editNoticeRef = ref<InstanceType<typeof EditNotice>>();
 const { removeHtml } = commonFunction();

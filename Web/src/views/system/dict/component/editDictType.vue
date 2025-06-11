@@ -56,8 +56,8 @@ import { reactive, ref } from 'vue';
 
 import { getAPI } from '/@/utils/axios-utils';
 import { SysDictTypeApi } from '/@/api-services/api';
-import {AccountTypeEnum, UpdateDictTypeInput} from '/@/api-services/models';
-import {useUserInfo} from "/@/stores/userInfo";
+import { AccountTypeEnum, UpdateDictTypeInput } from '/@/api-services/models';
+import { useUserInfo } from '/@/stores/userInfo';
 
 const props = defineProps({
 	title: String,
