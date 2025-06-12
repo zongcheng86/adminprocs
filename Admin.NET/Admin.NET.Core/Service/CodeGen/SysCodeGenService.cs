@@ -114,9 +114,7 @@ public class SysCodeGenService : IDynamicApiController, ITransient
         var templateRelations = GetCodeGenTemplateRelation(codeGen.Id, input.CodeGenTemplateIds);
         codeGen.CodeGenTemplateRelations = templateRelations;
         //await _db.Updateable(codeGen).ExecuteCommandAsync();
-        await _db.UpdateNav(codeGen)
-            .Include(t => t.CodeGenTemplateRelations)
-            .ExecuteCommandAsync();
+        await _db.UpdateNav(codeGen).Include(t => t.CodeGenTemplateRelations).ExecuteCommandAsync();
 
         // 更新配置表
         _codeGenConfigService.AddList(_codeGenConfigService.GetColumnList(input.Adapt<AddCodeGenInput>()), codeGen);
