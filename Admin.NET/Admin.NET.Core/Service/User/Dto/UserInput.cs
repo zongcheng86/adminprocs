@@ -7,13 +7,6 @@
 namespace Admin.NET.Core.Service;
 
 /// <summary>
-/// 设置用户状态输入参数
-/// </summary>
-public class UserInput : BaseStatusInput
-{
-}
-
-/// <summary>
 /// 获取用户分页列表输入参数
 /// </summary>
 public class PageUserInput : BasePageInput
@@ -122,11 +115,4 @@ public class ChangePwdInput
     /// </summary>
     [Required(ErrorMessage = "新密码不能为空"), MinLength(5, ErrorMessage = "密码需要大于5个字符")]
     public string PasswordNew { get; set; }
-}
-
-/// <summary>
-/// 解除登录锁定输入参数
-/// </summary>
-public class UnlockLoginInput : BaseIdInput
-{
 }

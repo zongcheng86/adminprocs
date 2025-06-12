@@ -17,13 +17,11 @@ import { Configuration } from '../configuration';
 // Some imports not used depending on template conditions
 // @ts-ignore
 import { BASE_PATH, COLLECTION_FORMATS, RequestArgs, BaseAPI, RequiredError } from '../base';
-import { AddUpgradeInput } from '../models';
 import { AdminNETResultSqlSugarPagedListSysUpgrade } from '../models';
 import { AdminNETResultSysUpgrade } from '../models';
-import { DeleteUpgradeInput } from '../models';
+import { BaseIdInput } from '../models';
 import { PageUpgradeInput } from '../models';
-import { UpdateUpgradeInput } from '../models';
-import { UpgradeInput } from '../models';
+import { SysUpgrade } from '../models';
 /**
  * SysUpgradeApi - axios parameter creator
  * @export
@@ -33,11 +31,11 @@ export const SysUpgradeApiAxiosParamCreator = function (configuration?: Configur
         /**
          * 
          * @summary 增加系统更新日志 🔖
-         * @param {AddUpgradeInput} [body] 
+         * @param {SysUpgrade} [body] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        apiSysUpgradeAddPost: async (body?: AddUpgradeInput, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
+        apiSysUpgradeAddPost: async (body?: SysUpgrade, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
             const localVarPath = `/api/sysUpgrade/add`;
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, 'https://example.com');
@@ -81,11 +79,11 @@ export const SysUpgradeApiAxiosParamCreator = function (configuration?: Configur
         /**
          * 
          * @summary 删除系统更新日志 🔖
-         * @param {DeleteUpgradeInput} [body] 
+         * @param {BaseIdInput} [body] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        apiSysUpgradeDeletePost: async (body?: DeleteUpgradeInput, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
+        apiSysUpgradeDeletePost: async (body?: BaseIdInput, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
             const localVarPath = `/api/sysUpgrade/delete`;
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, 'https://example.com');
@@ -220,11 +218,11 @@ export const SysUpgradeApiAxiosParamCreator = function (configuration?: Configur
         /**
          * 
          * @summary 设置系统更新日志已读状态 🔖
-         * @param {UpgradeInput} [body] 
+         * @param {BaseIdInput} [body] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        apiSysUpgradeSetReadPost: async (body?: UpgradeInput, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
+        apiSysUpgradeSetReadPost: async (body?: BaseIdInput, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
             const localVarPath = `/api/sysUpgrade/setRead`;
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, 'https://example.com');
@@ -268,11 +266,11 @@ export const SysUpgradeApiAxiosParamCreator = function (configuration?: Configur
         /**
          * 
          * @summary 更新系统更新日志 🔖
-         * @param {UpdateUpgradeInput} [body] 
+         * @param {SysUpgrade} [body] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        apiSysUpgradeUpdatePost: async (body?: UpdateUpgradeInput, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
+        apiSysUpgradeUpdatePost: async (body?: SysUpgrade, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
             const localVarPath = `/api/sysUpgrade/update`;
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, 'https://example.com');
@@ -325,11 +323,11 @@ export const SysUpgradeApiFp = function(configuration?: Configuration) {
         /**
          * 
          * @summary 增加系统更新日志 🔖
-         * @param {AddUpgradeInput} [body] 
+         * @param {SysUpgrade} [body] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async apiSysUpgradeAddPost(body?: AddUpgradeInput, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => Promise<AxiosResponse<void>>> {
+        async apiSysUpgradeAddPost(body?: SysUpgrade, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => Promise<AxiosResponse<void>>> {
             const localVarAxiosArgs = await SysUpgradeApiAxiosParamCreator(configuration).apiSysUpgradeAddPost(body, options);
             return (axios: AxiosInstance = globalAxios, basePath: string = BASE_PATH) => {
                 const axiosRequestArgs :AxiosRequestConfig = {...localVarAxiosArgs.options, url: basePath + localVarAxiosArgs.url};
@@ -339,11 +337,11 @@ export const SysUpgradeApiFp = function(configuration?: Configuration) {
         /**
          * 
          * @summary 删除系统更新日志 🔖
-         * @param {DeleteUpgradeInput} [body] 
+         * @param {BaseIdInput} [body] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async apiSysUpgradeDeletePost(body?: DeleteUpgradeInput, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => Promise<AxiosResponse<void>>> {
+        async apiSysUpgradeDeletePost(body?: BaseIdInput, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => Promise<AxiosResponse<void>>> {
             const localVarAxiosArgs = await SysUpgradeApiAxiosParamCreator(configuration).apiSysUpgradeDeletePost(body, options);
             return (axios: AxiosInstance = globalAxios, basePath: string = BASE_PATH) => {
                 const axiosRequestArgs :AxiosRequestConfig = {...localVarAxiosArgs.options, url: basePath + localVarAxiosArgs.url};
@@ -380,11 +378,11 @@ export const SysUpgradeApiFp = function(configuration?: Configuration) {
         /**
          * 
          * @summary 设置系统更新日志已读状态 🔖
-         * @param {UpgradeInput} [body] 
+         * @param {BaseIdInput} [body] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async apiSysUpgradeSetReadPost(body?: UpgradeInput, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => Promise<AxiosResponse<void>>> {
+        async apiSysUpgradeSetReadPost(body?: BaseIdInput, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => Promise<AxiosResponse<void>>> {
             const localVarAxiosArgs = await SysUpgradeApiAxiosParamCreator(configuration).apiSysUpgradeSetReadPost(body, options);
             return (axios: AxiosInstance = globalAxios, basePath: string = BASE_PATH) => {
                 const axiosRequestArgs :AxiosRequestConfig = {...localVarAxiosArgs.options, url: basePath + localVarAxiosArgs.url};
@@ -394,11 +392,11 @@ export const SysUpgradeApiFp = function(configuration?: Configuration) {
         /**
          * 
          * @summary 更新系统更新日志 🔖
-         * @param {UpdateUpgradeInput} [body] 
+         * @param {SysUpgrade} [body] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async apiSysUpgradeUpdatePost(body?: UpdateUpgradeInput, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => Promise<AxiosResponse<void>>> {
+        async apiSysUpgradeUpdatePost(body?: SysUpgrade, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => Promise<AxiosResponse<void>>> {
             const localVarAxiosArgs = await SysUpgradeApiAxiosParamCreator(configuration).apiSysUpgradeUpdatePost(body, options);
             return (axios: AxiosInstance = globalAxios, basePath: string = BASE_PATH) => {
                 const axiosRequestArgs :AxiosRequestConfig = {...localVarAxiosArgs.options, url: basePath + localVarAxiosArgs.url};
@@ -417,21 +415,21 @@ export const SysUpgradeApiFactory = function (configuration?: Configuration, bas
         /**
          * 
          * @summary 增加系统更新日志 🔖
-         * @param {AddUpgradeInput} [body] 
+         * @param {SysUpgrade} [body] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async apiSysUpgradeAddPost(body?: AddUpgradeInput, options?: AxiosRequestConfig): Promise<AxiosResponse<void>> {
+        async apiSysUpgradeAddPost(body?: SysUpgrade, options?: AxiosRequestConfig): Promise<AxiosResponse<void>> {
             return SysUpgradeApiFp(configuration).apiSysUpgradeAddPost(body, options).then((request) => request(axios, basePath));
         },
         /**
          * 
          * @summary 删除系统更新日志 🔖
-         * @param {DeleteUpgradeInput} [body] 
+         * @param {BaseIdInput} [body] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async apiSysUpgradeDeletePost(body?: DeleteUpgradeInput, options?: AxiosRequestConfig): Promise<AxiosResponse<void>> {
+        async apiSysUpgradeDeletePost(body?: BaseIdInput, options?: AxiosRequestConfig): Promise<AxiosResponse<void>> {
             return SysUpgradeApiFp(configuration).apiSysUpgradeDeletePost(body, options).then((request) => request(axios, basePath));
         },
         /**
@@ -456,21 +454,21 @@ export const SysUpgradeApiFactory = function (configuration?: Configuration, bas
         /**
          * 
          * @summary 设置系统更新日志已读状态 🔖
-         * @param {UpgradeInput} [body] 
+         * @param {BaseIdInput} [body] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async apiSysUpgradeSetReadPost(body?: UpgradeInput, options?: AxiosRequestConfig): Promise<AxiosResponse<void>> {
+        async apiSysUpgradeSetReadPost(body?: BaseIdInput, options?: AxiosRequestConfig): Promise<AxiosResponse<void>> {
             return SysUpgradeApiFp(configuration).apiSysUpgradeSetReadPost(body, options).then((request) => request(axios, basePath));
         },
         /**
          * 
          * @summary 更新系统更新日志 🔖
-         * @param {UpdateUpgradeInput} [body] 
+         * @param {SysUpgrade} [body] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async apiSysUpgradeUpdatePost(body?: UpdateUpgradeInput, options?: AxiosRequestConfig): Promise<AxiosResponse<void>> {
+        async apiSysUpgradeUpdatePost(body?: SysUpgrade, options?: AxiosRequestConfig): Promise<AxiosResponse<void>> {
             return SysUpgradeApiFp(configuration).apiSysUpgradeUpdatePost(body, options).then((request) => request(axios, basePath));
         },
     };
@@ -486,23 +484,23 @@ export class SysUpgradeApi extends BaseAPI {
     /**
      * 
      * @summary 增加系统更新日志 🔖
-     * @param {AddUpgradeInput} [body] 
+     * @param {SysUpgrade} [body] 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      * @memberof SysUpgradeApi
      */
-    public async apiSysUpgradeAddPost(body?: AddUpgradeInput, options?: AxiosRequestConfig) : Promise<AxiosResponse<void>> {
+    public async apiSysUpgradeAddPost(body?: SysUpgrade, options?: AxiosRequestConfig) : Promise<AxiosResponse<void>> {
         return SysUpgradeApiFp(this.configuration).apiSysUpgradeAddPost(body, options).then((request) => request(this.axios, this.basePath));
     }
     /**
      * 
      * @summary 删除系统更新日志 🔖
-     * @param {DeleteUpgradeInput} [body] 
+     * @param {BaseIdInput} [body] 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      * @memberof SysUpgradeApi
      */
-    public async apiSysUpgradeDeletePost(body?: DeleteUpgradeInput, options?: AxiosRequestConfig) : Promise<AxiosResponse<void>> {
+    public async apiSysUpgradeDeletePost(body?: BaseIdInput, options?: AxiosRequestConfig) : Promise<AxiosResponse<void>> {
         return SysUpgradeApiFp(this.configuration).apiSysUpgradeDeletePost(body, options).then((request) => request(this.axios, this.basePath));
     }
     /**
@@ -529,23 +527,23 @@ export class SysUpgradeApi extends BaseAPI {
     /**
      * 
      * @summary 设置系统更新日志已读状态 🔖
-     * @param {UpgradeInput} [body] 
+     * @param {BaseIdInput} [body] 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      * @memberof SysUpgradeApi
      */
-    public async apiSysUpgradeSetReadPost(body?: UpgradeInput, options?: AxiosRequestConfig) : Promise<AxiosResponse<void>> {
+    public async apiSysUpgradeSetReadPost(body?: BaseIdInput, options?: AxiosRequestConfig) : Promise<AxiosResponse<void>> {
         return SysUpgradeApiFp(this.configuration).apiSysUpgradeSetReadPost(body, options).then((request) => request(this.axios, this.basePath));
     }
     /**
      * 
      * @summary 更新系统更新日志 🔖
-     * @param {UpdateUpgradeInput} [body] 
+     * @param {SysUpgrade} [body] 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      * @memberof SysUpgradeApi
      */
-    public async apiSysUpgradeUpdatePost(body?: UpdateUpgradeInput, options?: AxiosRequestConfig) : Promise<AxiosResponse<void>> {
+    public async apiSysUpgradeUpdatePost(body?: SysUpgrade, options?: AxiosRequestConfig) : Promise<AxiosResponse<void>> {
         return SysUpgradeApiFp(this.configuration).apiSysUpgradeUpdatePost(body, options).then((request) => request(this.axios, this.basePath));
     }
 }

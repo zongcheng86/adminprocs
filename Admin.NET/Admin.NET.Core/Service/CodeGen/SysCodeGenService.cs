@@ -65,7 +65,7 @@ public class SysCodeGenService : IDynamicApiController, ITransient
 
         var codeGen = input.Adapt<SysCodeGen>();
         long id = YitIdHelper.NextId();
-        var templateRelations = GetCodeGenTemplateRelation(id, input.CodeGenTemplateIds);
+        var templateRelations = SysCodeGenService.GetCodeGenTemplateRelation(id, input.CodeGenTemplateIds);
         codeGen.Id = id;
         codeGen.CodeGenTemplateRelations = templateRelations;
         //var newCodeGen = await _db.Insertable(codeGen).ExecuteReturnEntityAsync();
@@ -83,14 +83,16 @@ public class SysCodeGenService : IDynamicApiController, ITransient
     /// <param name="codeGenId"></param>
     /// <param name="templateIds"></param>
     /// <returns></returns>
-    private List<SysCodeGenTemplateRelation> GetCodeGenTemplateRelation(long codeGenId, List<long> templateIds)
+    private static List<SysCodeGenTemplateRelation> GetCodeGenTemplateRelation(long codeGenId, List<long> templateIds)
     {
-        List<SysCodeGenTemplateRelation> list = new();
+        List<SysCodeGenTemplateRelation> list = [];
         foreach (var item in templateIds)
         {
-            SysCodeGenTemplateRelation relation = new();
-            relation.CodeGenId = codeGenId;
-            relation.TemplateId = item;
+            SysCodeGenTemplateRelation relation = new()
+            {
+                CodeGenId = codeGenId,
+                TemplateId = item
+            };
             list.Add(relation);
         }
         return list;
@@ -111,7 +113,7 @@ public class SysCodeGenService : IDynamicApiController, ITransient
         //    throw Oops.Oh(ErrorCodeEnum.D1400);
 
         var codeGen = input.Adapt<SysCodeGen>();
-        var templateRelations = GetCodeGenTemplateRelation(codeGen.Id, input.CodeGenTemplateIds);
+        var templateRelations = SysCodeGenService.GetCodeGenTemplateRelation(codeGen.Id, input.CodeGenTemplateIds);
         codeGen.CodeGenTemplateRelations = templateRelations;
         //await _db.Updateable(codeGen).ExecuteCommandAsync();
         await _db.UpdateNav(codeGen).Include(t => t.CodeGenTemplateRelations).ExecuteCommandAsync();
@@ -292,7 +294,7 @@ public class SysCodeGenService : IDynamicApiController, ITransient
         if (Directory.Exists(outputPath)) Directory.Delete(outputPath, true);
 
         var tableFieldList = await _codeGenConfigService.GetList(new CodeGenConfig { CodeGenId = input.Id }); // 字段集合
-        ProcessTableFieldList(tableFieldList); // 处理字段集合
+        SysCodeGenService.ProcessTableFieldList(tableFieldList); // 处理字段集合
 
         var queryWhetherList = tableFieldList.Where(u => u.QueryWhether == YesNoEnum.Y.ToString()).ToList(); // 前端查询集合
         var joinTableList = tableFieldList.Where(u => u.EffectType is "Upload" or "ForeignKey" or "ApiTreeSelector").ToList(); // 需要连表查询的字段
@@ -352,7 +354,7 @@ public class SysCodeGenService : IDynamicApiController, ITransient
     public async Task<Dictionary<string, string>> Preview(SysCodeGen input)
     {
         var tableFieldList = await _codeGenConfigService.GetList(new CodeGenConfig { CodeGenId = input.Id }); // 字段集合
-        ProcessTableFieldList(tableFieldList); // 处理字段集合
+        SysCodeGenService.ProcessTableFieldList(tableFieldList); // 处理字段集合
 
         var queryWhetherList = tableFieldList.Where(u => u.QueryWhether == YesNoEnum.Y.ToString()).ToList(); // 前端查询集合
         var joinTableList = tableFieldList.Where(u => u.EffectType is "Upload" or "ForeignKey" or "ApiTreeSelector").ToList(); // 需要连表查询的字段
@@ -384,11 +386,11 @@ public class SysCodeGenService : IDynamicApiController, ITransient
     /// 处理字段集合
     /// </summary>
     /// <param name="tableFieldList"></param>
-    private void ProcessTableFieldList(List<CodeGenConfig> tableFieldList)
+    private static void ProcessTableFieldList(List<CodeGenConfig> tableFieldList)
     {
         foreach (var item in tableFieldList)
         {
-            List<VerifyRuleItem> list = new();
+            List<VerifyRuleItem> list = [];
             if (!string.IsNullOrWhiteSpace(item.Rules))
             {
                 if (item.Rules != "[]")

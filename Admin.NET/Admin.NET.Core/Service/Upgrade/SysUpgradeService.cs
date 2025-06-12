@@ -48,7 +48,7 @@ public class SysUpgradeService : IDynamicApiController, ITransient
     /// <returns></returns>
     [ApiDescriptionSettings(Name = "Add"), HttpPost]
     [DisplayName("增加系统更新日志")]
-    public async Task AddUpgrade(AddUpgradeInput input)
+    public async Task AddUpgrade(SysUpgrade input)
     {
         var upgrade = input.Adapt<SysUpgrade>();
         await _sysUpgradeRep.InsertAsync(upgrade);
@@ -62,7 +62,7 @@ public class SysUpgradeService : IDynamicApiController, ITransient
     [UnitOfWork]
     [ApiDescriptionSettings(Name = "Update"), HttpPost]
     [DisplayName("更新系统更新日志")]
-    public async Task UpdateUpgrade(UpdateUpgradeInput input)
+    public async Task UpdateUpgrade(SysUpgrade input)
     {
         var upgrade = input.Adapt<SysUpgrade>();
         await _sysUpgradeRep.UpdateAsync(upgrade);
@@ -76,7 +76,7 @@ public class SysUpgradeService : IDynamicApiController, ITransient
     [UnitOfWork]
     [ApiDescriptionSettings(Name = "Delete"), HttpPost]
     [DisplayName("删除系统更新日志")]
-    public async Task DeleteUpgrade(DeleteUpgradeInput input)
+    public async Task DeleteUpgrade(BaseIdInput input)
     {
         await _sysUpgradeRep.DeleteAsync(u => u.Id == input.Id);
 
@@ -89,7 +89,7 @@ public class SysUpgradeService : IDynamicApiController, ITransient
     /// <param name="input"></param>
     /// <returns></returns>
     [DisplayName("设置系统更新日志已读状态")]
-    public async Task SetRead(UpgradeInput input)
+    public async Task SetRead(BaseIdInput input)
     {
         await _sysUpgradeUserRep.InsertAsync(new SysUpgradeUser
         {

@@ -252,7 +252,7 @@ public class SysUserService : IDynamicApiController, ITransient
     /// <returns></returns>
     [UnitOfWork]
     [DisplayName("设置用户状态")]
-    public virtual async Task<int> SetStatus(UserInput input)
+    public virtual async Task<int> SetStatus(BaseStatusInput input)
     {
         if (_userManager.UserId == input.Id)
             throw Oops.Oh(ErrorCodeEnum.D1026);
@@ -421,7 +421,7 @@ public class SysUserService : IDynamicApiController, ITransient
     /// <param name="input"></param>
     /// <returns></returns>
     [DisplayName("解除登录锁定")]
-    public virtual async Task UnlockLogin(UnlockLoginInput input)
+    public virtual async Task UnlockLogin(BaseIdInput input)
     {
         var user = await _sysUserRep.GetByIdAsync(input.Id) ?? throw Oops.Oh(ErrorCodeEnum.D0009);
 

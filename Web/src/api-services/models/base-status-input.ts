@@ -12,19 +12,26 @@
  * Do not edit the class manually.
  */
 
+import { StatusEnum } from './status-enum';
  /**
- * 
+ * 设置状态输入参数
  *
  * @export
- * @interface UpgradeInput
+ * @interface BaseStatusInput
  */
-export interface UpgradeInput {
+export interface BaseStatusInput {
 
     /**
      * 主键Id
      *
      * @type {number}
-     * @memberof UpgradeInput
+     * @memberof BaseStatusInput
      */
     id: number;
+
+    /**
+     * @type {StatusEnum}
+     * @memberof BaseStatusInput
+     */
+    status?: StatusEnum;
 }

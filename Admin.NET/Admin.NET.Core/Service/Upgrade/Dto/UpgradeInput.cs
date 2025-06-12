@@ -9,19 +9,3 @@ namespace Admin.NET.Core.Service;
 public class PageUpgradeInput : BasePageInput
 {
 }
-
-public class AddUpgradeInput : SysUpgrade
-{
-}
-
-public class UpdateUpgradeInput : AddUpgradeInput
-{
-}
-
-public class DeleteUpgradeInput : BaseIdInput
-{
-}
-
-public class UpgradeInput : BaseIdInput
-{
-}

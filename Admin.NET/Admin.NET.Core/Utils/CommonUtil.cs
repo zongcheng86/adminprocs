@@ -339,7 +339,7 @@ public static class CommonUtil
         var res = await ((IImporter)new ExcelImporter()).Import<T>(filePath);
 
         // 删除文件
-        _ = sysFileService.DeleteFile(new DeleteFileInput { Id = newFile.Id });
+        _ = sysFileService.DeleteFile(new BaseIdInput { Id = newFile.Id });
 
         if (res == null)
             throw Oops.Oh("导入数据为空");
