@@ -128,8 +128,8 @@ const sysinfo = ref()
 const t = window['$t']
 
 const formInline = reactive({
-  username: 'superadmin',
-  password: 'Admin.NET++010101'
+  username: '',
+  password: ''
 })
 
 const rules = {
