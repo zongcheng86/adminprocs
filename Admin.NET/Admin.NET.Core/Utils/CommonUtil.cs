@@ -525,7 +525,7 @@ public static class CommonUtil
             var ipInfo = IpTool.SearchWithI18N(ip); // 国际化查询，默认中文 中文zh-CN、英文en
             var addressList = new List<string>() { ipInfo.Country, ipInfo.Province, ipInfo.City, ipInfo.NetworkOperator };
             var location = string.Join(" ", addressList.Where(u => u != "0" && !string.IsNullOrWhiteSpace(u)).ToList()); // 去掉0及空并用空格连接
-            if (string.IsNullOrWhiteSpace(location)) location = "本地";
+            if (string.IsNullOrWhiteSpace(location)) location = "未知";
             return (location, ipInfo.Longitude, ipInfo.Latitude);
         }
         catch

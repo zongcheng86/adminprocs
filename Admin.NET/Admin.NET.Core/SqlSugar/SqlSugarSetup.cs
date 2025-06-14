@@ -73,7 +73,7 @@ public static class SqlSugarSetup
     {
         // 解密数据库连接串
         if (config.DbSettings.EnableConnEncrypt)
-            config.ConnectionString = CryptogramUtil.Decrypt(config.ConnectionString);
+            config.ConnectionString = CryptogramUtil.SM2Decrypt(config.ConnectionString);
 
         // SqlFunc 扩展函数
         var sqlFuncServices = new List<SqlFuncExternal>

@@ -83,7 +83,7 @@ public sealed class DbSettings
     public bool EnableUnderLine { get; set; }
 
     /// <summary>
-    /// 启用数据库连接串加密策略
+    /// 启用数据库连接串加密策略（国密SM2加解密）
     /// </summary>
     public bool EnableConnEncrypt { get; set; }
 }
