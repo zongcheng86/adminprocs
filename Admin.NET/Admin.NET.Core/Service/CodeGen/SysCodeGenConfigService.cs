@@ -73,7 +73,7 @@ public class SysCodeGenConfigService : IDynamicApiController, ITransient
             IsPrimarykey = u.IsPrimarykey,
             IsNullable = u.IsNullable,
             ColumnKey = u.IsPrimarykey.ToString(),
-            NetType = CodeGenUtil.ConvertDataType(u, provider.CurrentConnectionConfig.DbType),
+            NetType = CodeGenHelper.ConvertDataType(u, provider.CurrentConnectionConfig.DbType),
             DataType = u.DataType,
             ColumnComment = string.IsNullOrWhiteSpace(u.ColumnDescription) ? u.DbColumnName : u.ColumnDescription,
             DefaultValue = u.DefaultValue,
@@ -87,7 +87,7 @@ public class SysCodeGenConfigService : IDynamicApiController, ITransient
             // 先找自定义字段名的，如果找不到就再找自动生成字段名的(并且过滤掉没有SugarColumn的属性)
             var propertyInfo = entityProperties.FirstOrDefault(u => (u.GetCustomAttribute<SugarColumn>()?.ColumnName ?? "").ToLower() == columnOutput.ColumnName.ToLower()) ??
                 entityProperties.FirstOrDefault(u => u.GetCustomAttribute<SugarColumn>() != null && u.Name.ToLower() == (config.DbSettings.EnableUnderLine
-                ? CodeGenUtil.CamelColumnName(columnOutput.ColumnName, entityBasePropertyNames).ToLower()
+                ? CodeGenHelper.CamelColumnName(columnOutput.ColumnName, entityBasePropertyNames).ToLower()
                 : columnOutput.ColumnName.ToLower()));
             if (propertyInfo != null)
             {
@@ -265,7 +265,7 @@ public class SysCodeGenConfigService : IDynamicApiController, ITransient
                 YesOrNo = YesNoEnum.N.ToString();
             }
 
-            if (CodeGenUtil.IsCommonColumn(tableColumn.PropertyName))
+            if (CodeGenHelper.IsCommonColumn(tableColumn.PropertyName))
             {
                 codeGenConfig.WhetherCommon = YesNoEnum.Y.ToString();
                 YesOrNo = YesNoEnum.N.ToString();
@@ -313,7 +313,7 @@ public class SysCodeGenConfigService : IDynamicApiController, ITransient
             codeGenConfig.ColumnKey = tableColumn.ColumnKey;
 
             codeGenConfig.DataType = tableColumn.DataType;
-            codeGenConfig.EffectType = CodeGenUtil.DataTypeToEff(codeGenConfig.NetType);
+            codeGenConfig.EffectType = CodeGenHelper.DataTypeToEff(codeGenConfig.NetType);
             codeGenConfig.QueryType = GetDefaultQueryType(codeGenConfig); // QueryTypeEnum.eq.ToString();
             codeGenConfig.OrderNo = orderNo;
             codeGenConfig.DefaultValue = GetDefaultValue(tableColumn.DefaultValue);

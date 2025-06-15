@@ -9,7 +9,7 @@ using Org.BouncyCastle.Utilities.Encoders;
 
 namespace Admin.NET.Core;
 
-public class CryptogramUtil
+public class CryptogramHelper
 {
     public static readonly string CryptoType = App.GetConfig<string>("Cryptogram:CryptoType"); // 加密类型
     public static readonly string PublicKey = App.GetConfig<string>("Cryptogram:PublicKey"); // 公钥
@@ -82,7 +82,7 @@ public class CryptogramUtil
     /// <returns></returns>
     public static string SM2Encrypt(string plainText)
     {
-        return GMUtil.SM2Encrypt(PublicKey, plainText);
+        return GMHelper.SM2Encrypt(PublicKey, plainText);
     }
 
     /// <summary>
@@ -94,7 +94,7 @@ public class CryptogramUtil
     {
         try
         {
-            return GMUtil.SM2Decrypt(PrivateKey, cipherText);
+            return GMHelper.SM2Decrypt(PrivateKey, cipherText);
         }
         catch
         {
@@ -109,7 +109,7 @@ public class CryptogramUtil
     /// <returns></returns>
     public static string SM4EncryptECB(string plainText)
     {
-        return GMUtil.SM4EncryptECB(SM4_key, plainText);
+        return GMHelper.SM4EncryptECB(SM4_key, plainText);
     }
 
     /// <summary>
@@ -119,7 +119,7 @@ public class CryptogramUtil
     /// <returns></returns>
     public static string SM4DecryptECB(string cipherText)
     {
-        return GMUtil.SM4DecryptECB(SM4_key, cipherText);
+        return GMHelper.SM4DecryptECB(SM4_key, cipherText);
     }
 
     /// <summary>
@@ -129,7 +129,7 @@ public class CryptogramUtil
     /// <returns></returns>
     public static string SM4EncryptCBC(string plainText)
     {
-        return GMUtil.SM4EncryptCBC(SM4_key, SM4_iv, plainText);
+        return GMHelper.SM4EncryptCBC(SM4_key, SM4_iv, plainText);
     }
 
     /// <summary>
@@ -139,6 +139,6 @@ public class CryptogramUtil
     /// <returns></returns>
     public static string SM4DecryptCBC(string cipherText)
     {
-        return GMUtil.SM4DecryptCBC(SM4_key, SM4_iv, cipherText);
+        return GMHelper.SM4DecryptCBC(SM4_key, SM4_iv, cipherText);
     }
 }

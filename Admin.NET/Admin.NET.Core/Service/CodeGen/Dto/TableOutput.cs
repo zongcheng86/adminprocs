@@ -44,7 +44,7 @@ public class TableOutput
     /// <summary>
     /// 表字段个数
     /// </summary>
-    public int ColumnCount { get; set; }    
+    public int ColumnCount { get; set; }
 
     /// <summary>
     /// 程序集名称

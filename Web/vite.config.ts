@@ -20,6 +20,7 @@ const pathResolve = (dir: string) => {
 const alias: Record<string, string> = {
 	'/@': pathResolve('./src/'),
 	'vue-i18n': 'vue-i18n/dist/vue-i18n.cjs.js',
+	'ezuikit-js': pathResolve('node_modules/ezuikit-js/ezuikit.js'),
 };
 
 const viteConfig = defineConfig((mode: ConfigEnv) => {

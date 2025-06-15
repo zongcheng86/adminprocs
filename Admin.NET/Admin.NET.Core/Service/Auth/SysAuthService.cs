@@ -81,7 +81,7 @@ public class SysAuthService : IDynamicApiController, ITransient
             {
                 VerifyPassword(input.Password, keyPasswordErrorTimes, passwordErrorTimes, user);
             }
-            else if (!await App.GetRequiredService<SysLdapService>().AuthAccount(user.TenantId, userLdap.Account, CryptogramUtil.Decrypt(input.Password)))
+            else if (!await App.GetRequiredService<SysLdapService>().AuthAccount(user.TenantId, userLdap.Account, CryptogramHelper.Decrypt(input.Password)))
             {
                 _sysCacheService.Set(keyPasswordErrorTimes, ++passwordErrorTimes, TimeSpan.FromMinutes(30));
                 throw Oops.Oh(ErrorCodeEnum.D1000);
@@ -143,20 +143,20 @@ public class SysAuthService : IDynamicApiController, ITransient
         // 国密SM2解密（前端密码传输SM2加密后的）
         try
         {
-            password = CryptogramUtil.SM2Decrypt(password);
+            password = CryptogramHelper.SM2Decrypt(password);
         }
         catch
         {
             throw Oops.Oh(ErrorCodeEnum.D0010);
         }
 
-        if (CryptogramUtil.CryptoType == CryptogramEnum.MD5.ToString())
+        if (CryptogramHelper.CryptoType == CryptogramEnum.MD5.ToString())
         {
             if (user.Password.Equals(MD5Encryption.Encrypt(password))) return;
         }
         else
         {
-            if (CryptogramUtil.Decrypt(user.Password).Equals(password)) return;
+            if (CryptogramHelper.Decrypt(user.Password).Equals(password)) return;
         }
 
         _sysCacheService.Set(keyPasswordErrorTimes, ++passwordErrorTimes, TimeSpan.FromMinutes(30));
@@ -186,7 +186,7 @@ public class SysAuthService : IDynamicApiController, ITransient
             {
                 VerifyPassword(password, keyPasswordErrorTimes, passwordErrorTimes, user);
             }
-            else if (!await App.GetRequiredService<SysLdapService>().AuthAccount(user.TenantId.Value, userLdap.Account, CryptogramUtil.Decrypt(password)))
+            else if (!await App.GetRequiredService<SysLdapService>().AuthAccount(user.TenantId.Value, userLdap.Account, CryptogramHelper.Decrypt(password)))
             {
                 _sysCacheService.Set(keyPasswordErrorTimes, ++passwordErrorTimes, TimeSpan.FromMinutes(30));
                 throw Oops.Oh(ErrorCodeEnum.D1000);
@@ -256,9 +256,9 @@ public class SysAuthService : IDynamicApiController, ITransient
 
         // 更新用户登录信息
         user.LastLoginIp = _httpContextAccessor.HttpContext.GetRemoteIpAddressToIPv4(true);
-        (user.LastLoginAddress, double? longitude, double? latitude) = CommonUtil.GetIpAddress(user.LastLoginIp);
+        (user.LastLoginAddress, double? longitude, double? latitude) = CommonHelper.GetIpAddress(user.LastLoginIp);
         user.LastLoginTime = DateTime.Now;
-        user.LastLoginDevice = CommonUtil.GetClientDeviceInfo(_httpContextAccessor.HttpContext?.Request?.Headers?.UserAgent);
+        user.LastLoginDevice = CommonHelper.GetClientDeviceInfo(_httpContextAccessor.HttpContext?.Request?.Headers?.UserAgent);
         await _sysUserRep.AsUpdateable(user).UpdateColumns(u => new
         {
             u.LastLoginIp,
@@ -409,7 +409,7 @@ public class SysAuthService : IDynamicApiController, ITransient
             await Login(new LoginInput
             {
                 Account = auth.UserName,
-                Password = CryptogramUtil.SM2Encrypt(auth.Password),
+                Password = CryptogramHelper.SM2Encrypt(auth.Password),
                 TenantId = SqlSugarConst.DefaultTenantId
             });
 

@@ -42,7 +42,7 @@ public static class HttpContextExtension
     {
         ArgumentNullException.ThrowIfNull(context);
 
-        return CommonUtil.GetClientDeviceInfo(context.Request.Headers.UserAgent);
+        return CommonHelper.GetClientDeviceInfo(context.Request.Headers.UserAgent);
     }
 
     /// <summary>

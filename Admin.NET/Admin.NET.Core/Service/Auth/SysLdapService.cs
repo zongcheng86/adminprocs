@@ -46,7 +46,7 @@ public class SysLdapService : IDynamicApiController, ITransient
     public async Task<long> Add(AddSysLdapInput input)
     {
         var entity = input.Adapt<SysLdap>();
-        entity.BindPass = CryptogramUtil.Encrypt(input.BindPass);
+        entity.BindPass = CryptogramHelper.Encrypt(input.BindPass);
         await _sysLdapRep.InsertAsync(entity);
         return entity.Id;
     }
@@ -63,7 +63,7 @@ public class SysLdapService : IDynamicApiController, ITransient
         var entity = input.Adapt<SysLdap>();
         if (!string.IsNullOrEmpty(input.BindPass) && input.BindPass.Length < 32)
         {
-            entity.BindPass = CryptogramUtil.Encrypt(input.BindPass); // 加密
+            entity.BindPass = CryptogramHelper.Encrypt(input.BindPass); // 加密
         }
 
         await _sysLdapRep.AsUpdateable(entity).IgnoreColumns(ignoreAllNullColumns: true).ExecuteCommandAsync();
@@ -119,7 +119,7 @@ public class SysLdapService : IDynamicApiController, ITransient
         try
         {
             await ldapConn.ConnectAsync(sysLdap.Host, sysLdap.Port);
-            string bindPass = CryptogramUtil.Decrypt(sysLdap.BindPass);
+            string bindPass = CryptogramHelper.Decrypt(sysLdap.BindPass);
             await ldapConn.BindAsync(sysLdap.Version, sysLdap.BindDn, bindPass);
             var ldapSearchResults = await ldapConn.SearchAsync(sysLdap.BaseDn, LdapConnection.ScopeSub, sysLdap.AuthFilter.Replace("%s", account), null, false);
             string dn = string.Empty;
@@ -190,7 +190,7 @@ public class SysLdapService : IDynamicApiController, ITransient
         try
         {
             await ldapConn.ConnectAsync(sysLdap.Host, sysLdap.Port);
-            string bindPass = CryptogramUtil.Decrypt(sysLdap.BindPass);
+            string bindPass = CryptogramHelper.Decrypt(sysLdap.BindPass);
             await ldapConn.BindAsync(sysLdap.Version, sysLdap.BindDn, bindPass);
             var ldapSearchResults = await ldapConn.SearchAsync(sysLdap.BaseDn, LdapConnection.ScopeOne, "(objectClass=*)", null, false);
             var userLdapList = new List<SysUserLdap>();
@@ -335,7 +335,7 @@ public class SysLdapService : IDynamicApiController, ITransient
         try
         {
             await ldapConn.ConnectAsync(sysLdap.Host, sysLdap.Port);
-            string bindPass = CryptogramUtil.Decrypt(sysLdap.BindPass);
+            string bindPass = CryptogramHelper.Decrypt(sysLdap.BindPass);
             await ldapConn.BindAsync(sysLdap.Version, sysLdap.BindDn, bindPass);
             var ldapSearchResults = await ldapConn.SearchAsync(sysLdap.BaseDn, LdapConnection.ScopeOne, "(objectClass=*)", null, false);
             var orgList = new List<SysOrg>();

@@ -13,7 +13,7 @@ namespace Admin.NET.Core;
 /// <summary>
 /// GM工具类
 /// </summary>
-public class GMUtil
+public class GMHelper
 {
     /// <summary>
     /// SM2加密
@@ -129,7 +129,7 @@ public class GMUtil
         {
             return null;
         }
-        byte[] ret = (byte[])null;
+        byte[] ret;
         if (mode == 1)
         {
             int p = 16 - input.Length % 16;

@@ -55,7 +55,12 @@ public sealed class SignatureAuthenticationHandler : AuthenticationHandler<Signa
         if (!long.TryParse(timestampStr, out var timestamp))
             return await AuthenticateResultFailAsync("timestamp 值不合法");
 
-        var requestDate = DateTimeUtil.ConvertUnixTime(timestamp);
+        // 根据时间戳转成时间格式(自动判断时间戳长度是秒还是以毫秒为单位)
+        bool isMilliseconds = timestamp > 9999999999;
+        var requestDate = isMilliseconds
+            ? DateTimeOffset.FromUnixTimeMilliseconds(timestamp).ToLocalTime().DateTime
+            : DateTimeOffset.FromUnixTimeSeconds(timestamp).ToLocalTime().DateTime;
+
         var utcNow = TimeProvider.GetUtcNow();
         if (requestDate > utcNow.Add(Options.AllowedDateDrift).LocalDateTime || requestDate < utcNow.Subtract(Options.AllowedDateDrift).LocalDateTime)
             return await AuthenticateResultFailAsync("timestamp 值已超过允许的偏差范围");
@@ -133,11 +138,8 @@ public sealed class SignatureAuthenticationHandler : AuthenticationHandler<Signa
     /// <returns></returns>
     private static string SignData(byte[] secret, string data)
     {
-        if (secret == null)
-            throw new ArgumentNullException(nameof(secret));
-
-        if (data == null)
-            throw new ArgumentNullException(nameof(data));
+        ArgumentNullException.ThrowIfNull(secret);
+        ArgumentNullException.ThrowIfNull(data);
 
         using HMAC hmac = new HMACSHA256();
         hmac.Key = secret;

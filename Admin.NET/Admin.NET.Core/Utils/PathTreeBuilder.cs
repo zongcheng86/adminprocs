@@ -14,7 +14,7 @@ public class TreeNode
     public int Id { get; set; }
     public int Pid { get; set; }
     public string Name { get; set; }
-    public List<TreeNode> Children { get; set; } = new();
+    public List<TreeNode> Children { get; set; } = [];
 }
 
 /// <summary>
@@ -31,13 +31,13 @@ public class PathTreeBuilder
 
         foreach (var path in paths)
         {
-            var parts = path.Split(new[] { '/' }, StringSplitOptions.RemoveEmptyEntries);
+            var parts = path.Split(['/'], StringSplitOptions.RemoveEmptyEntries);
             TreeNode currentNode = root;
 
             foreach (var part in parts)
             {
                 var key = currentNode.Id + "_" + part; // 生成唯一键
-                if (!dict.ContainsKey(key))
+                if (!dict.TryGetValue(key, out TreeNode value))
                 {
                     var newNode = new TreeNode
                     {
@@ -46,9 +46,10 @@ public class PathTreeBuilder
                         Name = part
                     };
                     currentNode.Children.Add(newNode);
-                    dict[key] = newNode;
+                    value = newNode;
+                    dict[key] = value;
                 }
-                currentNode = dict[key]; // 更新当前节点
+                currentNode = value; // 更新当前节点
             }
         }
 

@@ -20,7 +20,7 @@ public class ExcelHelper
     {
         try
         {
-            var result = CommonUtil.ImportExcelDataAsync<IN>(file).Result ?? throw Oops.Oh("有效数据为空");
+            var result = CommonHelper.ImportExcelDataAsync<IN>(file).Result ?? throw Oops.Oh("有效数据为空");
             result.ForEach(u => u.Id = YitIdHelper.NextId());
 
             var tasks = new List<Task>();

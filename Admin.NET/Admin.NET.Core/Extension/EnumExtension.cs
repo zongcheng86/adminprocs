@@ -31,7 +31,7 @@ public static class EnumExtension
             throw new ArgumentException("Type '" + enumType.Name + "' is not an enum.");
 
         // 查询缓存
-        var enumDic = EnumNameValueDict.TryGetValue(enumType, out var value) ? value : new Dictionary<int, string>();
+        var enumDic = EnumNameValueDict.TryGetValue(enumType, out var value) ? value : [];
         if (enumDic.Count != 0)
             return enumDic;
         // 取枚举类型的Key/Value字典集合
@@ -76,9 +76,7 @@ public static class EnumExtension
             throw new ArgumentException("Type '" + enumType.Name + "' is not an enum.");
 
         // 查询缓存
-        var enumDic = EnumDisplayValueDict.TryGetValue(enumType, out var value)
-            ? value
-            : new Dictionary<int, string>();
+        var enumDic = EnumDisplayValueDict.TryGetValue(enumType, out var value) ? value : [];
         if (enumDic.Count != 0)
             return enumDic;
         // 取枚举类型的Key/Value字典集合
@@ -106,7 +104,11 @@ public static class EnumExtension
         foreach (var enumField in enumFields)
         {
             var intValue = (int)enumField.GetValue(enumType)!;
-            var desc = enumField.GetDescriptionValue<DescriptionAttribute>();
+            // 获取字段的指定特性，不包含继承中的特性
+            object[] customAttributes = enumField.GetCustomAttributes(typeof(DescriptionAttribute), false);
+            // 如果没有数据返回null
+            var desc = customAttributes.Length > 0 ? (DescriptionAttribute)customAttributes[0] : null;
+
             enumDic[intValue] = desc != null && !string.IsNullOrEmpty(desc.Description) ? desc.Description : enumField.Name;
         }
 

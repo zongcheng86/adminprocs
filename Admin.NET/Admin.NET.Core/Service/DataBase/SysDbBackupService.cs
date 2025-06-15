@@ -52,7 +52,6 @@ public class SysDbBackupService : IDynamicApiController, ITransient
             }
 
             dbBackupList = dbBackupList.OrderByDescending(u => u.CreateTime).ToList();
-
             return dbBackupList;
         }
         catch

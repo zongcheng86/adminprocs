@@ -119,10 +119,7 @@ public class SysWxOpenService : IDynamicApiController, ITransient
     [DisplayName("微信小程序登录OpenId")]
     public async Task<dynamic> WxOpenIdLogin(WxOpenIdLoginInput input)
     {
-        var wxUser = await _sysOAuthUserRep.GetFirstAsync(p => p.OpenId == input.OpenId);
-        if (wxUser == null)
-            throw Oops.Oh("微信小程序登录失败");
-
+        var wxUser = await _sysOAuthUserRep.GetFirstAsync(p => p.OpenId == input.OpenId) ?? throw Oops.Oh("微信小程序登录失败");
         var tokenExpire = await _sysConfigService.GetTokenExpire();
         return new
         {
@@ -145,9 +142,7 @@ public class SysWxOpenService : IDynamicApiController, ITransient
     [DisplayName("上传小程序头像")]
     public async Task<SysFile> UploadAvatar([FromForm] UploadAvatarInput input)
     {
-        var wxUser = await _sysOAuthUserRep.GetFirstAsync(u => u.OpenId == input.OpenId);
-        if (wxUser == null)
-            throw Oops.Oh("未找到用户上传失败");
+        var wxUser = await _sysOAuthUserRep.GetFirstAsync(u => u.OpenId == input.OpenId) ?? throw Oops.Oh("未找到用户上传失败");
 
         var res = await _sysFileService.UploadFile(new UploadFileInput { File = input.File, FileType = input.FileType });
         wxUser.Avatar = res.Url;
@@ -165,9 +160,7 @@ public class SysWxOpenService : IDynamicApiController, ITransient
     [DisplayName("设置小程序用户昵称"), HttpPost]
     public async Task SetNickName(SetNickNameInput input)
     {
-        var wxUser = await _sysOAuthUserRep.GetFirstAsync(u => u.OpenId == input.OpenId);
-        if (wxUser == null)
-            throw Oops.Oh("未找到用户信息设置失败");
+        var wxUser = await _sysOAuthUserRep.GetFirstAsync(u => u.OpenId == input.OpenId) ?? throw Oops.Oh("未找到用户信息设置失败");
 
         wxUser.NickName = input.NickName;
         await _sysOAuthUserRep.AsUpdateable(wxUser).IgnoreColumns(true).ExecuteCommandAsync();
@@ -183,10 +176,7 @@ public class SysWxOpenService : IDynamicApiController, ITransient
     [DisplayName("获取小程序用户信息")]
     public async Task<dynamic> GetUserInfo(string openid)
     {
-        var wxUser = await _sysOAuthUserRep.GetFirstAsync(u => u.OpenId == openid);
-        if (wxUser == null)
-            throw Oops.Oh("未找到用户信息获取失败");
-
+        var wxUser = await _sysOAuthUserRep.GetFirstAsync(u => u.OpenId == openid) ?? throw Oops.Oh("未找到用户信息获取失败");
         return new { nickName = wxUser.NickName, avator = wxUser.Avatar };
     }
 
@@ -345,7 +335,7 @@ public class SysWxOpenService : IDynamicApiController, ITransient
     [ApiDescriptionSettings(Name = "GenerateQRImageUnlimit")]
     public async Task<GenerateQRImageOutput> GenerateQRImageUnlimitAsync(GenerateQRImageUnLimitInput input)
     {
-        GenerateQRImageOutput generateQRImageOutInput = new GenerateQRImageOutput();
+        GenerateQRImageOutput generateQRImageOutInput = new();
         if (input.PagePath.IsNullOrEmpty())
         {
             generateQRImageOutInput.Message = $"生成失败，页面路径不能为空";

@@ -411,7 +411,7 @@ public static class SqlSugarExtension
         var instance = Activator.CreateInstance(seedType);
         var hasDataMethod = seedType.GetMethod("HasData");
         var seedData = ((IEnumerable)hasDataMethod?.Invoke(instance, null))?.Cast<object>().ToArray() ?? [];
-        if (!seedData.Any())
+        if (seedData.Length == 0)
         {
             Console.WriteLine($"    忽略 {seedType.FullName,-58} ({dbProvider.CurrentConnectionConfig.ConfigId}) 原因:没有数据");
             return default;

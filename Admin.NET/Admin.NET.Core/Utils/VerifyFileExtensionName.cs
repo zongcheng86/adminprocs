@@ -82,10 +82,10 @@ public static class VerifyFileExtensionName
         {
             foreach (var ext in dics.Value.Split(","))
             {
-                if (!ExtDics.ContainsKey(ext))
-                    ExtDics.Add(ext, new HashSet<int> { dics.Key.Length / 2 });
+                if (!ExtDics.TryGetValue(ext, out HashSet<int> value))
+                    ExtDics.Add(ext, [dics.Key.Length / 2]);
                 else
-                    ExtDics[ext].Add(dics.Key.Length / 2);
+                    value.Add(dics.Key.Length / 2);
             }
         }
     }

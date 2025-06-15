@@ -35,7 +35,7 @@ public class SysCommonService : IDynamicApiController, ITransient
     [DisplayName("获取国密公钥私钥对")]
     public SmKeyPairOutput GetSmKeyPair()
     {
-        return CryptogramUtil.GetSmKeyPair();
+        return CryptogramHelper.GetSmKeyPair();
     }
 
     /// <summary>
@@ -58,7 +58,7 @@ public class SysCommonService : IDynamicApiController, ITransient
     [DisplayName("国密SM2加密字符串")]
     public string SM2Encrypt([Required] string plainText)
     {
-        return CryptogramUtil.SM2Encrypt(plainText);
+        return CryptogramHelper.SM2Encrypt(plainText);
     }
 
     /// <summary>
@@ -69,7 +69,7 @@ public class SysCommonService : IDynamicApiController, ITransient
     [DisplayName("国密SM2解密字符串")]
     public string SM2Decrypt([Required] string cipherText)
     {
-        return CryptogramUtil.SM2Decrypt(cipherText);
+        return CryptogramHelper.SM2Decrypt(cipherText);
     }
 
     /// <summary>
@@ -185,7 +185,8 @@ public class SysCommonService : IDynamicApiController, ITransient
     /// <summary>
     /// 生成所有移动端接口文件 🔖
     /// </summary>
-    /// <returns></returns>
+    /// <param name="groupName"></param>
+    /// <param name="isAppApi"></param>
     [HttpGet]
     [DisplayName("生成所有移动端接口文件")]
     public void GenerateAppApi([FromQuery] string groupName = "", [FromQuery] bool isAppApi = true)

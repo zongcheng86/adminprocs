@@ -248,7 +248,7 @@ public class SysCacheService : IDynamicApiController, ISingleton
     public async Task<List<T>> GetListAsync<T>(IEnumerable<long> ids, Func<List<long>, Task<List<T>>> loadFromDb, bool cacheNull = true, TimeSpan? nullExpire = null) where T : class
     {
         var idList = ids.Distinct().ToList();
-        if (idList.Count == 0) return new List<T>();
+        if (idList.Count == 0) return [];
 
         // 1. 批量获取缓存（保持同步，假设缓存操作快速）
         var cachedItems = GetFromCache<T>(idList);
@@ -296,7 +296,7 @@ public class SysCacheService : IDynamicApiController, ISingleton
 
         // 5. 按原始顺序返回
         return idList.Select(id => resultDict.TryGetValue(id, out var item)
-            ? (item == null ? null : item)
+            ? (item ?? null)
             : null).ToList();
     }
 
@@ -312,7 +312,7 @@ public class SysCacheService : IDynamicApiController, ISingleton
     public List<T> GetList<T>(IEnumerable<long> ids, Func<List<long>, List<T>> loadFromDb, bool cacheNull = true, TimeSpan? nullExpire = null) where T : class
     {
         var idList = ids.Distinct().ToList();
-        if (idList.Count == 0) return new List<T>();
+        if (idList.Count == 0) return [];
 
         // 1. 批量获取缓存
         var cachedItems = GetFromCache<T>(idList);
@@ -363,7 +363,7 @@ public class SysCacheService : IDynamicApiController, ISingleton
 
         // 5. 按原始顺序返回
         return idList.Select(id => resultDict.TryGetValue(id, out var item)
-            ? (item == null ? null : item)
+            ? (item ?? null)
             : null).ToList();
     }
 
@@ -379,11 +379,9 @@ public class SysCacheService : IDynamicApiController, ISingleton
     [NonAction]
     public List<T> GetFromCache<T>(List<long> ids) where T : class
     {
-        if (ids == null || ids.Count == 0)
-            return new List<T>();
+        if (ids == null || ids.Count == 0) return [];
 
         var keys = ids.Select(id => $"{_cacheOptions.Prefix}{id}").ToList();
-
         if (_cacheProvider.Cache is FullRedis redis)
         {
             var result = redis.GetAll<T>(keys);

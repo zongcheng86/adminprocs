@@ -113,7 +113,7 @@ public class SysUserService : IDynamicApiController, ITransient
         var password = await _sysConfigService.GetConfigValueByCode<string>(ConfigConst.SysPassword);
 
         var user = input.Adapt<SysUser>();
-        user.Password = CryptogramUtil.Encrypt(password);
+        user.Password = CryptogramHelper.Encrypt(password);
         var newUser = await _sysUserRep.AsInsertable(user).ExecuteReturnEntityAsync();
 
         input.Id = newUser.Id;
@@ -311,18 +311,18 @@ public class SysUserService : IDynamicApiController, ITransient
     public virtual async Task<int> ChangePwd(ChangePwdInput input)
     {
         // 国密SM2解密（前端密码传输SM2加密后的）
-        input.PasswordOld = CryptogramUtil.SM2Decrypt(input.PasswordOld);
-        input.PasswordNew = CryptogramUtil.SM2Decrypt(input.PasswordNew);
+        input.PasswordOld = CryptogramHelper.SM2Decrypt(input.PasswordOld);
+        input.PasswordNew = CryptogramHelper.SM2Decrypt(input.PasswordNew);
 
         var user = await _sysUserRep.GetByIdAsync(_userManager.UserId) ?? throw Oops.Oh(ErrorCodeEnum.D0009);
-        if (CryptogramUtil.CryptoType == CryptogramEnum.MD5.ToString())
+        if (CryptogramHelper.CryptoType == CryptogramEnum.MD5.ToString())
         {
             if (user.Password != MD5Encryption.Encrypt(input.PasswordOld))
                 throw Oops.Oh(ErrorCodeEnum.D1004);
         }
         else
         {
-            if (CryptogramUtil.Decrypt(user.Password) != input.PasswordOld)
+            if (CryptogramHelper.Decrypt(user.Password) != input.PasswordOld)
                 throw Oops.Oh(ErrorCodeEnum.D1004);
         }
 
@@ -334,12 +334,12 @@ public class SysUserService : IDynamicApiController, ITransient
         {
             var sysConfig = await _sysConfigService.GetConfig(ConfigConst.SysPasswordStrengthExpression);
             user.Password = input.PasswordNew.TryValidate(sysConfig.Value)
-                ? CryptogramUtil.Encrypt(input.PasswordNew)
+                ? CryptogramHelper.Encrypt(input.PasswordNew)
                 : throw Oops.Oh(sysConfig.Remark);
         }
         else
         {
-            user.Password = CryptogramUtil.Encrypt(input.PasswordNew);
+            user.Password = CryptogramHelper.Encrypt(input.PasswordNew);
         }
 
         // 验证历史密码记录
@@ -355,7 +355,7 @@ public class SysUserService : IDynamicApiController, ITransient
 
         // 更新密码和最新修改时间
         user.LastChangePasswordTime = DateTime.Now;
-        user.TokenVersion = user.TokenVersion + 1;
+        user.TokenVersion++;
         var rows = await _sysUserRep.AsUpdateable(user).UpdateColumns(u => new { u.Password, u.LastChangePasswordTime, u.TokenVersion }).ExecuteCommandAsync();
 
         // 强制下线账号和失效Token
@@ -379,9 +379,9 @@ public class SysUserService : IDynamicApiController, ITransient
         var password = await _sysConfigService.GetConfigValueByCode<string>(ConfigConst.SysPassword);
         if (!string.IsNullOrEmpty(input.NewPassword))
             password = input.NewPassword;
-        user.Password = CryptogramUtil.Encrypt(password);
+        user.Password = CryptogramHelper.Encrypt(password);
         user.LastChangePasswordTime = null;
-        user.TokenVersion = user.TokenVersion + 1;
+        user.TokenVersion++;
         await _sysUserRep.AsUpdateable(user).UpdateColumns(u => new { u.Password, u.LastChangePasswordTime, u.TokenVersion }).ExecuteCommandAsync();
 
         // 清空密码错误次数缓存

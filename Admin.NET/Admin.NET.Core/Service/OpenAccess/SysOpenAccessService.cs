@@ -38,7 +38,7 @@ public class SysOpenAccessService : IDynamicApiController, ITransient
     {
         // 时间戳
         if (input.Timestamp == 0)
-            input.Timestamp = DateTimeUtil.ToUnixTimestampByMilliseconds(DateTime.Now);
+            input.Timestamp = new DateTimeOffset(DateTime.Now).ToUnixTimeMilliseconds();
 
         // 密钥
         var appSecretByte = Encoding.UTF8.GetBytes(input.AccessSecret);

@@ -49,4 +49,10 @@ export interface UpdateDbColumnInput {
      * @memberof UpdateDbColumnInput
      */
     description?: string | null;
+
+    /**
+     * @type {string}
+     * @memberof UpdateDbColumnInput
+     */
+    defaultValue?: string | null;
 }

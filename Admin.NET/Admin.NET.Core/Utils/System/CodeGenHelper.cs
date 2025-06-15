@@ -11,7 +11,7 @@ namespace Admin.NET.Core;
 /// <summary>
 /// 代码生成帮助类
 /// </summary>
-public static class CodeGenUtil
+public static class CodeGenHelper
 {
     /// <summary>
     /// 转换大驼峰法命名
@@ -34,7 +34,7 @@ public static class CodeGenUtil
         }
         else
         {
-            var propertyName = dbColumnNames.FirstOrDefault(c => c.ToLower() == columnName.ToLower());
+            var propertyName = dbColumnNames.FirstOrDefault(u => u.ToLower() == columnName.ToLower());
             if (!string.IsNullOrEmpty(propertyName))
             {
                 columnName = propertyName;
@@ -134,85 +134,22 @@ public static class CodeGenUtil
     // PostgreSQL数据类型对应的字段类型
     public static string ConvertDataType_PostgreSQL(string dataType)
     {
-        switch (dataType)
+        return dataType switch
         {
-            case "int2":
-            case "smallint":
-                return "Int16";
-
-            case "int4":
-            case "integer":
-                return "int";
-
-            case "int8":
-            case "bigint":
-                return "long";
-
-            case "float4":
-            case "real":
-                return "float";
-
-            case "float8":
-            case "double precision":
-                return "double";
-
-            case "numeric":
-            case "decimal":
-            case "path":
-            case "point":
-            case "polygon":
-            case "interval":
-            case "lseg":
-            case "macaddr":
-            case "money":
-                return "decimal";
-
-            case "boolean":
-            case "bool":
-            case "box":
-            case "bytea":
-                return "bool";
-
-            case "varchar":
-            case "character varying":
-            case "geometry":
-            case "name":
-            case "text":
-            case "char":
-            case "character":
-            case "cidr":
-            case "circle":
-            case "tsquery":
-            case "tsvector":
-            case "txid_snapshot":
-            case "xml":
-            case "json":
-                return "string";
-
-            case "uuid":
-                return "Guid";
-
-            case "timestamp":
-            case "timestamp with time zone":
-            case "timestamptz":
-            case "timestamp without time zone":
-            case "date":
-            case "time":
-            case "time with time zone":
-            case "timetz":
-            case "time without time zone":
-                return "DateTime";
-
-            case "bit":
-            case "bit varying":
-                return "byte[]";
-
-            case "varbit":
-                return "byte";
-
-            default:
-                return "object";
-        }
+            "int2" or "smallint" => "Int16",
+            "int4" or "integer" => "int",
+            "int8" or "bigint" => "long",
+            "float4" or "real" => "float",
+            "float8" or "double precision" => "double",
+            "numeric" or "decimal" or "path" or "point" or "polygon" or "interval" or "lseg" or "macaddr" or "money" => "decimal",
+            "boolean" or "bool" or "box" or "bytea" => "bool",
+            "varchar" or "character varying" or "geometry" or "name" or "text" or "char" or "character" or "cidr" or "circle" or "tsquery" or "tsvector" or "txid_snapshot" or "xml" or "json" => "string",
+            "uuid" => "Guid",
+            "timestamp" or "timestamp with time zone" or "timestamptz" or "timestamp without time zone" or "date" or "time" or "time with time zone" or "timetz" or "time without time zone" => "DateTime",
+            "bit" or "bit varying" => "byte[]",
+            "varbit" => "byte",
+            _ => "object",
+        };
     }
 
     // 默认数据类型

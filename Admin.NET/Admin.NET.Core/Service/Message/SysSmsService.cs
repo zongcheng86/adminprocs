@@ -162,11 +162,11 @@ public class SysSmsService : IDynamicApiController, ITransient
         // 实例化一个请求对象,每个接口都会对应一个request对象
         var req = new TencentCloud.Sms.V20190711.Models.SendSmsRequest
         {
-            PhoneNumberSet = new string[] { "+86" + phoneNumber.Trim(',') },
+            PhoneNumberSet = ["+86" + phoneNumber.Trim(',')],
             SmsSdkAppid = _smsOptions.Tencentyun.SdkAppId,
             Sign = template.SignName,
             TemplateID = template.TemplateCode,
-            TemplateParamSet = new string[] { verifyCode.ToString() }
+            TemplateParamSet = [verifyCode.ToString()]
         };
 
         // 返回的resp是一个SendSmsResponse的实例，与请求对象对应

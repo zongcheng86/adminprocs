@@ -73,7 +73,10 @@ public class SysMessageService : IDynamicApiController, ITransient
     {
         var hashKey = SysCacheService.HashGetAll<SysOnlineUser>(CacheConst.KeyUserOnline);
         var receiveUsers = hashKey.Where(u => input.UserIds.Any(a => a == u.Value.UserId)).Select(u => u.Value).ToList();
-        await receiveUsers.ForEachAsync(u => _chatHubContext.Clients.Client(u.ConnectionId ?? "").ReceiveMessage(input));
+        foreach (var user in receiveUsers)
+        {
+            await _chatHubContext.Clients.Client(user.ConnectionId ?? "").ReceiveMessage(input);
+        }
     }
 
     /// <summary>

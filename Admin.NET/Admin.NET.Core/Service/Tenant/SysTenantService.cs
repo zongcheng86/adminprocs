@@ -237,7 +237,7 @@ public class SysTenantService : IDynamicApiController, ITransient
             Id = tenantId,
             TenantId = tenantId,
             Account = tenant.AdminAccount,
-            Password = CryptogramUtil.Encrypt(password),
+            Password = CryptogramHelper.Encrypt(password),
             RealName = tenant.RealName + "-租管",
             NickName = tenant.RealName + "-租管",
             AccountType = AccountTypeEnum.SysAdmin,
@@ -409,7 +409,7 @@ public class SysTenantService : IDynamicApiController, ITransient
     public async Task<string> ResetPwd(TenantUserInput input)
     {
         var password = await _sysConfigService.GetConfigValueByCode<string>(ConfigConst.SysPassword);
-        var encryptPassword = CryptogramUtil.Encrypt(password);
+        var encryptPassword = CryptogramHelper.Encrypt(password);
         await _sysUserRep.UpdateAsync(u => new SysUser() { Password = encryptPassword }, u => u.Id == input.UserId);
         return password;
     }
@@ -445,7 +445,7 @@ public class SysTenantService : IDynamicApiController, ITransient
         foreach (var tenant in tenantList)
         {
             if (!string.IsNullOrWhiteSpace(tenant.Connection))
-                tenant.Connection = CryptogramUtil.SM2Encrypt(tenant.Connection);
+                tenant.Connection = CryptogramHelper.SM2Encrypt(tenant.Connection);
         }
 
         _sysCacheService.Set(CacheConst.KeyTenant, tenantList);
@@ -544,7 +544,7 @@ public class SysTenantService : IDynamicApiController, ITransient
                 ConfigId = tenant.Id.ToString(),
                 DbType = tenant.DbType,
                 IsAutoCloseConnection = true,
-                ConnectionString = CryptogramUtil.SM2Decrypt(tenant.Connection), // 对租户库连接进行SM2解密
+                ConnectionString = CryptogramHelper.SM2Decrypt(tenant.Connection), // 对租户库连接进行SM2解密
                 DbSettings = new DbSettings()
                 {
                     EnableUnderLine = mainConnConfig.DbSettings.EnableUnderLine,

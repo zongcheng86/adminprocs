@@ -89,7 +89,7 @@ public class AppAuthService : IDynamicApiController, ITransient
         // 国密SM2解密（前端密码传输SM2加密后的）
         try
         {
-            input.Password = CryptogramUtil.SM2Decrypt(input.Password);
+            input.Password = CryptogramHelper.SM2Decrypt(input.Password);
         }
         catch
         {
@@ -113,7 +113,7 @@ public class AppAuthService : IDynamicApiController, ITransient
     /// <param name="user"></param>
     private void VerifyPassword(LoginInput input, string keyErrorPasswordCount, int errorPasswordCount, SysUser user)
     {
-        if (CryptogramUtil.CryptoType == CryptogramEnum.MD5.ToString())
+        if (CryptogramHelper.CryptoType == CryptogramEnum.MD5.ToString())
         {
             if (!user.Password.Equals(MD5Encryption.Encrypt(input.Password)))
             {
@@ -123,7 +123,7 @@ public class AppAuthService : IDynamicApiController, ITransient
         }
         else
         {
-            if (!CryptogramUtil.Decrypt(user.Password).Equals(input.Password))
+            if (!CryptogramHelper.Decrypt(user.Password).Equals(input.Password))
             {
                 _sysCacheService.Set(keyErrorPasswordCount, ++errorPasswordCount, TimeSpan.FromMinutes(30));
                 throw Oops.Oh(ErrorCodeEnum.D1000);
@@ -284,18 +284,18 @@ public class AppAuthService : IDynamicApiController, ITransient
     public async Task<int> ChangePwd(ChangePwdInput input)
     {
         // 国密SM2解密（前端密码传输SM2加密后的）
-        input.PasswordOld = CryptogramUtil.SM2Decrypt(input.PasswordOld);
-        input.PasswordNew = CryptogramUtil.SM2Decrypt(input.PasswordNew);
+        input.PasswordOld = CryptogramHelper.SM2Decrypt(input.PasswordOld);
+        input.PasswordNew = CryptogramHelper.SM2Decrypt(input.PasswordNew);
 
         var user = await _sysUserRep.GetByIdAsync(_appUserManager.UserId) ?? throw Oops.Oh(ErrorCodeEnum.D0009);
-        if (CryptogramUtil.CryptoType == CryptogramEnum.MD5.ToString())
+        if (CryptogramHelper.CryptoType == CryptogramEnum.MD5.ToString())
         {
             if (user.Password != MD5Encryption.Encrypt(input.PasswordOld))
                 throw Oops.Oh(ErrorCodeEnum.D1004);
         }
         else
         {
-            if (CryptogramUtil.Decrypt(user.Password) != input.PasswordOld)
+            if (CryptogramHelper.Decrypt(user.Password) != input.PasswordOld)
                 throw Oops.Oh(ErrorCodeEnum.D1004);
         }
 
@@ -307,12 +307,12 @@ public class AppAuthService : IDynamicApiController, ITransient
         {
             var sysConfig = await _sysConfigService.GetConfig(ConfigConst.SysPasswordStrengthExpression);
             user.Password = input.PasswordNew.TryValidate(sysConfig.Value)
-                ? CryptogramUtil.Encrypt(input.PasswordNew)
+                ? CryptogramHelper.Encrypt(input.PasswordNew)
                 : throw Oops.Oh(sysConfig.Remark);
         }
         else
         {
-            user.Password = CryptogramUtil.Encrypt(input.PasswordNew);
+            user.Password = CryptogramHelper.Encrypt(input.PasswordNew);
         }
 
         return await _sysUserRep.AsUpdateable(user).UpdateColumns(u => u.Password).ExecuteCommandAsync();

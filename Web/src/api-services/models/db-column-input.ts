@@ -79,4 +79,10 @@ export interface DbColumnInput {
      * @memberof DbColumnInput
      */
     decimalDigits?: number;
+
+    /**
+     * @type {string}
+     * @memberof DbColumnInput
+     */
+    defaultValue?: string | null;
 }

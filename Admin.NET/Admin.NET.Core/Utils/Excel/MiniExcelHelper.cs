@@ -8,7 +8,7 @@ using MiniExcelLibs;
 
 namespace Admin.NET.Core;
 
-public static class MiniExcelUtil
+public static class MiniExcelHelper
 {
     private const string SheetName = "ImportTemplate";
     private const string DirectoryName = "export";
@@ -39,7 +39,7 @@ public static class MiniExcelUtil
     /// <returns></returns>
     public static async Task<IEnumerable<T>> GetImportExcelData<T>([Required] IFormFile file) where T : class, new()
     {
-        using MemoryStream stream = new MemoryStream();
+        using MemoryStream stream = new();
         await file.CopyToAsync(stream);
         var res = await stream.QueryAsync<T>(sheetName: SheetName);
         return res.ToArray();
@@ -64,7 +64,7 @@ public static class MiniExcelUtil
         {
             throw Oops.Oh("出现错误：" + error);
         }
-        var host = CommonUtil.GetLocalhost();
+        var host = CommonHelper.GetLocalhost();
         return $"{host}/{DirectoryName}/{fileName}";
     }
 }

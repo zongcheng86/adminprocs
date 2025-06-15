@@ -235,7 +235,7 @@ public static class SqlSugarFilter
             right = Expression.OrElse(Expression.Call(
                 typeof(Enumerable),
                 nameof(Enumerable.Contains),
-                new[] { memberExp.Type },
+                [memberExp.Type],
                 ownersCollection,
                 memberExp
             ), right);

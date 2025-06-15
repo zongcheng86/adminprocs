@@ -61,10 +61,8 @@ namespace Admin.NET.Core
         {
             Connect();
 
-            using (Stream fileStream = File.OpenWrite(localFileName))
-            {
-                _sftp.DownloadFile(ftpFileName, fileStream);
-            }
+            using Stream fileStream = File.OpenWrite(localFileName);
+            _sftp.DownloadFile(ftpFileName, fileStream);
         }
 
         /// <summary>
@@ -140,10 +138,8 @@ namespace Admin.NET.Core
 
             var dir = Path.GetDirectoryName(ftpFileName);
             CreateDir(_sftp, dir);
-            using (var fileStream = new FileStream(localFileName, FileMode.Open))
-            {
-                _sftp.UploadFile(fileStream, ftpFileName);
-            }
+            using var fileStream = new FileStream(localFileName, FileMode.Open);
+            _sftp.UploadFile(fileStream, ftpFileName);
         }
 
         /// <summary>
@@ -187,7 +183,7 @@ namespace Admin.NET.Core
 
             if (sftp.Exists(dir)) return;
 
-            var index = dir.LastIndexOfAny(new char[] { '/', '\\' });
+            var index = dir.LastIndexOfAny(['/', '\\']);
             if (index > 0)
             {
                 var p = dir[..index];

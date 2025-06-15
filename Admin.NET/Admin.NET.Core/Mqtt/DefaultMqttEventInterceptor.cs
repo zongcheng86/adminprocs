@@ -30,14 +30,14 @@ public class DefaultMqttEventInterceptor : MqttEventInterceptor
 
         // 验证密码
         var password = arg.Password;
-        if (CryptogramUtil.CryptoType == CryptogramEnum.MD5.ToString())
+        if (CryptogramHelper.CryptoType == CryptogramEnum.MD5.ToString())
         {
             if (user.Password.Equals(MD5Encryption.Encrypt(password)))
                 return Task.CompletedTask;
         }
         else
         {
-            if (CryptogramUtil.Decrypt(user.Password).Equals(password))
+            if (CryptogramHelper.Decrypt(user.Password).Equals(password))
                 return Task.CompletedTask;
         }
         arg.ReasonCode = MqttConnectReasonCode.BadUserNameOrPassword;

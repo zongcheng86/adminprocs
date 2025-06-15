@@ -178,6 +178,13 @@ const options = reactive<VxeGridProps>({
 			editRender: { name: '$input', props: { type: 'integer', clearable: true, placeholder: '请输入小数位' } },
 		},
 		{
+			field: 'defaultValue',
+			title: '默认值',
+			minWidth: 100,
+			showOverflow: 'tooltip',
+			editRender: { name: '$input', props: { clearable: true, placeholder: '请输入默认值' } },
+		},
+		{
 			field: '操作',
 			title: '操作',
 			width: 80,

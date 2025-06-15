@@ -58,6 +58,12 @@
 					<el-tag type="info" v-else>否</el-tag>
 				</template>
 				<template #row_buttons="{ row }">
+					<el-tooltip content="上移" placement="top">
+						<el-button icon="ele-Top" size="small" text type="primary" @click="moveColumn(row, 'up')" :disabled="row.$index === 0"></el-button>
+					</el-tooltip>
+					<el-tooltip content="下移" placement="top">
+						<el-button icon="ele-Bottom" size="small" text type="primary" @click="moveColumn(row, 'down')" :disabled="row.$index === state.columnData.length - 1"></el-button>
+					</el-tooltip>
 					<el-tooltip content="编辑" placement="top">
 						<el-button icon="ele-Edit" text type="primary" @click="showEditColumn(row)"> </el-button>
 					</el-tooltip>
@@ -82,7 +88,7 @@
 import { onMounted, reactive, ref } from 'vue';
 import { ElMessageBox, ElMessage } from 'element-plus';
 import { useRouter } from 'vue-router';
-import { VxeGridInstance } from 'vxe-table';
+import { VxeGridInstance, VxeGridListeners } from 'vxe-table';
 import { useVxeTable } from '/@/hooks/useVxeTableOptionsHook';
 
 import EditTable from '/@/views/system/database/component/editTable.vue';
@@ -95,7 +101,7 @@ import InitTableAndSeedData from '/@/views/system/database/component/initTableAn
 
 import { getAPI } from '/@/utils/axios-utils';
 import { SysDatabaseApi, SysCodeGenApi } from '/@/api-services/api';
-import { DbColumnOutput, DbTableInfo, DbColumnInput, DeleteDbTableInput, DeleteDbColumnInput } from '/@/api-services/models';
+import { DbColumnOutput, DbTableInfo, DbColumnInput, DeleteDbTableInput, DeleteDbColumnInput, MoveDbColumnInput } from '/@/api-services/models';
 
 const xGrid = ref<VxeGridInstance>();
 const editTableRef = ref<InstanceType<typeof EditTable>>();
@@ -112,6 +118,7 @@ const state = reactive({
 	configId: '',
 	tableData: [] as Array<DbTableInfo>,
 	tableName: '',
+	columnData: [] as Array<DbColumnOutput>,
 	queryParams: {
 		name: undefined,
 		code: undefined,
@@ -138,7 +145,7 @@ const options = useVxeTable<DbColumnOutput>(
 			{ field: 'decimalDigits', title: '精度', minWidth: 80, showOverflow: 'tooltip' },
 			{ field: 'defaultValue', title: '默认值', minWidth: 80, showOverflow: 'tooltip' },
 			{ field: 'columnDescription', title: '描述', minWidth: 200, showOverflow: 'tooltip' },
-			{ field: 'buttons', title: '操作', fixed: 'right', width: 100, showOverflow: true, slots: { default: 'row_buttons' } },
+			{ field: 'buttons', title: '操作', fixed: 'right', width: 140, showOverflow: true, slots: { default: 'row_buttons' } },
 		],
 	},
 	// vxeGrid配置参数(此处可覆写任何参数)，参考vxe-table官方文档
@@ -270,6 +277,7 @@ const showEditColumn = (row: any) => {
 		columnName: row.dbColumnName,
 		oldColumnName: row.dbColumnName,
 		description: row.columnDescription,
+		defaultValue: row.defaultValue,
 	};
 	editColumnRef.value?.openDialog(column);
 };
@@ -335,7 +343,7 @@ const handleDeleteColumn = (row: any) => {
 				dbColumnName: row.dbColumnName,
 			};
 			await getAPI(SysDatabaseApi).apiSysDatabaseDeleteColumnPost(eleteDbColumnInput);
-			await handleQueryTable();
+			await handleQueryColumn();
 			ElMessage.success('列删除成功');
 		})
 		.catch(() => {});
@@ -348,6 +356,60 @@ const handleInitTableAndSeedData = () => {
 		return;
 	}
 	initTableAndSeedDataRef.value?.openDialog(state.configId);
+};
+
+// 上移下移列顺序
+const moveColumn = (row: any, direction: 'up' | 'down') => {
+	const { columnData, tableName, configId } = state;
+	const currentIndex = columnData.findIndex((item) => item.dbColumnName === row.dbColumnName);
+
+	// 边界检查与反馈
+	if (direction === 'up' && currentIndex === 0) {
+		ElMessage.warning('已处于首位，无法上移');
+		return;
+	}
+	if (direction === 'down' && currentIndex === columnData.length - 1) {
+		ElMessage.warning('已处于末位，无法下移');
+		return;
+	}
+
+	// 计算目标位置
+	const targetIndex = direction === 'up' ? currentIndex - 1 : currentIndex + 1;
+	const targetColumn = columnData[targetIndex];
+	const columnName = direction === 'up' ? targetColumn.dbColumnName : row.dbColumnName;
+	const afterColumnName = direction === 'up' ? row.dbColumnName : targetColumn.dbColumnName;
+
+	ElMessageBox.confirm(`确定将列【${row.dbColumnName}】${direction === 'up' ? '上移' : '下移'}?`, '操作确认', {
+		confirmButtonText: '确定',
+		cancelButtonText: '取消',
+		type: 'warning',
+	})
+		.then(async () => {
+			try {
+				const moveParams: MoveDbColumnInput = {
+					configId,
+					tableName,
+					columnName,
+					afterColumnName,
+				};
+
+				// 调用API
+				await getAPI(SysDatabaseApi).apiSysDatabaseMoveColumnPost(moveParams);
+
+				handleQueryColumn();
+				ElMessage.success('列位置已更新');
+			} catch (error: any) {
+				ElMessage.error(`操作失败: ${error.message || '未知错误'}`);
+			}
+		})
+		.catch(() => {});
+};
+
+// 表格事件
+const gridEvents: VxeGridListeners<DbColumnOutput> = {
+	async proxyQuery() {
+		state.columnData = xGrid.value?.getTableData().tableData ?? [];
+	},
 };
 
 // 可视化表

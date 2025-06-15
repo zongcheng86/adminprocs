@@ -75,8 +75,7 @@ public class DictAttribute : ValidationAttribute, ITransient
             if (value == null && AllowNullValue) return ValidationResult.Success;
 
             // 处理集合为空的情况
-            var collection = value as IEnumerable;
-            if (collection == null) return ValidationResult.Success;
+            if (value is not IEnumerable collection) return ValidationResult.Success;
 
             // 获取集合的元素类型
             var elementType = propertyType.GetGenericArguments()[0];

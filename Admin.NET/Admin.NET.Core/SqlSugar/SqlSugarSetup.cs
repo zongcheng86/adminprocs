@@ -73,18 +73,18 @@ public static class SqlSugarSetup
     {
         // 解密数据库连接串
         if (config.DbSettings.EnableConnEncrypt)
-            config.ConnectionString = CryptogramUtil.SM2Decrypt(config.ConnectionString);
+            config.ConnectionString = CryptogramHelper.SM2Decrypt(config.ConnectionString);
 
         // SqlFunc 扩展函数
         var sqlFuncServices = new List<SqlFuncExternal>
         {
             // 密码解密
-            new SqlFuncExternal()
+            new()
             {
                 UniqueMethodName = "SqlFuncDecrypt",
                 MethodValue = (expInfo, dbType, expContext) =>
                 {
-                    return CryptogramUtil.Decrypt(expInfo.Args[0].MemberName.ToString());
+                    return CryptogramHelper.Decrypt(expInfo.Args[0].MemberName.ToString());
                 }
             }
         };
@@ -451,13 +451,13 @@ public static class SqlSugarSetup
             if (dbProvider.CurrentConnectionConfig.ConfigId.ToString() == SqlSugarConst.MainConfigId && dbProvider.DbMaintenance.IsAnyTable(dbProvider.EntityMaintenance.GetTableName(typeof(SysConfig))))
             {
                 var versionCfg = dbProvider.Queryable<SysConfig>().Where(u => u.Code == ConfigConst.SysVersion).First();
-                oldVerion = versionCfg != null ? CommonUtil.ConvertVersionToLong(versionCfg.Value) : 0;
+                oldVerion = versionCfg != null ? CommonHelper.ConvertVersionToLong(versionCfg.Value) : 0;
             }
             else
             {
                 oldVerion = -1;
             }
-            currentVersion = CommonUtil.ConvertVersionToLong(ConfigConst.SysCurrentVersion);
+            currentVersion = CommonHelper.ConvertVersionToLong(ConfigConst.SysCurrentVersion);
 
             foreach (var type in startups)
             {
@@ -489,8 +489,7 @@ public static class SqlSugarSetup
         {
             foreach (var type in startups)
             {
-                var startup = Activator.CreateInstance(type) as AppStartup;
-                if (startup == null) continue;
+                if (Activator.CreateInstance(type) is not AppStartup startup) continue;
                 var initDataMethod = type.GetMethod("AfterInitSeed");
                 if (initDataMethod == null) continue;
                 initDataMethod?.Invoke(startup, [dbProvider, oldVerion, currentVersion]);

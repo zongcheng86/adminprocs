@@ -46,7 +46,7 @@ public class GoViewSysService : IDynamicApiController
         tenant.Captcha = false;
         _sysCacheService.Set(CacheConst.KeyTenant, tenantList);
 
-        input.Password = CryptogramUtil.SM2Encrypt(input.Password);
+        input.Password = CryptogramHelper.SM2Encrypt(input.Password);
         var loginResult = await _sysAuthService.Login(new LoginInput()
         {
             Account = input.Username,

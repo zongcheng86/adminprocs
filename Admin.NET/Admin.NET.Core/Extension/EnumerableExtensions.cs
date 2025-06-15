@@ -6,23 +6,24 @@
 
 namespace Admin.NET.Core;
 
-/// <summary>
-/// 反射工具类
-/// </summary>
-public static class ReflectionUtil
+public static class EnumerableExtensions
 {
     /// <summary>
-    /// 获取字段特性
+    /// 将集合分批次处理
     /// </summary>
-    /// <param name="field"></param>
-    /// <typeparam name="T"></typeparam>
-    /// <returns></returns>
-    public static T GetDescriptionValue<T>(this FieldInfo field) where T : Attribute
+    public static IEnumerable<IEnumerable<T>> Batch<T>(this IEnumerable<T> source, int batchSize)
     {
-        // 获取字段的指定特性，不包含继承中的特性
-        object[] customAttributes = field.GetCustomAttributes(typeof(T), false);
-
-        // 如果没有数据返回null
-        return customAttributes.Length > 0 ? (T)customAttributes[0] : null;
+        var batch = new List<T>(batchSize);
+        foreach (var item in source)
+        {
+            batch.Add(item);
+            if (batch.Count == batchSize)
+            {
+                yield return batch;
+                batch = new List<T>(batchSize);
+            }
+        }
+        if (batch.Count > 0)
+            yield return batch;
     }
 }

@@ -432,7 +432,7 @@ public class SysRegionService : IDynamicApiController, ITransient
         var parent = res.District[0];
         var areaList = new List<SysRegion>()
         {
-            new SysRegion
+            new()
             {
                 Id = Convert.ToInt64(parent.Gb),
                 Pid = 0,
