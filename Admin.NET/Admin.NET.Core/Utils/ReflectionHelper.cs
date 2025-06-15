@@ -232,12 +232,12 @@ public static class ReflectionHelper
     }
 
     /// <summary>
-    /// 获取曦寒程序集
+    /// 获取框架程序集
     /// </summary>
     /// <returns></returns>
-    public static IEnumerable<Assembly> GetXiHanAssemblies()
+    public static IEnumerable<Assembly> GetAdminNETAssemblies()
     {
-        return GetEffectivePatchAssemblies("XiHan", "dll");
+        return GetEffectivePatchAssemblies("Admin.NET", "dll");
     }
 
     /// <summary>
@@ -250,12 +250,12 @@ public static class ReflectionHelper
     }
 
     /// <summary>
-    /// 获取曦寒应用程序集
+    /// 获取框架应用程序集
     /// </summary>
     /// <returns></returns>
-    public static IEnumerable<Assembly> GetXiHanApplicationAssemblies()
+    public static IEnumerable<Assembly> GetAdminNETApplicationAssemblies()
     {
-        return GetEffectiveAssemblies("XiHan", "dll", "Application");
+        return GetEffectiveAssemblies("Admin.NET", "dll", "Application");
     }
 
     #endregion 程序集
@@ -294,12 +294,12 @@ public static class ReflectionHelper
     }
 
     /// <summary>
-    /// 获取曦寒框架程序集中的所有类型
+    /// 获取框架框架程序集中的所有类型
     /// </summary>
-    /// <returns>曦寒框架类型集合</returns>
-    public static IEnumerable<Type> GetXiHanTypes()
+    /// <returns>框架框架类型集合</returns>
+    public static IEnumerable<Type> GetAdminNETTypes()
     {
-        return GetXiHanAssemblies()
+        return GetAdminNETAssemblies()
             .SelectMany(GetAllTypes)
             .Distinct();
     }
@@ -316,12 +316,12 @@ public static class ReflectionHelper
     }
 
     /// <summary>
-    /// 获取曦寒应用程序集中的所有类型
+    /// 获取框架应用程序集中的所有类型
     /// </summary>
-    /// <returns>曦寒应用程序类型集合</returns>
-    public static IEnumerable<Type> GetXiHanApplicationTypes()
+    /// <returns>框架应用程序类型集合</returns>
+    public static IEnumerable<Type> GetAdminNETApplicationTypes()
     {
-        return GetXiHanApplicationAssemblies()
+        return GetAdminNETApplicationAssemblies()
             .SelectMany(GetAllTypes)
             .Distinct();
     }
