@@ -17,14 +17,14 @@
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
       <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
     </Content>
-    <Content Remove="Configuration\App.*.json"/>
+    <Content Remove="Configuration\App.*.json" />
     <Content Include="Configuration\App.*.json">
       <DependentUpon>App.json</DependentUpon>
       <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
       <CopyToPublishDirectory>Never</CopyToPublishDirectory>
     </Content>
-    <Content Remove="Configuration\Database.*.json"/>
+    <Content Remove="Configuration\Database.*.json" />
     <Content Include="Configuration\Database.*.json">
       <DependentUpon>Database.json</DependentUpon>
       <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
