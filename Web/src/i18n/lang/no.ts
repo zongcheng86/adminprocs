@@ -107,6 +107,7 @@ export default {
 		logOutConfirm: 'bekreft',
 		logOutCancel: 'avbryt',
 		logOutExit: 'Logger ut',
+		chat: 'Snakk med AI',
 	},
 	tagsView: {
 		refresh: 'oppdater',

@@ -107,6 +107,7 @@ export default {
 		logOutConfirm: 'vahvista',
 		logOutCancel: 'peruuta',
 		logOutExit: 'Poistutaan',
+		chat: 'Keskustele AI:n kanssa',
 	},
 	tagsView: {
 		refresh: 'päivitä',

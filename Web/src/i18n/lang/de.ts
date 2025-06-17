@@ -107,6 +107,7 @@ export default {
 		logOutConfirm: 'Bestätigen',
 		logOutCancel: 'Abbrechen',
 		logOutExit: 'Wird beendet',
+		chat: 'Mit AI sprechen',
 	},
 	tagsView: {
 		refresh: 'Aktualisieren',

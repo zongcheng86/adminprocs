@@ -107,6 +107,7 @@ export default {
 		logOutConfirm: 'ยืนยัน',
 		logOutCancel: 'ยกเลิก',
 		logOutExit: 'ออกจากระบบ',
+		chat: 'พูดคุยกับ AI',
 	},
 	tagsView: {
 		refresh: 'รีเฟรช',

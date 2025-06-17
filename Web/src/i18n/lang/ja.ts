@@ -107,6 +107,7 @@ export default {
 		logOutConfirm: '確定',
 		logOutCancel: 'キャンセル',
 		logOutExit: '終了中',
+		chat: 'AIとチャット',
 	},
 	tagsView: {
 		refresh: '更新',

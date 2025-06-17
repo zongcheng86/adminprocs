@@ -107,6 +107,7 @@ export default {
 		logOutConfirm: '확인',
 		logOutCancel: '취소',
 		logOutExit: '종료 중',
+		chat: 'AI와 대화',
 	},
 	tagsView: {
 		refresh: '새로고침',

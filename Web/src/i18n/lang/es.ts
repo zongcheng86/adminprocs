@@ -107,6 +107,7 @@ export default {
 		logOutConfirm: 'confirmar',
 		logOutCancel: 'cancelar',
 		logOutExit: 'saliendo',
+		chat: 'chatear con AI',
 	},
 	tagsView: {
 		refresh: 'actualizar',

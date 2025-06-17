@@ -107,6 +107,7 @@ export default {
 		logOutConfirm: '确定',
 		logOutCancel: '取消',
 		logOutExit: '退出中',
+		chat: '与AI对话',
 	},
 	tagsView: {
 		refresh: '刷新',

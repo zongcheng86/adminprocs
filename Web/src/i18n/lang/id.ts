@@ -107,6 +107,7 @@ export default {
 		logOutConfirm: 'menentukan',
 		logOutCancel: 'batal',
 		logOutExit: 'Keluar',
+		chat: 'Berbicara dengan AI',
 	},
 	tagsView: {
 		refresh: 'segarkan',
