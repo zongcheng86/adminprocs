@@ -29,7 +29,7 @@ export default {
 		addMenu: 'Lisää Valikko',
 		editMenu: 'Muokkaa Valikkoa',
 		copyMenu: 'Kopioi Valikko',
-		confirmDelete: 'Haluatko varmasti poistaa valikon: [{title}]?',
+		confirmDeleteMenu: 'Haluatko varmasti poistaa valikon: [{title}]?',
 		hint: 'Vihje',
 		confirmButtonText: 'Vahvista',
 		cancelButtonText: 'Peruuta',

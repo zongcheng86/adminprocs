@@ -31,7 +31,7 @@ export default {
 		addMenu: 'Tambah Menu',
 		editMenu: 'Edit Menu',
 		copyMenu: 'Salin Menu',
-		confirmDelete: 'Apakah Anda yakin untuk menghapus menu: [{title}]?',
+		confirmDeleteMenu: 'Apakah Anda yakin untuk menghapus menu: [{title}]?',
 		hint: 'Petunjuk',
 		confirmButtonText: 'Konfirmasi',
 		cancelButtonText: 'Batal',

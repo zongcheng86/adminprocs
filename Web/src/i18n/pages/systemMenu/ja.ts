@@ -29,7 +29,7 @@ export default {
 		addMenu: 'メニュー追加',
 		editMenu: 'メニュー編集',
 		copyMenu: 'メニューコピー',
-		confirmDelete: 'メニュー[{title}]を削除してもよろしいですか？',
+		confirmDeleteMenu: 'メニュー[{title}]を削除してもよろしいですか？',
 		hint: 'ヒント',
 		confirmButtonText: '確認',
 		cancelButtonText: 'キャンセル',

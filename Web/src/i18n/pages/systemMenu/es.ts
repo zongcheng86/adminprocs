@@ -29,7 +29,7 @@ export default {
 		addMenu: 'Agregar Menú',
 		editMenu: 'Editar Menú',
 		copyMenu: 'Copiar Menú',
-		confirmDelete: '¿Está seguro de eliminar el menú: [{title}]?',
+		confirmDeleteMenu: '¿Está seguro de eliminar el menú: [{title}]?',
 		hint: 'Aviso',
 		confirmButtonText: 'Confirmar',
 		cancelButtonText: 'Cancelar',

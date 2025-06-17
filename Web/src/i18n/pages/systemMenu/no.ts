@@ -29,7 +29,7 @@ export default {
 		addMenu: 'Legg til meny',
 		editMenu: 'Rediger meny',
 		copyMenu: 'Kopier meny',
-		confirmDelete: 'Er du sikker på at du vil slette menyen: [{title}]?',
+		confirmDeleteMenu: 'Er du sikker på at du vil slette menyen: [{title}]?',
 		hint: 'Tips',
 		confirmButtonText: 'Bekreft',
 		cancelButtonText: 'Avbryt',

@@ -63,9 +63,9 @@
 					<ModifyRecord :data="row" />
 				</template>
 				<template #row_buttons="{ row }">
-					<el-button icon="ele-Edit" text type="primary" v-auth="'sysMenu/update'" @click="handleEdit(row)"> 编辑 </el-button>
-					<el-button icon="ele-Delete" text type="danger" v-auth="'sysMenu/delete'" @click="handleDelete(row)"> 删除 </el-button>
-					<el-button icon="ele-CopyDocument" text type="primary" v-auth="'sysMenu/add'" @click="openCopyMenu(row)"> 复制 </el-button>
+					<el-button icon="ele-Edit" text type="primary" v-auth="'sysMenu/update'" @click="handleEdit(row)"> {{ $t('message.list.edit') }} </el-button>
+					<el-button icon="ele-Delete" text type="danger" v-auth="'sysMenu/delete'" @click="handleDelete(row)"> {{ $t('message.list.delete') }} </el-button>
+					<el-button icon="ele-CopyDocument" text type="primary" v-auth="'sysMenu/add'" @click="openCopyMenu(row)"> {{ $t('message.list.copy') }} </el-button>
 				</template>
 			</vxe-grid>
 		</el-card>
@@ -81,6 +81,7 @@ import { VxeGridInstance, VxeGridListeners } from 'vxe-table';
 import { useVxeTable } from '/@/hooks/useVxeTableOptionsHook';
 import SvgIcon from '/@/components/svgIcon/index.vue';
 import { Hide } from '@element-plus/icons-vue';
+import { useI18n } from 'vue-i18n';
 
 import EditMenu from '/@/views/system/menu/component/editMenu.vue';
 import ModifyRecord from '/@/components/table/modifyRecord.vue';
@@ -100,11 +101,13 @@ const state = reactive({
 	title: '',
 });
 
+const i18n = useI18n();
+
 // 表格参数配置
 const options = useVxeTable<SysMenu>(
 	{
 		id: 'sysMenu',
-		name: '菜单信息',
+		name: i18n.t('message.list.menuInfo'),
 		columns: [
 			// { type: 'checkbox', width: 40, fixed: 'left' },
 			{ field: 'seq', type: 'seq', title: '序号', width: 60, fixed: 'left' },
@@ -162,36 +165,36 @@ const resetQuery = async () => {
 
 // 打开新增页面
 const handleAdd = () => {
-	state.title = '添加菜单';
+	state.title = i18n.t('message.list.addMenu');
 	editMenuRef.value?.openDialog({ type: 2, isHide: false, isKeepAlive: true, isAffix: false, isIframe: false, status: 1, orderNo: 100 });
 };
 
 // 打开编辑页面
 const handleEdit = (row: any) => {
-	state.title = '编辑菜单';
+	state.title = i18n.t('message.list.editMenu');
 	editMenuRef.value?.openDialog(row);
 };
 
 // 打开复制页面
 const openCopyMenu = (row: any) => {
-	state.title = '复制菜单';
+	state.title = i18n.t('message.list.copyMenu');
 	var copyRow = JSON.parse(JSON.stringify(row)) as UpdateMenuInput;
 	copyRow.id = 0;
 	copyRow.title = '';
 	editMenuRef.value?.openDialog(copyRow);
 };
 
-// 删除当前行
+// 删除
 const handleDelete = (row: any) => {
-	ElMessageBox.confirm(`确定删除菜单：【${row.title}】?`, '提示', {
-		confirmButtonText: '确定',
-		cancelButtonText: '取消',
+	ElMessageBox.confirm(i18n.t('message.list.confirmDeleteMenu', { name: row.name }), i18n.t('message.list.hint'), {
+		confirmButtonText: i18n.t('message.list.confirmButtonText'),
+		cancelButtonText: i18n.t('message.list.cancelButtonText'),
 		type: 'warning',
 	})
 		.then(async () => {
 			await getAPI(SysMenuApi).apiSysMenuDeletePost({ id: row.id });
-			ElMessage.success('删除成功');
-			await handleQuery();
+			ElMessage.success(i18n.t('message.list.successDelete'));
+			await handleQuery(true);
 		})
 		.catch(() => {});
 };

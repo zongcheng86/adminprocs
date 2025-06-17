@@ -30,7 +30,7 @@ export default {
 		addMenu: 'Menü hinzufügen',
 		editMenu: 'Menü bearbeiten',
 		copyMenu: 'Menü kopieren',
-		confirmDelete: 'Sind Sie sicher, dass Sie das Menü [{title}] löschen möchten?',
+		confirmDeleteMenu: 'Sind Sie sicher, dass Sie das Menü [{title}] löschen möchten?',
 		hint: 'Hinweis',
 		confirmButtonText: 'Bestätigen',
 		cancelButtonText: 'Abbrechen',

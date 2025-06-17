@@ -30,7 +30,7 @@ export default {
 		addMenu: 'เพิ่มเมนู',
 		editMenu: 'แก้ไขเมนู',
 		copyMenu: 'คัดลอกเมนู',
-		confirmDelete: 'คุณแน่ใจหรือไม่ที่จะลบเมนู: [{title}]?',
+		confirmDeleteMenu: 'คุณแน่ใจหรือไม่ที่จะลบเมนู: [{title}]?',
 		hint: 'คำแนะนำ',
 		confirmButtonText: 'ยืนยัน',
 		cancelButtonText: 'ยกเลิก',

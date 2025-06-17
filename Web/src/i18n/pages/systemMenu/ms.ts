@@ -30,7 +30,7 @@ export default {
 		addMenu: 'Tambah Menu',
 		editMenu: 'Edit Menu',
 		copyMenu: 'Salin Menu',
-		confirmDelete: 'Adakah anda pasti untuk memadam menu: [{title}]?',
+		confirmDeleteMenu: 'Adakah anda pasti untuk memadam menu: [{title}]?',
 		hint: 'Petunjuk',
 		confirmButtonText: 'Sahkan',
 		cancelButtonText: 'Batal',

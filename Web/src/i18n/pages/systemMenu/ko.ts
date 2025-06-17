@@ -29,7 +29,7 @@ export default {
 		addMenu: '메뉴 추가',
 		editMenu: '메뉴 수정',
 		copyMenu: '메뉴 복사',
-		confirmDelete: '메뉴를 삭제하시겠습니까: [{title}]?',
+		confirmDeleteMenu: '메뉴를 삭제하시겠습니까: [{title}]?',
 		hint: '안내',
 		confirmButtonText: '확인',
 		cancelButtonText: '취소',

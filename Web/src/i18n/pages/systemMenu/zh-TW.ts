@@ -29,7 +29,7 @@ export default {
 		addMenu: '新增選單',
 		editMenu: '編輯選單',
 		copyMenu: '複製選單',
-		confirmDelete: '確定要刪除選單：[{title}]？',
+		confirmDeleteMenu: '確定要刪除選單：[{title}]？',
 		hint: '提示',
 		confirmButtonText: '確定',
 		cancelButtonText: '取消',
