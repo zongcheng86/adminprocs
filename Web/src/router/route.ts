@@ -50,6 +50,15 @@ export const dynamicRoutes: Array<RouteRecordRaw> = [
 		children: [],
 	},
 	{
+		path: '/llm/chat',
+		name: 'chat',
+		component: () => import('/@/views/chat/index.vue'),
+		meta: {
+			title: 'AI对话',
+			isKeepAlive: true,
+		}
+	},
+	{
 		path: '/platform/job/dashboard',
 		name: 'jobDashboard',
 		component: () => import('/@/views/system/job/dashboard.vue'),
@@ -75,16 +84,6 @@ export const dynamicRoutes: Array<RouteRecordRaw> = [
 			// isIframe: true,
 			icon: 'ele-View',
 		},
-	},
-	, {
-		path: '/llm/chat',
-		name: 'chat',
-		component: () => import('/@/views/chat/index.vue'),
-		meta: {
-			title: 'AI对话',
-			isKeepAlive: true,
-			icon: 'ele-View',
-		}
 	},
 ];
 

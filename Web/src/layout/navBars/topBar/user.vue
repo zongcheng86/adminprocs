@@ -31,6 +31,11 @@
 				</el-dropdown-menu>
 			</template>
 		</el-dropdown>
+		<div class="layout-navbars-breadcrumb-user-icon" @click="onChatClick">
+			<el-icon :title="$t('message.user.chat')">
+				<ele-ChatDotRound />
+			</el-icon>
+		</div>
 		<div class="layout-navbars-breadcrumb-user-icon" @click="onSearchClick">
 			<el-icon :title="$t('message.user.title2')">
 				<ele-Search />
@@ -251,6 +256,13 @@ const onLanguageChange = (lang: string) => {
 	other.useTitle();
 	initI18nOrSize('globalI18n', 'disabledI18n');
 	refreshCurrentTabpage();
+};
+
+// 聊天点击
+const onChatClick = () => {
+	router.push({
+		path: '/llm/chat',
+	});
 };
 
 // 刷新当前标签页

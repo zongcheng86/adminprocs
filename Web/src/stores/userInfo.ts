@@ -86,6 +86,7 @@ export const useUserInfo = defineStore('userInfo', {
 							orgId: d.orgId,
 							orgName: d.orgName,
 							posName: d.posName,
+							posId: d.posId,
 							roles: d.roleIds,
 							authApiList: d.apis,
 							lastChangePasswordTime: d.lastChangePasswordTime,
