@@ -308,7 +308,6 @@ const initSSEConnection = () => {
 
     // 收到chat消息
     eventSource.addEventListener('chat', (event) => {
-        console.log('chat:', event.data);
         let data = event.data?.replace(/\\x0A/g, '\n ');
         if (data?.includes("[BEGIN]")) {
             currentChatItemMessage.value = "";
