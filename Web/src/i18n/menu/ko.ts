@@ -70,5 +70,6 @@ export default {
 		框架教程: '프레임워크 튜토리얼',
 		SqlSugar: 'SqlSugar',
 		关于项目: '정보',
+		AI对话: 'AI 대화',
 	},
 };

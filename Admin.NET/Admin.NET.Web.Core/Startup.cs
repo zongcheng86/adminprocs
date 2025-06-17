@@ -5,6 +5,7 @@
 // 不得利用本项目从事危害国家安全、扰乱社会秩序、侵犯他人合法权益等法律法规禁止的活动！任何基于本项目二次开发而产生的一切法律纠纷和责任，我们不承担任何责任！
 
 using Admin.NET.Core;
+using Admin.NET.Core.Ai.Extentions;
 using Admin.NET.Core.Service;
 using AspNetCoreRateLimit;
 using Furion;
@@ -135,6 +136,11 @@ public class Startup : AppStartup
 
         // SqlSugar
         services.AddSqlSugar();
+
+        #region 注册LLM大模型
+        services.AddLLMFactory(); // 注册LLM模型工厂,如果需要切换模型，请引入ILLMFactory接口，调用CreateKernel方法获取Kernel实例
+        services.AddLLM();  // 注册LLM大模型,注意：此扩展不能切换模型，只能使用一个模型
+        #endregion
 
         // 三方授权登录OAuth
         services.AddOAuth();

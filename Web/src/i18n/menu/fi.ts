@@ -70,5 +70,6 @@ export default {
 		框架教程: 'Kehysopas',
 		SqlSugar: 'SqlSugar',
 		关于项目: 'Tietoa',
+		AI对话: 'AI-dialogi',
 	},
 };

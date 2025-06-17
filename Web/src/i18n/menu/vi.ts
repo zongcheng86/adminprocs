@@ -70,5 +70,6 @@ export default {
 		框架教程: 'Hướng dẫn framework',
 		SqlSugar: 'SqlSugar',
 		关于项目: 'Giới thiệu',
+		AI对话: 'AI hội thoại',
 	},
 };

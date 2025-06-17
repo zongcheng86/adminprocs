@@ -60,3 +60,6 @@ global using System.Text.RegularExpressions;
 global using System.Web;
 global using UAParser;
 global using Yitter.IdGenerator;
+
+global using Microsoft.SemanticKernel;
+global using Microsoft.SemanticKernel.PromptTemplates.Handlebars;

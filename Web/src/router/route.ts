@@ -76,6 +76,16 @@ export const dynamicRoutes: Array<RouteRecordRaw> = [
 			icon: 'ele-View',
 		},
 	},
+	, {
+		path: '/llm/chat',
+		name: 'chat',
+		component: () => import('/@/views/chat/index.vue'),
+		meta: {
+			title: 'AI对话',
+			isKeepAlive: true,
+			icon: 'ele-View',
+		}
+	},
 ];
 
 /**

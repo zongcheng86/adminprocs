@@ -70,5 +70,6 @@ export default {
 		框架教程: 'Tutorial Rangka Kerja',
 		SqlSugar: 'SqlSugar',
 		关于项目: 'Tentang',
+		AI对话: 'AI Dialog',
 	},
 };

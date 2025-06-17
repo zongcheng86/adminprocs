@@ -23,3 +23,6 @@ global using System.ComponentModel;
 global using System.ComponentModel.DataAnnotations;
 global using System.Threading.Tasks;
 global using System.Linq;
+
+global using Microsoft.SemanticKernel;
+global using Microsoft.SemanticKernel.PromptTemplates.Handlebars;

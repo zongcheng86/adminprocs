@@ -70,5 +70,6 @@ export default {
 		框架教程: 'Rammeverktutorial',
 		SqlSugar: 'SqlSugar',
 		关于项目: 'Om',
+		AI对话: 'AI-dialog',
 	},
 };
