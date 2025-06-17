@@ -1,4 +1,5 @@
 using System.Threading.Channels;
+using Admin.NET.Core.Ai.Interface;
 
 namespace Admin.NET.Core.Ai.Services.SSE;
 
