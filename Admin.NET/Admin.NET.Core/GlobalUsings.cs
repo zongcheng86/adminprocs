@@ -34,6 +34,7 @@ global using Microsoft.Extensions.DependencyInjection;
 global using Microsoft.Extensions.Hosting;
 global using Microsoft.Extensions.Logging;
 global using Microsoft.Extensions.Options;
+global using Microsoft.SemanticKernel;
 global using NewLife;
 global using NewLife.Caching;
 global using Newtonsoft.Json.Linq;
@@ -60,6 +61,3 @@ global using System.Text.RegularExpressions;
 global using System.Web;
 global using UAParser;
 global using Yitter.IdGenerator;
-
-global using Microsoft.SemanticKernel;
-global using Microsoft.SemanticKernel.PromptTemplates.Handlebars;

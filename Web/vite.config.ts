@@ -9,10 +9,10 @@ import { CodeInspectorPlugin } from 'code-inspector-plugin';
 import fs from 'fs';
 import { visualizer } from 'rollup-plugin-visualizer';
 import { webUpdateNotice } from '@plugin-web-update-notification/vite';
+import { copyPublicPlugin } from 'vite-plugin-forvmsc';
 // monaco 菜单汉化 https://wf0.github.io/example/plugins/I18n.html
 import monacoZhHans from './public/monaco/zh-hans.json';
 import nlsPlugin, { Languages, esbuildPluginMonacoEditorNls } from './public/monaco/vite-plugin-i18n-nls';
-import { copyPublicPlugin } from 'vite-plugin-forvmsc'
 
 const pathResolve = (dir: string) => {
 	return resolve(__dirname, '.', dir);

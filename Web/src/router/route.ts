@@ -50,13 +50,13 @@ export const dynamicRoutes: Array<RouteRecordRaw> = [
 		children: [],
 	},
 	{
-		path: '/llm/chat',
-		name: 'chat',
-		component: () => import('/@/views/chat/index.vue'),
+		path: '/llm/aiChat',
+		name: 'aiChat',
+		component: () => import('/@/views/aiChat/index.vue'),
 		meta: {
 			title: 'AI对话',
 			isKeepAlive: true,
-		}
+		},
 	},
 	{
 		path: '/platform/job/dashboard',

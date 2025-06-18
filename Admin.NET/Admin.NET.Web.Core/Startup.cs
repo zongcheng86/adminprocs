@@ -5,7 +5,6 @@
 // 不得利用本项目从事危害国家安全、扰乱社会秩序、侵犯他人合法权益等法律法规禁止的活动！任何基于本项目二次开发而产生的一切法律纠纷和责任，我们不承担任何责任！
 
 using Admin.NET.Core;
-using Admin.NET.Core.Ai.Extentions;
 using Admin.NET.Core.Service;
 using AspNetCoreRateLimit;
 using Furion;
@@ -137,10 +136,9 @@ public class Startup : AppStartup
         // SqlSugar
         services.AddSqlSugar();
 
-        #region 注册LLM大模型
+        // 注册LLM大模型
         services.AddLLMFactory(); // 注册LLM模型工厂,如果需要切换模型，请引入ILLMFactory接口，调用CreateKernel方法获取Kernel实例
         services.AddLLM();  // 注册LLM大模型,注意：此扩展不能切换模型，只能使用一个模型
-        #endregion
 
         // 三方授权登录OAuth
         services.AddOAuth();
@@ -421,12 +419,14 @@ public class Startup : AppStartup
             options.EnableDirectoryBrowsing = false; // 是否启用目录浏览
             options.Title = "定时任务看板"; // 自定义看板标题
 
-            options.LoginHandle = async (username, password, httpContext) =>
+            options.LoginConfig.OnLoging = async (username, password, httpContext) =>
             {
                 var res = await httpContext.RequestServices.GetRequiredService<SysAuthService>().SwaggerSubmitUrl(new SpecificationAuth { UserName = username, Password = password });
                 return res == 200;
             };
-            options.LoginSessionKey = "schedule_session_key"; // 登录客户端存储的 Session 键
+            options.LoginConfig.DefaultUsername = "";
+            options.LoginConfig.DefaultPassword = "";
+            options.LoginConfig.SessionKey = "schedule_session_key"; // 登录客户端存储的 Session 键
         });
 
         // 配置Swagger-Knife4UI（路由前缀一致代表独立，不同则代表共存）

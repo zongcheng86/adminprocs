@@ -1,1 +1,1 @@
-declare module 'vue-element-plus-x'; 
+declare module 'vue-element-plus-x';

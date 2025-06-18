@@ -16,6 +16,7 @@ global using Mapster;
 global using Microsoft.AspNetCore.Authorization;
 global using Microsoft.AspNetCore.Mvc;
 global using Microsoft.Extensions.DependencyInjection;
+global using Microsoft.SemanticKernel;
 global using SqlSugar;
 global using System;
 global using System.Collections.Generic;
@@ -23,6 +24,3 @@ global using System.ComponentModel;
 global using System.ComponentModel.DataAnnotations;
 global using System.Threading.Tasks;
 global using System.Linq;
-
-global using Microsoft.SemanticKernel;
-global using Microsoft.SemanticKernel.PromptTemplates.Handlebars;

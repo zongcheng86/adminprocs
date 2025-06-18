@@ -1,3 +1,3 @@
 declare module 'franc' {
-    export function franc(text: string): string;
-} 
+	export function franc(text: string): string;
+}
