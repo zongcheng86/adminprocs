@@ -26,13 +26,12 @@ import JwChat from 'jwchat';
 import 'jwchat/lib/style.css';
 // 自定义字典组件
 import sysDict from '/@/components/sysDict/sysDict.vue';
+// AI组件
 import ElementPlusX from 'vue-element-plus-x';
 import 'vue-markdown-shiki/style'
-import markdownPlugin from 'vue-markdown-shiki'    //markodwn渲染组件,由于element-plus-x的thinking不支持markdown，所以需要单独引入,未来element-plus-x组成成熟应该会被移转
+import markdownPlugin from 'vue-markdown-shiki'
 // 关闭自动打印
 import { disAutoConnect } from 'vue-plugin-hiprint';
-
-
 disAutoConnect();
 
 const app = createApp(App);

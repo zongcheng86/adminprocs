@@ -14,7 +14,7 @@
 
 import { LLMChatSummaryHistory } from './llmchat-summary-history';
  /**
- * 聊天历史
+ * 聊天历史表
  *
  * @export
  * @interface LLMChatHistory
