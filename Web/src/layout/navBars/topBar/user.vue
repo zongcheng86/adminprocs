@@ -261,7 +261,7 @@ const onLanguageChange = (lang: string) => {
 // 聊天点击
 const onChatClick = () => {
 	router.push({
-		path: '/llm/chat',
+		path: '/llm/aiChat',
 	});
 };
 
