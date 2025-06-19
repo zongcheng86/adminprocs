@@ -108,6 +108,8 @@ const openDialog = (row: any) => {
 		accessSecret: row?.accessSecret,
 		method: HttpMethodEnum.NUMBER_0,
 		url: '',
+		timestamp: undefined!,
+		nonce: '',
 	};
 	state.isShowDialog = true;
 	ruleFormRef.value?.resetFields();
@@ -137,7 +139,7 @@ const getNonce = () => {
 /** 生成签名 */
 const generateSign = async () => {
 	var res = await getAPI(SysOpenAccessApi).apiSysOpenAccessGenerateSignaturePost(state.ruleForm);
-	state.sign = res.data.result!;
+	state.sign = res.data.result!.signature!;
 };
 
 // 导出对象
