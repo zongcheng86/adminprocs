@@ -170,11 +170,14 @@ public class DatabaseLoggingWriter : IDatabaseLoggingWriter, IDisposable
             // 记录访问日志-登录退出
             if (loggingMonitor.actionName == "login" || loggingMonitor.actionName == "loginPhone" || loggingMonitor.actionName == "logout")
             {
-                dynamic para = Clay.Parse((loggingMonitor.parameters == null || loggingMonitor.parameters.Count == 0) ? null : JSON.Serialize(loggingMonitor.parameters[0].value));
-                if (loggingMonitor.actionName == "login")
-                    account = para.account;
-                else if (loggingMonitor.actionName == "loginPhone")
-                    account = para.phone;
+                if (loggingMonitor.actionName != "logout")
+                {
+                    dynamic para = Clay.Parse((loggingMonitor.parameters == null) ? null : JSON.Serialize(loggingMonitor.parameters[0].value));
+                    if (loggingMonitor.actionName == "login")
+                        account = para.account;
+                    else if (loggingMonitor.actionName == "loginPhone")
+                        account = para.phone;
+                }
 
                 await _db.Insertable(new SysLogVis
                 {
