@@ -56,7 +56,7 @@
 		"monaco-editor": "^0.52.2",
 		"mqtt": "^5.13.1",
 		"nprogress": "^0.2.0",
-		"ol": "^10.5.0",
+		"ol": "^10.6.1",
 		"pinia": "^3.0.3",
 		"print-js": "^1.6.0",
 		"push.js": "^1.0.12",
@@ -84,7 +84,7 @@
 		"vue-signature-pad": "^3.0.2",
 		"vue3-tree-org": "^4.2.2",
 		"vxe-pc-ui": "^4.6.26",
-		"vxe-table": "^4.13.42",
+		"vxe-table": "^4.13.43",
 		"xe-utils": "^3.7.5",
 		"xlsx-js-style": "^1.2.0"
 	},

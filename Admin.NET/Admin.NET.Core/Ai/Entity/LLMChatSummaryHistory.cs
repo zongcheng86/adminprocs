@@ -29,7 +29,7 @@ public class LLMChatSummaryHistory : EntityBaseId
     /// <summary>
     /// 摘要
     /// </summary>
-    [SugarColumn(ColumnDescription = "摘要", Length = 4000)]
+    [SugarColumn(ColumnDescription = "摘要", ColumnDataType = StaticConfig.CodeFirst_BigString)]
     public string? Summary { get; set; }
 
     /// <summary>

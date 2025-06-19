@@ -41,7 +41,7 @@ public class LLMChatHistory : EntityBaseId
     /// <summary>
     /// 内容
     /// </summary>
-    [SugarColumn(ColumnDescription = "内容", ColumnDataType = "longtext")]
+    [SugarColumn(ColumnDescription = "内容", ColumnDataType = StaticConfig.CodeFirst_BigString))]
     public string? Content { get; set; }
 
     /// <summary>

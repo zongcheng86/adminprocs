@@ -1,16 +1,16 @@
 {
     "LLM": {
-        "ModelProvider": "DeepSeek", //当前使用模型，取值为下面Providers的ProductName
-        "InitSystemChatMessage": "你是一个经验丰富的Admin.pro人工智能助手，请根据用户的问题给出准确的回答。- **回答请以markdown格式输出**;- **适当加入emoji表达人类情感，使内容更易于理解与传播。**",
-        "UserCanSwitchLLM": true, //是否可以切换模型
-        "TargetCount": 10, //用于消息截取配置，当消息超过TargetCount+ThresholdCount数量时，会进行截取操作，以避免token超出限制
-        "ThresholdCount": 3, //用于消息截取配置，当消息超过TargetCount+ThresholdCount数量时，会进行截取操作，以避免token超出限制
-        "IsUserProxy": false, //如果使用的是openai,claude等国内未授权的模型，并且在国内运行，请设置为true，否则设置为false,避免这些LLM被国内防火墙拦截
-        "ProxyUrl": "http://127.0.0.1:10809", //如果IsUserProxy为true，请设置代理地址，否则设置为空
-        "LogEnabled": false, //是否开启日志，如果开启，会记录用户与大模型交互的日志，以http协议的形式展示.
+        "ModelProvider": "DeepSeek", // 当前使用模型，取值为下面Providers的ProductName
+        "InitSystemChatMessage": "你是一个经验丰富的 Admin.NET 人工智能助手，请根据用户的问题给出准确的回答。- **回答请以markdown格式输出**;- **适当加入emoji表达人类情感，使内容更易于理解与传播。**",
+        "UserCanSwitchLLM": true, // 是否可以切换模型
+        "TargetCount": 10, // 用于消息截取配置，当消息超过TargetCount+ThresholdCount数量时，会进行截取操作，以避免token超出限制
+        "ThresholdCount": 3, // 用于消息截取配置，当消息超过TargetCount+ThresholdCount数量时，会进行截取操作，以避免token超出限制
+        "IsUserProxy": false, // 如果使用的是openai,claude等国内未授权的模型，并且在国内运行，请设置为true，否则设置为false,避免这些LLM被国内防火墙拦截
+        "ProxyUrl": "http://127.0.0.1:10809", // 如果IsUserProxy为true，请设置代理地址，否则设置为空
+        "LogEnabled": false, // 是否开启日志，如果开启，会记录用户与大模型交互的日志，以http协议的形式展示.
         "Providers": [
             {
-                "ProductName": "OpenAI", //LLM产品名称
+                "ProductName": "OpenAI", // LLM产品名称
                 "LLMType": "OpenAI_Compatible",
                 "ApiKey": "sk-proj-88vztr-6Tf6LwmtpvqAYQR-5q4XJaLW-6vmeeVunhycpsUuKMLGLJAhDGyodovkVJqXLba-HV_ST3BlbkFJghWQCgwt68t5Fv4AZSwoY0MX2K2c-HQPbBQLQYOrGcWfhX4yM9OJtqMYAmPedko4RRolifks8A",
                 "ApiEndpoint": "https://api.openai.com/v1",
