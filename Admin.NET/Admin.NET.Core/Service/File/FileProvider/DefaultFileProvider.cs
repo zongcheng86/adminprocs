@@ -40,7 +40,7 @@ public class DefaultFileProvider : ICustomFileProvider, ITransient
 
     public async Task<SysFile> UploadFileAsync(IFormFile file, SysFile newFile, string path, string finalName)
     {
-        newFile.Provider = ""; // 本地存储 Provider 显示为空
+        newFile.Provider = "Local";
         var filePath = Path.Combine(App.WebHostEnvironment.WebRootPath, path);
         if (!Directory.Exists(filePath))
             Directory.CreateDirectory(filePath);

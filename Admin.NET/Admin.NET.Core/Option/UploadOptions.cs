@@ -33,6 +33,12 @@ public sealed class UploadOptions : IConfigurableOptions
     /// </summary>
     /// <remarks>防止重复上传</remarks>
     public bool EnableMd5 { get; set; }
+
+    /// <summary>
+    /// 把文件保存到数据库的表里
+    /// </summary>
+
+    public bool EnableSaveFileToDb { get; set; }
 }
 
 /// <summary>
