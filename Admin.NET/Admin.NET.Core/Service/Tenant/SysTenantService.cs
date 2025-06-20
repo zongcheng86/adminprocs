@@ -1,4 +1,4 @@
-// Admin.NET 项目的版权、商标、专利和其他相关权利均受相应法律法规的保护。使用本项目应遵守相关法律法规和许可证的要求。
+﻿// Admin.NET 项目的版权、商标、专利和其他相关权利均受相应法律法规的保护。使用本项目应遵守相关法律法规和许可证的要求。
 //
 // 本项目主要遵循 MIT 许可证和 Apache 许可证（版本 2.0）进行分发和使用。许可证位于源代码树根目录中的 LICENSE-MIT 和 LICENSE-APACHE 文件。
 //
@@ -576,7 +576,8 @@ public class SysTenantService : IDynamicApiController, ITransient
         if (tenantId < 1) tenantId = long.Parse(App.User?.FindFirst(ClaimConst.TenantId)?.Value ?? "0");
         if (tenantId < 1) tenantId = SqlSugarConst.DefaultTenantId;
         var tenant = await _sysTenantRep.GetFirstAsync(u => u.Id == tenantId);
-        if (tenant == null) return "";
+        if (tenant == null)
+            throw Oops.Bah($"租户信息不存在:{tenantId}");
 
         // 若租户系统标题为空，则获取默认租户系统信息（兼容已有未配置的租户）
         if (string.IsNullOrWhiteSpace(tenant.Title))

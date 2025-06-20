@@ -43,6 +43,10 @@ public class SysFileService : IDynamicApiController, ITransient
         {
             _customFileProvider = _namedServiceProvider.GetService<ITransient>(nameof(SSHFileProvider));
         }
+        else if (App.Configuration["Upload:EnableSaveFileToDb"].ToBoolean())
+        {
+            _customFileProvider = _namedServiceProvider.GetService<ITransient>(nameof(DbFileProvider));
+        }
         else
         {
             _customFileProvider = _namedServiceProvider.GetService<ITransient>(nameof(DefaultFileProvider));
@@ -123,6 +127,31 @@ public class SysFileService : IDynamicApiController, ITransient
     {
         var file = input.Id > 0 ? await GetFile(input.Id) : await _sysFileRep.CopyNew().GetFirstAsync(u => u.Url == input.Url);
         var fileName = HttpUtility.UrlEncode(file.FileName, Encoding.GetEncoding("UTF-8"));
+        return await GetFileStreamResult(file, fileName);
+    }
+
+    /// <summary>
+    /// 在upload路径下载文件 🔖
+    /// </summary>
+    /// <param name="id"></param>
+    /// <param name="fileMd5"></param>
+    /// <param name="fileName"></param>
+    /// <returns></returns>
+    /// <remarks>
+    ///     这个接口定义在 /upload/downloadfile与DbFileProvider返回的路径要对应得上，
+    ///     之所以定义在这里，有利于使用反向代理指入我们的upload文件夹时不用修改文件的下载路径。
+    ///     比如我们的前端就把他自己的upload转发到了我们后端的upload路径，所以这种情况下，我们用db来保存文件时，就不用修改下载文件的方式
+    /// </remarks>
+    [Route("/upload/downloadfile")]
+    [AllowAnonymous]
+    [HttpGet]
+    [DisplayName("在upload路径")]
+    public async Task<IActionResult> DownloadFile2([FromQuery]long id, [FromQuery] string fileMd5, [FromQuery] string fileName)
+    {
+        var file = await GetFile(id);
+        if (file.FileMd5 != null && file.FileMd5 != fileMd5)
+            throw Oops.Bah("文件校验信息不符");
+        fileName = HttpUtility.UrlEncode(fileName, Encoding.GetEncoding("UTF-8"));
         return await GetFileStreamResult(file, fileName);
     }
 
@@ -248,12 +277,13 @@ public class SysFileService : IDynamicApiController, ITransient
         // 判断是否重复上传的文件
         var sizeKb = input.File.Length / 1024; // 大小KB
         var fileMd5 = string.Empty;
+        // 不管要不要验证md5，也把Md6计算出来，方便统计重复的文件。
+        await using (var fileStream = input.File.OpenReadStream())
+        {
+            fileMd5 = OssUtils.ComputeContentMd5(fileStream, fileStream.Length);
+        }
         if (_uploadOptions.EnableMd5)
         {
-            await using (var fileStream = input.File.OpenReadStream())
-            {
-                fileMd5 = OssUtils.ComputeContentMd5(fileStream, fileStream.Length);
-            }
             // Mysql8 中如果使用了 utf8mb4_general_ci 之外的编码会出错，尽量避免在条件里使用.ToString()
             // 因为 Squsugar 并不是把变量转换为字符串来构造SQL语句，而是构造了CAST(123 AS CHAR)这样的语句，这样这个返回值是utf8mb4_general_ci，所以容易出错。
             var sysFile = await _sysFileRep.GetFirstAsync(u => u.FileMd5 == fileMd5 && u.SizeKb == sizeKb);
