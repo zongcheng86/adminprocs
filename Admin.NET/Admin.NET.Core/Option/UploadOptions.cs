@@ -35,10 +35,9 @@ public sealed class UploadOptions : IConfigurableOptions
     public bool EnableMd5 { get; set; }
 
     /// <summary>
-    /// 把文件保存到数据库的表里
+    /// 启用文件存储到数据库
     /// </summary>
-
-    public bool EnableSaveFileToDb { get; set; }
+    public bool EnableSaveDb { get; set; }
 }
 
 /// <summary>

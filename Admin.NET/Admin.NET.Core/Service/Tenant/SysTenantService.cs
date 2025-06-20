@@ -575,9 +575,7 @@ public class SysTenantService : IDynamicApiController, ITransient
 
         if (tenantId < 1) tenantId = long.Parse(App.User?.FindFirst(ClaimConst.TenantId)?.Value ?? "0");
         if (tenantId < 1) tenantId = SqlSugarConst.DefaultTenantId;
-        var tenant = await _sysTenantRep.GetFirstAsync(u => u.Id == tenantId);
-        if (tenant == null)
-            throw Oops.Bah($"租户信息不存在:{tenantId}");
+        var tenant = await _sysTenantRep.GetFirstAsync(u => u.Id == tenantId) ?? throw Oops.Oh($"租户信息不存在:{tenantId}");
 
         // 若租户系统标题为空，则获取默认租户系统信息（兼容已有未配置的租户）
         if (string.IsNullOrWhiteSpace(tenant.Title))

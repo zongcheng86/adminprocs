@@ -4,8 +4,6 @@
 //
 // 不得利用本项目从事危害国家安全、扰乱社会秩序、侵犯他人合法权益等法律法规禁止的活动！任何基于本项目二次开发而产生的一切法律纠纷和责任，我们不承担任何责任！
 
-using Furion.DependencyInjection;
-
 namespace Admin.NET.Core.Service;
 
 public class DbFileProvider : ICustomFileProvider, ITransient
@@ -24,7 +22,8 @@ public class DbFileProvider : ICustomFileProvider, ITransient
     }
 
     public async Task<string> DownloadFileBase64Async(SysFile sysFile)
-    {// 考虑可能会曾经配置成保存到本地文件
+    {
+        // 若先前配置成保存到本地文件
         if (string.IsNullOrEmpty(sysFile.Provider) || sysFile.Provider == "Local")
         {
             var provider = App.GetService<DefaultFileProvider>();
@@ -45,7 +44,7 @@ public class DbFileProvider : ICustomFileProvider, ITransient
 
     public async Task<FileStreamResult> GetFileStreamResultAsync(SysFile sysFile, string fileName)
     {
-        // 考虑可能会曾经配置成保存到本地文件
+        // 若先前配置成保存到本地文件
         if (string.IsNullOrEmpty(sysFile.Provider) || sysFile.Provider == "Local")
         {
             var provider = App.GetService<DefaultFileProvider>();
@@ -69,7 +68,7 @@ public class DbFileProvider : ICustomFileProvider, ITransient
     public async Task<SysFile> UploadFileAsync(IFormFile file, SysFile newFile, string path, string finalName)
     {
         newFile.Provider = "Database"; // 数据库存储 Provider 显示为Database
-        
+
         // 读取文件内容到字节数组
         byte[] fileContent;
         using (var memoryStream = new MemoryStream())

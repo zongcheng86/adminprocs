@@ -131,27 +131,19 @@ public class SysFileService : IDynamicApiController, ITransient
     }
 
     /// <summary>
-    /// 在upload路径下载文件 🔖
+    /// 根据文件Id和MD5下载（与db存储模式路径对应） 🔖
     /// </summary>
     /// <param name="id"></param>
     /// <param name="fileMd5"></param>
-    /// <param name="fileName"></param>
     /// <returns></returns>
-    /// <remarks>
-    ///     这个接口定义在 /upload/downloadfile与DbFileProvider返回的路径要对应得上，
-    ///     之所以定义在这里，有利于使用反向代理指入我们的upload文件夹时不用修改文件的下载路径。
-    ///     比如我们的前端就把他自己的upload转发到了我们后端的upload路径，所以这种情况下，我们用db来保存文件时，就不用修改下载文件的方式
-    /// </remarks>
-    [Route("/upload/downloadfile")]
-    [AllowAnonymous]
-    [HttpGet]
-    [DisplayName("在upload路径")]
-    public async Task<IActionResult> DownloadFile2([FromQuery]long id, [FromQuery] string fileMd5, [FromQuery] string fileName)
+    [HttpGet("/upload/downloadfile")]
+    [DisplayName("根据文件Id和MD5下载")]
+    public async Task<IActionResult> DownloadFile2([FromQuery] long id, [FromQuery] string fileMd5)
     {
         var file = await GetFile(id);
-        if (file.FileMd5 != null && file.FileMd5 != fileMd5)
-            throw Oops.Bah("文件校验信息不符");
-        fileName = HttpUtility.UrlEncode(fileName, Encoding.GetEncoding("UTF-8"));
+        if (file.FileMd5 != null && file.FileMd5 != fileMd5) throw Oops.Oh("文件校验信息不符");
+
+        var fileName = HttpUtility.UrlEncode(file.FileName, Encoding.GetEncoding("UTF-8"));
         return await GetFileStreamResult(file, fileName);
     }
 
