@@ -846,4 +846,28 @@ public enum ErrorCodeEnum
     /// </summary>
     [ErrorCodeItemMetadata("身份标识已存在")]
     O1000,
+
+    /// <summary>
+    /// 名称已存在
+    /// </summary>
+    [ErrorCodeItemMetadata("名称已存在")]
+    C1000,
+
+    /// <summary>
+    /// 数据源类型为 Sql 才允许执行
+    /// </summary>
+    [ErrorCodeItemMetadata("数据源类型为 Sql 才允许执行")]
+    C1001,
+
+    /// <summary>
+    /// 数据源不存在
+    /// </summary>
+    [ErrorCodeItemMetadata("数据源不存在")]
+    C1002,
+    
+    /// <summary>
+    /// 编码已存在
+    /// </summary>
+    [ErrorCodeItemMetadata("编码已存在")]
+    C1003,
 }
