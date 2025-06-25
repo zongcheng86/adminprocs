@@ -1,0 +1,245 @@
+﻿<template>
+	<div>
+		<splitpanes class="default-theme" style="height: 100%">
+			<pane size="16" class="pane-left">
+				<ReportGroupPanel @nodeClick="handleGroupNodeClick" />
+			</pane>
+			<pane size="84" class="pane-right">
+				<el-card shadow="hover" :body-style="{ padding: '5px 5px 0 5px', display: 'flex', width: '100%', height: '100%', alignItems: 'start' }">
+					<el-form :model="state.queryParams" ref="queryForm" :show-message="false" :inlineMessage="true" label-width="auto" style="flex: 1 1 0%">
+						<el-row :gutter="10">
+							<el-col class="mb5" :xs="24" :sm="12" :md="8" :lg="6" :xl="6">
+								<el-form-item :label="$t('名称')" prop="name">
+									<el-input v-model="state.queryParams.name" clearable @keyup.enter.native="handleQuery(true)" />
+								</el-form-item>
+							</el-col>
+						</el-row>
+					</el-form>
+
+					<el-divider style="height: calc(100% - 5px); margin: 0 10px" direction="vertical" />
+
+					<el-row>
+						<el-col>
+							<el-button-group>
+								<el-button type="primary" icon="ele-Search" @click="handleQuery(true)" v-auth="'sysReportConfig/page'" :loading="options.loading"> {{ $t('查询') }} </el-button>
+								<el-button icon="ele-Refresh" @click="resetQuery" :loading="options.loading"> {{ $t('重置') }} </el-button>
+							</el-button-group>
+						</el-col>
+					</el-row>
+				</el-card>
+
+				<el-card class="full-table" shadow="hover" style="margin-top: 5px">
+					<vxe-grid ref="xGrid" class="xGrid-style" v-bind="options" v-on="gridEvents">
+						<template #toolbar_buttons>
+							<el-button type="primary" icon="ele-Plus" @click="handleAdd" v-auth="'sysReportConfig/add'"> {{ $t('新增') }} </el-button>
+						</template>
+						<template #toolbar_tools> </template>
+						<template #empty>
+							<el-empty :image-size="200" />
+						</template>
+						<template #row_dsType="{ row }">
+							<g-sys-dict v-model="row.dsType" code="ReportConfigDsTypeEnum" />
+						</template>
+						<template #row_dataSource="{ row }">
+							<span> {{ state.dataSourceList.find((r) => r.id == row.dataSource)?.name }}</span>
+						</template>
+						<template #row_record="{ row }">
+							<ModifyRecord :data="row" />
+						</template>
+						<template #row_buttons="{ row }">
+							<el-tooltip :content="$t('编辑')" placement="top">
+								<el-button icon="ele-Edit" size="small" text type="primary" @click="handleEdit(row)" v-auth="'sysReportConfig/update'" :disabled="row.status === 1" />
+							</el-tooltip>
+							<el-tooltip :content="$t('删除')" placement="top">
+								<el-button icon="ele-Delete" size="small" text type="danger" @click="handleDelete(row)" v-auth="'sysReportConfig/delete'" :disabled="row.status === 1" />
+							</el-tooltip>
+							<el-button icon="ele-CopyDocument" size="small" text type="primary" @click="copy(row)"> {{ $t('复制') }} </el-button>
+							<el-button icon="ele-ScaleToOriginal" size="small" text type="primary" @click="preview(row)"> {{ $t('预览') }} </el-button>
+						</template>
+					</vxe-grid>
+				</el-card>
+			</pane>
+		</splitpanes>
+		<EditReportConfig ref="editRef" :title="state.title" @handleQuery="handleQuery" />
+	</div>
+</template>
+<script setup lang="ts" name="sysReportConfig">
+import { onMounted, reactive, ref } from 'vue';
+import { ElMessageBox, ElMessage } from 'element-plus';
+import { VxeGridInstance, VxeGridListeners, VxeGridPropTypes } from 'vxe-table';
+import { useVxeTable } from '/@/hooks/useVxeTableOptionsHook';
+import { Local } from '/@/utils/storage';
+import ReportGroupPanel from './component/reportGroupPanel/index.vue';
+import EditReportConfig from '/@/views/system/reportConfig/component/editReportConfig.vue';
+import { Splitpanes, Pane } from 'splitpanes';
+import 'splitpanes/dist/splitpanes.css';
+import ModifyRecord from '/@/components/table/modifyRecord.vue';
+import { useI18n } from 'vue-i18n';
+import { getAPI } from '/@/utils/axios-utils';
+import { PageReportConfigInput, ReportConfigDsTypeEnum, ReportConfigOutput, ReportDataSourceOutput, SysReportConfigApi, SysReportDataSourceApi, SysReportGroup } from '/@/api-services';
+import { useRouter } from 'vue-router';
+
+const { t } = useI18n();
+
+const router = useRouter();
+
+const xGrid = ref<VxeGridInstance>();
+const editRef = ref<InstanceType<typeof EditReportConfig>>();
+const state = reactive({
+	queryParams: {
+		name: undefined,
+	} as EmptyObjectType,
+	localPageParam: {
+		pageSize: 50 as number,
+		defaultSort: { field: 'id', order: 'asc', descStr: 'desc' },
+	},
+	title: '',
+	/** 已选择的分组Id */
+	selectedGroupId: 0,
+	/** 数据源列表数据 */
+	dataSourceList: [] as ReportDataSourceOutput[],
+});
+
+onMounted(() => {
+	getAPI(SysReportDataSourceApi)
+		.apiSysReportDataSourceGetDataSourceListGet()
+		.then((result) => {
+			if (result.data.type !== 'success') {
+				return;
+			}
+
+			state.dataSourceList = result.data.result!;
+		});
+});
+
+// 本地存储参数
+const localPageParamKey = 'localPageParam:sysReportConfig';
+// 表格参数配置
+const options = useVxeTable<ReportConfigOutput>(
+	{
+		id: 'sysReportConfig',
+		name: '报表数据源',
+		columns: [
+			{ field: 'seq', type: 'seq', title: '序号', width: 60, fixed: 'left' },
+			{ field: 'name', title: '名称', width: 200, showOverflow: 'tooltip' },
+			{ field: 'dsType', title: '数据源类型', width: 100, showOverflow: 'tooltip', slots: { default: 'row_dsType' } },
+			{ field: 'dataSource', title: '数据源', width: 200, showOverflow: 'tooltip', slots: { default: 'row_dataSource' } },
+			{ field: 'groupName', title: '分组名称', width: 150, showOverflow: 'tooltip' },
+			{ field: 'record', title: '修改记录', width: 100, showOverflow: 'tooltip', slots: { default: 'row_record' } },
+			{ field: 'buttons', title: '操作', fixed: 'right', width: 200, showOverflow: true, slots: { default: 'row_buttons' } },
+		],
+	},
+	// vxeGrid配置参数(此处可覆写任何参数)，参考vxe-table官方文档
+	{
+		// 代理配置
+		proxyConfig: { autoLoad: true, ajax: { query: ({ page, sort }) => handleQueryApi(page, sort) } },
+		// 排序配置
+		sortConfig: { defaultSort: Local.get(localPageParamKey)?.defaultSort || state.localPageParam.defaultSort },
+		// 分页配置
+		pagerConfig: { pageSize: Local.get(localPageParamKey)?.pageSize || state.localPageParam.pageSize },
+		// 工具栏配置
+		toolbarConfig: { export: false, print: false },
+		columnConfig: {
+			width: 120, // 列默认宽度
+		},
+	}
+);
+
+// 页面初始化
+onMounted(() => {
+	state.localPageParam = Local.get(localPageParamKey) || state.localPageParam;
+});
+
+// 查询api
+const handleQueryApi = async (page: VxeGridPropTypes.ProxyAjaxQueryPageParams, sort: VxeGridPropTypes.ProxyAjaxQuerySortCheckedParams) => {
+	state.queryParams.groupId = state.selectedGroupId;
+	const params = Object.assign(state.queryParams, { page: page.currentPage, pageSize: page.pageSize, field: sort.field, order: sort.order, descStr: 'desc' }) as PageReportConfigInput;
+	return getAPI(SysReportConfigApi).apiSysReportConfigPagePost(params);
+};
+
+// 查询操作
+const handleQuery = async (reset = false) => {
+	options.loading = true;
+	reset ? await xGrid.value?.commitProxy('reload') : await xGrid.value?.commitProxy('query');
+	options.loading = false;
+};
+
+// 重置操作
+const resetQuery = async () => {
+	state.queryParams = {} as any;
+	state.queryParams.groupId = state.selectedGroupId;
+	await xGrid.value?.commitProxy('reload');
+};
+
+// 打开新增页面
+const handleAdd = () => {
+	state.title = t('添加报表数据源');
+	editRef.value?.openDialog({ dsType: ReportConfigDsTypeEnum.NUMBER_0 });
+};
+
+// 打开编辑页面
+const handleEdit = (row: any) => {
+	state.title = t('编辑报表数据源');
+	editRef.value?.openDialog(row);
+};
+
+// 删除
+const handleDelete = (row: any) => {
+	ElMessageBox.confirm(t('确定删除？'), t('提示'), {
+		confirmButtonText: t('确定'),
+		cancelButtonText: t('取消'),
+		type: 'warning',
+	}).then(async () => {
+		await getAPI(SysReportConfigApi).apiSysReportConfigDeletePost({ id: row.id });
+		handleQuery();
+		ElMessage.success(t('删除成功'));
+	});
+};
+
+// 表格事件
+const gridEvents: VxeGridListeners<ReportConfigOutput> = {
+	// 只对 pager-config 配置时有效，分页发生改变时会触发该事件
+	async pageChange({ pageSize }) {
+		state.localPageParam.pageSize = pageSize;
+		Local.set(localPageParamKey, state.localPageParam);
+	},
+	// 当排序条件发生变化时会触发该事件
+	async sortChange({ field, order }) {
+		state.localPageParam.defaultSort = { field: field, order: order!, descStr: 'desc' };
+		Local.set(localPageParamKey, state.localPageParam);
+	},
+};
+
+const handleGroupNodeClick = (g: SysReportGroup) => {
+	state.selectedGroupId = g.id!;
+	handleQuery(true);
+};
+
+/** 复制 */
+const copy = (row: any) => {
+	ElMessageBox.confirm(t('确定复制？'), t('提示'), {
+		confirmButtonText: t('确定'),
+		cancelButtonText: t('取消'),
+		type: 'warning',
+	}).then(async () => {
+		await getAPI(SysReportConfigApi).apiSysReportConfigCopyPost({ id: row.id });
+		handleQuery();
+		ElMessage.success(t('复制成功'));
+	});
+};
+/** 预览 */
+const preview = (row: any) => {
+	router.push(`/report/view/${row.id}/${encodeURIComponent(row.name)}`);
+};
+</script>
+<style scoped lang="scss">
+.pane-left {
+	display: flex;
+	flex-direction: column;
+}
+
+.pane-right {
+	display: flex;
+	flex-direction: column;
+}
+</style>

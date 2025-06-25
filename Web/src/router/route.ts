@@ -85,6 +85,19 @@ export const dynamicRoutes: Array<RouteRecordRaw> = [
 			icon: 'ele-View',
 		},
 	},
+	{
+		path: '/report/view/:reportConfigId/:tagsViewName?',
+		name: 'sysReportView',
+		component: () => import('/@/views/system/reportConfig/component/reportView.vue'),
+		meta: {
+			title: '报表查看',
+			isHide: true,
+			isKeepAlive: true,
+			isAffix: false,
+			isIframe: false,
+			icon: '',
+		},
+	},
 ];
 
 /**
