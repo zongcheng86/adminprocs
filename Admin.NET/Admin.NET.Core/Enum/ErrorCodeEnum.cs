@@ -314,7 +314,7 @@ public enum ErrorCodeEnum
     D3000,
 
     /// <summary>
-    /// 字典类型已存在
+    /// 字典类型已存在,名称或编码重复
     /// </summary>
     [ErrorCodeItemMetadata("字典类型已存在,名称或编码重复")]
     D3001,

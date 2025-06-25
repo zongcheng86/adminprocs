@@ -38,10 +38,10 @@
 				</template>
 				<template #row_buttons="{ row }">
 					<el-tooltip content="编辑" placement="top">
-						<el-button icon="ele-Edit" size="small" text type="primary" @click="handleEdit(row)" v-auth="'sysOpenAccess/update'" :disabled="row.status === 1" />
+						<el-button icon="ele-Edit" size="small" text type="primary" @click="handleEdit(row)" v-auth="'sysOpenAccess/update'" />
 					</el-tooltip>
 					<el-tooltip content="删除" placement="top">
-						<el-button icon="ele-Delete" size="small" text type="danger" @click="handleDelete(row)" v-auth="'sysOpenAccess/delete'" :disabled="row.status === 1" />
+						<el-button icon="ele-Delete" size="small" text type="danger" @click="handleDelete(row)" v-auth="'sysOpenAccess/delete'" />
 					</el-tooltip>
 					<el-tooltip content="生成签名" placement="top">
 						<el-button icon="ele-EditPen" size="small" text type="warning" @click="handleSign(row)" />
@@ -77,7 +77,6 @@ const editRef = ref<InstanceType<typeof EditOpenAccess>>();
 const helpRef = ref<InstanceType<typeof HelpView>>();
 const signRef = ref<InstanceType<typeof GenerateSign>>();
 const state = reactive({
-	openAccessData: [] as Array<OpenAccessOutput>,
 	queryParams: {
 		accessKey: undefined,
 	},
