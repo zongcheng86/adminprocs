@@ -32,7 +32,7 @@ public class SseService : ControllerBase
         Response.Headers.Append("Cache-Control", "no-cache");
         Response.Headers.Append("Connection", "keep-alive");
         Response.Headers.Append("X-Accel-Buffering", "no"); // Nginx
-        
+
         var channel = _sseChannelManager.Register(id);
         var deepThinkingChannel = _sseDeepThinkingChannelManager.Register(id);
         try

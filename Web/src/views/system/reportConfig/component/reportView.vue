@@ -12,18 +12,20 @@
 		</el-card>
 	</div>
 </template>
+
 <script setup lang="ts" name="sysReportView">
 import { onBeforeMount, reactive, ref, watch } from 'vue';
-import { VxeGridInstance, VxeGridPropTypes, VxeTableDefines, VxeTablePropTypes } from 'vxe-table';
-import TableSearch from '/@/components/table/search.vue';
-import { SysReportConfigApi } from '/@/api-services/api';
-import { getAPI } from '/@/utils/axios-utils';
-import { downloadByData, getFileName } from '/@/utils/download';
 import { ElMessageBox } from 'element-plus';
+import { VxeGridInstance, VxeGridPropTypes, VxeTableDefines, VxeTablePropTypes } from 'vxe-table';
+import { useVxeTable } from '/@/hooks/useVxeTableOptionsHook';
 import { useI18n } from 'vue-i18n';
 import { useRoute } from 'vue-router';
-import { SysReportField, SysReportLayoutConfig, SysReportParam } from '/@/api-services';
-import { useVxeTable } from '/@/hooks/useVxeTableOptionsHook';
+import TableSearch from '/@/components/table/search.vue';
+// import { downloadByData, getFileName } from '/@/utils/download';
+
+import { getAPI } from '/@/utils/axios-utils';
+import { SysReportConfigApi } from '/@/api-services/api';
+import { SysReportField, SysReportLayoutConfig, SysReportParam } from '/@/api-services/models';
 
 const { t } = useI18n();
 
@@ -227,4 +229,5 @@ const convertSysReportParamToTableSearchType = (column: SysReportParam) => {
 	} as TableSearchType;
 };
 </script>
+
 <style scoped lang="scss"></style>

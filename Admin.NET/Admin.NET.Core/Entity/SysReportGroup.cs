@@ -7,21 +7,23 @@
 namespace Admin.NET.Core;
 
 /// <summary>
-/// 报表分组
+/// 系统报表分组
 /// </summary>
-[SugarTable(null, "报表分组")]
+[SugarTable(null, "系统报表分组表")]
 [SysTable]
 public class SysReportGroup : EntityBase
 {
     /// <summary>
     /// 编码
     /// </summary>
-    [SugarColumn(ColumnDescription = "编码", Length = 80)]
+    [SugarColumn(ColumnDescription = "编码", Length = 64)]
+    [MaxLength(64)]
     public string Number { get; set; }
 
     /// <summary>
     /// 名称
     /// </summary>
-    [SugarColumn(ColumnDescription = "名称", Length = 255)]
+    [SugarColumn(ColumnDescription = "名称", Length = 254)]
+    [MaxLength(254)]
     public string Name { get; set; }
 }

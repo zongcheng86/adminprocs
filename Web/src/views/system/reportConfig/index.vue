@@ -60,24 +60,29 @@
 				</el-card>
 			</pane>
 		</splitpanes>
+
 		<EditReportConfig ref="editRef" :title="state.title" @handleQuery="handleQuery" />
 	</div>
 </template>
+
 <script setup lang="ts" name="sysReportConfig">
 import { onMounted, reactive, ref } from 'vue';
 import { ElMessageBox, ElMessage } from 'element-plus';
 import { VxeGridInstance, VxeGridListeners, VxeGridPropTypes } from 'vxe-table';
 import { useVxeTable } from '/@/hooks/useVxeTableOptionsHook';
 import { Local } from '/@/utils/storage';
-import ReportGroupPanel from './component/reportGroupPanel/index.vue';
-import EditReportConfig from '/@/views/system/reportConfig/component/editReportConfig.vue';
+import { useRouter } from 'vue-router';
+import { useI18n } from 'vue-i18n';
 import { Splitpanes, Pane } from 'splitpanes';
 import 'splitpanes/dist/splitpanes.css';
+
+import ReportGroupPanel from './component/reportGroupPanel/index.vue';
+import EditReportConfig from '/@/views/system/reportConfig/component/editReportConfig.vue';
 import ModifyRecord from '/@/components/table/modifyRecord.vue';
-import { useI18n } from 'vue-i18n';
+
 import { getAPI } from '/@/utils/axios-utils';
-import { PageReportConfigInput, ReportConfigDsTypeEnum, ReportConfigOutput, ReportDataSourceOutput, SysReportConfigApi, SysReportDataSourceApi, SysReportGroup } from '/@/api-services';
-import { useRouter } from 'vue-router';
+import { SysReportConfigApi, SysReportDataSourceApi } from '/@/api-services/api';
+import { PageReportConfigInput, ReportConfigDsTypeEnum, ReportConfigOutput, ReportDataSourceOutput, SysReportGroup } from '/@/api-services/models';
 
 const { t } = useI18n();
 
@@ -100,18 +105,6 @@ const state = reactive({
 	dataSourceList: [] as ReportDataSourceOutput[],
 });
 
-onMounted(() => {
-	getAPI(SysReportDataSourceApi)
-		.apiSysReportDataSourceGetDataSourceListGet()
-		.then((result) => {
-			if (result.data.type !== 'success') {
-				return;
-			}
-
-			state.dataSourceList = result.data.result!;
-		});
-});
-
 // 本地存储参数
 const localPageParamKey = 'localPageParam:sysReportConfig';
 // 表格参数配置
@@ -121,10 +114,11 @@ const options = useVxeTable<ReportConfigOutput>(
 		name: '报表数据源',
 		columns: [
 			{ field: 'seq', type: 'seq', title: '序号', width: 60, fixed: 'left' },
-			{ field: 'name', title: '名称', width: 200, showOverflow: 'tooltip' },
-			{ field: 'dsType', title: '数据源类型', width: 100, showOverflow: 'tooltip', slots: { default: 'row_dsType' } },
-			{ field: 'dataSource', title: '数据源', width: 200, showOverflow: 'tooltip', slots: { default: 'row_dataSource' } },
-			{ field: 'groupName', title: '分组名称', width: 150, showOverflow: 'tooltip' },
+			{ field: 'name', title: '名称', minWidth: 200, showOverflow: 'tooltip' },
+			{ field: 'dsType', title: '数据源类型', minWidth: 100, showOverflow: 'tooltip', slots: { default: 'row_dsType' } },
+			{ field: 'dataSource', title: '数据源', showOverflow: 'tooltip', slots: { default: 'row_dataSource' } },
+			{ field: 'groupName', title: '分组名称', showOverflow: 'tooltip' },
+
 			{ field: 'record', title: '修改记录', width: 100, showOverflow: 'tooltip', slots: { default: 'row_record' } },
 			{ field: 'buttons', title: '操作', fixed: 'right', width: 200, showOverflow: true, slots: { default: 'row_buttons' } },
 		],
@@ -139,14 +133,21 @@ const options = useVxeTable<ReportConfigOutput>(
 		pagerConfig: { pageSize: Local.get(localPageParamKey)?.pageSize || state.localPageParam.pageSize },
 		// 工具栏配置
 		toolbarConfig: { export: false, print: false },
-		columnConfig: {
-			width: 120, // 列默认宽度
-		},
 	}
 );
 
 // 页面初始化
 onMounted(() => {
+	getAPI(SysReportDataSourceApi)
+		.apiSysReportDataSourceDataSourceListGet()
+		.then((result) => {
+			if (result.data.type !== 'success') {
+				return;
+			}
+
+			state.dataSourceList = result.data.result!;
+		});
+
 	state.localPageParam = Local.get(localPageParamKey) || state.localPageParam;
 });
 
@@ -227,11 +228,13 @@ const copy = (row: any) => {
 		ElMessage.success(t('复制成功'));
 	});
 };
+
 /** 预览 */
 const preview = (row: any) => {
 	router.push(`/report/view/${row.id}/${encodeURIComponent(row.name)}`);
 };
 </script>
+
 <style scoped lang="scss">
 .pane-left {
 	display: flex;

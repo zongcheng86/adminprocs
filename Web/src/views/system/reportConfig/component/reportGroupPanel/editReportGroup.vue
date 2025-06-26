@@ -31,9 +31,10 @@
 
 <script setup lang="ts" name="sysReportGroupEditForm">
 import { reactive, ref } from 'vue';
+
 import { getAPI } from '/@/utils/axios-utils';
-import { UpdateReportGroupInput } from '/@/api-services';
 import { SysReportGroupApi } from '/@/api-services/api';
+import { UpdateReportGroupInput } from '/@/api-services/models';
 
 const props = defineProps({
 	title: String,

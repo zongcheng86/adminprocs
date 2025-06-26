@@ -48,21 +48,26 @@
 				</template>
 			</vxe-grid>
 		</el-card>
+
 		<EditReportDataSource ref="editRef" :title="state.title" @handleQuery="handleQuery" />
 	</div>
 </template>
+
 <script setup lang="ts" name="sysReportDataSource">
 import { onMounted, reactive, ref } from 'vue';
 import { ElMessageBox, ElMessage } from 'element-plus';
 import { VxeGridInstance, VxeGridListeners, VxeGridPropTypes } from 'vxe-table';
 import { useVxeTable } from '/@/hooks/useVxeTableOptionsHook';
 import { Local } from '/@/utils/storage';
+import { useI18n } from 'vue-i18n';
+
 import EditReportDataSource from '/@/views/system/reportDataSource/component/editReportDataSource.vue';
 import ModifyRecord from '/@/components/table/modifyRecord.vue';
-import { useI18n } from 'vue-i18n';
-import { getAPI } from '/@/utils/axios-utils';
-import { PageReportDataSourceInput, SysReportDataSource, SysReportDataSourceApi } from '/@/api-services';
 import { sqlSugarDbTypes } from './sqlSugarDbType';
+
+import { getAPI } from '/@/utils/axios-utils';
+import { SysReportDataSourceApi } from '/@/api-services/api';
+import { PageReportDataSourceInput, SysReportDataSource } from '/@/api-services/models';
 
 const { t } = useI18n();
 
@@ -88,10 +93,11 @@ const options = useVxeTable<SysReportDataSource>(
 		name: '报表数据源',
 		columns: [
 			{ field: 'seq', type: 'seq', title: '序号', width: 60, fixed: 'left' },
-			{ field: 'name', title: '名称', width: 200, showOverflow: 'tooltip' },
-			{ field: 'dbType', title: '数据库类型', width: 100, showOverflow: 'tooltip', slots: { default: 'row_dbType' } },
-			{ field: 'connectionString', title: '连接字符串', width: 400, showOverflow: 'tooltip' },
-			{ field: 'memo', title: '备注', width: 200, showOverflow: 'tooltip' },
+			{ field: 'name', title: '名称', minWidth: 200, showOverflow: 'tooltip' },
+			{ field: 'dbType', title: '数据库类型', minWidth: 100, showOverflow: 'tooltip', slots: { default: 'row_dbType' } },
+			{ field: 'connectionString', title: '连接字符串', minWidth: 400, showOverflow: 'tooltip' },
+			{ field: 'memo', title: '备注', showOverflow: 'tooltip' },
+
 			{ field: 'record', title: '修改记录', width: 100, showOverflow: 'tooltip', slots: { default: 'row_record' } },
 			{ field: 'buttons', title: '操作', fixed: 'right', width: 100, showOverflow: true, slots: { default: 'row_buttons' } },
 		],
@@ -106,9 +112,6 @@ const options = useVxeTable<SysReportDataSource>(
 		pagerConfig: { pageSize: Local.get(localPageParamKey)?.pageSize || state.localPageParam.pageSize },
 		// 工具栏配置
 		toolbarConfig: { export: false, print: false },
-		columnConfig: {
-			width: 120, // 列默认宽度
-		},
 	}
 );
 
@@ -177,4 +180,5 @@ const gridEvents: VxeGridListeners<SysReportDataSource> = {
 	},
 };
 </script>
+
 <style scoped lang="scss"></style>

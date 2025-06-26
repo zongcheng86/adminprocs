@@ -48,7 +48,7 @@ public class ReportConfigParseSqlInput
     /// <summary>
     /// 执行参数
     /// </summary>
-    public Dictionary<string, object> ExecParams { get; set; } = new();
+    public Dictionary<string, object> ExecParams { get; set; } = [];
 }
 
 /// <summary>
@@ -59,5 +59,5 @@ public class ReportConfigExecuteSqlScriptInput : BaseIdInput
     /// <summary>
     /// 执行参数
     /// </summary>
-    public Dictionary<string, object> ExecParams { get; set; } = new();
+    public Dictionary<string, object> ExecParams { get; set; } = [];
 }

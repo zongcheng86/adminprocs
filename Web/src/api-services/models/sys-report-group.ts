@@ -13,7 +13,7 @@
  */
 
  /**
- * 报表分组
+ * 系统报表分组
  *
  * @export
  * @interface SysReportGroup

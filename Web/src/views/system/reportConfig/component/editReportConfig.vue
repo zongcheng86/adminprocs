@@ -1,6 +1,6 @@
 ﻿<template>
 	<div>
-		<el-dialog v-model="state.isShowDialog" draggable :close-on-click-modal="false" width="90%">
+		<el-dialog v-model="state.isShowDialog" draggable :close-on-click-modal="false" fullscreen>
 			<template #header>
 				<div style="color: #fff">
 					<el-icon size="16" style="margin-right: 3px; display: inline; vertical-align: middle"> <ele-Edit /> </el-icon>
@@ -95,7 +95,7 @@
 							</template>
 							<template #toolbar_tools> </template>
 						</vxe-grid>
-						<el-card style="margin-left: 4px" :header="$t('内置参数')" headerClass="sys-report-config-param-build-in-card-header">
+						<el-card shadow="hover" style="margin-left: 4px" :header="$t('内置参数')" headerClass="sys-report-config-param-build-in-card-header">
 							<el-row style="width: 240px" v-for="(item, index) in buildInParams" :key="index">
 								<el-col :span="11">{{ item.name }}</el-col>
 								<el-col :span="13">{{ item.description }}</el-col>
@@ -117,18 +117,19 @@
 <script setup lang="ts" name="sysReportConfigEditForm">
 import { computed, onMounted, reactive, ref } from 'vue';
 import { ElInput, ElMessage } from 'element-plus';
-import { getAPI } from '/@/utils/axios-utils';
-import { ReportConfigDsTypeEnum, ReportDataSourceOutput, SysReportField, SysReportGroup, SysReportParam, UpdateReportConfigInput } from '/@/api-services';
-import { SysReportConfigApi, SysReportDataSourceApi, SysReportGroupApi } from '/@/api-services/api';
 import { VxeGrid } from 'vxe-table';
+import { useVxeTable } from '/@/hooks/useVxeTableOptionsHook';
 import { useI18n } from 'vue-i18n';
 
 import * as monaco from 'monaco-editor';
 import jsonWorker from 'monaco-editor/esm/vs/language/json/json.worker?worker';
 import editorWorker from 'monaco-editor/esm/vs/editor/editor.worker?worker';
 import { format } from 'sql-formatter';
-import { useVxeTable } from '/@/hooks/useVxeTableOptionsHook';
 import { sqlSugarDbTypes } from '../inputCtrlType';
+
+import { getAPI } from '/@/utils/axios-utils';
+import { SysReportConfigApi, SysReportDataSourceApi, SysReportGroupApi } from '/@/api-services/api';
+import { ReportConfigDsTypeEnum, ReportDataSourceOutput, SysReportField, SysReportGroup, SysReportParam, UpdateReportConfigInput } from '/@/api-services/models';
 
 const { t } = useI18n();
 
@@ -394,7 +395,7 @@ const rules = computed(() => {
 
 onMounted(() => {
 	getAPI(SysReportDataSourceApi)
-		.apiSysReportDataSourceGetDataSourceListGet()
+		.apiSysReportDataSourceDataSourceListGet()
 		.then((result) => {
 			if (result.data.type !== 'success') {
 				return;
@@ -403,7 +404,7 @@ onMounted(() => {
 			state.dataSourceList = result.data.result!;
 		});
 	getAPI(SysReportGroupApi)
-		.apiSysReportGroupGetListGet()
+		.apiSysReportGroupListGet()
 		.then((res) => {
 			state.groupList = res.data.result!;
 		});
@@ -561,6 +562,7 @@ const remove = async (grid: InstanceType<typeof VxeGrid>): Promise<void> => {
 // 导出对象
 defineExpose({ openDialog });
 </script>
+
 <style lang="scss" scoped>
 :deep(.el-dialog__body) {
 	height: calc(100vh - 18px) !important;
@@ -587,6 +589,7 @@ defineExpose({ openDialog });
 	flex: 1;
 }
 </style>
+
 <style lang="scss">
 .sys-report-config-param-build-in-card-header {
 	padding: 8px;

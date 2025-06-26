@@ -10,7 +10,7 @@ using Newtonsoft.Json.Serialization;
 namespace Admin.NET.Core;
 
 /// <summary>
-/// 首字母小写（驼峰样式）Converter
+/// 首字母小写（驼峰样式）转换
 /// </summary>
 public class CamelCaseValueConverter : JsonConverter
 {

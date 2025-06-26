@@ -13,7 +13,7 @@
  */
 
  /**
- * 报表数据源
+ * 系统报表数据源
  *
  * @export
  * @interface SysReportDataSource
@@ -114,5 +114,5 @@ export interface SysReportDataSource {
      * @type {string}
      * @memberof SysReportDataSource
      */
-    memo?: string | null;
+    remark?: string | null;
 }

@@ -7,33 +7,37 @@
 namespace Admin.NET.Core;
 
 /// <summary>
-/// 报表数据源
+/// 系统报表数据源
 /// </summary>
-[SugarTable(null, "报表数据源")]
+[SugarTable(null, "系统报表数据源表")]
 [SysTable]
 public class SysReportDataSource : EntityBase
 {
     /// <summary>
     /// 名称
     /// </summary>
-    [SugarColumn(ColumnDescription = "名称", Length = 255)]
+    [SugarColumn(ColumnDescription = "名称", Length = 254)]
+    [MaxLength(254)]
     public string Name { get; set; }
 
     /// <summary>
     /// 数据库类型
     /// </summary>
-    [SugarColumn(ColumnDescription = "数据库类型", Length = 20)]
+    [SugarColumn(ColumnDescription = "数据库类型", Length = 32)]
+    [MaxLength(32)]
     public string DbType { get; set; }
 
     /// <summary>
     /// 连接字符串
     /// </summary>
-    [SugarColumn(ColumnDescription = "连接字符串", Length = 2000)]
+    [SugarColumn(ColumnDescription = "连接字符串", Length = 512)]
+    [MaxLength(512)]
     public string ConnectionString { get; set; }
 
     /// <summary>
     /// 备注
     /// </summary>
-    [SugarColumn(ColumnDescription = "备注", Length = 500)]
-    public string? Memo { get; set; }
+    [SugarColumn(ColumnDescription = "备注", Length = 128)]
+    [MaxLength(128)]
+    public string? Remark { get; set; }
 }

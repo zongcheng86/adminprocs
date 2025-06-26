@@ -7,22 +7,24 @@
 namespace Admin.NET.Core;
 
 /// <summary>
-/// 报表配置
+/// 系统报表配置表
 /// </summary>
-[SugarTable(null, "报表配置")]
+[SugarTable(null, "系统报表配置表")]
 [SysTable]
 public class SysReportConfig : EntityBase
 {
     /// <summary>
     /// 名称
     /// </summary>
-    [SugarColumn(ColumnDescription = "名称", Length = 255)]
+    [SugarColumn(ColumnDescription = "名称", Length = 254)]
+    [MaxLength(254)]
     public string Name { get; set; }
 
     /// <summary>
     /// 描述
     /// </summary>
-    [SugarColumn(ColumnDescription = "描述", Length = 500)]
+    [SugarColumn(ColumnDescription = "描述", Length = 512)]
+    [MaxLength(512)]
     public string? Description { get; set; }
 
     /// <summary>
@@ -34,7 +36,7 @@ public class SysReportConfig : EntityBase
     /// <summary>
     /// 数据源
     /// </summary>
-    [SugarColumn(ColumnDescription = "数据源")]
+    [SugarColumn(ColumnDescription = "数据源", ColumnDataType = StaticConfig.CodeFirst_BigString)]
     public string? DataSource { get; set; }
 
     /// <summary>
@@ -58,19 +60,22 @@ public class SysReportConfig : EntityBase
     /// <summary>
     /// 接口地址
     /// </summary>
-    [SugarColumn(ColumnDescription = "接口地址", Length = 4000)]
+    [SugarColumn(ColumnDescription = "接口地址", Length = 1024)]
+    [MaxLength(1024)]
     public string? ApiUrl { get; set; }
 
     /// <summary>
     /// 接口请求方式
     /// </summary>
-    [SugarColumn(ColumnDescription = "接口请求方式", Length = 10)]
+    [SugarColumn(ColumnDescription = "接口请求方式", Length = 16)]
+    [MaxLength(16)]
     public string? ApiHttpMethod { get; set; }
 
     /// <summary>
     /// 接口参数
     /// </summary>
-    [SugarColumn(ColumnDescription = "接口参数", Length = 4000)]
+    [SugarColumn(ColumnDescription = "接口参数", Length = 1024)]
+    [MaxLength(1024)]
     public string? ApiParams { get; set; }
 
     /// <summary>

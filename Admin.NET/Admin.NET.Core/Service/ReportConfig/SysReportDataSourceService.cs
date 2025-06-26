@@ -9,24 +9,21 @@ using Furion.Localization;
 namespace Admin.NET.Core.Service;
 
 /// <summary>
-/// 报表数据源服务
+/// 系统报表数据源服务
 /// </summary>
 [ApiDescriptionSettings(Order = 500, Description = "报表数据源")]
 public class SysReportDataSourceService : IDynamicApiController, ITransient
 {
-    private readonly SqlSugarRepository<SysReportDataSource> _rep;
+    private readonly SqlSugarRepository<SysReportDataSource> _reportDataSourceRep;
     private readonly SqlSugarRepository<SysTenant> _tenantRep;
     private readonly ISqlSugarClient _db;
 
-    /// <summary>
-    /// 报表数据源服务构造函数
-    /// </summary>
-    public SysReportDataSourceService(SqlSugarRepository<SysReportDataSource> rep,
+    public SysReportDataSourceService(SqlSugarRepository<SysReportDataSource> reportDataSourceRep,
         SqlSugarRepository<SysTenant> tenantRep,
         ISqlSugarClient db
     )
     {
-        _rep = rep;
+        _reportDataSourceRep = reportDataSourceRep;
         _tenantRep = tenantRep;
         _db = db;
     }
@@ -39,7 +36,7 @@ public class SysReportDataSourceService : IDynamicApiController, ITransient
     [DisplayName("获取报表数据源分页列表")]
     public async Task<SqlSugarPagedList<SysReportDataSource>> Page(PageReportDataSourceInput input)
     {
-        var list = await _rep.AsQueryable()
+        var list = await _reportDataSourceRep.AsQueryable()
             .WhereIF(!string.IsNullOrWhiteSpace(input.Name), u => u.Name.Contains(input.Name.Trim()))
             .Select(u => new SysReportDataSource(), true)
             .OrderBuilder(input)
@@ -60,11 +57,11 @@ public class SysReportDataSourceService : IDynamicApiController, ITransient
     [DisplayName("增加报表数据源")]
     public async Task Add(AddReportDataSourceInput input)
     {
-        var isExist = await _rep.IsAnyAsync(u => u.Name == input.Name && u.Id != input.Id);
+        var isExist = await _reportDataSourceRep.IsAnyAsync(u => u.Name == input.Name && u.Id != input.Id);
         if (isExist)
             throw Oops.Bah(ErrorCodeEnum.C1000);
 
-        await _rep.InsertAsync(input.Adapt<SysReportDataSource>());
+        await _reportDataSourceRep.InsertAsync(input.Adapt<SysReportDataSource>());
     }
 
     /// <summary>
@@ -77,7 +74,7 @@ public class SysReportDataSourceService : IDynamicApiController, ITransient
     [DisplayName("更新报表数据源")]
     public async Task Update(UpdateReportDataSourceInput input)
     {
-        var isExist = await _rep.IsAnyAsync(u => u.Name == input.Name && u.Id != input.Id);
+        var isExist = await _reportDataSourceRep.IsAnyAsync(u => u.Name == input.Name && u.Id != input.Id);
         if (isExist)
             throw Oops.Bah(ErrorCodeEnum.C1000);
 
@@ -90,7 +87,7 @@ public class SysReportDataSourceService : IDynamicApiController, ITransient
         //     updateEntity.ConnectionString = entity.ConnectionString;
         // }
 
-        await _rep.UpdateAsync(updateEntity);
+        await _reportDataSourceRep.UpdateAsync(updateEntity);
     }
 
     /// <summary>
@@ -103,7 +100,7 @@ public class SysReportDataSourceService : IDynamicApiController, ITransient
     [DisplayName("删除报表数据源")]
     public async Task Delete(BaseIdInput input)
     {
-        await _rep.DeleteAsync(u => u.Id == input.Id);
+        await _reportDataSourceRep.DeleteAsync(u => u.Id == input.Id);
     }
 
     /// <summary>
@@ -150,7 +147,7 @@ public class SysReportDataSourceService : IDynamicApiController, ITransient
         }
 
         // 用户自定义
-        var dsList = await _rep.GetListAsync();
+        var dsList = await _reportDataSourceRep.GetListAsync();
         foreach (var ds in dsList)
         {
             list.Add(new SysReportDataSourceDetail
@@ -171,7 +168,6 @@ public class SysReportDataSourceService : IDynamicApiController, ITransient
     /// <summary>
     /// 获取报表数据源列表
     /// </summary>
-    [ApiDescriptionSettings(Name = "GetDataSourceList"), HttpGet]
     [DisplayName("获取报表数据源列表")]
     public async Task<List<ReportDataSourceOutput>> GetDataSourceList()
     {

@@ -7,30 +7,26 @@
 namespace Admin.NET.Core.Service;
 
 /// <summary>
-/// 报表分组服务
+/// 系统报表分组服务
 /// </summary>
 [ApiDescriptionSettings(Order = 500, Description = "报表分组")]
 public class SysReportGroupService : IDynamicApiController, ITransient
 {
-    private readonly SqlSugarRepository<SysReportGroup> _rep;
+    private readonly SqlSugarRepository<SysReportGroup> _reportGroupRep;
 
-    /// <summary>
-    /// 报表分组服务构造函数
-    /// </summary>
-    public SysReportGroupService(SqlSugarRepository<SysReportGroup> rep)
+    public SysReportGroupService(SqlSugarRepository<SysReportGroup> reportGroupRep)
     {
-        _rep = rep;
+        _reportGroupRep = reportGroupRep;
     }
 
     /// <summary>
     /// 获取报表分组列表
     /// </summary>
     /// <returns></returns>
-    [ApiDescriptionSettings(Name = "GetList"), HttpGet]
     [DisplayName("获取报表分组列表")]
     public async Task<List<SysReportGroup>> GetList()
     {
-        return await _rep.AsQueryable().OrderBy(u => u.Number).ToListAsync();
+        return await _reportGroupRep.AsQueryable().OrderBy(u => u.Number).ToListAsync();
     }
 
     /// <summary>
@@ -42,11 +38,11 @@ public class SysReportGroupService : IDynamicApiController, ITransient
     [DisplayName("增加报表分组")]
     public async Task Add(AddReportGroupInput input)
     {
-        var isExist = await _rep.IsAnyAsync(u => u.Number == input.Number && u.Id != input.Id);
+        var isExist = await _reportGroupRep.IsAnyAsync(u => u.Number == input.Number && u.Id != input.Id);
         if (isExist)
             throw Oops.Bah(ErrorCodeEnum.C1003);
 
-        await _rep.InsertAsync(input.Adapt<SysReportGroup>());
+        await _reportGroupRep.InsertAsync(input.Adapt<SysReportGroup>());
     }
 
     /// <summary>
@@ -59,11 +55,11 @@ public class SysReportGroupService : IDynamicApiController, ITransient
     [DisplayName("更新报表分组")]
     public async Task Update(UpdateReportGroupInput input)
     {
-        var isExist = await _rep.IsAnyAsync(u => u.Number == input.Number && u.Id != input.Id);
+        var isExist = await _reportGroupRep.IsAnyAsync(u => u.Number == input.Number && u.Id != input.Id);
         if (isExist)
             throw Oops.Bah(ErrorCodeEnum.C1003);
 
-        await _rep.UpdateAsync(input.Adapt<SysReportGroup>());
+        await _reportGroupRep.UpdateAsync(input.Adapt<SysReportGroup>());
     }
 
     /// <summary>
@@ -76,6 +72,6 @@ public class SysReportGroupService : IDynamicApiController, ITransient
     [DisplayName("删除报表分组")]
     public async Task Delete(BaseIdInput input)
     {
-        await _rep.DeleteAsync(u => u.Id == input.Id);
+        await _reportGroupRep.DeleteAsync(u => u.Id == input.Id);
     }
 }

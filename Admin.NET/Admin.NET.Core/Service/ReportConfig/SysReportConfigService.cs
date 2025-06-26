@@ -7,26 +7,23 @@
 namespace Admin.NET.Core.Service;
 
 /// <summary>
-/// 报表配置服务
+/// 系统报表配置服务
 /// </summary>
 [ApiDescriptionSettings(Order = 500, Description = "报表配置")]
 public class SysReportConfigService : IDynamicApiController, ITransient
 {
-    private readonly SqlSugarRepository<SysReportConfig> _rep;
+    private readonly SqlSugarRepository<SysReportConfig> _reportConfigRep;
     private readonly SysReportDataSourceService _sysReportDataSourceService;
     private readonly SysTenantService _sysTenantService;
     private readonly UserManager _userManager;
 
-    /// <summary>
-    /// 报表配置服务构造函数
-    /// </summary>
-    public SysReportConfigService(SqlSugarRepository<SysReportConfig> rep,
+    public SysReportConfigService(SqlSugarRepository<SysReportConfig> reportConfigRep,
         SysReportDataSourceService sysReportDataSourceService,
         SysTenantService sysTenantService,
         UserManager userManager
     )
     {
-        _rep = rep;
+        _reportConfigRep = reportConfigRep;
         _sysReportDataSourceService = sysReportDataSourceService;
         _sysTenantService = sysTenantService;
         _userManager = userManager;
@@ -40,13 +37,13 @@ public class SysReportConfigService : IDynamicApiController, ITransient
     [DisplayName("获取报表配置分页列表")]
     public async Task<SqlSugarPagedList<ReportConfigOutput>> Page(PageReportConfigInput input)
     {
-        return await _rep.AsQueryable()
-            .LeftJoin<SysReportGroup>((c, g) => c.GroupId == g.Id)
-            .WhereIF(!string.IsNullOrWhiteSpace(input.Name), (c, g) => c.Name.Contains(input.Name.Trim()))
-            .WhereIF(input.GroupId is > 0, (c, g) => c.GroupId == input.GroupId)
-            .Select((c, g) => new ReportConfigOutput
+        return await _reportConfigRep.AsQueryable()
+            .LeftJoin<SysReportGroup>((u, a) => u.GroupId == a.Id)
+            .WhereIF(!string.IsNullOrWhiteSpace(input.Name), (u, a) => u.Name.Contains(input.Name.Trim()))
+            .WhereIF(input.GroupId is > 0, (u, a) => u.GroupId == input.GroupId)
+            .Select((u, a) => new ReportConfigOutput
             {
-                GroupName = g.Name
+                GroupName = a.Name
             }, true)
             .OrderBuilder(input)
             .ToPagedListAsync(input.Page, input.PageSize);
@@ -61,11 +58,11 @@ public class SysReportConfigService : IDynamicApiController, ITransient
     [DisplayName("增加报表配置")]
     public async Task Add(AddReportConfigInput input)
     {
-        var isExist = await _rep.IsAnyAsync(u => u.Name == input.Name && u.Id != input.Id);
+        var isExist = await _reportConfigRep.IsAnyAsync(u => u.Name == input.Name && u.Id != input.Id);
         if (isExist)
             throw Oops.Bah(ErrorCodeEnum.C1000);
 
-        await _rep.InsertAsync(input.Adapt<SysReportConfig>());
+        await _reportConfigRep.InsertAsync(input.Adapt<SysReportConfig>());
     }
 
     /// <summary>
@@ -78,11 +75,11 @@ public class SysReportConfigService : IDynamicApiController, ITransient
     [DisplayName("更新报表配置")]
     public async Task Update(UpdateReportConfigInput input)
     {
-        var isExist = await _rep.IsAnyAsync(u => u.Name == input.Name && u.Id != input.Id);
+        var isExist = await _reportConfigRep.IsAnyAsync(u => u.Name == input.Name && u.Id != input.Id);
         if (isExist)
             throw Oops.Bah(ErrorCodeEnum.C1000);
 
-        await _rep.UpdateAsync(input.Adapt<SysReportConfig>());
+        await _reportConfigRep.UpdateAsync(input.Adapt<SysReportConfig>());
     }
 
     /// <summary>
@@ -95,7 +92,7 @@ public class SysReportConfigService : IDynamicApiController, ITransient
     [DisplayName("删除报表配置")]
     public async Task Delete(BaseIdInput input)
     {
-        await _rep.DeleteAsync(u => u.Id == input.Id);
+        await _reportConfigRep.DeleteAsync(u => u.Id == input.Id);
     }
 
     /// <summary>
@@ -108,10 +105,7 @@ public class SysReportConfigService : IDynamicApiController, ITransient
     [DisplayName("复制报表配置")]
     public async Task Copy(BaseIdInput input)
     {
-        var entity = await _rep.GetFirstAsync(u => u.Id == input.Id);
-        if (entity == null)
-            throw Oops.Bah(ErrorCodeEnum.D1002);
-
+        var entity = await _reportConfigRep.GetFirstAsync(u => u.Id == input.Id) ?? throw Oops.Bah(ErrorCodeEnum.D1002);
         entity.Id = YitIdHelper.NextId();
         entity.Name = $"{entity.Name} - 副本";
         entity.CreateTime = DateTime.Now;
@@ -132,14 +126,14 @@ public class SysReportConfigService : IDynamicApiController, ITransient
     [DisplayName("获取报表布局配置")]
     public SysReportLayoutConfig GetLayoutConfig([FromQuery] BaseIdInput input)
     {
-        var entity = _rep.GetFirst(u => u.Id == input.Id);
-        if (entity == null) throw Oops.Bah(ErrorCodeEnum.D1002);
-
-        return new SysReportLayoutConfig
-        {
-            Fields = string.IsNullOrEmpty(entity.Fields) ? [] : JSON.Deserialize<List<SysReportField>>(entity.Fields),
-            Params = string.IsNullOrEmpty(entity.Params) ? [] : JSON.Deserialize<List<SysReportParam>>(entity.Params),
-        };
+        var entity = _reportConfigRep.GetFirst(u => u.Id == input.Id);
+        return entity == null
+            ? throw Oops.Bah(ErrorCodeEnum.D1002)
+            : new SysReportLayoutConfig
+            {
+                Fields = string.IsNullOrEmpty(entity.Fields) ? [] : JSON.Deserialize<List<SysReportField>>(entity.Fields),
+                Params = string.IsNullOrEmpty(entity.Params) ? [] : JSON.Deserialize<List<SysReportParam>>(entity.Params),
+            };
     }
 
     /// <summary>
@@ -169,16 +163,12 @@ public class SysReportConfigService : IDynamicApiController, ITransient
     [UnifySerializerSetting("CamelCaseDictionaryKey")]
     public async Task<List<Dictionary<string, object>>> ExecuteSqlScript(ReportConfigExecuteSqlScriptInput input)
     {
-        var entity = await _rep.GetFirstAsync(u => u.Id == input.Id);
-        if (entity == null) throw Oops.Bah(ErrorCodeEnum.D1002);
-
+        var entity = await _reportConfigRep.GetFirstAsync(u => u.Id == input.Id) ?? throw Oops.Bah(ErrorCodeEnum.D1002);
         if (entity.DsType != ReportConfigDsTypeEnum.Sql)
             throw Oops.Bah(ErrorCodeEnum.C1001);
 
         var layoutConfig = GetLayoutConfig(input);
-
         var execParams = new Dictionary<string, object>(input.ExecParams);
-
         // 补充没有传入的参数，如果传入 null，则填充空字符串，不为 null sqlsugar 才会构造参数
         foreach (var param in layoutConfig.Params)
         {

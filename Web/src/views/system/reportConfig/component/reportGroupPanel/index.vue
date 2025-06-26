@@ -7,7 +7,7 @@
 				<template v-slot:dropdown>
 					<el-dropdown-menu>
 						<el-dropdown-item command="del" :icon="Minus">{{ $t('删除分组') }}</el-dropdown-item>
-						<el-dropdown-item command="refresh" :icon="RefreshRight">{{ $t('刷新') }}</el-dropdown-item>
+						<el-dropdown-item command="refresh" :icon="RefreshRight">{{ $t('刷新分组') }}</el-dropdown-item>
 					</el-dropdown-menu>
 				</template>
 			</el-dropdown>
@@ -30,17 +30,21 @@
 				</div>
 			</el-scrollbar>
 		</el-card>
+
 		<EditReportGroup ref="editReportGroup" :title="state.title" @handleQuery="handleQuery"></EditReportGroup>
 	</div>
 </template>
+
 <script setup lang="ts" name="sysReportGroup">
 import { onMounted, reactive, ref } from 'vue';
-import EditReportGroup from './editReportGroup.vue';
-import { Minus, RefreshRight } from '@element-plus/icons-vue';
 import { ElMessage, ElMessageBox, ElTree } from 'element-plus';
+import { Minus, RefreshRight } from '@element-plus/icons-vue';
+import { useI18n } from 'vue-i18n';
+
+import EditReportGroup from './editReportGroup.vue';
+
 import { getAPI } from '/@/utils/axios-utils';
 import { SysReportGroup, SysReportGroupApi } from '/@/api-services';
-import { useI18n } from 'vue-i18n';
 
 const { t } = useI18n();
 
@@ -68,7 +72,7 @@ onMounted(() => {
 const getGroupTree = () => {
 	state.isLoading = true;
 	getAPI(SysReportGroupApi)
-		.apiSysReportGroupGetListGet()
+		.apiSysReportGroupListGet()
 		.then((res) => {
 			getTree(res.data.result ?? []);
 			let rootGroup = [{ id: 0, label: t('全部'), value: 0, children: [] }];
@@ -147,6 +151,7 @@ const handleQuery = () => {
 	getGroupTree();
 };
 </script>
+
 <style scoped lang="scss">
 .group-panel {
 	background-color: var(--el-fill-color-blank);
@@ -156,6 +161,7 @@ const handleQuery = () => {
 
 	.group-panel-buttonGroup {
 		width: 100%;
+		padding: 5px 0 10px 0;
 	}
 
 	.group-panel-tree {

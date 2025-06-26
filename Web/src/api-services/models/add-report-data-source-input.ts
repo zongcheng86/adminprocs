@@ -114,5 +114,5 @@ export interface AddReportDataSourceInput {
      * @type {string}
      * @memberof AddReportDataSourceInput
      */
-    memo?: string | null;
+    remark?: string | null;
 }

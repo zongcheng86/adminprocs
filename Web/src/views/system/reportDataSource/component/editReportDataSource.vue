@@ -21,13 +21,13 @@
 					</el-form-item>
 				</el-col>
 				<el-col :xs="24" :sm="24" :md="24" :lg="24" :xl="24" class="mb20">
-					<el-form-item :label="$t('连接字符串')" prop="connectionString">
+					<el-form-item :label="$t('连接字符串')">
 						<el-input v-model="state.ruleForm.connectionString" type="textarea" :autosize="{ minRows: 6 }" :placeholder="$t('编辑时置空则不更新值')" />
 					</el-form-item>
 				</el-col>
 				<el-col :xs="24" :sm="24" :md="24" :lg="24" :xl="24" class="mb20">
-					<el-form-item :label="$t('备注')" prop="memo">
-						<el-input v-model="state.ruleForm.memo" clearable />
+					<el-form-item :label="$t('备注')">
+						<el-input v-model="state.ruleForm.remark" clearable />
 					</el-form-item>
 				</el-col>
 			</el-row>
@@ -44,10 +44,12 @@
 <script setup lang="ts" name="sysReportDataSourceEditForm">
 import { reactive, ref } from 'vue';
 import { ElInput } from 'element-plus';
-import { getAPI } from '/@/utils/axios-utils';
-import { UpdateReportDataSourceInput } from '/@/api-services';
-import { SysReportDataSourceApi } from '/@/api-services/api';
+
 import { sqlSugarDbTypes } from '.././sqlSugarDbType';
+
+import { getAPI } from '/@/utils/axios-utils';
+import { SysReportDataSourceApi } from '/@/api-services/api';
+import { UpdateReportDataSourceInput } from '/@/api-services/models';
 
 const props = defineProps({
 	title: String,
