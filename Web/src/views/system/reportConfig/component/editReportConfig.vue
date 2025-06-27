@@ -430,7 +430,7 @@ const openDialog = (row: any) => {
 
 		if (apiParamsMonacoEditor == null || apiParamsMonacoEditor == undefined) initApiParamsMonacoEditor();
 		apiParamsMonacoEditor!.setValue(state.ruleForm.apiParams ?? '');
-	}, 100);
+	}, 0);
 };
 
 // 关闭弹窗
