@@ -310,9 +310,11 @@ const openDialog = async (row: any) => {
 		state.ruleForm.extOrgIdList = resExtOrg.data.result;
 	} else {
 		state.ruleForm.accountType = 777; // 默认普通账号类型
+		state.ruleForm.posId = 1300000000106; // 默认职位
 		const { data } = await getAPI(SysRoleApi).apiSysRoleListGet();
 		state.availableRoles = data.result ?? [];
 		state.grantedRoles = [];
+		// state.grantedRoles = [{ id: 1300000000104, name: '仅本人数据' }]; // 默认仅本人数据角色
 	}
 	state.isShowDialog = true;
 };

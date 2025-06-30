@@ -80,7 +80,7 @@ public class SysRoleService : IDynamicApiController, ITransient
     public async Task<List<RoleOutput>> GetList()
     {
         // 当前用户已拥有的角色集合
-        var roleIdList = _userManager.SuperAdmin ? new List<long>() : await _sysUserRoleService.GetUserRoleIdList(_userManager.UserId);
+        var roleIdList = _userManager.SuperAdmin ? [] : await _sysUserRoleService.GetUserRoleIdList(_userManager.UserId);
 
         return await _sysRoleRep.AsQueryable()
             .WhereIF(!_userManager.SuperAdmin, u => u.TenantId == _userManager.TenantId) // 若非超管，则只能操作本租户的角色
@@ -106,7 +106,7 @@ public class SysRoleService : IDynamicApiController, ITransient
         // 授权角色基础菜单集合
         var menuIdList = new List<long>
         {
-            1300000000111, 1300000000121, // 工作台
+            1300000000101, 1300000000111, 1300000000121, // 工作台
             1310000000161, 1310000000162, 1310000000163, 1310000000164, 1310000000165, // 个人中心
         };
         await _sysRoleMenuService.GrantRoleMenu(new RoleMenuInput() { Id = roleId, MenuIdList = menuIdList });

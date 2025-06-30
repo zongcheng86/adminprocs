@@ -37,6 +37,7 @@ public class SysReportConfig : EntityBase
     /// 数据源
     /// </summary>
     [SugarColumn(ColumnDescription = "数据源", Length = 64)]
+    [MaxLength(64)]
     public string? DataSource { get; set; }
 
     /// <summary>
