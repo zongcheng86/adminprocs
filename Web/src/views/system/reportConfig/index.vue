@@ -97,7 +97,7 @@ const state = reactive({
 	} as EmptyObjectType,
 	localPageParam: {
 		pageSize: 50 as number,
-		defaultSort: { field: 'id', order: 'asc', descStr: 'desc' },
+		defaultSort: { field: 'id', order: 'desc', descStr: 'desc' },
 	},
 	title: '',
 	/** 已选择的分组Id */

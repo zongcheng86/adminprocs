@@ -6,8 +6,9 @@
 					<TableSearch ref="tableSearch" :search="state.search" @search="onSearch" v-model="state.queryParams" />
 				</template>
 				<template #toolbar_buttons>
-					<!-- <el-button @click="handleExport"> {{ $t('导出') }} </el-button> -->
+					<el-button @click="handleExport"> {{ $t('导出') }} </el-button>
 				</template>
+				<template #toolbar_tools> </template>
 			</vxe-grid>
 		</el-card>
 	</div>
@@ -26,6 +27,7 @@ import TableSearch from '/@/components/table/search.vue';
 import { getAPI } from '/@/utils/axios-utils';
 import { SysReportConfigApi } from '/@/api-services/api';
 import { SysReportField, SysReportLayoutConfig, SysReportParam } from '/@/api-services/models';
+import { downloadByData, getFileName } from '/@/utils/download';
 
 const { t } = useI18n();
 
@@ -170,13 +172,12 @@ const handleExport = () => {
 		cancelButtonText: t('取消'),
 		type: 'warning',
 	}).then(() => {
-		// TODO: 导出实现
-		// getAPI(SysReportConfigApi)
-		// 	.apiSysReportConfigExportPost(Object.assign(queryParamHandle(state.queryParam)), { responseType: 'blob' })
-		// 	.then((res) => {
-		// 		var fileName = getFileName(res.headers);
-		// 		downloadByData(res.data as any, fileName);
-		// 	});
+		getAPI(SysReportConfigApi)
+			.apiSysReportConfigExportToExcelPost({ id: Number(reportConfigId), execParams: state.queryParams }, { responseType: 'blob' })
+			.then((res) => {
+				var fileName = getFileName(res.headers);
+				downloadByData(res.data as any, fileName);
+			});
 	});
 };
 

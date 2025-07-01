@@ -1,8 +1,10 @@
-﻿// Admin.NET 项目的版权、商标、专利和其他相关权利均受相应法律法规的保护。使用本项目应遵守相关法律法规和许可证的要求。
+// Admin.NET 项目的版权、商标、专利和其他相关权利均受相应法律法规的保护。使用本项目应遵守相关法律法规和许可证的要求。
 //
 // 本项目主要遵循 MIT 许可证和 Apache 许可证（版本 2.0）进行分发和使用。许可证位于源代码树根目录中的 LICENSE-MIT 和 LICENSE-APACHE 文件。
 //
 // 不得利用本项目从事危害国家安全、扰乱社会秩序、侵犯他人合法权益等法律法规禁止的活动！任何基于本项目二次开发而产生的一切法律纠纷和责任，我们不承担任何责任！
+
+using OfficeOpenXml;
 
 namespace Admin.NET.Core.Service;
 
@@ -296,5 +298,126 @@ public class SysReportConfigService : IDynamicApiController, ITransient
         var isSelectQuery = Regex.IsMatch(sqlScript, pattern, RegexOptions.IgnoreCase);
 
         return isSelectQuery;
+    }
+
+    /// <summary>
+    /// 导出报表到Excel
+    /// </summary>
+    /// <param name="input"></param>
+    /// <returns></returns>
+    /// <exception cref="AppFriendlyException"></exception>
+    [ApiDescriptionSettings(Name = "ExportToExcel"), HttpPost]
+    [DisplayName("导出报表到Excel")]
+    public async Task<FileStreamResult> ExportToExcel(ReportConfigExecuteSqlScriptInput input)
+    {
+        var entity = await _reportConfigRep.GetFirstAsync(u => u.Id == input.Id) ?? throw Oops.Bah(ErrorCodeEnum.D1002);
+
+        // 执行Sql脚本
+        var data = await ExecuteSqlScript(input);
+        // 重新创建忽略大小写的字典
+        data = data.Select(u => new Dictionary<string, object>(u, StringComparer.OrdinalIgnoreCase)).ToList();
+
+        var layoutConfig = GetLayoutConfig(input);
+        var fields = layoutConfig.Fields.Where(f => f.Visible).ToList();
+
+        // 按字段原始顺序处理分组
+        var orderedGroups = OrderedGroupFields(fields);
+
+        using var package = new ExcelPackage();
+        var worksheet = package.Workbook.Worksheets.Add("ReportData");
+
+        int currentRow = 1;
+        int startCol = 1;
+        foreach (var group in orderedGroups)
+        {
+            int colCount = group.Count();
+            worksheet.Cells[currentRow, startCol, currentRow, startCol + colCount - 1].Merge = true;
+            worksheet.Cells[currentRow, startCol].Value = group.First().GroupTitle;
+            startCol += colCount;
+        }
+
+        currentRow++;
+
+        // 处理列标题（使用Title或FieldName）
+        var curColIndex = 0;
+        foreach (var field in orderedGroups.SelectMany(group => group))
+        {
+            worksheet.Cells[currentRow, curColIndex + 1].Value = string.IsNullOrEmpty(field.Title) ? field.FieldName : field.Title;
+            curColIndex++;
+        }
+
+        currentRow++;
+
+        // 填充数据
+        foreach (var item in data)
+        {
+            curColIndex = 0;
+            foreach (var field in orderedGroups.SelectMany(group => group))
+            {
+                worksheet.Cells[currentRow, curColIndex + 1].Value = item[field.FieldName];
+                curColIndex++;
+            }
+
+            currentRow++;
+        }
+
+        // 处理汇总行
+        var summaryFields = fields.Where(f => f.IsSummary).ToList();
+        if (summaryFields.Count > 0)
+        {
+            worksheet.Cells[currentRow, 1].Value = "汇总";
+            foreach (var field in summaryFields)
+            {
+                int colIndex = fields.FindIndex(f => f.FieldName == field.FieldName) + 1;
+                decimal sum = data.Sum(r =>
+                {
+                    decimal.TryParse(r[field.FieldName]?.ToString(), out decimal val);
+                    return val;
+                });
+                worksheet.Cells[currentRow, colIndex].Value = sum;
+            }
+
+            currentRow++;
+        }
+
+        // 自动调整列宽
+        worksheet.Cells[1, 1, currentRow - 1, fields.Count].AutoFitColumns();
+
+        var stream = new MemoryStream();
+        package.SaveAs(stream);
+        stream.Position = 0;
+
+        var fileName = entity.Name + $"_{DateTime.Now:yyyyMMddHHmmss}.xlsx";
+        return new FileStreamResult(stream, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet") { FileDownloadName = fileName };
+    }
+
+    /// <summary>
+    /// 按照字段原始顺序处理分组
+    /// </summary>
+    private List<IGrouping<string, SysReportField>> OrderedGroupFields(List<SysReportField> fields)
+    {
+        // GroupTitle 没有值，填充特定值作为独自分组
+        foreach (var field in fields.Where(field => string.IsNullOrWhiteSpace(field.GroupTitle)))
+            field.GroupTitle = $"-{field.FieldName}-";
+
+        // 按分组标题分组
+        var groupFields = fields.GroupBy(field => field.GroupTitle).ToList();
+
+        // 按字段原始顺序处理分组
+        var orderedGroups = new List<IGrouping<string, SysReportField>>();
+
+        foreach (var field in fields)
+        {
+            var group = groupFields.First(g => g.Key == field.GroupTitle);
+            if (orderedGroups.Any(u => u.Key == group.Key)) continue;
+
+            orderedGroups.Add(group);
+        }
+
+        // 还原 GroupTitle 为空
+        foreach (var field in fields.Where(field => field.GroupTitle == $"-{field.FieldName}-"))
+            field.GroupTitle = "";
+
+        return orderedGroups;
     }
 }

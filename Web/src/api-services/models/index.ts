@@ -32,6 +32,7 @@ export * from './admin-netresult-create-pay-transaction-output';
 export * from './admin-netresult-data-set';
 export * from './admin-netresult-data-table';
 export * from './admin-netresult-dictionary-string-string';
+export * from './admin-netresult-file-stream-result';
 export * from './admin-netresult-generate-qrimage-output';
 export * from './admin-netresult-generate-signature-output';
 export * from './admin-netresult-get-refund-domestic-refund-by-out-refund-number-response';

@@ -414,9 +414,6 @@ onMounted(() => {
 const openDialog = (row: any) => {
 	state.ruleForm = JSON.parse(JSON.stringify(row));
 
-	state.fieldListData = state.ruleForm.fields ? JSON.parse(state.ruleForm.fields) : [];
-	state.paramListData = state.ruleForm.params ? JSON.parse(state.ruleForm.params) : [];
-
 	state.isShowDialog = true;
 	ruleFormRef.value?.resetFields();
 
@@ -430,6 +427,11 @@ const openDialog = (row: any) => {
 
 		if (apiParamsMonacoEditor == null || apiParamsMonacoEditor == undefined) initApiParamsMonacoEditor();
 		apiParamsMonacoEditor!.setValue(state.ruleForm.apiParams ?? '');
+	}, 0);
+
+	setTimeout(() => {
+		state.fieldListData = state.ruleForm.fields ? JSON.parse(state.ruleForm.fields) : [];
+		state.paramListData = state.ruleForm.params ? JSON.parse(state.ruleForm.params) : [];
 	}, 0);
 };
 
@@ -566,6 +568,7 @@ defineExpose({ openDialog });
 <style lang="scss" scoped>
 :deep(.el-dialog__body) {
 	height: calc(100vh - 18px) !important;
+	max-height: calc(100vh - 116px) !important;
 	display: flex;
 	flex-direction: column;
 }
