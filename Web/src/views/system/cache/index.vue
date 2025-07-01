@@ -11,8 +11,12 @@
 						<div class="card-header">
 							<span>缓存列表</span>
 							<div>
-								<el-button icon="ele-Refresh" size="small" type="success" circle plain @click="handleQuery" v-auth="'sysCache/keyList'" />
-								<el-button icon="ele-DeleteFilled" size="small" type="danger" circle plain @click="clearCache" v-auth="'sysCache/clear'"> </el-button>
+								<el-tooltip :content="$t('message.list.query')" placement="bottom-start">
+									<el-button icon="ele-Refresh" size="small" type="success" circle plain @click="handleQuery" v-auth="'sysCache/keyList'" />
+								</el-tooltip>
+								<el-tooltip :content="$t('message.list.delete')" placement="bottom-start">
+									<el-button icon="ele-DeleteFilled" size="small" type="danger" circle plain @click="clearCache" v-auth="'sysCache/clear'"> </el-button>
+								</el-tooltip>
 							</div>
 						</div>
 					</template>
@@ -59,6 +63,7 @@ import VueJsonPretty from 'vue-json-pretty';
 import 'vue-json-pretty/lib/styles.css';
 import { Splitpanes, Pane } from 'splitpanes';
 import 'splitpanes/dist/splitpanes.css';
+import { useI18n } from 'vue-i18n';
 
 import NoticeBar from '/@/components/noticeBar/index.vue';
 
@@ -67,6 +72,7 @@ const scEcharts = defineAsyncComponent(() => import('/@/components/scEcharts/ind
 import { getAPI } from '/@/utils/axios-utils';
 import { SysCacheApi } from '/@/api-services';
 
+const { t } = useI18n();
 const treeRef = ref<InstanceType<typeof ElTree>>();
 const currentNode = ref<any>({});
 const state = reactive({

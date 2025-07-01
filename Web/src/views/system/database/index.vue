@@ -22,7 +22,7 @@
 		</el-card>
 
 		<el-card class="full-table" shadow="hover" style="margin-top: 5px">
-			<vxe-grid ref="xGrid" class="xGrid-style" v-bind="options">
+			<vxe-grid ref="xGrid" class="xGrid-style" v-bind="options" v-on="gridEvents">
 				<template #toolbar_buttons>
 					<el-button-group>
 						<el-button icon="ele-Plus" type="primary" @click="handleAddTable"> 增加表 </el-button>
@@ -407,8 +407,9 @@ const moveColumn = (row: any, direction: 'up' | 'down') => {
 
 // 表格事件
 const gridEvents: VxeGridListeners<DbColumnOutput> = {
-	async proxyQuery() {
-		state.columnData = xGrid.value?.getTableData().tableData ?? [];
+	// 双击行事件
+	async cellDblclick({ row }) {
+		await showEditColumn(row);
 	},
 };
 

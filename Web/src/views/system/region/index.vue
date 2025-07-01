@@ -87,6 +87,7 @@ import { useVxeTable } from '/@/hooks/useVxeTableOptionsHook';
 import { Local } from '/@/utils/storage';
 import { Splitpanes, Pane } from 'splitpanes';
 import 'splitpanes/dist/splitpanes.css';
+import { auth } from '/@/utils/authFunction';
 
 import RegionTree from './component/regionTree.vue';
 import EditRegion from './component/editRegion.vue';
@@ -230,6 +231,10 @@ const gridEvents: VxeGridListeners<SysRegion> = {
 	async sortChange({ field, order }) {
 		state.localPageParam.defaultSort = { field: field, order: order!, descStr: 'desc' };
 		Local.set(localPageParamKey, state.localPageParam);
+	},
+	// 双击行事件
+	async cellDblclick({ row }) {
+		if (auth('sysRegion/update')) await handleEdit(row);
 	},
 };
 

@@ -82,6 +82,7 @@ import { useVxeTable } from '/@/hooks/useVxeTableOptionsHook';
 import { Splitpanes, Pane } from 'splitpanes';
 import 'splitpanes/dist/splitpanes.css';
 import { useI18n } from 'vue-i18n';
+import { auth } from '/@/utils/authFunction';
 
 import OrgTree from '/@/views/system/org/component/orgTree.vue';
 import EditOrg from '/@/views/system/org/component/editOrg.vue';
@@ -230,6 +231,10 @@ const gridEvents: VxeGridListeners<SysOrg> = {
 	// 只对 proxy-config.ajax.query 配置时有效，当手动点击查询时会触发该事件
 	async proxyQuery() {
 		state.treeData = xGrid.value?.getTableData().tableData ?? [];
+	},
+	// 双击行事件
+	async cellDblclick({ row }) {
+		if (auth('sysOrg/update')) await handleEdit(row);
 	},
 };
 

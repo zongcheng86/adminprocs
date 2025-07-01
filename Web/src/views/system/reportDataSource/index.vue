@@ -60,6 +60,7 @@ import { VxeGridInstance, VxeGridListeners, VxeGridPropTypes } from 'vxe-table';
 import { useVxeTable } from '/@/hooks/useVxeTableOptionsHook';
 import { Local } from '/@/utils/storage';
 import { useI18n } from 'vue-i18n';
+import { auth } from '/@/utils/authFunction';
 
 import EditReportDataSource from '/@/views/system/reportDataSource/component/editReportDataSource.vue';
 import ModifyRecord from '/@/components/table/modifyRecord.vue';
@@ -177,6 +178,10 @@ const gridEvents: VxeGridListeners<SysReportDataSource> = {
 	async sortChange({ field, order }) {
 		state.localPageParam.defaultSort = { field: field, order: order!, descStr: 'desc' };
 		Local.set(localPageParamKey, state.localPageParam);
+	},
+	// 双击行事件
+	async cellDblclick({ row }) {
+		if (auth('sysReportDataSource/update') && row.status !== 1) await handleEdit(row);
 	},
 };
 </script>

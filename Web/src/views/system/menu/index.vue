@@ -82,6 +82,7 @@ import { useVxeTable } from '/@/hooks/useVxeTableOptionsHook';
 import SvgIcon from '/@/components/svgIcon/index.vue';
 import { Hide } from '@element-plus/icons-vue';
 import { useI18n } from 'vue-i18n';
+import { auth } from '/@/utils/authFunction';
 
 import EditMenu from '/@/views/system/menu/component/editMenu.vue';
 import ModifyRecord from '/@/components/table/modifyRecord.vue';
@@ -204,6 +205,10 @@ const gridEvents: VxeGridListeners<SysMenu> = {
 	// 只对 proxy-config.ajax.query 配置时有效，当手动点击查询时会触发该事件
 	async proxyQuery() {
 		state.menuData = xGrid.value?.getTableData().tableData ?? [];
+	},
+	// 双击行事件
+	async cellDblclick({ row }) {
+		if (auth('sysMenu/update')) await handleEdit(row);
 	},
 };
 

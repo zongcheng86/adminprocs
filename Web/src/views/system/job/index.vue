@@ -67,7 +67,7 @@
 					<el-empty :image-size="200" />
 				</template>
 				<template #row_content="{ row }">
-					<vxe-table ref="xGridTrigger" class="xGrid-style" :data="(row as JobDetailOutput).jobTriggers" style="margin: 5px" align="center">
+					<vxe-table ref="xGridTrigger" class="xGrid-style" :data="(row as JobDetailOutput).jobTriggers" @cell-dblclick="({ row }) => openEditJobTrigger(row)" style="margin: 5px" align="center">
 						<!-- <vxe-column type="checkbox" width="40" fixed="left"></vxe-column>  -->
 						<vxe-column field="seq" type="seq" width="40" fixed="left"></vxe-column>
 						<vxe-column field="triggerId" title="触发器编号" :minWidth="180" showOverflow="tooltip"></vxe-column>
@@ -258,6 +258,7 @@ import { useRouter } from 'vue-router';
 import { Timer } from '@element-plus/icons-vue';
 import { VxeGridInstance, VxeGridListeners, VxeGridPropTypes } from 'vxe-table';
 import { useVxeTable } from '/@/hooks/useVxeTableOptionsHook';
+import { auth } from '/@/utils/authFunction';
 
 import EditJobDetail from '/@/views/system/job/component/editJobDetail.vue';
 import EditJobTrigger from '/@/views/system/job/component/editJobTrigger.vue';
@@ -395,6 +396,10 @@ const gridEventsJob: VxeGridListeners<JobDetailOutput> = {
 	// 当排序条件发生变化时会触发该事件
 	async sortChange({ field, order }) {
 		state.jobPageParam.defaultSort = { field: field, order: order!, descStr: 'desc' };
+	},
+	// 双击行事件
+	async cellDblclick({ row }) {
+		if (auth('sysJob/updateJobDetail')) await handleEdit(row);
 	},
 };
 
