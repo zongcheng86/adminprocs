@@ -172,11 +172,15 @@ const handleExport = () => {
 		cancelButtonText: t('取消'),
 		type: 'warning',
 	}).then(() => {
+		state.isLoading = true;
 		getAPI(SysReportConfigApi)
 			.apiSysReportConfigExportToExcelPost({ id: Number(reportConfigId), execParams: state.queryParams }, { responseType: 'blob' })
 			.then((res) => {
 				var fileName = getFileName(res.headers);
 				downloadByData(res.data as any, fileName);
+			})
+			.finally(() => {
+				state.isLoading = false;
 			});
 	});
 };

@@ -29,7 +29,7 @@
 		</el-card>
 
 		<el-card class="full-table" shadow="hover" style="margin-top: 5px">
-			<vxe-grid ref="xGrid" class="xGrid-style" v-bind="options" v-on="gridEvents">
+			<vxe-grid ref="xGrid" class="xGrid-style" v-bind="options" v-on="gridEvents" :loading="state.isLoading">
 				<template #toolbar_buttons>
 					<el-button icon="ele-Plus" type="primary" @click="handleAdd" v-auth="'sysTenant/add'"> 新增 </el-button>
 					<el-button type="danger" icon="ele-Refresh" @click="syncTenantDb"> 同步所有租户数据库 </el-button>
@@ -131,6 +131,8 @@ const state = reactive({
 		defaultSort: { field: 'orderNo', order: 'asc', descStr: 'desc' },
 	},
 	title: '',
+	/** 是否加载中 */
+	isLoading: false,
 });
 
 // 本地存储参数
@@ -261,8 +263,13 @@ const createTenantDb = (row: any) => {
 		type: 'warning',
 	})
 		.then(async () => {
-			await getAPI(SysTenantApi).apiSysTenantInitTenantDbPost({ id: row.id });
-			ElMessage.success('创建/更新租户数据库成功');
+			try {
+				state.isLoading = true;
+				await getAPI(SysTenantApi).apiSysTenantInitTenantDbPost({ id: row.id });
+				ElMessage.success('创建/更新租户数据库成功');
+			} finally {
+				state.isLoading = false;
+			}
 		})
 		.catch(() => {});
 };
