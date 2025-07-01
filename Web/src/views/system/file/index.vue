@@ -146,6 +146,7 @@ import { VxeGridInstance, VxeGridListeners, VxeGridPropTypes } from 'vxe-table';
 import { useVxeTable } from '/@/hooks/useVxeTableOptionsHook';
 import { Local } from '/@/utils/storage';
 import { downloadByUrl } from '/@/utils/download';
+import { auth } from '/@/utils/authFunction';
 
 import { Splitpanes, Pane } from 'splitpanes';
 import 'splitpanes/dist/splitpanes.css';
@@ -321,6 +322,10 @@ const gridEvents: VxeGridListeners<SysFile> = {
 	async sortChange({ field, order }) {
 		state.localPageParam.defaultSort = { field: field, order: order!, descStr: 'desc' };
 		Local.set(localPageParamKey, state.localPageParam);
+	},
+	// 双击行事件
+	async cellDblclick({ row }) {
+		if (auth('sysFile/update')) await handleEdit(row);
 	},
 };
 

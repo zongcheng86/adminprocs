@@ -111,6 +111,7 @@ import XEUtils from 'xe-utils';
 import { Splitpanes, Pane } from 'splitpanes';
 import 'splitpanes/dist/splitpanes.css';
 import { useI18n } from 'vue-i18n';
+import { auth } from '/@/utils/authFunction';
 
 import OrgTree from '/@/views/system/org/component/orgTree.vue';
 import EditUser from '/@/views/system/user/component/editUser.vue';
@@ -275,6 +276,10 @@ const gridEvents: VxeGridListeners<UserOutput> = {
 	async sortChange({ field, order }) {
 		state.localPageParam.defaultSort = { field: field, order: order!, descStr: 'desc' };
 		Local.set(localPageParamKey, state.localPageParam);
+	},
+	// 双击行事件
+	async cellDblclick({ row }) {
+		if (auth('sysUser/update')) await handleEdit(row);
 	},
 };
 

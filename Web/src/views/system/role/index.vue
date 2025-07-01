@@ -86,6 +86,7 @@ import { VxeGridInstance, VxeGridListeners, VxeGridPropTypes } from 'vxe-table';
 import { useVxeTable } from '/@/hooks/useVxeTableOptionsHook';
 import { Local } from '/@/utils/storage';
 import { useI18n } from 'vue-i18n';
+import { auth } from '/@/utils/authFunction';
 
 import EditRole from '/@/views/system/role/component/editRole.vue';
 import GrantMenu from '/@/views/system/role/component/grantMenu.vue';
@@ -233,6 +234,10 @@ const gridEvents: VxeGridListeners<PageRoleOutput> = {
 	async sortChange({ field, order }) {
 		state.localPageParam.defaultSort = { field: field, order: order!, descStr: 'desc' };
 		Local.set(localPageParamKey, state.localPageParam);
+	},
+	// 双击行事件
+	async cellDblclick({ row }) {
+		if (auth('sysRole/update')) await handleEdit(row);
 	},
 };
 

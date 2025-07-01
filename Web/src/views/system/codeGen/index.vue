@@ -220,6 +220,10 @@ const gridEvents: VxeGridListeners<SysCodeGen> = {
 		state.localPageParam.defaultSort = { field: field, order: order!, descStr: 'desc' };
 		Local.set(localPageParamKey, state.localPageParam);
 	},
+	// 双击行事件
+	async cellDblclick({ row }) {
+		await handleEdit(row);
+	},
 };
 
 // 打开配置

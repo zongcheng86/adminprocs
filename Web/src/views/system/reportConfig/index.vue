@@ -75,6 +75,7 @@ import { useRouter } from 'vue-router';
 import { useI18n } from 'vue-i18n';
 import { Splitpanes, Pane } from 'splitpanes';
 import 'splitpanes/dist/splitpanes.css';
+import { auth } from '/@/utils/authFunction';
 
 import ReportGroupPanel from './component/reportGroupPanel/index.vue';
 import EditReportConfig from '/@/views/system/reportConfig/component/editReportConfig.vue';
@@ -208,6 +209,10 @@ const gridEvents: VxeGridListeners<ReportConfigOutput> = {
 	async sortChange({ field, order }) {
 		state.localPageParam.defaultSort = { field: field, order: order!, descStr: 'desc' };
 		Local.set(localPageParamKey, state.localPageParam);
+	},
+	// 双击行事件
+	async cellDblclick({ row }) {
+		if (auth('sysReportConfig/update') && row.status !== 1) await handleEdit(row);
 	},
 };
 

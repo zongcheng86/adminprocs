@@ -75,6 +75,7 @@ import { ElMessageBox, ElMessage } from 'element-plus';
 import { VxeGridInstance, VxeGridListeners, VxeGridPropTypes } from 'vxe-table';
 import { useVxeTable } from '/@/hooks/useVxeTableOptionsHook';
 import { Local } from '/@/utils/storage';
+import { auth } from '/@/utils/authFunction';
 
 import EditOAuthUser from '/@/views/system/oAuthUser/component/editOAuthUser.vue';
 import ModifyRecord from '/@/components/table/modifyRecord.vue';
@@ -191,6 +192,10 @@ const gridEvents: VxeGridListeners<SysOAuthUser> = {
 	async sortChange({ field, order }) {
 		state.localPageParam.defaultSort = { field: field, order: order!, descStr: 'desc' };
 		Local.set(localPageParamKey, state.localPageParam);
+	},
+	// 双击行事件
+	async cellDblclick({ row }) {
+		if (auth('sysOAuthUser/update') && row.status !== 1) await handleEdit(row);
 	},
 };
 </script>
