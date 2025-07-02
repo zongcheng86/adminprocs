@@ -47,7 +47,7 @@ public class SysReportConfigService : IDynamicApiController, ITransient
             {
                 GroupName = a.Name
             }, true)
-            .OrderBuilder(input)
+            .OrderBuilder(input, "u.")
             .ToPagedListAsync(input.Page, input.PageSize);
     }
 
