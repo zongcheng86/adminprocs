@@ -93,14 +93,14 @@ const options = useVxeTable<SysReportDataSource>(
 		id: 'sysReportDataSource',
 		name: '报表数据源',
 		columns: [
-			{ field: 'seq', type: 'seq', title: '序号', width: 60, fixed: 'left' },
-			{ field: 'name', title: '名称', minWidth: 200, showOverflow: 'tooltip' },
-			{ field: 'dbType', title: '数据库类型', minWidth: 100, showOverflow: 'tooltip', slots: { default: 'row_dbType' } },
-			{ field: 'connectionString', title: '连接字符串', minWidth: 400, showOverflow: 'tooltip' },
-			{ field: 'memo', title: '备注', showOverflow: 'tooltip' },
+			{ field: 'seq', type: 'seq', title: t('序号'), width: 60, fixed: 'left' },
+			{ field: 'name', title: t('名称'), minWidth: 200, showOverflow: 'tooltip' },
+			{ field: 'dbType', title: t('数据库类型'), minWidth: 100, showOverflow: 'tooltip', slots: { default: 'row_dbType' } },
+			{ field: 'connectionString', title: t('连接字符串'), minWidth: 400, showOverflow: 'tooltip' },
+			{ field: 'memo', title: t('备注'), showOverflow: 'tooltip' },
 
-			{ field: 'record', title: '修改记录', width: 100, showOverflow: 'tooltip', slots: { default: 'row_record' } },
-			{ field: 'buttons', title: '操作', fixed: 'right', width: 100, showOverflow: true, slots: { default: 'row_buttons' } },
+			{ field: 'record', title: t('修改记录'), width: 100, showOverflow: 'tooltip', slots: { default: 'row_record' } },
+			{ field: 'buttons', title: t('操作'), fixed: 'right', width: 100, showOverflow: true, slots: { default: 'row_buttons' } },
 		],
 	},
 	// vxeGrid配置参数(此处可覆写任何参数)，参考vxe-table官方文档

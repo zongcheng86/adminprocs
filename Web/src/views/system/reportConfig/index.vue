@@ -55,6 +55,7 @@
 							</el-tooltip>
 							<el-button icon="ele-CopyDocument" size="small" text type="primary" @click="copy(row)"> {{ $t('复制') }} </el-button>
 							<el-button icon="ele-ScaleToOriginal" size="small" text type="primary" @click="preview(row)"> {{ $t('预览') }} </el-button>
+							<el-button size="small" text type="primary" @click="publicToMenu(row)"> {{ $t('发布到菜单') }} </el-button>
 						</template>
 					</vxe-grid>
 				</el-card>
@@ -62,6 +63,7 @@
 		</splitpanes>
 
 		<EditReportConfig ref="editRef" :title="state.title" @handleQuery="handleQuery" />
+		<EditMenu ref="editMenuRef" :title="state.title" :menuData="state.menuData" @handleQuery="handleEditMenuQuery" />
 	</div>
 </template>
 
@@ -79,11 +81,12 @@ import { auth } from '/@/utils/authFunction';
 
 import ReportGroupPanel from './component/reportGroupPanel/index.vue';
 import EditReportConfig from '/@/views/system/reportConfig/component/editReportConfig.vue';
+import EditMenu from '/@/views/system/menu/component/editMenu.vue';
 import ModifyRecord from '/@/components/table/modifyRecord.vue';
 
 import { getAPI } from '/@/utils/axios-utils';
-import { SysReportConfigApi, SysReportDataSourceApi } from '/@/api-services/api';
-import { PageReportConfigInput, ReportConfigDsTypeEnum, ReportConfigOutput, ReportDataSourceOutput, SysReportGroup } from '/@/api-services/models';
+import { SysMenuApi, SysReportConfigApi, SysReportDataSourceApi } from '/@/api-services/api';
+import { MenuTypeEnum, PageReportConfigInput, ReportConfigDsTypeEnum, ReportConfigOutput, ReportDataSourceOutput, StatusEnum, SysMenu, SysReportGroup } from '/@/api-services/models';
 
 const { t } = useI18n();
 
@@ -91,6 +94,7 @@ const router = useRouter();
 
 const xGrid = ref<VxeGridInstance>();
 const editRef = ref<InstanceType<typeof EditReportConfig>>();
+const editMenuRef = ref<InstanceType<typeof EditMenu>>();
 const state = reactive({
 	queryParams: {
 		name: undefined,
@@ -104,6 +108,8 @@ const state = reactive({
 	selectedGroupId: 0,
 	/** 数据源列表数据 */
 	dataSourceList: [] as ReportDataSourceOutput[],
+	/** 菜单树数据 */
+	menuData: [] as Array<SysMenu>,
 });
 
 // 本地存储参数
@@ -114,14 +120,14 @@ const options = useVxeTable<ReportConfigOutput>(
 		id: 'sysReportConfig',
 		name: '报表数据源',
 		columns: [
-			{ field: 'seq', type: 'seq', title: '序号', width: 60, fixed: 'left' },
-			{ field: 'name', title: '名称', minWidth: 200, showOverflow: 'tooltip' },
-			{ field: 'dsType', title: '数据源类型', minWidth: 100, showOverflow: 'tooltip', slots: { default: 'row_dsType' } },
-			{ field: 'dataSource', title: '数据源', showOverflow: 'tooltip', slots: { default: 'row_dataSource' } },
-			{ field: 'groupName', title: '分组名称', showOverflow: 'tooltip' },
+			{ field: 'seq', type: 'seq', title: t('序号'), width: 60, fixed: 'left' },
+			{ field: 'name', title: t('名称'), minWidth: 200, showOverflow: 'tooltip' },
+			{ field: 'dsType', title: t('数据源类型'), minWidth: 100, showOverflow: 'tooltip', slots: { default: 'row_dsType' } },
+			{ field: 'dataSource', title: t('数据源'), showOverflow: 'tooltip', slots: { default: 'row_dataSource' } },
+			{ field: 'groupName', title: t('分组名称'), showOverflow: 'tooltip' },
 
-			{ field: 'record', title: '修改记录', width: 100, showOverflow: 'tooltip', slots: { default: 'row_record' } },
-			{ field: 'buttons', title: '操作', fixed: 'right', width: 200, showOverflow: true, slots: { default: 'row_buttons' } },
+			{ field: 'record', title: t('修改记录'), width: 100, showOverflow: 'tooltip', slots: { default: 'row_record' } },
+			{ field: 'buttons', title: t('操作'), fixed: 'right', width: 300, showOverflow: true, slots: { default: 'row_buttons' } },
 		],
 	},
 	// vxeGrid配置参数(此处可覆写任何参数)，参考vxe-table官方文档
@@ -212,7 +218,7 @@ const gridEvents: VxeGridListeners<ReportConfigOutput> = {
 	},
 	// 双击行事件
 	async cellDblclick({ row }) {
-		if (auth('sysReportConfig/update') && row.status !== 1) await handleEdit(row);
+		if (auth('sysReportConfig/update')) await handleEdit(row);
 	},
 };
 
@@ -237,6 +243,43 @@ const copy = (row: any) => {
 /** 预览 */
 const preview = (row: any) => {
 	router.push(`/report/view/${row.id}/${encodeURIComponent(row.name)}`);
+};
+
+/** 发布到菜单 */
+const publicToMenu = async (row: ReportConfigOutput) => {
+	if (state.menuData.length == 0) {
+		await loadMenuList();
+	}
+	state.title = t('发布到菜单');
+	editMenuRef.value?.openDialog({
+		id: 0,
+		type: MenuTypeEnum.NUMBER_2,
+		name: '',
+		title: row.name,
+		icon: 'ele-Tickets',
+		path: `/report/view/${row.id}/${row.name}`,
+		orderNo: 100,
+		isHide: false,
+		isKeepAlive: true,
+		isAffix: false,
+		isIframe: false,
+		status: StatusEnum.NUMBER_1,
+	} as SysMenu);
+};
+
+/** 处理发布菜单后查询 */
+const handleEditMenuQuery = () => {
+	loadMenuList();
+};
+
+/** 获取菜单列表 */
+const loadMenuList = () => {
+	return getAPI(SysMenuApi)
+		.apiSysMenuListGet()
+		.then((res) => {
+			state.menuData = res.data.result!;
+			return res;
+		});
 };
 </script>
 
