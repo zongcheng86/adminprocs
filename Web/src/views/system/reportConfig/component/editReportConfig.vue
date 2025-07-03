@@ -29,7 +29,7 @@
 					<el-col :xs="24" :sm="24" :md="8" :lg="8" :xl="8" class="mb20">
 						<el-form-item :label="$t('数据源类型')" prop="dsType">
 							<!-- TODO：实现 Api 方式-->
-							<g-sys-dict v-model="state.ruleForm.dsType" code="ReportConfigDsTypeEnum" render-as="select" disabled/>
+							<g-sys-dict v-model="state.ruleForm.dsType" code="ReportConfigDsTypeEnum" render-as="select" disabled />
 						</el-form-item>
 					</el-col>
 					<el-col :xs="24" :sm="24" :md="8" :lg="8" :xl="8" class="mb20" v-if="state.ruleForm.dsType === ReportConfigDsTypeEnum.NUMBER_0">
