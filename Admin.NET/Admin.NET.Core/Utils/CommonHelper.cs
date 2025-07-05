@@ -52,7 +52,7 @@ public static class CommonHelper
         string noLetters = Regex.Replace(version, "[a-zA-Z]", "");
 
         // 2. 按 '.' 分割版本号
-        string[] parts = noLetters.Split(['.'], StringSplitOptions.RemoveEmptyEntries);
+        string[] parts = noLetters.Split('.', StringSplitOptions.RemoveEmptyEntries);
 
         // 3. 确保至少有3部分，不足则补 "0"
         if (parts.Length < 3)
