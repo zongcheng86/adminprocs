@@ -94,9 +94,9 @@ const options = useVxeTable<SysReportDataSource>(
 		name: '报表数据源',
 		columns: [
 			{ field: 'seq', type: 'seq', title: t('序号'), width: 60, fixed: 'left' },
-			{ field: 'name', title: t('名称'), minWidth: 200, showOverflow: 'tooltip' },
-			{ field: 'dbType', title: t('数据库类型'), minWidth: 100, showOverflow: 'tooltip', slots: { default: 'row_dbType' } },
-			{ field: 'connectionString', title: t('连接字符串'), minWidth: 400, showOverflow: 'tooltip' },
+			{ field: 'name', title: t('名称'), showOverflow: 'tooltip' },
+			{ field: 'dbType', title: t('数据库类型'), showOverflow: 'tooltip', slots: { default: 'row_dbType' } },
+			{ field: 'connectionString', title: t('连接字符串'), showOverflow: 'tooltip' },
 			{ field: 'memo', title: t('备注'), showOverflow: 'tooltip' },
 
 			{ field: 'record', title: t('修改记录'), width: 100, showOverflow: 'tooltip', slots: { default: 'row_record' } },

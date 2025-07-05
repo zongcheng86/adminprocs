@@ -7,7 +7,7 @@
 					<span> {{ props.title }} </span>
 				</div>
 			</template>
-			<el-form :model="state.ruleForm" ref="ruleFormRef" label-width="130" :rules="rules">
+			<el-form :model="state.ruleForm" ref="ruleFormRef" label-width="auto" :rules="rules">
 				<el-row :gutter="10">
 					<el-col :xs="24" :sm="24" :md="8" :lg="8" :xl="8" class="mb20">
 						<el-form-item :label="$t('名称')" prop="name">
@@ -71,8 +71,8 @@
 						<template #toolbar_buttons>
 							<el-space>
 								<el-button type="primary" size="small" icon="ele-Plus" @click="() => add(vFieldGrid!, beforeAddField)">{{ $t('新增') }}</el-button>
-								<el-button size="small" @click="() => insert(vFieldGrid!)">{{ $t('插入') }}</el-button>
-								<el-button type="danger" size="small" icon="ele-Minus" plain @click="() => remove(vFieldGrid!)">{{ $t('删除') }}</el-button>
+								<el-button size="small" icon="ele-Rank" @click="() => insert(vFieldGrid!)">{{ $t('插入') }}</el-button>
+								<el-button type="danger" size="small" icon="ele-Delete" plain @click="() => remove(vFieldGrid!)">{{ $t('删除') }}</el-button>
 							</el-space>
 						</template>
 						<template #toolbar_tools> </template>
@@ -90,8 +90,8 @@
 							<template #toolbar_buttons>
 								<el-space>
 									<el-button type="primary" size="small" icon="ele-Plus" @click="() => add(vParamGrid!)">{{ $t('新增') }}</el-button>
-									<el-button size="small" @click="() => insert(vParamGrid!)">{{ $t('插入') }}</el-button>
-									<el-button type="danger" size="small" icon="ele-Minus" plain @click="() => remove(vParamGrid!)">{{ $t('删除') }}</el-button>
+									<el-button size="small" icon="ele-Rank" @click="() => insert(vParamGrid!)">{{ $t('插入') }}</el-button>
+									<el-button type="danger" size="small" icon="ele-Delete" plain @click="() => remove(vParamGrid!)">{{ $t('删除') }}</el-button>
 								</el-space>
 							</template>
 							<template #toolbar_tools> </template>
@@ -272,20 +272,20 @@ const fieldConfig = reactive({
 		{
 			id: 'sysReportConfigEditForm_fields',
 			columns: [
-				{ type: 'checkbox', width: 36, fixed: 'left' },
-				{ field: 'fieldName', title: t('字段名'), width: 200, editRender: { name: 'ElInput', props: { size: 'small' } }, dragSort: true },
-				{ field: 'title', title: t('字段标题'), width: 200, editRender: { name: 'ElInput', props: { size: 'small' } } },
-				{ field: 'isSummary', title: t('是否合计'), width: 90, editRender: { name: 'ElSwitch', props: { size: 'small' } }, slots: { default: 'row_isSummary' } },
-				{ field: 'visible', title: t('是否显示'), width: 90, editRender: { name: 'ElSwitch', props: { size: 'small' } }, slots: { default: 'row_visible' } },
-				{ field: 'groupTitle', title: t('分组标题'), width: 200, editRender: { name: 'ElInput', props: { size: 'small' } } },
-				{ field: 'width', title: t('列宽'), width: 80, editRender: { name: 'ElInputNumber', props: { size: 'small', min: 0, controlsPosition: 'right' } } },
+				{ type: 'checkbox', width: 60, fixed: 'left' },
+				{ field: 'fieldName', title: t('字段名'), editRender: { name: 'ElInput', props: { size: 'small' } }, dragSort: true },
+				{ field: 'title', title: t('字段标题'), editRender: { name: 'ElInput', props: { size: 'small' } } },
+				{ field: 'isSummary', title: t('是否合计'), editRender: { name: 'ElSwitch', props: { size: 'small' } }, slots: { default: 'row_isSummary' } },
+				{ field: 'visible', title: t('是否显示'), editRender: { name: 'ElSwitch', props: { size: 'small' } }, slots: { default: 'row_visible' } },
+				{ field: 'groupTitle', title: t('分组标题'), editRender: { name: 'ElInput', props: { size: 'small' } } },
+				{ field: 'width', title: t('列宽'), editRender: { name: 'ElInputNumber', props: { size: 'small', min: 0, controlsPosition: 'right' } } },
 			],
 		},
 		{
 			align: 'left',
-			columnConfig: {
-				width: 130, // 列默认宽度
-			},
+			// columnConfig: {
+			// 	width: 120, // 列默认宽度
+			// },
 			toolbarConfig: {
 				refresh: false,
 				import: false,
@@ -318,7 +318,7 @@ const paramConfig = reactive({
 		{
 			id: 'sysReportConfigEditForm_param',
 			columns: [
-				{ type: 'checkbox', width: 36, fixed: 'left' },
+				{ type: 'checkbox', width: 60, fixed: 'left' },
 				{ field: 'paramName', title: t('参数名'), editRender: { name: 'ElInput', props: { size: 'small' } } },
 				{ field: 'title', title: t('参数标题'), editRender: { name: 'ElInput', props: { size: 'small' } } },
 				{
@@ -335,9 +335,9 @@ const paramConfig = reactive({
 		},
 		{
 			align: 'left',
-			columnConfig: {
-				width: 130, // 列默认宽度
-			},
+			// columnConfig: {
+			// 	width: 130, // 列默认宽度
+			// },
 			toolbarConfig: {
 				refresh: false,
 				import: false,

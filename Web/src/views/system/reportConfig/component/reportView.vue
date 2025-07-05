@@ -1,12 +1,13 @@
 <template>
 	<div>
-		<el-card class="full-table" shadow="hover">
+		<TableSearch ref="tableSearch" :search="state.search" @search="onSearch" v-model="state.queryParams" />
+
+		<el-card class="full-table" shadow="hover" style="margin-top: 5px">
 			<vxe-grid ref="xGrid" v-bind="options" :loading="state.isLoading">
-				<template #top>
-					<TableSearch ref="tableSearch" :search="state.search" @search="onSearch" v-model="state.queryParams" />
-				</template>
+				<!-- <template #top>					
+				</template> -->
 				<template #toolbar_buttons>
-					<el-button @click="handleExport"> {{ $t('导出') }} </el-button>
+					<el-button type="primary" icon="ele-FolderOpened" @click="handleExport"> {{ $t('导出') }} </el-button>
 				</template>
 				<template #toolbar_tools> </template>
 			</vxe-grid>
@@ -54,7 +55,7 @@ const state = reactive({
 watch(
 	() => state.totalInfo,
 	(val) => {
-		options.showFooter = Object.keys(state.totalInfo).length > 0;
+		if (state.totalInfo != null) options.showFooter = Object.keys(state.totalInfo).length > 0;
 	}
 );
 
@@ -66,7 +67,7 @@ onBeforeMount(() => {
 			state.layoutConfig = res.data.result!;
 
 			if (state.layoutConfig.fields) {
-				options.columns!.push({ type: 'seq', width: 50 });
+				options.columns!.push({ type: 'seq', width: 60, fixed: 'left' });
 
 				const columns = state.layoutConfig.fields.map((r) => {
 					return convertSysReportFieldToVxeColumn(r);
@@ -133,7 +134,7 @@ const options = useVxeTable<any>(
 		// 代理配置
 		proxyConfig: { autoLoad: true, ajax: { query: ({ page, sort }) => handleQueryApi(page, sort) } },
 		columnConfig: {
-			width: 120, // 列默认宽度
+			width: 100, // 列默认宽度
 		},
 		pagerConfig: { enabled: false },
 		showFooter: false,

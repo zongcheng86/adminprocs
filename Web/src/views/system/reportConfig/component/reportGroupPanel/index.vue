@@ -1,12 +1,12 @@
 <template>
 	<div class="group-panel" v-loading="state.isLoading">
 		<el-button-group class="group-panel-buttonGroup">
-			<el-button icon="el-icon-circle-plus-outline" size="small" @click="createFormShow">{{ $t('新增分组') }}</el-button>
-			<el-dropdown split-button @command="handleCommand" size="small" @click="editFormShow">
+			<el-button icon="ele-CirclePlus" size="small" @click="createFormShow">{{ $t('新增分组') }}</el-button>
+			<el-dropdown split-button @command="handleCommand" size="small" :icon="Delete" @click="editFormShow">
 				{{ $t('编辑分组') }}
 				<template v-slot:dropdown>
 					<el-dropdown-menu>
-						<el-dropdown-item command="del" :icon="Minus">{{ $t('删除分组') }}</el-dropdown-item>
+						<el-dropdown-item command="del" :icon="Delete">{{ $t('删除分组') }}</el-dropdown-item>
 						<el-dropdown-item command="refresh" :icon="RefreshRight">{{ $t('刷新分组') }}</el-dropdown-item>
 					</el-dropdown-menu>
 				</template>
@@ -38,7 +38,7 @@
 <script setup lang="ts" name="sysReportGroup">
 import { onMounted, reactive, ref } from 'vue';
 import { ElMessage, ElMessageBox, ElTree } from 'element-plus';
-import { Minus, RefreshRight } from '@element-plus/icons-vue';
+import { Delete, RefreshRight } from '@element-plus/icons-vue';
 import { useI18n } from 'vue-i18n';
 
 import EditReportGroup from './editReportGroup.vue';
