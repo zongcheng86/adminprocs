@@ -28,7 +28,7 @@
 				</div>
 			</div>
 		</template>
-		<div style="margin-bottom: 45px" v-loading="state.loading">
+		<div style="margin-bottom: 45px" v-loading="state.isLoading">
 			<el-scrollbar>
 				<el-tree
 					v-if="state.treeData"
@@ -79,9 +79,9 @@ const editReportGroup = ref<InstanceType<typeof EditReportGroup>>();
 
 const filterText = ref('');
 const state = reactive({
-	isLoading: false, //是否加载中
+	isLoading: false, // 是否加载中
 	title: '',
-	treeData: [],
+	treeData: [] as any,
 });
 
 // 页面初始化
@@ -128,21 +128,21 @@ const filterNode = (value: string, data: any) => {
 // 节点操作
 const handleCommand = async (command: string | number | object) => {
 	if ('expandAll' == command) {
-		//展开分组
+		// 展开分组
 		for (let i = 0; i < treeRef.value!.store._getAllNodes().length; i++) {
 			treeRef.value!.store._getAllNodes()[i].expanded = true;
 		}
 	} else if ('collapseAll' == command) {
-		//折叠分组
+		// 折叠分组
 		for (let i = 0; i < treeRef.value!.store._getAllNodes().length; i++) {
 			treeRef.value!.store._getAllNodes()[i].expanded = false;
 		}
 	} else if ('create' == command) {
-		//新增分组
+		// 新增分组
 		state.title = t('新增分组');
 		editReportGroup.value?.openDialog({});
 	} else if ('edit' == command) {
-		//编辑分组
+		// 编辑分组
 		const currData = treeRef.value!.getCurrentNode();
 		if (!currData) {
 			ElMessage.error(t('请选择分组后编辑'));
@@ -155,27 +155,26 @@ const handleCommand = async (command: string | number | object) => {
 		state.title = t('编辑分组');
 		editReportGroup.value?.openDialog(currData);
 	} else if ('delete' == command) {
-		//删除分组
+		// 删除分组
 		const currData = treeRef.value!.getCurrentNode();
-		if (currData.id == 0) {
+		if (currData?.id == 0) {
 			ElMessage.error(t('请选择有效的分组节点'));
 			return;
 		}
-		ElMessageBox.confirm(t('确认删除？', { label: currData.label }), t('提示'), {
+		ElMessageBox.confirm(t('确认删除？', { label: currData?.label }), t('提示'), {
 			confirmButtonText: t('确定'),
 			cancelButtonText: t('取消'),
 			type: 'warning',
 		}).then(() => {
 			getAPI(SysReportGroupApi)
-				.apiSysReportGroupDeletePost({ id: recordId })
+				.apiSysReportGroupDeletePost({ id: currData?.id })
 				.then((res) => {
 					ElMessage.success(t('删除成功'));
 					fetchTreeData();
 				});
 		});
 	} else if ('refresh' == command) {
-		//刷新
-		fetchTreeData();
+		fetchTreeData(); // 刷新
 	}
 };
 </script>
