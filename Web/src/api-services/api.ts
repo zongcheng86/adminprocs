@@ -22,6 +22,7 @@ export * from './apis/sys-cache-api';
 export * from './apis/sys-code-gen-api';
 export * from './apis/sys-code-gen-config-api';
 export * from './apis/sys-code-gen-template-api';
+export * from './apis/sys-column-custom-api';
 export * from './apis/sys-common-api';
 export * from './apis/sys-config-api';
 export * from './apis/sys-config-tenant-api';

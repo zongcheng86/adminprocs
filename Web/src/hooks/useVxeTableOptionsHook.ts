@@ -4,6 +4,8 @@ import { useThemeConfig } from '/@/stores/themeConfig';
 import { merge } from 'lodash-es';
 import { VxeGridProps, VxeGridPropTypes, VxeComponentSizeType } from 'vxe-table';
 import { VxeTablePropTypes } from 'vxe-pc-ui/types/components/table';
+import { getAPI } from '/@/utils/axios-utils';
+import { SysColumnCustomApi } from '/@/api-services';
 
 // 根据主题配置获取组件大小
 const vxeSize: VxeComponentSizeType = useThemeConfig().themeConfig.globalComponentSize == 'small' ? 'mini' : useThemeConfig().themeConfig.globalComponentSize == 'default' ? 'small' : 'medium';
@@ -15,6 +17,7 @@ const vxeSize: VxeComponentSizeType = useThemeConfig().themeConfig.globalCompone
  * @param {Boolean} showFooter 是否显示表尾;
  * @param {any} footerData 表尾数据;
  * @param {VxeTablePropTypes.FooterMethod<any>} footerMethod 表尾方法;
+ * @param {Boolean} remoteCustom 是否使用服务端列配置;
  */
 interface iVxeOption {
 	id?: string;
@@ -25,6 +28,7 @@ interface iVxeOption {
 	showFooter?: boolean;
 	footerData?: VxeTablePropTypes.FooterData;
 	footerMethod?: VxeTablePropTypes.FooterMethod<D>;
+	remoteCustom?: boolean;
 }
 
 /**
@@ -35,7 +39,7 @@ interface iVxeOption {
  */
 export const useVxeTable = <T>(opt: iVxeOption, extras?: VxeGridProps<T>) => {
 	// 创建tableId,表格id固定才可以记录调整列宽，再次刷新仍有效。
-	opt.id = opt.id ? opt.id : String(new Date().getTime());
+	opt.id = opt.id ? opt.id : opt.name;
 	const options = reactive<VxeGridProps>({
 		id: opt.id,
 		height: 'auto',
@@ -87,6 +91,8 @@ export const useVxeTable = <T>(opt: iVxeOption, extras?: VxeGridProps<T>) => {
 				// 是否启用 localStorage 本地保存，会将列操作状态保留在本地（需要有 id）
 				visible: true, // 启用显示/隐藏列状态
 				resizable: true, // 启用列宽状态
+				sort: true, // 启用列顺序缓存
+				fixed: true, // 启用冻结列状态缓存
 			},
 		},
 	});
@@ -110,6 +116,30 @@ export const useVxeTable = <T>(opt: iVxeOption, extras?: VxeGridProps<T>) => {
 		options.sortConfig = opt.sortConfig;
 	} else {
 		options.sortConfig = { remote: true };
+	}
+	if (opt.remoteCustom) {
+		// 重写默认的恢复自定义配置逻辑
+		options.customConfig.restoreStore = async ({ id, storeData }) => {
+			const { data } = await getAPI(SysColumnCustomApi).apiSysColumnCustomDetailGet(id);
+			if (data.result?.fixedData) storeData.fixedData = data.result.fixedData;
+			if (data.result?.resizableData) storeData.resizableData = data.result.resizableData;
+			if (data.result?.sortData) storeData.sortData = data.result.sortData;
+			if (data.result?.visibleData) storeData.visibleData = data.result.visibleData;
+			return storeData;
+		};
+		// 重写默认的保存方法
+		options.customConfig.updateStore = async ({ id, type, storeData }) => {
+			if (type === 'reset') await getAPI(SysColumnCustomApi).apiSysColumnCustomResetPost({ gridId: id });
+			else {
+				await getAPI(SysColumnCustomApi).apiSysColumnCustomStorePost({
+					gridId: id,
+					fixedData: storeData?.fixedData,
+					resizableData: storeData?.resizableData,
+					sortData: storeData?.sortData,
+					visibleData: storeData?.visibleData,
+				});
+			}
+		};
 	}
 	return extras ? merge(options, extras) : options;
 };
