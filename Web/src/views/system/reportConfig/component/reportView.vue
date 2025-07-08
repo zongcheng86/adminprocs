@@ -1,6 +1,8 @@
 <template>
 	<div>
-		<TableSearch ref="tableSearch" :search="state.search" @search="onSearch" v-model="state.queryParams" />
+		<el-card shadow="hover" :body-style="{ padding: '5px 5px 0 5px', height: '100%' }">
+			<TableSearch ref="tableSearch" :search="state.search" @search="onSearch" v-model="state.queryParams" />
+		</el-card>
 
 		<el-card class="full-table" shadow="hover" style="margin-top: 5px">
 			<vxe-grid ref="xGrid" v-bind="options" :loading="state.isLoading">
@@ -139,8 +141,6 @@ const options = useVxeTable<any>(
 		pagerConfig: { enabled: false },
 		showFooter: false,
 		footerMethod: footerMethod,
-		// 布局调整，与标准的区别是，Top 放在顶部，标准是放在 Table 前面
-		layouts: ['Top', 'Form', 'Toolbar', 'Table', 'Bottom', 'Pager'],
 	}
 );
 
