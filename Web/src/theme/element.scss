@@ -9,13 +9,13 @@
 .el-button--default i.iconfont,
 .el-button--default i.fa {
 	font-size: 14px !important;
-	margin-right: 5px;
+	// margin-right: 5px; // vue-next-admin 原有样式
 }
 
 .el-button--small i.iconfont,
 .el-button--small i.fa {
 	font-size: 12px !important;
-	margin-right: 5px;
+	// margin-right: 5px; // vue-next-admin 原有样式
 }
 
 /* Input 输入框、InputNumber 计数器
