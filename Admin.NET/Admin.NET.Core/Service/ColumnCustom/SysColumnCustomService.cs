@@ -55,7 +55,6 @@ public class SysColumnCustomService(SqlSugarRepository<SysColumnCustom> rep, Use
     [DisplayName("保存用户表格列配置信息")]
     public async Task Store(StoreColumnCustomInput input)
     {
-        var key = $"{CacheConst.KeyColumnCustom}{um.UserId}:{input.GridId}";
         var temp = await rep.GetFirstAsync(e => e.UserId == um.UserId && e.GridId == input.GridId);
         if (temp is null) temp = new SysColumnCustom { UserId = um.UserId, GridId = input.GridId };
         else cache.Remove($"{CacheConst.KeyColumnCustom}{um.UserId}:{input.GridId}");  //移除缓存
