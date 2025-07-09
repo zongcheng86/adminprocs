@@ -25,6 +25,22 @@ public class MaskNewtonsoftJsonConverter : JsonConverter<string>
 }
 
 /// <summary>
+/// 姓名掩码
+/// </summary>
+public class MaskNameNewtonsoftJsonConverter : JsonConverter<string>
+{
+    public override string ReadJson(JsonReader reader, Type objectType, string existingValue, bool hasExistingValue, JsonSerializer serializer)
+    {
+        return reader.Value.ToString();
+    }
+
+    public override void WriteJson(JsonWriter writer, string value, JsonSerializer serializer)
+    {
+        writer.WriteValue(value?.ToString().MaskName());
+    }
+}
+
+/// <summary>
 /// 身份证掩码
 /// </summary>
 public class MaskIdCardNewtonsoftJsonConverter : JsonConverter<string>
