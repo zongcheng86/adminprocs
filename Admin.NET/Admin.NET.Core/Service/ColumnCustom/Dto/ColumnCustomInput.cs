@@ -14,7 +14,6 @@ public class BaseColumnCustomInput
     /// <summary>
     /// 表格Id
     /// </summary>
-    [MaxLength(128)]
     [Required(ErrorMessage = "表格Id不能为空")]
     public virtual string GridId { get; set; }
 }
@@ -34,21 +33,24 @@ public class StoreColumnCustomInput
     /// <summary>
     /// 表格Id
     /// </summary>
-    [MaxLength(128)]
     [Required(ErrorMessage = "表格Id不能为空")]
     public virtual string GridId { get; set; }
+
     /// <summary>
     /// 冻结列状态数据
     /// </summary>
     public virtual Dictionary<string, string>? FixedData { get; set; }
+
     /// <summary>
     /// 列宽状态数据
     /// </summary>
     public virtual Dictionary<string, int>? ResizableData { get; set; }
+
     /// <summary>
     /// 列顺序数据
     /// </summary>
     public virtual Dictionary<string, int>? SortData { get; set; }
+
     /// <summary>
     /// 显示/隐藏列状态数据
     /// </summary>

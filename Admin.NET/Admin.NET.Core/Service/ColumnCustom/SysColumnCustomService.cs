@@ -16,7 +16,7 @@ namespace Admin.NET.Core.Service;
 public class SysColumnCustomService(SqlSugarRepository<SysColumnCustom> rep, UserManager um, SysCacheService cache) : IDynamicApiController, ITransient
 {
     /// <summary>
-    /// 获取用户表格列配置信息
+    /// 获取用户表格列配置信息 🔖
     /// </summary>
     /// <param name="input"></param>
     /// <returns></returns>
@@ -47,17 +47,16 @@ public class SysColumnCustomService(SqlSugarRepository<SysColumnCustom> rep, Use
     }
 
     /// <summary>
-    /// 保存用户表格列配置信息
+    /// 保存用户表格列配置信息 🔖
     /// </summary>
     /// <param name="input"></param>
     /// <returns></returns>
-    [HttpPost]
     [DisplayName("保存用户表格列配置信息")]
     public async Task Store(StoreColumnCustomInput input)
     {
         var temp = await rep.GetFirstAsync(e => e.UserId == um.UserId && e.GridId == input.GridId);
         if (temp is null) temp = new SysColumnCustom { UserId = um.UserId, GridId = input.GridId };
-        else cache.Remove($"{CacheConst.KeyColumnCustom}{um.UserId}:{input.GridId}");  //移除缓存
+        else cache.Remove($"{CacheConst.KeyColumnCustom}{um.UserId}:{input.GridId}");  // 移除缓存
         temp.FixedData = JSON.Serialize(input.FixedData);
         temp.ResizableData = JSON.Serialize(input.ResizableData);
         temp.SortData = JSON.Serialize(input.SortData);
@@ -66,15 +65,14 @@ public class SysColumnCustomService(SqlSugarRepository<SysColumnCustom> rep, Use
     }
 
     /// <summary>
-    /// 清除用户表格列配置信息
+    /// 清除用户表格列配置信息 🔖
     /// </summary>
     /// <param name="input"></param>
     /// <returns></returns>
-    [HttpPost]
     [DisplayName("清除用户表格列配置信息")]
     public async Task Reset(ResetColumnCustomInput input)
     {
         await rep.AsDeleteable().Where(e => e.UserId == um.UserId && e.GridId == input.GridId).ExecuteCommandAsync();
-        cache.Remove($"{CacheConst.KeyColumnCustom}{um.UserId}:{input.GridId}");  //移除缓存
+        cache.Remove($"{CacheConst.KeyColumnCustom}{um.UserId}:{input.GridId}");  // 移除缓存
     }
 }

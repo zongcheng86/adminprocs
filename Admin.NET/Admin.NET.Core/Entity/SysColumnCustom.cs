@@ -20,30 +20,35 @@ public class SysColumnCustom : EntityTenantId
     /// </summary>
     [SugarColumn(ColumnDescription = "用户Id")]
     public long UserId { get; set; }
+
     /// <summary>
     /// 表格Id
     /// </summary>
-    [MaxLength(128)]
     [SugarColumn(ColumnDescription = "表格Id", Length = 128)]
+    [MaxLength(128)]
     public string GridId { get; set; }
+
     /// <summary>
     /// 冻结列状态数据
     /// </summary>
-    [SugarColumn(ColumnDescription = "冻结列状态数据", IsNullable = true, ColumnDataType = StaticConfig.CodeFirst_BigString)]
+    [SugarColumn(ColumnDescription = "冻结列状态数据", ColumnDataType = StaticConfig.CodeFirst_BigString)]
     public string? FixedData { get; set; }
+
     /// <summary>
     /// 列宽状态数据
     /// </summary>
-    [SugarColumn(ColumnDescription = "列宽状态数据", IsNullable = true, ColumnDataType = StaticConfig.CodeFirst_BigString)]
+    [SugarColumn(ColumnDescription = "列宽状态数据", ColumnDataType = StaticConfig.CodeFirst_BigString)]
     public string? ResizableData { get; set; }
+
     /// <summary>
     /// 列顺序数据
     /// </summary>
-    [SugarColumn(ColumnDescription = "列顺序数据", IsNullable = true, ColumnDataType = StaticConfig.CodeFirst_BigString)]
+    [SugarColumn(ColumnDescription = "列顺序数据", ColumnDataType = StaticConfig.CodeFirst_BigString)]
     public string? SortData { get; set; }
+
     /// <summary>
     /// 显示/隐藏列状态数据
     /// </summary>
-    [SugarColumn(ColumnDescription = "显示/隐藏列状态数据", IsNullable = true, ColumnDataType = StaticConfig.CodeFirst_BigString)]
+    [SugarColumn(ColumnDescription = "显示/隐藏列状态数据", ColumnDataType = StaticConfig.CodeFirst_BigString)]
     public string? VisibleData { get; set; }
 }

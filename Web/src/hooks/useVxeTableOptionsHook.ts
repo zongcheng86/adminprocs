@@ -118,11 +118,11 @@ export const useVxeTable = <T>(opt: iVxeOption, extras?: VxeGridProps<T>) => {
 	} else {
 		options.sortConfig = { remote: true };
 	}
-	if (opt.remoteCustom) {
+	if (opt.remoteCustom && options.customConfig != undefined) {
 		// 重写默认的恢复自定义配置逻辑
 		options.customConfig.restoreStore = async ({ id, storeData }) => {
 			const { data } = await getAPI(SysColumnCustomApi).apiSysColumnCustomDetailGet(id);
-			if (data.result?.fixedData) storeData.fixedData = data.result.fixedData;
+			if (data.result?.fixedData) storeData.fixedData = data.result.fixedData as any;
 			if (data.result?.resizableData) storeData.resizableData = data.result.resizableData;
 			if (data.result?.sortData) storeData.sortData = data.result.sortData;
 			if (data.result?.visibleData) storeData.visibleData = data.result.visibleData;
@@ -134,7 +134,7 @@ export const useVxeTable = <T>(opt: iVxeOption, extras?: VxeGridProps<T>) => {
 			else {
 				await getAPI(SysColumnCustomApi).apiSysColumnCustomStorePost({
 					gridId: id,
-					fixedData: storeData?.fixedData,
+					fixedData: storeData?.fixedData as any,
 					resizableData: storeData?.resizableData,
 					sortData: storeData?.sortData,
 					visibleData: storeData?.visibleData,
