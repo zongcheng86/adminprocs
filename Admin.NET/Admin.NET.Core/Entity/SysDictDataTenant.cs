@@ -11,7 +11,7 @@ namespace Admin.NET.Core;
 /// </summary>
 [SugarTable(null, "系统租户字典值表")]
 [SysTable]
-[SugarIndex("i_{table}_c", nameof(Code), OrderByType.Asc)]
+[SugarIndex("i_{table}_ct", nameof(Code), OrderByType.Asc, nameof(TenantId), OrderByType.Asc)]
 public partial class SysDictDataTenant : SysDictData, ITenantIdFilter
 {
     /// <summary>
