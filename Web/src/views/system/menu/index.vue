@@ -195,7 +195,7 @@ const handleDelete = (row: any) => {
 		.then(async () => {
 			await getAPI(SysMenuApi).apiSysMenuDeletePost({ id: row.id });
 			ElMessage.success(i18n.t('message.list.successDelete'));
-			await handleQuery(true);
+			await handleQuery(false);
 		})
 		.catch(() => {});
 };
