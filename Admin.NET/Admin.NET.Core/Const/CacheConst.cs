@@ -110,4 +110,9 @@ public class CacheConst
     /// Excel临时文件缓存
     /// </summary>
     public const string KeyExcelTemp = "sys_excel_temp:";
+
+    /// <summary>
+    /// 列配置缓存
+    /// </summary>
+    public const string KeyColumnCustom = "sys_column_custom:";
 }

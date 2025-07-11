@@ -60,7 +60,7 @@
 <script setup lang="ts" name="sysReportGroup">
 import { onMounted, reactive, ref, watch } from 'vue';
 import { ElMessage, ElMessageBox, ElTree } from 'element-plus';
-import { Search, Delete, RefreshRight, MoreFilled } from '@element-plus/icons-vue';
+import { Search, MoreFilled } from '@element-plus/icons-vue';
 import { useI18n } from 'vue-i18n';
 
 import EditReportGroup from './editReportGroup.vue';
