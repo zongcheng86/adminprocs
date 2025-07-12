@@ -62,8 +62,9 @@ const state = reactive({
 					getAPI(SysFileApi)
 						.apiSysFileUploadFilePostForm(file)
 						.then(({ data }) => {
-							if (data.type == 'success' && data.result) {
-								editorRef.value.insertNode({ type: 'image', src: '/' + data.result.url, alt: data.result.fileName, href: '/' + data.result.url, children: [{ text: '' }] });
+							if (data.type == 'success' && data.result) {								
+								let url = data.result.url?.indexOf('http') !== 0 ? '/' + data.result.url : data.result.url;
+								editorRef.value.insertNode({ type: 'image', src: url, alt: data.result.fileName, href: url, children: [{ text: '' }] });
 							} else {
 								ElMessage.error('上传失败！');
 							}
