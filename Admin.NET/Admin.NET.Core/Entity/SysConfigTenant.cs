@@ -12,7 +12,7 @@ namespace Admin.NET.Core;
 [SugarTable(null, "系统租户配置参数表")]
 [SysTable]
 [SugarIndex("i_{table}_n", nameof(Name), OrderByType.Asc)]
-[SugarIndex("i_{table}_ct", nameof(Code), OrderByType.Asc, nameof(TenantId), OrderByType.Asc, IsUnique = true)]
+[SugarIndex("i_{table}_c", nameof(Code), OrderByType.Asc, nameof(TenantId), OrderByType.Asc, IsUnique = true)]
 public partial class SysConfigTenant : SysConfig, ITenantIdFilter
 {
     /// <summary>
