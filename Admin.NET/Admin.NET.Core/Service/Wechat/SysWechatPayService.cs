@@ -92,7 +92,7 @@ public class SysWechatPayService : IDynamicApiController, ITransient
         SysWechatPay wechatPay = null;
         if (!string.IsNullOrEmpty(input.OrderId))
         {
-            wechatPay = await _sysWechatPayRep.GetFirstAsync(u => u.OrderId == input.OrderId && u.OrderStatus == input.OrderStatus);
+            wechatPay = await _sysWechatPayRep.GetFirstAsync(u => u.OrderId == input.OrderId && u.OrderStatus == input.OrderStatus && input.Total == u.Total);
             if (wechatPay != null)
             {
                 outTradeNumber = wechatPay.OutTradeNumber;
