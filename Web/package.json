@@ -101,7 +101,7 @@
 		"@vitejs/plugin-vue": "^6.0.0",
 		"@vitejs/plugin-vue-jsx": "^5.0.1",
 		"@vue/compiler-sfc": "^3.5.17",
-		"code-inspector-plugin": "^0.20.15",
+		"code-inspector-plugin": "^0.20.16",
 		"eslint": "^9.31.0",
 		"eslint-plugin-vue": "^10.3.0",
 		"globals": "^16.3.0",
@@ -114,7 +114,6 @@
 		"vite": "^7.0.4",
 		"vite-plugin-cdn-import": "^1.0.1",
 		"vite-plugin-compression2": "^2.2.0",
-		"vite-plugin-forvmsc": "^1.0.6",
 		"vite-plugin-vue-setup-extend": "^0.4.0",
 		"vue-eslint-parser": "^10.2.0"
 	},

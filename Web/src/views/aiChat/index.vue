@@ -16,7 +16,7 @@
 					</el-tooltip>
 				</div>
 				<div style="display: flex; flex-direction: column; align-items: center; padding-bottom: 8px; padding-top: 0px; margin-top: 0px">
-					<el-avatar :size="60" style="background-color: #f3f4f6" src="/chat.png" fit="fill" class="avatar-with-shadow" />
+					<el-avatar :size="60" style="background-color: #f3f4f6" src="/@/assets/chat.png" fit="fill" class="avatar-with-shadow" />
 					<div style="margin-top: 10px; font-weight: bold; font-size: 18px; color: #333">{{ $t('message.chat.title') }}</div>
 				</div>
 				<div style="flex: 1; overflow-y: auto; width: 100%">
@@ -185,7 +185,7 @@
 				<div class="ai-rename-modal" ref="renameModalRef" @mousedown.stop>
 					<div class="ai-rename-content">
 						<div class="ai-rename-icon ai-rename-drag" @mousedown="startDrag">
-							<el-avatar :size="48" src="/chat.png" />
+							<el-avatar :size="48" src="/@/assets/chat.png" />
 						</div>
 						<el-input v-model="renameInput" @keyup.enter="confirmRename" ref="renameInputRef" class="ai-rename-input" />
 					</div>
