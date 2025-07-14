@@ -435,9 +435,9 @@ if(@column.EffectType == "Upload"){
 @:// 上传@(@column.ColumnComment)
 @:const upload@(@column.PropertyName)Handle = async (options: UploadRequestOptions) => {
 	@if (@Model.IsApiService) {
-	@:let res = await getAPI(@(@Model.ClassName)Api).api@(@Model.ClassName)Upload@(@column.FkEntityName)PostForm(options);
+	@:let res = await getAPI(@(@Model.ClassName)Api).api@(@Model.ClassName)Upload@(@column.PropertyName)PostForm(options.file);
 	} else {
-	@:let res = await upload@(@column.PropertyName)(options);	
+	@:let res = await upload@(@column.PropertyName)(options.file);	
 	}
 	@:state.ruleForm.@(column.LowerPropertyName) = res.data.result?.url;
 @:};
