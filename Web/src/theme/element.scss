@@ -497,6 +497,10 @@
 
 $--el-table-text-color: #fb6d49;
 
+.el-tabs--top {
+	flex-direction: column !important;
+}
+
 // hack列表页
 .layout-parent {
 	height: 0;
