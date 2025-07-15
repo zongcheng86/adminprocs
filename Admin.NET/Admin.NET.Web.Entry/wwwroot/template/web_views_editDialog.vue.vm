@@ -146,6 +146,13 @@
 							</el-select>
 						</el-form-item>
 					</el-col>
+					}else if(@column.EffectType == "RichTextEditor"){
+					//HJ:添加富文本插件
+					@:<el-col :xs="24" :sm="24" :md="24" :lg="24" :xl="24" class="mb20">
+						@:<el-form-item label="@column.ColumnComment" prop="@(@column.LowerPropertyName)">
+							@:<Editor v-model:get-html="state.ruleForm.@(@column.LowerPropertyName)" />
+						</el-form-item>
+					</el-col>
 					}else{
 					}
 					}
@@ -178,6 +185,11 @@ import { ref,onMounted, reactive } from "vue";
 import { ElMessage } from "element-plus";
 import type { FormRules } from "element-plus";
 import { useUserInfo } from '/@@/stores/userInfo';
+
+//HJ:添加富文本插件
+@if(@Model.TableField.Any(x=>x.EffectType == "RichTextEditor")){
+@:import Editor from '/@@/components/editor/index.vue';
+}
 
 @if (@Model.IsApiService) {
 // 接口函数
