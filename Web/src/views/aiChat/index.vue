@@ -112,17 +112,13 @@
 							<template #header="{ item }">
 								<div v-if="item.role == 'assistant' && deepThinkingVisible && item.key == chatList[chatList.length - 1].key" class="header-wrapper">
 									<Thinking max-width="100%" buttonWidth="250px" autoCollapse :content="deepThinkingMessage" :status="deepThinkingStatus" backgroundColor="#fff9e6" color="#000">
-										<template #label="{ status }">
+										<!-- <template #label="{ status }">
 											<span v-if="status === 'start'">{{ $t('message.chat.startThinking') }}</span>
 											<span v-else-if="status === 'thinking'">{{ $t('message.chat.thinking') }}</span>
 											<span v-else-if="status === 'end'">{{ $t('message.chat.thinkingDone') }}</span>
 											<span v-else-if="status === 'error'">{{ $t('message.chat.thinkingFailed') }}</span>
-										</template>
-										<template #content="{ content }">
-											<span>
-												<VueMarkdownIt class="deep-thinking-content" :content="content" />
-											</span>
-										</template>
+										</template> -->
+										<!-- <template #content="{ content }"> </template> -->
 									</Thinking>
 								</div>
 							</template>
@@ -214,9 +210,6 @@ import { v4 as uuidv4 } from 'uuid';
 import type { BubbleListItemProps, BubbleListProps } from 'vue-element-plus-x/types/components/BubbleList/types';
 import type { ConversationItem } from 'vue-element-plus-x/types/components/Conversations/types';
 import type { TypewriterInstance } from 'vue-element-plus-x/types/components/Typewriter/types';
-import 'vue-element-plus-x/styles/prism.min.css';
-import 'vue-element-plus-x/styles/prism-solarizedlight.min.css';
-import { VueMarkdownIt } from 'vue-markdown-shiki';
 
 import { getAPI } from '/@/utils/axios-utils';
 import { LLMChatApi } from '/@/api-services/api';
