@@ -267,6 +267,7 @@ const userStore = useUserInfo();
 @:const dc = userStore.getDictItemByValue;
 @:const dv = userStore.getDictItemByLabel;
 @:const dl = userStore.getDictDataByCode;
+}
 
 // 变量
 const state = reactive({
