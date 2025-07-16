@@ -424,7 +424,7 @@ if(@column.EffectType == "ApiTreeSelector" && !definedObjects.ContainsKey("defin
 	@{definedObjects.Add("define_get@(@column.FkEntityName)TreeData", 1);}
 @:const @LowerFirstLetter(@column.FkEntityName)TreeData = ref<any>([]); 
 @:const get@(@column.FkEntityName)TreeData = async () => {
-	@:let list = await get@(@column.FkEntityName)Tree();
+	@:let list = await getAPI(@(@Model.ClassName)Api).api@(@Model.ClassName)GetTreeListPost();
 	@:@LowerFirstLetter(@column.FkEntityName)TreeData.value = list.data.result ?? [];
 @:};
 @:get@(@column.FkEntityName)TreeData();
