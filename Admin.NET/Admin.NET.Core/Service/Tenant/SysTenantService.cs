@@ -215,6 +215,7 @@ public class SysTenantService : IDynamicApiController, ITransient
             Name = tenantMark,
             Code = CommonConst.SysAdminRole,
             DataScope = DataScopeEnum.All,
+            SysFlag = YesNoEnum.Y,
             Remark = tenantMark
         };
         await _sysRoleRep.InsertAsync(newRole);

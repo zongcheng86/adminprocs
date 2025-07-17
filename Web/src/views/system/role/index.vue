@@ -44,6 +44,9 @@
 					<el-tag v-else-if="row.dataScope === 4">{{ $t('message.list.personalData') }}</el-tag>
 					<el-tag v-else-if="row.dataScope === 5">{{ $t('message.list.customData') }}</el-tag>
 				</template>
+				<template #row_sysFlag="{ row }">
+					<g-sys-dict v-model="row.sysFlag" code="YesNoEnum" />
+				</template>
 				<template #row_status="{ row }">
 					<el-tag v-if="row.status === 1" type="success">{{ $t('message.list.enable') }}</el-tag>
 					<el-tag v-else type="danger">{{ $t('message.list.disable') }}</el-tag>
@@ -136,6 +139,7 @@ const options = useVxeTable<PageRoleOutput>(
 			{ field: 'name', title: i18n.t('message.list.roleName'), minWidth: 150, showOverflow: 'tooltip' },
 			{ field: 'code', title: i18n.t('message.list.roleCode'), minWidth: 150, showOverflow: 'tooltip' },
 			{ field: 'dataScope', title: i18n.t('message.list.dataScope'), minWidth: 150, showOverflow: 'tooltip', slots: { default: 'row_dataScope' } },
+			{ field: 'sysFlag', title: '是否内置', width: 80, showOverflow: 'tooltip', slots: { default: 'row_sysFlag' } },
 			{ field: 'tenantName', title: i18n.t('message.list.tenantName'), minWidth: 180, showOverflow: 'tooltip' },
 			{ field: 'orderNo', title: i18n.t('message.list.orderNo'), width: 80, showOverflow: 'tooltip' },
 			{ field: 'status', title: i18n.t('message.list.status'), width: 80, showOverflow: 'tooltip', slots: { default: 'row_status' } },

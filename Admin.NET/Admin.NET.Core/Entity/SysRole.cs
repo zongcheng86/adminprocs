@@ -44,8 +44,8 @@ public partial class SysRole : EntityTenant
     /// <summary>
     /// 是否是内置（Y-是，N-否）
     /// </summary>
-    [SugarColumn(ColumnDescription = "是否是内置", DefaultValue = "1")]
-    public YesNoEnum SysFlag { get; set; } = YesNoEnum.Y;
+    [SugarColumn(ColumnDescription = "是否是内置", DefaultValue = "2")]
+    public YesNoEnum SysFlag { get; set; } = YesNoEnum.N;
 
     /// <summary>
     /// 备注

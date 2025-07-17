@@ -158,9 +158,9 @@ public enum ErrorCodeEnum
     D1018,
 
     /// <summary>
-    /// 禁止删除系统管理员角色
+    /// 禁止删除系统内置角色
     /// </summary>
-    [ErrorCodeItemMetadata("禁止删除系统管理员角色")]
+    [ErrorCodeItemMetadata("禁止删除系统内置角色")]
     D1019,
 
     /// <summary>
