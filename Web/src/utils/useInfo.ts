@@ -113,6 +113,26 @@ export const posId = (): number => userInfos?.posId;
  */
 export const posName = (): string => userInfos?.posName;
 
+/**
+ * 获取角色集合
+ * @returns 获取角色集合
+ */
+export const roles = (): any => userInfos?.roles;
+
+/**
+ * 判断是否有指定角色编码
+ * @param code
+ * @returns
+ */
+export const hasRoleCode = (code: string): boolean => {
+	return userInfos.roles.find((u) => u.code === code) ? true : false;
+};
+
+/**
+ * 判断是否有某接口权限
+ * @param privilege
+ * @returns
+ */
 export const hasPrivilege = (privilege: string): boolean => {
 	return userInfos.authApiList.includes(privilege);
 };
