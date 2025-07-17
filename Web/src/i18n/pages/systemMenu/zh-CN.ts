@@ -223,6 +223,7 @@ export default {
 		editRole: '编辑角色',
 		confirmDeleteRole: '确定删除角色：【{roleName}】?',
 		dataScope: '数据范围',
+		sysFlag: '是否内置',
 		tenantName: '租户名称',
 		role: '角色',
 		apiRoute: 'API路由',

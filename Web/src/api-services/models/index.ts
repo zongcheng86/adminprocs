@@ -397,6 +397,7 @@ export * from './report-data-source-output';
 export * from './reset-column-custom-input';
 export * from './reset-pwd-user-input';
 export * from './role-api-input';
+export * from './role-dto';
 export * from './role-input';
 export * from './role-menu-input';
 export * from './role-org-input';
