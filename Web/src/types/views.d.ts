@@ -323,7 +323,7 @@ declare type TableDemoState = {
 	tableData: {
 		// data: EmptyObjectType[];
 		// header: TableHeaderType[];
-		columns: Object[]; //列设置，同ELTable-Column属性
+		columns: Object[]; //列设置，同ELTable-Column属�?
 		config: {
 			// total: number;
 			// loading: boolean;
@@ -350,7 +350,7 @@ declare type TableDemoState = {
 	};
 };
 
-// HTTP 作业消息（字段定义来源 Furion 的 HttpJobMessage）
+// HTTP 作业消息（字段定义来�?Furion �?HttpJobMessage�?
 interface HttpJobMessage {
 	requestUri?: string | null;
 	httpMethod?: string | null;
@@ -365,4 +365,7 @@ declare type ModifyRecord = {
 	updateUserName?: string | null;
 	updateTime?: string | null;
 	remark?: string | null;
+
+	createOrgName?: string | null;
+	tenantId?: string | null;
 };
