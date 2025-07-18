@@ -25,10 +25,9 @@
 
 <script lang="ts" setup name="@(@Model.LowerClassName)">
 import { onMounted, reactive, ref } from 'vue';
-import { ElMessageBox, ElMessage } from "element-plus";
 import IndexList from '/@@/views/@(@Model.PagePath)/@(@Model.LowerClassName)/component/@(@Model.LowerClassName)List.vue';
 const indexListRef = ref<InstanceType<typeof IndexList>>();
-// 变量
+// 变量初始化
 const state = reactive({
 	queryParams: {
 		searchKey: undefined,
@@ -39,10 +38,9 @@ const state = reactive({
 		}
 	}
 });
-
-// 页面初始化
+// 页面初始化,列表控件初始化不请求数据，这里要请求一下
 onMounted(() => {
-	indexListRef.value?.listhandleQuery(state.queryParams);//列表控件初始化不请求数据，这里要请求一下
+	indexListRef.value?.listhandleQuery(state.queryParams);
 });
 // 主表List组件点击
 const handleIndexChange = async (row: any,column: any) => {
@@ -51,13 +49,3 @@ const handleIndexChange = async (row: any,column: any) => {
 };
 </script>
 
-<style lang="scss" scoped>
-:deep(.el-input),
-:deep(.el-select),
-:deep(.el-input-number) {
-	width: 100%;
-}
-:deep(.el-slider .el-input-number){
-	width: auto;
-}
-</style>
