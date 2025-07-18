@@ -111,7 +111,9 @@ public class SysUserService : IDynamicApiController, ITransient
         if (!string.IsNullOrWhiteSpace(input.Phone) && await query.AnyAsync(u => u.Phone == input.Phone)) throw Oops.Oh(ErrorCodeEnum.D1032);
 
         var password = await _sysConfigService.GetConfigValueByCode<string>(ConfigConst.SysPassword);
-
+        // 如果有传密码上来，就不使用默认密码
+        if (!string.IsNullOrWhiteSpace(input.Password))
+            password = input.Password;
         var user = input.Adapt<SysUser>();
         user.Password = CryptogramHelper.Encrypt(password);
         var newUser = await _sysUserRep.AsInsertable(user).ExecuteReturnEntityAsync();
