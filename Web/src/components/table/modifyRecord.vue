@@ -37,10 +37,9 @@
 					</el-text>
 				</template>
 				<el-tag>{{ props.data.updateTime ?? t('message.list.none') }}</el-tag>
-
 			</el-descriptions-item>
 
-				<el-descriptions-item>
+			<el-descriptions-item>
 				<template #label>
 					<el-text>
 						<el-icon><ele-OfficeBuilding /></el-icon>{{ t('message.list.organizationName') }}
