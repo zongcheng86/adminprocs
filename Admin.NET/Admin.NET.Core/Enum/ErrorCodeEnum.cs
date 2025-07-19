@@ -242,6 +242,12 @@ public enum ErrorCodeEnum
     D1032,
 
     /// <summary>
+    /// 无权操作此账号
+    /// </summary>
+    [ErrorCodeItemMetadata("无权操作此账号")]
+    D1033,
+
+    /// <summary>
     /// 父机构不存在
     /// </summary>
     [ErrorCodeItemMetadata("父机构不存在")]
