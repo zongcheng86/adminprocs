@@ -2,7 +2,7 @@
 	"name": "admin.net.pro",
 	"type": "module",
 	"version": "2.4.33",
-	"lastBuildTime": "2025.07.18",
+	"lastBuildTime": "2025.07.21",
 	"description": "Admin.NET 站在巨人肩膀上的 .NET 通用权限开发框架",
 	"author": "zuohuaijun",
 	"license": "MIT",
@@ -83,7 +83,7 @@
 		"vue-router": "^4.5.1",
 		"vue-signature-pad": "^3.0.2",
 		"vue3-tree-org": "^4.2.2",
-		"vxe-pc-ui": "^4.7.15",
+		"vxe-pc-ui": "^4.7.17",
 		"vxe-table": "^4.14.4",
 		"xe-utils": "^3.7.8",
 		"xlsx-js-style": "^1.2.0"
