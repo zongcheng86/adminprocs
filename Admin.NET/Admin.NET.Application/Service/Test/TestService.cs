@@ -37,7 +37,7 @@ public class TestService : IDynamicApiController
     /// Redis事件测试 - Payload 🔖
     /// </summary>
     /// <returns></returns>
-    public async void EventTestAsync()
+    public async Task EventTestAsync()
     {
         await _eventPublisher.PublishAsync(CommonConst.SendErrorMail, "Admin.NET");
     }

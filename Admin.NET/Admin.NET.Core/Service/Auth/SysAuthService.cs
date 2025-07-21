@@ -344,7 +344,7 @@ public class SysAuthService : IDynamicApiController, ITransient
     /// 退出系统 🔖
     /// </summary>
     [DisplayName("退出系统")]
-    public async void Logout()
+    public async Task Logout()
     {
         var httpContext = _httpContextAccessor.HttpContext ?? throw Oops.Oh(ErrorCodeEnum.D1016);
 

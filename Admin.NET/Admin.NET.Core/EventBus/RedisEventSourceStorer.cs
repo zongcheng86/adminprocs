@@ -57,8 +57,8 @@ public sealed class RedisEventSourceStorer : IEventSourceStorer, IDisposable
         FullRedis redis = (FullRedis)cacheProvider.Cache;
         var clusterOpt = App.GetConfig<ClusterOptions>("Cluster", true);
         _queueBroadcast = redis.GetStream<string>(routeKey + ":broadcast");
-        _queueBroadcast.Group = clusterOpt.ServerId;//根据服务器标识分配到不同的分组里
-        _queueBroadcast.Expire = TimeSpan.FromSeconds(10);//消息10秒过期（）
+        _queueBroadcast.Group = clusterOpt.ServerId; //根据服务器标识分配到不同的分组里
+        _queueBroadcast.Expire = TimeSpan.FromSeconds(10); //消息10秒过期（）
         _queueBroadcast.ConsumeAsync(OnConsumeBroadcast);
 
         // 创建队列消息订阅者，只要有一个服务节点消费了消息即可
@@ -98,6 +98,7 @@ public sealed class RedisEventSourceStorer : IEventSourceStorer, IDisposable
             Console.WriteLine($"有消息要处理{ces.EventId},{ces.Payload}");
             Console.ForegroundColor = oriColor;
         }
+
         await _channel.Writer.WriteAsync(ces, cancel);
     }
 
@@ -151,9 +152,9 @@ public sealed class RedisEventSourceStorer : IEventSourceStorer, IDisposable
     /// <summary>
     /// 释放非托管资源
     /// </summary>
-    public async void Dispose()
+    public void Dispose()
     {
-        await _eventConsumer.Stop();
+        _eventConsumer.Stop().GetAwaiter().GetResult();
         GC.SuppressFinalize(this);
     }
 }
