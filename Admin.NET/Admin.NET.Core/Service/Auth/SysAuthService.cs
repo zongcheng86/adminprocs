@@ -296,7 +296,7 @@ public class SysAuthService : IDynamicApiController, ITransient
         var roles = await _sysUserRep.ChangeRepository<SqlSugarRepository<SysUserRole>>().AsQueryable()
             .LeftJoin<SysRole>((u, a) => u.RoleId == a.Id)
             .Where(u => u.UserId == user.Id)
-            .Select((u, a) => new RoleDto { Id = a.Id, Name=a.Name, Code = a.Code }).ToListAsync();
+            .Select((u, a) => new RoleDto { Id = a.Id, Name = a.Name, Code = a.Code }).ToListAsync();
         // 接口集合
         var apis = (await App.GetRequiredService<SysRoleService>().GetUserApiList())[0];
         // 个性化水印文字（若系统水印为空则不显示）
