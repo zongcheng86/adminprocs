@@ -206,7 +206,7 @@ import { VxeGridInstance, VxeGridListeners, VxeGridPropTypes } from 'vxe-table';
 import { useVxeTable } from '/@@/hooks/useVxeTableOptionsHook';
 import { Local } from '/@@/utils/storage';
 import { auth } from '/@@/utils/authFunction';
-import EditDialog from '/@@/views/@(@Model.PagePath)/@(@Model.LowerClassName)/component/editDialog.vue';
+import EditDialog from '/@@/views/@(@Model.PagePath)/@(@Model.LowerClassName)/component/edit.vue';
 import ModifyRecord from '/@@/components/table/modifyRecord.vue';
 
 @if(@Model.TableField.Any(x=>x.EffectType == "DatePicker")){
