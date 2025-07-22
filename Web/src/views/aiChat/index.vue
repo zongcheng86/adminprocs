@@ -111,6 +111,15 @@
 						<BubbleList class="chat_content_list" ref="chatRef" :list="chatList" maxHeight="100%"
 							style="padding: 0 60px 100px 60px" @complete="handleBubbleComplete"
 							:triggerIndices="triggerIndices">
+							<template #content="{ item }">
+								<Typewriter v-if="chatList.length > 0 && chatList[chatList.length - 1].key === item.key && isSenderLoading" :content="item.content" :is-markdown="true" :typing="true" @finish="handleTypeingComplete"/>
+								<XMarkdown
+									v-else
+									:markdown="item.content" 
+									default-theme-mode="light" 
+									class="markdown-body"
+								/>
+							</template>
 							<template #header="{ item }">
 								<div v-if="item.role == 'assistant' && deepThinkingVisible && item.key == chatList[chatList.length - 1].key"
 									class="header-wrapper">
@@ -129,7 +138,7 @@
 										</template>
 										<template #content="{ content }">
 											<span>
-												<VueMarkdownIt class="deep-thinking-content" :content="content" />
+												<XMarkdown :markdown="content" default-theme-mode="light" class="vp-raw"  />
 											</span>
 										</template>
 									</Thinking>
@@ -216,9 +225,9 @@ import { v4 as uuidv4 } from 'uuid';
 import type { BubbleListItemProps, BubbleListProps } from 'vue-element-plus-x/types/components/BubbleList/types';
 import type { ConversationItem } from 'vue-element-plus-x/types/components/Conversations/types';
 import type { TypewriterInstance } from 'vue-element-plus-x/types/components/Typewriter/types';
-import 'vue-element-plus-x/styles/prism.min.css';
-import 'vue-element-plus-x/styles/prism-solarizedlight.min.css';
-import { VueMarkdownIt } from 'vue-markdown-shiki';
+// import 'vue-element-plus-x/styles/prism-coy.min.css'
+// import 'vue-element-plus-x/styles/prism.min.css'
+
 
 import { getAPI } from '/@/utils/axios-utils';
 import { LLMChatApi } from '/@/api-services/api';
@@ -234,7 +243,7 @@ const isFold = ref(false);
 const sidebarWidth = ref(260);
 const isPlaying = ref(false);
 const playAudioKey = ref('');
-const chatRef = ref<any>(null);
+const chatRef = ref<any>();
 const sideBarHistoryList = ref<ConversationItem<{ key: string; label: string }>[]>([]);
 type listType = BubbleListItemProps & {
 	key: string;
@@ -327,7 +336,7 @@ const initSSEConnectionCore = () => {
 
 	// 收到deepThinking消息
 	eventSource.addEventListener('deepThinking', (event) => {
-		let data = event.data?.replace(/\\x0A/g, '\n ');
+		let data = event.data?.replace(/\\x0A/g, '\n');
 		if (data?.includes('[BEGIN]')) {
 			deepThinkingMessage.value = '';
 			deepThinkingStatus.value = 'thinking';
@@ -343,7 +352,7 @@ const initSSEConnectionCore = () => {
 
 	// 收到chat消息
 	eventSource.addEventListener('chat', (event) => {
-		let data = event.data?.replace(/\\x0A/g, '\n ');
+		let data = event.data?.replace(/\\x0A/g, '\n');
 		if (data?.includes('[BEGIN]')) {
 			currentChatItemMessage.value = '';
 			currentChatItem.value.content = '';
@@ -357,6 +366,7 @@ const initSSEConnectionCore = () => {
 			chatList.value[chatList.value.length - 1].loading = false;
 			chatList.value[chatList.value.length - 1].isMarkdown = true;
 			chatList.value[chatList.value.length - 1].content = currentChatItemMessage.value;
+			chatRef?.value?.scrollToBottom();
 			return;
 		}
 		currentChatItemMessage.value = currentChatItemMessage.value + data; // 先接收流式数据存放在临时变量中
@@ -388,7 +398,13 @@ const closeSSEConnection = () => {
 
 const handleBubbleComplete = (instance: TypewriterInstance, index: number) => {
 	isSenderLoading.value = false;
+	chatRef?.value?.scrollToBottom();
 };
+
+const handleTypeingComplete = ()=>{
+	isSenderLoading.value = false;
+	chatRef?.value?.scrollToBottom();
+}
 
 //#endregion sse客户端
 const handleSend = async () => {
@@ -453,7 +469,7 @@ const newChat = async () => {
 		deepThinkingStatus.value = 'start';
 		deepThinkingMessage.value = t('message.chat.thinkingPrepare');
 	}
-	chatRef.value.scrollToBottom();
+	chatRef?.value?.scrollToBottom();
 	// 添加到历史记录列表
 	historyListSource.push(chatSummary);
 	sideBarHistoryList.value.unshift({
@@ -520,7 +536,7 @@ const continueChat = async () => {
 		deepThinkingMessage.value = t('message.chat.thinkingPrepare');
 	}
 
-	chatRef.value.scrollToBottom();
+	chatRef?.value?.scrollToBottom();
 	let resultData = await getAPI(LLMChatApi).apiLLMChatChatPost({
 		uniqueToken: currentHistoryItem.uniqueToken,
 		message: inputStr,
@@ -594,6 +610,7 @@ const handleChange = (item: ConversationItem<{ key: string; label: string }>) =>
 		list = list?.filter((u: LLMChatHistory) => u.role == 'user' || u.role == 'assistant');
 		list?.forEach((u: LLMChatHistory) => addChatItem(u));
 	}
+	chatRef?.value?.scrollToBottom();
 };
 
 // 添加聊天记录
@@ -1105,6 +1122,18 @@ onBeforeUnmount(() => {
 }
 
 .chat_content_list :deep(.typer-content) {
+	font-size: 16px !important;
+	letter-spacing: 0.03em !important;
+	line-height: 2em !important;
+	font-weight: 500 !important;
+}
+.vp-raw {
+	background-color: #f0f0f0;
+		padding: 2px 20px;
+		border-radius: 4px;
+		line-height: 2em;
+}
+.markdown-body {
 	font-size: 16px !important;
 	letter-spacing: 0.03em !important;
 	line-height: 2em !important;
