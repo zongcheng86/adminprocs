@@ -25,7 +25,7 @@
 
 <script lang="ts" setup name="@(@Model.LowerClassName)">
 import { onMounted, reactive, ref } from 'vue';
-import IndexList from '/@@/views/@(@Model.PagePath)/@(@Model.LowerClassName)/component/@(@Model.LowerClassName)List.vue';
+import IndexList from '/@@/views/@(@Model.PagePath)/@(@Model.LowerClassName)/component/list.vue';
 const indexListRef = ref<InstanceType<typeof IndexList>>();
 // 变量初始化
 const state = reactive({
