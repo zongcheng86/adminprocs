@@ -221,6 +221,7 @@ export default {
 		editRole: 'Edit Role',
 		confirmDeleteRole: 'Are you sure to delete role: [{roleName}]?',
 		dataScope: 'Data Scope',
+		sysFlag: 'System Flag',
 		tenantName: 'Tenant Name',
 		roleCodeRequired: 'Role code is required',
 		roleNameRequired: 'Role name is required',

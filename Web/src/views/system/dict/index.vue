@@ -141,6 +141,7 @@ import { VxeGridInstance, VxeGridListeners, VxeGridPropTypes } from 'vxe-table';
 import { useVxeTable } from '/@/hooks/useVxeTableOptionsHook';
 import { Local } from '/@/utils/storage';
 import { useUserInfo } from '/@/stores/userInfo';
+import { auth } from '/@/utils/authFunction';
 
 import EditDictType from '/@/views/system/dict/component/editDictType.vue';
 import EditDcitData from '/@/views/system/dict/component/editDictData.vue';
@@ -392,6 +393,10 @@ const gridEventsDictData: VxeGridListeners<SysDictData> = {
 	async sortChange({ field, order }) {
 		state.localPageParamDictData.defaultSort = { field: field, order: order!, descStr: 'desc' };
 		// Local.set(localPageParamKey, state.localPageParam);
+	},
+	// 双击行事件
+	async cellDblclick({ row }) {
+		if (auth('sysDictType/update') && state.currentDictTypeRow.sysFlag !== 1) await handleEditDictData(row);
 	},
 };
 

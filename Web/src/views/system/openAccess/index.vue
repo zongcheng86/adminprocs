@@ -38,10 +38,10 @@
 				</template>
 				<template #row_buttons="{ row }">
 					<el-tooltip content="编辑" placement="top">
-						<el-button icon="ele-Edit" size="small" text type="primary" @click="handleEdit(row)" v-auth="'sysOpenAccess/update'" :disabled="row.status === 1" />
+						<el-button icon="ele-Edit" size="small" text type="primary" @click="handleEdit(row)" v-auth="'sysOpenAccess/update'" />
 					</el-tooltip>
 					<el-tooltip content="删除" placement="top">
-						<el-button icon="ele-Delete" size="small" text type="danger" @click="handleDelete(row)" v-auth="'sysOpenAccess/delete'" :disabled="row.status === 1" />
+						<el-button icon="ele-Delete" size="small" text type="danger" @click="handleDelete(row)" v-auth="'sysOpenAccess/delete'" />
 					</el-tooltip>
 					<el-tooltip content="生成签名" placement="top">
 						<el-button icon="ele-EditPen" size="small" text type="warning" @click="handleSign(row)" />
@@ -62,6 +62,7 @@ import { ElMessageBox, ElMessage } from 'element-plus';
 import { VxeGridInstance, VxeGridListeners, VxeGridPropTypes } from 'vxe-table';
 import { useVxeTable } from '/@/hooks/useVxeTableOptionsHook';
 import { Local } from '/@/utils/storage';
+import { auth } from '/@/utils/authFunction';
 
 import EditOpenAccess from '/@/views/system/openAccess/component/editOpenAccess.vue';
 import HelpView from '/@/views/system/openAccess/component/helpView.vue';
@@ -77,7 +78,6 @@ const editRef = ref<InstanceType<typeof EditOpenAccess>>();
 const helpRef = ref<InstanceType<typeof HelpView>>();
 const signRef = ref<InstanceType<typeof GenerateSign>>();
 const state = reactive({
-	openAccessData: [] as Array<OpenAccessOutput>,
 	queryParams: {
 		accessKey: undefined,
 	},
@@ -181,6 +181,10 @@ const gridEvents: VxeGridListeners<OpenAccessOutput> = {
 	async sortChange({ field, order }) {
 		state.localPageParam.defaultSort = { field: field, order: order!, descStr: 'desc' };
 		Local.set(localPageParamKey, state.localPageParam);
+	},
+	// 双击行事件
+	async cellDblclick({ row }) {
+		if (auth('sysOpenAccess/update')) await handleEdit(row);
 	},
 };
 

@@ -3,7 +3,7 @@
 		<el-card class="full-table" shadow="hover" style="margin-top: 5px">
 			<vxe-grid ref="xGrid" class="xGrid-style" v-bind="options" v-on="gridEvents">
 				<template #toolbar_buttons>
-					<el-button type="primary" icon="ele-Plus" @click="handleAdd" v-auth="'sysNotice/add'"> 新增 </el-button>
+					<el-button type="primary" icon="ele-Plus" @click="handleAdd"> 新增 </el-button>
 				</template>
 				<template #toolbar_tools> </template>
 				<template #empty>
@@ -139,6 +139,10 @@ const gridEvents: VxeGridListeners<SysUpgrade> = {
 	async sortChange({ field, order }) {
 		state.localPageParam.defaultSort = { field: field, order: order!, descStr: 'desc' };
 		Local.set(localPageParamKey, state.localPageParam);
+	},
+	// 双击行事件
+	async cellDblclick({ row }) {
+		await handleEdit(row);
 	},
 };
 </script>

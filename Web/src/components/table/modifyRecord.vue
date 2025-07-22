@@ -38,6 +38,24 @@
 				</template>
 				<el-tag>{{ props.data.updateTime ?? t('message.list.none') }}</el-tag>
 			</el-descriptions-item>
+
+			<el-descriptions-item>
+				<template #label>
+					<el-text>
+						<el-icon><ele-OfficeBuilding /></el-icon>{{ t('message.list.organizationName') }}
+					</el-text>
+				</template>
+				<el-tag>{{ props.data.createOrgName ?? t('message.list.none') }}</el-tag>
+			</el-descriptions-item>
+			<el-descriptions-item>
+				<template #label>
+					<el-text>
+						<el-icon><ele-School /></el-icon>{{ t('message.list.tenantName') }}
+					</el-text>
+				</template>
+				<el-tag>{{ props.data.tenantId ?? t('message.list.none') }}</el-tag>
+			</el-descriptions-item>
+
 			<el-descriptions-item v-if="'remark' in props.data">
 				<template #label>
 					<el-text>

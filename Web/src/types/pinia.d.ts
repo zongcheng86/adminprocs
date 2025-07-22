@@ -6,7 +6,7 @@
 declare interface UserInfos<T = any> {
 	authApiList: string[];
 	photo: string;
-	roles: string[];
+	roles: T[];
 	time: number;
 	userName: string;
 	[key: string]: T;

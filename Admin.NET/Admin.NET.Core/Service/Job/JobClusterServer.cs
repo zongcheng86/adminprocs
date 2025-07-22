@@ -23,19 +23,19 @@ public class JobClusterServer : IJobClusterServer
     /// 当前作业调度器启动通知
     /// </summary>
     /// <param name="context">作业集群服务上下文</param>
-    public async void Start(JobClusterContext context)
+    public void Start(JobClusterContext context)
     {
         using var scope = _serviceScopeFactory.CreateScope();
         var db = scope.ServiceProvider.GetRequiredService<ISqlSugarClient>().CopyNew();
 
         // 在作业集群表中，如果 clusterId 不存在，则新增一条（否则更新一条），并设置 status 为 ClusterStatus.Waiting
-        if (await db.Queryable<SysJobCluster>().AnyAsync(u => u.ClusterId == context.ClusterId))
+        if (db.Queryable<SysJobCluster>().Any(u => u.ClusterId == context.ClusterId))
         {
-            await db.Updateable<SysJobCluster>().SetColumns(u => u.Status == ClusterStatus.Waiting).Where(u => u.ClusterId == context.ClusterId).ExecuteCommandAsync();
+            db.Updateable<SysJobCluster>().SetColumns(u => u.Status == ClusterStatus.Waiting).Where(u => u.ClusterId == context.ClusterId).ExecuteCommand();
         }
         else
         {
-            await db.Insertable(new SysJobCluster { ClusterId = context.ClusterId, Status = ClusterStatus.Waiting }).ExecuteCommandAsync();
+            db.Insertable(new SysJobCluster { ClusterId = context.ClusterId, Status = ClusterStatus.Waiting }).ExecuteCommand();
         }
     }
 
@@ -72,7 +72,9 @@ public class JobClusterServer : IJobClusterServer
                     return;
                 }
             }
-            catch { }
+            catch
+            {
+            }
         }
     }
 
@@ -80,24 +82,24 @@ public class JobClusterServer : IJobClusterServer
     /// 当前作业调度器停止通知
     /// </summary>
     /// <param name="context">作业集群服务上下文</param>
-    public async void Stop(JobClusterContext context)
+    public void Stop(JobClusterContext context)
     {
         // 在作业集群表中，更新 clusterId 的 status 为 ClusterStatus.Crashed
         using var scope = _serviceScopeFactory.CreateScope();
         var db = scope.ServiceProvider.GetRequiredService<ISqlSugarClient>().CopyNew();
-        await db.Updateable(new SysJobCluster { Status = ClusterStatus.Crashed }).Where(u => u.ClusterId == context.ClusterId).ExecuteCommandAsync();
+        db.Updateable(new SysJobCluster { Status = ClusterStatus.Crashed }).Where(u => u.ClusterId == context.ClusterId).ExecuteCommand();
     }
 
     /// <summary>
     /// 当前作业调度器宕机
     /// </summary>
     /// <param name="context">作业集群服务上下文</param>
-    public async void Crash(JobClusterContext context)
+    public void Crash(JobClusterContext context)
     {
         // 在作业集群表中，更新 clusterId 的 status 为 ClusterStatus.Crashed
         using var scope = _serviceScopeFactory.CreateScope();
         var db = scope.ServiceProvider.GetRequiredService<ISqlSugarClient>().CopyNew();
-        await db.Updateable(new SysJobCluster { Status = ClusterStatus.Crashed }).Where(u => u.ClusterId == context.ClusterId).ExecuteCommandAsync();
+        db.Updateable(new SysJobCluster { Status = ClusterStatus.Crashed }).Where(u => u.ClusterId == context.ClusterId).ExecuteCommand();
     }
 
     /// <summary>

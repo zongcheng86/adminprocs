@@ -44,6 +44,9 @@
 					<el-tag v-else-if="row.dataScope === 4">{{ $t('message.list.personalData') }}</el-tag>
 					<el-tag v-else-if="row.dataScope === 5">{{ $t('message.list.customData') }}</el-tag>
 				</template>
+				<template #row_sysFlag="{ row }">
+					<g-sys-dict v-model="row.sysFlag" code="YesNoEnum" />
+				</template>
 				<template #row_status="{ row }">
 					<el-tag v-if="row.status === 1" type="success">{{ $t('message.list.enable') }}</el-tag>
 					<el-tag v-else type="danger">{{ $t('message.list.disable') }}</el-tag>
@@ -86,6 +89,7 @@ import { VxeGridInstance, VxeGridListeners, VxeGridPropTypes } from 'vxe-table';
 import { useVxeTable } from '/@/hooks/useVxeTableOptionsHook';
 import { Local } from '/@/utils/storage';
 import { useI18n } from 'vue-i18n';
+import { auth } from '/@/utils/authFunction';
 
 import EditRole from '/@/views/system/role/component/editRole.vue';
 import GrantMenu from '/@/views/system/role/component/grantMenu.vue';
@@ -135,6 +139,7 @@ const options = useVxeTable<PageRoleOutput>(
 			{ field: 'name', title: i18n.t('message.list.roleName'), minWidth: 150, showOverflow: 'tooltip' },
 			{ field: 'code', title: i18n.t('message.list.roleCode'), minWidth: 150, showOverflow: 'tooltip' },
 			{ field: 'dataScope', title: i18n.t('message.list.dataScope'), minWidth: 150, showOverflow: 'tooltip', slots: { default: 'row_dataScope' } },
+			{ field: 'sysFlag', title: i18n.t('message.list.sysFlag'), width: 80, showOverflow: 'tooltip', slots: { default: 'row_sysFlag' } },
 			{ field: 'tenantName', title: i18n.t('message.list.tenantName'), minWidth: 180, showOverflow: 'tooltip' },
 			{ field: 'orderNo', title: i18n.t('message.list.orderNo'), width: 80, showOverflow: 'tooltip' },
 			{ field: 'status', title: i18n.t('message.list.status'), width: 80, showOverflow: 'tooltip', slots: { default: 'row_status' } },
@@ -233,6 +238,10 @@ const gridEvents: VxeGridListeners<PageRoleOutput> = {
 	async sortChange({ field, order }) {
 		state.localPageParam.defaultSort = { field: field, order: order!, descStr: 'desc' };
 		Local.set(localPageParamKey, state.localPageParam);
+	},
+	// 双击行事件
+	async cellDblclick({ row }) {
+		if (auth('sysRole/update')) await handleEdit(row);
 	},
 };
 

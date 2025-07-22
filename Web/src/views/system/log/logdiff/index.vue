@@ -45,7 +45,7 @@
 		</el-card>
 
 		<el-card class="full-table" shadow="hover" style="margin-top: 5px">
-			<vxe-grid ref="xGrid" class="xGrid-style" v-bind="options" v-on="gridEvents">
+			<vxe-grid ref="xGrid" class="xGrid-style" v-bind="options" v-on="gridEvents" @cell-dblclick="handleView">
 				<template #toolbar_buttons> </template>
 				<template #toolbar_tools>
 					<vxe-button circle icon="vxe-icon-upload" name="导入" code="showImport" class="mr12" />
@@ -152,7 +152,7 @@ const options = useVxeTable<SysLogDiff>(
 			{ field: 'elapsed', title: '耗时(ms)', width: 100, showOverflow: 'tooltip' },
 			// { field: 'beforeData', title: '操作前记录', minWidth: 150, showOverflow: 'tooltip' },
 			// { field: 'afterData', title: '操作后记录', minWidth: 150, showOverflow: 'tooltip' },
-			{ title: '操作', fixed: 'right', width: 100, showOverflow: true, slots: { default: 'row_buttons' } },
+			{ field: 'buttons', title: '操作', fixed: 'right', width: 100, showOverflow: true, slots: { default: 'row_buttons' } },
 		],
 	},
 	// vxeGrid配置参数(此处可覆写任何参数)，参考vxe-table官方文档

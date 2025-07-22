@@ -77,6 +77,7 @@ import { VxeGridInstance, VxeGridListeners, VxeGridPropTypes } from 'vxe-table';
 import { useVxeTable } from '/@/hooks/useVxeTableOptionsHook';
 import { Local } from '/@/utils/storage';
 import { useI18n } from 'vue-i18n';
+import { auth } from '/@/utils/authFunction';
 
 import EditNotice from '/@/views/system/notice/component/editNotice.vue';
 import ModifyRecord from '/@/components/table/modifyRecord.vue';
@@ -199,6 +200,10 @@ const gridEvents: VxeGridListeners<SysNotice> = {
 	async sortChange({ field, order }) {
 		state.localPageParam.defaultSort = { field: field, order: order!, descStr: 'desc' };
 		Local.set(localPageParamKey, state.localPageParam);
+	},
+	// 双击行事件
+	async cellDblclick({ row }) {
+		if (auth('sysNotice/update') && row.status !== 1) await handleEdit(row);
 	},
 };
 

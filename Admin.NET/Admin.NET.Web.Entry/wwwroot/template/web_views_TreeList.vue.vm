@@ -52,7 +52,7 @@
 					<el-col :xs="24" :sm="12" :md="8" :lg="6" :xl="6" class="mb5" v-if="state.showAdvanceQueryUI">
 						<el-form-item label="@column.ColumnComment" prop="@(@column.LowerPropertyName)">
 							<el-select v-model="state.queryParams.@(@column.LowerPropertyName)" filterable placeholder="请选择@(@column.ColumnComment)" clearable @@keyup.enter.native="handleQuery(true)" >
-								<el-option v-for="(item,index) in dl('@(@column.DictTypeCode)')" :key="index" :value="item.code" :label="`${item.name||''} [${item.code}] ${item.value}`" />
+								<el-option v-for="(item,index) in dl('@(@column.DictTypeCode)')" :key="index" :value="item.value" :label="`${item.label} [${item.code}] ${item.value}`" />
 							</el-select>
 						</el-form-item>
 					</el-col>
@@ -60,7 +60,7 @@
 					<el-col :xs="24" :sm="12" :md="8" :lg="6" :xl="6" class="mb5" v-if="state.showAdvanceQueryUI">
 						<el-form-item label="@column.ColumnComment" prop="@(@column.LowerPropertyName)">
 							<el-select v-model="state.queryParams.@(@column.LowerPropertyName)" filterable placeholder="请选择@(@column.ColumnComment)" clearable @@keyup.enter.native="handleQuery(true)" >
-								<el-option v-for="(item,index) in dl('@(@column.DictTypeCode)')" :key="index" :value="item.value" :label="`${item.name} [${item.code}] ${item.value}`" />
+								<el-option v-for="(item,index) in dl('@(@column.DictTypeCode)')" :key="index" :value="item.value" :label="`${item.label} [${item.code}] ${item.value}`" />
 							</el-select>
 						</el-form-item>
 					</el-col>
@@ -179,9 +179,9 @@
 						}
 					}
 				}
-				<!-- <template #row_record="{ row }">
+				<template #row_record="{ row }">
 					<ModifyRecord :data="row" />
-				</template> -->
+				</template>
 				<template #row_buttons="{ row }">
 					@if(@Model.PrintType != "off") {
 					<el-tooltip content="打印" placement="top">
@@ -203,43 +203,34 @@
 		<EditDialog ref="editDialogRef" :title="state.title" @@reloadTable="handleQuery" />
 </template>
 
-<script lang="ts" setup name="@(@Model.LowerClassName)list">
+<script lang="ts" setup name="@(@Model.LowerClassName)">
 import { onMounted, reactive, ref } from 'vue';
 import { ElMessageBox, ElMessage } from "element-plus";
 import { useUserInfo } from '/@@/stores/userInfo';
-
 import { VxeGridInstance, VxeGridListeners, VxeGridPropTypes } from 'vxe-table';
 import { useVxeTable } from '/@@/hooks/useVxeTableOptionsHook';
 import { Local } from '/@@/utils/storage';
+import EditDialog from '/@@/views/@(@Model.PagePath)/@(@Model.LowerClassName)/component/edit.vue';
+import ModifyRecord from '/@@/components/table/modifyRecord.vue';
 
 @if(@Model.TableField.Any(x=>x.EffectType == "DatePicker")){
+@://日期控件
 @:import { formatDate } from '/@@/utils/formatTime';
 }
-
 @if(@Model.PrintType != "off"){
 @:// 推荐设置操作 width 为 200
 @:import { hiprint } from 'vue-plugin-hiprint';
-@:import { SysPrintApi } from '/@@/api-services/api';
-@:import { SysPrint } from '/@@/api-services/models';
-}
-// 子窗口
-@if(@Model.PrintType != "off") {
+@:import { SysPrintApi } from '/@@/api-monkey/api';
+@:import { SysPrint } from '/@@/api-monkey/models';
 @:import PrintDialog from '/@@/views/system/print/component/hiprint/preview.vue';
 }
-import EditDialog from '/@@/views/@(@Model.PagePath)/@(@Model.LowerClassName)/component/editDialog.vue';
-import ModifyRecord from '/@@/components/table/modifyRecord.vue';
-
 @if (@Model.IsApiService) {
-// 接口函数
+@:// 接口函数
 @:import { getAPI } from '/@@/utils/axios-utils';
-
-// 接口
 @:import { @(@Model.ClassName)Api } from '/@@/api-services/api';
-
-// 模型
 @:import { @(@Model.ClassName), @(@Model.ClassName)Input, @(@Model.ClassName)Output } from '/@@/api-services/models';
-
 } else {
+@://HJ: 废弃,没有使用和适配
 @:import { treelist@(@Model.ClassName), delete@(@Model.ClassName) } from '/@@/api/@(@Model.PagePath)/@(@Model.LowerClassName)';
 @:import { @(@Model.ClassName) } from '/@@/api/models/@(@Model.LowerClassName)';
 foreach (var column in Model.QueryWhetherList){
@@ -251,15 +242,13 @@ foreach (var column in Model.QueryWhetherList){
 	}
 }
 }
-
 // 子窗口对象
 const xGrid = ref<VxeGridInstance>();
+const editDialogRef = ref<InstanceType<typeof EditDialog>>();
+const userStore = useUserInfo();
 @if(@Model.PrintType != "off") {
 @:const printDialogRef = ref<InstanceType<typeof PrintDialog>>();
 }
-const editDialogRef = ref<InstanceType<typeof EditDialog>>();
-const userStore = useUserInfo();
-
 @if(@Model.TableField.Any(x=>x.EffectType == "ConstSelector")){
 @:const codeToName = userStore.codeToName;
 }
@@ -267,8 +256,9 @@ const userStore = useUserInfo();
 @:const dc = userStore.getDictItemByValue;
 @:const dv = userStore.getDictItemByLabel;
 @:const dl = userStore.getDictDataByCode;
+}
 
-// 变量
+// 变量初始化
 const state = reactive({
 	showAdvanceQueryUI: false,
 	treeData: [] as Array<@(@Model.ClassName)>, // 树所有数据
@@ -342,9 +332,9 @@ const checkTableColumnVisible = (tableColumnName: any) => {
 				}
 			}
 			@if(@Model.TableField.Any(t => t.ColumnName == "CreateTime") && @Model.TableField.Any(t => t.ColumnName == "UpdateTime") && @Model.TableField.Any(t => t.ColumnName == "CreateUserId")){
-			@:{ title: '修改记录', width: 100, showOverflow: 'tooltip', slots: { default: 'row_record' } },
+			@:{ field: 'record',title: '修改记录', width: 100, showOverflow: 'tooltip', slots: { default: 'row_record' } },
 			}
-			{ title: '操作', fixed: 'right', width: 180, showOverflow: true, slots: { default: 'row_buttons' } },
+			{ field: 'buttons',title: '操作', fixed: 'right', width: 180, showOverflow: true, slots: { default: 'row_buttons' } },
 		],
 	},
 	// vxeGrid配置参数(此处可覆写任何参数)，参考vxe-table官方文档
@@ -378,7 +368,7 @@ onMounted(() => {
 const handleQueryApi = async () => {
 	const params = Object.assign(state.queryParams);
 	@if (@Model.IsApiService) {
-	@:return getAPI(@(@Model.ClassName)Api).api@(@Model.ClassName)GetTreeListPost(params);
+	@:return getAPI(@(@Model.ClassName)Api).api@(@Model.ClassName)TreePost(params);
 	} else {
 	@:return treelist@(@Model.ClassName)(params);
 	}
@@ -392,12 +382,14 @@ const handleQuery = async (updateTree: boolean = false) => {
 	options.loading = false;
 	// 是否更新左侧树
 	if (updateTree == true) {
-		emits('list-reload');
+		//HJ 暂无该功能 emits('list-reload');
 	}
 	// 若无选择节点并且查询条件为空时，更新编辑页面机构列表树
 	if (state.queryParams.id == 0 && state.queryParams.name == undefined && state.queryParams.code == undefined && state.queryParams.type == undefined && updateTree == false)
 		state.treeData = res.data.result ?? [];
 };
+
+// 列表点击事件
 const  listhandleQuery= async (qparams: any,key:string,val:any) => {
 	console.log('listhandleQuery--', JSON.stringify(qparams));
 	state.key=key;
@@ -405,6 +397,7 @@ const  listhandleQuery= async (qparams: any,key:string,val:any) => {
 	if(qparams) state.queryParams=qparams;
 	await handleQuery(true);
 };
+
 // 重置操作
 const resetQuery = async () => {
 	state.queryParams.searchKey = undefined;
@@ -482,6 +475,7 @@ const handleDelete = (row: any) => {
 	})
 	.catch(() => {});
 };
+
 // 表格事件
 @if (@Model.IsApiService) {
 @:const gridEvents: VxeGridListeners<@(@Model.ClassName)> = {
@@ -536,6 +530,7 @@ const handleDelete = (row: any) => {
 @:get@(@column.FkEntityName)TreeData();
 	}
 }
+
 // 全部展开
 const handleExpand = () => {
 	xGrid.value?.setAllTreeExpand(true);
@@ -545,22 +540,13 @@ const handleExpand = () => {
 const handleFold = () => {
 	xGrid.value?.clearTreeExpand();
 };
+
 // 与父组件的交互逻辑
 const emits = defineEmits(['list-click']);
 const listClick = (row: any,column:any) => {
 	emits('list-click', row,column);
 };
+
 // 将属性或者函数暴露给父组件
 defineExpose({ listhandleQuery });
 </script>
-
-<style lang="scss" scoped>
-:deep(.el-input),
-:deep(.el-select),
-:deep(.el-input-number) {
-	width: 100%;
-}
-:deep(.el-slider .el-input-number){
-	width: auto;
-}
-</style>

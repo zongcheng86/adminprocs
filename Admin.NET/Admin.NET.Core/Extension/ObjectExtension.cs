@@ -135,6 +135,19 @@ public static partial class ObjectExtension
     }
 
     /// <summary>
+    /// 姓名掩码
+    /// </summary>
+    /// <param name="name">姓名</param>
+    /// <param name="mask">掩码符</param>
+    /// <returns></returns>
+    public static string MaskName(this string name, char mask = '*')
+    {
+        if (string.IsNullOrEmpty(name) || name.Length < 2) return name;
+
+        return string.Concat(name.AsSpan(0, 1), mask.ToString(), name.AsSpan(2));
+    }
+
+    /// <summary>
     /// 身份证号掩码
     /// </summary>
     /// <param name="idCard">身份证号</param>

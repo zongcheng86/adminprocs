@@ -146,6 +146,7 @@ import { VxeGridInstance, VxeGridListeners, VxeGridPropTypes } from 'vxe-table';
 import { useVxeTable } from '/@/hooks/useVxeTableOptionsHook';
 import { Local } from '/@/utils/storage';
 import { downloadByUrl } from '/@/utils/download';
+import { auth } from '/@/utils/authFunction';
 
 import { Splitpanes, Pane } from 'splitpanes';
 import 'splitpanes/dist/splitpanes.css';
@@ -217,9 +218,8 @@ const options = useVxeTable<SysFile>(
 			{ field: 'isPublic', title: '是否公开', minWidth: 80, showOverflow: 'tooltip', slots: { default: 'row_isPublic' } },
 			{ field: 'createTime', title: '创建时间', minWidth: 150, showOverflow: 'tooltip' },
 			{ field: 'fileType', title: '类别', minWidth: 140, showOverflow: 'tooltip' },
-			{ field: 'relationName', title: '关联对象名称', minWidth: 120, showOverflow: 'tooltip' },
-			{ field: 'relationId', title: '关联对象ID', minWidth: 120, showOverflow: 'tooltip' },
-			{ field: 'belongId', title: '所属ID', minWidth: 120, showOverflow: 'tooltip' },
+			{ field: 'fileAlias', title: '别名', minWidth: 120, showOverflow: 'tooltip' },
+			{ field: 'dataId', title: '业务数据ID', minWidth: 120, showOverflow: 'tooltip' },
 			// { field: 'userName', title: '上传者', minWidth: 150, showOverflow: 'tooltip', sortable: true },
 			{ field: 'remark', title: '备注', minWidth: 200, showOverflow: 'tooltip' },
 			{ field: 'buttons', title: '操作', fixed: 'right', width: 150, showOverflow: true, slots: { default: 'row_buttons' } },
@@ -321,6 +321,10 @@ const gridEvents: VxeGridListeners<SysFile> = {
 	async sortChange({ field, order }) {
 		state.localPageParam.defaultSort = { field: field, order: order!, descStr: 'desc' };
 		Local.set(localPageParamKey, state.localPageParam);
+	},
+	// 双击行事件
+	async cellDblclick({ row }) {
+		if (auth('sysFile/update')) await handleEdit(row);
 	},
 };
 

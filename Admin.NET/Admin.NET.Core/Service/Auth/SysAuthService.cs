@@ -293,7 +293,10 @@ public class SysAuthService : IDynamicApiController, ITransient
         // 职位
         var pos = await _sysUserRep.ChangeRepository<SqlSugarRepository<SysPos>>().GetByIdAsync(user.PosId);
         // 角色集合
-        var roleIds = await _sysUserRep.ChangeRepository<SqlSugarRepository<SysUserRole>>().AsQueryable().Where(u => u.UserId == user.Id).Select(u => u.RoleId).ToListAsync();
+        var roles = await _sysUserRep.ChangeRepository<SqlSugarRepository<SysUserRole>>().AsQueryable()
+            .LeftJoin<SysRole>((u, a) => u.RoleId == a.Id)
+            .Where(u => u.UserId == user.Id)
+            .Select((u, a) => new RoleDto { Id = a.Id, Name = a.Name, Code = a.Code }).ToListAsync();
         // 接口集合
         var apis = (await App.GetRequiredService<SysRoleService>().GetUserApiList())[0];
         // 个性化水印文字（若系统水印为空则不显示）
@@ -319,7 +322,7 @@ public class SysAuthService : IDynamicApiController, ITransient
             OrgType = org?.Type,
             PosName = pos?.Name,
             Apis = apis,
-            RoleIds = roleIds,
+            Roles = roles,
             WatermarkText = watermarkText,
             LastChangePasswordTime = user.LastChangePasswordTime
         };
@@ -341,7 +344,7 @@ public class SysAuthService : IDynamicApiController, ITransient
     /// 退出系统 🔖
     /// </summary>
     [DisplayName("退出系统")]
-    public async void Logout()
+    public async Task Logout()
     {
         var httpContext = _httpContextAccessor.HttpContext ?? throw Oops.Oh(ErrorCodeEnum.D1016);
 

@@ -365,4 +365,7 @@ declare type ModifyRecord = {
 	updateUserName?: string | null;
 	updateTime?: string | null;
 	remark?: string | null;
+
+	createOrgName?: string | null;
+	tenantId?: string | null;
 };

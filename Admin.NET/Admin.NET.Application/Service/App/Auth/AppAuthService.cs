@@ -212,7 +212,10 @@ public class AppAuthService : IDynamicApiController, ITransient
         // 职位
         var pos = await _sysUserRep.ChangeRepository<SqlSugarRepository<SysPos>>().GetByIdAsync(user.PosId);
         // 角色集合
-        var roleIds = await _sysUserRep.ChangeRepository<SqlSugarRepository<SysUserRole>>().AsQueryable().Where(u => u.UserId == user.Id).Select(u => u.RoleId).ToListAsync();
+        var roles = await _sysUserRep.ChangeRepository<SqlSugarRepository<SysUserRole>>().AsQueryable()
+            .LeftJoin<SysRole>((u, a) => u.RoleId == a.Id)
+            .Where(u => u.UserId == user.Id)
+            .Select((u, a) => new RoleDto { Id = a.Id, Name = a.Name, Code = a.Code }).ToListAsync();
         // 接口集合
         var apis = (await _sysRoleService.GetUserApiList())[0];
 
@@ -233,7 +236,7 @@ public class AppAuthService : IDynamicApiController, ITransient
             OrgType = org?.Type,
             PosName = pos?.Name,
             Apis = apis,
-            RoleIds = roleIds
+            Roles = roles
         };
     }
 

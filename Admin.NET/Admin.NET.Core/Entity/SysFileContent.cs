@@ -22,6 +22,6 @@ public partial class SysFileContent : EntityBase
     /// <summary>
     /// 文件内容
     /// </summary>
-    [SugarColumn(ColumnDescription = "文件内容", ColumnDataType = "blob,bytea,binary", IsNullable = false)]
+    [SugarColumn(ColumnDescription = "文件内容", IsNullable = false)]
     public byte[] Content { get; set; }
 }

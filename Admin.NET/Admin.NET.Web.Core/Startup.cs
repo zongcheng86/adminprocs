@@ -24,6 +24,7 @@ using Microsoft.Extensions.FileProviders;
 using Microsoft.Extensions.Hosting;
 using MQTTnet.AspNetCore;
 using Newtonsoft.Json;
+using Newtonsoft.Json.Serialization;
 using OnceMi.AspNetCore.OSS;
 using RabbitMQ.Client;
 using SixLabors.ImageSharp.Web.DependencyInjection;
@@ -59,6 +60,10 @@ public class Startup : AppStartup
                     // 若请求 Url 包含 token 参数，则设置 Token 值
                     if (httpContext.Request.Query.ContainsKey("token"))
                         context.Token = httpContext.Request.Query["token"];
+                    // 若请求 Url 包含 access_token 参数，则设置 Token 值
+                    // 兼容 SignalR 通过 accessTokenFactory 传入的 token 值 .withUrl("/hubs/xxx", { accessTokenFactory: () => this.loginToken })
+                    if (httpContext.Request.Query.ContainsKey("access_token"))
+                        context.Token = httpContext.Request.Query["access_token"];
                     return Task.CompletedTask;
                 }
             };
@@ -132,6 +137,12 @@ public class Startup : AppStartup
                 options.JsonSerializerOptions.Encoder = JavaScriptEncoder.Create(UnicodeRanges.All); // 禁止Unicode转码
                 //options.JsonSerializerOptions.Converters.AddDateTimeTypeConverters("yyyy-MM-dd HH:mm:ss", localized: true); // 时间格式
             });
+
+        // 增加字典Key小写处理序列化配置选项
+        var camelCaseDictionaryKeyContractJsonSetting = new JsonSerializerSettings();
+        SetNewtonsoftJsonSetting(camelCaseDictionaryKeyContractJsonSetting);
+        camelCaseDictionaryKeyContractJsonSetting.ContractResolver = new CamelCasePropertyNamesContractResolver(); // 首字母小写（驼峰样式），字典 Key 也会转换为驼峰样式
+        services.AddUnifyJsonOptions("CamelCaseDictionaryKey", camelCaseDictionaryKeyContractJsonSetting);
 
         // SqlSugar
         services.AddSqlSugar();
@@ -412,7 +423,7 @@ public class Startup : AppStartup
         app.UseScheduleUI(options =>
         {
             options.RequestPath = "/schedule"; // 必须以 / 开头且不以 / 结尾
-            options.DisableOnProduction = true; // 是否在生产环境中关闭
+            options.DisableOnProduction = false; // 是否在生产环境中关闭
             options.DisplayEmptyTriggerJobs = true; // 是否显示空作业触发器的作业
             options.DisplayHead = false; // 是否显示页头
             options.DefaultExpandAllJobs = false; // 是否默认展开所有作业

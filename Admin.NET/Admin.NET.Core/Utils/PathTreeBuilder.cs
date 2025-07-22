@@ -31,7 +31,7 @@ public class PathTreeBuilder
 
         foreach (var path in paths)
         {
-            var parts = path.Split(['/'], StringSplitOptions.RemoveEmptyEntries);
+            var parts = path.Split('/', StringSplitOptions.RemoveEmptyEntries);
             TreeNode currentNode = root;
 
             foreach (var part in parts)

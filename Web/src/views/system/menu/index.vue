@@ -82,6 +82,7 @@ import { useVxeTable } from '/@/hooks/useVxeTableOptionsHook';
 import SvgIcon from '/@/components/svgIcon/index.vue';
 import { Hide } from '@element-plus/icons-vue';
 import { useI18n } from 'vue-i18n';
+import { auth } from '/@/utils/authFunction';
 
 import EditMenu from '/@/views/system/menu/component/editMenu.vue';
 import ModifyRecord from '/@/components/table/modifyRecord.vue';
@@ -186,7 +187,7 @@ const openCopyMenu = (row: any) => {
 
 // 删除
 const handleDelete = (row: any) => {
-	ElMessageBox.confirm(i18n.t('message.list.confirmDeleteMenu', { name: row.name }), i18n.t('message.list.hint'), {
+	ElMessageBox.confirm(i18n.t('message.list.confirmDeleteMenu', { title: row.title }), i18n.t('message.list.hint'), {
 		confirmButtonText: i18n.t('message.list.confirmButtonText'),
 		cancelButtonText: i18n.t('message.list.cancelButtonText'),
 		type: 'warning',
@@ -194,7 +195,7 @@ const handleDelete = (row: any) => {
 		.then(async () => {
 			await getAPI(SysMenuApi).apiSysMenuDeletePost({ id: row.id });
 			ElMessage.success(i18n.t('message.list.successDelete'));
-			await handleQuery(true);
+			await handleQuery(false);
 		})
 		.catch(() => {});
 };
@@ -204,6 +205,10 @@ const gridEvents: VxeGridListeners<SysMenu> = {
 	// 只对 proxy-config.ajax.query 配置时有效，当手动点击查询时会触发该事件
 	async proxyQuery() {
 		state.menuData = xGrid.value?.getTableData().tableData ?? [];
+	},
+	// 双击行事件
+	async cellDblclick({ row }) {
+		if (auth('sysMenu/update')) await handleEdit(row);
 	},
 };
 

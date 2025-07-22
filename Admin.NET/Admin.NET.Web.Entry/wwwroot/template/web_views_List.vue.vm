@@ -202,39 +202,33 @@
 import { onMounted, reactive, ref } from 'vue';
 import { ElMessageBox, ElMessage } from "element-plus";
 import { useUserInfo } from '/@@/stores/userInfo';
-
 import { VxeGridInstance, VxeGridListeners, VxeGridPropTypes } from 'vxe-table';
 import { useVxeTable } from '/@@/hooks/useVxeTableOptionsHook';
 import { Local } from '/@@/utils/storage';
+import { auth } from '/@@/utils/authFunction';
+import EditDialog from '/@@/views/@(@Model.PagePath)/@(@Model.LowerClassName)/component/edit.vue';
+import ModifyRecord from '/@@/components/table/modifyRecord.vue';
 
 @if(@Model.TableField.Any(x=>x.EffectType == "DatePicker")){
+@:// 日历控件
 @:import { formatDate } from '/@@/utils/formatTime';
 }
 
 @if(@Model.PrintType != "off"){
-@:// 推荐设置操作 width 为 200
+@://打印控件
 @:import { hiprint } from 'vue-plugin-hiprint';
-@:import { SysPrintApi } from '/@@/api-services/api';
-@:import { SysPrint } from '/@@/api-services/models';
-}
-// 子窗口
-@if(@Model.PrintType != "off") {
+@:import { SysPrintApi } from '/@@/api-monkey/api';
+@:import { SysPrint } from '/@@/api-monkey/models';
 @:import PrintDialog from '/@@/views/system/print/component/hiprint/preview.vue';
 }
-import EditDialog from '/@@/views/@(@Model.PagePath)/@(@Model.LowerClassName)/component/editDialog.vue';
-import ModifyRecord from '/@@/components/table/modifyRecord.vue';
 
 @if (@Model.IsApiService) {
-// 接口函数
+@://接口控件
 @:import { getAPI } from '/@@/utils/axios-utils';
-
-// 接口
 @:import { @(@Model.ClassName)Api } from '/@@/api-services/api';
-
-// 模型
 @:import { @(@Model.ClassName), @(@Model.ClassName)Input, @(@Model.ClassName)Output } from '/@@/api-services/models';
-
 } else {
+//下面这个是废弃的
 @:import { page@(@Model.ClassName), delete@(@Model.ClassName), get@(@Model.ClassName)TotalSum } from '/@@/api/@(@Model.PagePath)/@(@Model.LowerClassName)';
 foreach (var column in Model.QueryWhetherList){
 	if(@column.EffectType == "ForeignKey"){
@@ -246,24 +240,26 @@ foreach (var column in Model.QueryWhetherList){
 }
 }
 
-// 子窗口对象
+//基础变量
 const xGrid = ref<VxeGridInstance>();
-@if(@Model.PrintType != "off") {
-@:const printDialogRef = ref<InstanceType<typeof PrintDialog>>();
-}
 const editDialogRef = ref<InstanceType<typeof EditDialog>>();
 const userStore = useUserInfo();
-
+@if(@Model.PrintType != "off") {
+@://打印控件
+@:const printDialogRef = ref<InstanceType<typeof PrintDialog>>();
+}
 @if(@Model.TableField.Any(x=>x.EffectType == "ConstSelector")){
+@://常量控件
 @:const codeToName = userStore.codeToName;
 }
 @if(@Model.TableField.Any(x=>x.EffectType == "DictSelector") || @Model.TableField.Any(x=>x.EffectType == "EnumSelector")){
+@//字典枚举控件
 @:const dc = userStore.getDictItemByValue;
 @:const dv = userStore.getDictItemByLabel;
 @:const dl = userStore.getDictDataByCode;
 }
 
-// 变量
+// 变量赋值
 const state = reactive({
 	showAdvanceQueryUI: false,
 	queryParams: {
@@ -338,9 +334,9 @@ const checkTableColumnVisible = (tableColumnName: any) => {
 				}
 			}
 			@if(@Model.TableField.Any(t => t.ColumnName == "CreateTime") && @Model.TableField.Any(t => t.ColumnName == "UpdateTime") && @Model.TableField.Any(t => t.ColumnName == "CreateUserId")){
-			@:{ title: '修改记录', width: 100, showOverflow: 'tooltip', slots: { default: 'row_record' } },
+			@:{ field: 'record', title: '修改记录', width: 100, showOverflow: 'tooltip', slots: { default: 'row_record' } },
 			}
-			{ title: '操作', fixed: 'right', width: 180, showOverflow: true, slots: { default: 'row_buttons' } },
+			{ field: 'buttons', title: '操作', fixed: 'right', width: 180, showOverflow: true, slots: { default: 'row_buttons' } },
 		],
 		@if(@Model.TableField.Any(x=>x.Statistical == "Y")){
 		@:footerMethod: ({ columns, data }) => {
@@ -426,6 +422,7 @@ const  listhandleQuery= async (qparams: any) => {
 	if(qparams) state.queryParams=qparams;
 	await handleQuery(true);
 };
+
 // 重置操作
 const resetQuery = async () => {
 	state.queryParams.searchKey = undefined;
@@ -523,6 +520,10 @@ const handleDelete = (row: any) => {
 		state.localPageParam.defaultSort = { field: field, order: order!, descStr: 'desc' };
 		Local.set(localPageParamKey, state.localPageParam);
 	},
+	// 双击行事件
+	async cellDblclick({ row }) {
+		if (auth('@(@Model.LowerClassName)/update')) await handleEdit(row);
+	},
 };
 
 @foreach (var column in Model.QueryWhetherList) {
@@ -564,13 +565,3 @@ const listClick = (row: any,column:any) => {
 defineExpose({ listhandleQuery });
 </script>
 
-<style lang="scss" scoped>
-:deep(.el-input),
-:deep(.el-select),
-:deep(.el-input-number) {
-	width: 100%;
-}
-:deep(.el-slider .el-input-number){
-	width: auto;
-}
-</style>

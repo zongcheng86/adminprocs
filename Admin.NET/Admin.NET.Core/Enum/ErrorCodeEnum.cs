@@ -158,9 +158,9 @@ public enum ErrorCodeEnum
     D1018,
 
     /// <summary>
-    /// 禁止删除系统管理员角色
+    /// 禁止删除系统内置角色
     /// </summary>
-    [ErrorCodeItemMetadata("禁止删除系统管理员角色")]
+    [ErrorCodeItemMetadata("禁止删除系统内置角色")]
     D1019,
 
     /// <summary>
@@ -242,6 +242,12 @@ public enum ErrorCodeEnum
     D1032,
 
     /// <summary>
+    /// 无权操作此账号
+    /// </summary>
+    [ErrorCodeItemMetadata("无权操作此账号")]
+    D1033,
+
+    /// <summary>
     /// 父机构不存在
     /// </summary>
     [ErrorCodeItemMetadata("父机构不存在")]
@@ -314,7 +320,7 @@ public enum ErrorCodeEnum
     D3000,
 
     /// <summary>
-    /// 字典类型已存在
+    /// 字典类型已存在,名称或编码重复
     /// </summary>
     [ErrorCodeItemMetadata("字典类型已存在,名称或编码重复")]
     D3001,
@@ -846,4 +852,28 @@ public enum ErrorCodeEnum
     /// </summary>
     [ErrorCodeItemMetadata("身份标识已存在")]
     O1000,
+
+    /// <summary>
+    /// 名称已存在
+    /// </summary>
+    [ErrorCodeItemMetadata("名称已存在")]
+    C1000,
+
+    /// <summary>
+    /// 数据源类型为 Sql 才允许执行
+    /// </summary>
+    [ErrorCodeItemMetadata("数据源类型为 Sql 才允许执行")]
+    C1001,
+
+    /// <summary>
+    /// 数据源不存在
+    /// </summary>
+    [ErrorCodeItemMetadata("数据源不存在")]
+    C1002,
+    
+    /// <summary>
+    /// 编码已存在
+    /// </summary>
+    [ErrorCodeItemMetadata("编码已存在")]
+    C1003,
 }
