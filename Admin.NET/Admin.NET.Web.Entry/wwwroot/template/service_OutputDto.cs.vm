@@ -7,11 +7,13 @@
 namespace @Model.NameSpace;
 
 /// <summary>
+///  HJ:这里做优化 如果是富文本不传入
 /// @(@Model.BusName)输出参数
 /// </summary>
 public partial class @(@Model.ClassName)Output
 {
 @foreach (var column in Model.TableField){
+
     @:/// <summary>
     @:/// @column.ColumnComment
     @:/// </summary>
@@ -31,9 +33,17 @@ if(column.EffectType == "ForeignKey")
     @:public @column.NetType @column.PropertyName { get; set; } 
     @:
     @:/// <summary>
-    @:/// @(column.ColumnComment) 描述 
+    @:/// 树型@(column.ColumnComment) 描述 
     @:/// </summary>
     @:public string? @(@column.PropertyName)@(@column.DisplayColumn) { get; set; } 
+    @:
+    @:/// <summary>
+    @:/// 树型分类子项
+    @:/// </summary>
+    @:public List<@(@Model.ClassName)Output> Children { get; set; } = [];
+
+}else if(column.EffectType == "RichTextEditor"){
+    @:/// HJ:富文本不传,提高性能
 }else{
     @:public @column.NetType @(@column.PropertyName) { get; set; }
 }
@@ -62,3 +72,7 @@ if (@column.EffectType == "ApiTreeSelector"){
     @:*/
 }
 }
+
+
+ 
+
