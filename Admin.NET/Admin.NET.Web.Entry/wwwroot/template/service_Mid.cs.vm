@@ -71,8 +71,15 @@ public partial class @(@Model.ClassName)Mid
             @:.WhereIF(input.@(@column.PropertyName).HasValue, u => u.@(@column.PropertyName) @column.QueryType input.@(@column.PropertyName))
             }
         } 
+           if(@column.PropertyName == "IsDelete") {
+            @:.Where( u => u.IsDelete == false)
+            }
         }
-        
+            @if (Model.TableField.Any(c => c.PropertyName == "OrderNo"))
+            {
+            @:.OrderBy(u => u.OrderNo)
+            }
+
             .Select<@(@Model.ClassName)Output>()
         @if(!string.IsNullOrEmpty(Model.TreeName)){
             @:.Mapper(c => c.Name= c.@(@Model.TreeName).ToString())
