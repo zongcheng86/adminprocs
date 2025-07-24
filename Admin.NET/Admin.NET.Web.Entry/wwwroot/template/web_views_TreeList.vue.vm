@@ -23,54 +23,54 @@
 				<el-row :gutter="10">
 				@if(Model.QueryWhetherList.Count > 0){
 					<el-col :xs="24" :sm="12" :md="8" :lg="6" :xl="6" class="mb5">
-						<el-form-item label="关键字" prop="searchKey">
-							<el-input v-model="state.queryParams.searchKey" placeholder="请输入模糊查询关键字" clearable @@keyup.enter.native="handleQuery(true)" />
+						<el-form-item :label="$t('message.codegen.searchKey')"  prop="searchKey">
+							<el-input v-model="state.queryParams.searchKey" :placeholder="$t('message.codegen.searchKeyInput')" clearable @@keyup.enter.native="handleQuery(true)" />
 						</el-form-item>
 					</el-col>
 					foreach (var column in Model.QueryWhetherList) {
 						if(@column.EffectType == "Input" || @column.EffectType == "InputTextArea") {
 					<el-col :xs="24" :sm="12" :md="8" :lg="6" :xl="6" class="mb5" v-if="state.showAdvanceQueryUI">
-						<el-form-item label="@column.ColumnComment" prop="@(@column.LowerPropertyName)">
-							<el-input v-model="state.queryParams.@(@column.LowerPropertyName)" placeholder="@column.ColumnComment" clearable @@keyup.enter.native="handleQuery(true)" />
+						<el-form-item :label="$t('message.@Model.LowerClassName.@column.LowerPropertyName')" prop="@(@column.LowerPropertyName)">
+							<el-input v-model="state.queryParams.@(@column.LowerPropertyName)" :placeholder="$t('message.@Model.LowerClassName.@column.LowerPropertyName')" clearable @@keyup.enter.native="handleQuery(true)" />
 						</el-form-item>
 					</el-col>
 						} else if(@column.EffectType == "InputNumber") {
 					<el-col :xs="24" :sm="12" :md="8" :lg="6" :xl="6" class="mb5" v-if="state.showAdvanceQueryUI">
-						<el-form-item label="@column.ColumnComment">
-							<el-input-number v-model="state.queryParams.@(@column.LowerPropertyName)" placeholder="请输入@(@column.ColumnComment)" clearable @@keyup.enter.native="handleQuery(true)" />
+						<el-form-item :label="$t('message.@Model.LowerClassName.@column.LowerPropertyName')">
+							<el-input-number v-model="state.queryParams.@(@column.LowerPropertyName)" :placeholder="$t('message.codegen.pleaseInput') + $t('message.@Model.LowerClassName.@column.LowerPropertyName')" clearable @@keyup.enter.native="handleQuery(true)" />
 					</el-form-item>
 					</el-col>
 						} else if(@column.EffectType == "ForeignKey") {
 					<el-col :xs="24" :sm="12" :md="8" :lg="6" :xl="6" class="mb5" v-if="state.showAdvanceQueryUI">
-						<el-form-item label="@column.ColumnComment">
-							<el-select filterable="" v-model="state.queryParams.@(@column.LowerPropertyName)" placeholder="请选择@(@column.ColumnComment)" clearable>
+						<el-form-item :label="$t('message.@Model.LowerClassName.@column.LowerPropertyName')">
+							<el-select filterable="" v-model="state.queryParams.@(@column.LowerPropertyName)" :placeholder="$t('message.codegen.pleaseChoose') + $t('message.@Model.LowerClassName.@column.LowerPropertyName')" clearable>
 								<el-option v-for="(item,index) in @LowerFirstLetter(@column.FkEntityName)@(@column.PropertyName)DropdownList" :key="index" :value="item.value" :label="item.label" />
 							</el-select>
 						</el-form-item>
 					</el-col>
 						} else if(@column.EffectType == "DictSelector") {
 					<el-col :xs="24" :sm="12" :md="8" :lg="6" :xl="6" class="mb5" v-if="state.showAdvanceQueryUI">
-						<el-form-item label="@column.ColumnComment" prop="@(@column.LowerPropertyName)">
-							<el-select v-model="state.queryParams.@(@column.LowerPropertyName)" filterable placeholder="请选择@(@column.ColumnComment)" clearable @@keyup.enter.native="handleQuery(true)" >
+						<el-form-item :label="$t('message.@Model.LowerClassName.@column.LowerPropertyName')" prop="@(@column.LowerPropertyName)">
+							<el-select v-model="state.queryParams.@(@column.LowerPropertyName)" filterable :placeholder="$t('message.codegen.pleaseChoose') + $t('message.@Model.LowerClassName.@column.LowerPropertyName')" clearable @@keyup.enter.native="handleQuery(true)" >
 								<el-option v-for="(item,index) in dl('@(@column.DictTypeCode)')" :key="index" :value="item.value" :label="`${item.label} [${item.code}] ${item.value}`" />
 							</el-select>
 						</el-form-item>
 					</el-col>
 						} else if(@column.EffectType == "EnumSelector") {
 					<el-col :xs="24" :sm="12" :md="8" :lg="6" :xl="6" class="mb5" v-if="state.showAdvanceQueryUI">
-						<el-form-item label="@column.ColumnComment" prop="@(@column.LowerPropertyName)">
-							<el-select v-model="state.queryParams.@(@column.LowerPropertyName)" filterable placeholder="请选择@(@column.ColumnComment)" clearable @@keyup.enter.native="handleQuery(true)" >
+						<el-form-item :label="$t('message.@Model.LowerClassName.@column.LowerPropertyName')" prop="@(@column.LowerPropertyName)">
+							<el-select v-model="state.queryParams.@(@column.LowerPropertyName)" filterable :placeholder="$t('message.codegen.pleaseChoose') + $t('message.@Model.LowerClassName.@column.LowerPropertyName')" clearable @@keyup.enter.native="handleQuery(true)" >
 								<el-option v-for="(item,index) in dl('@(@column.DictTypeCode)')" :key="index" :value="item.value" :label="`${item.label} [${item.code}] ${item.value}`" />
 							</el-select>
 						</el-form-item>
 					</el-col>
 						} else if(@column.EffectType == "ApiTreeSelector") {
 					<el-col :xs="24" :sm="12" :md="8" :lg="6" :xl="6" class="mb5" v-if="state.showAdvanceQueryUI">
-						<el-form-item label="@column.ColumnComment" prop="@(@column.LowerPropertyName)">
+						<el-form-item :label="$t('message.@Model.LowerClassName.@column.LowerPropertyName')" prop="@(@column.LowerPropertyName)">
 							<el-cascader
 								@:options="@LowerFirstLetter(@column.FkEntityName)TreeData"
 								@:props="{ checkStrictly: true, emitPath: false, value: '@LowerFirstLetter(@column.ValueColumn)', label: '@LowerFirstLetter(@column.DisplayColumn)' }"
-								placeholder="请选择@(column.ColumnComment)"
+								:placeholder="$t('message.codegen.pleaseChoose') + $t('message.@Model.LowerClassName.@column.LowerPropertyName')"
 								clearable=""
 								class="w100"
 								v-model="state.queryParams.@(@column.LowerPropertyName)"
@@ -84,11 +84,11 @@
 					</el-col>
 						} else if(@column.EffectType == "DatePicker") {
 					<el-col :xs="24" :sm="12" :md="8" :lg="6" :xl="6" class="mb5" v-if="state.showAdvanceQueryUI">
-						<el-form-item label="@column.ColumnComment" prop="@(@column.LowerPropertyName)">
+						<el-form-item :label="$t('message.@Model.LowerClassName.@column.LowerPropertyName')" prop="@(@column.LowerPropertyName)">
 							@if(@column.QueryType == "~"){
-							@:<el-date-picker type="daterange" v-model="state.queryParams.@(@column.LowerPropertyName)Range"  value-format="YYYY-MM-DD HH:mm:ss" start-placeholder="开始日期" end-placeholder="结束日期" :default-time="[new Date('1 00:00:00'), new Date('1 23:59:59')]" />
+							@:<el-date-picker type="daterange" v-model="state.queryParams.@(@column.LowerPropertyName)Range"  value-format="YYYY-MM-DD HH:mm:ss" :start-placeholder="$t('message.codegen.beginTime')" :end-placeholder="$t('message.codegen.endTime')" :default-time="[new Date('1 00:00:00'), new Date('1 23:59:59')]" />
 							} else {
-							@:<el-date-picker placeholder="请选择@(@column.ColumnComment)" value-format="YYYY/MM/DD"  v-model="state.queryParams.@(@column.LowerPropertyName)" />
+							@:<el-date-picker :placeholder="$t('message.codegen.pleaseChoose') + $t('message.@Model.LowerClassName.@column.LowerPropertyName')" value-format="YYYY/MM/DD"  v-model="state.queryParams.@(@column.LowerPropertyName)" />
 							}
 						</el-form-item>
 					</el-col>
@@ -103,10 +103,10 @@
 			<el-row>
 				<el-col>
 					<el-button-group>
-						<el-button type="primary" icon="ele-Search" @@click="handleQuery(true)" v-auth="'@(@Model.LowerClassName)/page'" :loading="options.loading"> 查询 </el-button>
-						<el-button icon="ele-Refresh" @@click="resetQuery" :loading="options.loading"> 重置 </el-button>
-						<el-button icon="ele-ZoomIn" @@click="changeAdvanceQueryUI" v-if="!state.showAdvanceQueryUI" style="margin-left: 5px"> 高级查询 </el-button>
-						<el-button icon="ele-ZoomOut" @@click="changeAdvanceQueryUI" v-if="state.showAdvanceQueryUI" style="margin-left: 5px"> 隐藏 </el-button>
+						<el-button type="primary" icon="ele-Search" @@click="handleQuery(true)" v-auth="'@(@Model.LowerClassName)/page'" :loading="options.loading"> {{ $t('message.codegen.search') }}  </el-button>
+						<el-button icon="ele-Refresh" @@click="resetQuery" :loading="options.loading"> {{ $t('message.codegen.refresh') }}  </el-button>
+						<el-button icon="ele-ZoomIn" @@click="changeAdvanceQueryUI" v-if="!state.showAdvanceQueryUI" style="margin-left: 5px"> {{ $t('message.codegen.zoomIn') }}  </el-button>
+						<el-button icon="ele-ZoomOut" @@click="changeAdvanceQueryUI" v-if="state.showAdvanceQueryUI" style="margin-left: 5px"> {{ $t('message.codegen.zoomOut') }}  </el-button>
 					</el-button-group>
 				</el-col>
 			</el-row>
@@ -115,10 +115,10 @@
 		<el-card class="full-table" shadow="hover" style="margin-top: 5px">
 			<vxe-grid ref="xGrid" class="xGrid-style" v-bind="options" v-on="gridEvents">
 				<template #toolbar_buttons>
-					<el-button type="primary" icon="ele-Plus" @@click="handleAdd" v-auth="'@(@Model.LowerClassName)/add'"> 新增 </el-button>
+					<el-button type="primary" icon="ele-Plus" @@click="handleAdd" v-auth="'@(@Model.LowerClassName)/add'"> {{ $t('message.codegen.add') }} </el-button>
 					<el-button-group style="padding-left: 12px">
-						<el-button type="primary" icon="ele-Expand" @@click="handleExpand"> 全部展开 </el-button>
-						<el-button type="primary" icon="ele-Fold" @@click="handleFold"> 全部折叠 </el-button>
+						<el-button type="primary" icon="ele-Expand" @@click="handleExpand"> {{ $t('message.codegen.expand') }} </el-button>
+						<el-button type="primary" icon="ele-Fold" @@click="handleFold"> {{ $t('message.codegen.fold') }} </el-button>
 					</el-button-group>
 				</template>
 				<template #toolbar_tools> </template>
@@ -137,7 +137,7 @@
 						@::height="60"
 						@:trigger="hover">
 						@:<template #reference>
-							@:<el-tag>查看文件</el-tag>
+							@:<el-tag>{{ $t('message.codegen.seeFile') }}</el-tag>
 						@:</template>
 						@:<template #default>
 							@:<el-image
@@ -149,7 +149,7 @@
 								@:preview-teleported=""/>
 						@:</template>
 					@:</el-popover>
-					@:<el-tag v-else type="info">暂无文件</el-tag>
+					@:<el-tag v-else type="info">{{ $t('message.codegen.noFile') }}</el-tag>
 				@:</template>
 						} else if(@column.EffectType == "ForeignKey") {
 				@:<template #row_@(@column.LowerPropertyName)="{ row }">
@@ -161,8 +161,8 @@
 				@:</template>
 						} else if(@column.EffectType == "Switch") {
 				@:<template #row_@(@column.LowerPropertyName)="{ row }">
-					@:<el-tag v-if="row.@(@column.LowerPropertyName)"> 是 </el-tag>
-					@:<el-tag type="danger" v-else> 否 </el-tag>
+					@:<el-tag v-if="row.@(@column.LowerPropertyName)"> {{ $t('message.codegen.yes') }} </el-tag>
+					@:<el-tag type="danger" v-else> {{ $t('message.codegen.no') }} </el-tag>
 				@:</template>
 						} else if(@column.EffectType == "ConstSelector") {
 				@:<template #row_@(@column.LowerPropertyName)="{ row }">
@@ -188,10 +188,10 @@
 						<el-button icon="ele-Printer" size="small" text type="primary" @@click="handlePrint(row)" v-auth="'@(@Model.LowerClassName)/print'" />
 					</el-tooltip>
 					}
-					<el-tooltip content="编辑" placement="top">
+					<el-tooltip :content="$t('message.codegen.edit')" placement="top">
 						<el-button icon="ele-Edit" size="small" text type="primary" @@click="handleEdit(row)" v-auth="'@(@Model.LowerClassName)/update'" />
 					</el-tooltip>
-					<el-tooltip content="删除" placement="top">
+					<el-tooltip :content="$t('message.codegen.delete')"  placement="top">
 						<el-button icon="ele-Delete" size="small" text type="danger" @@click="handleDelete(row)" v-auth="'@(@Model.LowerClassName)/delete'" />
 					</el-tooltip>
 				</template>
@@ -212,6 +212,7 @@ import { useVxeTable } from '/@@/hooks/useVxeTableOptionsHook';
 import { Local } from '/@@/utils/storage';
 import EditDialog from '/@@/views/@(@Model.PagePath)/@(@Model.LowerClassName)/component/edit.vue';
 import ModifyRecord from '/@@/components/table/modifyRecord.vue';
+import { useI18n } from 'vue-i18n';
 
 @if(@Model.TableField.Any(x=>x.EffectType == "DatePicker")){
 @://日期控件
@@ -243,6 +244,7 @@ foreach (var column in Model.QueryWhetherList){
 }
 }
 // 子窗口对象
+const { t } = useI18n();
 const xGrid = ref<VxeGridInstance>();
 const editDialogRef = ref<InstanceType<typeof EditDialog>>();
 const userStore = useUserInfo();
@@ -301,40 +303,40 @@ const checkTableColumnVisible = (tableColumnName: any) => {
 }
 	{
 		id: '@(@Model.ClassName)',
-		name: '@(@Model.BusName)',
+		name: t('message.@Model.LowerClassName.@Model.LowerClassName'),
 		columns: [
-			{ type: 'seq', title: '序号', width: 60, fixed: 'left' },
+			{ type: 'seq', title: t('message.codegen.number'), width: 60, fixed: 'left' },
 			@foreach (var column in Model.TableField) {
 				var whethersortable =column.WhetherSortable == "Y" ? "sortable: true" : "sortable: false";
 				var treetable =((Model.TabType == "Tree"||Model.TabType == "OnlyTree")&&column.ColumnName==Model.TreeName) ? ", treeNode: true, align: 'left'" : "";
 				if(@column.WhetherTable == "Y") {
 					if(@column.EffectType == "Upload" || @column.EffectType == "ForeignKey" || @column.EffectType == "ApiTreeSelector" || @column.EffectType == "Switch" || @column.EffectType == "ConstSelector") {
 						if(@column.EffectType == "Upload") {
-			@:{ visible: checkTableColumnVisible('@(@Model.LowerClassName):@(@column.LowerPropertyName)'), field: '@column.LowerPropertyName', title: '@column.ColumnComment', minWidth: 100, showOverflow: 'tooltip', slots: { default: 'row_@column.LowerPropertyName' } @treetable, @whethersortable },
+			@:{ visible: checkTableColumnVisible('@(@Model.LowerClassName):@(@column.LowerPropertyName)'), field: '@column.LowerPropertyName', title: t('message.@Model.LowerClassName.@column.LowerPropertyName'), minWidth: 100, showOverflow: 'tooltip', slots: { default: 'row_@column.LowerPropertyName' } @treetable, @whethersortable },
 						} else if(@column.EffectType == "ForeignKey") {
-			@:{ visible: checkTableColumnVisible('@(@Model.LowerClassName):@(@column.LowerPropertyName)'), field: '@column.LowerPropertyName', title: '@column.ColumnComment', minWidth: 100, showOverflow: 'tooltip', slots: { default: 'row_@column.LowerPropertyName' } @treetable, @whethersortable },
+			@:{ visible: checkTableColumnVisible('@(@Model.LowerClassName):@(@column.LowerPropertyName)'), field: '@column.LowerPropertyName', title: t('message.@Model.LowerClassName.@column.LowerPropertyName'), minWidth: 100, showOverflow: 'tooltip', slots: { default: 'row_@column.LowerPropertyName' } @treetable, @whethersortable },
 						} else if(@column.EffectType == "ApiTreeSelector") {
-			@:{ visible: checkTableColumnVisible('@(@Model.LowerClassName):@(@column.LowerPropertyName)'), field: '@column.LowerPropertyName', title: '@column.ColumnComment', minWidth: 100, showOverflow: 'tooltip', slots: { default: 'row_@column.LowerPropertyName' } @treetable, @whethersortable },
+			@:{ visible: checkTableColumnVisible('@(@Model.LowerClassName):@(@column.LowerPropertyName)'), field: '@column.LowerPropertyName', title: t('message.@Model.LowerClassName.@column.LowerPropertyName'), minWidth: 100, showOverflow: 'tooltip', slots: { default: 'row_@column.LowerPropertyName' } @treetable, @whethersortable },
 						} else if(@column.EffectType == "Switch") {
-			@:{ visible: checkTableColumnVisible('@(@Model.LowerClassName):@(@column.LowerPropertyName)'), field: '@column.LowerPropertyName', title: '@column.ColumnComment', minWidth: 100, showOverflow: 'tooltip', slots: { default: 'row_@column.LowerPropertyName' } @treetable, @whethersortable },
+			@:{ visible: checkTableColumnVisible('@(@Model.LowerClassName):@(@column.LowerPropertyName)'), field: '@column.LowerPropertyName', title: t('message.@Model.LowerClassName.@column.LowerPropertyName'), minWidth: 100, showOverflow: 'tooltip', slots: { default: 'row_@column.LowerPropertyName' } @treetable, @whethersortable },
 						} else if(@column.EffectType == "ConstSelector") {
-			@:{ visible: checkTableColumnVisible('@(@Model.LowerClassName):@(@column.LowerPropertyName)'), field: '@column.LowerPropertyName', title: '@column.ColumnComment', minWidth: 100, showOverflow: 'tooltip', slots: { default: 'row_@column.LowerPropertyName' } @treetable, @whethersortable },
+			@:{ visible: checkTableColumnVisible('@(@Model.LowerClassName):@(@column.LowerPropertyName)'), field: '@column.LowerPropertyName', title: t('message.@Model.LowerClassName.@column.LowerPropertyName'), minWidth: 100, showOverflow: 'tooltip', slots: { default: 'row_@column.LowerPropertyName' } @treetable, @whethersortable },
 						}
 					} else if(@column.EffectType == "DictSelector") {
-			@:{ visible: checkTableColumnVisible('@(@Model.LowerClassName):@(@column.LowerPropertyName)'), field: '@column.LowerPropertyName', title: '@column.ColumnComment', minWidth: 100, showOverflow: 'tooltip', slots: { default: 'row_@column.LowerPropertyName' } @treetable, @whethersortable },
+			@:{ visible: checkTableColumnVisible('@(@Model.LowerClassName):@(@column.LowerPropertyName)'), field: '@column.LowerPropertyName', title: t('message.@Model.LowerClassName.@column.LowerPropertyName'), minWidth: 100, showOverflow: 'tooltip', slots: { default: 'row_@column.LowerPropertyName' } @treetable, @whethersortable },
 					} else if(@column.EffectType == "EnumSelector") {
-			@:{ visible: checkTableColumnVisible('@(@Model.LowerClassName):@(@column.LowerPropertyName)'), field: '@column.LowerPropertyName', title: '@column.ColumnComment', minWidth: 100, showOverflow: 'tooltip', slots: { default: 'row_@column.LowerPropertyName' } @treetable, @whethersortable },
+			@:{ visible: checkTableColumnVisible('@(@Model.LowerClassName):@(@column.LowerPropertyName)'), field: '@column.LowerPropertyName', title: t('message.@Model.LowerClassName.@column.LowerPropertyName'), minWidth: 100, showOverflow: 'tooltip', slots: { default: 'row_@column.LowerPropertyName' } @treetable, @whethersortable },
 					} else if(@column.EffectType == "DatePicker") {
-			@:{ visible: checkTableColumnVisible('@(@Model.LowerClassName):@(@column.LowerPropertyName)'), field: '@column.LowerPropertyName', title: '@column.ColumnComment', minWidth: 100, showOverflow: 'tooltip', formatter: ({ cellValue }) => formatDate(new Date(cellValue), 'YYYY-mm-dd HH:MM:SS'), @whethersortable },
+			@:{ visible: checkTableColumnVisible('@(@Model.LowerClassName):@(@column.LowerPropertyName)'), field: '@column.LowerPropertyName', title: t('message.@Model.LowerClassName.@column.LowerPropertyName'), minWidth: 100, showOverflow: 'tooltip', formatter: ({ cellValue }) => formatDate(new Date(cellValue), 'YYYY-mm-dd HH:MM:SS'), @whethersortable },
 					} else {
-			@:{ visible: checkTableColumnVisible('@(@Model.LowerClassName):@(@column.LowerPropertyName)'), field: '@column.LowerPropertyName', title: '@column.ColumnComment', minWidth: 100, showOverflow: 'tooltip' @treetable, @whethersortable},
+			@:{ visible: checkTableColumnVisible('@(@Model.LowerClassName):@(@column.LowerPropertyName)'), field: '@column.LowerPropertyName', title: t('message.@Model.LowerClassName.@column.LowerPropertyName'), minWidth: 100, showOverflow: 'tooltip' @treetable, @whethersortable},
 					}
 				}
 			}
 			@if(@Model.TableField.Any(t => t.ColumnName == "CreateTime") && @Model.TableField.Any(t => t.ColumnName == "UpdateTime") && @Model.TableField.Any(t => t.ColumnName == "CreateUserId")){
-			@:{ field: 'record',title: '修改记录', width: 100, showOverflow: 'tooltip', slots: { default: 'row_record' } },
+			@:{ field: 'record',title: t('message.codegen.record'), width: 100, showOverflow: 'tooltip', slots: { default: 'row_record' } },
 			}
-			{ field: 'buttons',title: '操作', fixed: 'right', width: 180, showOverflow: true, slots: { default: 'row_buttons' } },
+			{ field: 'buttons',title: t('message.codegen.action'), fixed: 'right', width: 180, showOverflow: true, slots: { default: 'row_buttons' } },
 		],
 	},
 	// vxeGrid配置参数(此处可覆写任何参数)，参考vxe-table官方文档
@@ -411,7 +413,7 @@ const resetQuery = async () => {
 
 // 打开新增页面
 const handleAdd = () => {
-	state.title = '添加@(@Model.BusName)';
+	state.title = t('message.codegen.add')+t('message.@Model.LowerClassName.@Model.LowerClassName')  ;
 	let data = {
 	[state.key]: state.val,
 	@foreach (var column in Model.TableField){
@@ -430,14 +432,14 @@ const handleAdd = () => {
 
 // 打开编辑页面
 const handleEdit = (row: any) => {
-	state.title = '编辑@(@Model.BusName)';
+	state.title = t('message.codegen.edit')+t('message.@Model.LowerClassName.@Model.LowerClassName')  ;
 	editDialogRef.value?.openDialog(row);
 };
 
 @if(@Model.PrintType != "off") {
 @:// 打开打印页面
 @:const handlePrint = async (row: any) => {
-	@:state.title = '打印@(@Model.BusName)';
+	@:state.title = t('message.codegen.print')+t('message.@Model.LowerClassName.@Model.LowerClassName')  ;
 	@if(@Model.PrintType != "off"){
 	if (@Model.IsApiService) {
 	@:var res = await getAPI(SysPrintApi).apiSysPrintPrintNameGet('@Model.PrintName');
@@ -460,9 +462,9 @@ const handleEdit = (row: any) => {
 
 // 删除
 const handleDelete = (row: any) => {
-	ElMessageBox.confirm(`确定删除@(@Model.BusName)：【${row.id}】?`, '提示', {
-		confirmButtonText: '确定',
-		cancelButtonText: '取消',
+	ElMessageBox.confirm(t('message.codegen.confirmDelete')+t('message.@Model.LowerClassName.@Model.LowerClassName')+`：【${row.id}】?`, t('message.codegen.tips'), {
+		confirmButtonText:  t('message.codegen.submit'),
+		cancelButtonText:  t('message.codegen.cancel'),
 		type: 'warning',
 	}).then(async () => {
 		@if (@Model.IsApiService) {
@@ -471,7 +473,7 @@ const handleDelete = (row: any) => {
 		@:await delete@(@Model.ClassName)(row);
 		}
 		await handleQuery();
-		ElMessage.success('删除成功');
+		ElMessage.success(t('message.codegen.deleteSuccess'));
 	})
 	.catch(() => {});
 };
