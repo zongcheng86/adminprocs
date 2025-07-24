@@ -24,7 +24,7 @@ public class SysCodeGenTemplateSeedData : ISqlSugarEntitySeedData<SysCodeGenTemp
 			    ""Name"": ""web_api.ts.vm"",
 			    ""Type"": 1,
 			    ""SysFlag"": 1,
-			    ""IsDefault"": true,
+			    ""IsDefault"": false,
 			    ""OutputFile"": ""api/{PagePath}/{TableNameLower}.ts"",
 			    ""Describe"": ""(WEB)接口请求"",
 			    ""OrderNo"": 100,
@@ -240,7 +240,24 @@ public class SysCodeGenTemplateSeedData : ISqlSugarEntitySeedData<SysCodeGenTemp
 			    ""UpdateUserName"": null,
 			    ""IsDelete"": false,
 			    ""Id"": 1300000000215
-			  }
+			  },
+				{
+			    ""Name"": ""web_views_language.ts.vm"",
+			    ""Type"": 1,
+			    ""SysFlag"": 1,
+			    ""IsDefault"": true,
+			    ""OutputFile"": ""i18n/pages/{TableNameLower}/zh-CN.ts"",
+			    ""Describe"": ""(WEB)多语言模板,默认数据库中文备注,其他语言自己用AI替换"",
+			    ""OrderNo"": 100,
+			    ""CreateTime"": ""1900-01-01 00:00:00"",
+			    ""UpdateTime"": ""2025-01-13 23:02:29"",
+			    ""CreateUserId"": null,
+			    ""CreateUserName"": null,
+			    ""UpdateUserId"": null,
+			    ""UpdateUserName"": null,
+			    ""IsDelete"": false,
+			    ""Id"": 1300000000216
+			  },
 			]
         ";
         var records = JSON.Deserialize<List<SysCodeGenTemplate>>(recordList);

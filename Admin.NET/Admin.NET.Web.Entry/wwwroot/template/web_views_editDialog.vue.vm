@@ -33,8 +33,8 @@
 					if (@column.WhetherAddUpdate == "Y"){
 					if(@column.EffectType == "ForeignKey"){
 					@:<el-col :xs="24" :sm="12" :md="12" :lg="12" :xl="12" class="mb20">
-						@:<el-form-item label="@column.ColumnComment" prop="@(@column.LowerPropertyName)">
-							@:<el-select clearable filterable v-model="state.ruleForm.@(@column.LowerPropertyName)" placeholder="请选择@(@column.ColumnComment)">
+						@:<el-form-item :label="$t('message.@Model.LowerClassName.@column.LowerPropertyName')" prop="@(@column.LowerPropertyName)">
+                            @:<el-select clearable filterable v-model="state.ruleForm.@(@column.LowerPropertyName)" :placeholder="$t('message.codegen.pleaseChoose')  + $t('message.@Model.LowerClassName.@column.LowerPropertyName')">
 							@if(column.NetType.StartsWith("int")||column.NetType.StartsWith("long")){
 								@:<el-option v-for="(item,index) in @LowerFirstLetter(@column.FkEntityName)@(@column.PropertyName)DropdownList" :key="index" :value="parseInt(item.value)" :label="item.label" />	
 							}
@@ -49,11 +49,11 @@
 					</el-col>
 					}else if(@column.EffectType == "ApiTreeSelector"){
 					@:<el-col :xs="24" :sm="12" :md="12" :lg="12" :xl="12" class="mb20">
-						@:<el-form-item label="@column.ColumnComment" prop="@(@column.LowerPropertyName)">
+						@:<el-form-item :label="$t('message.@Model.LowerClassName.@column.LowerPropertyName')" prop="@(@column.LowerPropertyName)">
 							<el-cascader
 								@:options="@LowerFirstLetter(@column.FkEntityName)TreeData"
 								@:props="{ checkStrictly: true, emitPath: false, value: '@LowerFirstLetter(@column.ValueColumn)', label: '@LowerFirstLetter(@column.DisplayColumn)' }"
-								placeholder="请选择@(column.ColumnComment)"
+								:placeholder="$t('message.codegen.pleaseChoose')  + $t('message.@Model.LowerClassName.@column.LowerPropertyName')"
 								clearable=""
 								class="w100"
 								v-model="state.ruleForm.@(@column.LowerPropertyName)"
@@ -67,20 +67,20 @@
 					</el-col>
 					}else if(@column.EffectType == "Input"){
 					@:<el-col :xs="24" :sm="12" :md="12" :lg="12" :xl="12" class="mb20">
-						@:<el-form-item label="@column.ColumnComment" prop="@(@column.LowerPropertyName)">
-							@:<el-input v-model="state.ruleForm.@(@column.LowerPropertyName)" autocomplete="new-password" placeholder="请输入@(@column.ColumnComment)" maxlength="@(@column.ColumnLength)" show-word-limit clearable />
+						@:<el-form-item :label="$t('message.@Model.LowerClassName.@column.LowerPropertyName')" prop="@(@column.LowerPropertyName)">
+							@:<el-input v-model="state.ruleForm.@(@column.LowerPropertyName)" autocomplete="new-password"  :placeholder="$t('message.codegen.pleaseInput') + $t('message.@Model.LowerClassName.@column.LowerPropertyName')"  maxlength="@(@column.ColumnLength)" show-word-limit clearable />
 						</el-form-item>
 					</el-col>
 					}else if(@column.EffectType == "InputNumber"){
 					@:<el-col :xs="24" :sm="12" :md="12" :lg="12" :xl="12" class="mb20">
-						@:<el-form-item label="@column.ColumnComment" prop="@(@column.LowerPropertyName)">
-							@:<el-input-number v-model="state.ruleForm.@(@column.LowerPropertyName)" placeholder="请输入@(@column.ColumnComment)" clearable />
+						@:<el-form-item :label="$t('message.@Model.LowerClassName.@column.LowerPropertyName')" prop="@(@column.LowerPropertyName)">
+							@:<el-input-number v-model="state.ruleForm.@(@column.LowerPropertyName)" :placeholder="$t('message.codegen.pleaseInput') + $t('message.@Model.LowerClassName.@column.LowerPropertyName')" clearable />
 						</el-form-item>
 					</el-col>
 					}else if(@column.EffectType == "InputTextArea"){
 					@:<el-col :xs="24" :sm="24" :md="24" :lg="24" :xl="24" class="mb20">
-						@:<el-form-item label="@column.ColumnComment" prop="@(@column.LowerPropertyName)">
-							@:<el-input v-model="state.ruleForm.@(@column.LowerPropertyName)" autocomplete="new-password" placeholder="请输入@(@column.ColumnComment)" type="textarea"
+						@:<el-form-item :label="$t('message.@Model.LowerClassName.@column.LowerPropertyName')" prop="@(@column.LowerPropertyName)">
+							@:<el-input v-model="state.ruleForm.@(@column.LowerPropertyName)" autocomplete="new-password" :placeholder="$t('message.codegen.pleaseInput') + $t('message.@Model.LowerClassName.@column.LowerPropertyName')" type="textarea"
 							@if(@column.ColumnLength>0){
 							 @:maxlength="@(@column.ColumnLength)"
 							}
@@ -89,23 +89,23 @@
 					</el-col>
 					}else if(@column.EffectType == "DictSelector"){
 					@:<el-col :xs="24" :sm="12" :md="12" :lg="12" :xl="12" class="mb20">
-						@:<el-form-item label="@column.ColumnComment" prop="@(@column.LowerPropertyName)">
-							@:<el-select clearable v-model="state.ruleForm.@(@column.LowerPropertyName)" placeholder="请选择@(@column.ColumnComment)">
+						@:<el-form-item :label="$t('message.@Model.LowerClassName.@column.LowerPropertyName')" prop="@(@column.LowerPropertyName)">
+							@:<el-select clearable v-model="state.ruleForm.@(@column.LowerPropertyName)" :placeholder="$t('message.codegen.pleaseChoose') + $t('message.@Model.LowerClassName.@column.LowerPropertyName')">
 								@:<el-option v-for="(item,index) in dl('@(@column.DictTypeCode)')"  :key="index" :value="@(@column.NetType.StartsWith("string") ? "item.code" : "Number(item.value)")" :label="`${item.label||''} [${item.code}] ${item.value}`"></el-option>
 							</el-select>
 						</el-form-item>
 					</el-col>
 					}else if(@column.EffectType == "ConstSelector"){
 					@:<el-col :xs="24" :sm="12" :md="12" :lg="12" :xl="12" class="mb20">
-						@:<el-form-item label="@column.ColumnComment" prop="@(@column.LowerPropertyName)">
-							@:<el-select clearable v-model="state.ruleForm.@(@column.LowerPropertyName)" placeholder="请选择@(@column.ColumnComment)">
+						@:<el-form-item :label="$t('message.@Model.LowerClassName.@column.LowerPropertyName')" prop="@(@column.LowerPropertyName)">
+							@:<el-select clearable v-model="state.ruleForm.@(@column.LowerPropertyName)" :placeholder="$t('message.codegen.pleaseChoose') + $t('message.@Model.LowerClassName.@column.LowerPropertyName')">
 								@:<el-option v-for="(item,index) in getConstType('@column.DictTypeCode')" :key="index" :label="item.name" :value="@(@column.NetType.StartsWith("string") ? "item.code" : "Number(item.value)")">{{ item.name }}</el-option>
 							</el-select>
 						</el-form-item>
 					</el-col>
 					}else if(@column.EffectType == "Switch"){
 					@:<el-col :xs="24" :sm="12" :md="12" :lg="12" :xl="12" class="mb20">
-						@:<el-form-item label="@column.ColumnComment" prop="@(@column.LowerPropertyName)">
+						@:<el-form-item :label="$t('message.@Model.LowerClassName.@column.LowerPropertyName')" prop="@(@column.LowerPropertyName)">
 							@:<el-switch v-model="state.ruleForm.@(@column.LowerPropertyName)" 
 							@if(@column.NetType.StartsWith("int")){
 							@::active-value="1" :inactive-value="0"
@@ -113,18 +113,18 @@
 							@if(@column.NetType.StartsWith("string")){
 							@:active-value="1" inactive-value="0"
 							}
-							@:active-text="是" inactive-text="否" />
+							@::active-text="$t('message.codegen.yes')" :inactive-text="$t('message.codegen.no')" />
 						</el-form-item>
 					</el-col>
 					}else if(@column.EffectType == "DatePicker"){
 					@:<el-col :xs="24" :sm="12" :md="12" :lg="12" :xl="12" class="mb20">
-						@:<el-form-item label="@column.ColumnComment" prop="@(@column.LowerPropertyName)">
-							@:<el-date-picker v-model="state.ruleForm.@(@column.LowerPropertyName)" type="date" placeholder="@(@column.ColumnComment)" />
+						@:<el-form-item :label="$t('message.@Model.LowerClassName.@column.LowerPropertyName')" prop="@(@column.LowerPropertyName)">
+							@:<el-date-picker v-model="state.ruleForm.@(@column.LowerPropertyName)" type="date" :placeholder="$t('message.@Model.LowerClassName.@column.LowerPropertyName')" />
 						</el-form-item>
 					</el-col>
 					}else if(@column.EffectType == "Upload"){
 					@:<el-col :xs="24" :sm="12" :md="12" :lg="12" :xl="12" class="mb20">
-						@:<el-form-item label="@column.ColumnComment" prop="@(@column.LowerPropertyName)">
+						@:<el-form-item :label="$t('message.@Model.LowerClassName.@column.LowerPropertyName')" prop="@(@column.LowerPropertyName)">
 							@:<el-upload
 							@:list-type="picture-card"
 							@::show-file-list="false"
@@ -140,8 +140,8 @@
 					</el-col>
 					}else if(@column.EffectType == "EnumSelector"){
 					@:<el-col :xs="24" :sm="12" :md="12" :lg="12" :xl="12" class="mb20">
-						@:<el-form-item label="@column.ColumnComment" prop="@(@column.LowerPropertyName)">
-							@:<el-select clearable v-model="state.ruleForm.@(@column.LowerPropertyName)" placeholder="请选择@(@column.ColumnComment)">
+						@:<el-form-item :label="$t('message.@Model.LowerClassName.@column.LowerPropertyName')" prop="@(@column.LowerPropertyName)">
+							@:<el-select clearable v-model="state.ruleForm.@(@column.LowerPropertyName)" :placeholder="$t('message.codegen.pleaseChoose') + $t('message.@Model.LowerClassName.@column.LowerPropertyName')">
 								@:<el-option v-for="(item,index) in dl('@(@column.DictTypeCode)')" :key="index" :value="@(@column.NetType.StartsWith("string") ? "item.value" : "Number(item.value)")" :label="`${item.label||''} (${item.code}) [${item.value}]`"></el-option>
 							</el-select>
 						</el-form-item>
@@ -149,7 +149,7 @@
 					}else if(@column.EffectType == "RichTextEditor"){
 					//HJ:添加富文本插件
 					@:<el-col :xs="24" :sm="24" :md="24" :lg="24" :xl="24" class="mb20">
-						@:<el-form-item label="@column.ColumnComment" prop="@(@column.LowerPropertyName)">
+						@:<el-form-item :label="$t('message.@Model.LowerClassName.@column.LowerPropertyName')" prop="@(@column.LowerPropertyName)">
 							@:<Editor v-model:get-html="state.ruleForm.@(@column.LowerPropertyName)" />
 						</el-form-item>
 					</el-col>
@@ -162,8 +162,8 @@
 			</el-form>
 			<template #footer>
 				<span class="dialog-footer">
-					<el-button icon="ele-CircleCloseFilled" @@click="cancel">取 消</el-button>
-					<el-button type="primary" icon="ele-CircleCheckFilled" @@click="submit">确 定</el-button>
+					<el-button icon="ele-CircleCloseFilled" @@click="cancel">{{ $t('message.codegen.cancel') }}</el-button>
+					<el-button type="primary" icon="ele-CircleCheckFilled" @@click="submit">{{ $t('message.codegen.submit') }}</el-button>
 				</span>
 			</template>
 		</el-dialog>
@@ -175,6 +175,7 @@ import { ref,onMounted, reactive } from "vue";
 import { ElMessage } from "element-plus";
 import type { FormRules } from "element-plus";
 import { useUserInfo } from '/@@/stores/userInfo';
+import { useI18n } from 'vue-i18n';
 
 @if(@Model.TableField.Any(x=>x.EffectType == "RichTextEditor")){
 @://HJ:添加富文本插件
@@ -241,6 +242,7 @@ var props = defineProps({
 });
 // 父级传递来的函数，用于回调
 const emit = defineEmits(["reloadTable"]);
+const { t } = useI18n();
 const ruleFormRef = ref();
 const state = reactive({
 	isShowDialog: false,
@@ -270,7 +272,6 @@ const state = reactive({
 const rules = ref<FormRules>({
 	@foreach (var column in Model.TableField){
 	if(@column.WhetherAddUpdate == "Y"){
-	string triggerTip="请输入";
 		@if(@column.AnyRule){
 			@:@column.LowerPropertyName: [
 				@foreach(var rule in @column.RuleItems){
@@ -279,18 +280,18 @@ const rules = ref<FormRules>({
 					trigger="change";
 				}
 				if(rule.Type=="required"){
-					@:{required: true, message: '@(@triggerTip)@(@column.ColumnComment)!', trigger: '@(@trigger)',},
+					@:{required: true, message:t('message.codegen.pleaseInputTitle') +t('message.@Model.LowerClassName.@column.LowerPropertyName'), trigger: '@(@trigger)',},
 				}else if(rule.Type=="array"){
-					@:{ type: 'array', required: true, message: '请选择至少一种@(@column.ColumnComment)', trigger: 'change', },
+					@:{ type: 'array', required: true, message:"$t('message.codegen.pleaseInputTitle') + $t('message.@Model.LowerClassName.@column.LowerPropertyName')'" , trigger: 'change', },
 				}else if(rule.Type=="length"&&(column.EffectType=="Input"||column.EffectType == "InputTextArea")){
-					@:{ min: @(@rule.Min), max: @(@rule.Max), message: '长度应该是@(@rule.Min)到@(@rule.Max)', trigger: '@(@trigger)' },
+					@:{ min: @(@rule.Min), max: @(@rule.Max), message: t('message.codegen.length') + '@(@rule.Min) - @(@rule.Max)', trigger: '@(@trigger)' },
 				}else if(rule.Type=="pattern"){
-					@:{ pattern: @(@rule.Pattern), message: '@(@column.ColumnComment)', trigger: '@(@trigger)' },
+					@:{ pattern: @(@rule.Pattern), message: t('message.@Model.LowerClassName.@column.LowerPropertyName'), trigger: '@(@trigger)' },
 				}else if(rule.Type=="remote"){
 					@:{
 						@:asyncValidator: (rule, value, callback) => {
 							@:if (!value) {
-								@:callback(new Error("请输入@(@column.ColumnComment)"));
+								@:callback(new Error("$t('message.codegen.pleaseInput') + $t('message.@Model.LowerClassName.@column.LowerPropertyName')"));
 							@:}
 							@:let param = {
 								@:fieldValue: value,
@@ -300,10 +301,10 @@ const rules = ref<FormRules>({
 								@:if (res.data.result) {
 									@:callback();
 								@:} else {
-									@:callback(new Error("@(@column.ColumnComment)不可用"));
+									@:callback(new Error("'@(@column.ColumnComment)'+ $t('message.codegen.disable') "));
 								@:}
 							@:}).finally(() => {
-								@:callback(new Error("发生错误了!"));
+								@:callback(new Error("$t('message.codegen.error')"));
 							@:});
 						@:}, trigger: '@(@trigger)'
 					@:},
