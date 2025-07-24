@@ -79,7 +79,7 @@ public class SysLogOpService : IDynamicApiController, ITransient
         if (logOpList == null || logOpList.Count < 1)
             throw Oops.Oh("日志数据为空，导出已取消");
 
-        var res = await ((IExcelExporter)new ExcelExporter()).ExportAsByteArray(logOpList);
+        var res = await new ExcelExporter().ExportAsByteArray(logOpList);
         return new FileStreamResult(new MemoryStream(res), "application/octet-stream") { FileDownloadName = DateTime.Now.ToString("yyyyMMddHHmm") + "操作日志.xlsx" };
     }
 

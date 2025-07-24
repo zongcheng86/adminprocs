@@ -191,9 +191,7 @@ public static class CommonHelper
     /// <returns></returns>
     public static async Task<IActionResult> ExportExcelTemplate<T>(string fileName = null) where T : class, new()
     {
-        var importer = new ExcelImporter();
-        var res = await importer.GenerateTemplateBytes<T>();
-
+        var res = await new ExcelImporter().GenerateTemplateBytes<T>();
         return new FileContentResult(res, "application/octet-stream") { FileDownloadName = $"{(string.IsNullOrEmpty(fileName) ? typeof(T).Name : fileName)}.xlsx" };
     }
 
@@ -203,9 +201,7 @@ public static class CommonHelper
     /// <returns></returns>
     public static async Task<IActionResult> ExportExcelData<T>(ICollection<T> data, string fileName = null) where T : class, new()
     {
-        var export = new ExcelExporter();
-        var res = await export.ExportAsByteArray<T>(data);
-
+        var res = await new ExcelExporter().ExportAsByteArray<T>(data);
         return new FileContentResult(res, "application/octet-stream") { FileDownloadName = $"{(string.IsNullOrEmpty(fileName) ? typeof(T).Name : fileName)}.xlsx" };
     }
 
@@ -260,9 +256,8 @@ public static class CommonHelper
             }
             result.Add(newData);
         }
-        var export = new ExcelExporter();
-        var res = await export.ExportAsByteArray(result);
 
+        var res = await new ExcelExporter().ExportAsByteArray(result);
         return new FileContentResult(res, "application/octet-stream") { FileDownloadName = typeof(TTarget).Name + ".xlsx" };
     }
 
@@ -273,7 +268,7 @@ public static class CommonHelper
     /// <returns></returns>
     public static async Task<ICollection<T>> ImportExcelData<T>([Required] IFormFile file) where T : class, new()
     {
-        var res = await ((IImporter)new ExcelImporter()).Import<T>(file.OpenReadStream());
+        var res = await new ExcelImporter().Import<T>(file.OpenReadStream());
         if (!res.HasError) return res.Data;
 
         var message = string.Empty;
@@ -299,7 +294,7 @@ public static class CommonHelper
     public static async Task<ICollection<T>> ImportExcelData<T>([Required] IFormFile file, Func<ImportResult<T>, ImportResult<T>> importResultCallback = null) where T : class, new()
     {
         var resultStream = new MemoryStream();
-        var res = await ((IImporter)new ExcelImporter()).Import<T>(file.OpenReadStream(), resultStream, importResultCallback);
+        var res = await new ExcelImporter().Import<T>(file.OpenReadStream(), resultStream, importResultCallback);
         resultStream.Seek(0, SeekOrigin.Begin);
         if (!res.HasError) return res.Data;
 

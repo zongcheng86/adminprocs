@@ -138,8 +138,7 @@ public class SysPosService : IDynamicApiController, ITransient
         //var tFile = await sysFileService.UploadFile(new UploadFileInput { File = file });
         //var filePath = Path.Combine(App.WebHostEnvironment.WebRootPath, tFile.FilePath, tFile.Id.ToString() + tFile.Suffix);
 
-        IImporter importer = new ExcelImporter();
-        var res = await importer.Import<PosDto>(stream);
+        var res = await new ExcelImporter().Import<PosDto>(stream);
 
         //// 删除上传的临时文件（避免文件冗余）
         //await sysFileService.DeleteFile(new BaseIdInput { Id = tFile.Id });
@@ -162,12 +161,12 @@ public class SysPosService : IDynamicApiController, ITransient
         var posList = await _sysPosRep.AsQueryable()
             .WhereIF(!string.IsNullOrWhiteSpace(input.Name), u => u.Name == input.Name)
             .WhereIF(!string.IsNullOrWhiteSpace(input.Code), u => u.Code == input.Code)
-            .OrderBy(u => u.CreateTime, OrderByType.Desc)
+            .OrderBy(u => u.Name, OrderByType.Desc)
             .Select<PosDto>().ToListAsync();
         if (posList == null || posList.Count < 1)
             throw Oops.Oh("数据为空，导出已取消");
 
-        var res = await ((IExcelExporter)new ExcelExporter()).ExportAsByteArray(posList);
+        var res = await new ExcelExporter().ExportAsByteArray(posList);
         return new FileStreamResult(new MemoryStream(res), "application/octet-stream") { FileDownloadName = DateTime.Now.ToString("yyyyMMddHHmm") + "职位列表.xlsx" };
     }
 
@@ -177,8 +176,7 @@ public class SysPosService : IDynamicApiController, ITransient
     /// <returns></returns>
     public async Task<IActionResult> DownloadTemplate()
     {
-        IImporter Importer = new ExcelImporter();
-        var res = await Importer.GenerateTemplateBytes<PosDto>();
+        var res = await new ExcelImporter().GenerateTemplateBytes<PosDto>();
         return new FileStreamResult(new MemoryStream(res), "application/octet-stream") { FileDownloadName = "职位导入模板.xlsx" };
     }
 }

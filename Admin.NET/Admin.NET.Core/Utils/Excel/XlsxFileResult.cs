@@ -28,10 +28,8 @@ public class XlsxFileResult<T> : XlsxFileResultBase where T : class, new()
 
     public override async Task ExecuteResultAsync(ActionContext context)
     {
-        var exporter = new ExcelExporter();
-        var bytes = await exporter.ExportAsByteArray(Data);
-        var fs = new MemoryStream(bytes);
-        await DownloadExcelFileAsync(context, fs, FileDownloadName);
+        var res = await new ExcelExporter().ExportAsByteArray(Data);
+        await DownloadExcelFileAsync(context, new MemoryStream(res), FileDownloadName);
     }
 }
 

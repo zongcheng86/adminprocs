@@ -63,9 +63,8 @@ public class ExcelHelper
     /// <returns></returns>
     public static IActionResult ExportData(dynamic list, string fileName = "导入记录")
     {
-        var exporter = new ExcelExporter();
-        var fs = new MemoryStream(exporter.ExportAsByteArray(list).GetAwaiter().GetResult());
-        return new XlsxFileResult(stream: fs, fileDownloadName: $"{fileName}-{DateTime.Now:yyyy-MM-dd_HHmmss}");
+        var res = new ExcelExporter().ExportAsByteArray(list).GetAwaiter().GetResult();
+        return new XlsxFileResult(stream: new MemoryStream(res), fileDownloadName: $"{fileName}-{DateTime.Now:yyyy-MM-dd_HHmmss}");
     }
 
     /// <summary>

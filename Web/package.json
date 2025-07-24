@@ -48,7 +48,6 @@
 		"js-table2excel": "^1.1.2",
 		"json-editor-vue": "^0.18.1",
 		"jsplumb": "^2.15.6",
-		"jwchat": "^2.0.3",
 		"lodash-es": "^4.17.21",
 		"magic-string": "^0.30.17",
 		"md-editor-v3": "^5.8.2",
@@ -84,7 +83,7 @@
 		"vue-signature-pad": "^3.0.2",
 		"vue3-tree-org": "^4.2.2",
 		"vxe-pc-ui": "^4.7.24",
-		"vxe-table": "^4.14.5",
+		"vxe-table": "^4.14.6",
 		"xe-utils": "^3.7.8",
 		"xlsx-js-style": "^1.2.0"
 	},

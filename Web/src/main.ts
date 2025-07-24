@@ -21,9 +21,6 @@ import VForm3 from 'vform3-builds';
 import 'vform3-builds/dist/designer.style.css';
 // Vxe-Table
 import { setupVXETable } from '/@/hooks/setupVXETableHook';
-// IM聊天框
-import JwChat from 'jwchat';
-import 'jwchat/lib/style.css';
 // 自定义字典组件
 import sysDict from '/@/components/sysDict/sysDict.vue';
 // AI组件
@@ -39,4 +36,4 @@ other.elSvg(app);
 // 注册全局字典组件
 app.component('GSysDict', sysDict);
 
-app.use(pinia).use(i18n).use(router).use(ElementPlus).use(setupVXETable).use(VueGridLayout).use(VForm3).use(VueSignaturePad).use(vue3TreeOrg).use(JwChat).use(ElementPlusX).mount('#app');
+app.use(pinia).use(i18n).use(router).use(ElementPlus).use(setupVXETable).use(VueGridLayout).use(VForm3).use(VueSignaturePad).use(vue3TreeOrg).use(ElementPlusX).mount('#app');

@@ -36,9 +36,9 @@ public class SysProcService : IDynamicApiController, ITransient
             headers.Add(val.Key.ToUpper(), new Tuple<string, int>(val.Value, index));
             index++;
         }
-        var excelExporter = new ExcelExporter();
-        var da = await excelExporter.ExportAsByteArray(dt, new ProcExporterHeaderFilter(headers));
-        return new FileContentResult(da, "application/octet-stream") { FileDownloadName = input.ProcId + ".xlsx" };
+
+        var res = await new ExcelExporter().ExportAsByteArray(dt, new ProcExporterHeaderFilter(headers));
+        return new FileContentResult(res, "application/octet-stream") { FileDownloadName = input.ProcId + ".xlsx" };
     }
 
     /// <summary>
@@ -52,10 +52,9 @@ public class SysProcService : IDynamicApiController, ITransient
         var db = _db.AsTenant().GetConnectionScope(input.ConfigId);
         var dt = await db.Ado.UseStoredProcedure().GetDataTableAsync(input.ProcId, input.ProcParams);
 
-        var excelExporter = new ExcelExporter();
-        string template = AppDomain.CurrentDomain.BaseDirectory + "/wwwroot/template/" + input.Template + ".xlsx";
-        var bs = await excelExporter.ExportBytesByTemplate(dt, template);
-        return new FileContentResult(bs, "application/octet-stream") { FileDownloadName = input.ProcId + ".xlsx" };
+        var template = AppDomain.CurrentDomain.BaseDirectory + "/wwwroot/template/" + input.Template + ".xlsx";
+        var res = await new ExcelExporter().ExportBytesByTemplate(dt, template);
+        return new FileContentResult(res, "application/octet-stream") { FileDownloadName = input.ProcId + ".xlsx" };
     }
 
     /// <summary>
