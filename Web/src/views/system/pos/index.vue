@@ -271,6 +271,7 @@ const uploadFile = async () => {
 	await getAPI(SysPosApi).apiSysPosImportPostForm(state.fileList[0].raw);
 	handleQuery();
 	ElMessage.success('上传成功');
+	state.fileList = [];
 	options.loading = false;
 };
 

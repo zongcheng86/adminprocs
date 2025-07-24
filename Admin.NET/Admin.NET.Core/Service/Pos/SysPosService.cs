@@ -131,11 +131,19 @@ public class SysPosService : IDynamicApiController, ITransient
     [DisplayName("导入职位")]
     public async Task Import([Required] IFormFile file)
     {
-        var tFile = await App.GetRequiredService<SysFileService>().UploadFile(new UploadFileInput { File = file });
-        var filePath = Path.Combine(App.WebHostEnvironment.WebRootPath, tFile.FilePath, tFile.Id.ToString() + tFile.Suffix);
+        using MemoryStream stream = new();
+        await file.CopyToAsync(stream);
+
+        //var sysFileService = App.GetRequiredService<SysFileService>();
+        //var tFile = await sysFileService.UploadFile(new UploadFileInput { File = file });
+        //var filePath = Path.Combine(App.WebHostEnvironment.WebRootPath, tFile.FilePath, tFile.Id.ToString() + tFile.Suffix);
 
         IImporter importer = new ExcelImporter();
-        var res = await importer.Import<PosDto>(filePath);
+        var res = await importer.Import<PosDto>(stream);
+
+        //// 删除上传的临时文件（避免文件冗余）
+        //await sysFileService.DeleteFile(new BaseIdInput { Id = tFile.Id });
+
         if (res == null || res.Exception != null)
             throw Oops.Oh(res.Exception);
 
