@@ -9,7 +9,7 @@ namespace Admin.NET.Core.Service;
 /// <summary>
 /// 系统报表分组服务
 /// </summary>
-[ApiDescriptionSettings(Order = 500, Description = "报表分组")]
+[ApiDescriptionSettings(Order = 245, Description = "报表分组")]
 public class SysReportGroupService : IDynamicApiController, ITransient
 {
     private readonly SqlSugarRepository<SysReportGroup> _reportGroupRep;

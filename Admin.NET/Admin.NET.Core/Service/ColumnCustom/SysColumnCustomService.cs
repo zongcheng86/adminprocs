@@ -12,7 +12,7 @@ namespace Admin.NET.Core.Service;
 /// <param name="rep"></param>
 /// <param name="um"></param>
 /// <param name="cache"></param>
-[ApiDescriptionSettings(Order = 440, Description = "代码生成模板配置")]
+[ApiDescriptionSettings(Order = 245, Description = "代码生成模板配置")]
 public class SysColumnCustomService(SqlSugarRepository<SysColumnCustom> rep, UserManager um, SysCacheService cache) : IDynamicApiController, ITransient
 {
     /// <summary>

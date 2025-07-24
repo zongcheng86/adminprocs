@@ -122,4 +122,55 @@ public class SysPosService : IDynamicApiController, ITransient
 
         await _sysPosRep.DeleteByIdAsync(input.Id);
     }
+
+    /// <summary>
+    /// 导入职位 🔖
+    /// </summary>
+    /// <param name="file"></param>
+    /// <returns></returns>
+    [DisplayName("导入职位")]
+    public async Task Import([Required] IFormFile file)
+    {
+        var tFile = await App.GetRequiredService<SysFileService>().UploadFile(new UploadFileInput { File = file });
+        var filePath = Path.Combine(App.WebHostEnvironment.WebRootPath, tFile.FilePath, tFile.Id.ToString() + tFile.Suffix);
+
+        IImporter importer = new ExcelImporter();
+        var res = await importer.Import<PosDto>(filePath);
+        if (res == null || res.Exception != null)
+            throw Oops.Oh(res.Exception);
+
+        var importData = res.Data.ToList();
+        // 按照编码条件进行批量更新或者新增
+        await _sysPosRep.Context.Storageable(importData.Adapt<List<SysPos>>()).WhereColumns(u => u.Code).ExecuteCommandAsync();
+    }
+
+    /// <summary>
+    /// 导出职位 🔖
+    /// </summary>
+    /// <returns></returns>
+    [DisplayName("导出职位")]
+    public async Task<IActionResult> Export(PosInput input)
+    {
+        var posList = await _sysPosRep.AsQueryable()
+            .WhereIF(!string.IsNullOrWhiteSpace(input.Name), u => u.Name == input.Name)
+            .WhereIF(!string.IsNullOrWhiteSpace(input.Code), u => u.Code == input.Code)
+            .OrderBy(u => u.CreateTime, OrderByType.Desc)
+            .Select<PosDto>().ToListAsync();
+        if (posList == null || posList.Count < 1)
+            throw Oops.Oh("数据为空，导出已取消");
+
+        var res = await ((IExcelExporter)new ExcelExporter()).ExportAsByteArray(posList);
+        return new FileStreamResult(new MemoryStream(res), "application/octet-stream") { FileDownloadName = DateTime.Now.ToString("yyyyMMddHHmm") + "职位列表.xlsx" };
+    }
+
+    /// <summary>
+    /// 下载职位导入模板 🔖
+    /// </summary>
+    /// <returns></returns>
+    public async Task<IActionResult> DownloadTemplate()
+    {
+        IImporter Importer = new ExcelImporter();
+        var res = await Importer.GenerateTemplateBytes<PosDto>();
+        return new FileStreamResult(new MemoryStream(res), "application/octet-stream") { FileDownloadName = "职位导入模板.xlsx" };
+    }
 }

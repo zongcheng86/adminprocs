@@ -142,6 +142,7 @@ export default {
 		export: '导出',
 		dataImport: '数据导入',
 		template: '模板',
+		downloadTemplate: '下载模板',
 		import: '导入',
 		downloadError: '下载错误',
 		required: '不能为空',

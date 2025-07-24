@@ -11,7 +11,7 @@ namespace Admin.NET.Core.Service;
 /// <summary>
 /// 系统报表数据源服务
 /// </summary>
-[ApiDescriptionSettings(Order = 500, Description = "报表数据源")]
+[ApiDescriptionSettings(Order = 245, Description = "报表数据源")]
 public class SysReportDataSourceService : IDynamicApiController, ITransient
 {
     private readonly SqlSugarRepository<SysReportDataSource> _reportDataSourceRep;

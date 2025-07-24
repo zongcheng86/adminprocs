@@ -11,7 +11,7 @@ namespace Admin.NET.Core.Service;
 /// <summary>
 /// 系统报表配置服务
 /// </summary>
-[ApiDescriptionSettings(Order = 500, Description = "报表配置")]
+[ApiDescriptionSettings(Order = 245, Description = "报表配置")]
 public class SysReportConfigService : IDynamicApiController, ITransient
 {
     private readonly SqlSugarRepository<SysReportConfig> _reportConfigRep;

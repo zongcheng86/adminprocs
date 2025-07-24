@@ -4,12 +4,12 @@
 			<el-form :model="state.queryParams" ref="queryForm" :show-message="false" :inlineMessage="true" label-width="auto" style="flex: 1 1 0%">
 				<el-row :gutter="10">
 					<el-col class="mb5" :xs="24" :sm="12" :md="8" :lg="6" :xl="6">
-						<el-form-item label="职位名称" prop="name">
+						<el-form-item :label="$t('message.list.jobTitle')">
 							<el-input v-model="state.queryParams.name" :placeholder="$t('message.list.jobTitle')" clearable @keyup.enter.native="handleQuery(true)" />
 						</el-form-item>
 					</el-col>
 					<el-col class="mb5" :xs="24" :sm="12" :md="8" :lg="6" :xl="6">
-						<el-form-item label="职位编码" prop="code">
+						<el-form-item :label="$t('message.list.positionCode')">
 							<el-input v-model="state.queryParams.code" :placeholder="$t('message.list.positionCode')" clearable @keyup.enter.native="handleQuery(true)" />
 						</el-form-item>
 					</el-col>
@@ -32,6 +32,11 @@
 			<vxe-grid ref="xGrid" class="xGrid-style" v-bind="options" v-on="gridEvents">
 				<template #toolbar_buttons>
 					<el-button type="primary" icon="ele-Plus" @click="handleAdd" v-auth="'sysPos/add'"> {{ $t('message.list.add') }} </el-button>
+					<el-button-group type="primary" style="padding-left: 12px">
+						<el-button plain icon="ele-Upload" @click="importData" v-auth="'sysPos/import'"> {{ $t('message.list.import') }} </el-button>
+						<el-button plain icon="ele-Download" @click="exportData" v-auth="'sysPos/export'"> {{ $t('message.list.export') }} </el-button>
+						<el-button plain icon="ele-FolderOpened" @click="downloadTemplate"> {{ $t('message.list.downloadTemplate') }} </el-button>
+					</el-button-group>
 				</template>
 				<template #toolbar_tools> </template>
 				<template #empty>
@@ -69,10 +74,37 @@
 			</vxe-grid>
 		</el-card>
 
+		<el-dialog v-model="state.uploadVisible" :lock-scroll="false" draggable width="400px">
+			<template #header>
+				<div style="color: #fff">
+					<el-icon size="16" style="margin-right: 3px; display: inline; vertical-align: middle"> <ele-UploadFilled /> </el-icon>
+					<span> {{ $t('message.list.import') }} </span>
+				</div>
+			</template>
+			<div>
+				<el-upload ref="uploadRef" drag :auto-upload="false" :limit="1" :file-list="state.fileList" action="" :on-change="handleChange" accept=".xlsx">
+					<el-icon class="el-icon--upload">
+						<ele-UploadFilled />
+					</el-icon>
+					<div class="el-upload__text">将文件拖到此处，或<em>点击上传</em></div>
+					<template #tip>
+						<div class="el-upload__tip">请上传大小不超过 10MB 的文件</div>
+					</template>
+				</el-upload>
+			</div>
+			<template #footer>
+				<span class="dialog-footer">
+					<el-button icon="ele-CircleCloseFilled" @click="state.uploadVisible = false">{{ $t('message.list.cancelButtonText') }}</el-button>
+					<el-button type="primary" icon="ele-CircleCheckFilled" @click="uploadFile">{{ $t('message.list.confirmButtonText') }}</el-button>
+				</span>
+			</template>
+		</el-dialog>
+
 		<EditPos ref="editPosRef" :title="state.title" @handleQuery="handleQuery" />
 	</div>
 </template>
 
+<!-- 职位管理 -->
 <script lang="ts" setup name="sysPos">
 import { onMounted, reactive, ref } from 'vue';
 import { ElMessageBox, ElMessage } from 'element-plus';
@@ -81,6 +113,7 @@ import { useVxeTable } from '/@/hooks/useVxeTableOptionsHook';
 import { Local } from '/@/utils/storage';
 import { useI18n } from 'vue-i18n';
 import { auth } from '/@/utils/authFunction';
+import { downloadByData, getFileName } from '/@/utils/download';
 
 import EditPos from '/@/views/system/pos/component/editPos.vue';
 import ModifyRecord from '/@/components/table/modifyRecord.vue';
@@ -103,6 +136,8 @@ const state = reactive({
 	},
 	visible: false,
 	title: '',
+	uploadVisible: false,
+	fileList: [] as any,
 });
 
 // 本地存储参数
@@ -143,7 +178,7 @@ onMounted(() => {
 	state.localPageParam = Local.get(localPageParamKey) || state.localPageParam;
 });
 
-// 查询api
+// 查询分页api
 const handleQueryApi = async (page: VxeGridPropTypes.ProxyAjaxQueryPageParams, sort: VxeGridPropTypes.ProxyAjaxQuerySortCheckedParams) => {
 	const params = Object.assign(state.queryParams, { page: page.currentPage, pageSize: page.pageSize, field: sort.field, order: sort.order, descStr: 'desc' }) as PagePosInput;
 	return getAPI(SysPosApi).apiSysPosPagePost(params);
@@ -189,7 +224,7 @@ const openCopyMenu = (row: any) => {
 	editPosRef.value?.openDialog(copyRow);
 };
 
-// 删除
+// 删除操作
 const handleDelete = (row: any) => {
 	ElMessageBox.confirm(i18n.t('message.list.confirmDeletePosition', { name: row.name }), i18n.t('message.list.hint'), {
 		confirmButtonText: i18n.t('message.list.confirmButtonText'),
@@ -220,5 +255,45 @@ const gridEvents: VxeGridListeners<PagePosOutput> = {
 	async cellDblclick({ row }) {
 		if (auth('sysPos/update')) await handleEdit(row);
 	},
+};
+
+// 通过onChanne方法获得文件列表
+const handleChange = (file: any, fileList: []) => {
+	state.fileList = fileList;
+};
+
+// 上传
+const uploadFile = async () => {
+	if (state.fileList.length < 1) return;
+
+	state.uploadVisible = false;
+	options.loading = true;
+	await getAPI(SysPosApi).apiSysPosImportPostForm(state.fileList[0].raw);
+	handleQuery();
+	ElMessage.success('上传成功');
+	options.loading = false;
+};
+
+// 导入
+const importData = () => {
+	state.uploadVisible = true;
+};
+
+// 导出
+const exportData = async () => {
+	options.loading = true;
+	var res = await getAPI(SysPosApi).apiSysPosExportPost(state.queryParams, { responseType: 'blob' });
+	options.loading = false;
+
+	var fileName = getFileName(res.headers);
+	downloadByData(res.data as any, fileName);
+};
+
+// 下载模板
+const downloadTemplate = async () => {
+	var res = await getAPI(SysPosApi).apiSysPosDownloadTemplatePost({ responseType: 'blob' });
+
+	var fileName = getFileName(res.headers);
+	downloadByData(res.data as any, fileName);
 };
 </script>
