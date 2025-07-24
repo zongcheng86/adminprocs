@@ -870,7 +870,7 @@ public enum ErrorCodeEnum
     /// </summary>
     [ErrorCodeItemMetadata("数据源不存在")]
     C1002,
-    
+
     /// <summary>
     /// 编码已存在
     /// </summary>
