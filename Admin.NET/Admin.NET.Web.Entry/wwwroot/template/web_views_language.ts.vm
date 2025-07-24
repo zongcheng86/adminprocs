@@ -5,7 +5,4 @@
         @:@column.LowerPropertyName: '@column.ColumnComment',	
         } 
     },
-    menu: {
-        @Model.LowerClassName: '@Model.BusName',
-    },
 };
