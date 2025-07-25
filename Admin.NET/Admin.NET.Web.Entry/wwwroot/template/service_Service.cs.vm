@@ -84,9 +84,9 @@ public partial class @(@Model.ClassName)Service : IDynamicApiController, ITransi
     /// <returns></returns>    
     [ApiDescriptionSettings(Name = "Page", Description = "分页查询", Order = 1000), HttpPost]
     [DisplayName("分页查询@(@Model.BusName)")]
-    public async Task<SqlSugarPagedList<@(@Model.ClassName)Output>> Page(Page@(@Model.ClassName)Input input)
+    public async Task<SqlSugarPagedList<Page@(@Model.ClassName)Output>> Page(Page@(@Model.ClassName)Input input)
     {
-        var list = await @(@Model.ClassName)Mid.GetQuery(_@(@Model.LowerClassName)Rep, input).OrderBuilder(input).ToPagedListAsync(input.Page, input.PageSize);
+        var list = await @(@Model.ClassName)Mid.GetQuery(_@(@Model.LowerClassName)Rep, input).Select<Page@(@Model.ClassName)Output>().OrderBuilder(input).ToPagedListAsync(input.Page, input.PageSize);
         return list;      
     }
 
@@ -175,6 +175,57 @@ if (@column.ColumnKey == "True"){
 }   
 }            
     }
+
+    /// <summary>
+    /// 导入@(@Model.BusName)
+    /// </summary>
+    /// <param name="file"></param>
+    /// <returns></returns>
+    [DisplayName("导入@(@Model.BusName)")]
+    public async Task Import([Required] IFormFile file)
+    {
+        using MemoryStream stream = new();
+        await file.CopyToAsync(stream);
+
+        var res = await new ExcelImporter().Import<@(@Model.ClassName)Dto>(stream);
+
+        if (res == null || res.Exception != null)
+            throw Oops.Oh(res.Exception);
+
+        var importData = res.Data.ToList();
+        // 按照编码条件进行批量更新或者新增
+        await _@(@Model.LowerClassName)Rep.Context.Storageable(importData.Adapt<List<@(@Model.ClassName)>>()).WhereColumns(u => u.Id).ExecuteCommandAsync();
+    }
+
+    /// <summary>
+    /// 导出@(@Model.BusName)
+    /// </summary>
+    /// <returns></returns>
+    [DisplayName("导出@(@Model.BusName)")]
+    public async Task<IActionResult> Export(PageMonkeyArticleInput input)
+    {
+
+        var list = await @(@Model.ClassName)Mid.GetQuery(_monkeyArticleRep, input).Select<@(@Model.ClassName)Dto>().OrderBuilder(input).ToListAsync();
+
+        if (list == null || list.Count < 1)
+            throw Oops.Oh("数据为空，导出已取消");
+
+        var res = await new ExcelExporter().ExportAsByteArray(list);
+        return new FileStreamResult(new MemoryStream(res), "application/octet-stream") { FileDownloadName = DateTime.Now.ToString("yyyyMMddHHmm") + "@(@Model.BusName)列表.xlsx" };
+    }
+
+    /// <summary>
+    /// 下载导入@(@Model.BusName)模板
+    /// </summary>
+    /// <returns></returns>
+    [DisplayName("下载导入@(@Model.BusName)模板")]
+    public async Task<IActionResult> DownloadTemplate()
+    {
+        var res = await new ExcelImporter().GenerateTemplateBytes<@(@Model.ClassName)Dto>();
+        return new FileStreamResult(new MemoryStream(res), "application/octet-stream") { FileDownloadName = "@(@Model.BusName)导入模板.xlsx" };
+    }
+
+
     /*HJ:不要,有分页了,列表多余的
     /// <summary>
     /// 获取@(@Model.BusName)列表

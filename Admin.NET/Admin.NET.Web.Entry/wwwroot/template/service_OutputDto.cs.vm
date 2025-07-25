@@ -10,7 +10,7 @@ namespace @Model.NameSpace;
 ///  HJ:这里做优化 如果是富文本不传入
 /// @(@Model.BusName)输出参数
 /// </summary>
-public partial class @(@Model.ClassName)Output
+public partial class Page@(@Model.ClassName)Output
 {
 @foreach (var column in Model.TableField){
 
@@ -72,6 +72,28 @@ if (@column.EffectType == "ApiTreeSelector"){
     @:*/
 }
 }
+
+
+/// <summary>
+///  HJ:这里用的标准的Dto,如果有特殊需要可以在Dto中添加
+/// @(@Model.BusName)导入导出输出参数
+/// </summary>
+public partial class @(@Model.ClassName)Dto
+{
+
+@foreach (var column in Model.TableField){
+
+    @:/// <summary>
+    @:/// @column.ColumnComment
+    @:/// </summary>
+    @:[ImporterHeader(Name = "@(column.ColumnComment)")]
+    @:[ExporterHeader(DisplayName = "@(column.ColumnComment)", IsBold = true)]
+    @:public @column.NetType @column.PropertyName { get; set; }
+    @:
+}
+}
+ 
+
 
 
  

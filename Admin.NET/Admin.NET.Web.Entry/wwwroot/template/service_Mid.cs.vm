@@ -36,7 +36,7 @@ public partial class @(@Model.ClassName)Mid
     /// <param name="_@(@Model.LowerClassName)Rep"></param>
     /// <param name="input"></param>
     /// <returns></returns>
-    public static ISugarQueryable<@(@Model.ClassName)Output> GetQuery(SqlSugarRepository<@(@Model.ClassName)> _@(@Model.LowerClassName)Rep,Page@(@Model.ClassName)Input input)
+    public static ISugarQueryable<@(@Model.ClassName)> GetQuery(SqlSugarRepository<@(@Model.ClassName)> _@(@Model.LowerClassName)Rep,Page@(@Model.ClassName)Input input)
     {
         var sysCacheService = App.GetRequiredService<SysCacheService>();
         var db = App.GetRequiredService<ISqlSugarClient>();
@@ -80,7 +80,6 @@ public partial class @(@Model.ClassName)Mid
             @:.OrderBy(u => u.OrderNo)
             }
 
-            .Select<@(@Model.ClassName)Output>()
         @if(!string.IsNullOrEmpty(Model.TreeName)){
             @:.Mapper(c => c.Name= c.@(@Model.TreeName).ToString())
         }
