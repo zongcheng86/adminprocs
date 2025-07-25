@@ -23,8 +23,8 @@
 				<el-row :gutter="10">
 				@if(Model.QueryWhetherList.Count > 0){
 					<el-col :xs="24" :sm="12" :md="8" :lg="6" :xl="6" class="mb5">
-						<el-form-item :label="$t('message.codegen.searchKey')"  prop="searchKey">
-							<el-input v-model="state.queryParams.searchKey" :placeholder="$t('message.codegen.searchKeyInput')" clearable @@keyup.enter.native="handleQuery(true)" />
+						<el-form-item :label="$t('message.list.searchKey')"  prop="searchKey">
+							<el-input v-model="state.queryParams.searchKey" :placeholder="$t('message.list.searchKeyInput')" clearable @@keyup.enter.native="handleQuery(true)" />
 						</el-form-item>
 					</el-col>
 					foreach (var column in Model.QueryWhetherList) {
@@ -37,13 +37,13 @@
 						} else if(@column.EffectType == "InputNumber") {
 					<el-col :xs="24" :sm="12" :md="8" :lg="6" :xl="6" class="mb5" v-if="state.showAdvanceQueryUI">
 						<el-form-item :label="$t('message.@Model.LowerClassName.@column.LowerPropertyName')">
-							<el-input-number v-model="state.queryParams.@(@column.LowerPropertyName)" :placeholder="$t('message.codegen.pleaseInput') + $t('message.@Model.LowerClassName.@column.LowerPropertyName')" clearable @@keyup.enter.native="handleQuery(true)" />
+							<el-input-number v-model="state.queryParams.@(@column.LowerPropertyName)" :placeholder="$t('message.list.pleaseInput') + $t('message.@Model.LowerClassName.@column.LowerPropertyName')" clearable @@keyup.enter.native="handleQuery(true)" />
 					</el-form-item>
 					</el-col>
 						} else if(@column.EffectType == "ForeignKey") {
 					<el-col :xs="24" :sm="12" :md="8" :lg="6" :xl="6" class="mb5" v-if="state.showAdvanceQueryUI">
 						<el-form-item :label="$t('message.@Model.LowerClassName.@column.LowerPropertyName')">
-							<el-select filterable="" v-model="state.queryParams.@(@column.LowerPropertyName)" :placeholder="$t('message.codegen.pleaseChoose') + $t('message.@Model.LowerClassName.@column.LowerPropertyName')" clearable>
+							<el-select filterable="" v-model="state.queryParams.@(@column.LowerPropertyName)" :placeholder="$t('message.list.pleaseChoose') + $t('message.@Model.LowerClassName.@column.LowerPropertyName')" clearable>
 								<el-option v-for="(item,index) in @LowerFirstLetter(@column.FkEntityName)@(@column.PropertyName)DropdownList" :key="index" :value="item.value" :label="item.label" />
 							</el-select>
 						</el-form-item>
@@ -51,7 +51,7 @@
 						} else if(@column.EffectType == "DictSelector") {
 					<el-col :xs="24" :sm="12" :md="8" :lg="6" :xl="6" class="mb5" v-if="state.showAdvanceQueryUI">
 						<el-form-item :label="$t('message.@Model.LowerClassName.@column.LowerPropertyName')" prop="@(@column.LowerPropertyName)">
-							<el-select v-model="state.queryParams.@(@column.LowerPropertyName)" filterable :placeholder="$t('message.codegen.pleaseChoose') + $t('message.@Model.LowerClassName.@column.LowerPropertyName')" clearable @@keyup.enter.native="handleQuery(true)" >
+							<el-select v-model="state.queryParams.@(@column.LowerPropertyName)" filterable :placeholder="$t('message.list.pleaseChoose') + $t('message.@Model.LowerClassName.@column.LowerPropertyName')" clearable @@keyup.enter.native="handleQuery(true)" >
 								<el-option v-for="(item,index) in dl('@(@column.DictTypeCode)')" :key="index" :value="item.value" :label="`${item.label} [${item.code}] ${item.value}`" />
 							</el-select>
 						</el-form-item>
@@ -59,7 +59,7 @@
 						} else if(@column.EffectType == "EnumSelector") {
 					<el-col :xs="24" :sm="12" :md="8" :lg="6" :xl="6" class="mb5" v-if="state.showAdvanceQueryUI">
 						<el-form-item :label="$t('message.@Model.LowerClassName.@column.LowerPropertyName')" prop="@(@column.LowerPropertyName)">
-							<el-select v-model="state.queryParams.@(@column.LowerPropertyName)" filterable :placeholder="$t('message.codegen.pleaseChoose') + $t('message.@Model.LowerClassName.@column.LowerPropertyName')" clearable @@keyup.enter.native="handleQuery(true)" >
+							<el-select v-model="state.queryParams.@(@column.LowerPropertyName)" filterable :placeholder="$t('message.list.pleaseChoose') + $t('message.@Model.LowerClassName.@column.LowerPropertyName')" clearable @@keyup.enter.native="handleQuery(true)" >
 								<el-option v-for="(item,index) in dl('@(@column.DictTypeCode)')" :key="index" :value="item.value" :label="`${item.label} [${item.code}] ${item.value}`" />
 							</el-select>
 						</el-form-item>
@@ -70,7 +70,7 @@
 							<el-cascader
 								@:options="@LowerFirstLetter(@column.FkEntityName)TreeData"
 								@:props="{ checkStrictly: true, emitPath: false, value: '@LowerFirstLetter(@column.ValueColumn)', label: '@LowerFirstLetter(@column.DisplayColumn)' }"
-								:placeholder="$t('message.codegen.pleaseChoose')+ $t('message.@Model.LowerClassName.@column.LowerPropertyName')"
+								:placeholder="$t('message.list.pleaseChoose')+ $t('message.@Model.LowerClassName.@column.LowerPropertyName')"
 								clearable=""
 								class="w100"
 								v-model="state.queryParams.@(@column.LowerPropertyName)"
@@ -86,9 +86,9 @@
 					<el-col :xs="24" :sm="12" :md="8" :lg="6" :xl="6" class="mb5" v-if="state.showAdvanceQueryUI">
 						<el-form-item :label="$t('message.@Model.LowerClassName.@column.LowerPropertyName')" prop="@(@column.LowerPropertyName)">
 							@if(@column.QueryType == "~"){
-							@:<el-date-picker type="daterange" v-model="state.queryParams.@(@column.LowerPropertyName)Range"  value-format="YYYY-MM-DD HH:mm:ss" :start-placeholder="$t('message.codegen.beginTime')" :end-placeholder="$t('message.codegen.endTime')" :default-time="[new Date('1 00:00:00'), new Date('1 23:59:59')]" />
+							@:<el-date-picker type="daterange" v-model="state.queryParams.@(@column.LowerPropertyName)Range"  value-format="YYYY-MM-DD HH:mm:ss" :start-placeholder="$t('message.list.beginTime')" :end-placeholder="$t('message.list.endTime')" :default-time="[new Date('1 00:00:00'), new Date('1 23:59:59')]" />
 							} else {
-							@:<el-date-picker :placeholder="$t('message.codegen.pleaseChoose') + $t('message.@Model.LowerClassName.@column.LowerPropertyName')" value-format="YYYY/MM/DD"  v-model="state.queryParams.@(@column.LowerPropertyName)" />
+							@:<el-date-picker :placeholder="$t('message.list.pleaseChoose') + $t('message.@Model.LowerClassName.@column.LowerPropertyName')" value-format="YYYY/MM/DD"  v-model="state.queryParams.@(@column.LowerPropertyName)" />
 							}
 						</el-form-item>
 					</el-col>
@@ -103,10 +103,10 @@
 			<el-row>
 				<el-col>
 					<el-button-group>
-						<el-button type="primary" icon="ele-Search" @@click="handleQuery(true)" v-auth="'@(@Model.LowerClassName)/page'" :loading="options.loading"> {{ $t('message.codegen.search') }} </el-button>
-						<el-button icon="ele-Refresh" @@click="resetQuery" :loading="options.loading"> {{ $t('message.codegen.refresh') }}  </el-button>
-						<el-button icon="ele-ZoomIn" @@click="changeAdvanceQueryUI" v-if="!state.showAdvanceQueryUI" style="margin-left: 5px"> {{ $t('message.codegen.zoomIn') }}  </el-button>
-						<el-button icon="ele-ZoomOut" @@click="changeAdvanceQueryUI" v-if="state.showAdvanceQueryUI" style="margin-left: 5px"> {{ $t('message.codegen.zoomOut') }}  </el-button>
+						<el-button type="primary" icon="ele-Search" @@click="handleQuery(true)" v-auth="'@(@Model.LowerClassName)/page'" :loading="options.loading"> {{ $t('message.list.search') }} </el-button>
+						<el-button icon="ele-Refresh" @@click="resetQuery" :loading="options.loading"> {{ $t('message.list.reset') }}  </el-button>
+						<el-button icon="ele-ZoomIn" @@click="changeAdvanceQueryUI" v-if="!state.showAdvanceQueryUI" style="margin-left: 5px"> {{ $t('message.list.zoomIn') }}  </el-button>
+						<el-button icon="ele-ZoomOut" @@click="changeAdvanceQueryUI" v-if="state.showAdvanceQueryUI" style="margin-left: 5px"> {{ $t('message.list.zoomOut') }}  </el-button>
 					</el-button-group>
 				</el-col>
 			</el-row>
@@ -115,7 +115,7 @@
 		<el-card class="full-table" shadow="hover" style="margin-top: 5px">
 			<vxe-grid ref="xGrid" class="xGrid-style" v-bind="options" v-on="gridEvents">
 				<template #toolbar_buttons>
-					<el-button type="primary" icon="ele-Plus" @@click="handleAdd" v-auth="'@(@Model.LowerClassName)/add'"> {{ $t('message.codegen.add') }} </el-button>
+					<el-button type="primary" icon="ele-Plus" @@click="handleAdd" v-auth="'@(@Model.LowerClassName)/add'"> {{ $t('message.list.add') }} </el-button>
 					<el-button-group type="primary" style="padding-left: 12px">
 						<el-button plain icon="ele-Upload" @@click="importData" v-auth="'@(@Model.LowerClassName)/import'"> {{ $t('message.list.import') }} </el-button>
 						<el-button plain icon="ele-Download" @@click="exportData" v-auth="'@(@Model.LowerClassName)/export'"> {{ $t('message.list.export') }} </el-button>
@@ -138,7 +138,7 @@
 						@::height="60"
 						@:trigger="hover">
 						@:<template #reference>
-							@:<el-tag>{{ $t('message.codegen.seeFile') }}</el-tag>
+							@:<el-tag>{{ $t('message.list.seeFile') }}</el-tag>
 						@:</template>
 						@:<template #default>
 							@:<el-image
@@ -150,7 +150,7 @@
 								@:preview-teleported=""/>
 						@:</template>
 					@:</el-popover>
-					@:<el-tag v-else type="info">{{ $t('message.codegen.noFile') }}</el-tag>
+					@:<el-tag v-else type="info">{{ $t('message.list.noFile') }}</el-tag>
 				@:</template>
 						} else if(@column.EffectType == "ForeignKey") {
 				@:<template #row_@(@column.LowerPropertyName)="{ row }">
@@ -162,8 +162,8 @@
 				@:</template>
 						} else if(@column.EffectType == "Switch") {
 				@:<template #row_@(@column.LowerPropertyName)="{ row }">
-					@:<el-tag v-if="row.@(@column.LowerPropertyName)"> {{ $t('message.codegen.yes') }} </el-tag>
-					@:<el-tag type="danger" v-else> {{ $t('message.codegen.no') }} </el-tag>
+					@:<el-tag v-if="row.@(@column.LowerPropertyName)"> {{ $t('message.list.yes') }} </el-tag>
+					@:<el-tag type="danger" v-else> {{ $t('message.list.no') }} </el-tag>
 				@:</template>
 						} else if(@column.EffectType == "ConstSelector") {
 				@:<template #row_@(@column.LowerPropertyName)="{ row }">
@@ -189,10 +189,10 @@
 						<el-button icon="ele-Printer" size="small" text type="primary" @@click="handlePrint(row)" v-auth="'@(@Model.LowerClassName)/print'" />
 					</el-tooltip>
 					}
-					<el-tooltip :content="$t('message.codegen.edit')"  placement="top">
+					<el-tooltip :content="$t('message.list.edit')"  placement="top">
 						<el-button icon="ele-Edit" size="small" text type="primary" @@click="handleEdit(row)" v-auth="'@(@Model.LowerClassName)/update'" />
 					</el-tooltip>
-					<el-tooltip :content="$t('message.codegen.delete')"  placement="top">
+					<el-tooltip :content="$t('message.list.delete')"  placement="top">
 						<el-button icon="ele-Delete" size="small" text type="danger" @@click="handleDelete(row)" v-auth="'@(@Model.LowerClassName)/delete'" />
 					</el-tooltip>
 				</template>
@@ -227,6 +227,7 @@
 				</span>
 			</template>
 		</el-dialog>
+
 
 		<EditDialog ref="editDialogRef" :title="state.title" @@reloadTable="handleQuery" />
 </template>
@@ -345,7 +346,7 @@ const checkTableColumnVisible = (tableColumnName: any) => {
 		id: '@(@Model.ClassName)',
 		name: t('message.@Model.LowerClassName.@Model.LowerClassName'),
 		columns: [
-			{ type: 'seq', title: t('message.codegen.number'), width: 60, fixed: 'left' },
+			{ type: 'seq', title: t('message.list.number'), width: 60, fixed: 'left' },
 			@foreach (var column in Model.TableField) {
 				var whethersortable =column.WhetherSortable == "Y" ? "sortable: true" : "sortable: false";
 				if(@column.WhetherTable == "Y") {
@@ -373,9 +374,9 @@ const checkTableColumnVisible = (tableColumnName: any) => {
 				}
 			}
 			@if(@Model.TableField.Any(t => t.ColumnName == "CreateTime") && @Model.TableField.Any(t => t.ColumnName == "UpdateTime") && @Model.TableField.Any(t => t.ColumnName == "CreateUserId")){
-			@:{ field: 'record', title: t('message.codegen.record'),  width: 100, showOverflow: 'tooltip', slots: { default: 'row_record' } },
+			@:{ field: 'record', title: t('message.list.record'),  width: 100, showOverflow: 'tooltip', slots: { default: 'row_record' } },
 			}
-			{ field: 'buttons', title: t('message.codegen.action'),  fixed: 'right', width: 180, showOverflow: true, slots: { default: 'row_buttons' } },
+			{ field: 'buttons', title: t('message.list.action'),  fixed: 'right', width: 180, showOverflow: true, slots: { default: 'row_buttons' } },
 		],
 		@if(@Model.TableField.Any(x=>x.Statistical == "Y")){
 		@:footerMethod: ({ columns, data }) => {
@@ -475,7 +476,7 @@ const resetQuery = async () => {
 
 // 打开新增页面
 const handleAdd = () => {
-	state.title = t('message.codegen.add')+t('message.@Model.LowerClassName.@Model.LowerClassName')  ;
+	state.title = t('message.list.add')+t('message.@Model.LowerClassName.@Model.LowerClassName')  ;
 	let data = {
 	@foreach (var column in Model.TableField){
 		if(@column.WhetherAddUpdate == "Y"&&@column.DefaultValue!=null){
@@ -493,14 +494,14 @@ const handleAdd = () => {
 
 // 打开编辑页面
 const handleEdit = (row: any) => {
-	state.title = t('message.codegen.edit')+t('message.@Model.LowerClassName.@Model.LowerClassName')  ;
+	state.title = t('message.list.edit')+t('message.@Model.LowerClassName.@Model.LowerClassName')  ;
 	editDialogRef.value?.openDialog(row);
 };
 
 @if(@Model.PrintType != "off") {
 @:// 打开打印页面
 @:const handlePrint = async (row: any) => {
-	@:state.title = t('message.codegen.print')+t('message.@Model.LowerClassName.@Model.LowerClassName')  ;
+	@:state.title = t('message.list.print')+t('message.@Model.LowerClassName.@Model.LowerClassName')  ;
 	@if(@Model.PrintType != "off"){
 	if (@Model.IsApiService) {
 	@:var res = await getAPI(SysPrintApi).apiSysPrintPrintNameGet('@Model.PrintName');
@@ -523,9 +524,9 @@ const handleEdit = (row: any) => {
 
 // 删除
 const handleDelete = (row: any) => {
-	ElMessageBox.confirm(t('message.codegen.confirmDelete')+t('message.@Model.LowerClassName.@Model.LowerClassName')+`：【${row.id}】?`, t('message.codegen.tips'), {
-		confirmButtonText:  t('message.codegen.submit'),
-		cancelButtonText:  t('message.codegen.cancel'),
+	ElMessageBox.confirm(t('message.list.confirmDelete')+t('message.@Model.LowerClassName.@Model.LowerClassName')+`：【${row.id}】?`, t('message.list.tips'), {
+		confirmButtonText:  t('message.list.submit'),
+		cancelButtonText:  t('message.list.cancel'),
 		type: 'warning',
 	}).then(async () => {
 		@if (@Model.IsApiService) {
@@ -534,7 +535,7 @@ const handleDelete = (row: any) => {
 		@:await delete@(@Model.ClassName)(row);
 		}
 		await handleQuery();
-		ElMessage.success(t('message.codegen.deleteSuccess'));
+		ElMessage.success(t('message.list.deleteSuccess'));
 	})
 	.catch(() => {});
 };
