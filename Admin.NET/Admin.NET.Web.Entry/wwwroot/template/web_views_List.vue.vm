@@ -116,6 +116,12 @@
 			<vxe-grid ref="xGrid" class="xGrid-style" v-bind="options" v-on="gridEvents">
 				<template #toolbar_buttons>
 					<el-button type="primary" icon="ele-Plus" @@click="handleAdd" v-auth="'@(@Model.LowerClassName)/add'"> {{ $t('message.codegen.add') }} </el-button>
+					<el-button-group type="primary" style="padding-left: 12px">
+						<el-button plain icon="ele-Upload" @@click="importData" v-auth="'@(@Model.LowerClassName)/import'"> {{ $t('message.list.import') }} </el-button>
+						<el-button plain icon="ele-Download" @@click="exportData" v-auth="'@(@Model.LowerClassName)/export'"> {{ $t('message.list.export') }} </el-button>
+						<el-button plain icon="ele-FolderOpened" @@click="downloadTemplate"> {{ $t('message.list.downloadTemplate') }} </el-button>
+					</el-button-group>
+
 				</template>
 				<template #toolbar_tools> </template>
 				<template #empty>
@@ -195,6 +201,33 @@
 		@if(@Model.PrintType != "off"){
 		@:<PrintDialog ref="printDialogRef" :title="state.title" @@reloadTable="handleQuery" />
 		}
+
+		<el-dialog v-model="state.uploadVisible" :lock-scroll="false" draggable width="400px">
+			<template #header>
+				<div style="color: #fff">
+					<el-icon size="16" style="margin-right: 3px; display: inline; vertical-align: middle"> <ele-UploadFilled /> </el-icon>
+					<span> {{ $t('message.list.import') }} </span>
+				</div>
+			</template>
+			<div>
+				<el-upload ref="uploadRef" drag :auto-upload="false" :limit="1" :file-list="state.fileList" action="" :on-change="handleChange" accept=".xlsx">
+					<el-icon class="el-icon--upload">
+						<ele-UploadFilled />
+					</el-icon>
+					<div class="el-upload__text">将文件拖到此处，或<em>点击上传</em></div>
+					<template #tip>
+						<div class="el-upload__tip">请上传大小不超过 10MB 的文件</div>
+					</template>
+				</el-upload>
+			</div>
+			<template #footer>
+				<span class="dialog-footer">
+					<el-button icon="ele-CircleCloseFilled" @@click="state.uploadVisible = false">{{ $t('message.list.cancelButtonText') }}</el-button>
+					<el-button type="primary" icon="ele-CircleCheckFilled" @@click="uploadFile">{{ $t('message.list.confirmButtonText') }}</el-button>
+				</span>
+			</template>
+		</el-dialog>
+
 		<EditDialog ref="editDialogRef" :title="state.title" @@reloadTable="handleQuery" />
 </template>
 
@@ -209,6 +242,7 @@ import { auth } from '/@@/utils/authFunction';
 import EditDialog from '/@@/views/@(@Model.PagePath)/@(@Model.LowerClassName)/component/edit.vue';
 import ModifyRecord from '/@@/components/table/modifyRecord.vue';
 import { useI18n } from 'vue-i18n';
+import { downloadByData, getFileName } from '/@@/utils/download';
 
 @if(@Model.TableField.Any(x=>x.EffectType == "DatePicker")){
 @:// 日历控件
@@ -283,6 +317,9 @@ const state = reactive({
 	totalSum:[] as any,
 	visible: false,
 	title: '',
+	uploadVisible: false,
+	fileList: [] as any,
+
 });
 
 // 本地存储参数
@@ -557,6 +594,47 @@ const handleDelete = (row: any) => {
 @:get@(@column.FkEntityName)TreeData();
 	}
 }
+
+// 通过onChanne方法获得文件列表
+const handleChange = (file: any, fileList: []) => {
+	state.fileList = fileList;
+};
+
+// 上传
+const uploadFile = async () => {
+	if (state.fileList.length < 1) return;
+
+	state.uploadVisible = false;
+	options.loading = true;
+	await getAPI(@(@Model.ClassName)Api).api@(@Model.ClassName)ImportPostForm(state.fileList[0].raw);
+	handleQuery();
+	ElMessage.success('上传成功');
+	state.fileList = [];
+	options.loading = false;
+};
+
+// 导入
+const importData = () => {
+	state.uploadVisible = true;
+};
+
+// 导出
+const exportData = async () => {
+	options.loading = true;
+	var res = await getAPI(@(@Model.ClassName)Api).api@(@Model.ClassName)ExportPost(state.queryParams, { responseType: 'blob' });
+	options.loading = false;
+
+	var fileName = getFileName(res.headers);
+	downloadByData(res.data as any, fileName);
+};
+
+// 下载模板
+const downloadTemplate = async () => {
+	var res = await getAPI(@(@Model.ClassName)Api).api@(@Model.ClassName)DownloadTemplatePost({ responseType: 'blob' });
+
+	var fileName = getFileName(res.headers);
+	downloadByData(res.data as any, fileName);
+};
 
 // 与父组件的交互逻辑
 const emits = defineEmits(['list-click']);
