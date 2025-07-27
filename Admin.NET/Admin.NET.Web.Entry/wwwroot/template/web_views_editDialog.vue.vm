@@ -34,7 +34,7 @@
 					if(@column.EffectType == "ForeignKey"){
 					@:<el-col :xs="24" :sm="12" :md="12" :lg="12" :xl="12" class="mb20">
 						@:<el-form-item :label="$t('message.@Model.LowerClassName.@column.LowerPropertyName')" prop="@(@column.LowerPropertyName)">
-                            @:<el-select clearable filterable v-model="state.ruleForm.@(@column.LowerPropertyName)" :placeholder="$t('message.codegen.pleaseChoose')  + $t('message.@Model.LowerClassName.@column.LowerPropertyName')">
+                            @:<el-select clearable filterable v-model="state.ruleForm.@(@column.LowerPropertyName)" :placeholder="$t('message.list.pleaseChoose')  + $t('message.@Model.LowerClassName.@column.LowerPropertyName')">
 							@if(column.NetType.StartsWith("int")||column.NetType.StartsWith("long")){
 								@:<el-option v-for="(item,index) in @LowerFirstLetter(@column.FkEntityName)@(@column.PropertyName)DropdownList" :key="index" :value="parseInt(item.value)" :label="item.label" />	
 							}
@@ -53,7 +53,7 @@
 							<el-cascader
 								@:options="@LowerFirstLetter(@column.FkEntityName)TreeData"
 								@:props="{ checkStrictly: true, emitPath: false, value: '@LowerFirstLetter(@column.ValueColumn)', label: '@LowerFirstLetter(@column.DisplayColumn)' }"
-								:placeholder="$t('message.codegen.pleaseChoose')  + $t('message.@Model.LowerClassName.@column.LowerPropertyName')"
+								:placeholder="$t('message.list.pleaseChoose')  + $t('message.@Model.LowerClassName.@column.LowerPropertyName')"
 								clearable=""
 								class="w100"
 								v-model="state.ruleForm.@(@column.LowerPropertyName)"
@@ -68,19 +68,19 @@
 					}else if(@column.EffectType == "Input"){
 					@:<el-col :xs="24" :sm="12" :md="12" :lg="12" :xl="12" class="mb20">
 						@:<el-form-item :label="$t('message.@Model.LowerClassName.@column.LowerPropertyName')" prop="@(@column.LowerPropertyName)">
-							@:<el-input v-model="state.ruleForm.@(@column.LowerPropertyName)" autocomplete="new-password"  :placeholder="$t('message.codegen.pleaseInput') + $t('message.@Model.LowerClassName.@column.LowerPropertyName')"  maxlength="@(@column.ColumnLength)" show-word-limit clearable />
+							@:<el-input v-model="state.ruleForm.@(@column.LowerPropertyName)" autocomplete="new-password"  :placeholder="$t('message.list.pleaseInput') + $t('message.@Model.LowerClassName.@column.LowerPropertyName')"  maxlength="@(@column.ColumnLength)" show-word-limit clearable />
 						</el-form-item>
 					</el-col>
 					}else if(@column.EffectType == "InputNumber"){
 					@:<el-col :xs="24" :sm="12" :md="12" :lg="12" :xl="12" class="mb20">
 						@:<el-form-item :label="$t('message.@Model.LowerClassName.@column.LowerPropertyName')" prop="@(@column.LowerPropertyName)">
-							@:<el-input-number v-model="state.ruleForm.@(@column.LowerPropertyName)" :placeholder="$t('message.codegen.pleaseInput') + $t('message.@Model.LowerClassName.@column.LowerPropertyName')" clearable />
+							@:<el-input-number v-model="state.ruleForm.@(@column.LowerPropertyName)" :placeholder="$t('message.list.pleaseInput') + $t('message.@Model.LowerClassName.@column.LowerPropertyName')" clearable />
 						</el-form-item>
 					</el-col>
 					}else if(@column.EffectType == "InputTextArea"){
 					@:<el-col :xs="24" :sm="24" :md="24" :lg="24" :xl="24" class="mb20">
 						@:<el-form-item :label="$t('message.@Model.LowerClassName.@column.LowerPropertyName')" prop="@(@column.LowerPropertyName)">
-							@:<el-input v-model="state.ruleForm.@(@column.LowerPropertyName)" autocomplete="new-password" :placeholder="$t('message.codegen.pleaseInput') + $t('message.@Model.LowerClassName.@column.LowerPropertyName')" type="textarea"
+							@:<el-input v-model="state.ruleForm.@(@column.LowerPropertyName)" autocomplete="new-password" :placeholder="$t('message.list.pleaseInput') + $t('message.@Model.LowerClassName.@column.LowerPropertyName')" type="textarea"
 							@if(@column.ColumnLength>0){
 							 @:maxlength="@(@column.ColumnLength)"
 							}
@@ -90,7 +90,7 @@
 					}else if(@column.EffectType == "DictSelector"){
 					@:<el-col :xs="24" :sm="12" :md="12" :lg="12" :xl="12" class="mb20">
 						@:<el-form-item :label="$t('message.@Model.LowerClassName.@column.LowerPropertyName')" prop="@(@column.LowerPropertyName)">
-							@:<el-select clearable v-model="state.ruleForm.@(@column.LowerPropertyName)" :placeholder="$t('message.codegen.pleaseChoose') + $t('message.@Model.LowerClassName.@column.LowerPropertyName')">
+							@:<el-select clearable v-model="state.ruleForm.@(@column.LowerPropertyName)" :placeholder="$t('message.list.pleaseChoose') + $t('message.@Model.LowerClassName.@column.LowerPropertyName')">
 								@:<el-option v-for="(item,index) in dl('@(@column.DictTypeCode)')"  :key="index" :value="@(@column.NetType.StartsWith("string") ? "item.code" : "Number(item.value)")" :label="`${item.label||''} [${item.code}] ${item.value}`"></el-option>
 							</el-select>
 						</el-form-item>
@@ -98,7 +98,7 @@
 					}else if(@column.EffectType == "ConstSelector"){
 					@:<el-col :xs="24" :sm="12" :md="12" :lg="12" :xl="12" class="mb20">
 						@:<el-form-item :label="$t('message.@Model.LowerClassName.@column.LowerPropertyName')" prop="@(@column.LowerPropertyName)">
-							@:<el-select clearable v-model="state.ruleForm.@(@column.LowerPropertyName)" :placeholder="$t('message.codegen.pleaseChoose') + $t('message.@Model.LowerClassName.@column.LowerPropertyName')">
+							@:<el-select clearable v-model="state.ruleForm.@(@column.LowerPropertyName)" :placeholder="$t('message.list.pleaseChoose') + $t('message.@Model.LowerClassName.@column.LowerPropertyName')">
 								@:<el-option v-for="(item,index) in getConstType('@column.DictTypeCode')" :key="index" :label="item.name" :value="@(@column.NetType.StartsWith("string") ? "item.code" : "Number(item.value)")">{{ item.name }}</el-option>
 							</el-select>
 						</el-form-item>
@@ -113,7 +113,7 @@
 							@if(@column.NetType.StartsWith("string")){
 							@:active-value="1" inactive-value="0"
 							}
-							@::active-text="$t('message.codegen.yes')" :inactive-text="$t('message.codegen.no')" />
+							@::active-text="$t('message.list.yes')" :inactive-text="$t('message.list.no')" />
 						</el-form-item>
 					</el-col>
 					}else if(@column.EffectType == "DatePicker"){
@@ -141,7 +141,7 @@
 					}else if(@column.EffectType == "EnumSelector"){
 					@:<el-col :xs="24" :sm="12" :md="12" :lg="12" :xl="12" class="mb20">
 						@:<el-form-item :label="$t('message.@Model.LowerClassName.@column.LowerPropertyName')" prop="@(@column.LowerPropertyName)">
-							@:<el-select clearable v-model="state.ruleForm.@(@column.LowerPropertyName)" :placeholder="$t('message.codegen.pleaseChoose') + $t('message.@Model.LowerClassName.@column.LowerPropertyName')">
+							@:<el-select clearable v-model="state.ruleForm.@(@column.LowerPropertyName)" :placeholder="$t('message.list.pleaseChoose') + $t('message.@Model.LowerClassName.@column.LowerPropertyName')">
 								@:<el-option v-for="(item,index) in dl('@(@column.DictTypeCode)')" :key="index" :value="@(@column.NetType.StartsWith("string") ? "item.value" : "Number(item.value)")" :label="`${item.label||''} (${item.code}) [${item.value}]`"></el-option>
 							</el-select>
 						</el-form-item>
@@ -162,8 +162,8 @@
 			</el-form>
 			<template #footer>
 				<span class="dialog-footer">
-					<el-button icon="ele-CircleCloseFilled" @@click="cancel">{{ $t('message.codegen.cancel') }}</el-button>
-					<el-button type="primary" icon="ele-CircleCheckFilled" @@click="submit">{{ $t('message.codegen.submit') }}</el-button>
+					<el-button icon="ele-CircleCloseFilled" @@click="cancel">{{ $t('message.list.cancel') }}</el-button>
+					<el-button type="primary" icon="ele-CircleCheckFilled" @@click="submit">{{ $t('message.list.submit') }}</el-button>
 				</span>
 			</template>
 		</el-dialog>
@@ -280,18 +280,18 @@ const rules = ref<FormRules>({
 					trigger="change";
 				}
 				if(rule.Type=="required"){
-					@:{required: true, message:t('message.codegen.pleaseInputTitle') +t('message.@Model.LowerClassName.@column.LowerPropertyName'), trigger: '@(@trigger)',},
+					@:{required: true, message:t('message.list.pleaseInputTitle') +t('message.@Model.LowerClassName.@column.LowerPropertyName'), trigger: '@(@trigger)',},
 				}else if(rule.Type=="array"){
-					@:{ type: 'array', required: true, message:"$t('message.codegen.pleaseInputTitle') + $t('message.@Model.LowerClassName.@column.LowerPropertyName')'" , trigger: 'change', },
+					@:{ type: 'array', required: true, message:"$t('message.list.pleaseInputTitle') + $t('message.@Model.LowerClassName.@column.LowerPropertyName')'" , trigger: 'change', },
 				}else if(rule.Type=="length"&&(column.EffectType=="Input"||column.EffectType == "InputTextArea")){
-					@:{ min: @(@rule.Min), max: @(@rule.Max), message: t('message.codegen.length') + '@(@rule.Min) - @(@rule.Max)', trigger: '@(@trigger)' },
+					@:{ min: @(@rule.Min), max: @(@rule.Max), message: t('message.list.length') + '@(@rule.Min) - @(@rule.Max)', trigger: '@(@trigger)' },
 				}else if(rule.Type=="pattern"){
 					@:{ pattern: @(@rule.Pattern), message: t('message.@Model.LowerClassName.@column.LowerPropertyName'), trigger: '@(@trigger)' },
 				}else if(rule.Type=="remote"){
 					@:{
 						@:asyncValidator: (rule, value, callback) => {
 							@:if (!value) {
-								@:callback(new Error("$t('message.codegen.pleaseInput') + $t('message.@Model.LowerClassName.@column.LowerPropertyName')"));
+								@:callback(new Error("$t('message.list.pleaseInput') + $t('message.@Model.LowerClassName.@column.LowerPropertyName')"));
 							@:}
 							@:let param = {
 								@:fieldValue: value,
@@ -301,10 +301,10 @@ const rules = ref<FormRules>({
 								@:if (res.data.result) {
 									@:callback();
 								@:} else {
-									@:callback(new Error("'@(@column.ColumnComment)'+ $t('message.codegen.disable') "));
+									@:callback(new Error("'@(@column.ColumnComment)'+ $t('message.list.disable') "));
 								@:}
 							@:}).finally(() => {
-								@:callback(new Error("$t('message.codegen.error')"));
+								@:callback(new Error("$t('message.list.error')"));
 							@:});
 						@:}, trigger: '@(@trigger)'
 					@:},

@@ -86,9 +86,9 @@
 					<el-icon class="el-icon--upload">
 						<ele-UploadFilled />
 					</el-icon>
-					<div class="el-upload__text">将文件拖到此处，或<em>点击上传</em></div>
+					<div class="el-upload__text">{{ $t('message.list.uploadFile') }}</div>
 					<template #tip>
-						<div class="el-upload__tip">请上传大小不超过 10MB 的文件</div>
+						<div class="el-upload__tip">{{ $t('message.list.pleaseUploadFile') }}</div>
 					</template>
 				</el-upload>
 			</div>
