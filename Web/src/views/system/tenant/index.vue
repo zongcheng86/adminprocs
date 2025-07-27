@@ -39,8 +39,8 @@
 					<el-empty :image-size="200" />
 				</template>
 				<template #row_tenantType="{ row }">
-					<el-tag v-if="row.tenantType === 0" type="success">ID隔离</el-tag>
-					<el-tag v-else type="danger">库隔离</el-tag>
+					<el-tag v-if="row.tenantType === 0" type="info">ID隔离</el-tag>
+					<el-tag v-else type="primary">库隔离</el-tag>
 				</template>
 				<template #row_status="scope">
 					<el-switch v-model="scope.row.status" :active-value="1" :inactive-value="2" size="small" @change="changeStatus(scope)" :disabled="scope.row.id == 1300000000001" />
@@ -153,8 +153,8 @@ const options = useVxeTable<TenantOutput>(
 			{ field: 'expirationTime', title: '过期时间', minWidth: 150, showOverflow: 'tooltip' },
 			{ field: 'tenantType', title: '租户类型', minWidth: 100, showOverflow: 'tooltip', slots: { default: 'row_tenantType' } },
 			{ field: 'status', title: '状态', minWidth: 100, slots: { default: 'row_status' } },
-			{ field: 'dbType', title: '数据库类型', minWidth: 120, showOverflow: 'tooltip', slots: { default: 'row_dbType' } },
 			{ field: 'configId', title: '数据库标识', minWidth: 150, showOverflow: 'tooltip' },
+			{ field: 'dbType', title: '数据库类型', minWidth: 120, showOverflow: 'tooltip', slots: { default: 'row_dbType' } },
 			{ field: 'connection', title: '数据库连接', minWidth: 300, showOverflow: 'tooltip' },
 			{ field: 'slaveConnections', title: '从库连接', minWidth: 300, showOverflow: 'tooltip' },
 			{ field: 'orderNo', title: '排序', width: 80, showOverflow: 'tooltip' },

@@ -6,9 +6,28 @@
 
 namespace Admin.NET.Core.Service;
 
+/// <summary>
+/// 数据库输出
+/// </summary>
 public class DbOutput
 {
+    /// <summary>
+    /// 标识
+    /// </summary>
     public string ConfigId { get; set; }
 
+    /// <summary>
+    /// 名称
+    /// </summary>
     public string DbName { get; set; }
+
+    /// <summary>
+    /// 类型
+    /// </summary>
+    public SqlSugar.DbType DbType { get; set; }
+
+    /// <summary>
+    /// 连接字符串
+    /// </summary>
+    public string Connection { get; set; }
 }

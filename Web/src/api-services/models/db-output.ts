@@ -12,8 +12,9 @@
  * Do not edit the class manually.
  */
 
+import { DbType } from './db-type';
  /**
- * 
+ * 数据库输出
  *
  * @export
  * @interface DbOutput
@@ -21,14 +22,32 @@
 export interface DbOutput {
 
     /**
+     * 标识
+     *
      * @type {string}
      * @memberof DbOutput
      */
     configId?: string | null;
 
     /**
+     * 名称
+     *
      * @type {string}
      * @memberof DbOutput
      */
     dbName?: string | null;
+
+    /**
+     * @type {DbType}
+     * @memberof DbOutput
+     */
+    dbType?: DbType;
+
+    /**
+     * 连接字符串
+     *
+     * @type {string}
+     * @memberof DbOutput
+     */
+    connection?: string | null;
 }

@@ -21,7 +21,6 @@ public class SysTenantService : IDynamicApiController, ITransient
     private readonly SqlSugarRepository<SysUserExtOrg> _sysUserExtOrgRep;
     private readonly SqlSugarRepository<SysRoleMenu> _sysRoleMenuRep;
     private readonly SqlSugarRepository<SysUserRole> _userRoleRep;
-    private readonly SqlSugarRepository<SysFile> _fileRep;
     private readonly SysUserRoleService _sysUserRoleService;
     private readonly SysRoleService _sysRoleService;
     private readonly SysRoleMenuService _sysRoleMenuService;
@@ -39,7 +38,6 @@ public class SysTenantService : IDynamicApiController, ITransient
         SqlSugarRepository<SysUserExtOrg> sysUserExtOrgRep,
         SqlSugarRepository<SysRoleMenu> sysRoleMenuRep,
         SqlSugarRepository<SysUserRole> userRoleRep,
-        SqlSugarRepository<SysFile> fileRep,
         SysUserRoleService sysUserRoleService,
         SysRoleService sysRoleService,
         SysRoleMenuService sysRoleMenuService,
@@ -57,7 +55,6 @@ public class SysTenantService : IDynamicApiController, ITransient
         _sysUserExtOrgRep = sysUserExtOrgRep;
         _sysRoleMenuRep = sysRoleMenuRep;
         _userRoleRep = userRoleRep;
-        _fileRep = fileRep;
         _sysUserRoleService = sysUserRoleService;
         _sysRoleService = sysRoleService;
         _sysRoleMenuService = sysRoleMenuService;
@@ -112,16 +109,6 @@ public class SysTenantService : IDynamicApiController, ITransient
     }
 
     /// <summary>
-    /// 获取库隔离的租户列表
-    /// </summary>
-    /// <returns></returns>
-    [NonAction]
-    public async Task<List<SysTenant>> GetTenantDbList()
-    {
-        return await _sysTenantRep.GetListAsync(u => u.TenantType == TenantTypeEnum.Db && u.Status == StatusEnum.Enable);
-    }
-
-    /// <summary>
     /// 增加租户 🔖
     /// </summary>
     /// <param name="input"></param>
@@ -131,33 +118,22 @@ public class SysTenantService : IDynamicApiController, ITransient
     [DisplayName("增加租户")]
     public async Task AddTenant(AddTenantInput input)
     {
-        var isExist = await _sysOrgRep.IsAnyAsync(u => u.Name == input.Name);
-        if (isExist) throw Oops.Oh(ErrorCodeEnum.D1300);
+        if (string.IsNullOrWhiteSpace(input.Connection))
+            throw Oops.Oh(ErrorCodeEnum.Z1004);
 
-        isExist = await _sysUserRep.AsQueryable().ClearFilter().AnyAsync(u => u.Account == input.AdminAccount);
-        if (isExist) throw Oops.Oh(ErrorCodeEnum.D1301);
+        if (await _sysOrgRep.IsAnyAsync(u => u.Name == input.Name))
+            throw Oops.Oh(ErrorCodeEnum.D1300);
+
+        if (await _sysUserRep.AsQueryable().ClearFilter().AnyAsync(u => u.Account == input.AdminAccount))
+            throw Oops.Oh(ErrorCodeEnum.D1301);
 
         // 从库配置判断
         if (input.TenantType == TenantTypeEnum.Db && !string.IsNullOrWhiteSpace(input.SlaveConnections) && !JSON.IsValid(input.SlaveConnections, true))
             throw Oops.Oh(ErrorCodeEnum.D1302);
 
-        switch (input.TenantType)
-        {
-            // Id隔离时设置与主库一致
-            case TenantTypeEnum.Id:
-                var config = _sysTenantRep.AsSugarClient().CurrentConnectionConfig;
-                input.DbType = config.DbType;
-                input.Connection = config.ConnectionString;
-                break;
-
-            case TenantTypeEnum.Db:
-                if (string.IsNullOrWhiteSpace(input.Connection))
-                    throw Oops.Oh(ErrorCodeEnum.Z1004);
-                break;
-
-            default:
-                throw Oops.Oh(ErrorCodeEnum.D3004);
-        }
+        // 以租户Id作为库标识
+        input.Id = YitIdHelper.NextId();
+        input.ConfigId = input.Id.ToString();
 
         var tenant = input.Adapt<TenantOutput>();
         await _sysTenantRep.InsertAsync(tenant);
@@ -325,30 +301,14 @@ public class SysTenantService : IDynamicApiController, ITransient
     [DisplayName("更新租户")]
     public async Task UpdateTenant(UpdateTenantInput input)
     {
-        var isExist = await _sysOrgRep.IsAnyAsync(u => u.Name == input.Name && u.Id != input.OrgId);
-        if (isExist)
+        if (string.IsNullOrWhiteSpace(input.Connection))
+            throw Oops.Oh(ErrorCodeEnum.Z1004);
+
+        if (await _sysOrgRep.IsAnyAsync(u => u.Name == input.Name && u.Id != input.OrgId))
             throw Oops.Oh(ErrorCodeEnum.D1300);
-        isExist = await _sysUserRep.IsAnyAsync(u => u.Account == input.AdminAccount && u.Id != input.UserId);
-        if (isExist)
+
+        if (await _sysUserRep.IsAnyAsync(u => u.Account == input.AdminAccount && u.Id != input.UserId))
             throw Oops.Oh(ErrorCodeEnum.D1301);
-
-        // Id隔离时设置与主库一致
-        switch (input.TenantType)
-        {
-            case TenantTypeEnum.Id:
-                var config = _sysTenantRep.AsSugarClient().CurrentConnectionConfig;
-                input.DbType = config.DbType;
-                input.Connection = config.ConnectionString;
-                break;
-
-            case TenantTypeEnum.Db:
-                if (string.IsNullOrWhiteSpace(input.Connection))
-                    throw Oops.Oh(ErrorCodeEnum.Z1004);
-                break;
-
-            default:
-                throw Oops.Oh(ErrorCodeEnum.D3004);
-        }
 
         // 从库配置判断
         if (input.TenantType == TenantTypeEnum.Db && !string.IsNullOrWhiteSpace(input.SlaveConnections) && !JSON.IsValid(input.SlaveConnections, true))
@@ -514,6 +474,35 @@ public class SysTenantService : IDynamicApiController, ITransient
     public async Task<List<SysUser>> UserList(TenantIdInput input)
     {
         return await _sysUserRep.AsQueryable().ClearFilter().Where(u => u.TenantId == input.TenantId).ToListAsync();
+    }
+
+    /// <summary>
+    /// 获取所有租户数据库列表 🔖
+    /// </summary>
+    /// <returns></returns>
+    [DisplayName("获取所有租户数据库列表")]
+    public async Task<List<DbOutput>> GetTenantDbList()
+    {
+        var tenantDbList = await _sysTenantRep.AsQueryable().ClearFilter()
+            .LeftJoin<SysOrg>((u, a) => u.OrgId == a.Id)
+            //.GroupBy(u => new { u.DbType, u.Connection })
+            .Where(u => u.Status == StatusEnum.Enable)
+            .OrderBy(u => u.ConfigId)
+            .Select((u, a) => new DbOutput()
+            {
+                DbName = a.Name,
+                ConfigId = u.ConfigId.ToString(),
+                DbType = u.DbType,
+                Connection = u.Connection
+            }).ToListAsync();
+
+        //// 获取数据库名称
+        //foreach (var tenantDb in tenantDbList)
+        //{
+        //    tenantDb.DbName = _sysTenantRep.AsTenant().GetConnectionScope(tenantDb.ConfigId).Ado.Connection.Database;
+        //}
+
+        return tenantDbList;
     }
 
     /// <summary>

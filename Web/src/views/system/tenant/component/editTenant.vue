@@ -53,7 +53,7 @@
 						</el-form-item>
 					</el-col>
 					<el-col :xs="24" :sm="24" :md="24" :lg="24" :xl="24" class="mb20">
-						<el-form-item label="绑定域名" :rules="[{ required: true, message: '绑定域名不能为空', trigger: 'blur' }]">
+						<el-form-item label="绑定域名">
 							<el-input v-model="state.ruleForm.host" placeholder="例如：https://gitee.com" clearable />
 						</el-form-item>
 					</el-col>
@@ -65,6 +65,16 @@
 					<el-col :xs="24" :sm="12" :md="12" :lg="12" :xl="12" class="mb20">
 						<el-form-item label="排序">
 							<el-input-number v-model="state.ruleForm.orderNo" placeholder="排序" class="w100" />
+						</el-form-item>
+					</el-col>
+					<el-col :xs="24" :sm="12" :md="12" :lg="12" :xl="12" class="mb20">
+						<el-form-item label="库定位器">
+							<el-select v-model="state.ruleForm.configId" placeholder="库定位器" filterable @change="dbChanged()" class="w100">
+								<el-option v-for="item in state.tenantDbData" :key="item.dbName" :label="item.dbName" :value="item.configId">
+									<span style="float: left">{{ item.dbName }}</span>
+									<span style="float: right; color: var(--el-text-color-secondary)"> {{ item.configId }} </span>
+								</el-option>
+							</el-select>
 						</el-form-item>
 					</el-col>
 					<el-col :xs="24" :sm="12" :md="12" :lg="12" :xl="12" class="mb20">
@@ -156,7 +166,7 @@ import { reactive, ref } from 'vue';
 
 import { getAPI } from '/@/utils/axios-utils';
 import { SysOrgApi, SysTenantApi } from '/@/api-services/api';
-import { SysOrg, UpdateTenantInput } from '/@/api-services/models';
+import { DbOutput, SysOrg, UpdateTenantInput } from '/@/api-services/models';
 
 const props = defineProps({
 	title: String,
@@ -167,6 +177,7 @@ const state = reactive({
 	isShowDialog: false,
 	ruleForm: {} as UpdateTenantInput,
 	orgData: [] as Array<SysOrg>,
+	tenantDbData: [] as Array<DbOutput>,
 });
 // 级联选择器配置选项
 const cascaderProps = { checkStrictly: true, emitPath: false, value: 'id', label: 'name', expandTrigger: 'hover' };
@@ -174,12 +185,27 @@ const cascaderProps = { checkStrictly: true, emitPath: false, value: 'id', label
 // 打开弹窗
 const openDialog = async (row: any) => {
 	// 获取机构数据
-	var res = await getAPI(SysOrgApi).apiSysOrgListGet(0);
-	state.orgData = res.data.result ?? [];
+	state.orgData = await getAPI(SysOrgApi)
+		.apiSysOrgListGet(0)
+		.then((res) => res.data.result ?? []);
+
+	// 获取租户库列表
+	state.tenantDbData = await getAPI(SysTenantApi)
+		.apiSysTenantTenantDbListGet()
+		.then((res) => res.data.result ?? []);
 
 	state.ruleForm = JSON.parse(JSON.stringify(row));
 	state.isShowDialog = true;
 	ruleFormRef.value?.resetFields();
+};
+
+// db改变
+const dbChanged = async () => {
+	if (state.ruleForm.configId === '' || state.ruleForm.configId == null) return;
+
+	let db = state.tenantDbData.find((u: any) => u.configId == state.ruleForm.configId);
+	state.ruleForm.connection = db?.connection;
+	state.ruleForm.dbType = db?.dbType;
 };
 
 // 关闭弹窗
