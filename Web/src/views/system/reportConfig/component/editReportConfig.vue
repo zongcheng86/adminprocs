@@ -126,7 +126,6 @@ import * as monaco from 'monaco-editor';
 import jsonWorker from 'monaco-editor/esm/vs/language/json/json.worker?worker';
 import editorWorker from 'monaco-editor/esm/vs/editor/editor.worker?worker';
 import { format } from 'sql-formatter';
-import { sqlSugarDbTypes } from '../inputCtrlType';
 
 import { getAPI } from '/@/utils/axios-utils';
 import { SysReportConfigApi, SysReportDataSourceApi, SysReportGroupApi } from '/@/api-services/api';
@@ -326,7 +325,11 @@ const paramConfig = reactive({
 					title: t('输入控件类型'),
 					editRender: {
 						name: 'ElSelect',
-						options: sqlSugarDbTypes,
+						options: [
+							{ label: '输入框', value: 'Input' },
+							{ label: '日期选择器', value: 'Date' },
+							{ label: '选择器', value: 'Select' },
+						],
 						props: { size: 'small', filterable: true },
 					},
 				},

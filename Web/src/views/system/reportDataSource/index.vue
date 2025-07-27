@@ -33,7 +33,7 @@
 					<el-empty :image-size="200" />
 				</template>
 				<template #row_dbType="{ row }">
-					<el-tag> {{ sqlSugarDbTypes.find((r) => r.value == row.dbType)?.label }} </el-tag>
+					<g-sys-dict v-model="row.dbType" code="db_type" render-as="tag" />
 				</template>
 				<template #row_record="{ row }">
 					<ModifyRecord :data="row" />
@@ -64,7 +64,6 @@ import { auth } from '/@/utils/authFunction';
 
 import EditReportDataSource from '/@/views/system/reportDataSource/component/editReportDataSource.vue';
 import ModifyRecord from '/@/components/table/modifyRecord.vue';
-import { sqlSugarDbTypes } from './sqlSugarDbType';
 
 import { getAPI } from '/@/utils/axios-utils';
 import { SysReportDataSourceApi } from '/@/api-services/api';

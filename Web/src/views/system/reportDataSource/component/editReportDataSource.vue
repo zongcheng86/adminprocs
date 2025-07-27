@@ -15,13 +15,11 @@
 				</el-col>
 				<el-col :xs="24" :sm="24" :md="24" :lg="24" :xl="24" class="mb20">
 					<el-form-item :label="$t('数据库类型')" prop="dbType" :rules="[{ required: true, message: $t('数据库类型不能为空'), trigger: 'blur' }]">
-						<el-select v-model="state.ruleForm.dbType">
-							<el-option v-for="item in sqlSugarDbTypes" :key="item.value" :label="item.label" :value="item.value" />
-						</el-select>
+						<g-sys-dict v-model="state.ruleForm.dbType" code="db_type" render-as="select" />
 					</el-form-item>
 				</el-col>
 				<el-col :xs="24" :sm="24" :md="24" :lg="24" :xl="24" class="mb20">
-					<el-form-item :label="$t('连接字符串')">
+					<el-form-item :label="$t('连接字符串')" prop="connectionString" :rules="[{ required: true, message: $t('连接字符串不能为空'), trigger: 'blur' }]">
 						<el-input v-model="state.ruleForm.connectionString" type="textarea" :autosize="{ minRows: 6 }" :placeholder="$t('编辑时置空则不更新值')" />
 					</el-form-item>
 				</el-col>
@@ -44,8 +42,6 @@
 <script setup lang="ts" name="sysReportDataSourceEditForm">
 import { reactive, ref } from 'vue';
 import { ElInput } from 'element-plus';
-
-import { sqlSugarDbTypes } from '.././sqlSugarDbType';
 
 import { getAPI } from '/@/utils/axios-utils';
 import { SysReportDataSourceApi } from '/@/api-services/api';

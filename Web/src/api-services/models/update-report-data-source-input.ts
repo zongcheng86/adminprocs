@@ -12,6 +12,7 @@
  * Do not edit the class manually.
  */
 
+import { DbType } from './db-type';
  /**
  * 
  *
@@ -93,12 +94,10 @@ export interface UpdateReportDataSourceInput {
     name?: string | null;
 
     /**
-     * 数据库类型
-     *
-     * @type {string}
+     * @type {DbType}
      * @memberof UpdateReportDataSourceInput
      */
-    dbType?: string | null;
+    dbType?: DbType;
 
     /**
      * 连接字符串

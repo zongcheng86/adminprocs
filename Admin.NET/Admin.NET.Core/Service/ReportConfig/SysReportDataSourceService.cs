@@ -155,7 +155,7 @@ public class SysReportDataSourceService : IDynamicApiController, ITransient
                 Id = ds.Id.ToString(),
                 Name = ds.Name,
                 IsBuildIn = false,
-                DbType = Enum.Parse<SqlSugar.DbType>(ds.DbType),
+                DbType = ds.DbType,
                 ConnectionString = ds.ConnectionString,
             });
         }

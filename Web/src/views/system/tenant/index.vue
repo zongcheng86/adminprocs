@@ -46,31 +46,7 @@
 					<el-switch v-model="scope.row.status" :active-value="1" :inactive-value="2" size="small" @change="changeStatus(scope)" :disabled="scope.row.id == 1300000000001" />
 				</template>
 				<template #row_dbType="{ row }">
-					<el-tag v-if="row.dbType === 0"> MySql </el-tag>
-					<el-tag v-else-if="row.dbType === 1"> SqlServer </el-tag>
-					<el-tag v-else-if="row.dbType === 2"> Sqlite </el-tag>
-					<el-tag v-else-if="row.dbType === 3"> Oracle </el-tag>
-					<el-tag v-else-if="row.dbType === 4"> PostgreSQL </el-tag>
-					<el-tag v-else-if="row.dbType === 5"> Dm </el-tag>
-					<el-tag v-else-if="row.dbType === 6"> Kdbndp </el-tag>
-					<el-tag v-else-if="row.dbType === 7"> Oscar </el-tag>
-					<el-tag v-else-if="row.dbType === 8"> MySqlConnector </el-tag>
-					<el-tag v-else-if="row.dbType === 9"> Access </el-tag>
-					<el-tag v-else-if="row.dbType === 10"> OpenGauss </el-tag>
-					<el-tag v-else-if="row.dbType === 11"> QuestDB </el-tag>
-					<el-tag v-else-if="row.dbType === 12"> HG </el-tag>
-					<el-tag v-else-if="row.dbType === 13"> ClickHouse </el-tag>
-					<el-tag v-else-if="row.dbType === 14"> GBase </el-tag>
-					<el-tag v-else-if="row.dbType === 15"> Odbc </el-tag>
-					<el-tag v-else-if="row.dbType === 16"> OceanBaseForOracle </el-tag>
-					<el-tag v-else-if="row.dbType === 17"> TDengine </el-tag>
-					<el-tag v-else-if="row.dbType === 18"> GaussDB </el-tag>
-					<el-tag v-else-if="row.dbType === 19"> OceanBase </el-tag>
-					<el-tag v-else-if="row.dbType === 20"> Tidb </el-tag>
-					<el-tag v-else-if="row.dbType === 21"> Vastbase </el-tag>
-					<el-tag v-else-if="row.dbType === 22"> PolarDB </el-tag>
-					<el-tag v-else-if="row.dbType === 23"> Doris </el-tag>
-					<el-tag v-else-if="row.dbType === 900"> Custom </el-tag>
+					<g-sys-dict v-model="row.dbType" code="db_type" render-as="tag" />
 				</template>
 				<template #row_record="{ row }">
 					<ModifyRecord :data="row" />
