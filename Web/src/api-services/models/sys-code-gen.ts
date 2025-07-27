@@ -12,6 +12,7 @@
  * Do not edit the class manually.
  */
 
+import { DbType } from './db-type';
 import { SysCodeGenTemplateRelation } from './sys-code-gen-template-relation';
 import { TableUniqueConfigItem } from './table-unique-config-item';
  /**
@@ -127,12 +128,10 @@ export interface SysCodeGen {
     dbName?: string | null;
 
     /**
-     * 数据库类型
-     *
-     * @type {string}
+     * @type {DbType}
      * @memberof SysCodeGen
      */
-    dbType?: string | null;
+    dbType?: DbType;
 
     /**
      * 数据库链接

@@ -23,8 +23,10 @@
 								</el-form-item>
 							</el-col>
 							<el-col :xs="24" :sm="12" :md="12" :lg="12" :xl="12" class="mb20">
-								<el-form-item label="库类型" prop="dbType" :rules="[{ required: true, message: '描述不能为空', trigger: 'blur' }]">
-									<el-select v-model="state.ruleForm.dbType" placeholder="数据库类型" filterable clearable disabled class="w100">
+								<el-form-item label="库类型" prop="dbType" :rules="[{ required: true, message: '库类型不能为空', trigger: 'blur' }]">
+									<g-sys-dict v-model="state.ruleForm.dbType" code="db_type" render-as="select" :disabled="state.ruleForm.tenantType == 0 && state.ruleForm.tenantType != undefined" />
+
+									<!-- <el-select v-model="state.ruleForm.dbType" placeholder="数据库类型" filterable clearable disabled class="w100">
 										<el-option label="MySql" :value="'0'" />
 										<el-option label="SqlServer" :value="'1'" />
 										<el-option label="Sqlite" :value="'2'" />
@@ -50,7 +52,7 @@
 										<el-option label="PolarDB" :value="'22'" />
 										<el-option label="Doris" :value="'23'" />
 										<el-option label="Custom" :value="'900'" />
-									</el-select>
+									</el-select> -->
 								</el-form-item>
 							</el-col>
 							<el-col :xs="24" :sm="24" :md="24" :lg="24" :xl="24" class="mb20">

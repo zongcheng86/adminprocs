@@ -53,9 +53,8 @@ public partial class SysCodeGen : EntityBase
     /// <summary>
     /// 数据库类型
     /// </summary>
-    [SugarColumn(ColumnDescription = "数据库类型", Length = 64)]
-    [MaxLength(64)]
-    public string? DbType { get; set; }
+    [SugarColumn(ColumnDescription = "数据库类型", DefaultValue = "4")]
+    public SqlSugar.DbType DbType { get; set; } = SqlSugar.DbType.PostgreSQL;
 
     /// <summary>
     /// 数据库链接

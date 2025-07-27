@@ -69,7 +69,7 @@
 					</el-col>
 					<el-col :xs="24" :sm="12" :md="12" :lg="12" :xl="12" class="mb20">
 						<el-form-item label="库定位器">
-							<el-select v-model="state.ruleForm.configId" placeholder="库定位器" filterable @change="dbChanged()" class="w100">
+							<el-select v-model="state.ruleForm.configId" placeholder="库定位器" filterable @change="dbChanged()" class="w100" :disabled="state.ruleForm.id != undefined">
 								<el-option v-for="item in state.tenantDbData" :key="item.dbName" :label="item.dbName" :value="item.configId">
 									<span style="float: left">{{ item.dbName }}</span>
 									<span style="float: right; color: var(--el-text-color-secondary)"> {{ item.configId }} </span>
@@ -79,40 +79,9 @@
 					</el-col>
 					<el-col :xs="24" :sm="12" :md="12" :lg="12" :xl="12" class="mb20">
 						<el-form-item label="数据库类型">
-							<el-select v-model="state.ruleForm.dbType" placeholder="数据库类型" clearable class="w100" :disabled="state.ruleForm.tenantType == 0 && state.ruleForm.tenantType != undefined">
-								<el-option label="MySql" :value="0" />
-								<el-option label="SqlServer" :value="1" />
-								<el-option label="Sqlite" :value="2" />
-								<el-option label="Oracle" :value="3" />
-								<el-option label="PostgreSQL" :value="4" />
-								<el-option label="Dm" :value="5" />
-								<el-option label="Kdbndp" :value="6" />
-								<el-option label="Oscar" :value="7" />
-								<el-option label="MySqlConnector" :value="8" />
-								<el-option label="Access" :value="9" />
-								<el-option label="OpenGauss" :value="10" />
-								<el-option label="QuestDB" :value="11" />
-								<el-option label="HG" :value="12" />
-								<el-option label="ClickHouse" :value="13" />
-								<el-option label="GBase" :value="14" />
-								<el-option label="Odbc" :value="'15'" />
-								<el-option label="OceanBaseForOracle" :value="'16'" />
-								<el-option label="TDengine" :value="'17'" />
-								<el-option label="GaussDB" :value="'18'" />
-								<el-option label="OceanBase" :value="'19'" />
-								<el-option label="Tidb" :value="'20'" />
-								<el-option label="Vastbase" :value="'21'" />
-								<el-option label="PolarDB" :value="'22'" />
-								<el-option label="Doris" :value="'23'" />
-								<el-option label="Custom" :value="900" />
-							</el-select>
+							<g-sys-dict v-model="state.ruleForm.dbType" code="db_type" render-as="select" :disabled="state.ruleForm.tenantType == 0 && state.ruleForm.tenantType != undefined" />
 						</el-form-item>
 					</el-col>
-					<!-- <el-col :xs="24" :sm="12" :md="12" :lg="12" :xl="12" class="mb20">
-						<el-form-item label="数据库标识">
-							<el-input v-model="ruleForm.configId" placeholder="数据库标识" clearable :disabled="ruleForm.tenantType == 0 && ruleForm.tenantType != undefined" />
-						</el-form-item>
-					</el-col> -->
 					<el-col :xs="24" :sm="24" :md="24" :lg="24" :xl="24" class="mb20">
 						<el-form-item label="连接字符串">
 							<el-input
