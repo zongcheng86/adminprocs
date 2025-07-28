@@ -155,6 +155,7 @@ const state = reactive({
 	tagsViewList: [],
 	tagsViewRoutesList: [],
 });
+
 // 设置分割样式
 const layoutUserFlexNum = computed(() => {
 	let num: string | number = '';
@@ -246,6 +247,7 @@ const onComponentSizeChange = (size: string) => {
 	initI18nOrSize('globalComponentSize', 'disabledSize');
 	window.location.reload();
 };
+
 // 语言切换
 const onLanguageChange = (lang: string) => {
 	Local.remove('themeConfig');
@@ -256,6 +258,9 @@ const onLanguageChange = (lang: string) => {
 	other.useTitle();
 	initI18nOrSize('globalI18n', 'disabledI18n');
 	refreshCurrentTabpage();
+
+	if (lang == 'en') window.$changeLang('en');
+	else window.$changeLang('zhcn');
 };
 
 // 聊天点击

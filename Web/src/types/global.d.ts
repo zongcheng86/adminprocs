@@ -12,7 +12,7 @@ declare module 'vcrontab-3';
 declare module 'vue-signature-pad';
 declare module 'vform3-builds';
 declare module 'jwchat';
-declare module 'crypto-js'
+declare module 'crypto-js';
 
 // 声明一个模块，防止引入文件时报错
 declare module '*.json';
@@ -36,6 +36,7 @@ declare interface Window {
 	BMAP_SATELLITE_MAP: any;
 	BMap: any;
 	__env__: any;
+	$changeLang: (lang: string) => void;
 }
 
 // 声明路由当前项类型

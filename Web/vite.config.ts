@@ -12,6 +12,7 @@ import { webUpdateNotice } from '@plugin-web-update-notification/vite';
 // monaco 菜单汉化 https://wf0.github.io/example/plugins/I18n.html
 import monacoZhHans from './public/monaco/zh-hans.json';
 import nlsPlugin, { Languages, esbuildPluginMonacoEditorNls } from './public/monaco/vite-plugin-i18n-nls';
+import vitePluginsAutoI18n, { EmptyTranslator, VolcengineTranslator, YoudaoTranslator } from 'vite-auto-i18n-plugin';
 
 const pathResolve = (dir: string) => {
 	return resolve(__dirname, '.', dir);
@@ -60,6 +61,24 @@ const viteConfig = defineConfig((mode: ConfigEnv) => {
 			nlsPlugin({
 				locale: Languages.zh_hans,
 				localeData: monacoZhHans,
+			}),
+			vitePluginsAutoI18n({
+				// 是否启用插件
+				enabled: false,
+				// 翻译器（支持 doubao 或 deepseek）
+				translator: new VolcengineTranslator({
+					apiKey: '',
+					model: '',
+				}),
+				// translator: new YoudaoTranslator({
+				// 	appId: '',
+				// 	appKey: '',
+				// }),
+				// translator: new EmptyTranslator(),
+				// 指定需要翻译文件的目录路径正则（白名单）
+				includePath: [/src\/views\//],
+				// 配置文件生成位置
+				globalPath: './lang',
 			}),
 		],
 		root: process.cwd(),
