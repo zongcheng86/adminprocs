@@ -42,7 +42,7 @@ export async function loadSysInfo(tenantid: number) {
 		themeConfig.value.copyright = data.copyright;
 		// 版本号
 		themeConfig.value.version = data.version;
-		// 轮播图
+		// 轮播图集合
 		themeConfig.value.carouselFiles = data.carouselFiles;
 		// 全局主题
 		themeConfig.value.primary = data.themeColor;

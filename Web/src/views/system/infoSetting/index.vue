@@ -243,7 +243,6 @@ const saveSysInfo = async () => {
 					.then((res) => res.data.result?.map((file: any) => file.id) ?? []);
 				state.sysInfo.carouselFileIds.push(...sysFileIds);
 			}
-			console.log(state.sysInfo.carouselFileIds);
 		}
 		await getAPI(SysTenantApi).apiSysTenantSaveSysInfoPost(state.sysInfo);
 		ElMessage.success('保存成功');
