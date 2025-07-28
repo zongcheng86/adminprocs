@@ -21,7 +21,7 @@ public class SysFileService : IDynamicApiController, ITransient
     private readonly UploadOptions _uploadOptions;
     private readonly INamedServiceProvider<ICustomFileProvider> _namedServiceProvider;
     private readonly ICustomFileProvider _customFileProvider;
-    private readonly string _imageType = ".jpeg.jpg.png.bmp.gif.tif";
+    private readonly string _imageType = ".jpeg.jpg.png.bmp.gif.tif.svg";
 
     public SysFileService(UserManager userManager,
         SqlSugarRepository<SysFile> sysFileRep,
@@ -371,6 +371,41 @@ public class SysFileService : IDynamicApiController, ITransient
             await DeleteFile(new BaseIdInput { Id = long.Parse(fileId) });
         }
         return sysFile;
+    }
+
+    /// <summary>
+    /// 上传Logo 🔖
+    /// </summary>
+    /// <param name="file"></param>
+    /// <param name="tenantId"></param>
+    /// <returns></returns>
+    [DisplayName("上传Logo")]
+    public async Task<SysFile> UploadLogo([Required] IFormFile file, [Required] long tenantId)
+    {
+        // 先清空
+        var sysFile = await _sysFileRep.GetFirstAsync(u => u.FileType == "Logo" && u.DataId == tenantId);
+        if (sysFile != null)
+            await DeleteFile(new BaseIdInput { Id = sysFile.Id });
+
+        return await UploadFile(new UploadFileInput { File = file, AllowSuffix = _imageType, FileType = "Logo", DataId = tenantId }, $"upload/system/{tenantId}");
+    }
+
+    /// <summary>
+    /// 上传轮播图 🔖
+    /// </summary>
+    /// <param name="files"></param>
+    /// <param name="tenantId"></param>
+    /// <returns></returns>
+    [DisplayName("上传轮播图")]
+    public async Task<List<SysFile>> UploadCarousel([Required] List<IFormFile> files, [Required] long tenantId)
+    {
+        var sysFileList = new List<SysFile>();
+        foreach (var file in files)
+        {
+            var tFile = await UploadFile(new UploadFileInput { File = file, AllowSuffix = _imageType, FileType = "Carousel", DataId = tenantId }, $"upload/system/{tenantId}");
+            sysFileList.Add(tFile);
+        }
+        return sysFileList;
     }
 
     #region 统一实体与文件关联时，业务应用实体只需要定义一个SysFile集合导航属性，业务增加和更新、删除分别调用即可

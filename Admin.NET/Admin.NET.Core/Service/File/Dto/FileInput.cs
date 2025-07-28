@@ -66,6 +66,11 @@ public class UploadFileInput
     /// </summary>
     /// <example></example>
     public string AllowSuffix { get; set; }
+
+    /// <summary>
+    /// 业务数据Id
+    /// </summary>
+    public long DataId { get; set; }
 }
 
 /// <summary>

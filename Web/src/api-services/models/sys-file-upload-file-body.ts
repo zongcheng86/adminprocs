@@ -59,4 +59,12 @@ export interface SysFileUploadFileBody {
      * @memberof SysFileUploadFileBody
      */
     allowSuffix?: string;
+
+    /**
+     * 业务数据Id
+     *
+     * @type {number}
+     * @memberof SysFileUploadFileBody
+     */
+    dataId?: number;
 }

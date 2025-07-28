@@ -2,8 +2,7 @@
 	<div style="flex: 1; background: #f3f4f6; overflow: auto">
 		<el-container>
 			<!-- 侧边栏 -->
-			<el-aside v-show="!isFold" :class="isFold ? 'sidebar-fold' : 'expand-sidebar'"
-				style="background: #f3f4f6; border-right: 1px solid #f0f0f0; display: flex; flex-direction: column">
+			<el-aside v-show="!isFold" :class="isFold ? 'sidebar-fold' : 'expand-sidebar'" style="background: #f3f4f6; border-right: 1px solid #f0f0f0; display: flex; flex-direction: column">
 				<div class="chat-action">
 					<el-tooltip :content="$t('message.chat.newChat')" placement="top">
 						<div class="chat-action-item" @click.stop="handleNewChat">
@@ -16,23 +15,28 @@
 						</div>
 					</el-tooltip>
 				</div>
-				<div
-					style="display: flex; flex-direction: column; align-items: center; padding-bottom: 8px; padding-top: 0px; margin-top: 0px">
-					<el-avatar :size="60" style="background-color: #f3f4f6" src="/chat.png" fit="fill"
-						class="avatar-with-shadow" />
-					<div style="margin-top: 10px; font-weight: bold; font-size: 18px; color: #333">{{
-						$t('message.chat.title') }}</div>
+				<div style="display: flex; flex-direction: column; align-items: center; padding-bottom: 8px; padding-top: 0px; margin-top: 0px">
+					<el-avatar :size="60" style="background-color: #f3f4f6" src="/chat.png" fit="fill" class="avatar-with-shadow" />
+					<div style="margin-top: 10px; font-weight: bold; font-size: 18px; color: #333">{{ $t('message.chat.title') }}</div>
 				</div>
 				<div style="flex: 1; overflow-y: auto; width: 100%">
 					<div style="display: flex; flex-direction: column; gap: 12px; height: 100%">
-						<Conversations style="border-radius: 0%; width: 255px" v-model:active="activeHistoryKey"
-							:items="sideBarHistoryList" row-key="key" :show-tooltip="true" showToTopBtn
-							:label-max-width="210" :load-more="loadMoreHistoryItems"
-							:load-more-loading="isHistoryListLoading" showBuiltInMenu @change="handleChange">
+						<Conversations
+							style="border-radius: 0%; width: 255px"
+							v-model:active="activeHistoryKey"
+							:items="sideBarHistoryList"
+							row-key="key"
+							:show-tooltip="true"
+							showToTopBtn
+							:label-max-width="210"
+							:load-more="loadMoreHistoryItems"
+							:load-more-loading="isHistoryListLoading"
+							showBuiltInMenu
+							@change="handleChange"
+						>
 							<template #menu="{ item }">
 								<div class="menu-buttons">
-									<el-button v-for="menuItem in actionMenuItems" :key="menuItem.key" link
-										size="default" @click="handleMenuClick(menuItem.key, item)">
+									<el-button v-for="menuItem in actionMenuItems" :key="menuItem.key" link size="default" @click="handleMenuClick(menuItem.key, item)">
 										<el-icon v-if="menuItem.icon">
 											<component :is="menuItem.icon" />
 										</el-icon>
@@ -47,7 +51,8 @@
 
 			<!-- 主体内容 -->
 			<el-container>
-				<el-main style="
+				<el-main
+					style="
 						flex: 1;
 						width: 100%;
 						height: 100%;
@@ -60,12 +65,12 @@
 						align-items: center;
 						justify-content: flex-start;
 						background: #fff;
-					">
+					"
+				>
 					<div class="main_action_toolbar" style="position: absolute; top: 0px; width: 500px; left: 20px">
 						<div v-if="isFold" class="chat-action-item main_action_item">
 							<el-tooltip :content="$t('message.chat.expandChat')" placement="top">
-								<Expand style="width: 1.5em; height: 1.5em; color: #333"
-									@click.stop="handleExpandChat" />
+								<Expand style="width: 1.5em; height: 1.5em; color: #333" @click.stop="handleExpandChat" />
 							</el-tooltip>
 						</div>
 						<div v-if="isFold" class="chat-action-item main_action_item" @click="handleNewChat">
@@ -83,12 +88,10 @@
 								</span>
 								<template #dropdown>
 									<el-dropdown-menu>
-										<el-dropdown-item v-for="item in modellList.models" :key="item.modelName"
-											@click="handleChangeModel(item)">
+										<el-dropdown-item v-for="item in modellList.models" :key="item.modelName" @click="handleChangeModel(item)">
 											<div class="model-item">
 												<span>{{ item.providerName }}/{{ item.modelName }}</span>
-												<el-icon v-if="item.modelName == modellList.currentModel"
-													style="color: #409eff">
+												<el-icon v-if="item.modelName == modellList.currentModel" style="color: #409eff">
 													<Select />
 												</el-icon>
 											</div>
@@ -99,46 +102,35 @@
 						</div>
 					</div>
 					<div v-if="isNew" class="new_chat_title">
-						<div style="margin-top: 60px; font-size: 36px; font-weight: bold; letter-spacing: 2px">Hello, {{
-							userName }}
-						</div>
-						<div
-							style="margin-top: 20px; width: 100%; text-align: center; color: #999; font-size: 16px; font-weight: bold; letter-spacing: 2px">
+						<div style="margin-top: 60px; font-size: 36px; font-weight: bold; letter-spacing: 2px">Hello, {{ userName }}</div>
+						<div style="margin-top: 20px; width: 100%; text-align: center; color: #999; font-size: 16px; font-weight: bold; letter-spacing: 2px">
 							{{ $t('message.chat.subTitle') }}
 						</div>
 					</div>
 					<div v-else class="chat_content">
-						<BubbleList class="chat_content_list" ref="chatRef" :list="chatList" maxHeight="100%"
-							style="padding: 0 60px 100px 60px" @complete="handleBubbleComplete"
-							:triggerIndices="triggerIndices">
+						<BubbleList class="chat_content_list" ref="chatRef" :list="chatList" maxHeight="100%" style="padding: 0 60px 100px 60px" @complete="handleBubbleComplete" :triggerIndices="triggerIndices">
 							<template #content="{ item }">
-								<Typewriter v-if="chatList.length > 0 && chatList[chatList.length - 1].key === item.key && isSenderLoading" :content="item.content" :is-markdown="true" :typing="true" @finish="handleTypeingComplete"/>
-								<XMarkdown
-									v-else
-									:markdown="item.content" 
-									default-theme-mode="light" 
-									class="markdown-body"
+								<Typewriter
+									v-if="chatList.length > 0 && chatList[chatList.length - 1].key === item.key && isSenderLoading"
+									:content="item.content"
+									:is-markdown="true"
+									:typing="true"
+									@finish="handleTypeingComplete"
 								/>
+								<XMarkdown v-else :markdown="item.content" default-theme-mode="light" class="markdown-body" />
 							</template>
 							<template #header="{ item }">
-								<div v-if="item.role == 'assistant' && deepThinkingVisible && item.key == chatList[chatList.length - 1].key"
-									class="header-wrapper">
-									<Thinking max-width="100%" buttonWidth="250px" autoCollapse
-										:content="deepThinkingMessage" :status="deepThinkingStatus"
-										backgroundColor="#fff9e6" color="#000">
+								<div v-if="item.role == 'assistant' && deepThinkingVisible && item.key == chatList[chatList.length - 1].key" class="header-wrapper">
+									<Thinking max-width="100%" buttonWidth="250px" autoCollapse :content="deepThinkingMessage" :status="deepThinkingStatus" backgroundColor="#fff9e6" color="#000">
 										<template #label="{ status }">
-											<span v-if="status === 'start'">{{ $t('message.chat.startThinking')
-												}}</span>
-											<span v-else-if="status === 'thinking'">{{ $t('message.chat.thinking')
-												}}</span>
-											<span v-else-if="status === 'end'">{{ $t('message.chat.thinkingDone')
-												}}</span>
-											<span v-else-if="status === 'error'">{{ $t('message.chat.thinkingFailed')
-												}}</span>
+											<span v-if="status === 'start'">{{ $t('message.chat.startThinking') }}</span>
+											<span v-else-if="status === 'thinking'">{{ $t('message.chat.thinking') }}</span>
+											<span v-else-if="status === 'end'">{{ $t('message.chat.thinkingDone') }}</span>
+											<span v-else-if="status === 'error'">{{ $t('message.chat.thinkingFailed') }}</span>
 										</template>
 										<template #content="{ content }">
 											<span>
-												<XMarkdown :markdown="content" default-theme-mode="light" class="vp-raw"  />
+												<XMarkdown :markdown="content" default-theme-mode="light" class="vp-raw" />
 											</span>
 										</template>
 									</Thinking>
@@ -146,15 +138,12 @@
 							</template>
 							<template #footer="{ item }">
 								<div v-if="item.role == 'assistant'" class="footer-container">
-									<el-button type="info" text :icon="CopyDocument" size="small"
-										@click="handleCopy(item)" />
+									<el-button type="info" text :icon="CopyDocument" size="small" @click="handleCopy(item)" />
 									<el-button type="info" text size="small">
-										<el-icon v-if="!isPlaying || playAudioKey != item.key"
-											@click="handlePlay(item)">
+										<el-icon v-if="!isPlaying || playAudioKey != item.key" @click="handlePlay(item)">
 											<VideoPlay />
 										</el-icon>
-										<el-icon v-if="isPlaying && playAudioKey == item.key"
-											@click="handlePause(item)">
+										<el-icon v-if="isPlaying && playAudioKey == item.key" @click="handlePause(item)">
 											<VideoPause />
 										</el-icon>
 									</el-button>
@@ -163,9 +152,18 @@
 						</BubbleList>
 					</div>
 					<div :class="isNew ? 'chat_new_input_style' : 'chat_edit_input_style'">
-						<sender ref="senderRef" variant="updown" clearable allow-speech :loading="isSenderLoading"
-							:read-only="isSenderLoading" :auto-size="{ minRows: 1, maxRows: 5 }" v-model="senderInput"
-							@submit="handleSend" :placeholder="$t('message.chat.inputPlaceholder')">
+						<sender
+							ref="senderRef"
+							variant="updown"
+							clearable
+							allow-speech
+							:loading="isSenderLoading"
+							:read-only="isSenderLoading"
+							:auto-size="{ minRows: 1, maxRows: 5 }"
+							v-model="senderInput"
+							@submit="handleSend"
+							:placeholder="$t('message.chat.inputPlaceholder')"
+						>
 							<template #prefix>
 								<div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap">
 									<el-button round plain>
@@ -174,9 +172,11 @@
 										</el-icon>
 									</el-button>
 
-									<div :class="{ isDeepThinking }"
+									<div
+										:class="{ isDeepThinking }"
 										style="display: flex; align-items: center; gap: 4px; padding: 4px 12px; border: 1px solid silver; border-radius: 15px; cursor: pointer; font-size: 12px"
-										@click="handleDeepThinking">
+										@click="handleDeepThinking"
+									>
 										<el-icon>
 											<ElementPlus />
 										</el-icon>
@@ -197,12 +197,10 @@
 						<div class="ai-rename-icon ai-rename-drag" @mousedown="startDrag">
 							<el-avatar :size="48" src="/chat.png" />
 						</div>
-						<el-input v-model="renameInput" @keyup.enter="confirmRename" ref="renameInputRef"
-							class="ai-rename-input" />
+						<el-input v-model="renameInput" @keyup.enter="confirmRename" ref="renameInputRef" class="ai-rename-input" />
 					</div>
 					<div class="ai-dialog-footer">
-						<el-button @click="cancelRename" class="ai-btn-cancel">{{ $t('message.chat.cancel')
-							}}</el-button>
+						<el-button @click="cancelRename" class="ai-btn-cancel">{{ $t('message.chat.cancel') }}</el-button>
 						<el-button type="primary" @click="confirmRename" class="ai-btn-confirm">
 							{{ $t('message.chat.confirm') }}
 						</el-button>
@@ -222,12 +220,10 @@ import { useI18n } from 'vue-i18n';
 
 import { franc } from 'franc';
 import { v4 as uuidv4 } from 'uuid';
+import { BubbleList, Conversations, Sender, Thinking, Typewriter, XMarkdown } from 'vue-element-plus-x';
 import type { BubbleListItemProps, BubbleListProps } from 'vue-element-plus-x/types/components/BubbleList/types';
 import type { ConversationItem } from 'vue-element-plus-x/types/components/Conversations/types';
 import type { TypewriterInstance } from 'vue-element-plus-x/types/components/Typewriter/types';
-// import 'vue-element-plus-x/styles/prism-coy.min.css'
-// import 'vue-element-plus-x/styles/prism.min.css'
-
 
 import { getAPI } from '/@/utils/axios-utils';
 import { LLMChatApi } from '/@/api-services/api';
@@ -311,13 +307,13 @@ const initSSEConnection = () => {
 	monitorSSEConnectionHandler = setInterval(() => {
 		isSSEConnectionClosed = Date.now() - lastSseConnectionTime > SSE_CONNECTION_TIMEOUT;
 		if (isSSEConnectionClosed) {
-			console.log("SSE connection timed out, reconnecting");
+			console.log('SSE connection timed out, reconnecting');
 			try {
 				initSSEConnectionCore();
 			} catch (err) {
-				console.log("SSE connection timed out, reconnecting failed", err);
+				console.log('SSE connection timed out, reconnecting failed', err);
 			}
-		} 
+		}
 	}, SSE_CONNECTION_TIMEOUT);
 };
 
@@ -327,7 +323,7 @@ const checkSSEConnectionStatus = () => {
 		return false;
 	}
 	return true;
-}
+};
 // 初始化sse连接核心代码
 const initSSEConnectionCore = () => {
 	closeSSEConnection();
@@ -378,11 +374,9 @@ const initSSEConnectionCore = () => {
 		lastSseConnectionTime = Date.now();
 	});
 
-
 	eventSource.onerror = () => {
 		console.log('SSE connection error');
 	};
-
 
 	eventSource.onopen = (event) => {
 		console.log('SSE connection opened:', event);
@@ -401,10 +395,10 @@ const handleBubbleComplete = (instance: TypewriterInstance, index: number) => {
 	chatRef?.value?.scrollToBottom();
 };
 
-const handleTypeingComplete = ()=>{
+const handleTypeingComplete = () => {
 	isSenderLoading.value = false;
 	chatRef?.value?.scrollToBottom();
-}
+};
 
 //#endregion sse客户端
 const handleSend = async () => {
@@ -687,8 +681,6 @@ const loadMoreHistoryItems = async () => {
 	await getHistoryList();
 	isHistoryListLoading.value = false;
 };
-
-
 
 const handleMenuClick = (menuKey: string, item: any) => {
 	switch (menuKey) {
@@ -1129,9 +1121,9 @@ onBeforeUnmount(() => {
 }
 .vp-raw {
 	background-color: #f0f0f0;
-		padding: 2px 20px;
-		border-radius: 4px;
-		line-height: 2em;
+	padding: 2px 20px;
+	border-radius: 4px;
+	line-height: 2em;
 }
 .markdown-body {
 	font-size: 16px !important;

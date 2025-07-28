@@ -10,15 +10,22 @@
 				</div>
 			</div>
 			<el-carousel height="500px" class="login-carousel">
-				<el-carousel-item>
-					<img :src="loginIconTwo" class="login-icon-group-icon" />
-				</el-carousel-item>
-				<el-carousel-item>
-					<img :src="loginIconTwo1" class="login-icon-group-icon" />
-				</el-carousel-item>
-				<el-carousel-item>
-					<img :src="loginIconTwo2" class="login-icon-group-icon" />
-				</el-carousel-item>
+				<template v-if="themeConfig.carouselFiles == undefined || themeConfig.carouselFiles.length < 1">
+					<el-carousel-item>
+						<img :src="loginIconTwo" class="login-icon-group-icon" />
+					</el-carousel-item>
+					<el-carousel-item>
+						<img :src="loginIconTwo1" class="login-icon-group-icon" />
+					</el-carousel-item>
+					<el-carousel-item>
+						<img :src="loginIconTwo2" class="login-icon-group-icon" />
+					</el-carousel-item>
+				</template>
+				<template v-else>
+					<el-carousel-item v-for="(item, key) in themeConfig.carouselFiles" :key="key">
+						<img :src="item.url" class="login-icon-group-icon" />
+					</el-carousel-item>
+				</template>
 			</el-carousel>
 		</div>
 		<div class="login-right flex">
@@ -95,6 +102,7 @@ import { Local } from '/@/utils/storage';
 // 引入多语言
 import { languageList, getCountryCode } from '/@/i18n';
 import '/node_modules/flag-icons/css/flag-icons.min.css';
+import { template } from 'xe-utils';
 
 // 引入组件
 const Account = defineAsyncComponent(() => import('/@/views/login/component/account.vue'));

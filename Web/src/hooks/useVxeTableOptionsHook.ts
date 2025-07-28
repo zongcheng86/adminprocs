@@ -27,7 +27,7 @@ interface iVxeOption {
 	sortConfig?: VxeTablePropTypes.SortConfig<any>;
 	showFooter?: boolean;
 	footerData?: VxeTablePropTypes.FooterData;
-	footerMethod?: VxeTablePropTypes.FooterMethod<D>;
+	footerMethod?: VxeTablePropTypes.FooterMethod<any>;
 	remoteCustom?: boolean;
 }
 

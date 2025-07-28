@@ -29,20 +29,12 @@ export interface SysInfoInput {
     tenantId?: number;
 
     /**
-     * 图标（Data URI scheme base64 编码）
+     * 系统图标
      *
      * @type {string}
      * @memberof SysInfoInput
      */
-    logoBase64?: string | null;
-
-    /**
-     * 图标文件名
-     *
-     * @type {string}
-     * @memberof SysInfoInput
-     */
-    logoFileName?: string | null;
+    logo?: string | null;
 
     /**
      * 主标题
@@ -149,10 +141,10 @@ export interface SysInfoInput {
     secondVer?: boolean;
 
     /**
-     * 轮播图
+     * 轮播图Id集合
      *
-     * @type {Array<Blob>}
+     * @type {Array<number>}
      * @memberof SysInfoInput
      */
-    carouselFiles?: Array<Blob> | null;
+    carouselFileIds?: Array<number> | null;
 }

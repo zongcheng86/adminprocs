@@ -16,13 +16,13 @@
  * 
  *
  * @export
- * @interface SysTenantUploadCarouselFileBody
+ * @interface UploadCarouselTenantIdBody
  */
-export interface SysTenantUploadCarouselFileBody {
+export interface UploadCarouselTenantIdBody {
 
     /**
-     * @type {Blob}
-     * @memberof SysTenantUploadCarouselFileBody
+     * @type {Array<Blob>}
+     * @memberof UploadCarouselTenantIdBody
      */
-    file: Blob;
+    files: Array<Blob>;
 }

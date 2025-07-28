@@ -17,14 +17,9 @@ public class SysInfoInput
     public long TenantId { get; set; }
 
     /// <summary>
-    /// 图标（Data URI scheme base64 编码）
+    /// 系统图标
     /// </summary>
-    public string LogoBase64 { get; set; }
-
-    /// <summary>
-    /// 图标文件名
-    /// </summary>
-    public string LogoFileName { get; set; }
+    public string Logo { get; set; }
 
     /// <summary>
     /// 主标题
@@ -99,7 +94,7 @@ public class SysInfoInput
     public bool SecondVer { get; set; } = false;
 
     /// <summary>
-    /// 轮播图
+    /// 轮播图Id集合
     /// </summary>
-    public List<IFormFile> CarouselFiles { get; set; }
+    public List<long> CarouselFileIds { get; set; }
 }

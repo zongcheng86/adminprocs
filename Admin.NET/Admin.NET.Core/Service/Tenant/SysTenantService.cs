@@ -26,7 +26,6 @@ public class SysTenantService : IDynamicApiController, ITransient
     private readonly SysRoleMenuService _sysRoleMenuService;
     private readonly SysConfigService _sysConfigService;
     private readonly SysCacheService _sysCacheService;
-    private readonly SysFileService _sysFileService;
     private readonly IEventPublisher _eventPublisher;
 
     public SysTenantService(SqlSugarRepository<SysTenant> sysTenantRep,
@@ -43,7 +42,6 @@ public class SysTenantService : IDynamicApiController, ITransient
         SysRoleMenuService sysRoleMenuService,
         SysConfigService sysConfigService,
         SysCacheService sysCacheService,
-        SysFileService sysFileService,
         IEventPublisher eventPublisher)
     {
         _sysTenantRep = sysTenantRep;
@@ -60,7 +58,6 @@ public class SysTenantService : IDynamicApiController, ITransient
         _sysRoleMenuService = sysRoleMenuService;
         _sysConfigService = sysConfigService;
         _sysCacheService = sysCacheService;
-        _sysFileService = sysFileService;
         _eventPublisher = eventPublisher;
     }
 
@@ -571,8 +568,8 @@ public class SysTenantService : IDynamicApiController, ITransient
         if (string.IsNullOrWhiteSpace(tenant.Title))
             tenant = await _sysTenantRep.GetFirstAsync(u => u.Id == SqlSugarConst.DefaultTenantId);
 
-        //// 获取首页轮播图列表
-        //var carouselFiles = await _fileRep.GetListAsync(u => u.BelongId == tenant.Id && u.RelationId == tenant.Id && u.FileType == "Carousel");
+        // 获取首页轮播图列表
+        var carouselFiles = await _sysTenantRep.ChangeRepository<SqlSugarRepository<SysFile>>().GetListAsync(u => u.DataId == tenant.Id && u.FileType == "Carousel");
 
         var forceChangePassword = await _sysConfigService.GetConfigValueByCode<bool>(ConfigConst.SysForceChangePassword); // 强制修改密码
         var passwordExpirationTime = await _sysConfigService.GetConfigValueByCode<int>(ConfigConst.SysPasswordExpirationTime); // 密码有效期
@@ -601,7 +598,7 @@ public class SysTenantService : IDynamicApiController, ITransient
             ForceChangePassword = forceChangePassword,
             PasswordExpirationTime = passwordExpirationTime,
             PublicKey = publicKey,
-            //CarouselFiles = carouselFiles,
+            CarouselFiles = carouselFiles,
             I18NSwitch = i18NSwitch,
             IdleTimeout = idleTimeout,
             OnlineNotice = onlineNotice,
@@ -616,52 +613,18 @@ public class SysTenantService : IDynamicApiController, ITransient
     [DisplayName("保存系统信息")]
     public async Task SaveSysInfo(SysInfoInput input)
     {
-        if (input.TenantId < 1)
-            input.TenantId = long.Parse(App.User?.FindFirst(ClaimConst.TenantId)?.Value ?? "0");
-        var tenant = await _sysTenantRep.GetFirstAsync(u => u.Id == input.TenantId);
-        _ = tenant ?? throw Oops.Oh(ErrorCodeEnum.D1002);
-
-        var originLogo = tenant.Logo;
+        input.TenantId = input.TenantId < 1 ? long.Parse(App.User?.FindFirst(ClaimConst.TenantId)?.Value ?? "0") : input.TenantId;
+        var tenant = await _sysTenantRep.GetFirstAsync(u => u.Id == input.TenantId) ?? throw Oops.Oh(ErrorCodeEnum.D1002);
         tenant = input.Adapt<SysTenant>();
         tenant.Id = input.TenantId;
 
-        // logo 不为空才保存
-        if (!string.IsNullOrEmpty(input.LogoBase64))
-        {
-            // 旧图标文件相对路径
-            var oldSysLogoRelativeFilePath = tenant.Logo ?? "";
-            var oldSysLogoAbsoluteFilePath = Path.Combine(App.WebHostEnvironment.WebRootPath, oldSysLogoRelativeFilePath.TrimStart('/'));
-
-            var groups = Regex.Match(input.LogoBase64, @"data:image/(?<type>.+?);base64,(?<data>.+)").Groups;
-            //var type = groups["type"].Value;
-            var base64Data = groups["data"].Value;
-            var binData = Convert.FromBase64String(base64Data);
-            // 根据文件名取扩展名
-            var ext = string.IsNullOrWhiteSpace(input.LogoFileName) ? ".png" : Path.GetExtension(input.LogoFileName);
-            // 本地图标保存路径
-            var path = $"upload/{input.TenantId}/";
-            var fileName = $"logo{ext}".ToLower();
-            var absoluteFilePath = Path.Combine(App.WebHostEnvironment.WebRootPath, path, fileName);
-
-            // 删除已存在文件
-            if (File.Exists(oldSysLogoAbsoluteFilePath))
-                File.Delete(oldSysLogoAbsoluteFilePath);
-
-            // 创建文件夹
-            var absoluteFileDir = Path.GetDirectoryName(absoluteFilePath);
-            if (!Directory.Exists(absoluteFileDir))
-                Directory.CreateDirectory(absoluteFileDir);
-
-            // 保存图标文件
-            await File.WriteAllBytesAsync(absoluteFilePath, binData);
-
-            // 保存图标配置
-            tenant.Logo = $"/{path}/{fileName}";
-        }
-        else
-        {
-            tenant.Logo = originLogo;
-        }
+        // 先清空轮播图再更新
+        var carouselFileIds = await _sysTenantRep.ChangeRepository<SqlSugarRepository<SysFile>>().AsQueryable()
+            .WhereIF(input.CarouselFileIds != null && input.CarouselFileIds.Count != 0, u => !input.CarouselFileIds.Contains(u.Id))
+            .Where(u => u.FileType == "Carousel" && u.DataId == input.TenantId)
+            .Select(u => u.Id).ToListAsync();
+        foreach (var fileId in carouselFileIds)
+            await App.GetRequiredService<SysFileService>().DeleteFile(new BaseIdInput { Id = fileId });
 
         await _sysTenantRep.AsUpdateable(tenant).UpdateColumns(u => new
         {
@@ -683,41 +646,5 @@ public class SysTenantService : IDynamicApiController, ITransient
 
         // 更新租户缓存
         await CacheTenant();
-    }
-
-    /// <summary>
-    /// 上传轮播图单文件 🔖
-    /// </summary>
-    /// <param name="file"></param>
-    /// <returns></returns>
-    [DisplayName("上传轮播图单文件")]
-    public async Task<SysFile> UploadCarouselFile([Required] IFormFile file)
-    {
-        var tenantId = long.Parse(App.User?.FindFirst(ClaimConst.TenantId)?.Value ?? "0");
-        if (tenantId < 1) tenantId = SqlSugarConst.DefaultTenantId;
-        var tenant = await _sysTenantRep.GetFirstAsync(u => u.Id == tenantId);
-        if (tenant == null) return null;
-
-        if (file == null)
-            throw Oops.Oh(ErrorCodeEnum.D8000);
-
-        // 本地轮播图保存路径
-        var path = $"upload/{tenantId}/carousel";
-        var absoluteDirPath = Path.Combine(App.WebHostEnvironment.WebRootPath, path);
-
-        // 创建文件夹
-        if (!Directory.Exists(absoluteDirPath))
-            Directory.CreateDirectory(absoluteDirPath);
-
-        // 保存轮播图文件
-        var sysFile = await _sysFileService.UploadFile(new UploadFileInput { File = file, FileType = "Carousel" });
-
-        //// 保存轮播图配置
-        //sysFile.BelongId = tenant.Id;
-        //sysFile.RelationId = tenant.Id;
-
-        await _sysFileService.UpdateFile(sysFile);
-
-        return sysFile;
     }
 }

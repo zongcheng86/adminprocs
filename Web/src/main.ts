@@ -23,8 +23,6 @@ import 'vform3-builds/dist/designer.style.css';
 import { setupVXETable } from '/@/hooks/setupVXETableHook';
 // 自定义字典组件
 import sysDict from '/@/components/sysDict/sysDict.vue';
-// AI组件
-import ElementPlusX from 'vue-element-plus-x';
 // 关闭自动打印
 import { disAutoConnect } from 'vue-plugin-hiprint';
 disAutoConnect();
@@ -36,4 +34,4 @@ other.elSvg(app);
 // 注册全局字典组件
 app.component('GSysDict', sysDict);
 
-app.use(pinia).use(i18n).use(router).use(ElementPlus).use(setupVXETable).use(VueGridLayout).use(VForm3).use(VueSignaturePad).use(vue3TreeOrg).use(ElementPlusX).mount('#app');
+app.use(pinia).use(i18n).use(router).use(ElementPlus).use(setupVXETable).use(VueGridLayout).use(VForm3).use(VueSignaturePad).use(vue3TreeOrg).mount('#app');

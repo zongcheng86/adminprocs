@@ -100,6 +100,7 @@ declare interface ThemeConfigState {
 		icp: string; // Icp备案号
 		icpUrl: string; // Icp地址
 		version?: string; // 版本号
+		carouselFiles?: any[]; // 轮播图集合
 		secondVer?: boolean; // 是否开启二级验证
 		captcha?: boolean; // 是否开启验证码
 		forceChangePassword?: boolean; // 是否开启强制修改密码
