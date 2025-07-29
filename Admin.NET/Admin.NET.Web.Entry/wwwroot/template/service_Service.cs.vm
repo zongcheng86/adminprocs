@@ -202,10 +202,10 @@ if (@column.ColumnKey == "True"){
     /// </summary>
     /// <returns></returns>
     [DisplayName("导出@(@Model.BusName)")]
-    public async Task<IActionResult> Export(PageMonkeyArticleInput input)
+    public async Task<IActionResult> Export(Page@(@Model.ClassName)Input input)
     {
 
-        var list = await @(@Model.ClassName)Mid.GetQuery(_monkeyArticleRep, input).Select<@(@Model.ClassName)Dto>().OrderBuilder(input).ToListAsync();
+        var list = await @(@Model.ClassName)Mid.GetQuery(_@(@Model.LowerClassName)Rep, input).Select<@(@Model.ClassName)Dto>().OrderBuilder(input).ToListAsync();
 
         if (list == null || list.Count < 1)
             throw Oops.Oh("数据为空，导出已取消");

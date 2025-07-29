@@ -221,8 +221,8 @@ import { useI18n } from 'vue-i18n';
 @if(@Model.PrintType != "off"){
 @:// 推荐设置操作 width 为 200
 @:import { hiprint } from 'vue-plugin-hiprint';
-@:import { SysPrintApi } from '/@@/api-monkey/api';
-@:import { SysPrint } from '/@@/api-monkey/models';
+@:import { SysPrintApi } from '/@@/api-services/api';
+@:import { SysPrint } from '/@@/api-services/models';
 @:import PrintDialog from '/@@/views/system/print/component/hiprint/preview.vue';
 }
 @if (@Model.IsApiService) {
