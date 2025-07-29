@@ -7,7 +7,7 @@
       <n-space vertical class="go-project-sider-top"> </n-space>
       <div class="header-item left">
         <n-space>
-          <slot name="left"> </slot>
+          <slot name="left"></slot>
         </n-space>
       </div>
       <div class="header-item center">
@@ -33,7 +33,6 @@ import { GoThemeSelect } from '@/components/GoThemeSelect'
 import { GoLangSelect } from '@/components/GoLangSelect'
 import { ThemeColorSelect } from '@/components/Pages/ThemeColorSelect'
 import { PageEnum } from '@/enums/pageEnum'
-// E:\信墨\养老\SmartElder\GoView\src\views\project\layout\components\ProjectLayoutCreate\index.vue
 import { ProjectLayoutCreate } from '@/views/project/layout/components/ProjectLayoutCreate/index'
 
 const collapsed = ref<boolean>(false)

@@ -25,7 +25,11 @@
         </div>
       </div>
       <div class="go-login-carousel">
-        <n-carousel autoplay dot-type="line" :interval="Number(carouselInterval)">
+        <n-carousel
+          autoplay
+          dot-type="line"
+          :interval="Number(carouselInterval)"
+        >
           <img
             v-for="(item, i) in carouselImgList"
             :key="i"
@@ -42,7 +46,13 @@
               <div class="login-account-top">
                 <img class="login-account-top-logo" :src="getImageUrl2()" alt="展示图片" />
               </div>
-              <n-form ref="formRef" label-placement="left" size="large" :model="formInline" :rules="rules">
+              <n-form
+                ref="formRef"
+                label-placement="left"
+                size="large"
+                :model="formInline"
+                :rules="rules"
+              >
                 <n-form-item path="username">
                   <n-input
                     v-model:value="formInline.username"
@@ -77,14 +87,21 @@
                 <n-form-item>
                   <div class="flex justify-between">
                     <div class="flex-initial">
-                      <n-checkbox v-model:checked="autoLogin">{{ $t('login.form_auto') }}</n-checkbox>
+                      <n-checkbox v-model:checked="autoLogin">{{
+                        $t('login.form_auto')
+                      }}</n-checkbox>
                     </div>
                   </div>
                 </n-form-item>
                 <n-form-item>
-                  <n-button type="primary" @click="handleSubmit" size="large" :loading="loading" block>{{
-                    $t('login.form_button')
-                  }}</n-button>
+                  <n-button
+                    type="primary"
+                    @click="handleSubmit"
+                    size="large"
+                    :loading="loading"
+                    block
+                    >{{ $t('login.form_button') }}</n-button
+                  >
                 </n-form-item>
               </n-form>
             </n-card>
@@ -136,13 +153,13 @@ const rules = {
   username: {
     required: true,
     message: t('global.form_account'),
-    trigger: 'blur'
+    trigger: 'blur',
   },
   password: {
     required: true,
     message: t('global.form_password'),
-    trigger: 'blur'
-  }
+    trigger: 'blur',
+  },
 }
 
 // 定时器
@@ -152,7 +169,17 @@ const shuffleTimiing = ref()
 const carouselImgList = ['one', 'two', 'three']
 
 // 背景图
-const bgList = ref(['bar_y', 'bar_x', 'line_gradient', 'line', 'funnel', 'heatmap', 'map', 'pie', 'radar'])
+const bgList = ref([
+  'bar_y',
+  'bar_x',
+  'line_gradient',
+  'line',
+  'funnel',
+  'heatmap',
+  'map',
+  'pie',
+  'radar',
+])
 
 // 处理url获取
 const getImageUrl = (name: string, folder: string) => {
@@ -184,11 +211,11 @@ const handleSubmit = async (e: Event) => {
         username,
         password
       })
-      if (res && res.data) {
+      if(res && res.data) {
         const { tokenValue, tokenName } = res.data.token
         const { nickname, username, id } = res.data.userinfo
 
-        // 存储到 pinia
+        // 存储到 pinia 
         systemStore.setItem(SystemStoreEnum.USER_INFO, {
           [SystemStoreUserInfoEnum.USER_TOKEN]: tokenValue,
           [SystemStoreUserInfoEnum.TOKEN_NAME]: tokenName,
@@ -197,7 +224,7 @@ const handleSubmit = async (e: Event) => {
           [SystemStoreUserInfoEnum.NICK_NAME]: nickname,
           t
         })
-
+        
         window['$message'].success(t('login.login_success'))
         routerTurnByName(PageEnum.BASE_HOME_NAME, true)
       }
