@@ -482,7 +482,7 @@ public class SysTenantService : IDynamicApiController, ITransient
     {
         var tenantDbList = await _sysTenantRep.AsQueryable().ClearFilter()
             .LeftJoin<SysOrg>((u, a) => u.OrgId == a.Id)
-            //.GroupBy(u => new { u.DbType, u.Connection })
+            .GroupBy(u => new { u.DbType, u.Connection })
             .Where(u => u.Status == StatusEnum.Enable)
             .OrderBy(u => u.ConfigId)
             .Select((u, a) => new DbOutput()

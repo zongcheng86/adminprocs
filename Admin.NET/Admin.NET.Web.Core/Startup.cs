@@ -148,7 +148,8 @@ public class Startup : AppStartup
         static void SetNewtonsoftJsonSetting(JsonSerializerSettings setting)
         {
             //setting.ContractResolver = new DefaultContractResolver(); // 序列化属性名大写（属性原样输出）
-            setting.Converters.AddDateTimeTypeConverters("yyyy-MM-dd HH:mm:ss", localized: true); // 时间格式化
+            setting.DateFormatString = "yyyy-MM-dd HH:mm:ss"; // 时间格式化
+            //setting.Converters.AddDateTimeTypeConverters("yyyy-MM-dd HH:mm:ss", localized: true); // 时间格式化
             setting.ReferenceLoopHandling = ReferenceLoopHandling.Ignore; // 忽略循环引用
             //setting.NullValueHandling = NullValueHandling.Ignore; // 忽略所有 null 属性
             //setting.DefaultValueHandling = DefaultValueHandling.Ignore; // 忽略所有默认值属性
