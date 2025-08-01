@@ -41,8 +41,7 @@ const state = reactive({
 	idx: 999,
 	isShowDialog: false,
 	animateLidt: [
-		{ name: 'animate__bounce', isShow: true, value: 'bounce', label: '弹跳' },
-		{ name: 'animate__fadeIn', isShow: true, value: 'fadeIn', label: '渐显' },
+		{ name: 'animate__bounce', isShow: true, value: 'bounce', label: '弹跳' },		
 		{ name: 'animate__flash', isShow: true, value: 'flash', label: '闪烁' },
 		{ name: 'animate__rubberBand', isShow: true, value: 'rubberBand', label: '拉伸带' },
 		{ name: 'animate__bounceIn', isShow: true, value: 'bounceIn', label: '弹簧' },
@@ -56,6 +55,7 @@ const state = reactive({
 		{ name: 'animate__bounceInRight', isShow: true, value: 'bounceInRight', label: '向左弹入' },
 		{ name: 'animate__bounceInLeft', isShow: true, value: 'bounceInRight', label: '向右弹入' },
 		{ name: 'animate__bounceInUp', isShow: true, value: 'bounceInUp', label: '向上弹入' },
+		{ name: 'animate__fadeIn', isShow: true, value: 'fadeIn', label: '渐显' },
 		{ name: 'animate__fadeInUp', isShow: true, value: 'fadeInUp', label: '向上进入' },
 		{ name: 'animate__fadeInDown', isShow: true, value: 'fadeInDown', label: '向下进入' },
 		{ name: 'animate__fadeInRight', isShow: true, value: 'fadeInLeft', label: '向右进入' },
