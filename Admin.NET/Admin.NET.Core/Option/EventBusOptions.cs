@@ -46,4 +46,9 @@ public sealed class RabbitMQSettings
     /// 端口
     /// </summary>
     public int Port { get; set; }
+
+    /// <summary>
+    /// 虚拟主机
+    /// </summary>
+    public string VirtualHost { get; set; } = "/";
 }
