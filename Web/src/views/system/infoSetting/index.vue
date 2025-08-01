@@ -88,35 +88,11 @@
 					<template #label>
 						<el-icon><ele-Position /></el-icon> 页面动画
 					</template>
-					<el-select v-model="state.sysInfo.animation" placeholder="页面动画">
-						<el-option label="slide-right" value="slide-right"></el-option>
-						<el-option label="slide-left" value="slide-left"></el-option>
-						<el-option label="opacitys" value="opacitys"></el-option>
-						<el-option label="fade" value="fade"></el-option>
-						<el-option label="fadeUp" value="fadeUp"></el-option>
-						<el-option label="fadeDown" value="fadeDown"></el-option>
-						<el-option label="fadeLeft" value="fadeLeft"></el-option>
-						<el-option label="fadeRight" value="fadeRight"></el-option>
-						<el-option label="lightSpeedLeft" value="lightSpeedLeft"></el-option>
-						<el-option label="lightSpeedRight" value="lightSpeedRight"></el-option>
-						<el-option label="zoom" value="zoom"></el-option>
-						<el-option label="zoomUp" value="zoomUp"></el-option>
-						<el-option label="zoomDown" value="zoomDown"></el-option>
-						<el-option label="zoomLeft" value="zoomLeft"></el-option>
-						<el-option label="zoomRight" value="zoomRight"></el-option>
-						<el-option label="flip" value="flip"></el-option>
-						<el-option label="flipX" value="flipX"></el-option>
-						<el-option label="flipY" value="flipY"></el-option>
-						<el-option label="backUp" value="backUp"></el-option>
-						<el-option label="backDown" value="backDown"></el-option>
-						<el-option label="backLeft" value="backLeft"></el-option>
-						<el-option label="backRight" value="backRight"></el-option>
-						<el-option label="bounce" value="bounce"></el-option>
-						<el-option label="bounceUp" value="bounceUp"></el-option>
-						<el-option label="bounceDown" value="bounceDown"></el-option>
-						<el-option label="bounceLeft" value="bounceLeft"></el-option>
-						<el-option label="bounceRight" value="bounceRight"></el-option>
-					</el-select>
+					<el-input v-model="state.sysInfo.animation">
+						<template #append>
+							<el-button icon="ele-Search" @click="handTransfromWindow" />
+						</template>
+					</el-input>
 				</el-descriptions-item>
 				<el-descriptions-item label="ICP备案号">
 					<template #label>
@@ -190,6 +166,8 @@
 				</el-row>
 			</div>
 		</el-dialog>
+
+		<transform ref="transformRef" @getAnimation="getAnimation" />
 	</div>
 </template>
 
@@ -197,11 +175,14 @@
 import { nextTick, onMounted, reactive, ref } from 'vue';
 import { ElMessage, UploadFile, UploadFiles, UploadInstance } from 'element-plus';
 import { loadSysInfo } from '/@/utils/sysInfo';
+
 import chineseColors from '/@/layout/navBars/topBar/colors.json';
+import transform from './component/transform.vue';
 
 import { getAPI } from '/@/utils/axios-utils';
 import { SysFileApi, SysTenantApi } from '/@/api-services';
 
+const transformRef = ref<InstanceType<typeof transform>>();
 const host = window.location.host;
 const uploadRef = ref<UploadInstance>();
 const state = reactive({
@@ -222,6 +203,16 @@ onMounted(async () => {
 	if (state.sysInfo.carouselFiles) state.carouselFileList = state.sysInfo.carouselFiles;
 	state.isLoading = false;
 });
+
+// 打开选择动画
+const handTransfromWindow = () => {
+	transformRef.value?.openDialog({ name: state.sysInfo.animation });
+};
+
+// 动画返回
+const getAnimation = (e: any) => {
+	if (e.name) state.sysInfo.animation = e.value;
+};
 
 // 保存
 const saveSysInfo = async () => {
@@ -329,5 +320,10 @@ const setThemeColor = (e: any) => {
 	position: absolute;
 	left: calc(50% - 10px);
 	top: calc(50% - 10px);
+}
+
+.fade:hover {
+	animation: fadeIn;
+	animation-duration: 0.3s;
 }
 </style>
