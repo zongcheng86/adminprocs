@@ -237,7 +237,8 @@ public class Startup : AppStartup
                     UserName = eventBusOpt.RabbitMQ.UserName,
                     Password = eventBusOpt.RabbitMQ.Password,
                     HostName = eventBusOpt.RabbitMQ.HostName,
-                    Port = eventBusOpt.RabbitMQ.Port
+                    Port = eventBusOpt.RabbitMQ.Port,
+                    VirtualHost = eventBusOpt.RabbitMQ.VirtualHost,
                 }, "adminnet_eventsource_queue", 3000);
                 options.ReplaceStorerOrFallback(serviceProvider => { return rbmqEventSourceStorer; });
             }
