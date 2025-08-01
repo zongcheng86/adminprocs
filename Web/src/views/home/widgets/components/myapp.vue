@@ -19,6 +19,12 @@
 		</ul>
 
 		<el-drawer :title="$t('message.list.addApp')" v-model="modsDrawer" :size="520" destroy-on-close :before-close="beforeClose">
+			<template #header>
+				<div style="color: #fff">
+					<el-icon size="16" style="margin-right: 3px; display: inline; vertical-align: middle"> <ele-Menu /> </el-icon>
+					<span>{{ $t('message.list.addApp') }}</span>
+				</div>
+			</template>
 			<div class="setMods mt15">
 				<h4>{{ $t('message.list.myoffenuse') }} ( {{ myMods.length }} )</h4>
 				<VueDraggable tag="ul" v-model="myMods" :animation="200" group="app" class="draggable-box">
@@ -39,8 +45,8 @@
 			</div>
 			<template #footer>
 				<div style="margin: 0 20px 20px 0">
-					<el-button @click="beforeClose"> {{ $t('message.list.cancelButtonText') }} </el-button>
-					<el-button type="primary" @click="saveMods"> {{ $t('message.list.save') }} </el-button>
+					<el-button icon="ele-CircleCloseFilled" @click="beforeClose"> {{ $t('message.list.cancelButtonText') }} </el-button>
+					<el-button type="primary" icon="ele-CircleCheckFilled" @click="saveMods"> {{ $t('message.list.confirmButtonText') }} </el-button>
 				</div>
 			</template>
 		</el-drawer>

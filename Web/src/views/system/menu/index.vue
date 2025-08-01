@@ -153,6 +153,7 @@ const handleQueryApi = async () => {
 const handleQuery = async (reset = false) => {
 	options.loading = true;
 	reset ? await xGrid.value?.commitProxy('reload') : await xGrid.value?.commitProxy('query');
+	state.menuData = xGrid.value?.getTableData().tableData ?? [];
 	options.loading = false;
 };
 
