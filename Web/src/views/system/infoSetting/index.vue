@@ -69,7 +69,7 @@
 							<!-- <div style="background-color: red; color: white; width: 100px; height: 100%; margin: -20px; text-align: center">{{ state.colorName }}</div> -->
 						</template>
 						<template #append>
-							<el-button type="primary" icon="ele-Grid" @click="state.dialogChineseColorVisible = true" style="display: flex">主题色</el-button>
+							<el-button type="primary" icon="ele-Grid" @click="state.dialogChineseColorVisible = true" style="display: flex">主题颜色</el-button>
 						</template>
 					</el-input>
 				</el-descriptions-item>
@@ -90,7 +90,7 @@
 					</template>
 					<el-input v-model="state.sysInfo.animation">
 						<template #append>
-							<el-button icon="ele-Search" @click="handTransfromWindow" />
+							<el-button type="primary" icon="ele-Promotion" @click="handTransfromWindow" style="display: flex">页面动画</el-button>
 						</template>
 					</el-input>
 				</el-descriptions-item>
