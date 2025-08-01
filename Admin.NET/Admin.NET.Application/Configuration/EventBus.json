@@ -8,7 +8,8 @@
       "UserName": "adminnet",
       "Password": "adminnet++123456",
       "HostName": "127.0.0.1",
-      "Port": 5672
+      "Port": 5672,
+      "VirtualHost": "/"
     },
     "Kafka": {
     }

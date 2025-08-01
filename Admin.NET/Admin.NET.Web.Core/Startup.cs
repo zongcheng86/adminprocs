@@ -159,10 +159,10 @@ public class Startup : AppStartup
             setting.Converters.AddDateOnlyConverters(); // DateOnly
             setting.Converters.AddTimeOnlyConverters(); // TimeOnly
             setting.Converters.AddClayConverters(); // 粘土对象 Clay 类型序列化支持
-            // DateTimeOffset 反序列化异常
-            setting.MetadataPropertyHandling = MetadataPropertyHandling.Ignore;
-            setting.DateParseHandling = DateParseHandling.None;
-            setting.Converters.Add(new IsoDateTimeConverter { DateTimeStyles = DateTimeStyles.AssumeUniversal });
+            //// DateTimeOffset 反序列化异常
+            //setting.MetadataPropertyHandling = MetadataPropertyHandling.Ignore;
+            //setting.DateParseHandling = DateParseHandling.None;
+            //setting.Converters.Add(new IsoDateTimeConverter { DateTimeStyles = DateTimeStyles.AssumeUniversal });
         }
 
         // 增加字典Key小写处理序列化配置选项
