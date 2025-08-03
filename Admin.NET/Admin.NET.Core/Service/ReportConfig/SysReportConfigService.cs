@@ -144,15 +144,21 @@ public class SysReportConfigService : IDynamicApiController, ITransient
     /// <param name="input">输入参数</param>
     [ApiDescriptionSettings(Name = "ParseSql"), HttpPost]
     [DisplayName("解析报表配置Sql")]
-    public async Task<ReportConfigParseSqlOutput> ParseSql(ReportConfigParseSqlInput input)
+    public async Task<List<SysReportField>> ParseSql(ReportConfigParseSqlInput input)
     {
         var dataTable = await InnerExecuteSqlScript(input.DataSource, input.SqlScript, input.ExecParams);
-        var fieldNames = (from DataColumn column in dataTable.Columns select column.ColumnName).ToList();
 
-        return new ReportConfigParseSqlOutput
+        var reportFieldList = new List<SysReportField>();
+        foreach (DataColumn field in dataTable.Columns)
         {
-            FieldNames = fieldNames
-        };
+            reportFieldList.Add(new SysReportField
+            {
+                FieldName = field.ColumnName,
+                DataType = field.DataType.ToString(),
+                Visible = !CodeGenHelper.IsCommonColumn(field.ColumnName)
+            });
+        }
+        return reportFieldList;
     }
 
     /// <summary>

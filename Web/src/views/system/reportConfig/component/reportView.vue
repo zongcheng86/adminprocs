@@ -8,6 +8,9 @@
 			<vxe-grid ref="xGrid" v-bind="options" :loading="state.isLoading">
 				<!-- <template #top>					
 				</template> -->
+				<template #row_record="{ row }">
+					<ModifyRecord :data="row" />
+				</template>
 				<template #toolbar_buttons>
 					<el-button type="primary" icon="ele-FolderOpened" @click="handleExport"> {{ $t('导出') }} </el-button>
 				</template>
@@ -25,12 +28,13 @@ import { useVxeTable } from '/@/hooks/useVxeTableOptionsHook';
 import { useI18n } from 'vue-i18n';
 import { useRoute } from 'vue-router';
 import TableSearch from '/@/components/table/search.vue';
-// import { downloadByData, getFileName } from '/@/utils/download';
+import { downloadByData, getFileName } from '/@/utils/download';
+
+import ModifyRecord from '/@/components/table/modifyRecord.vue';
 
 import { getAPI } from '/@/utils/axios-utils';
 import { SysReportConfigApi } from '/@/api-services/api';
 import { SysReportField, SysReportLayoutConfig, SysReportParam } from '/@/api-services/models';
-import { downloadByData, getFileName } from '/@/utils/download';
 
 const { t } = useI18n();
 
@@ -97,6 +101,9 @@ onBeforeMount(() => {
 					groupColumn.children!.push(column);
 				});
 
+				// 添加默认记录组件
+				newColumn.push({ field: 'record', title: t('message.list.record'), width: 100, showOverflow: 'tooltip', slots: { default: 'row_record' } });
+
 				options.columns!.push(...newColumn);
 			}
 
@@ -135,9 +142,9 @@ const options = useVxeTable<any>(
 	{
 		// 代理配置
 		proxyConfig: { autoLoad: true, ajax: { query: ({ page, sort }) => handleQueryApi(page, sort) } },
-		columnConfig: {
-			width: 100, // 列默认宽度
-		},
+		// columnConfig: {
+		// 	width: 100, // 列默认宽度
+		// },
 		pagerConfig: { enabled: false },
 		showFooter: false,
 		footerMethod: footerMethod,
@@ -194,7 +201,7 @@ const convertSysReportFieldToVxeColumn = (column: SysReportField): VxeTableDefin
 	return {
 		field: column.fieldName,
 		title: column.title ?? column.fieldName,
-		width: column.width ? column.width : undefined,
+		width: column.width && column.width > 0 ? column.width : undefined,
 		visible: column.visible,
 	} as VxeTableDefines.ColumnOptions;
 };

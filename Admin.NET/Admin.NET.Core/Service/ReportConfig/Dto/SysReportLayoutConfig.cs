@@ -41,6 +41,11 @@ public class SysReportField
     public string Title { get; set; }
 
     /// <summary>
+    /// 数据类型
+    /// </summary>
+    public string DataType { get; set; }
+
+    /// <summary>
     /// 是否合计
     /// </summary>
     public bool IsSummary { get; set; }

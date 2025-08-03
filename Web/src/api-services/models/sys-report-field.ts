@@ -37,6 +37,14 @@ export interface SysReportField {
     title?: string | null;
 
     /**
+     * 数据类型
+     *
+     * @type {string}
+     * @memberof SysReportField
+     */
+    dataType?: string | null;
+
+    /**
      * 是否合计
      *
      * @type {boolean}

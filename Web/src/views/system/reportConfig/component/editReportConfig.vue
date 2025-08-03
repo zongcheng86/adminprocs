@@ -42,7 +42,7 @@
 					<el-col :xs="24" :sm="24" :md="24" :lg="24" :xl="24" class="mb20" :style="[state.ruleForm.dsType === ReportConfigDsTypeEnum.NUMBER_0 ? '' : 'display:none;']">
 						<el-form-item :label="$t('脚本语句')" prop="sqlScript">
 							<div ref="sqlScriptMonacoEditorRef" style="width: 100%; height: 300px; border: 1px solid var(--el-border-color)"></div>
-							<el-button ref="parseSqlButtonRef" type="success" plain style="margin-top: 8px" @click="parseSqlClick">{{ $t('解析Sql') }}</el-button>
+							<el-button ref="parseSqlButtonRef" type="primary" icon="ele-Position" plain style="margin-top: 8px" @click="parseSqlClick">{{ $t('解析Sql') }}</el-button>
 						</el-form-item>
 					</el-col>
 					<el-col :xs="24" :sm="24" :md="8" :lg="8" :xl="8" class="mb20" v-if="state.ruleForm.dsType === ReportConfigDsTypeEnum.NUMBER_1">
@@ -77,10 +77,10 @@
 						</template>
 						<template #toolbar_tools> </template>
 						<template #row_isSummary="{ row }">
-							{{ row.isSummary ? '√' : '' }}
+							<el-switch v-model="row.isSummary" :active-value="true" :inactive-value="false" size="small" />
 						</template>
 						<template #row_visible="{ row }">
-							{{ row.visible ? '√' : '' }}
+							<el-switch v-model="row.visible" :active-value="true" :inactive-value="false" size="small" />
 						</template>
 					</vxe-grid>
 				</el-tab-pane>
@@ -274,8 +274,9 @@ const fieldConfig = reactive({
 				{ type: 'checkbox', width: 60, fixed: 'left' },
 				{ field: 'fieldName', title: t('字段名'), editRender: { name: 'ElInput', props: { size: 'small' } }, dragSort: true },
 				{ field: 'title', title: t('字段标题'), editRender: { name: 'ElInput', props: { size: 'small' } } },
-				{ field: 'isSummary', title: t('是否合计'), editRender: { name: 'ElSwitch', props: { size: 'small' } }, slots: { default: 'row_isSummary' } },
-				{ field: 'visible', title: t('是否显示'), editRender: { name: 'ElSwitch', props: { size: 'small' } }, slots: { default: 'row_visible' } },
+				{ field: 'dataType', title: t('数据类型') },
+				{ field: 'isSummary', title: t('是否合计'), slots: { default: 'row_isSummary' } },
+				{ field: 'visible', title: t('是否显示'), slots: { default: 'row_visible' } },
 				{ field: 'groupTitle', title: t('分组标题'), editRender: { name: 'ElInput', props: { size: 'small' } } },
 				{ field: 'width', title: t('列宽'), editRender: { name: 'ElInputNumber', props: { size: 'small', min: 0, controlsPosition: 'right' } } },
 			],
@@ -498,12 +499,13 @@ const parseSqlClick = () => {
 			ElMessage.success('解析成功');
 
 			const fieldList = vFieldGrid.value!.getFullData();
-			const fieldNames = res.data.result?.fieldNames ?? [];
+			const reportFieldList = res.data.result ?? [];
+			console.log(reportFieldList);
 
-			fieldNames.forEach((fieldName: string) => {
-				if (fieldList.some((field) => field.fieldName === fieldName)) return;
+			reportFieldList.forEach((reportField: SysReportField) => {
+				if (fieldList.some((field) => field.fieldName === reportField.fieldName)) return;
 
-				const field: SysReportField = { fieldName: fieldName, isSummary: false, visible: true, width: 0 };
+				const field: SysReportField = { fieldName: reportField.fieldName, title: reportField.title, dataType: reportField.dataType, isSummary: false, visible: reportField.visible, width: 0 };
 				vFieldGrid.value!.insertAt(field, -1);
 			});
 		});

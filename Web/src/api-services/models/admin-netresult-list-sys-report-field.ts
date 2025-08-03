@@ -12,20 +12,20 @@
  * Do not edit the class manually.
  */
 
-import { ReportConfigParseSqlOutput } from './report-config-parse-sql-output';
+import { SysReportField } from './sys-report-field';
  /**
  * 全局返回结果
  *
  * @export
- * @interface AdminNETResultReportConfigParseSqlOutput
+ * @interface AdminNETResultListSysReportField
  */
-export interface AdminNETResultReportConfigParseSqlOutput {
+export interface AdminNETResultListSysReportField {
 
     /**
      * 状态码
      *
      * @type {number}
-     * @memberof AdminNETResultReportConfigParseSqlOutput
+     * @memberof AdminNETResultListSysReportField
      */
     code?: number;
 
@@ -33,7 +33,7 @@ export interface AdminNETResultReportConfigParseSqlOutput {
      * 类型success、warning、error
      *
      * @type {string}
-     * @memberof AdminNETResultReportConfigParseSqlOutput
+     * @memberof AdminNETResultListSysReportField
      */
     type?: string | null;
 
@@ -41,21 +41,23 @@ export interface AdminNETResultReportConfigParseSqlOutput {
      * 错误信息
      *
      * @type {string}
-     * @memberof AdminNETResultReportConfigParseSqlOutput
+     * @memberof AdminNETResultListSysReportField
      */
     message?: string | null;
 
     /**
-     * @type {ReportConfigParseSqlOutput}
-     * @memberof AdminNETResultReportConfigParseSqlOutput
+     * 数据
+     *
+     * @type {Array<SysReportField>}
+     * @memberof AdminNETResultListSysReportField
      */
-    result?: ReportConfigParseSqlOutput;
+    result?: Array<SysReportField> | null;
 
     /**
      * 附加数据
      *
      * @type {any}
-     * @memberof AdminNETResultReportConfigParseSqlOutput
+     * @memberof AdminNETResultListSysReportField
      */
     extras?: any | null;
 
@@ -63,7 +65,7 @@ export interface AdminNETResultReportConfigParseSqlOutput {
      * 时间
      *
      * @type {Date}
-     * @memberof AdminNETResultReportConfigParseSqlOutput
+     * @memberof AdminNETResultListSysReportField
      */
     time?: Date;
 }
