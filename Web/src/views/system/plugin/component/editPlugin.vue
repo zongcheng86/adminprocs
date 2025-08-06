@@ -79,10 +79,10 @@ const state = reactive({
 
 // 初始化monacoEditor对象
 var monacoEditor: any = null;
-const initMonacoEditor = () => {
+const initMonacoEditor = (code: string) => {
 	monacoEditor = monaco.editor.create(monacoEditorRef.value, {
 		theme: 'vs-dark', // 主题 vs vs-dark hc-black
-		value: '', // 默认显示的值
+		value: code, // 默认显示的值
 		language: 'csharp',
 		formatOnPaste: true,
 		wordWrap: 'on', //自动换行，注意大小写
@@ -114,7 +114,7 @@ const openDialog = (row: any) => {
 
 	// 延迟取值防止取不到
 	setTimeout(() => {
-		if (monacoEditor == null) initMonacoEditor();
+		initMonacoEditor(row.csharpCode);
 	}, 1);
 };
 

@@ -78,8 +78,8 @@
 		"vue-router": "^4.5.1",
 		"vue-signature-pad": "^3.0.2",
 		"vue3-tree-org": "^4.2.2",
-		"vxe-pc-ui": "^4.8.8",
-		"vxe-table": "^4.15.3",
+		"vxe-pc-ui": "^4.8.9",
+		"vxe-table": "^4.15.4",
 		"xe-utils": "^3.7.8",
 		"xlsx-js-style": "^1.2.0"
 	},
