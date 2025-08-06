@@ -16,11 +16,11 @@
 									<el-input v-model="state.ruleForm.name" placeholder="功能名称" clearable />
 								</el-form-item>
 							</el-col>
-							<el-col :xs="24" :sm="24" :md="24" :lg="24" :xl="24" class="mb20">
+							<!-- <el-col :xs="24" :sm="24" :md="24" :lg="24" :xl="24" class="mb20">
 								<el-form-item label="程序集名称">
 									<el-input v-model="state.ruleForm.assemblyName" placeholder="程序集名称" clearable />
 								</el-form-item>
-							</el-col>
+							</el-col> -->
 							<el-col :xs="24" :sm="12" :md="12" :lg="12" :xl="12" class="mb20">
 								<el-form-item label="排序">
 									<el-input-number v-model="state.ruleForm.orderNo" placeholder="排序" class="w100" />
@@ -36,7 +36,7 @@
 							</el-col>
 							<el-col :xs="24" :sm="24" :md="24" :lg="24" :xl="24" class="mb20">
 								<el-form-item label="备注">
-									<el-input v-model="state.ruleForm.remark" placeholder="请输入备注内容" clearable type="textarea" />
+									<el-input v-model="state.ruleForm.remark" placeholder="请输入备注内容" clearable type="textarea" :rows="5" />
 								</el-form-item>
 							</el-col>
 						</el-row>
