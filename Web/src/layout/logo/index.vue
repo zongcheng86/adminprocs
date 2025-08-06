@@ -36,7 +36,7 @@ const onThemeConfigChange = () => {
 
 <style scoped lang="scss">
 .layout-logo {
-	width: 220px;
+	width: 240px;
 	height: 50px;
 	display: flex;
 	align-items: center;
@@ -45,22 +45,26 @@ const onThemeConfigChange = () => {
 	color: var(--el-color-primary);
 	font-size: 16px;
 	cursor: pointer;
-	animation: logoAnimation 0.3s ease-in-out;
+	// animation: logoAnimation 0.3s ease-in-out;
 	span {
 		white-space: nowrap;
 		display: inline-block;
-		font-weight: 800;
+		font-weight: bold;
 		font-size: 18px;
 	}
 	&:hover {
 		span {
-			color: var(--color-primary-light-2);
+			// color: var(--color-primary-light-1);
+			animation: logoAnimation 0.5s ease-in-out;
+		}
+		img {
+			animation: logoAnimation 0.5s ease-in-out;
 		}
 	}
 	&-medium-img {
 		width: 15%;
 		margin-right: 5px;
-		padding: 3px;
+		padding: 1px;
 	}
 }
 .layout-logo-size {
