@@ -63,7 +63,7 @@ public class AppEventSubscriber : IEventSubscriber, ISingleton, IDisposable
 
         var webTitle = await _sysConfigService.GetConfigValueByCode<string>(ConfigConst.SysWebTitle);
         var title = $"{webTitle} 系统异常";
-        await _serviceScope.ServiceProvider.GetRequiredService<SysEmailService>().SendEmail(JSON.Serialize(context.GetPayload<string>()), title);
+        await _serviceScope.ServiceProvider.GetRequiredService<SysEmailService>().SendEmail(context.GetPayload<string>(), title);
     }
 
     /// <summary>
