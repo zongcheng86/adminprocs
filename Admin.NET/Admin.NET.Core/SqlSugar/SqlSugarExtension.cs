@@ -386,7 +386,7 @@ public static class SqlSugarExtension
                 (entityType.GetCustomAttribute<LogTableAttribute>() != null ||
                  entityType.GetCustomAttribute<TenantAttribute>() != null))
             {
-                Console.WriteLine($"    忽略 {seedType.FullName,-58} ({dbProvider.CurrentConnectionConfig.ConfigId}) 原因:非SysTable 与 (LogTable 或 Tenant)");
+                Console.WriteLine($"    忽略 {seedType.FullName,-58} ({dbProvider.CurrentConnectionConfig.ConfigId}) 原因: 非SysTable 与 (LogTable 或 Tenant)表");
                 return default;
             }
         }
@@ -394,7 +394,7 @@ public static class SqlSugarExtension
         {
             if (entityType.GetCustomAttribute<LogTableAttribute>() == null)
             {
-                Console.WriteLine($"    忽略 {seedType.FullName,-58} ({dbProvider.CurrentConnectionConfig.ConfigId}) 原因:LogTable");
+                Console.WriteLine($"    忽略 {seedType.FullName,-58} ({dbProvider.CurrentConnectionConfig.ConfigId}) 原因: 非LogTable表");
                 return default;
             }
         }
@@ -403,7 +403,7 @@ public static class SqlSugarExtension
             var att = entityType.GetCustomAttribute<TenantAttribute>(); // 自定义的库
             if (att == null || att.configId.ToString() != config.ConfigId.ToString())
             {
-                Console.WriteLine($"    忽略 {seedType.FullName,-58} ({dbProvider.CurrentConnectionConfig.ConfigId}) 原因: Tenant 表，但不是这个库：{att.configId} != {config.ConfigId} ");
+                Console.WriteLine($"    忽略 {seedType.FullName,-58} ({dbProvider.CurrentConnectionConfig.ConfigId}) 原因: 非Tenant表");
                 return default;
             }
         }
@@ -413,7 +413,7 @@ public static class SqlSugarExtension
         var seedData = ((IEnumerable)hasDataMethod?.Invoke(instance, null))?.Cast<object>().ToArray() ?? [];
         if (seedData.Length == 0)
         {
-            Console.WriteLine($"    忽略 {seedType.FullName,-58} ({dbProvider.CurrentConnectionConfig.ConfigId}) 原因:没有数据");
+            Console.WriteLine($"    忽略 {seedType.FullName,-58} ({dbProvider.CurrentConnectionConfig.ConfigId}) 原因: 没有种子数据");
             return default;
         }
 
