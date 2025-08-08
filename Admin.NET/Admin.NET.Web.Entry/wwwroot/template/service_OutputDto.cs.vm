@@ -7,10 +7,10 @@
 namespace @Model.NameSpace;
 
 /// <summary>
-///  HJ:这里做优化 如果是富文本不传入
-/// @(@Model.BusName)输出参数
+/// 这里做优化 如果是富文本不传入
+/// @(@Model.BusName)基类输出参数
 /// </summary>
-public partial class Page@(@Model.ClassName)Output
+public partial class Base@(@Model.ClassName)Output
 {
 @foreach (var column in Model.TableField){
 
@@ -51,6 +51,19 @@ if(column.EffectType == "ForeignKey")
 }
     }
  
+/// <summary>
+/// @(@Model.BusName)分页输出参数
+/// </summary>
+public partial class Page@(@Model.ClassName)Output : Base@(@Model.ClassName)Output 
+{
+}
+
+/// <summary>
+/// @(@Model.BusName)列表输出参数
+/// </summary>
+public partial class List@(@Model.ClassName)Output : Base@(@Model.ClassName)Output 
+{
+}
 
 @foreach (var column in Model.TableField){
 if (@column.EffectType == "ApiTreeSelector"){

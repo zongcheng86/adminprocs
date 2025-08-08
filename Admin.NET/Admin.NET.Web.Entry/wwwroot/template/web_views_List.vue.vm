@@ -402,7 +402,7 @@ const checkTableColumnVisible = (tableColumnName: any) => {
 	// vxeGrid配置参数(此处可覆写任何参数)，参考vxe-table官方文档
 	{
 		// 代理配置//加载时不立刻获取
-		proxyConfig: { autoLoad: false, ajax: { query: ({ page, sort }) => handleQueryApi(page, sort) } },
+		proxyConfig: { autoLoad: false, ajax: { query: ({ page, sort }) => handleQueryApi(page, sort) , queryAll: ({ sort }) => handleQueryAllApi(sort) } },
 		// 排序配置
 		sortConfig: { defaultSort: Local.get(localPageParamKey)?.defaultSort || state.localPageParam.defaultSort },
 		// 分页配置
@@ -435,6 +435,16 @@ const handleQueryApi = async (page: VxeGridPropTypes.ProxyAjaxQueryPageParams, s
 	@:return getAPI(@(@Model.ClassName)Api).api@(@Model.ClassName)PagePost(params);
 	} else {
 	@:return page@(@Model.ClassName)(params);
+	}
+};
+
+// 查询所有api
+const handleQueryAllApi = async (sort: VxeGridPropTypes.ProxyAjaxQuerySortCheckedParams) => {
+	const params = Object.assign(state.queryParams, { field: sort.field, order: sort.order, descStr: 'desc' }) as @(@Model.ClassName)Input;
+	@if (@Model.IsApiService) {
+	@:return getAPI(@(@Model.ClassName)Api).api@(@Model.ClassName)ListPost(params);
+	} else {
+	@:return list@(@Model.ClassName)(params);
 	}
 };
 
