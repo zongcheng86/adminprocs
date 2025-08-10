@@ -384,5 +384,7 @@ const handleError = () => {
 	ElMessage.error('预览失败');
 	state.loading = false;
 	state.docxVisible = false;
+	state.xlsxVisible = false;
+	state.pdfVisible = false;
 };
 </script>

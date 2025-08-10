@@ -12,7 +12,7 @@ import { webUpdateNotice } from '@plugin-web-update-notification/vite';
 // monaco 菜单汉化 https://wf0.github.io/example/plugins/I18n.html
 import monacoZhHans from './public/monaco/zh-hans.json';
 import nlsPlugin, { Languages, esbuildPluginMonacoEditorNls } from './public/monaco/vite-plugin-i18n-nls';
-import vitePluginsAutoI18n, { EmptyTranslator, VolcengineTranslator, YoudaoTranslator } from 'vite-auto-i18n-plugin';
+import vitePluginsAutoI18n, { EmptyTranslator, VolcengineTranslator, YoudaoTranslator, GoogleTranslator } from 'vite-auto-i18n-plugin';
 
 const pathResolve = (dir: string) => {
 	return resolve(__dirname, '.', dir);
@@ -62,22 +62,39 @@ const viteConfig = defineConfig((mode: ConfigEnv) => {
 				localeData: monacoZhHans,
 			}),
 			vitePluginsAutoI18n({
-				// 是否启用插件
+				// 是否触发翻译
 				enabled: false,
+				// 源语言
+				originLang: 'zh-cn',
+				// 目标语言列表
+				targetLangList: ['en'],
+				// 翻译文件配置生成路径
+				globalPath: './lang',
+				// 指定只翻译某些目录路径（白名单），默认为src
+				includePath: [/src\/views\//],
+				// 翻译调用函数名称，例如$t 表示翻译调用时的函数名
+				translateKey: '$tr',
+				// 是否清除已经不在上下文中的内容（清除项目中不再使用到的源语言键值对）
+				isClear: true,
 				// 翻译器（支持 doubao 或 deepseek）
-				translator: new VolcengineTranslator({
-					apiKey: '',
-					model: '',
-				}),
+				// translator: new VolcengineTranslator({
+				// 	apiKey: '',
+				// 	model: '',
+				// }),
 				// translator: new YoudaoTranslator({
 				// 	appId: '',
 				// 	appKey: '',
 				// }),
 				// translator: new EmptyTranslator(),
-				// 指定需要翻译文件的目录路径正则（白名单）
-				includePath: [/src\/views\//],
-				// 配置文件生成位置
-				globalPath: './lang',
+				translator: new GoogleTranslator({
+					proxyOption: {
+						host: '127.0.0.1',
+						port: 7890,
+						headers: {
+							'User-Agent': 'Node',
+						},
+					},
+				}),
 			}),
 		],
 		root: process.cwd(),
