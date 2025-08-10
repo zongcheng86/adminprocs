@@ -86,8 +86,7 @@ public partial class @(@Model.ClassName)Service : IDynamicApiController, ITransi
     [DisplayName("分页查询@(@Model.BusName)")]
     public async Task<SqlSugarPagedList<Page@(@Model.ClassName)Output>> Page(Page@(@Model.ClassName)Input input)
     {
-        var list = await @(@Model.ClassName)Mid.GetQuery(_@(@Model.LowerClassName)Rep, input).Select<Page@(@Model.ClassName)Output>().OrderBuilder(input).ToPagedListAsync(input.Page, input.PageSize);
-        return list;      
+        return await @(@Model.ClassName)Mid.GetQuery(_@(@Model.LowerClassName)Rep, input).Select<Page@(@Model.ClassName)Output>().OrderBuilder(input).ToPagedListAsync(input.Page, input.PageSize);    
     }
 
     /// <summary>
@@ -225,20 +224,17 @@ if (@column.ColumnKey == "True"){
         return new FileStreamResult(new MemoryStream(res), "application/octet-stream") { FileDownloadName = "@(@Model.BusName)导入模板.xlsx" };
     }
 
-
-    /*HJ:不要,有分页了,列表多余的
     /// <summary>
     /// 获取@(@Model.BusName)列表
     /// </summary>
     /// <param name="input"></param>
     /// <returns></returns>
-    [ApiDescriptionSettings(Name = "list", Description = "获取@(@Model.BusName)列表", Order = 950), HttpPost]
+    [ApiDescriptionSettings(Name = "List", Description = "获取@(@Model.BusName)列表", Order = 950), HttpPost]
     [DisplayName("获取@(@Model.BusName)列表")]
-    public async Task<List<@(@Model.ClassName)Output>> List(Page@(@Model.ClassName)Input input)
+    public async Task<List<List@(@Model.ClassName)Output>> List(Page@(@Model.ClassName)Input input)
     {
-        return await @(@Model.ClassName)Mid.GetQuery(_@(@Model.LowerClassName)Rep, input).OrderBuilder(input).ToListAsync();
+        return await @(@Model.ClassName)Mid.GetQuery(_@(@Model.LowerClassName)Rep, input).Select<List@(@Model.ClassName)Output>().OrderBuilder(input).ToListAsync();
     }
-    */
 
     /*HJ:不要这应该在视图里,或者用ReZero里用
     /// <summary>
