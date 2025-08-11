@@ -199,6 +199,19 @@ public class SysMenuService : IDynamicApiController, ITransient
     }
 
     /// <summary>
+    /// 设置菜单状态 🔖
+    /// </summary>
+    /// <param name="input"></param>
+    /// <returns></returns>
+    [DisplayName("设置菜单状态")]
+    public async Task<int> SetStatus(BaseStatusInput input)
+    {
+        var menu = await _sysMenuRep.GetByIdAsync(input.Id) ?? throw Oops.Oh(ErrorCodeEnum.D1002);
+        menu.Status = input.Status;
+        return await _sysMenuRep.AsUpdateable(menu).UpdateColumns(u => new { u.Status }).ExecuteCommandAsync();
+    }
+
+    /// <summary>
     /// 增加和编辑时检查菜单数据
     /// </summary>
     /// <param name="menu"></param>

@@ -37,8 +37,8 @@
 				<template #toolbar_buttons>
 					<el-button type="primary" icon="ele-Plus" @click="handleAdd" v-auth="'sysMenu/add'"> 新增 </el-button>
 					<el-button-group style="padding-left: 12px">
-						<el-button type="primary" icon="ele-Expand" @click="handleExpand"> 全部展开 </el-button>
-						<el-button type="primary" icon="ele-Fold" @click="handleFold"> 全部折叠 </el-button>
+						<el-button icon="ele-Expand" @click="handleExpand"> 全部展开 </el-button>
+						<el-button icon="ele-Fold" @click="handleFold"> 全部折叠 </el-button>
 					</el-button-group>
 				</template>
 				<template #toolbar_tools> </template>
@@ -50,14 +50,10 @@
 					<span class="ml10">{{ $t(row.title) }}</span>
 				</template>
 				<template #row_type="{ row }">
-					<el-tag type="warning" v-if="row.type === 1">目录</el-tag>
-					<el-tag v-else-if="row.type === 2">菜单</el-tag>
-					<el-tag type="info" v-else>按钮</el-tag>
+					<g-sys-dict v-model="row.type" code="MenuTypeEnum" />
 				</template>
 				<template #row_status="{ row }">
-					<el-tag v-if="row.status === 1 && !row.isHide" type="success">启用</el-tag>
-					<el-tag v-if="row.status != 1" type="danger">禁用</el-tag>
-					<el-icon v-if="row.isHide" class="ml5"><Hide /></el-icon>
+					<el-switch v-model="row.status" :active-value="1" :inactive-value="2" size="small" @change="changeStatus(row)" />
 				</template>
 				<template #row_record="{ row }">
 					<ModifyRecord :data="row" />
@@ -80,7 +76,6 @@ import { ElMessageBox, ElMessage } from 'element-plus';
 import { VxeGridInstance, VxeGridListeners } from 'vxe-table';
 import { useVxeTable } from '/@/hooks/useVxeTableOptionsHook';
 import SvgIcon from '/@/components/svgIcon/index.vue';
-import { Hide } from '@element-plus/icons-vue';
 import { useI18n } from 'vue-i18n';
 import { auth } from '/@/utils/authFunction';
 
@@ -91,6 +86,7 @@ import { getAPI } from '/@/utils/axios-utils';
 import { SysMenuApi } from '/@/api-services/api';
 import { SysMenu, UpdateMenuInput } from '/@/api-services/models';
 
+const i18n = useI18n();
 const xGrid = ref<VxeGridInstance>();
 const editMenuRef = ref<InstanceType<typeof EditMenu>>();
 const state = reactive({
@@ -102,8 +98,6 @@ const state = reactive({
 	title: '',
 });
 
-const i18n = useI18n();
-
 // 表格参数配置
 const options = useVxeTable<SysMenu>(
 	{
@@ -111,7 +105,7 @@ const options = useVxeTable<SysMenu>(
 		name: i18n.t('message.list.menuInfo'),
 		columns: [
 			// { type: 'checkbox', width: 40, fixed: 'left' },
-			{ field: 'seq', type: 'seq', title: '序号', width: 60, fixed: 'left' },
+			{ field: 'seq', type: 'seq', title: '序号', width: 80, fixed: 'left' },
 			{ field: 'title', title: '菜单名称', minWidth: 180, showOverflow: 'tooltip', treeNode: true, align: 'left', headerAlign: 'center', slots: { default: 'row_title' } },
 			{ field: 'type', title: '菜单类型', minWidth: 100, showOverflow: 'tooltip', slots: { default: 'row_type' } },
 			{ field: 'path', title: '路由路径', minWidth: 150, showOverflow: 'tooltip' },
@@ -221,5 +215,17 @@ const handleExpand = () => {
 // 全部折叠
 const handleFold = () => {
 	xGrid.value?.clearTreeExpand();
+};
+
+// 修改状态
+const changeStatus = async (row: any) => {
+	await getAPI(SysMenuApi)
+		.apiSysMenuSetStatusPost({ id: row.id, status: row.status })
+		.then(() => {
+			ElMessage.success(i18n.t('message.list.operationSuccessful'));
+		})
+		.catch(() => {
+			row.status = row.status == 1 ? 2 : 1;
+		});
 };
 </script>

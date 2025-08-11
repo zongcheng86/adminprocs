@@ -21,7 +21,7 @@ public enum MenuTypeEnum
     /// <summary>
     /// 菜单
     /// </summary>
-    [Description("菜单")]
+    [Description("菜单"), Theme("primary")]
     Menu = 2,
 
     /// <summary>

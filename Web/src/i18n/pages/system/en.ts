@@ -1,5 +1,7 @@
 export default {
 	list: {
+		operationSuccessful: 'Operation successful',
+		operationFailed: 'Operation failed',
 		menuName: 'Menu Name',
 		type: 'Type',
 		directory: 'Directory',

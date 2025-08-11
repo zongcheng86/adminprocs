@@ -1,5 +1,7 @@
 export default {
 	list: {
+		operationSuccessful: '操作成功',
+		operationFailed: '操作失败',
 		menuName: '菜单名称',
 		type: '类型',
 		directory: '目录',
