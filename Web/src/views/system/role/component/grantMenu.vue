@@ -8,9 +8,9 @@
 				</div>
 			</template>
 			<div>
-				<NoticeBar leftIcon="iconfont icon-tongzhi2" :text="$t('message.list.noAuthForCoreMenu')" :scrollable="true" style="margin: 5px" />
+				<NoticeBar leftIcon="iconfont icon-tongzhi2" :text="$t('message.list.noAuthForMenu')" :scrollable="true" />
 			</div>
-			<div v-loading="state.loading">
+			<div v-loading="state.loading" style="padding: 10px">
 				<el-tree
 					ref="treeRef"
 					:data="state.menuData"
@@ -20,7 +20,6 @@
 					icon="ele-Menu"
 					highlight-current
 					default-expand-all
-					style="margin: 10px"
 				/>
 			</div>
 			<template #footer>
@@ -37,14 +36,13 @@
 import { reactive, onMounted, ref } from 'vue';
 import type { ElTree } from 'element-plus';
 import NoticeBar from '/@/components/noticeBar/index.vue';
+import { useI18n } from 'vue-i18n';
 
 import { getAPI } from '/@/utils/axios-utils';
 import { SysMenuApi, SysRoleApi } from '/@/api-services/api';
 import { SysMenu } from '/@/api-services/models';
-import { useI18n } from 'vue-i18n';
 
 const { t } = useI18n();
-
 const treeRef = ref<InstanceType<typeof ElTree>>();
 const state = reactive({
 	loading: false,

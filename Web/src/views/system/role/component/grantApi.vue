@@ -1,22 +1,26 @@
 <template>
 	<div class="sys-grantApi-container">
-		<el-drawer v-model="state.isVisible" size="30%">
+		<el-drawer v-model="state.isVisible" size="40%">
 			<template #header>
 				<div style="color: #fff">
 					<el-icon size="16" style="margin-right: 3px; display: inline; vertical-align: middle"> <ele-Link /> </el-icon>
 					<span>{{ state.drawerTitle }}</span>
 				</div>
 			</template>
+			<div>
+				<NoticeBar leftIcon="iconfont icon-tongzhi2" :text="$t('message.list.noAuthForApi')" :scrollable="true" />
+			</div>
 			<el-card class="tree-card" shadow="hover" style="height: calc(100vh - 110px)" body-style="height:100%; overflow:auto">
 				<template #header>
 					<div class="card-header">
 						<div class="tree-h-flex">
 							<div class="tree-h-left">
-								<el-input :prefix-icon="Search" v-model="filterText" :placeholder="$t('message.list.apiRoute')" />
+								<el-input prefix-icon="ele-Search" v-model="filterText" :placeholder="$t('message.list.apiRoute')" />
 							</div>
 						</div>
 					</div>
 				</template>
+
 				<el-form-item v-loading="state.loading" style="margin-bottom: 45px">
 					<el-row :gutter="24">
 						<el-col :span="24" class="mb8">
@@ -61,14 +65,13 @@
 <script lang="ts" setup>
 import { reactive, onMounted, ref, watch } from 'vue';
 import type { ElTree } from 'element-plus';
-import { Search } from '@element-plus/icons-vue';
+import NoticeBar from '/@/components/noticeBar/index.vue';
+import { useI18n } from 'vue-i18n';
 
 import { getAPI } from '/@/utils/axios-utils';
 import { SysCommonApi, SysRoleApi } from '/@/api-services/api';
-import { useI18n } from 'vue-i18n';
 
 const { t } = useI18n();
-
 const filterText = ref('');
 const treeRef = ref<InstanceType<typeof ElTree>>();
 const state = reactive({

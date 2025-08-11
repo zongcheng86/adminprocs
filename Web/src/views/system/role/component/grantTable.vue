@@ -8,19 +8,18 @@
 				</div>
 			</template>
 			<div>
-				<NoticeBar leftIcon="iconfont icon-tongzhi2" :text="$t('message.list.noAuthForCoreMenu')" :scrollable="true" style="margin: 5px" />
+				<NoticeBar leftIcon="iconfont icon-tongzhi2" :text="$t('message.list.noAuthForTable')" :scrollable="true" />
 			</div>
-			<div v-loading="state.loading">
+			<div v-loading="state.loading" style="margin: 10px">
 				<el-tree
 					ref="treeRef"
 					:data="state.roleTableData"
 					node-key="id"
 					show-checkbox
 					:props="{ children: 'columns', label: 'label', class: 'penultimate-node' }"
-					icon="ele-Grid"
+					icon="ele-Menu"
 					highlight-current
 					default-expand-all
-					style="margin: 10px"
 				/>
 			</div>
 			<template #footer>
