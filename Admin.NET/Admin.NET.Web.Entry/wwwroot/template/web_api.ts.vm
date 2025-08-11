@@ -17,6 +17,7 @@ enum Api {
   Delete@(@Model.ClassName) = '/api/@(@Model.LowerClassName)/delete',
   Update@(@Model.ClassName) = '/api/@(@Model.LowerClassName)/update',
   Page@(@Model.ClassName) = '/api/@(@Model.LowerClassName)/page',
+  List@(@Model.ClassName) = '/api/@(@Model.LowerClassName)/list',
   Tree@(@Model.ClassName) = '/api/@(@Model.LowerClassName)/GetTreeList',
   Get@(@Model.ClassName)TotalSum = '/api/@(@Model.LowerClassName)/GetTotalSum',
   Get@(@Model.ClassName)AggregTotalSum = '/api/@(@Model.LowerClassName)/GetAggregTotalSum',
@@ -64,6 +65,13 @@ export const update@(@Model.ClassName) = (params?: any) =>
 export const page@(@Model.ClassName) = (params?: any) => 
 	request({
 		url: Api.Page@(@Model.ClassName),
+		method: 'post',
+		data: params,
+	});
+// 列表查询@(@Model.BusName)
+export const list@(@Model.ClassName) = (params?: any) => 
+	request({
+		url: Api.List@(@Model.ClassName),
 		method: 'post',
 		data: params,
 	});
