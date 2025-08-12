@@ -22,13 +22,13 @@ public class SysCommonService : IDynamicApiController, ITransient
     private readonly SysCacheService _sysCacheService;
     private readonly IHttpRemoteService _httpRemoteService;
 
-    public SysCommonService(IApiDescriptionGroupCollectionProvider apiProvider,
+    public SysCommonService(SqlSugarRepository<SysTextAbbr> sysTextAbbrRep,
+        IApiDescriptionGroupCollectionProvider apiProvider,
         SysCacheService sysCacheService,
-        SqlSugarRepository<SysTextAbbr> sysTextAbbrRep,
         IHttpRemoteService httpRemoteService)
     {
-        _apiProvider = apiProvider;
         _sysTextAbbrRep = sysTextAbbrRep;
+        _apiProvider = apiProvider;
         _sysCacheService = sysCacheService;
         _httpRemoteService = httpRemoteService;
     }

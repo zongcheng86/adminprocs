@@ -67,7 +67,7 @@ const viteConfig = defineConfig((mode: ConfigEnv) => {
 				// 源语言
 				originLang: 'zh-cn',
 				// 目标语言列表
-				targetLangList: ['en'],
+				targetLangList: ['zh-hk', 'zh-tw', 'en'],
 				// 翻译文件配置生成路径
 				globalPath: './lang',
 				// 指定只翻译某些目录路径（白名单），默认为src

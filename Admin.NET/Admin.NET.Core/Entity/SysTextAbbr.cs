@@ -16,14 +16,14 @@ public partial class SysTextAbbr : EntityBaseId
     /// <summary>
     /// 文字
     /// </summary>
-    [MaxLength(1)]
     [SugarColumn(ColumnDescription = "文字", Length = 1)]
+    [MaxLength(1)]
     public virtual string Word { get; set; }
 
     /// <summary>
     /// 文字全称
     /// </summary>
-    [MaxLength(8)]
     [SugarColumn(ColumnDescription = "文字全称", Length = 8)]
+    [MaxLength(8)]
     public virtual string FullName { get; set; }
 }

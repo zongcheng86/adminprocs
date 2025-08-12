@@ -682,7 +682,7 @@ onMounted(async () => {
 <style lang="scss" scoped>
 .device-info-container {
 	padding: 5px;
-	background: #f5f7fa;
+	background: var(--el-bg-color);
 	min-height: 100vh;
 }
 

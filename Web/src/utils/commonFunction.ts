@@ -3,9 +3,8 @@ import useClipboard from 'vue-clipboard3';
 import { ElMessage } from 'element-plus';
 import { formatDate } from '/@/utils/formatTime';
 import { useI18n } from 'vue-i18n';
-import {debounce} from "lodash-es";
-import {getAPI} from "/@/utils/axios-utils";
-import {SysCommonApi} from "/@/api-services/system";
+import { getAPI } from '/@/utils/axios-utils';
+import { SysCommonApi } from '/@/api-services/system';
 
 export default function () {
 	const { t } = useI18n();
@@ -90,10 +89,12 @@ export default function () {
 	const getNameAbbr = (text: string, callback?: (abbr: any) => void) => {
 		if (!text) return ElMessage.error('获取简称文本不能为空');
 		try {
-			return getAPI(SysCommonApi).apiSysCommonNameAbbrPost({ text: text }).then(res => {
-				if (callback) callback(res.data.result);
-				return res.data.result;
-			})
+			return getAPI(SysCommonApi)
+				.apiSysCommonNameAbbrPost({ text: text })
+				.then((res) => {
+					if (callback) callback(res.data.result);
+					return res.data.result;
+				});
 		} catch (e) {
 			ElMessage.error('获取失败');
 		}

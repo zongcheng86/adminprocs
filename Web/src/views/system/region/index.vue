@@ -38,8 +38,8 @@
 						<template #toolbar_buttons>
 							<el-button type="primary" icon="ele-Plus" @click="handleAdd" v-auth="'sysRegion/add'"> 新增 </el-button>
 							<el-button-group style="padding: 0 12px 0 12px">
-								<el-button type="primary" icon="ele-Expand" @click="handleExpand"> 全部展开 </el-button>
-								<el-button type="primary" icon="ele-Fold" @click="handleFold"> 全部折叠 </el-button>
+								<el-button icon="ele-Expand" @click="handleExpand"> 全部展开 </el-button>
+								<el-button icon="ele-Fold" @click="handleFold"> 全部折叠 </el-button>
 							</el-button-group>
 							<el-dropdown v-auth="'sysRegion/add'" @command="handleCommand">
 								<el-button type="danger" icon="ele-Lightning"> 从云端同步 </el-button>

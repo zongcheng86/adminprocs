@@ -56,10 +56,10 @@
 						</el-tooltip>
 					</el-button-group>
 					<el-button icon="ele-Coin" @click="openJobCluster" plain> 集群控制 </el-button>
-					<el-button icon="ele-Grid" @click="openJobDashboard" plain> 任务看板 </el-button>
+					<el-button type="primary" icon="ele-Grid" @click="openJobDashboard" plain> 任务看板 </el-button>
 					<el-button-group style="padding-left: 12px">
-						<el-button type="primary" icon="ele-Expand" @click="handleExpand"> 全部展开 </el-button>
-						<el-button type="primary" icon="ele-Fold" @click="handleFold"> 全部折叠 </el-button>
+						<el-button icon="ele-Expand" @click="handleExpand"> 全部展开 </el-button>
+						<el-button icon="ele-Fold" @click="handleFold"> 全部折叠 </el-button>
 					</el-button-group>
 				</template>
 				<template #toolbar_tools> </template>

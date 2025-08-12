@@ -369,7 +369,7 @@ public static class SqlSugarSetup
         if (config.SeedSettings.EnableInitSeed) InitSeedData(dbProvider, config.SeedSettings.EnableIncreSeed);
 
         // 初始化文本简称表数据
-        _ = dbProvider.InitTextAbbDataAsync();
+        dbProvider.InitTextAbbData();
     }
 
     /// <summary>

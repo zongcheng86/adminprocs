@@ -501,6 +501,24 @@ $--el-table-text-color: #fb6d49;
 	flex-direction: column !important;
 }
 
+.el-tag {
+	border-style: unset !important;
+	// background-color: var(--el-bg-color) !important;
+}
+
+.default-theme.splitpanes .splitpanes__pane {
+	background-color: var(--el-bg-color) !important;
+}
+
+.default-theme.splitpanes .splitpanes__splitter {
+	background-color: var(--el-bg-color) !important;
+}
+
+.default-theme.splitpanes--vertical > .splitpanes__splitter,
+.default-theme .splitpanes--vertical > .splitpanes__splitter {
+	border-left: 1px solid var(--el-bg-color) !important;
+}
+
 // hack列表页
 .layout-parent {
 	height: 0;

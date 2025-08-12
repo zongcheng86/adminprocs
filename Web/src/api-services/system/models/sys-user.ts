@@ -115,22 +115,6 @@ export interface SysUser {
     realName?: string | null;
 
     /**
-     * 姓名简拼
-     *
-     * @type {string}
-     * @memberof SysUser
-     */
-    pinyin?: string | null;
-
-    /**
-     * 姓名全拼
-     *
-     * @type {string}
-     * @memberof SysUser
-     */
-    allPinyin?: string | null;
-
-    /**
      * 昵称
      *
      * @type {string}
