@@ -46,13 +46,12 @@ connection.on('OnlineUserList', () => {});
 // 接收消息
 connection.on('ReceiveMessage', (message: any) => {
 	var tmpMsg = `<div style="white-space: pre-wrap;">${message.message}<div><br/>`;
-	tmpMsg += `<p style="color:#808080; font-size:12px">发送人员：${message.sendUserName}<p>`;
-	tmpMsg += `<p style="color:#808080; font-size:12px">发送时间：${message.sendTime}<p>`;
+	tmpMsg += `<p style="color:#808080; font-size:10px;float:right"> ${message.sendUserName}  ${message.sendTime}<p>`;
 
 	ElNotification({
-		title: `消息【${message.title}】`,
+		title: `${message.title}`,
 		message: tmpMsg,
-		type: 'info',
+		type: message.messageType.toString().toLowerCase(),
 		position: 'top-right',
 		dangerouslyUseHTMLString: true,
 		duration: 0,

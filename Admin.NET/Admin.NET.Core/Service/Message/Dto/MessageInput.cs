@@ -9,14 +9,14 @@ namespace Admin.NET.Core;
 public class MessageInput
 {
     /// <summary>
+    /// 消息类型
+    /// </summary>
+    public MessageTypeEnum MessageType { get; set; }
+
+    /// <summary>
     /// 消息标题
     /// </summary>
     public string Title { get; set; }
-
-    ///// <summary>
-    ///// 消息类型
-    ///// </summary>
-    //public MessageTypeEnum MessageType { get; set; }
 
     /// <summary>
     /// 消息内容
@@ -29,12 +29,7 @@ public class MessageInput
     public long SendUserId { get; set; }
 
     /// <summary>
-    /// 接收者Id
-    /// </summary>
-    public long ReceiveUserId { get; set; }
-
-    /// <summary>
     /// 接收者Id集合
     /// </summary>
-    public List<long> UserIds { get; set; }
+    public List<long> ReceiveUserIds { get; set; }
 }

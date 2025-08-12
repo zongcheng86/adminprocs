@@ -318,6 +318,7 @@ export * from './menu-output';
 export * from './menu-type-enum';
 export * from './message-input';
 export * from './message-template-send-input';
+export * from './message-type-enum';
 export * from './method-attributes';
 export * from './method-base';
 export * from './method-impl-attributes';

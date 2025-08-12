@@ -36,79 +36,43 @@ public class SysMessageService : IDynamicApiController, ITransient
     }
 
     /// <summary>
-    /// 发送消息给除了发送人的其他人 🔖
+    /// 发送消息给某人 🔖
     /// </summary>
     /// <param name="input"></param>
     /// <returns></returns>
-    [DisplayName("发送消息给除了发送人的其他人")]
-    public async Task SendOtherUser(MessageInput input)
-    {
-        var hashKey = SysCacheService.HashGetAll<SysOnlineUser>(CacheConst.KeyUserOnline);
-        var exceptReceiveUsers = hashKey.Where(u => u.Value.UserId == input.ReceiveUserId).Select(u => u.Value).ToList();
-        await _chatHubContext.Clients.AllExcept(exceptReceiveUsers.Select(t => t.ConnectionId)).ReceiveMessage(input);
-    }
-
-    /// <summary>
-    /// 发送消息给某个人 🔖
-    /// </summary>
-    /// <param name="input"></param>
-    /// <returns></returns>
-    [DisplayName("发送消息给某个人")]
+    [DisplayName("发送消息给某人")]
     public async Task SendUser(MessageInput input)
     {
-        var sysLogMsg = await SaveMsgLog(input);
-
         var hashKey = SysCacheService.HashGetAll<SysOnlineUser>(CacheConst.KeyUserOnline);
-        var receiveUser = hashKey.Where(u => u.Value.UserId == input.ReceiveUserId).Select(u => u.Value).FirstOrDefault();
-        await _chatHubContext.Clients.Client(receiveUser.ConnectionId ?? "").ReceiveMessage(sysLogMsg);
-    }
-
-    /// <summary>
-    /// 发送消息给某些人 🔖
-    /// </summary>
-    /// <param name="input"></param>
-    /// <returns></returns>
-    [DisplayName("发送消息给某些人")]
-    public async Task SendUsers(MessageInput input)
-    {
-        var hashKey = SysCacheService.HashGetAll<SysOnlineUser>(CacheConst.KeyUserOnline);
-        var receiveUsers = hashKey.Where(u => input.UserIds.Any(a => a == u.Value.UserId)).Select(u => u.Value).ToList();
-        foreach (var user in receiveUsers)
-        {
-            await _chatHubContext.Clients.Client(user.ConnectionId ?? "").ReceiveMessage(input);
-        }
-    }
-
-    /// <summary>
-    /// 记录消息日志
-    /// </summary>
-    /// <param name="input"></param>
-    /// <returns></returns>
-    private async Task<SysLogMsg> SaveMsgLog(MessageInput input)
-    {
-        var hashKey = SysCacheService.HashGetAll<SysOnlineUser>(CacheConst.KeyUserOnline);
-        var receiveUser = hashKey.Where(u => u.Value.UserId == input.ReceiveUserId).Select(u => u.Value).FirstOrDefault();
         var sendUser = hashKey.Where(u => u.Value.UserId == input.SendUserId).Select(u => u.Value).FirstOrDefault();
-
-        var sysLogMsg = new SysLogMsg
+        var receiveUsers = hashKey.Where(u => input.ReceiveUserIds.Any(a => a == u.Value.UserId)).Select(u => u.Value).ToList();
+        foreach (var receiveUser in receiveUsers)
         {
-            Title = input.Title,
-            Message = input.Message,
-            ReceiveUserId = receiveUser.UserId,
-            ReceiveUserName = receiveUser.RealName + "/" + receiveUser.UserName,
-            ReceiveIp = receiveUser.Ip,
-            ReceiveBrowser = receiveUser.Browser,
-            ReceiveOs = receiveUser.Os,
-            ReceiveDevice = receiveUser.Device,
-            SendUserId = sendUser.UserId,
-            SendUserName = sendUser.RealName + "/" + sendUser.UserName,
-            SendIp = sendUser.Ip,
-            SendBrowser = sendUser.Browser,
-            SendOs = sendUser.Os,
-            SendDevice = sendUser.Device,
-            SendTime = DateTime.Now
-        };
-        await _eventPublisher.PublishAsync(CommonConst.AddMsgLog, sysLogMsg);
-        return sysLogMsg;
+            var logMsg = new SysLogMsg
+            {
+                MessageType = input.MessageType.ToString(),
+                Title = input.Title,
+                Message = input.Message,
+                ReceiveUserId = receiveUser.UserId,
+                ReceiveUserName = receiveUser.RealName,
+                ReceiveIp = receiveUser.Ip,
+                ReceiveBrowser = receiveUser.Browser,
+                ReceiveOs = receiveUser.Os,
+                ReceiveDevice = receiveUser.Device,
+                SendUserId = sendUser.UserId,
+                SendUserName = sendUser.RealName,
+                SendIp = sendUser.Ip,
+                SendBrowser = sendUser.Browser,
+                SendOs = sendUser.Os,
+                SendDevice = sendUser.Device,
+                SendTime = DateTime.Now
+            };
+
+            // 发送消息
+            await _chatHubContext.Clients.Client(receiveUser.ConnectionId ?? "").ReceiveMessage(logMsg);
+
+            // 保存消息日志
+            await _eventPublisher.PublishAsync(CommonConst.AddMsgLog, logMsg);
+        }
     }
 }

@@ -15,6 +15,11 @@ namespace Admin.NET.Core;
 public partial class SysLogMsg : EntityTenant
 {
     /// <summary>
+    /// 消息类型
+    /// </summary>
+    public string MessageType { get; set; }
+
+    /// <summary>
     /// 消息标题
     /// </summary>
     [SugarColumn(ColumnDescription = "消息标题", Length = 64)]

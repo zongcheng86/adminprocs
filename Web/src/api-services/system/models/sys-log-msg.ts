@@ -93,6 +93,14 @@ export interface SysLogMsg {
     tenantId?: number | null;
 
     /**
+     * 消息类型
+     *
+     * @type {string}
+     * @memberof SysLogMsg
+     */
+    messageType?: string | null;
+
+    /**
      * 消息标题
      *
      * @type {string}

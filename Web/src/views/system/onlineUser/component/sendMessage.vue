@@ -10,13 +10,23 @@
 			<el-form :model="state.ruleForm" ref="ruleFormRef" label-width="auto">
 				<el-row :gutter="10">
 					<el-col :xs="24" :sm="12" :md="12" :lg="12" :xl="12" class="mb20">
-						<el-form-item :label="$t('message.list.recipient')" prop="receiveUserName" :rules="[{ required: true, message: $t('message.list.recipientRequired'), trigger: 'blur' }]">
+						<el-form-item :label="$t('message.list.title')" prop="title" :rules="[{ required: true, message: $t('message.list.titleRequired'), trigger: 'blur' }]">
+							<el-input v-model="state.ruleForm.title" :placeholder="$t('message.list.title')" clearable />
+						</el-form-item>
+					</el-col>
+					<el-col :xs="24" :sm="12" :md="12" :lg="12" :xl="12" class="mb20">
+						<el-form-item :label="$t('message.list.type')">
+							<g-sys-dict v-model="state.ruleForm.messageType" code="MessageTypeEnum" render-as="radio" />
+						</el-form-item>
+					</el-col>
+					<el-col :xs="24" :sm="12" :md="12" :lg="12" :xl="12" class="mb20">
+						<el-form-item :label="$t('message.list.recipient')">
 							<el-input v-model="state.ruleForm.receiveUserName" :placeholder="$t('message.list.recipient')" disabled />
 						</el-form-item>
 					</el-col>
 					<el-col :xs="24" :sm="12" :md="12" :lg="12" :xl="12" class="mb20">
-						<el-form-item :label="$t('message.list.title')" prop="title" :rules="[{ required: true, message: $t('message.list.titleRequired'), trigger: 'blur' }]">
-							<el-input v-model="state.ruleForm.title" :placeholder="$t('message.list.title')" clearable />
+						<el-form-item :label="$t('message.list.ipAddress')">
+							<el-input v-model="state.ruleForm.receiveUserId" :placeholder="$t('message.list.ipAddress')" disabled />
 						</el-form-item>
 					</el-col>
 					<el-col :xs="24" :sm="24" :md="24" :lg="24" :xl="24" class="mb20">
@@ -60,10 +70,10 @@ const openDialog = (row: any) => {
 	ruleFormRef.value?.resetFields();
 
 	var receiveUser = JSON.parse(JSON.stringify(row));
-	state.ruleForm.receiveUserId = receiveUser.userId;
+	state.ruleForm.receiveUserIds = [receiveUser.userId];
 	state.ruleForm.receiveUserName = receiveUser.realName + '/' + receiveUser.userName;
+	state.ruleForm.receiveUserId = receiveUser.ip;
 	state.ruleForm.connectionId = receiveUser.connectionId;
-
 	state.ruleForm.sendUserId = userInfos.value.id;
 	state.isShowDialog = true;
 };
@@ -73,8 +83,8 @@ const submit = () => {
 	ruleFormRef.value.validate(async (valid: boolean) => {
 		if (!valid) return;
 
-		// 发送消息给某人
-		signalR.send('ClientsSendMessage', state.ruleForm);
+		// 发送消息给某人（对应后台Hub的方法名称）
+		signalR.send('SendMessageToUser', state.ruleForm);
 	});
 };
 

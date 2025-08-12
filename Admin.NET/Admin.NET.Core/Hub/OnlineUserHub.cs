@@ -115,11 +115,11 @@ public class OnlineUserHub : Hub<IOnlineUserHub>
     }
 
     /// <summary>
-    /// 发送信息给某个人
+    /// 发送信息给某人
     /// </summary>
     /// <param name="message"></param>
     /// <returns></returns>
-    public async Task ClientsSendMessage(MessageInput message)
+    public async Task SendMessageToUser(MessageInput message)
     {
         await _sysMessageService.SendUser(message);
     }
@@ -129,28 +129,8 @@ public class OnlineUserHub : Hub<IOnlineUserHub>
     /// </summary>
     /// <param name="message"></param>
     /// <returns></returns>
-    public async Task ClientsSendMessageToAll(MessageInput message)
+    public async Task SendMessageToAllUser(MessageInput message)
     {
         await _sysMessageService.SendAllUser(message);
-    }
-
-    /// <summary>
-    /// 发送消息给某些人（除了本人）
-    /// </summary>
-    /// <param name="message"></param>
-    /// <returns></returns>
-    public async Task ClientsSendMessageToOther(MessageInput message)
-    {
-        await _sysMessageService.SendOtherUser(message);
-    }
-
-    /// <summary>
-    /// 发送消息给某些人
-    /// </summary>
-    /// <param name="message"></param>
-    /// <returns></returns>
-    public async Task ClientsSendMessageToUsers(MessageInput message)
-    {
-        await _sysMessageService.SendUsers(message);
     }
 }
