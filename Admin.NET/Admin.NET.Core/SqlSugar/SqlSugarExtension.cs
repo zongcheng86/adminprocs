@@ -5,6 +5,9 @@
 // 不得利用本项目从事危害国家安全、扰乱社会秩序、侵犯他人合法权益等法律法规禁止的活动！任何基于本项目二次开发而产生的一切法律纠纷和责任，我们不承担任何责任！
 
 using System.Text.Json;
+using Minio.DataModel;
+using NewLife.IO;
+using NewLife.Reflection;
 
 namespace Admin.NET.Core;
 
@@ -510,4 +513,89 @@ public static class SqlSugarExtension
     }
 
     #endregion 视图操作
+
+    #region 简称操作
+    /// <summary>
+    /// 包含缩写特性的类型属性缓存表
+    /// </summary>
+    private static readonly ConcurrentDictionary<Type, Dictionary<string, (PropertyInfo Prop, BindTextAbbrAttribute Attr)>?> _textAbbrPropCache = new();
+
+    /// <summary>
+    /// 系统通用服务
+    /// </summary>
+    private static readonly Lazy<SysCommonService> _lazySysCommonService = new(() => App.GetService<SysCommonService>());
+
+    /// <summary>
+    /// 初始化文本简称数据
+    /// </summary>
+    /// <param name="dbProvider"></param>
+    public static async Task InitTextAbbDataAsync(this SqlSugarScopeProvider dbProvider)
+    {
+        // 表数据为空，则导入数据
+        if (await dbProvider.Queryable<SysTextAbbr>().CountAsync() == 0)
+        {
+            var totalWatch = Stopwatch.StartNew(); // 开始总计时
+            var message = "尝试初始化简称表数据，";
+            var path = AppDomain.CurrentDomain.BaseDirectory + "pinyin.csv";
+            using var reader = new StreamReader(path);
+            await using var csv = new CsvFile(reader.BaseStream);
+            var lines = csv.ReadAll().Select(u => new SysTextAbbr
+            {
+                Word = u[0],
+                FullName = u[1]
+            }).ToList();
+            var count = await dbProvider.Storageable(lines).WhereColumns(u => new { u.Word, u.FullName }).ExecuteCommandAsync();
+            message += $"成功导入 {count} 条，总耗时：{totalWatch.ElapsedMilliseconds} ms";
+            Console.WriteLine(message);
+        }
+    }
+
+    /// <summary>
+    /// 自动注入文本缩写到绑定字段
+    /// </summary>
+    /// <param name="entityInfo"></param>
+    public static void SetTextAbbrProperty(this DataFilterModel entityInfo)
+    {
+        // 仅处理新增/更新操作
+        if (entityInfo.OperationType is DataFilterType.InsertByObject or DataFilterType.UpdateByObject)
+        {
+            var entityValue = entityInfo.EntityValue;
+            var entityType = entityValue.GetType();
+
+            // 仅在目标属性值为空时触发自动生成
+            if (entityValue.GetValue(entityInfo.PropertyName) == null)
+            {
+                // 获取或创建类型属性缓存（原子化操作避免竞争条件）
+                var propDict = _textAbbrPropCache.GetOrAdd(entityType, type =>
+                {
+                    // 反射获取带[BindTextAbbr]特性的属性，预存属性元数据
+                    var props = type.GetProperties()
+                        .Where(p => p.IsDefined(typeof(BindTextAbbrAttribute)))
+                        .Select(p => (p, p.GetCustomAttribute<BindTextAbbrAttribute>()!))
+                        .ToDictionary(t => t.p.Name, t => (t.p, t.Item2));
+
+                    return props.Any() ? props : null;
+                });
+
+                // 无绑定属性或当前属性不匹配时提前结束
+                if (propDict == null || !propDict.TryGetValue(entityInfo.PropertyName, out var propData)) return;
+
+                // 解构预存的属性和特性信息
+                var (_, attribute) = propData;
+                var value = entityValue.GetValue(attribute.PropertyName)?.ToString();
+
+                // 源文本非空时生成缩写
+                if (!string.IsNullOrWhiteSpace(value))
+                {
+                    // 使用线程安全的延迟初始化服务实例获取文本缩写
+                    var abbrValue = _lazySysCommonService.Value
+                        .GetNameAbbr(new() { Text = value, All = attribute.SaveFullAbbr })
+                        .GetAwaiter()
+                        .GetResult();
+                    entityInfo.SetValue(abbrValue);
+                }
+            }
+        }
+    }
+    #endregion
 }

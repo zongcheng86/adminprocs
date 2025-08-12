@@ -80,6 +80,8 @@ export default {
 		messageDetail: '消息詳情',
 		account: '賬號',
 		realName: '姓名',
+		pinyin: '簡拼',
+		allPinyin: '全拼',
 		jobTitle: '職位名稱',
 		phoneNumber: '手機號碼',
 		resetPassword: '重置密碼',

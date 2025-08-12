@@ -115,6 +115,22 @@ export interface UserOutput {
     realName?: string | null;
 
     /**
+     * 姓名简拼
+     *
+     * @type {string}
+     * @memberof UserOutput
+     */
+    pinyin?: string | null;
+
+    /**
+     * 姓名全拼
+     *
+     * @type {string}
+     * @memberof UserOutput
+     */
+    allPinyin?: string | null;
+
+    /**
      * 昵称
      *
      * @type {string}

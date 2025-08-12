@@ -283,6 +283,9 @@ public static class SqlSugarSetup
                     entityInfo.SetValue(App.User?.FindFirst(ClaimConst.RealName)?.Value);
             }
 
+            // 设置绑定简称字段数据
+            entityInfo.SetTextAbbrProperty();
+
             //// 自定义数据审计
             //SqlSugarDataExecuting.Execute(oldValue, entityInfo);
         };
@@ -364,6 +367,9 @@ public static class SqlSugarSetup
 
         // 初始化种子数据
         if (config.SeedSettings.EnableInitSeed) InitSeedData(dbProvider, config.SeedSettings.EnableIncreSeed);
+
+        // 初始化文本简称表数据
+        _ = dbProvider.InitTextAbbDataAsync();
     }
 
     /// <summary>
