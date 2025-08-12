@@ -39,6 +39,22 @@ public partial class SysUser : EntityTenant
     public virtual string RealName { get; set; }
 
     /// <summary>
+    /// 姓名简拼
+    /// </summary>
+    [BindTextAbbr(nameof(RealName))]
+    [SugarColumn(ColumnDescription = "简拼", Length = 32)]
+    [MaxLength(32)]
+    public virtual string? Pinyin { get; set; }
+
+    /// <summary>
+    /// 姓名全拼
+    /// </summary>
+    [BindTextAbbr(nameof(RealName), true)]
+    [SugarColumn(ColumnDescription = "姓名全拼", Length = 32)]
+    [MaxLength(32)]
+    public virtual string? AllPinyin { get; set; }
+
+    /// <summary>
     /// 昵称
     /// </summary>
     [SugarColumn(ColumnDescription = "昵称", Length = 32)]

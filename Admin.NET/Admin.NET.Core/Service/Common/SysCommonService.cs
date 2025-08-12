@@ -17,13 +17,18 @@ namespace Admin.NET.Core.Service;
 [AllowAnonymous]
 public class SysCommonService : IDynamicApiController, ITransient
 {
+    private readonly SqlSugarRepository<SysTextAbbr> _sysTextAbbrRep;
     private readonly IApiDescriptionGroupCollectionProvider _apiProvider;
     private readonly SysCacheService _sysCacheService;
     private readonly IHttpRemoteService _httpRemoteService;
 
-    public SysCommonService(IApiDescriptionGroupCollectionProvider apiProvider, SysCacheService sysCacheService, IHttpRemoteService httpRemoteService)
+    public SysCommonService(IApiDescriptionGroupCollectionProvider apiProvider,
+        SysCacheService sysCacheService,
+        SqlSugarRepository<SysTextAbbr> sysTextAbbrRep,
+        IHttpRemoteService httpRemoteService)
     {
         _apiProvider = apiProvider;
+        _sysTextAbbrRep = sysTextAbbrRep;
         _sysCacheService = sysCacheService;
         _httpRemoteService = httpRemoteService;
     }
@@ -284,5 +289,23 @@ public class SysCommonService : IDynamicApiController, ITransient
                             .WithPathParameters(input.PathParameters)
                             .SetJsonContent(input.JsonContent)));
         return stressTestHarnessResult;
+    }
+
+    /// <summary>
+    /// 获取文本简称
+    /// </summary>
+    [HttpPost]
+    [DisplayName("获取文本简称")]
+    [ApiDescriptionSettings(Order = 1, Description = "获取文本简称")]
+    public async Task<string> GetNameAbbr(NameAbbrInput input)
+    {
+        if (string.IsNullOrWhiteSpace(input.Text)) return "";
+        var map = (await _sysTextAbbrRep.GetListAsync(u => input.Text.Contains(u.Word)))
+            ?.ToDictionary(u => u.Word, u => u.FullName);
+        return map == null || map.Count == 0 ? input.Text : input.Text.Select(c =>
+        {
+            var val = map.GetValueOrDefault(c.ToString(), c.ToString());
+            return input.All ? val : val[..1].ToLower();
+        }).Join(input.All ? " " : "");
     }
 }

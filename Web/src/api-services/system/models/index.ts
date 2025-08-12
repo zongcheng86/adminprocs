@@ -332,6 +332,7 @@ export * from './mqtt-client-status';
 export * from './mqtt-protocol-version';
 export * from './mqtt-session-status';
 export * from './mzb-input';
+export * from './name-abbr-input';
 export * from './navigate';
 export * from './network-info';
 export * from './network-interface-statistics';

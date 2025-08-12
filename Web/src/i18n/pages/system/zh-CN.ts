@@ -84,6 +84,8 @@ export default {
 		messageDetail: '消息详情',
 		account: '账号',
 		realName: '姓名',
+		pinyin: '簡拼',
+		allPinyin: '全拼',
 		jobTitle: '职位名称',
 		phoneNumber: '手机号码',
 		resetPassword: '重置密码',

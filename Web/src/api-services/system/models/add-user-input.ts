@@ -100,6 +100,22 @@ export interface AddUserInput {
     tenantId?: number | null;
 
     /**
+     * 姓名简拼
+     *
+     * @type {string}
+     * @memberof AddUserInput
+     */
+    pinyin?: string | null;
+
+    /**
+     * 姓名全拼
+     *
+     * @type {string}
+     * @memberof AddUserInput
+     */
+    allPinyin?: string | null;
+
+    /**
      * 昵称
      *
      * @type {string}
