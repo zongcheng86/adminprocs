@@ -14,7 +14,8 @@
 		"build-api": "cd api_build/ && build.bat",
 		"build-approvalFlow-api": "cd api_build/ && build.bat approvalFlow",
 		"build-dingTalk-api": "cd api_build/ && build.bat dingTalk",
-		"build-goView-api": "cd api_build/ && build.bat goView"
+		"build-goView-api": "cd api_build/ && build.bat goView",
+		"translate": "node script/translate.cjs"
 	},
 	"dependencies": {
 		"@element-plus/icons-vue": "^2.3.2",
@@ -95,7 +96,10 @@
 		"@vitejs/plugin-vue": "^6.0.1",
 		"@vitejs/plugin-vue-jsx": "^5.0.1",
 		"@vue/compiler-sfc": "^3.5.18",
+		"cli-progress": "^3.12.0",
 		"code-inspector-plugin": "^1.0.5",
+		"colors": "^1.4.0",
+		"dotenv": "^17.2.1",
 		"eslint": "^9.33.0",
 		"eslint-plugin-vue": "^10.4.0",
 		"globals": "^16.3.0",

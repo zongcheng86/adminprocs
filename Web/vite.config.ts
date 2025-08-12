@@ -76,7 +76,8 @@ const viteConfig = defineConfig((mode: ConfigEnv) => {
 				translateKey: '$tr',
 				// 是否清除已经不在上下文中的内容（清除项目中不再使用到的源语言键值对）
 				isClear: true,
-				// 翻译器（支持 doubao 或 deepseek）
+				// 翻译器
+				translator: new EmptyTranslator(),
 				// translator: new VolcengineTranslator({
 				// 	apiKey: '',
 				// 	model: '',
@@ -85,16 +86,15 @@ const viteConfig = defineConfig((mode: ConfigEnv) => {
 				// 	appId: '',
 				// 	appKey: '',
 				// }),
-				// translator: new EmptyTranslator(),
-				translator: new GoogleTranslator({
-					proxyOption: {
-						host: '127.0.0.1',
-						port: 7890,
-						headers: {
-							'User-Agent': 'Node',
-						},
-					},
-				}),
+				// translator: new GoogleTranslator({
+				// 	proxyOption: {
+				// 		host: '127.0.0.1',
+				// 		port: 7890,
+				// 		headers: {
+				// 			'User-Agent': 'Node',
+				// 		},
+				// 	},
+				// }),
 			}),
 		],
 		root: process.cwd(),

@@ -12,7 +12,7 @@
 
 ## 脚本一键生成
 
-Swagger Codegen 读取 swagger.json 生成 typescript-axios 客户端后，直接拷贝到 src/api-services/system 子文件夹中
+Swagger Codegen 读取 swagger.json 生成 typescript-axios 客户端后，直接拷贝到 src/api-services/system 子文件夹中（建议每个应用层创建一个独立的文件夹单独放置，和框架接口分开）
 
 > Swagger Codegen 可以通过为任何 API 生成服务端代码和客户端代码的方式来简化 OpenAPI 的构建过程，因此，项目开发团队可以更好地关注 API 的实现和应用
 > Github：https://github.com/swagger-api/swagger-codegen

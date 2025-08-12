@@ -3,7 +3,7 @@ CHCP 65001
 
 set dir=%~dp0
 
-set moduleName=apiServices
+set moduleName=system
 set apiServicesPath=%dir%..\src\api-services\system\
 set apiUrl=http://localhost:5005/swagger/Default/swagger.json
 
