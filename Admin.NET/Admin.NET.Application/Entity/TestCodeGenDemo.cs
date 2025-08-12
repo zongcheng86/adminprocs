@@ -26,6 +26,22 @@ public class TestCodeGenDemo : EntityBase
     public string? Name { get; set; }
 
     /// <summary>
+    /// 姓名简拼
+    /// </summary>
+    [BindTextAbbr(nameof(Name))]
+    [SugarColumn(ColumnDescription = "简拼", Length = 32)]
+    [MaxLength(32)]
+    public virtual string? Pinyin { get; set; }
+
+    /// <summary>
+    /// 姓名全拼
+    /// </summary>
+    [BindTextAbbr(nameof(Name), true)]
+    [SugarColumn(ColumnDescription = "姓名全拼", Length = 32)]
+    [MaxLength(32)]
+    public virtual string? AllPinyin { get; set; }
+
+    /// <summary>
     /// 数值
     /// </summary>
     [SugarColumn(ColumnDescription = "数值")]
