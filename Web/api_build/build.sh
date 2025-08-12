@@ -2,17 +2,17 @@
 
 currPath=$(pwd)
 parentPath=$(dirname "$currPath")
-apiServicesPath=${parentPath}/src/api-services/
+apiServicesPath=${parentPath}/src/api-services/system/
 
 echo "================================ 生成目录 ${apiServicesPath} ================================"
 
 # 判断目录是否存在
 if test -d "$apiServicesPath"; then
-  echo "================================ 删除目录 api-services ================================"
+  echo "================================ 删除目录 ================================"
   rm -rf "${apiServicesPath}"
 fi
 
-echo "================================ 开始生成 api-services ================================"
+echo "================================ 开始生成 ================================"
 
 java -jar "${currPath}"/swagger-codegen-cli.jar generate -i http://localhost:5005/swagger/All%20Groups/swagger.json -l typescript-axios -o "${apiServicesPath}"
 

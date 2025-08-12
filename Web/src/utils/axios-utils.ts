@@ -6,8 +6,8 @@
  */
 
 import globalAxios, { AxiosInstance } from 'axios';
-import { Configuration } from '../api-services';
-import { BaseAPI, BASE_PATH } from '../api-services/base';
+import { Configuration } from '../api-services/system';
+import { BaseAPI, BASE_PATH } from '../api-services/system/base';
 
 import { ElMessage } from 'element-plus';
 import { Local, Session } from '../utils/storage';

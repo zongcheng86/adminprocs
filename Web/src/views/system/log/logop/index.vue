@@ -129,6 +129,7 @@
 	</div>
 </template>
 
+<!-- 操作日志 -->
 <script lang="ts" setup name="sysLogOp">
 import { defineAsyncComponent, onMounted, reactive, ref } from 'vue';
 import { ElMessage, ElMessageBox } from 'element-plus';
@@ -143,8 +144,8 @@ import { StringToObj } from '/@/utils/json-utils';
 import { formatDate } from '/@/utils/formatTime';
 
 import { getAPI } from '/@/utils/axios-utils';
-import { SysLogOpApi } from '/@/api-services/api';
-import { SysLogOp, PageLogInput } from '/@/api-services/models';
+import { SysLogOpApi } from '/@/api-services/system/api';
+import { SysLogOp, PageLogInput } from '/@/api-services/system/models';
 
 const scEcharts = defineAsyncComponent(() => import('/@/components/scEcharts/index.vue'));
 

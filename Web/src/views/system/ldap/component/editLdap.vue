@@ -80,7 +80,7 @@ import { ElMessage } from 'element-plus';
 import type { ElForm, FormRules } from 'element-plus';
 
 import { getAPI } from '/@/utils/axios-utils';
-import { SysLdapApi } from '/@/api-services';
+import { SysLdapApi } from '/@/api-services/system/api';
 
 // 父级传递来的参数
 var props = defineProps({

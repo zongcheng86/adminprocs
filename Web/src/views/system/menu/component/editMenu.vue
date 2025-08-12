@@ -145,8 +145,8 @@ import IconSelector from '/@/components/iconSelector/index.vue';
 import other from '/@/utils/other';
 
 import { getAPI } from '/@/utils/axios-utils';
-import { SysMenuApi } from '/@/api-services/api';
-import { SysMenu, UpdateMenuInput } from '/@/api-services/models';
+import { SysMenuApi } from '/@/api-services/system/api';
+import { SysMenu, UpdateMenuInput } from '/@/api-services/system/models';
 
 const props = defineProps({
 	title: String,

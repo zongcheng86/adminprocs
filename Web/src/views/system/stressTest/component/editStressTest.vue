@@ -109,8 +109,9 @@
 
 <script lang="ts" setup name="sysStressTest">
 import { reactive, ref } from 'vue';
-import { SysCommonApi } from '/@/api-services';
+
 import { getAPI } from '/@/utils/axios-utils';
+import { SysCommonApi } from '/@/api-services/system/api';
 
 const emits = defineEmits(['refreshData']);
 const ruleFormRef = ref();

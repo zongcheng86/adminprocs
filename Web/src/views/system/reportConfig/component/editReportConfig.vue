@@ -128,8 +128,8 @@ import editorWorker from 'monaco-editor/esm/vs/editor/editor.worker?worker';
 import { format } from 'sql-formatter';
 
 import { getAPI } from '/@/utils/axios-utils';
-import { SysReportConfigApi, SysReportDataSourceApi, SysReportGroupApi } from '/@/api-services/api';
-import { ReportConfigDsTypeEnum, ReportDataSourceOutput, SysReportField, SysReportGroup, SysReportParam, UpdateReportConfigInput } from '/@/api-services/models';
+import { SysReportConfigApi, SysReportDataSourceApi, SysReportGroupApi } from '/@/api-services/system/api';
+import { ReportConfigDsTypeEnum, ReportDataSourceOutput, SysReportField, SysReportGroup, SysReportParam, UpdateReportConfigInput } from '/@/api-services/system/models';
 
 const { t } = useI18n();
 

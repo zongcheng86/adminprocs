@@ -82,6 +82,7 @@
 	</div>
 </template>
 
+<!-- 角色管理 -->
 <script lang="ts" setup name="sysRole">
 import { onMounted, reactive, ref } from 'vue';
 import { ElMessageBox, ElMessage } from 'element-plus';
@@ -100,8 +101,8 @@ import GrantUser from '/@/components/selector/userSelectorDialog.vue';
 import ModifyRecord from '/@/components/table/modifyRecord.vue';
 
 import { getAPI } from '/@/utils/axios-utils';
-import { SysRoleApi } from '/@/api-services/api';
-import { PageRoleInput, PageRoleOutput } from '/@/api-services/models';
+import { SysRoleApi } from '/@/api-services/system/api';
+import { PageRoleInput, PageRoleOutput } from '/@/api-services/system/models';
 
 const xGrid = ref<VxeGridInstance>();
 const editRoleRef = ref<InstanceType<typeof EditRole>>();

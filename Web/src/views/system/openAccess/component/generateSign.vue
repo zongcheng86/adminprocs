@@ -71,8 +71,8 @@
 import { reactive, ref, watch } from 'vue';
 
 import { getAPI } from '/@/utils/axios-utils';
-import { SysOpenAccessApi } from '/@/api-services/api';
-import { GenerateSignatureInput, HttpMethodEnum } from '/@/api-services/models';
+import { SysOpenAccessApi } from '/@/api-services/system/api';
+import { GenerateSignatureInput, HttpMethodEnum } from '/@/api-services/system/models';
 
 const props = defineProps({
 	title: String,

@@ -67,8 +67,8 @@ import Sortable from 'sortablejs';
 import { dataTypeList } from '../database';
 
 import { getAPI } from '/@/utils/axios-utils';
-import { SysDatabaseApi } from '/@/api-services/api';
-import { UpdateDbTableInput } from '/@/api-services/models';
+import { SysDatabaseApi } from '/@/api-services/system/api';
+import { UpdateDbTableInput } from '/@/api-services/system/models';
 
 const xGrid = ref<VxeGridInstance>();
 let initTime: any;

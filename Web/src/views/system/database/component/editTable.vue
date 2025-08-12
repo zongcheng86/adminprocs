@@ -35,8 +35,8 @@
 import { reactive, ref } from 'vue';
 
 import { getAPI } from '/@/utils/axios-utils';
-import { SysDatabaseApi } from '/@/api-services/api';
-import { UpdateDbTableInput } from '/@/api-services/models';
+import { SysDatabaseApi } from '/@/api-services/system/api';
+import { UpdateDbTableInput } from '/@/api-services/system/models';
 
 const emits = defineEmits(['handleQueryTable']);
 const ruleFormRef = ref();

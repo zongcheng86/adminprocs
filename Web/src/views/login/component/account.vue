@@ -101,7 +101,7 @@ import { useThemeConfig } from '/@/stores/themeConfig';
 import { storeToRefs } from 'pinia';
 
 import { accessTokenKey, clearTokens, feature, getAPI } from '/@/utils/axios-utils';
-import { SysAuthApi } from '/@/api-services/api';
+import { SysAuthApi } from '/@/api-services/system/api';
 
 // 旋转图片滑块组件
 // import verifyImg from '/@/assets/logo-mini.svg';

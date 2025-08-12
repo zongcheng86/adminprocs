@@ -56,6 +56,7 @@
 	</div>
 </template>
 
+<!-- 开放接口 -->
 <script lang="ts" setup name="sysOpenAccess">
 import { onMounted, reactive, ref } from 'vue';
 import { ElMessageBox, ElMessage } from 'element-plus';
@@ -70,8 +71,8 @@ import GenerateSign from '/@/views/system/openAccess/component/generateSign.vue'
 import ModifyRecord from '/@/components/table/modifyRecord.vue';
 
 import { getAPI } from '/@/utils/axios-utils';
-import { SysOpenAccessApi } from '/@/api-services/api';
-import { PageOpenAccessInput, OpenAccessOutput } from '/@/api-services/models';
+import { SysOpenAccessApi } from '/@/api-services/system/api';
+import { PageOpenAccessInput, OpenAccessOutput } from '/@/api-services/system/models';
 
 const xGrid = ref<VxeGridInstance>();
 const editRef = ref<InstanceType<typeof EditOpenAccess>>();

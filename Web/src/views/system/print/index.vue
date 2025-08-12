@@ -57,6 +57,7 @@
 	</div>
 </template>
 
+<!-- 打印模版 -->
 <script lang="ts" setup name="sysPrint">
 import { onMounted, reactive, ref } from 'vue';
 import { ElMessageBox, ElMessage } from 'element-plus';
@@ -69,8 +70,8 @@ import EditPrint from '/@/views/system/print/component/editPrint.vue';
 import ModifyRecord from '/@/components/table/modifyRecord.vue';
 
 import { getAPI } from '/@/utils/axios-utils';
-import { SysPrintApi } from '/@/api-services/api';
-import { SysPrint, PagePrintInput } from '/@/api-services/models';
+import { SysPrintApi } from '/@/api-services/system/api';
+import { SysPrint, PagePrintInput } from '/@/api-services/system/models';
 
 const xGrid = ref<VxeGridInstance>();
 const editPrintRef = ref<InstanceType<typeof EditPrint>>();

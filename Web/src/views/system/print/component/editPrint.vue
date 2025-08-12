@@ -88,8 +88,8 @@ import { onMounted, reactive, ref, nextTick } from 'vue';
 import HiprintDesign from '/@/views/system/print/component/hiprint/index.vue';
 
 import { getAPI } from '/@/utils/axios-utils';
-import { SysPrintApi } from '/@/api-services/api';
-import { UpdatePrintInput } from '/@/api-services/models';
+import { SysPrintApi } from '/@/api-services/system/api';
+import { UpdatePrintInput } from '/@/api-services/system/models';
 
 const hiprintDesignRef = ref<InstanceType<typeof HiprintDesign>>();
 

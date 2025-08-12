@@ -23,7 +23,7 @@ read -p "请输入选项 [1-3]: " choice
 
 currPath=$(pwd)
 parentPath=$(dirname "$currPath")
-apiServicesPath=${parentPath}/src/api-services/
+apiServicesPath=${parentPath}/src/api-services/system/
 
 echo "生成目录 ${apiServicesPath}"
 

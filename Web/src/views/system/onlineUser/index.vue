@@ -59,6 +59,7 @@
 	</div>
 </template>
 
+<!-- 在线用户 -->
 <script lang="ts" setup>
 import { onMounted, reactive, ref } from 'vue';
 import { ElMessageBox, ElNotification } from 'element-plus';
@@ -74,8 +75,8 @@ import { signalR } from './signalR';
 import SendMessage from '/@/views/system/onlineUser/component/sendMessage.vue';
 
 import { getAPI, clearAccessTokens } from '/@/utils/axios-utils';
-import { SysOnlineUserApi, SysAuthApi } from '/@/api-services/api';
-import { SysOnlineUser, PageOnlineUserInput } from '/@/api-services/models';
+import { SysOnlineUserApi, SysAuthApi } from '/@/api-services/system/api';
+import { SysOnlineUser, PageOnlineUserInput } from '/@/api-services/system/models';
 
 const storesThemeConfig = useThemeConfig();
 const { themeConfig } = storeToRefs(storesThemeConfig);

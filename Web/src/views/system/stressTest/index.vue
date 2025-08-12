@@ -121,6 +121,7 @@
 	</div>
 </template>
 
+<!-- 性能压力测试 -->
 <script lang="ts" setup name="sysStressTest">
 import { onMounted, reactive, ref } from 'vue';
 import { ElTree } from 'element-plus';
@@ -132,7 +133,7 @@ import EditStressTest from './component/editStressTest.vue';
 import NoticeBar from '/@/components/noticeBar/index.vue';
 
 import request, { getToken } from '/@/utils/request';
-import { StressTestHarnessResult } from '/@/api-services';
+import { StressTestHarnessResult } from '/@/api-services/system/models';
 
 const editStressTestRef = ref();
 const treeRef = ref<InstanceType<typeof ElTree>>();

@@ -57,7 +57,7 @@ import commonFunction from '/@/utils/commonFunction';
 import '@wangeditor/editor/dist/css/style.css';
 
 import { getAPI } from '/@/utils/axios-utils';
-import { SysNoticeApi } from '/@/api-services/api';
+import { SysNoticeApi } from '/@/api-services/system/api';
 
 defineProps({
 	noticeList: Array as any,

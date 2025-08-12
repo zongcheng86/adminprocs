@@ -101,6 +101,7 @@
 	</div>
 </template>
 
+<!-- 用户管理 -->
 <script lang="ts" setup name="sysUser">
 import { onMounted, reactive, ref, onActivated } from 'vue';
 import { ElMessageBox, ElMessage } from 'element-plus';
@@ -118,8 +119,8 @@ import EditUser from '/@/views/system/user/component/editUser.vue';
 import ModifyRecord from '/@/components/table/modifyRecord.vue';
 
 import { getAPI } from '/@/utils/axios-utils';
-import { SysUserApi, SysOrgApi } from '/@/api-services/api';
-import { SysOrg, PageTenantInput, UserOutput, UpdateUserInput } from '/@/api-services/models';
+import { SysUserApi, SysOrgApi } from '/@/api-services/system/api';
+import { SysOrg, PageTenantInput, UserOutput, UpdateUserInput } from '/@/api-services/system/models';
 
 const { t } = useI18n();
 const xGrid = ref<VxeGridInstance>();

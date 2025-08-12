@@ -33,8 +33,8 @@
 import { reactive, ref } from 'vue';
 
 import { getAPI } from '/@/utils/axios-utils';
-import { SysReportGroupApi } from '/@/api-services/api';
-import { UpdateReportGroupInput } from '/@/api-services/models';
+import { SysReportGroupApi } from '/@/api-services/system/api';
+import { UpdateReportGroupInput } from '/@/api-services/system/models';
 
 const props = defineProps({
 	title: String,

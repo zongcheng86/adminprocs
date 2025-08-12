@@ -133,6 +133,7 @@
 	</div>
 </template>
 
+<!-- 异常日志 -->
 <script lang="ts" setup name="sysLogEx">
 import { onMounted, reactive, ref } from 'vue';
 import { ElMessage, ElMessageBox } from 'element-plus';
@@ -146,8 +147,8 @@ import 'vue-json-pretty/lib/styles.css';
 import { StringToObj } from '/@/utils/json-utils';
 
 import { getAPI } from '/@/utils/axios-utils';
-import { SysLogExApi } from '/@/api-services/api';
-import { SysLogEx, PageLogInput } from '/@/api-services/models';
+import { SysLogExApi } from '/@/api-services/system/api';
+import { SysLogEx, PageLogInput } from '/@/api-services/system/models';
 
 const xGrid = ref<VxeGridInstance>();
 const shortcuts = useDateTimeShortCust();

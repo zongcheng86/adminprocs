@@ -80,8 +80,8 @@ import { reactive, ref } from 'vue';
 import { dataTypeList, yesNoSelect } from '../database';
 
 import { getAPI } from '/@/utils/axios-utils';
-import { SysDatabaseApi } from '/@/api-services/api';
-import { DbColumnInput } from '/@/api-services/models';
+import { SysDatabaseApi } from '/@/api-services/system/api';
+import { DbColumnInput } from '/@/api-services/system/models';
 
 const emits = defineEmits(['handleQueryColumn']);
 const ruleFormRef = ref();

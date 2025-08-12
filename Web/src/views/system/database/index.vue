@@ -84,6 +84,7 @@
 	</div>
 </template>
 
+<!-- 数据库管理 -->
 <script lang="ts" setup name="sysDatabase">
 import { onMounted, reactive, ref } from 'vue';
 import { ElMessageBox, ElMessage } from 'element-plus';
@@ -100,8 +101,8 @@ import GenSeedData from '/@/views/system/database/component/genSeedData.vue';
 import InitTableAndSeedData from '/@/views/system/database/component/initTableAndSeedData.vue';
 
 import { getAPI } from '/@/utils/axios-utils';
-import { SysDatabaseApi, SysCodeGenApi } from '/@/api-services/api';
-import { DbColumnOutput, DbTableInfo, DbColumnInput, DeleteDbTableInput, DeleteDbColumnInput, MoveDbColumnInput } from '/@/api-services/models';
+import { SysDatabaseApi, SysCodeGenApi } from '/@/api-services/system/api';
+import { DbColumnOutput, DbTableInfo, DbColumnInput, DeleteDbTableInput, DeleteDbColumnInput, MoveDbColumnInput } from '/@/api-services/system/models';
 
 const xGrid = ref<VxeGridInstance>();
 const editTableRef = ref<InstanceType<typeof EditTable>>();

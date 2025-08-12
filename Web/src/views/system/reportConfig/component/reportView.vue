@@ -33,8 +33,8 @@ import { downloadByData, getFileName } from '/@/utils/download';
 import ModifyRecord from '/@/components/table/modifyRecord.vue';
 
 import { getAPI } from '/@/utils/axios-utils';
-import { SysReportConfigApi } from '/@/api-services/api';
-import { SysReportField, SysReportLayoutConfig, SysReportParam } from '/@/api-services/models';
+import { SysReportConfigApi } from '/@/api-services/system/api';
+import { SysReportField, SysReportLayoutConfig, SysReportParam } from '/@/api-services/system/models';
 
 const { t } = useI18n();
 

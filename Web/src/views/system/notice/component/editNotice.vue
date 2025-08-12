@@ -44,8 +44,8 @@ import { reactive, ref } from 'vue';
 import Editor from '/@/components/editor/index.vue';
 
 import { getAPI } from '/@/utils/axios-utils';
-import { SysNoticeApi } from '/@/api-services/api';
-import { UpdateNoticeInput } from '/@/api-services/models';
+import { SysNoticeApi } from '/@/api-services/system/api';
+import { UpdateNoticeInput } from '/@/api-services/system/models';
 
 const props = defineProps({
 	title: String,

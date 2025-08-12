@@ -134,8 +134,8 @@
 import { reactive, ref } from 'vue';
 
 import { getAPI } from '/@/utils/axios-utils';
-import { SysOrgApi, SysTenantApi } from '/@/api-services/api';
-import { DbOutput, SysOrg, UpdateTenantInput } from '/@/api-services/models';
+import { SysOrgApi, SysTenantApi } from '/@/api-services/system/api';
+import { DbOutput, SysOrg, UpdateTenantInput } from '/@/api-services/system/models';
 
 const props = defineProps({
 	title: String,

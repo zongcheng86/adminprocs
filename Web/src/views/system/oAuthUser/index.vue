@@ -69,6 +69,7 @@
 	</div>
 </template>
 
+<!-- OAuth用户 -->
 <script lang="ts" setup name="sysOAuthUser">
 import { onMounted, reactive, ref } from 'vue';
 import { ElMessageBox, ElMessage } from 'element-plus';
@@ -81,8 +82,8 @@ import EditOAuthUser from '/@/views/system/oAuthUser/component/editOAuthUser.vue
 import ModifyRecord from '/@/components/table/modifyRecord.vue';
 
 import { getAPI } from '/@/utils/axios-utils';
-import { SysOAuthUserApi } from '/@/api-services/api';
-import { SysOAuthUser, OAuthUserInput } from '/@/api-services/models';
+import { SysOAuthUserApi } from '/@/api-services/system/api';
+import { SysOAuthUser, OAuthUserInput } from '/@/api-services/system/models';
 
 const xGrid = ref<VxeGridInstance>();
 const editOAuthUserRef = ref<InstanceType<typeof EditOAuthUser>>();
@@ -195,7 +196,7 @@ const gridEvents: VxeGridListeners<SysOAuthUser> = {
 	},
 	// 双击行事件
 	async cellDblclick({ row }) {
-		if (auth('sysOAuthUser/update') && row.status !== 1) await handleEdit(row);
+		if (auth('sysOAuthUser/update')) await handleEdit(row);
 	},
 };
 </script>

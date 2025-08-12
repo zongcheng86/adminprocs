@@ -138,14 +138,15 @@
 	</div>
 </template>
 
+<!-- 微信支付 -->
 <script setup lang="ts" name="sysWechatPay">
 import { ref, nextTick, onMounted, reactive } from 'vue';
 import { ElMessageBox, ElMessage, ElForm } from 'element-plus';
 import QRCode from 'qrcodejs2-fixes';
 
 import { getAPI } from '/@/utils/axios-utils';
-import { SysWechatPayApi } from '/@/api-services/api';
-import { SysWechatPay } from '/@/api-services/models';
+import { SysWechatPayApi } from '/@/api-services/system/api';
+import { SysWechatPay } from '/@/api-services/system/models';
 
 const qrDiv = ref<HTMLElement | null>(null);
 const showAddDialog = ref(false);

@@ -70,6 +70,7 @@
 	</div>
 </template>
 
+<!-- 菜单管理 -->
 <script lang="ts" setup name="sysMenu">
 import { reactive, ref } from 'vue';
 import { ElMessageBox, ElMessage } from 'element-plus';
@@ -83,8 +84,8 @@ import EditMenu from '/@/views/system/menu/component/editMenu.vue';
 import ModifyRecord from '/@/components/table/modifyRecord.vue';
 
 import { getAPI } from '/@/utils/axios-utils';
-import { SysMenuApi } from '/@/api-services/api';
-import { SysMenu, UpdateMenuInput } from '/@/api-services/models';
+import { SysMenuApi } from '/@/api-services/system/api';
+import { SysMenu, UpdateMenuInput } from '/@/api-services/system/models';
 
 const i18n = useI18n();
 const xGrid = ref<VxeGridInstance>();

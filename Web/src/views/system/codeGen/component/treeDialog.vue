@@ -60,7 +60,7 @@
 import { onMounted, reactive, ref } from 'vue';
 
 import { getAPI } from '/@/utils/axios-utils';
-import { SysCodeGenApi } from '/@/api-services/api';
+import { SysCodeGenApi } from '/@/api-services/system/api';
 
 var rowdata = {} as any;
 const emits = defineEmits(['submitRefreshFk']);

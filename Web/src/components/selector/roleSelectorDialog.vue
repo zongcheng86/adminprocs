@@ -85,7 +85,7 @@ import { ref, reactive, watch, computed, onMounted } from 'vue';
 import { ElMessage } from 'element-plus';
 
 import { getAPI } from '/@/utils/axios-utils';
-import { SysRoleApi } from '/@/api-services/api';
+import { SysRoleApi } from '/@/api-services/system/api';
 
 let emits = defineEmits(['update:visible', 'change']);
 const props = defineProps({

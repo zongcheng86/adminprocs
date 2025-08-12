@@ -98,6 +98,7 @@
 	</div>
 </template>
 
+<!-- 访问日志 -->
 <script lang="ts" setup name="sysLogVis">
 import { onMounted, reactive, ref, defineAsyncComponent } from 'vue';
 import { ElMessage, ElMessageBox } from 'element-plus';
@@ -108,8 +109,8 @@ import { Local } from '/@/utils/storage';
 import { formatDate } from '/@/utils/formatTime';
 
 import { getAPI } from '/@/utils/axios-utils';
-import { SysLogVisApi } from '/@/api-services';
-import { SysLogVis, PageLogInput } from '/@/api-services/models';
+import { SysLogVisApi } from '/@/api-services/system/api';
+import { SysLogVis, PageLogInput } from '/@/api-services/system/models';
 
 const VisMap = defineAsyncComponent(() => import('./component/visMap.vue'));
 const scEcharts = defineAsyncComponent(() => import('/@/components/scEcharts/index.vue'));

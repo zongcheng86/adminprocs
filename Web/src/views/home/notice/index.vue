@@ -74,6 +74,7 @@
 	</div>
 </template>
 
+<!-- 通知公告 -->
 <script setup lang="ts" name="notice">
 import { onMounted, reactive, ref } from 'vue';
 import commonFunction from '/@/utils/commonFunction';
@@ -81,14 +82,13 @@ import '@wangeditor/editor/dist/css/style.css';
 import { VxeGridInstance, VxeGridListeners, VxeGridPropTypes } from 'vxe-table';
 import { useVxeTable } from '/@/hooks/useVxeTableOptionsHook';
 import { Local } from '/@/utils/storage';
-
-import { getAPI } from '/@/utils/axios-utils';
-import { SysNoticeApi } from '/@/api-services/api';
-import { SysNoticeUser, PageNoticeInput } from '/@/api-services/models';
 import { useI18n } from 'vue-i18n';
 
-const { t } = useI18n();
+import { getAPI } from '/@/utils/axios-utils';
+import { SysNoticeApi } from '/@/api-services/system/api';
+import { SysNoticeUser, PageNoticeInput } from '/@/api-services/system/models';
 
+const { t } = useI18n();
 const xGrid = ref<VxeGridInstance>();
 const { removeHtml } = commonFunction();
 const state = reactive({

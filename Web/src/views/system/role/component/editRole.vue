@@ -53,8 +53,8 @@
 import { reactive, ref } from 'vue';
 
 import { getAPI } from '/@/utils/axios-utils';
-import { SysRoleApi } from '/@/api-services/api';
-import { UpdateRoleInput } from '/@/api-services/models';
+import { SysRoleApi } from '/@/api-services/system/api';
+import { UpdateRoleInput } from '/@/api-services/system/models';
 
 const props = defineProps({
 	title: String,

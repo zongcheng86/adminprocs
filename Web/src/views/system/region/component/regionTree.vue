@@ -54,8 +54,8 @@ import { Search, MoreFilled } from '@element-plus/icons-vue';
 import { TreeKey } from 'element-plus/es/components/tree/src/tree.type';
 
 import { getAPI } from '/@/utils/axios-utils';
-import { SysRegionApi } from '/@/api-services/api';
-import { SysRegion } from '/@/api-services/models';
+import { SysRegionApi } from '/@/api-services/system/api';
+import { SysRegion } from '/@/api-services/system/models';
 
 const filterText = ref('');
 const treeRef = ref<InstanceType<typeof ElTree>>();

@@ -69,6 +69,7 @@
 	</div>
 </template>
 
+<!-- 通知公告 -->
 <script lang="ts" setup name="sysNotice">
 import { onMounted, reactive, ref } from 'vue';
 import { ElMessageBox, ElMessage } from 'element-plus';
@@ -83,8 +84,8 @@ import EditNotice from '/@/views/system/notice/component/editNotice.vue';
 import ModifyRecord from '/@/components/table/modifyRecord.vue';
 
 import { getAPI } from '/@/utils/axios-utils';
-import { SysNoticeApi } from '/@/api-services/api';
-import { SysNotice, PageNoticeInput } from '/@/api-services/models';
+import { SysNoticeApi } from '/@/api-services/system/api';
+import { SysNotice, PageNoticeInput } from '/@/api-services/system/models';
 
 const i18n = useI18n();
 const xGrid = ref<VxeGridInstance>();

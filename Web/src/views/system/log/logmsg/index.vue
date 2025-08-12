@@ -97,6 +97,7 @@
 	</div>
 </template>
 
+<!-- 消息日志 -->
 <script lang="ts" setup name="sysLogMsg">
 import { defineAsyncComponent, onMounted, reactive, ref } from 'vue';
 import { ElMessage, ElMessageBox } from 'element-plus';
@@ -107,8 +108,8 @@ import { Local } from '/@/utils/storage';
 import { formatDate } from '/@/utils/formatTime';
 
 import { getAPI } from '/@/utils/axios-utils';
-import { SysLogMsgApi } from '/@/api-services/api';
-import { SysLogMsg, PageMsgLogInput } from '/@/api-services/models';
+import { SysLogMsgApi } from '/@/api-services/system/api';
+import { SysLogMsg, PageMsgLogInput } from '/@/api-services/system/models';
 
 const scEcharts = defineAsyncComponent(() => import('/@/components/scEcharts/index.vue'));
 

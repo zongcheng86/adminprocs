@@ -36,7 +36,7 @@ import { storeToRefs } from 'pinia';
 import { useUserInfo } from '/@/stores/userInfo';
 
 import { getAPI } from '/@/utils/axios-utils';
-import { SysOrgApi } from '/@/api-services/api';
+import { SysOrgApi } from '/@/api-services/system/api';
 
 const stores = useUserInfo();
 const { userInfos } = storeToRefs(stores);

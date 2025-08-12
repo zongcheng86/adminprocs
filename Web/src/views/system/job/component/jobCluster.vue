@@ -22,8 +22,8 @@
 import { onMounted, reactive } from 'vue';
 
 import { getAPI } from '/@/utils/axios-utils';
-import { SysJobApi } from '/@/api-services/api';
-import { SysJobCluster } from '/@/api-services/models';
+import { SysJobApi } from '/@/api-services/system/api';
+import { SysJobCluster } from '/@/api-services/system/models';
 
 const state = reactive({
 	loading: false,

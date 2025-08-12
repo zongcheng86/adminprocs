@@ -5,7 +5,7 @@ import { useThemeConfig } from '/@/stores/themeConfig';
 import { i18n } from '/@/i18n';
 
 import { getAPI } from '/@/utils/axios-utils';
-import { SysAuthApi, SysConstApi, SysDictTypeApi, SysRoleApi } from '/@/api-services/api';
+import { SysAuthApi, SysConstApi, SysDictTypeApi, SysRoleApi } from '/@/api-services/system/api';
 
 const { t } = i18n.global;
 

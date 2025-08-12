@@ -171,6 +171,7 @@
 	</div>
 </template>
 
+<!-- 系统设置 -->
 <script setup lang="ts" name="sysInfoSetting">
 import { nextTick, onMounted, reactive, ref } from 'vue';
 import { ElMessage, UploadFile, UploadFiles, UploadInstance } from 'element-plus';
@@ -180,7 +181,7 @@ import chineseColors from '/@/layout/navBars/topBar/colors.json';
 import transform from './component/transform.vue';
 
 import { getAPI } from '/@/utils/axios-utils';
-import { SysFileApi, SysTenantApi } from '/@/api-services';
+import { SysFileApi, SysTenantApi } from '/@/api-services/system/api';
 
 const transformRef = ref<InstanceType<typeof transform>>();
 const host = window.location.host;

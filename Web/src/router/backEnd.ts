@@ -10,7 +10,7 @@ import { useRoutesList } from '/@/stores/routesList';
 import { useTagsViewRoutes } from '/@/stores/tagsViewRoutes';
 
 import { getAPI } from '/@/utils/axios-utils';
-import { SysMenuApi } from '/@/api-services/api';
+import { SysMenuApi } from '/@/api-services/system/api';
 // import { ElMessage } from 'element-plus';
 
 // 后端控制路由

@@ -51,7 +51,7 @@ import { camelCase, upperFirst } from 'lodash-es';
 import { useUserInfo } from '/@/stores/userInfo';
 
 import { getAPI } from '/@/utils/axios-utils';
-import { SysDatabaseApi } from '/@/api-services/api';
+import { SysDatabaseApi } from '/@/api-services/system/api';
 
 const emits = defineEmits(['handleQueryColumn']);
 const ruleFormRef = ref();

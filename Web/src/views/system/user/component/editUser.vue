@@ -260,14 +260,13 @@ import { ElMessage } from 'element-plus';
 import { storeToRefs } from 'pinia';
 import { useUserInfo } from '/@/stores/userInfo';
 import Transfer from '/@/components/transfer/index.vue';
-
-import { getAPI } from '/@/utils/axios-utils';
-import { SysPosApi, SysRoleApi, SysUserApi } from '/@/api-services/api';
-import { SysOrg, PagePosOutput, UpdateUserInput } from '/@/api-services/models';
 import { useI18n } from 'vue-i18n';
 
-const { t } = useI18n();
+import { getAPI } from '/@/utils/axios-utils';
+import { SysPosApi, SysRoleApi, SysUserApi } from '/@/api-services/system/api';
+import { SysOrg, PagePosOutput, UpdateUserInput } from '/@/api-services/system/models';
 
+const { t } = useI18n();
 const props = defineProps({
 	title: String,
 	orgData: Array<SysOrg>,

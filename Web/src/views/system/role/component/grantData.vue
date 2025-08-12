@@ -41,8 +41,8 @@ import OrgTree from '/@/views/system/org/component/orgTree.vue';
 import { useI18n } from 'vue-i18n';
 
 import { getAPI } from '/@/utils/axios-utils';
-import { SysRoleApi } from '/@/api-services/api';
-import { RoleOrgInput } from '/@/api-services/models';
+import { SysRoleApi } from '/@/api-services/system/api';
+import { RoleOrgInput } from '/@/api-services/system/models';
 
 const emits = defineEmits(['handleQuery']);
 const orgTreeRef = ref();

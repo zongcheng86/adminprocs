@@ -9,7 +9,7 @@ import { reactive, watch } from 'vue';
 import { MdEditor } from 'md-editor-v3';
 import { ElMessage } from 'element-plus';
 import { getAPI } from '/@/utils/axios-utils';
-import { SysFileApi } from '/@/api-services/api';
+import { SysFileApi } from '/@/api-services/system/api';
 
 // 定义父组件传过来的值
 const props = defineProps({

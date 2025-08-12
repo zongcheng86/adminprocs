@@ -47,10 +47,10 @@ import { reactive, ref, onMounted } from 'vue';
 import type { FormRules } from 'element-plus';
 
 import { getAPI } from '/@/utils/axios-utils';
-import { ApprovalFlowApi } from '/@/api-plugins/approvalFlow/api';
-import { ApprovalFlowOutput, UpdateApprovalFlowInput } from '/@/api-plugins/approvalFlow/models';
-import { SysDatabaseApi, SysCodeGenApi } from '/@/api-services/api';
-import { DatabaseOutput, TableOutput } from '/@/api-services/models';
+import { ApprovalFlowApi } from '/@/api-services/approvalFlow/api';
+import { ApprovalFlowOutput, UpdateApprovalFlowInput } from '/@/api-services/approvalFlow/models';
+import { SysDatabaseApi, SysCodeGenApi } from '/@/api-services/system/api';
+import { DatabaseOutput, TableOutput } from '/@/api-services/system/models';
 
 var props = defineProps({
 	title: {

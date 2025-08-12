@@ -124,7 +124,7 @@ import { languageList, getCountryCode } from '/@/i18n';
 import '/node_modules/flag-icons/css/flag-icons.min.css';
 
 import { clearAccessTokens, getAPI } from '/@/utils/axios-utils';
-import { SysAuthApi, SysNoticeApi, SysUpgradeApi, SysUserApi } from '/@/api-services/api';
+import { SysAuthApi, SysNoticeApi, SysUpgradeApi, SysUserApi } from '/@/api-services/system/api';
 
 // 引入组件
 const UserNews = defineAsyncComponent(() => import('/@/layout/navBars/topBar/userNews.vue'));
@@ -288,7 +288,7 @@ onMounted(async () => {
 	// 手动获取用户桌面通知权限
 	if (Push.Permission.GRANTED) {
 		// 判断当前是否有权限，没有则手动获取
-		Push.Permission.request(null, null);
+		Push.Permission.request(undefined, undefined);
 	}
 	// 监听浏览器 当前系统是否在当前页
 	document.addEventListener('visibilitychange', () => {

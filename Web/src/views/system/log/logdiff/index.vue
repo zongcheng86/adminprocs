@@ -97,6 +97,7 @@
 	</div>
 </template>
 
+<!-- 差异日志 -->
 <script lang="ts" setup name="sysLogDiff">
 import { onMounted, reactive, ref } from 'vue';
 import { useDateTimeShortCust } from '/@/hooks/dateTimeShortCust';
@@ -110,8 +111,8 @@ import 'vue-json-pretty/lib/styles.css';
 import { StringToObj } from '/@/utils/json-utils';
 
 import { getAPI } from '/@/utils/axios-utils';
-import { SysLogDiffApi } from '/@/api-services/api';
-import { SysLogDiff, PageLogInput } from '/@/api-services/models';
+import { SysLogDiffApi } from '/@/api-services/system/api';
+import { SysLogDiff, PageLogInput } from '/@/api-services/system/models';
 
 const xGrid = ref<VxeGridInstance>();
 const shortcuts = useDateTimeShortCust();

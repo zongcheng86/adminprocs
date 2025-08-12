@@ -79,6 +79,7 @@
 	</div>
 </template>
 
+<!-- 行政区划 -->
 <script lang="ts" setup name="sysRegion">
 import { nextTick, onMounted, reactive, ref } from 'vue';
 import { ElMessageBox, ElMessage, ElNotification } from 'element-plus';
@@ -97,8 +98,8 @@ import SyncTdtParam from './component/syncTdtParam.vue';
 import GenOrgLevel from './component/genOrgLevel.vue';
 
 import { getAPI } from '/@/utils/axios-utils';
-import { SysRegionApi } from '/@/api-services/api';
-import { SysRegion, PageRegionInput } from '/@/api-services/models';
+import { SysRegionApi } from '/@/api-services/system/api';
+import { SysRegion, PageRegionInput } from '/@/api-services/system/models';
 
 const xGrid = ref<VxeGridInstance>();
 const editRegionRef = ref<InstanceType<typeof EditRegion>>();

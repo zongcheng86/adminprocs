@@ -120,8 +120,8 @@ import * as monaco from 'monaco-editor';
 import { JobScriptCode } from './JobScriptCode';
 
 import { getAPI } from '/@/utils/axios-utils';
-import { SysJobApi } from '/@/api-services/api';
-import { JobCreateTypeEnum, UpdateJobDetailInput } from '/@/api-services/models';
+import { SysJobApi } from '/@/api-services/system/api';
+import { JobCreateTypeEnum, UpdateJobDetailInput } from '/@/api-services/system/models';
 
 // HttpMethod 定义，来源后端 HttpMethod 对象的序列化
 // 下面定义内容【不要】加空格，否则 getHttpJobMessage 中 JSON.stringify(httpJobMessageNet.HttpMethod) 后无法匹配

@@ -57,11 +57,11 @@
 import { onMounted, reactive, ref, watch } from 'vue';
 import type { ElTree } from 'element-plus';
 import { Search, MoreFilled } from '@element-plus/icons-vue';
+import { TreeKey } from 'element-plus/es/components/tree/src/tree.type';
 
 import { getAPI } from '/@/utils/axios-utils';
-import { SysFileApi } from '/@/api-services/api';
-import { TreeNode } from '/@/api-services/models';
-import { TreeKey } from 'element-plus/es/components/tree/src/tree.type';
+import { SysFileApi } from '/@/api-services/system/api';
+import { TreeNode } from '/@/api-services/system/models';
 
 const props = defineProps({
 	checkStrictly: { type: Boolean, default: true },

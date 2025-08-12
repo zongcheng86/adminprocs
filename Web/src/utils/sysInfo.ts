@@ -2,10 +2,10 @@ import { Local } from '/@/utils/storage';
 import { storeToRefs } from 'pinia';
 import { useThemeConfig } from '/@/stores/themeConfig';
 import logoImg from '/@/assets/logo.png';
-
-import { SysTenantApi } from '/@/api-services';
-import { feature, getAPI } from '/@/utils/axios-utils';
 import { updateIdleTimeout } from '/@/utils/idleTimeout';
+
+import { feature, getAPI } from '/@/utils/axios-utils';
+import { SysTenantApi } from '/@/api-services/system/api';
 
 const storesThemeConfig = useThemeConfig();
 const { themeConfig } = storeToRefs(storesThemeConfig);

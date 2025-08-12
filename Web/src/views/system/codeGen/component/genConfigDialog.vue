@@ -71,15 +71,14 @@
 import { nextTick, onMounted, onUnmounted, reactive, ref } from 'vue';
 import mittBus from '/@/utils/mitt';
 import Sortable from 'sortablejs';
-import { VxeGridInstance, VxeGridProps } from 'vxe-pc-ui';
+import { VxeGridInstance, VxeGridProps } from 'vxe-table';
 
 import fkDialog from '/@/views/system/codeGen/component/fkDialog.vue';
 import treeDialog from '/@/views/system/codeGen/component/treeDialog.vue';
 import verifyDialog from '/@/views/system/codeGen/component/verifyDialog.vue';
 
 import { getAPI } from '/@/utils/axios-utils';
-import { SysCodeGenConfigApi, SysConstApi, SysDictDataApi, SysDictTypeApi, SysEnumApi } from '/@/api-services/api';
-// import { CodeGenConfig } from '/@/api-services/models/code-gen-config';
+import { SysCodeGenConfigApi, SysConstApi, SysDictDataApi, SysDictTypeApi, SysEnumApi } from '/@/api-services/system/api';
 
 const xGrid = ref<VxeGridInstance<any>>();
 const emits = defineEmits(['handleQuery']);

@@ -15,7 +15,7 @@ import { Toolbar, Editor } from '@wangeditor/editor-for-vue';
 import '@wangeditor/editor/dist/css/style.css';
 
 import { getAPI } from '/@/utils/axios-utils';
-import { SysFileApi } from '/@/api-services/api';
+import { SysFileApi } from '/@/api-services/system/api';
 
 // 定义父组件传过来的值
 const props = defineProps({
@@ -62,7 +62,7 @@ const state = reactive({
 					getAPI(SysFileApi)
 						.apiSysFileUploadFilePostForm(file)
 						.then(({ data }) => {
-							if (data.type == 'success' && data.result) {								
+							if (data.type == 'success' && data.result) {
 								let url = data.result.url?.indexOf('http') !== 0 ? '/' + data.result.url : data.result.url;
 								editorRef.value.insertNode({ type: 'image', src: url, alt: data.result.fileName, href: url, children: [{ text: '' }] });
 							} else {

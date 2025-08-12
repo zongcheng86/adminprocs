@@ -172,19 +172,20 @@
 <script lang="ts" setup name="sysUserCenter">
 import { onMounted, watch, reactive, ref } from 'vue';
 import { storeToRefs } from 'pinia';
-import { ElForm, ElMessageBox, genFileId } from 'element-plus';
+import { ElForm, ElMessage, ElMessageBox, genFileId } from 'element-plus';
 import type { UploadInstance, UploadProps, UploadRawFile } from 'element-plus';
 import { useUserInfo } from '/@/stores/userInfo';
 import { base64ToFile, blobToFile } from '/@/utils/base64Conver';
-import OrgTree from '/@/views/system/user/component/orgTree.vue';
-import CropperDialog from '/@/components/cropper/index.vue';
 import VueGridLayout from 'vue-grid-layout';
 import { sm2 } from 'sm-crypto-v2';
 import { useI18n } from 'vue-i18n';
 
-import { clearAccessTokens, getAPI } from '/@/utils/axios-utils';
-import { SysConfigApi, SysFileApi, SysUserApi } from '/@/api-services/api';
-import { ChangePwdInput, SysUser, SysFile } from '/@/api-services/models';
+import CropperDialog from '/@/components/cropper/index.vue';
+import OrgTree from '/@/views/system/user/component/orgTree.vue';
+
+import { getAPI } from '/@/utils/axios-utils';
+import { SysConfigApi, SysFileApi, SysUserApi } from '/@/api-services/system/api';
+import { ChangePwdInput, SysUser, SysFile } from '/@/api-services/system/models';
 
 const { t } = useI18n();
 const stores = useUserInfo();

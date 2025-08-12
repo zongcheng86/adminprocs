@@ -147,8 +147,8 @@ import { ElMessage } from 'element-plus';
 import vcrontab from 'vcrontab-3';
 
 import { getAPI } from '/@/utils/axios-utils';
-import { SysJobApi } from '/@/api-services/api';
-import { UpdateJobTriggerInput } from '/@/api-services/models';
+import { SysJobApi } from '/@/api-services/system/api';
+import { UpdateJobTriggerInput } from '/@/api-services/system/models';
 
 // Macro 标识符数据结构
 interface MacroData {

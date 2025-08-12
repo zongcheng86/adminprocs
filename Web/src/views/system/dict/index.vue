@@ -134,6 +134,7 @@
 	</div>
 </template>
 
+<!-- 字典管理 -->
 <script lang="ts" setup name="sysDict">
 import { onMounted, reactive, ref } from 'vue';
 import { ElMessageBox, ElMessage } from 'element-plus';
@@ -148,8 +149,8 @@ import EditDcitData from '/@/views/system/dict/component/editDictData.vue';
 import ModifyRecord from '/@/components/table/modifyRecord.vue';
 
 import { getAPI } from '/@/utils/axios-utils';
-import { SysDictTypeApi, SysDictDataApi } from '/@/api-services/api';
-import { SysDictType, PageDictTypeInput, SysDictData, PageDictDataInput, UpdateDictDataInput, AccountTypeEnum } from '/@/api-services/models';
+import { SysDictTypeApi, SysDictDataApi } from '/@/api-services/system/api';
+import { SysDictType, PageDictTypeInput, SysDictData, PageDictDataInput, UpdateDictDataInput, AccountTypeEnum } from '/@/api-services/system/models';
 
 const userInfo = useUserInfo().userInfos;
 const xGridDictType = ref<VxeGridInstance>();

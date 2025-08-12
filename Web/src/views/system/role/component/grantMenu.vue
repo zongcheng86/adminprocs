@@ -39,8 +39,8 @@ import NoticeBar from '/@/components/noticeBar/index.vue';
 import { useI18n } from 'vue-i18n';
 
 import { getAPI } from '/@/utils/axios-utils';
-import { SysMenuApi, SysRoleApi } from '/@/api-services/api';
-import { SysMenu } from '/@/api-services/models';
+import { SysMenuApi, SysRoleApi } from '/@/api-services/system/api';
+import { SysMenu } from '/@/api-services/system/models';
 
 const { t } = useI18n();
 const treeRef = ref<InstanceType<typeof ElTree>>();

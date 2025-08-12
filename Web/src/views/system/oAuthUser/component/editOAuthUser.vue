@@ -30,8 +30,8 @@
 import { reactive, ref } from 'vue';
 
 import { getAPI } from '/@/utils/axios-utils';
-import { SysOAuthUserApi } from '/@/api-services/api';
-import { SysOAuthUser } from '/@/api-services/models';
+import { SysOAuthUserApi } from '/@/api-services/system/api';
+import { SysOAuthUser } from '/@/api-services/system/models';
 
 const props = defineProps({
 	title: String,

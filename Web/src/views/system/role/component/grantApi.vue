@@ -69,7 +69,7 @@ import NoticeBar from '/@/components/noticeBar/index.vue';
 import { useI18n } from 'vue-i18n';
 
 import { getAPI } from '/@/utils/axios-utils';
-import { SysCommonApi, SysRoleApi } from '/@/api-services/api';
+import { SysCommonApi, SysRoleApi } from '/@/api-services/system/api';
 
 const { t } = useI18n();
 const filterText = ref('');

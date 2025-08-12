@@ -62,8 +62,8 @@ import { ElMessage } from 'element-plus';
 import * as monaco from 'monaco-editor';
 
 import { getAPI } from '/@/utils/axios-utils';
-import { SysPluginApi } from '/@/api-services/api';
-import { UpdatePluginInput } from '/@/api-services/models';
+import { SysPluginApi } from '/@/api-services/system/api';
+import { UpdatePluginInput } from '/@/api-services/system/models';
 
 const props = defineProps({
 	title: String,

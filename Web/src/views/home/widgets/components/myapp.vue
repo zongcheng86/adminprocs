@@ -68,8 +68,8 @@ import { VueDraggable } from 'vue-draggable-plus';
 import { useRequestOldRoutes } from '/@/stores/requestOldRoutes';
 
 import { getAPI } from '/@/utils/axios-utils';
-import { SysUserMenuApi } from '/@/api-services/api';
-import { MenuOutput } from '/@/api-services/models';
+import { SysUserMenuApi } from '/@/api-services/system/api';
+import { MenuOutput } from '/@/api-services/system/models';
 
 const mods = ref<MenuOutput[]>([]); // 所有应用
 const myMods = ref<MenuOutput[]>([]); // 我的常用

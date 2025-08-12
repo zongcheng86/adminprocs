@@ -40,8 +40,8 @@ import { onMounted, reactive, ref } from 'vue';
 import type { ElTree } from 'element-plus';
 
 import { getAPI } from '/@/utils/axios-utils';
-import { SysMenuApi, SysTenantApi } from '/@/api-services/api';
-import { SysMenu } from '/@/api-services/models';
+import { SysMenuApi, SysTenantApi } from '/@/api-services/system/api';
+import { SysMenu } from '/@/api-services/system/models';
 
 const treeRef = ref<InstanceType<typeof ElTree>>();
 const state = reactive({
@@ -79,7 +79,7 @@ const openDialog = async (row: any) => {
 	var res = await getAPI(SysTenantApi).apiSysTenantOwnMenuListGet(row.userId);
 	setTimeout(() => {
 		// 延迟传递数据
-		treeRef.value?.setCheckedKeys(res.data.result);
+		treeRef.value?.setCheckedKeys(res.data.result as any);
 	}, 100);
 	state.isShowDialog = true;
 };
@@ -101,7 +101,7 @@ const treeNodeClass = (node: SysMenu) => {
 	let addClass = true; // 添加叶子节点同行显示样式
 	for (const key in node.children) {
 		// 如果存在子节点非叶子节点，不添加样式
-		if (node.children[key].children?.length ?? 0 > 0) {
+		if (node.children[key as any].children?.length ?? 0 > 0) {
 			addClass = false;
 			break;
 		}

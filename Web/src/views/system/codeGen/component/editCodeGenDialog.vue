@@ -354,11 +354,10 @@ import { computed, onMounted, reactive, ref, nextTick } from 'vue';
 import IconSelector from '/@/components/iconSelector/index.vue';
 import { ElMessage } from 'element-plus';
 import other from '/@/utils/other';
-import { useUserInfo } from '/@/stores/userInfo';
 
 import { getAPI } from '/@/utils/axios-utils';
-import { SysCodeGenApi, SysMenuApi, SysPrintApi, SysCodeGenTemplateApi } from '/@/api-services/api';
-import { UpdateCodeGenInput, AddCodeGenInput, SysMenu, SysPrint } from '/@/api-services/models';
+import { SysCodeGenApi, SysMenuApi, SysPrintApi, SysCodeGenTemplateApi } from '/@/api-services/system/api';
+import { UpdateCodeGenInput, AddCodeGenInput, SysMenu, SysPrint } from '/@/api-services/system/models';
 
 const props = defineProps({
 	title: String,

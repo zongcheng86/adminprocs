@@ -31,7 +31,7 @@ import { transform } from 'ol/proj';
 import gcoord from 'gcoord';
 
 import { getAPI } from '/@/utils/axios-utils';
-import { SysLogVisApi } from '/@/api-services/api';
+import { SysLogVisApi } from '/@/api-services/system/api';
 
 const emits = defineEmits(['pickupCoord']);
 const props = defineProps({

@@ -53,6 +53,7 @@
 	</div>
 </template>
 
+<!-- 报表开发数据源 -->
 <script setup lang="ts" name="sysReportDataSource">
 import { onMounted, reactive, ref } from 'vue';
 import { ElMessageBox, ElMessage } from 'element-plus';
@@ -66,8 +67,8 @@ import EditReportDataSource from '/@/views/system/reportDataSource/component/edi
 import ModifyRecord from '/@/components/table/modifyRecord.vue';
 
 import { getAPI } from '/@/utils/axios-utils';
-import { SysReportDataSourceApi } from '/@/api-services/api';
-import { PageReportDataSourceInput, SysReportDataSource } from '/@/api-services/models';
+import { SysReportDataSourceApi } from '/@/api-services/system/api';
+import { PageReportDataSourceInput, SysReportDataSource } from '/@/api-services/system/models';
 
 const { t } = useI18n();
 
@@ -180,7 +181,7 @@ const gridEvents: VxeGridListeners<SysReportDataSource> = {
 	},
 	// 双击行事件
 	async cellDblclick({ row }) {
-		if (auth('sysReportDataSource/update') && row.status !== 1) await handleEdit(row);
+		if (auth('sysReportDataSource/update')) await handleEdit(row);
 	},
 };
 </script>

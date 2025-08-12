@@ -58,8 +58,8 @@
 import { onMounted, reactive, ref } from 'vue';
 
 import { getAPI } from '/@/utils/axios-utils';
-import { SysOpenAccessApi, SysTenantApi } from '/@/api-services/api';
-import { SysUser, TenantOutput, UpdateOpenAccessInput } from '/@/api-services/models';
+import { SysOpenAccessApi, SysTenantApi } from '/@/api-services/system/api';
+import { SysUser, TenantOutput, UpdateOpenAccessInput } from '/@/api-services/system/models';
 
 const props = defineProps({
 	title: String,

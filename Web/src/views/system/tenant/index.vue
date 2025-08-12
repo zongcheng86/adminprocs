@@ -76,6 +76,7 @@
 	</div>
 </template>
 
+<!-- 租户管理 -->
 <script lang="ts" setup name="sysTenant">
 import { onMounted, reactive, ref } from 'vue';
 import { ElMessageBox, ElMessage, ElButton } from 'element-plus';
@@ -90,8 +91,8 @@ import GrantApi from '/@/views/system/role/component/grantApi.vue';
 import ModifyRecord from '/@/components/table/modifyRecord.vue';
 
 import { getAPI } from '/@/utils/axios-utils';
-import { SysTenantApi } from '/@/api-services/api';
-import { PageTenantInput, TenantOutput } from '/@/api-services/models';
+import { SysTenantApi } from '/@/api-services/system/api';
+import { PageTenantInput, TenantOutput } from '/@/api-services/system/models';
 
 const xGrid = ref<VxeGridInstance>();
 const editTenantRef = ref<InstanceType<typeof EditTenant>>();

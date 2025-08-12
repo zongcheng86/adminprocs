@@ -75,8 +75,8 @@
 import { onMounted, reactive, ref } from 'vue';
 
 import { getAPI } from '/@/utils/axios-utils';
-import { SysOrgApi, SysDictDataApi } from '/@/api-services/api';
-import { SysOrg, UpdateOrgInput } from '/@/api-services/models';
+import { SysOrgApi, SysDictDataApi } from '/@/api-services/system/api';
+import { SysOrg, UpdateOrgInput } from '/@/api-services/system/models';
 
 const props = defineProps({
 	title: String,

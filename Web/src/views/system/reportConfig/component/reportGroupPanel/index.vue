@@ -67,7 +67,8 @@ import EditReportGroup from './editReportGroup.vue';
 import highLightKeyword from '/@/components/highLightKeyword/index.vue';
 
 import { getAPI } from '/@/utils/axios-utils';
-import { SysReportGroup, SysReportGroupApi } from '/@/api-services';
+import { SysReportGroupApi } from '/@/api-services/system/api';
+import { SysReportGroup } from '/@/api-services/system/models';
 
 const { t } = useI18n();
 

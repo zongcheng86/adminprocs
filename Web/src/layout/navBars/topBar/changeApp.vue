@@ -1,4 +1,4 @@
-<template>
+<!-- <template>
 	<div class="sys-app-container">
 		<el-dialog v-model="state.isShowDialog" width="300" draggable :close-on-click-modal="false">
 			<template #header>
@@ -38,7 +38,7 @@
 <script lang="ts" setup name="sysEditApp">
 import { reactive, ref } from 'vue';
 import { getAPI } from '/@/utils/axios-utils';
-import { SysAppApi } from '/@/api-services/api';
+import { SysAppApi } from '/@/api-services/system/api';
 import { Local } from '/@/utils/storage';
 import { accessTokenKey, refreshAccessTokenKey } from '/@/utils/request';
 
@@ -88,4 +88,4 @@ const submit = () => {
 
 // 导出对象
 defineExpose({ openDialog });
-</script>
+</script> -->

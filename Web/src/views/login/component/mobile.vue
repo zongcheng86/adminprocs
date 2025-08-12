@@ -44,9 +44,9 @@ import { formatAxis } from '/@/utils/formatTime';
 import { Local, Session } from '/@/utils/storage';
 import { useRoutesList } from '/@/stores/routesList';
 import { initBackEndControlRoutes } from '/@/router/backEnd';
-import { accessTokenKey, clearTokens, getAPI } from '/@/utils/axios-utils';
 
-import { SysSmsApi, SysAuthApi } from '/@/api-services/api';
+import { accessTokenKey, clearTokens, getAPI } from '/@/utils/axios-utils';
+import { SysSmsApi, SysAuthApi } from '/@/api-services/system/api';
 
 const route = useRoute();
 const router = useRouter();
@@ -76,7 +76,7 @@ const getSmsCode = async () => {
 		return;
 	}
 
-	await getAPI(SysSmsApi).apiSysSmsSendSmsPhoneNumberPost(state.ruleForm.phone);
+	await getAPI(SysSmsApi).apiSysSmsSendSmsPhoneNumberTemplateIdPost(state.ruleForm.phone, '0');
 
 	// 倒计时期间禁止点击
 	state.disabled = true;
@@ -100,7 +100,7 @@ const getSmsCode = async () => {
 // 登录
 const onSignIn = async () => {
 	const host = route.query.host ?? location.host;
-	var res = await getAPI(SysAuthApi).apiSysAuthLoginPhonePost({ ...state.ruleForm, host: host });
+	var res = await getAPI(SysAuthApi).apiSysAuthLoginPhonePost({ ...state.ruleForm });
 	if (res.data.result?.accessToken == undefined) {
 		ElMessage.error(loginFail);
 		return;

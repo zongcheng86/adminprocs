@@ -72,7 +72,7 @@ import RelationGraph from 'relation-graph/vue3';
 import type { RGOptions, RGNode, RGLine, RGLink, RGUserEvent, RGJsonData, RelationGraphComponent } from 'relation-graph/vue3';
 
 import { getAPI } from '/@/utils/axios-utils';
-import { SysDatabaseApi } from '/@/api-services/api';
+import { SysDatabaseApi } from '/@/api-services/system/api';
 
 const route = useRoute();
 const state = reactive({

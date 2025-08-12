@@ -146,7 +146,7 @@ import allComps from './components/index';
 import NoticeBar from '/@/components/noticeBar/index.vue';
 
 import { getAPI } from '/@/utils/axios-utils';
-import { SysNoticeApi } from '/@/api-services';
+import { SysNoticeApi } from '/@/api-services/system/api';
 
 interface Grid {
 	layout: number[];

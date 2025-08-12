@@ -23,6 +23,7 @@
 	</div>
 </template>
 
+<!-- 更新日志 -->
 <script lang="ts" setup name="sysUpgrade">
 import { onMounted, reactive, ref } from 'vue';
 import { ElMessageBox, ElMessage } from 'element-plus';
@@ -34,8 +35,8 @@ import EditUpgrade from './component/editUpgrade.vue';
 import ModifyRecord from '/@/components/table/modifyRecord.vue';
 
 import { getAPI } from '/@/utils/axios-utils';
-import { SysUpgradeApi } from '/@/api-services/api';
-import { SysUpgrade, PageUpgradeInput } from '/@/api-services/models';
+import { SysUpgradeApi } from '/@/api-services/system/api';
+import { SysUpgrade, PageUpgradeInput } from '/@/api-services/system/models';
 
 const xGrid = ref<VxeGridInstance>();
 const editUpgradeRef = ref<InstanceType<typeof EditUpgrade>>();

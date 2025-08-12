@@ -68,11 +68,10 @@ import { useI18n } from 'vue-i18n';
 import EditSchedule from '/@/views/home/widgets/components/scheduleEdit.vue';
 
 import { getAPI } from '/@/utils/axios-utils';
-import { SysScheduleApi } from '/@/api-services/api';
-import { SysSchedule } from '/@/api-services/models';
+import { SysScheduleApi } from '/@/api-services/system/api';
+import { SysSchedule } from '/@/api-services/system/models';
 
 const { t } = useI18n();
-
 const calendar = ref<CalendarInstance>();
 const editScheduleRef = ref<InstanceType<typeof EditSchedule>>();
 const state = reactive({

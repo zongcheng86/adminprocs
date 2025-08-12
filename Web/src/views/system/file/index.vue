@@ -139,6 +139,7 @@
 	</div>
 </template>
 
+<!-- 文件管理 -->
 <script lang="ts" setup name="sysFile">
 import { onMounted, reactive, ref } from 'vue';
 import { ElMessageBox, ElMessage, UploadInstance } from 'element-plus';
@@ -161,8 +162,8 @@ import FileTree from './component/fileTree.vue';
 import EditFile from './component/editFile.vue';
 
 import { getAPI } from '/@/utils/axios-utils';
-import { SysFileApi } from '/@/api-services/api';
-import { SysFile, PageFileInput } from '/@/api-services/models';
+import { SysFileApi } from '/@/api-services/system/api';
+import { SysFile, PageFileInput } from '/@/api-services/system/models';
 
 const xGrid = ref<VxeGridInstance>();
 // const baseUrl = window.__env__.VITE_API_URL;

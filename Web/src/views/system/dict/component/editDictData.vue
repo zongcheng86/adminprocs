@@ -81,8 +81,8 @@
 import { reactive, ref } from 'vue';
 
 import { getAPI } from '/@/utils/axios-utils';
-import { SysDictDataApi } from '/@/api-services/api';
-import { UpdateDictDataInput } from '/@/api-services/models';
+import { SysDictDataApi } from '/@/api-services/system/api';
+import { UpdateDictDataInput } from '/@/api-services/system/models';
 
 const props = defineProps({
 	title: String,

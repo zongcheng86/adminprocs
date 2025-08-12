@@ -83,6 +83,7 @@
 	</div>
 </template>
 
+<!-- 域用户管理 -->
 <script lang="ts" setup name="sysLdap">
 import { defineAsyncComponent, ref, reactive, onMounted } from 'vue';
 import { ElMessageBox, ElMessage } from 'element-plus';
@@ -95,8 +96,8 @@ import { auth } from '/@/utils/authFunction';
 import ModifyRecord from '/@/components/table/modifyRecord.vue';
 
 import { getAPI } from '/@/utils/axios-utils';
-import { SysLdapApi } from '/@/api-services';
-import { SysLdap, PageLdapInput } from '/@/api-services/models';
+import { SysLdapApi } from '/@/api-services/system/api';
+import { SysLdap, PageLdapInput } from '/@/api-services/system/models';
 
 // 异步引用组件
 const PrintDialog = defineAsyncComponent(() => import('/@/views/system/print/component/hiprint/preview.vue'));

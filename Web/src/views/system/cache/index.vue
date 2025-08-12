@@ -56,6 +56,7 @@
 	</div>
 </template>
 
+<!-- 缓存管理 -->
 <script lang="ts" setup name="sysCache">
 import { defineAsyncComponent, onMounted, reactive, ref } from 'vue';
 import { ElMessageBox, ElMessage, ElTree } from 'element-plus';
@@ -67,10 +68,10 @@ import { useI18n } from 'vue-i18n';
 
 import NoticeBar from '/@/components/noticeBar/index.vue';
 
-const scEcharts = defineAsyncComponent(() => import('/@/components/scEcharts/index.vue'));
-
 import { getAPI } from '/@/utils/axios-utils';
-import { SysCacheApi } from '/@/api-services';
+import { SysCacheApi } from '/@/api-services/system/api';
+
+const scEcharts = defineAsyncComponent(() => import('/@/components/scEcharts/index.vue'));
 
 const { t } = useI18n();
 const treeRef = ref<InstanceType<typeof ElTree>>();

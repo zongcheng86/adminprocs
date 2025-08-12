@@ -56,8 +56,8 @@ import { reactive, ref } from 'vue';
 import { ElMessage } from 'element-plus';
 
 import { getAPI } from '/@/utils/axios-utils';
-import { SysFileApi } from '/@/api-services/api';
-import { SysFile } from '/@/api-services/models';
+import { SysFileApi } from '/@/api-services/system/api';
+import { SysFile } from '/@/api-services/system/models';
 
 const props = defineProps({
 	title: String,

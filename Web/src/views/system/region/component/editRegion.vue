@@ -77,8 +77,8 @@
 import { reactive, ref } from 'vue';
 
 import { getAPI } from '/@/utils/axios-utils';
-import { SysRegionApi } from '/@/api-services/api';
-import { UpdateRegionInput } from '/@/api-services/models';
+import { SysRegionApi } from '/@/api-services/system/api';
+import { UpdateRegionInput } from '/@/api-services/system/models';
 
 const props = defineProps({
 	title: String,

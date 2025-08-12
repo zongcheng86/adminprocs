@@ -85,8 +85,7 @@ import { ElMessage } from 'element-plus';
 import OrgTree from '/@/views/system/org/component/orgTree.vue';
 
 import { getAPI } from '/@/utils/axios-utils';
-import { SysUserApi } from '/@/api-services/api';
-import { A } from 'ol/renderer/webgl/FlowLayer';
+import { SysUserApi } from '/@/api-services/system/api';
 
 let emits = defineEmits(['update:visible', 'change']);
 const props = defineProps({

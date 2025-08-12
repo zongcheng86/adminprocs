@@ -17,7 +17,7 @@
 import { reactive } from 'vue';
 
 import { getAPI } from '/@/utils/axios-utils';
-import { SysUpgradeApi } from '/@/api-services/api';
+import { SysUpgradeApi } from '/@/api-services/system/api';
 
 const state = reactive({
 	isShowDialog: false,

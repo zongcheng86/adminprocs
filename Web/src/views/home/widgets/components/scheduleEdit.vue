@@ -53,14 +53,13 @@
 <script lang="ts" setup name="editSchedule">
 import { onMounted, reactive, ref } from 'vue';
 import { dayjs, ElMessageBox, ElMessage } from 'element-plus';
-
-import { getAPI } from '/@/utils/axios-utils';
-import { SysScheduleApi } from '/@/api-services/api';
-import { SysSchedule } from '/@/api-services/models';
 import { useI18n } from 'vue-i18n';
 
-const { t } = useI18n();
+import { getAPI } from '/@/utils/axios-utils';
+import { SysScheduleApi } from '/@/api-services/system/api';
+import { SysSchedule } from '/@/api-services/system/models';
 
+const { t } = useI18n();
 const props = defineProps({
 	title: String,
 	userScheduleData: Array<SysSchedule>,

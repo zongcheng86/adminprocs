@@ -119,8 +119,8 @@ import EditPos from '/@/views/system/pos/component/editPos.vue';
 import ModifyRecord from '/@/components/table/modifyRecord.vue';
 
 import { getAPI } from '/@/utils/axios-utils';
-import { SysPosApi } from '/@/api-services/api';
-import { PagePosOutput, PagePosInput, UpdatePosInput } from '/@/api-services/models';
+import { SysPosApi } from '/@/api-services/system/api';
+import { PagePosOutput, PagePosInput, UpdatePosInput } from '/@/api-services/system/models';
 
 const i18n = useI18n();
 const xGrid = ref<VxeGridInstance>();

@@ -67,6 +67,7 @@
 	</div>
 </template>
 
+<!-- 报表开发配置 -->
 <script setup lang="ts" name="sysReportConfig">
 import { onMounted, reactive, ref } from 'vue';
 import { ElMessageBox, ElMessage } from 'element-plus';
@@ -85,8 +86,8 @@ import EditMenu from '/@/views/system/menu/component/editMenu.vue';
 import ModifyRecord from '/@/components/table/modifyRecord.vue';
 
 import { getAPI } from '/@/utils/axios-utils';
-import { SysMenuApi, SysReportConfigApi, SysReportDataSourceApi } from '/@/api-services/api';
-import { MenuTypeEnum, PageReportConfigInput, ReportConfigDsTypeEnum, ReportConfigOutput, ReportDataSourceOutput, StatusEnum, SysMenu, SysReportGroup } from '/@/api-services/models';
+import { SysMenuApi, SysReportConfigApi, SysReportDataSourceApi } from '/@/api-services/system/api';
+import { MenuTypeEnum, PageReportConfigInput, ReportConfigDsTypeEnum, ReportConfigOutput, ReportDataSourceOutput, StatusEnum, SysMenu, SysReportGroup } from '/@/api-services/system/models';
 
 const { t } = useI18n();
 

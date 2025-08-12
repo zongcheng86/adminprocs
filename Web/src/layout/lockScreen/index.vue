@@ -86,7 +86,7 @@ import { formatDate } from '/@/utils/formatTime';
 import { Local } from '/@/utils/storage';
 
 import { feature, getAPI } from '/@/utils/axios-utils';
-import { SysAuthApi, SysConfigApi } from '/@/api-services';
+import { SysAuthApi, SysConfigApi } from '/@/api-services/system/api';
 
 const { t, locale } = useI18n();
 

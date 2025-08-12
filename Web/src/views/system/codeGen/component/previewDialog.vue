@@ -35,10 +35,9 @@ import EditorWorker from 'monaco-editor/esm/vs/editor/editor.worker?worker';
 import commonFunction from '/@/utils/commonFunction';
 
 import { getAPI } from '/@/utils/axios-utils';
-import { SysCodeGenApi } from '/@/api-services/api';
+import { SysCodeGenApi } from '/@/api-services/system/api';
 
 const { copyText } = commonFunction();
-
 const props = defineProps({
 	title: String,
 });

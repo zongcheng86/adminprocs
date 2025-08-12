@@ -41,7 +41,7 @@ import { Splitpanes, Pane } from 'splitpanes';
 import 'splitpanes/dist/splitpanes.css';
 
 import { getAPI } from '/@/utils/axios-utils';
-import { SysCodeGenApi, SysDatabaseApi } from '/@/api-services/api';
+import { SysCodeGenApi, SysDatabaseApi } from '/@/api-services/system/api';
 
 const xGridEntity = ref<VxeGridInstance>();
 const xGridSeed = ref<VxeGridInstance>();

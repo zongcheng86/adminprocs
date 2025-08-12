@@ -4,20 +4,20 @@ CHCP 65001
 set dir=%~dp0
 
 set moduleName=apiServices
-set apiServicesPath=%dir%..\src\api-services\
+set apiServicesPath=%dir%..\src\api-services\system\
 set apiUrl=http://localhost:5005/swagger/Default/swagger.json
 
 if "%1"=="approvalFlow" (
   set moduleName=approvalFlow
-  set apiServicesPath=%dir%..\src\api-plugins\approvalFlow\
+  set apiServicesPath=%dir%..\src\api-services\approvalFlow\
   set apiUrl=http://localhost:5005/swagger/ApprovalFlow/swagger.json
 ) else if "%1"=="dingTalk" (
   set moduleName=dingTalk
-  set apiServicesPath=%dir%..\src\api-plugins\dingTalk\
+  set apiServicesPath=%dir%..\src\api-services\dingTalk\
   set apiUrl=http://localhost:5005/swagger/DingTalk/swagger.json
 ) else if "%1"=="goView" (
   set moduleName=goView
-  set apiServicesPath=%dir%..\src\api-plugins\goView\
+  set apiServicesPath=%dir%..\src\api-services\goView\
   set apiUrl=http://localhost:5005/swagger/GoView%%20%%E5%%A4%%A7%%E5%%B1%%8F%%E5%%8F%%AF%%E8%%A7%%86%%E5%%8C%%96/swagger.json
 )
 

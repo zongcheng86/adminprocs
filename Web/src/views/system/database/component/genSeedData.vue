@@ -49,7 +49,7 @@ import { onMounted, reactive, ref } from 'vue';
 import { ElNotification } from 'element-plus';
 
 import { getAPI } from '/@/utils/axios-utils';
-import { SysDatabaseApi, SysDictTypeApi } from '/@/api-services/api';
+import { SysDatabaseApi, SysDictTypeApi } from '/@/api-services/system/api';
 
 const emits = defineEmits(['handleQueryColumn']);
 const props = defineProps({

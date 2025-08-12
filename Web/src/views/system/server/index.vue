@@ -429,11 +429,12 @@
 	</div>
 </template>
 
+<!-- 服务器信息 -->
 <script lang="ts" setup name="sysServer">
 import { ref, reactive, onMounted } from 'vue';
 
 import { getAPI } from '/@/utils/axios-utils';
-import { SysServerApi } from '/@/api-services';
+import { SysServerApi } from '/@/api-services/system/api';
 
 // 网络接口类型定义
 interface NetworkInfo {
@@ -776,7 +777,7 @@ onMounted(async () => {
 		min-height: 23px;
 		max-height: 46px;
 		display: -webkit-box;
-		-webkit-line-clamp: 2;
+		// -webkit-line-clamp: 2;
 		-webkit-box-orient: vertical;
 		overflow: hidden;
 		text-overflow: ellipsis;

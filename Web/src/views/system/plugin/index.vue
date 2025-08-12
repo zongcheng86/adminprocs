@@ -54,6 +54,7 @@
 	</div>
 </template>
 
+<!-- 动态插件 -->
 <script lang="ts" setup name="sysPlugin">
 import { onMounted, reactive, ref } from 'vue';
 import { ElMessageBox, ElMessage } from 'element-plus';
@@ -66,8 +67,8 @@ import EditPlugin from '/@/views/system/plugin/component/editPlugin.vue';
 import ModifyRecord from '/@/components/table/modifyRecord.vue';
 
 import { getAPI } from '/@/utils/axios-utils';
-import { SysPluginApi } from '/@/api-services/api';
-import { SysPlugin, PagePluginInput } from '/@/api-services/models';
+import { SysPluginApi } from '/@/api-services/system/api';
+import { SysPlugin, PagePluginInput } from '/@/api-services/system/models';
 
 const xGrid = ref<VxeGridInstance>();
 const editPluginRef = ref<InstanceType<typeof EditPlugin>>();

@@ -39,8 +39,8 @@ import NoticeBar from '/@/components/noticeBar/index.vue';
 import { useI18n } from 'vue-i18n';
 
 import { getAPI } from '/@/utils/axios-utils';
-import { SysRoleApi } from '/@/api-services/api';
-import { RoleTableOutput } from '/@/api-services/models';
+import { SysRoleApi } from '/@/api-services/system/api';
+import { RoleTableOutput } from '/@/api-services/system/models';
 
 const treeRef = ref<InstanceType<typeof ElTree>>();
 const state = reactive({

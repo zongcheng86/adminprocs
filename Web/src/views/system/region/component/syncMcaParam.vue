@@ -42,7 +42,7 @@ import { reactive, ref } from 'vue';
 import { ElMessage, ElNotification } from 'element-plus';
 
 import { getAPI } from '/@/utils/axios-utils';
-import { SysRegionApi } from '/@/api-services/api';
+import { SysRegionApi } from '/@/api-services/system/api';
 
 const props = defineProps({
 	title: String,

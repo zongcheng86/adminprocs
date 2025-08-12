@@ -67,6 +67,7 @@
 	</div>
 </template>
 
+<!-- 配置参数 -->
 <script lang="ts" setup name="sysConfig">
 import { onMounted, reactive, ref } from 'vue';
 import { ElMessageBox, ElMessage } from 'element-plus';
@@ -79,8 +80,8 @@ import EditConfig from '/@/views/system/config/component/editConfig.vue';
 import ModifyRecord from '/@/components/table/modifyRecord.vue';
 
 import { getAPI } from '/@/utils/axios-utils';
-import { SysConfigApi } from '/@/api-services/api';
-import { SysConfig, PageConfigInput } from '/@/api-services/models';
+import { SysConfigApi } from '/@/api-services/system/api';
+import { SysConfig, PageConfigInput } from '/@/api-services/system/models';
 
 const xGrid = ref<VxeGridInstance>();
 const editConfigRef = ref<InstanceType<typeof EditConfig>>();

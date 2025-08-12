@@ -53,8 +53,8 @@
 import { reactive, ref } from 'vue';
 
 import { getAPI } from '/@/utils/axios-utils';
-import { SysPosApi } from '/@/api-services/api';
-import { UpdatePosInput } from '/@/api-services/models';
+import { SysPosApi } from '/@/api-services/system/api';
+import { UpdatePosInput } from '/@/api-services/system/models';
 
 const props = defineProps({
 	title: String,

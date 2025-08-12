@@ -44,14 +44,13 @@
 import { reactive, ref } from 'vue';
 import { ElMessage } from 'element-plus';
 import { sm2 } from 'sm-crypto-v2';
-
-import { clearAccessTokens, getAPI } from '/@/utils/axios-utils';
-import { SysConfigApi, SysUserApi } from '/@/api-services/api';
-import { ChangePwdInput } from '/@/api-services/models';
 import { useI18n } from 'vue-i18n';
 
-const { t } = useI18n();
+import { clearAccessTokens, getAPI } from '/@/utils/axios-utils';
+import { SysConfigApi, SysUserApi } from '/@/api-services/system/api';
+import { ChangePwdInput } from '/@/api-services/system/models';
 
+const { t } = useI18n();
 const ruleFormRef = ref();
 const state = reactive({
 	isShowDialog: false,

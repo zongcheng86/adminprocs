@@ -74,6 +74,7 @@
 	</div>
 </template>
 
+<!-- 组织架构 -->
 <script lang="ts" setup name="sysOrg">
 import { onMounted, reactive, ref, nextTick } from 'vue';
 import { ElMessageBox, ElMessage } from 'element-plus';
@@ -89,8 +90,8 @@ import EditOrg from '/@/views/system/org/component/editOrg.vue';
 import ModifyRecord from '/@/components/table/modifyRecord.vue';
 
 import { getAPI } from '/@/utils/axios-utils';
-import { SysDictDataApi, SysOrgApi } from '/@/api-services';
-import { SysOrg, UpdateOrgInput } from '/@/api-services/models';
+import { SysDictDataApi, SysOrgApi } from '/@/api-services/system/api';
+import { SysOrg, UpdateOrgInput } from '/@/api-services/system/models';
 
 const xGrid = ref<VxeGridInstance>();
 const editOrgRef = ref<InstanceType<typeof EditOrg>>();

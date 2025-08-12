@@ -44,8 +44,8 @@ import { reactive, ref } from 'vue';
 import { ElInput } from 'element-plus';
 
 import { getAPI } from '/@/utils/axios-utils';
-import { SysReportDataSourceApi } from '/@/api-services/api';
-import { UpdateReportDataSourceInput } from '/@/api-services/models';
+import { SysReportDataSourceApi } from '/@/api-services/system/api';
+import { UpdateReportDataSourceInput } from '/@/api-services/system/models';
 
 const props = defineProps({
 	title: String,

@@ -40,8 +40,8 @@
 import { reactive, ref } from 'vue';
 
 import { getAPI } from '/@/utils/axios-utils';
-import { SysDatabaseApi } from '/@/api-services/api';
-import { UpdateDbColumnInput } from '/@/api-services/models';
+import { SysDatabaseApi } from '/@/api-services/system/api';
+import { UpdateDbColumnInput } from '/@/api-services/system/models';
 
 const emits = defineEmits(['handleQueryColumn']);
 const ruleFormRef = ref();

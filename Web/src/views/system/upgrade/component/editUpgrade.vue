@@ -29,8 +29,8 @@ import { reactive, ref } from 'vue';
 import Editor from '/@/components/editor/index.vue';
 
 import { getAPI } from '/@/utils/axios-utils';
-import { SysUpgradeApi } from '/@/api-services/api';
-import { UpdateUpgradeInput } from '/@/api-services/models';
+import { SysUpgradeApi } from '/@/api-services/system/api';
+import { SysUpgrade } from '/@/api-services/system/models';
 
 const props = defineProps({
 	title: String,
@@ -39,7 +39,7 @@ const emits = defineEmits(['handleQuery']);
 const ruleFormRef = ref();
 const state = reactive({
 	isShowDialog: false,
-	ruleForm: {} as UpdateUpgradeInput,
+	ruleForm: {} as SysUpgrade,
 });
 
 // 打开弹窗

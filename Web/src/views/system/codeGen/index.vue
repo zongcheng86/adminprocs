@@ -71,6 +71,7 @@
 	</div>
 </template>
 
+<!-- 代码生成 -->
 <script lang="ts" setup name="sysCodeGen">
 import { onMounted, reactive, ref, defineAsyncComponent } from 'vue';
 import { ElMessageBox, ElMessage, ElNotification } from 'element-plus';
@@ -83,8 +84,8 @@ import EditCodeGenDialog from './component/editCodeGenDialog.vue';
 import CodeConfigDialog from './component/genConfigDialog.vue';
 
 import { getAPI } from '/@/utils/axios-utils';
-import { SysCodeGenApi } from '/@/api-services/api';
-import { SysCodeGen, PageCodeGenInput } from '/@/api-services/models';
+import { SysCodeGenApi } from '/@/api-services/system/api';
+import { SysCodeGen, PageCodeGenInput } from '/@/api-services/system/models';
 
 const PreviewDialog = defineAsyncComponent(() => import('./component/previewDialog.vue'));
 const xGrid = ref<VxeGridInstance>();
