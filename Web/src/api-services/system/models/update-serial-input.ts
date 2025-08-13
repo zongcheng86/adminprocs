@@ -60,7 +60,7 @@ export interface UpdateSerialInput {
     resetInterval: ResetIntervalEnum;
 
     /**
-     * 格式化
+     * 表达式
      *
      * @type {string}
      * @memberof UpdateSerialInput

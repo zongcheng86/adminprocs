@@ -38,12 +38,12 @@ public class SysSerialService : IDynamicApiController, ITransient
     public async Task<SqlSugarPagedList<PageSerialOutput>> Page(PageSerialInput input)
     {
         input.Keyword = input.Keyword?.Trim();
-        var query = _sysSerialRep.AsQueryable().Where(u => u.TenantId == _userManager.TenantId)
+        var query = _sysSerialRep.AsQueryable()
+            .Where(u => u.TenantId == _userManager.TenantId)
             .WhereIF(input.Type != null, u => u.Type == input.Type)
             .WhereIF(input.Status != null, u => u.Status == input.Status)
             .Select<PageSerialOutput>();
-        query = query.MergeTable();
-        return await query.OrderBuilder(input).ToPagedListAsync(input.Page, input.PageSize);
+        return await query.MergeTable().OrderBuilder(input).ToPagedListAsync(input.Page, input.PageSize);
     }
 
     /// <summary>
@@ -53,7 +53,7 @@ public class SysSerialService : IDynamicApiController, ITransient
     /// <returns></returns>
     [DisplayName("获取本地序列详情")]
     [ApiDescriptionSettings(Name = "Detail"), HttpGet]
-    public async Task<SysSerial> Detail([FromQuery]BaseIdInput input)
+    public async Task<SysSerial> Detail([FromQuery] BaseIdInput input)
     {
         return await _sysSerialRep.GetFirstAsync(u => u.Id == input.Id);
     }
@@ -67,8 +67,7 @@ public class SysSerialService : IDynamicApiController, ITransient
     [ApiDescriptionSettings(Name = "Add"), HttpPost]
     public async Task<long> Add(AddSerialInput input)
     {
-        var isExist = await _sysSerialRep.IsAnyAsync(u => u.Type == input.Type && u.TenantId == _userManager.TenantId);
-        if (isExist) throw Oops.Oh(ErrorCodeEnum.D1006);
+        if (await _sysSerialRep.IsAnyAsync(u => u.Type == input.Type && u.TenantId == _userManager.TenantId)) throw Oops.Oh(ErrorCodeEnum.D1006);
 
         var entity = input.Adapt<SysSerial>();
         entity.Expy = DateTime.Now;
@@ -86,8 +85,7 @@ public class SysSerialService : IDynamicApiController, ITransient
     public async Task Update(UpdateSerialInput input)
     {
         var seq = await _sysSerialRep.GetFirstAsync(u => u.Id == input.Id) ?? throw Oops.Oh(ErrorCodeEnum.D1002);
-        var isExist = await _sysSerialRep.IsAnyAsync(u => u.Type == input.Type && u.TenantId == _userManager.TenantId && input.Id != seq.Id);
-        if (isExist) throw Oops.Oh(ErrorCodeEnum.D1006);
+        if (await _sysSerialRep.IsAnyAsync(u => u.Type == input.Type && u.TenantId == _userManager.TenantId && input.Id != seq.Id)) throw Oops.Oh(ErrorCodeEnum.D1006);
 
         var entity = input.Adapt<SysSerial>();
         await _sysSerialRep.AsUpdateable(entity).IgnoreColumns(u => new { u.Expy, u.Seq }).ExecuteCommandAsync();
@@ -103,7 +101,7 @@ public class SysSerialService : IDynamicApiController, ITransient
     public async Task Delete(BaseIdInput input)
     {
         var entity = await _sysSerialRep.GetFirstAsync(u => u.Id == input.Id) ?? throw Oops.Oh(ErrorCodeEnum.D1002);
-        await _sysSerialRep.DeleteAsync(entity);   //真删除
+        await _sysSerialRep.DeleteAsync(entity);
     }
 
     /// <summary>
@@ -227,6 +225,7 @@ public class SysSerialService : IDynamicApiController, ITransient
         {
             case ResetIntervalEnum.Never:
                 break;
+
             case ResetIntervalEnum.Day:
                 if (nowDate.Date != seq.Expy.Date)
                 {
@@ -234,6 +233,7 @@ public class SysSerialService : IDynamicApiController, ITransient
                     seq.Seq = seq.Min;
                 }
                 break;
+
             case ResetIntervalEnum.Month:
                 if (nowDate.Month != seq.Expy.Month || nowDate.Year != seq.Expy.Year)
                 {
@@ -241,6 +241,7 @@ public class SysSerialService : IDynamicApiController, ITransient
                     seq.Seq = seq.Min;
                 }
                 break;
+
             case ResetIntervalEnum.Year:
                 if (nowDate.Year != seq.Expy.Year)
                 {
@@ -248,6 +249,7 @@ public class SysSerialService : IDynamicApiController, ITransient
                     seq.Seq = seq.Min;
                 }
                 break;
+
             default:
                 throw Oops.Oh(ErrorCodeEnum.S0006);
         }

@@ -58,7 +58,7 @@ export interface AddSerialInput {
     resetInterval: ResetIntervalEnum;
 
     /**
-     * 格式化
+     * 表达式
      *
      * @type {string}
      * @memberof AddSerialInput

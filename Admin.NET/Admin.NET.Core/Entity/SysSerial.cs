@@ -24,23 +24,23 @@ public class SysSerial : EntityTenantId
     /// <summary>
     /// 有效期
     /// </summary>
-    [Required]
     [IgnoreUpdateSeedColumn]
     [SugarColumn(ColumnDescription = "有效期")]
+    [Required]
     public virtual DateTime Expy { get; set; }
 
     /// <summary>
     /// 使用分类
     /// </summary>
-    [Required]
     [SugarColumn(ColumnDescription = "使用分类")]
+    [Required]
     public virtual SerialTypeEnum Type { get; set; }
 
     /// <summary>
     /// 重置间隔
     /// </summary>
-    [Required]
     [SugarColumn(ColumnDescription = "重置间隔")]
+    [Required]
     public virtual ResetIntervalEnum ResetInterval { get; set; }
 
     /// <summary>
@@ -71,8 +71,8 @@ public class SysSerial : EntityTenantId
     /// <summary>
     /// 状态
     /// </summary>
-    [Required]
     [SugarColumn(ColumnDescription = "状态")]
+    [Required]
     public virtual StatusEnum Status { get; set; } = StatusEnum.Enable;
 
     /// <summary>

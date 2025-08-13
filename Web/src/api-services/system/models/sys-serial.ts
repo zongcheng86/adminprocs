@@ -68,7 +68,7 @@ export interface SysSerial {
     resetInterval: ResetIntervalEnum;
 
     /**
-     * 格式化
+     * 格式化表达式
      *
      * @type {string}
      * @memberof SysSerial

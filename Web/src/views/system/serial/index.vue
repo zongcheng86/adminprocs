@@ -1,62 +1,64 @@
 <template>
 	<div class="sysSerial-container">
-    <el-card shadow="hover" :body-style="{ padding: '5px', display: 'flex', width: '100%', height: '100%', alignItems: 'start' }">
-      <el-form :model="state.queryParams" ref="queryForm" :show-message="false" :inlineMessage="true" label-width="auto" style="flex: 1 1 0%">
-        <el-row :gutter="10">
-          <el-col class="mb5" :sm="12" :md="8" :lg="6" :xl="6">
-            <el-form-item label="使用分类" prop="type">
-              <g-sys-dict v-model="state.queryParams.type" :code="'SerialTypeEnum'" render-as="select" clearable @keyup.enter.native="handleQuery(false)" />
-            </el-form-item>
-          </el-col>
-          <el-col class="mb5" :sm="12" :md="8" :lg="6" :xl="6">
-            <el-form-item label="状态" prop="status">
-              <g-sys-dict v-model="state.queryParams.status" :code="'StatusEnum'" render-as="select" clearable @keyup.enter.native="handleQuery(false)" />
-            </el-form-item>
-          </el-col>
-        </el-row>
-      </el-form>
-      <el-divider style="height: calc(100% - 5px); margin: 0 10px" direction="vertical" />
-      <el-row>
-        <el-col>
-          <el-button-group>
-            <el-button type="primary" icon="ele-Search" @click="handleQuery(false)" v-auth="'sysSerial/page'"> 查询 </el-button>
-            <el-button icon="ele-Refresh" @click="resetQuery"> 重置 </el-button>
-          </el-button-group>
-        </el-col>
-      </el-row>
-    </el-card>
+		<el-card shadow="hover" :body-style="{ padding: '5px', display: 'flex', width: '100%', height: '100%', alignItems: 'start' }">
+			<el-form :model="state.queryParams" ref="queryForm" :show-message="false" :inlineMessage="true" label-width="auto" style="flex: 1 1 0%">
+				<el-row :gutter="10">
+					<el-col class="mb5" :sm="12" :md="8" :lg="6" :xl="6">
+						<el-form-item label="使用分类" prop="type">
+							<g-sys-dict v-model="state.queryParams.type" :code="'SerialTypeEnum'" render-as="select" clearable @keyup.enter.native="handleQuery(false)" />
+						</el-form-item>
+					</el-col>
+					<el-col class="mb5" :sm="12" :md="8" :lg="6" :xl="6">
+						<el-form-item label="状态" prop="status">
+							<g-sys-dict v-model="state.queryParams.status" :code="'StatusEnum'" render-as="select" clearable @keyup.enter.native="handleQuery(false)" />
+						</el-form-item>
+					</el-col>
+				</el-row>
+			</el-form>
+			<el-divider style="height: calc(100% - 5px); margin: 0 10px" direction="vertical" />
+			<el-row>
+				<el-col>
+					<el-button-group>
+						<el-button type="primary" icon="ele-Search" @click="handleQuery(false)" v-auth="'sysSerial/page'"> 查询 </el-button>
+						<el-button icon="ele-Refresh" @click="resetQuery"> 重置 </el-button>
+					</el-button-group>
+				</el-col>
+			</el-row>
+		</el-card>
 
-    <vxe-card class="full-height" style="margin-top: 5px">
-      <vxe-grid ref="xGrid" class="xGrid-style" v-bind="options" v-on="gridEvents">
-        <template #toolbar_buttons>
-          <el-button type="primary" icon="ele-Plus" @click="handleAdd" v-auth="'sysSerial/add'"> 新增 </el-button>
-        </template>
-        <template #toolbar_tools></template>
-        <template #empty><el-empty :image-size="200" /></template>
-        <template #row_record="{ row }"><ModifyRecord :data="row" /></template>
-        <template #row_expy="{ row, $index }">
-          {{ commonFun.dateFormatYMDHMS(row, $index, row.expy) }}
-        </template>
-        <template #row_type="{ row, $index }">
-          <g-sys-dict v-model="row.type" :code="'SerialTypeEnum'" />
-        </template>
-        <template #row_resetInterval="{ row, $index }">
-          <g-sys-dict v-model="row.resetInterval" :code="'ResetIntervalEnum'" />
-        </template>
-        <template #row_status="{ row, $index }">
-          <el-switch v-model="row.status" :active-value="1" :inactive-value="2" disabled />
-        </template>
-        <template #row_buttons="{ row }">
-          <el-button icon="ele-Delete" size="small" text type="danger" @click="handleDelete(row)" v-auth="'sysSerial/delete'">删除</el-button>
-          <el-button icon="ele-Edit" size="small" text type="primary" @click="handleEdit(row)" v-auth="'sysSerial/update'">编辑</el-button>
-          <el-button icon="ele-Warning" size="small" text type="primary" @click="handleDetail(row)" v-auth="'sysSerial/detail'">详情</el-button>
-        </template>
-      </vxe-grid>
-    </vxe-card>
-		<EditSysSerialDialog ref="editSysSerialDialogRef" @handleQuery="handleQuery" />
+		<vxe-card class="full-height" style="margin-top: 5px">
+			<vxe-grid ref="xGrid" class="xGrid-style" v-bind="options" v-on="gridEvents">
+				<template #toolbar_buttons>
+					<el-button type="primary" icon="ele-Plus" @click="handleAdd" v-auth="'sysSerial/add'"> 新增 </el-button>
+				</template>
+				<template #toolbar_tools></template>
+				<template #empty><el-empty :image-size="200" /></template>
+				<template #row_record="{ row }"><ModifyRecord :data="row" /></template>
+				<template #row_expy="{ row, $index }">
+					{{ commonFun.dateFormatYMDHMS(row, $index, row.expy) }}
+				</template>
+				<template #row_type="{ row, $index }">
+					<g-sys-dict v-model="row.type" :code="'SerialTypeEnum'" />
+				</template>
+				<template #row_resetInterval="{ row, $index }">
+					<g-sys-dict v-model="row.resetInterval" :code="'ResetIntervalEnum'" />
+				</template>
+				<template #row_status="{ row, $index }">
+					<el-switch v-model="row.status" :active-value="1" :inactive-value="2" disabled />
+				</template>
+				<template #row_buttons="{ row }">
+					<el-button icon="ele-Delete" size="small" text type="danger" @click="handleDelete(row)" v-auth="'sysSerial/delete'">删除</el-button>
+					<el-button icon="ele-Edit" size="small" text type="primary" @click="handleEdit(row)" v-auth="'sysSerial/update'">编辑</el-button>
+					<el-button icon="ele-Warning" size="small" text type="primary" @click="handleDetail(row)" v-auth="'sysSerial/detail'">详情</el-button>
+				</template>
+			</vxe-grid>
+		</vxe-card>
+
+		<EditSerial ref="editSerialRef" :title="state.title" @handleQuery="handleQuery" />
 	</div>
 </template>
 
+<!-- 流水号 -->
 <script lang="ts" setup name="sysSerial">
 import { onMounted, reactive, ref } from 'vue';
 import { ElMessageBox, ElMessage } from 'element-plus';
@@ -64,15 +66,19 @@ import { VxeGridInstance, VxeGridListeners, VxeGridPropTypes } from 'vxe-table';
 import { useVxeTable } from '/@/hooks/useVxeTableOptionsHook';
 import commonFunction from '/@/utils/commonFunction';
 import { Local } from '/@/utils/storage';
+import { useI18n } from 'vue-i18n';
+
+import ModifyRecord from '/@/components/table/modifyRecord.vue';
+import EditSerial from './component/editSerial.vue';
+
 import { getAPI } from '/@/utils/axios-utils';
 import { SysSerialApi } from '/@/api-services/system/api';
 import { PageSerialInput, PageSerialOutput } from '/@/api-services/system/models';
-import ModifyRecord from '/@/components/table/modifyRecord.vue';
-import EditSysSerialDialog from './component/editSysSerialDialog.vue';
 
+const i18n = useI18n();
 const commonFun = commonFunction();
 const xGrid = ref<VxeGridInstance>();
-const editSysSerialDialogRef = ref<InstanceType<typeof EditSysSerialDialog>>();
+const editSerialRef = ref<InstanceType<typeof EditSerial>>();
 const state = reactive({
 	queryParams: {} as PageSerialInput,
 	showAdvanceQueryUI: false,
@@ -81,6 +87,7 @@ const state = reactive({
 		defaultSort: { field: 'id', order: 'asc', descStr: 'desc' },
 	},
 	visible: false,
+	title: '',
 });
 
 // 本地存储参数
@@ -150,30 +157,33 @@ const resetQuery = async () => {
 
 // 打开新增页面
 const handleAdd = () => {
-	editSysSerialDialogRef.value?.openDialog(undefined, '添加流水号');
+	state.title = '添加流水号'; // i18n.t('message.list.addPosition');
+	editSerialRef.value?.openDialog({ status: 1, orderNo: 100 });
 };
 
 // 打开编辑页面
 const handleEdit = async (row: any) => {
-	editSysSerialDialogRef.value?.openDialog(row, '编辑流水号');
+	state.title = '编辑流水号'; //i18n.t('message.list.editPosition');
+	editSerialRef.value?.openDialog(row);
 };
 
 // 打开详情页面
 const handleDetail = async (row: any) => {
-	editSysSerialDialogRef.value?.openDialog(row, '流水号详情');
+	state.title = '流水号详情'; //i18n.t('message.list.editPosition');
+	editSerialRef.value?.openDialog(row);
 };
 
 // 删除
 const handleDelete = (row: any) => {
-	ElMessageBox.confirm(`确定删除记录?`, '提示', {
-		confirmButtonText: '确定',
-		cancelButtonText: '取消',
+	ElMessageBox.confirm(i18n.t('message.list.confirmDeletePosition', { name: row.name }), i18n.t('message.list.hint'), {
+		confirmButtonText: i18n.t('message.list.confirmButtonText'),
+		cancelButtonText: i18n.t('message.list.cancelButtonText'),
 		type: 'warning',
 	})
 		.then(async () => {
 			await getAPI(SysSerialApi).apiSysSerialDeletePost({ id: row.id });
-			await handleQuery();
-			ElMessage.success('删除成功');
+			handleQuery();
+			ElMessage.success(i18n.t('message.list.successDelete'));
 		})
 		.catch(() => {});
 };
@@ -192,6 +202,7 @@ const gridEvents: VxeGridListeners<PageSerialOutput> = {
 	},
 };
 </script>
+
 <style scoped>
 :deep(.el-card) {
 	overflow: visible !important;

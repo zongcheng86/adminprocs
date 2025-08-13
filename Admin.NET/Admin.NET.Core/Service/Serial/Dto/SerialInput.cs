@@ -65,7 +65,6 @@ public class SerialBaseInput
     /// 租户Id
     /// </summary>
     public virtual long? TenantId { get; set; }
-
 }
 
 /// <summary>
@@ -89,7 +88,6 @@ public class PageSerialInput : BasePageInput
     /// </summary>
     [Dict(nameof(StatusEnum), AllowNullValue = true)]
     public StatusEnum? Status { get; set; }
-
 }
 
 /// <summary>
@@ -140,7 +138,6 @@ public class AddSerialInput : SerialBaseInput
     /// 备注
     /// </summary>
     public override string Remark { get; set; }
-
 }
 
 /// <summary>
@@ -210,7 +207,6 @@ public class UpdateSerialInput : SerialBaseInput
     /// 备注
     /// </summary>
     public override string Remark { get; set; }
-
 }
 
 public class PreviewSysSerialInput
