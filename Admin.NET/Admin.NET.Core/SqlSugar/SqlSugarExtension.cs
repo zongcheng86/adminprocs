@@ -4,9 +4,10 @@
 //
 // 不得利用本项目从事危害国家安全、扰乱社会秩序、侵犯他人合法权益等法律法规禁止的活动！任何基于本项目二次开发而产生的一切法律纠纷和责任，我们不承担任何责任！
 
+using System.Text.Json;
+using Minio.DataModel;
 using NewLife.IO;
 using NewLife.Reflection;
-using System.Text.Json;
 
 namespace Admin.NET.Core;
 
@@ -594,4 +595,57 @@ public static class SqlSugarExtension
     }
 
     #endregion 简称操作
+
+    #region 流水号操作
+    /// <summary>
+    /// 包含流水号特性的类型属性缓存表
+    /// </summary>
+    private static readonly ConcurrentDictionary<Type, Dictionary<string, (PropertyInfo Prop, BindSerialAttribute Attr)>?> _serialPropCache = new();
+
+    /// <summary>
+    /// 系统通用服务
+    /// </summary>
+    private static readonly Lazy<SysSerialService> _lazySysSerialService = new(() => App.GetService<SysSerialService>());
+
+    /// <summary>
+    /// 自动生成流水号到绑定字段
+    /// </summary>
+    /// <param name="entityInfo"></param>
+    public static void SetSerialProperty(this DataFilterModel entityInfo)
+    {
+        // 仅处理新增操作
+        if (entityInfo.OperationType is not DataFilterType.InsertByObject) return;
+
+        var entityValue = entityInfo.EntityValue;
+        var entityType = entityValue.GetType();
+
+        // 仅在目标属性值为空时触发自动生成
+        if (entityValue.GetValue(entityInfo.PropertyName) != null) return;
+
+        // 获取或创建类型属性缓存（原子化操作避免竞争条件）
+        var propDict = _serialPropCache.GetOrAdd(entityType, type =>
+        {
+            // 反射获取带[BindSerial]特性的属性，预存属性元数据
+            var props = type.GetProperties()
+                .Where(p => p.IsDefined(typeof(BindSerialAttribute)))
+                .Select(p => (p, p.GetCustomAttribute<BindSerialAttribute>()!))
+                .ToDictionary(t => t.p.Name, t => (t.p, t.Item2));
+
+            return props.Any() ? props : null;
+        });
+
+        // 无绑定属性或当前属性不匹配时提前结束
+        if (propDict == null || !propDict.TryGetValue(entityInfo.PropertyName, out var propData)) return;
+
+        // 解构预存的属性和特性信息
+        var (_, attribute) = propData;
+
+        // 使用线程安全的延迟初始化服务实例获取流水号
+        var serial = _lazySysSerialService.Value
+            .NextSeqNo(attribute.Type, attribute.IsGlobal)
+            .GetAwaiter()
+            .GetResult();
+        entityInfo.SetValue(serial);
+    }
+    #endregion 流水号操作
 }

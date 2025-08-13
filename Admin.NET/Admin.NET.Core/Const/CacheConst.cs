@@ -115,4 +115,9 @@ public class CacheConst
     /// 列配置缓存
     /// </summary>
     public const string KeyColumnCustom = "sys_column_custom:";
+
+    /// <summary>
+    /// 流水号分布式锁缓存
+    /// </summary>
+    public const string KeySerialLock = "sys_serial_lock";
 }

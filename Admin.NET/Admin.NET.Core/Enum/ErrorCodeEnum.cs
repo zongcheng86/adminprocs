@@ -876,4 +876,34 @@ public enum ErrorCodeEnum
     /// </summary>
     [ErrorCodeItemMetadata("编码已存在")]
     C1003,
+
+    /// <summary>
+    /// 流水号服务繁忙，请稍后重试
+    /// </summary>
+    [ErrorCodeItemMetadata("流水号服务繁忙，请稍后重试")]
+    S0001,
+
+    /// <summary>
+    /// 流水号配置不存在
+    /// </summary>
+    [ErrorCodeItemMetadata("流水号配置不存在")]
+    S0002,
+
+    /// <summary>
+    /// 流水号已超出最大序号
+    /// </summary>
+    [ErrorCodeItemMetadata("流水号已超出最大序号")]
+    S0004,
+
+    /// <summary>
+    /// 流水号配置更新失败
+    /// </summary>
+    [ErrorCodeItemMetadata("流水号配置更新失败")]
+    S0005,
+
+    /// <summary>
+    /// 无效的流水号重置类型
+    /// </summary>
+    [ErrorCodeItemMetadata("无效的流水号重置类型")]
+    S0006
 }

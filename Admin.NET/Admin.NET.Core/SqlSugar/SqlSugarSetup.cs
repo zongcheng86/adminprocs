@@ -286,6 +286,9 @@ public static class SqlSugarSetup
             // 设置绑定简称字段数据
             entityInfo.SetTextAbbrProperty();
 
+            // 设置绑定流水号字段数据
+            entityInfo.SetSerialProperty();
+
             //// 自定义数据审计
             //SqlSugarDataExecuting.Execute(oldValue, entityInfo);
         };
