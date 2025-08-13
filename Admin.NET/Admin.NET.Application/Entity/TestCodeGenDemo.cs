@@ -20,6 +20,13 @@ public class TestCodeGenDemo : EntityBase
     public new Guid Id { get; set; }
 
     /// <summary>
+    /// 流水号
+    /// </summary>
+    [BindSerial(SerialTypeEnum.Other)]
+    [SugarColumn(ColumnDescription = "流水号", Length = 128)]
+    public string? SeqNo { get; set; }
+
+    /// <summary>
     /// 文本
     /// </summary>
     [SugarColumn(ColumnDescription = "文本", Length = 128)]

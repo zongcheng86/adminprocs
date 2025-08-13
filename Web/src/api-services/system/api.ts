@@ -60,6 +60,7 @@ export * from './apis/sys-report-data-source-api';
 export * from './apis/sys-report-group-api';
 export * from './apis/sys-role-api';
 export * from './apis/sys-schedule-api';
+export * from './apis/sys-serial-api';
 export * from './apis/sys-server-api';
 export * from './apis/sys-sms-api';
 export * from './apis/sys-tenant-api';
