@@ -112,7 +112,7 @@ public class AddSerialInput : SerialBaseInput
     /// <summary>
     /// 表达式
     /// </summary>
-    [RegularExpression("\\{SEQ\\}", ErrorMessage = "表达式必须包含序列化插槽")]
+    [RegularExpression(@".*?\{SEQ\}.*?", ErrorMessage = "表达式必须包含插槽 {SEQ}")]
     [Required(ErrorMessage = "表达式不能为空")]
     public override string Formater { get; set; }
 
@@ -174,7 +174,7 @@ public class UpdateSerialInput : SerialBaseInput
     /// <summary>
     /// 表达式
     /// </summary>
-    [RegularExpression("\\{SEQ\\}", ErrorMessage = "表达式必须包含序列化插槽")]
+    [RegularExpression(@".*?\{SEQ\}.*?", ErrorMessage = "表达式必须包含插槽 {SEQ}")]
     [Required(ErrorMessage = "表达式不能为空")]
     public override string Formater { get; set; }
 
