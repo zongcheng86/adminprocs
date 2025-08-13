@@ -4,7 +4,7 @@ import { ElMessage } from 'element-plus';
 import { formatDate } from '/@/utils/formatTime';
 import { useI18n } from 'vue-i18n';
 import { getAPI } from '/@/utils/axios-utils';
-import { SysCommonApi } from '/@/api-services/system';
+import { SysCommonApi } from '/@/api-services/system/api';
 
 export default function () {
 	const { t } = useI18n();

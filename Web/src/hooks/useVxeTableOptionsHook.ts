@@ -5,7 +5,7 @@ import { merge } from 'lodash-es';
 import { VxeGridProps, VxeGridPropTypes, VxeComponentSizeType } from 'vxe-table';
 import { VxeTablePropTypes } from 'vxe-pc-ui/types/components/table';
 import { getAPI } from '/@/utils/axios-utils';
-import { SysColumnCustomApi } from '/@/api-services/system';
+import { SysColumnCustomApi } from '/@/api-services/system/api';
 
 // 根据主题配置获取组件大小
 const vxeSize: VxeComponentSizeType = useThemeConfig().themeConfig.globalComponentSize == 'small' ? 'mini' : useThemeConfig().themeConfig.globalComponentSize == 'default' ? 'small' : 'medium';
