@@ -4,7 +4,7 @@
 			<el-form :model="state.queryParams" ref="queryForm" :show-message="false" :inlineMessage="true" label-width="auto" style="flex: 1 1 0%">
 				<el-row :gutter="10">
 					<el-col class="mb5" :sm="12" :md="8" :lg="6" :xl="6">
-						<el-form-item label="使用分类" prop="type">
+						<el-form-item label="分类" prop="type">
 							<g-sys-dict v-model="state.queryParams.type" :code="'SerialTypeEnum'" render-as="select" clearable @keyup.enter.native="handleQuery(false)" />
 						</el-form-item>
 					</el-col>
@@ -47,9 +47,8 @@
 					<el-switch v-model="row.status" :active-value="1" :inactive-value="2" disabled />
 				</template>
 				<template #row_buttons="{ row }">
-					<el-button icon="ele-Delete" size="small" text type="danger" @click="handleDelete(row)" v-auth="'sysSerial/delete'">删除</el-button>
-					<el-button icon="ele-Edit" size="small" text type="primary" @click="handleEdit(row)" v-auth="'sysSerial/update'">编辑</el-button>
-					<el-button icon="ele-Warning" size="small" text type="primary" @click="handleDetail(row)" v-auth="'sysSerial/detail'">详情</el-button>
+					<el-button icon="ele-Edit" text type="primary" @click="handleEdit(row)" v-auth="'sysSerial/update'">{{ $t('message.list.edit') }}</el-button>
+					<el-button icon="ele-Delete" text type="danger" @click="handleDelete(row)" v-auth="'sysSerial/delete'">{{ $t('message.list.delete') }}</el-button>
 				</template>
 			</vxe-grid>
 		</vxe-card>
@@ -102,7 +101,7 @@ const options = useVxeTable<PageSerialOutput>(
 			// { field: 'seq', type: 'seq', title: '序号', width: 60, fixed: 'left' },
 			{ field: 'seq', title: '序列号', minWidth: 80, showOverflow: 'tooltip' },
 			{ field: 'expy', title: '有效期', minWidth: 150, showOverflow: 'tooltip', slots: { default: 'row_expy' } },
-			{ field: 'type', title: '使用分类', minWidth: 150, showOverflow: 'tooltip', slots: { default: 'row_type' } },
+			{ field: 'type', title: '分类', minWidth: 150, showOverflow: 'tooltip', slots: { default: 'row_type' } },
 			{ field: 'resetInterval', title: '重置间隔', minWidth: 120, showOverflow: 'tooltip', slots: { default: 'row_resetInterval' } },
 			{ field: 'formater', title: '表达式', minWidth: 220, showOverflow: 'tooltip' },
 			{ field: 'min', title: '最小值', minWidth: 80, showOverflow: 'tooltip' },
@@ -111,7 +110,7 @@ const options = useVxeTable<PageSerialOutput>(
 			{ field: 'status', title: '状态', minWidth: 100, showOverflow: 'tooltip', slots: { default: 'row_status' } },
 			{ field: 'remark', title: '备注', minWidth: 150, showOverflow: 'tooltip' },
 			{ field: 'record', title: '修改记录', width: 100, showOverflow: 'tooltip', slots: { default: 'row_record' } },
-			{ field: 'buttons', title: '操作', fixed: 'right', width: 200, showOverflow: true, slots: { default: 'row_buttons' } },
+			{ field: 'buttons', title: '操作', fixed: 'right', width: 180, showOverflow: true, slots: { default: 'row_buttons' } },
 		],
 	},
 	// vxeGrid配置参数(此处可覆写任何参数)，参考vxe-table官方文档
@@ -158,18 +157,12 @@ const resetQuery = async () => {
 // 打开新增页面
 const handleAdd = () => {
 	state.title = '添加流水号'; // i18n.t('message.list.addPosition');
-	editSerialRef.value?.openDialog({ status: 1, orderNo: 100 });
+	editSerialRef.value?.openDialog({ type: 999, resetInterval: 1, min: 1, max: 99999999, status: 1, orderNo: 100 });
 };
 
 // 打开编辑页面
 const handleEdit = async (row: any) => {
 	state.title = '编辑流水号'; //i18n.t('message.list.editPosition');
-	editSerialRef.value?.openDialog(row);
-};
-
-// 打开详情页面
-const handleDetail = async (row: any) => {
-	state.title = '流水号详情'; //i18n.t('message.list.editPosition');
 	editSerialRef.value?.openDialog(row);
 };
 

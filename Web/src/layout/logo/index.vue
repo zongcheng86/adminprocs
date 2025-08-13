@@ -49,7 +49,7 @@ const onThemeConfigChange = () => {
 	span {
 		white-space: nowrap;
 		display: inline-block;
-		font-weight: bold;
+		font-weight: 900;
 		font-size: 18px;
 	}
 	&:hover {

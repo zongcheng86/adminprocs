@@ -16,16 +16,16 @@
 					</el-col>
 					<el-col :xs="24" :sm="12" :md="12" :lg="12" :xl="12" class="mb20">
 						<el-form-item label="使用分类" prop="type">
-							<g-sys-dict v-model="state.ruleForm.type" :code="'SerialTypeEnum'" render-as="select" clearable :disabled="state.disabled" />
+							<g-sys-dict v-model="state.ruleForm.type" :code="'SerialTypeEnum'" render-as="select" clearable />
 						</el-form-item>
 					</el-col>
 
 					<el-col :xs="24" :sm="24" :md="24" :lg="24" :xl="24" class="mb20">
 						<el-form-item label="表达式" prop="formater">
-							<el-input v-model="state.ruleForm.formater" placeholder="表达式样例：R{yyyy}{MM}{dd}{HH}{mm}{ss}{SEQ}" clearable :disabled="state.disabled">
+							<el-input v-model="state.ruleForm.formater" placeholder="表达式样例：R{yyyy}{MM}{dd}{HH}{mm}{ss}{SEQ}" clearable>
 								<template #append>
 									<el-dropdown placement="bottom" @command="(val: any) => (state.ruleForm.formater += val)">
-										<el-button> 插槽 </el-button>
+										<el-button icon="ele-Guide"> 插槽 </el-button>
 										<template #dropdown>
 											<el-dropdown-menu>
 												<el-dropdown-item v-for="key in state.slotList" :key="key" :command="key">{{ key }}</el-dropdown-item>
@@ -38,27 +38,27 @@
 					</el-col>
 					<el-col :xs="24" :sm="12" :md="12" :lg="12" :xl="12" class="mb20">
 						<el-form-item label="最小值" prop="min">
-							<el-input-number v-model="state.ruleForm.min" placeholder="请输入最小值" clearable :disabled="state.disabled" class="w100" />
+							<el-input-number v-model="state.ruleForm.min" placeholder="请输入最小值" clearable class="w100" />
 						</el-form-item>
 					</el-col>
 					<el-col :xs="24" :sm="12" :md="12" :lg="12" :xl="12" class="mb20">
 						<el-form-item label="最大值" prop="max">
-							<el-input-number v-model="state.ruleForm.max" placeholder="请输入最大值" clearable :disabled="state.disabled" class="w100" />
+							<el-input-number v-model="state.ruleForm.max" placeholder="请输入最大值" clearable class="w100" />
 						</el-form-item>
 					</el-col>
 					<el-col :xs="24" :sm="12" :md="12" :lg="12" :xl="12" class="mb20">
 						<el-form-item label="重置间隔" prop="resetInterval">
-							<g-sys-dict v-model="state.ruleForm.resetInterval" :code="'ResetIntervalEnum'" render-as="select" clearable :disabled="state.disabled" />
+							<g-sys-dict v-model="state.ruleForm.resetInterval" :code="'ResetIntervalEnum'" render-as="select" clearable />
 						</el-form-item>
 					</el-col>
 					<el-col :xs="24" :sm="12" :md="12" :lg="12" :xl="12" class="mb20">
 						<el-form-item label="排序">
-							<el-input-number v-model="state.ruleForm.orderNo" placeholder="请输入排序" clearable :disabled="state.disabled" class="w100" />
+							<el-input-number v-model="state.ruleForm.orderNo" placeholder="请输入排序" clearable class="w100" />
 						</el-form-item>
 					</el-col>
 					<el-col :xs="24" :sm="24" :md="24" :lg="24" :xl="24" class="mb20">
 						<el-form-item label="备注">
-							<el-input v-model="state.ruleForm.remark" placeholder="请输入备注" clearable :disabled="state.disabled" type="textarea" />
+							<el-input v-model="state.ruleForm.remark" placeholder="请输入备注" clearable type="textarea" />
 						</el-form-item>
 					</el-col>
 					<el-col :xs="24" :sm="24" :md="24" :lg="24" :xl="24" class="mb20" v-if="state.previewSeqNo">
@@ -72,7 +72,7 @@
 				<span class="dialog-footer">
 					<el-button type="warning" icon="ele-View" @click="preview" v-reclick="500">预览</el-button>
 					<el-button icon="ele-CircleCloseFilled" @click="() => (state.showDialog = false)">{{ $t('message.list.cancelButtonText') }}</el-button>
-					<el-button v-if="!state.disabled" type="primary" v-reclick="1000" icon="ele-CircleCheckFilled" @click="submit">{{ $t('message.list.confirmButtonText') }}</el-button>
+					<el-button type="primary" v-reclick="1000" icon="ele-CircleCheckFilled" @click="submit">{{ $t('message.list.confirmButtonText') }}</el-button>
 				</span>
 			</template>
 		</el-dialog>
@@ -96,7 +96,6 @@ const ruleFormRef = ref();
 const state = reactive({
 	title: '',
 	loading: false,
-	disabled: false as any,
 	showDialog: false,
 	previewSeqNo: '',
 	slotList: [] as any[],
@@ -121,18 +120,9 @@ onMounted(async () => {
 
 // 打开弹窗
 const openDialog = async (row: any) => {
-	state.disabled = props.title?.endsWith('详情');
-
-	row = JSON.parse(JSON.stringify(row));
-	state.ruleForm = row.id
-		? await getAPI(SysSerialApi)
-				.apiSysSerialDetailGet(row.id)
-				.then((res) => res.data.result ?? row)
-		: row;
+	state.ruleForm = JSON.parse(JSON.stringify(row));
 	state.showDialog = true;
 	ruleFormRef.value?.resetFields();
-
-	state.ruleForm.formater ??= '';
 };
 
 // 关闭弹窗

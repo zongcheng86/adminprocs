@@ -65,6 +65,7 @@ export default {
 		动态插件: 'Dynamic Plugin',
 		更新日志: 'Update Log',
 		微信支付: 'WeChat Payment',
+		流水序号: 'Serial Number',
 		超级API: 'Super API',
 		报表开发: 'Report',
 		数据源配置: 'Data Source Configuration',
