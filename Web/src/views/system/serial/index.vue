@@ -66,6 +66,7 @@ import { useVxeTable } from '/@/hooks/useVxeTableOptionsHook';
 import commonFunction from '/@/utils/commonFunction';
 import { Local } from '/@/utils/storage';
 import { useI18n } from 'vue-i18n';
+import { auth } from '/@/utils/authFunction';
 
 import ModifyRecord from '/@/components/table/modifyRecord.vue';
 import EditSerial from './component/editSerial.vue';
@@ -192,6 +193,10 @@ const gridEvents: VxeGridListeners<PageSerialOutput> = {
 	async sortChange({ field, order }) {
 		state.localPageParam.defaultSort = { field: field, order: order!, descStr: 'desc' };
 		Local.set(localPageParamKey, state.localPageParam);
+	},
+	// 双击行事件
+	async cellDblclick({ row }) {
+		if (auth('sysSerial/update')) await handleEdit(row);
 	},
 };
 </script>
