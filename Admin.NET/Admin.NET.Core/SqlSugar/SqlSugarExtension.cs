@@ -6,6 +6,7 @@
 
 using NewLife.IO;
 using NewLife.Reflection;
+using SixLabors.ImageSharp.Processing;
 using System.Text.Json;
 
 namespace Admin.NET.Core;
@@ -133,7 +134,7 @@ public static class SqlSugarExtension
 
             Expression binaryExpresioFilter;
 
-            if (Enum.IsDefined(typeof(FilterLogicEnum), filter.Logic))
+            if (Enum.IsDefined(filter.Logic))
             {
                 if (filter.Filters is null) throw new ArgumentException("The Filters attribute is required when declaring a logic");
                 binaryExpresioFilter = CreateFilterExpression(filter.Logic, filter.Filters, parameter);
@@ -151,7 +152,7 @@ public static class SqlSugarExtension
         return queryable;
     }
 
-    private static Expression CombineFilter(FilterLogicEnum filterLogic, Expression bExpresionBase, Expression bExpresion)
+    private static BinaryExpression CombineFilter(FilterLogicEnum filterLogic, Expression bExpresionBase, Expression bExpresion)
     {
         return filterLogic switch
         {
@@ -177,7 +178,7 @@ public static class SqlSugarExtension
         {
             Expression bExpresionFilter;
 
-            if (Enum.IsDefined(typeof(FilterLogicEnum), filter.Logic))
+            if (Enum.IsDefined(filter.Logic))
             {
                 if (filter.Filters is null) throw new ArgumentException("The Filters attribute is required when declaring a logic");
                 bExpresionFilter = CreateFilterExpression(filter.Logic, filter.Filters, parameter);
@@ -296,7 +297,7 @@ public static class SqlSugarExtension
         return (MemberExpression)propertyExpression;
     }
 
-    private static Expression AddSearchPropertyByKeyword<T>(Expression propertyExpr, string keyword, FilterOperatorEnum operatorSearch = FilterOperatorEnum.Contains)
+    private static MethodCallExpression AddSearchPropertyByKeyword<T>(Expression propertyExpr, string keyword, FilterOperatorEnum operatorSearch = FilterOperatorEnum.Contains)
     {
         if (propertyExpr is not MemberExpression memberExpr || memberExpr.Member is not PropertyInfo property)
             throw new ArgumentException("propertyExpr must be a property expression.", nameof(propertyExpr));
@@ -493,7 +494,7 @@ public static class SqlSugarExtension
         ArgumentNullException.ThrowIfNull(queryable);
 
         // 获取实体映射信息
-        var entityInfo = queryable.Context.EntityMaintenance.GetEntityInfo(typeof(T));
+        var entityInfo = queryable.Context.EntityMaintenance.GetEntityInfo<T>();
         if (entityInfo?.Columns == null || entityInfo.Columns.Count == 0) return queryable.ToSqlString();
 
         // 构建需要替换的字段名映射（只处理实际有差异的字段）
@@ -572,7 +573,7 @@ public static class SqlSugarExtension
                 .Select(p => (p, p.GetCustomAttribute<BindTextAbbrAttribute>()!))
                 .ToDictionary(t => t.p.Name, t => (t.p, t.Item2));
 
-            return props.Any() ? props : null;
+            return props.Count != 0 ? props : null;
         });
 
         // 无绑定属性或当前属性不匹配时提前结束
@@ -631,7 +632,7 @@ public static class SqlSugarExtension
                 .Select(p => (p, p.GetCustomAttribute<BindSerialAttribute>()!))
                 .ToDictionary(t => t.p.Name, t => (t.p, t.Item2));
 
-            return props.Any() ? props : null;
+            return props.Count != 0 ? props : null;
         });
 
         // 无绑定属性或当前属性不匹配时提前结束

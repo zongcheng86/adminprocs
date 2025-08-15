@@ -43,7 +43,7 @@ public class SysMessageService : IDynamicApiController, ITransient
     [DisplayName("发送消息给某人")]
     public async Task SendUser(MessageInput input)
     {
-        var hashKey = SysCacheService.HashGetAll<SysOnlineUser>(CacheConst.KeyUserOnline);
+        var hashKey = SysCacheService.HashGetAll<OnlineUser>(CacheConst.KeyUserOnline);
         var sendUser = hashKey.Where(u => u.Value.UserId == input.SendUserId).Select(u => u.Value).FirstOrDefault();
         var receiveUsers = hashKey.Where(u => input.ReceiveUserIds.Any(a => a == u.Value.UserId)).Select(u => u.Value).ToList();
         foreach (var receiveUser in receiveUsers)

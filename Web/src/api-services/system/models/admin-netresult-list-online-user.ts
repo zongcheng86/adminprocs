@@ -12,20 +12,20 @@
  * Do not edit the class manually.
  */
 
-import { SqlSugarPagedListSysOnlineUser } from './sql-sugar-paged-list-sys-online-user';
+import { OnlineUser } from './online-user';
  /**
  * 全局返回结果
  *
  * @export
- * @interface AdminNETResultSqlSugarPagedListSysOnlineUser
+ * @interface AdminNETResultListOnlineUser
  */
-export interface AdminNETResultSqlSugarPagedListSysOnlineUser {
+export interface AdminNETResultListOnlineUser {
 
     /**
      * 状态码
      *
      * @type {number}
-     * @memberof AdminNETResultSqlSugarPagedListSysOnlineUser
+     * @memberof AdminNETResultListOnlineUser
      */
     code?: number;
 
@@ -33,7 +33,7 @@ export interface AdminNETResultSqlSugarPagedListSysOnlineUser {
      * 类型success、warning、error
      *
      * @type {string}
-     * @memberof AdminNETResultSqlSugarPagedListSysOnlineUser
+     * @memberof AdminNETResultListOnlineUser
      */
     type?: string | null;
 
@@ -41,21 +41,23 @@ export interface AdminNETResultSqlSugarPagedListSysOnlineUser {
      * 错误信息
      *
      * @type {string}
-     * @memberof AdminNETResultSqlSugarPagedListSysOnlineUser
+     * @memberof AdminNETResultListOnlineUser
      */
     message?: string | null;
 
     /**
-     * @type {SqlSugarPagedListSysOnlineUser}
-     * @memberof AdminNETResultSqlSugarPagedListSysOnlineUser
+     * 数据
+     *
+     * @type {Array<OnlineUser>}
+     * @memberof AdminNETResultListOnlineUser
      */
-    result?: SqlSugarPagedListSysOnlineUser;
+    result?: Array<OnlineUser> | null;
 
     /**
      * 附加数据
      *
      * @type {any}
-     * @memberof AdminNETResultSqlSugarPagedListSysOnlineUser
+     * @memberof AdminNETResultListOnlineUser
      */
     extras?: any | null;
 
@@ -63,7 +65,7 @@ export interface AdminNETResultSqlSugarPagedListSysOnlineUser {
      * 时间
      *
      * @type {Date}
-     * @memberof AdminNETResultSqlSugarPagedListSysOnlineUser
+     * @memberof AdminNETResultListOnlineUser
      */
     time?: Date;
 }

@@ -196,7 +196,7 @@ public class SysReportConfigService : IDynamicApiController, ITransient
             {
                 summaryInfo[summaryFieldName] = dataTable.AsEnumerable().Sum(row =>
                 {
-                    decimal.TryParse(row[summaryFieldName] + "", out decimal summaryValue);
+                    _ = decimal.TryParse(row[summaryFieldName] + "", out decimal summaryValue);
                     return summaryValue;
                 });
             }
@@ -218,9 +218,9 @@ public class SysReportConfigService : IDynamicApiController, ITransient
 
         var dataSourceDetailList = await _sysReportDataSourceService.GetDataSourceListIncludeDetail();
         var dataSourceDetail = dataSourceDetailList.FirstOrDefault(u => u.Id == dataSource) ?? throw Oops.Bah(ErrorCodeEnum.C1002);
-        ISqlSugarClient dbClient = GetDbClient(dataSourceDetail);
+        SqlSugarScopeProvider dbClient = GetDbClient(dataSourceDetail);
 
-        var newExecParams = BuildInParamsHandle(dbClient, sqlScript, execParams);
+        var newExecParams = BuildInParamsHandle(sqlScript, execParams);
         var parameters = newExecParams.Select(u => new SugarParameter(u.Key, u.Value)).ToList();
 
         if (isSelectQuery)
@@ -242,9 +242,9 @@ public class SysReportConfigService : IDynamicApiController, ITransient
     /// </summary>
     /// <param name="dataSourceDetail"></param>
     /// <returns></returns>
-    private ISqlSugarClient GetDbClient(SysReportDataSourceDetail dataSourceDetail)
+    private SqlSugarScopeProvider GetDbClient(SysReportDataSourceDetail dataSourceDetail)
     {
-        ISqlSugarClient dbClient = null;
+        SqlSugarScopeProvider dbClient = null;
         if (dataSourceDetail.IsBuildIn)
         {
             // 获取内置数据库和租户的连接
@@ -287,7 +287,7 @@ public class SysReportConfigService : IDynamicApiController, ITransient
     /// <summary>
     /// 内置参数处理
     /// </summary>
-    private Dictionary<string, object> BuildInParamsHandle(ISqlSugarClient dbClient, string sqlScript, Dictionary<string, object> execParams)
+    private Dictionary<string, object> BuildInParamsHandle(string sqlScript, Dictionary<string, object> execParams)
     {
         var newExecParams = new Dictionary<string, object>(execParams);
 
@@ -380,7 +380,7 @@ public class SysReportConfigService : IDynamicApiController, ITransient
                 int colIndex = fields.FindIndex(f => f.FieldName == field.FieldName) + 1;
                 decimal sum = data.Sum(r =>
                 {
-                    decimal.TryParse(r[field.FieldName]?.ToString(), out decimal val);
+                    _ = decimal.TryParse(r[field.FieldName]?.ToString(), out decimal val);
                     return val;
                 });
                 worksheet.Cells[currentRow, colIndex].Value = sum;

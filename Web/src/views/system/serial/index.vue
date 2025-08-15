@@ -169,7 +169,7 @@ const handleEdit = async (row: any) => {
 
 // 删除
 const handleDelete = (row: any) => {
-	ElMessageBox.confirm(i18n.t('message.list.confirmDeletePosition', { name: row.name }), i18n.t('message.list.hint'), {
+	ElMessageBox.confirm(i18n.t('message.list.confirmDelete', { name: row.name }), i18n.t('message.list.hint'), {
 		confirmButtonText: i18n.t('message.list.confirmButtonText'),
 		cancelButtonText: i18n.t('message.list.cancelButtonText'),
 		type: 'warning',

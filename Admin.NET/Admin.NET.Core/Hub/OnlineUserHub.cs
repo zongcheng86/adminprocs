@@ -17,15 +17,12 @@ public class OnlineUserHub : Hub<IOnlineUserHub>
 {
     private const string GROUP_ONLINE = "GROUP_ONLINE_"; // 租户分组前缀
 
-    private readonly SqlSugarRepository<SysOnlineUser> _sysOnlineUerRep;
     private readonly SysMessageService _sysMessageService;
     private readonly IHubContext<OnlineUserHub, IOnlineUserHub> _onlineUserHubContext;
 
-    public OnlineUserHub(SqlSugarRepository<SysOnlineUser> sysOnlineUerRep,
-        SysMessageService sysMessageService,
+    public OnlineUserHub(SysMessageService sysMessageService,
         IHubContext<OnlineUserHub, IOnlineUserHub> onlineUserHubContext)
     {
-        _sysOnlineUerRep = sysOnlineUerRep;
         _sysMessageService = sysMessageService;
         _onlineUserHubContext = onlineUserHubContext;
     }
@@ -48,7 +45,7 @@ public class OnlineUserHub : Hub<IOnlineUserHub>
         var device = httpContext.GetClientDeviceInfo().Trim();
         var ipAddress = httpContext.Request.Headers["X-Forwarded-For"].FirstOrDefault();
 
-        var user = new SysOnlineUser
+        var user = new OnlineUser
         {
             ConnectionId = Context.ConnectionId,
             UserId = userId,
@@ -62,15 +59,14 @@ public class OnlineUserHub : Hub<IOnlineUserHub>
             LoginMode = loginMode,
             Device = device
         };
-        await _sysOnlineUerRep.InsertAsync(user);
-        SysCacheService.HashAdd(CacheConst.KeyUserOnline, user.UserId + Context.ConnectionId + loginMode, user);
+        SysCacheService.HashAdd(CacheConst.KeyUserOnline, Context.ConnectionId, user);
 
         // 以租户Id进行分组
         var groupName = $"{GROUP_ONLINE}{user.TenantId}";
         await _onlineUserHubContext.Groups.AddToGroupAsync(Context.ConnectionId, groupName);
 
-        var userList = await _sysOnlineUerRep.AsQueryable().Filter("", true)
-            .Where(u => u.TenantId == user.TenantId).Take(10).ToListAsync();
+        // 更新在线用户列表
+        var userList = SysCacheService.HashGetAll<OnlineUser>(CacheConst.KeyUserOnline).Where(u => u.Value.TenantId == tenantId).Select(u => u.Value).ToList();
         await _onlineUserHubContext.Clients.Groups(groupName).OnlineUserList(new OnlineUserList
         {
             RealName = user.RealName,
@@ -88,14 +84,13 @@ public class OnlineUserHub : Hub<IOnlineUserHub>
     {
         if (string.IsNullOrEmpty(Context.ConnectionId)) return;
 
-        var user = await _sysOnlineUerRep.AsQueryable().Filter("", true).FirstAsync(u => u.ConnectionId == Context.ConnectionId);
+        var user = SysCacheService.HashGetOne<OnlineUser>(CacheConst.KeyUserOnline, Context.ConnectionId);
         if (user == null) return;
 
-        await _sysOnlineUerRep.DeleteByIdAsync(user.Id);
-        SysCacheService.HashDel<SysOnlineUser>(CacheConst.KeyUserOnline, user.UserId + Context.ConnectionId + user.LoginMode);
+        SysCacheService.HashDel<OnlineUser>(CacheConst.KeyUserOnline, Context.ConnectionId);
 
-        // 通知当前组用户变动
-        var userList = await _sysOnlineUerRep.AsQueryable().Filter("", true).Where(u => u.TenantId == user.TenantId).Take(10).ToListAsync();
+        // 更新在线用户列表
+        var userList = SysCacheService.HashGetAll<OnlineUser>(CacheConst.KeyUserOnline).Where(u => u.Value.TenantId == user.TenantId).Select(u => u.Value).ToList();
         await _onlineUserHubContext.Clients.Groups($"{GROUP_ONLINE}{user.TenantId}").OnlineUserList(new OnlineUserList
         {
             RealName = user.RealName,

@@ -12,5 +12,5 @@ public class OnlineUserList
 
     public bool Online { get; set; }
 
-    public List<SysOnlineUser> UserList { get; set; }
+    public List<OnlineUser> UserList { get; set; }
 }

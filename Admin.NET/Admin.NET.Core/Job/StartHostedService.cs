@@ -36,8 +36,7 @@ public class StartHostedService(IServiceScopeFactory serviceScopeFactory) : IHos
             Log.Information(message);
 
             // 清理在线用户
-            var db = serviceScope.ServiceProvider.GetRequiredService<ISqlSugarClient>().CopyNew();
-            await db.Deleteable<SysOnlineUser>().ExecuteCommandAsync(cancellationToken);
+            serviceScope.ServiceProvider.GetRequiredService<SysCacheService>().Remove(CacheConst.KeyUserOnline);
             message = $"【启动任务】清理系统在线用户 {DateTime.Now}";
             Console.WriteLine(message);
             Log.Information(message);

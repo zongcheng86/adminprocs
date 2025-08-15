@@ -14,30 +14,28 @@ namespace Admin.NET.Core.Service;
 [ApiDescriptionSettings(Order = 300, Description = "在线用户")]
 public class SysOnlineUserService : IDynamicApiController, ITransient
 {
-    private readonly SqlSugarRepository<SysOnlineUser> _sysOnlineUerRep;
+    private readonly UserManager _userManager;
     private readonly SysConfigService _sysConfigService;
     private readonly IHubContext<OnlineUserHub, IOnlineUserHub> _onlineUserHubContext;
 
-    public SysOnlineUserService(SqlSugarRepository<SysOnlineUser> sysOnlineUerRep,
+    public SysOnlineUserService(UserManager userManager,
         SysConfigService sysConfigService,
         IHubContext<OnlineUserHub, IOnlineUserHub> onlineUserHubContext)
     {
+        _userManager = userManager;
         _sysConfigService = sysConfigService;
         _onlineUserHubContext = onlineUserHubContext;
-        _sysOnlineUerRep = sysOnlineUerRep;
     }
 
     /// <summary>
-    /// 获取在线用户分页列表 🔖
+    /// 获取在线用户列表 🔖
     /// </summary>
     /// <returns></returns>
-    [DisplayName("获取在线用户分页列表")]
-    public async Task<SqlSugarPagedList<SysOnlineUser>> Page(PageOnlineUserInput input)
+    [DisplayName("获取在线用户列表")]
+    public async Task<List<OnlineUser>> GetOnlineUserList()
     {
-        return await _sysOnlineUerRep.AsQueryable()
-            .WhereIF(!string.IsNullOrWhiteSpace(input.UserName), u => u.UserName.Contains(input.UserName))
-            .WhereIF(!string.IsNullOrWhiteSpace(input.RealName), u => u.RealName.Contains(input.RealName))
-            .ToPagedListAsync(input.Page, input.PageSize);
+        var userList = SysCacheService.HashGetAll<OnlineUser>(CacheConst.KeyUserOnline).Where(u => u.Value.TenantId == _userManager.TenantId).Select(u => u.Value).ToList();
+        return await Task.FromResult(userList);
     }
 
     /// <summary>
@@ -47,10 +45,24 @@ public class SysOnlineUserService : IDynamicApiController, ITransient
     /// <returns></returns>
     [NonValidation]
     [DisplayName("强制下线")]
-    public async Task ForceOffline(SysOnlineUser user)
+    public async Task ForceOffline(OnlineUser user)
     {
         await _onlineUserHubContext.Clients.Client(user.ConnectionId ?? "").ForceOffline("强制下线");
-        await _sysOnlineUerRep.DeleteAsync(user);
+    }
+
+    /// <summary>
+    /// 通过用户Id踢掉在线用户
+    /// </summary>
+    /// <param name="userId"></param>
+    /// <returns></returns>
+    [NonAction]
+    public async Task ForceOfflineByUserId(long userId)
+    {
+        var users = SysCacheService.HashGetAll<OnlineUser>(CacheConst.KeyUserOnline).Where(u => u.Value.UserId == userId).Select(u => u.Value).ToList();
+        foreach (var user in users)
+        {
+            await ForceOffline(user);
+        }
     }
 
     /// <summary>
@@ -62,7 +74,9 @@ public class SysOnlineUserService : IDynamicApiController, ITransient
     [NonAction]
     public async Task PublicNotice(SysNotice notice, List<long> userIds)
     {
-        var userList = await _sysOnlineUerRep.GetListAsync(u => userIds.Contains(u.UserId));
+        var userList = SysCacheService.HashGetAll<OnlineUser>(CacheConst.KeyUserOnline)
+            .Where(u => userIds.Contains(u.Value.UserId))
+            .Select(u => u.Value).ToList();
         if (userList.Count == 0) return;
 
         foreach (var item in userList)
@@ -80,61 +94,15 @@ public class SysOnlineUserService : IDynamicApiController, ITransient
     [NonAction]
     public async Task SingleLogin(long userId, LoginModeEnum loginMode)
     {
-        if (await _sysConfigService.GetConfigValueByCode<bool>(ConfigConst.SysSingleLogin))
-        {
-            var users = await _sysOnlineUerRep.GetListAsync(u => u.UserId == userId);
-            foreach (var user in users)
-            {
-                if (loginMode == user.LoginMode)
-                {
-                    await ForceOffline(user);
-                }
-            }
-        }
-    }
-
-    /// <summary>
-    /// 通过用户ID踢掉在线用户
-    /// </summary>
-    /// <param name="userId"></param>
-    /// <returns></returns>
-    [NonAction]
-    public async Task ForceOfflineByUserId(long userId)
-    {
-        var users = await _sysOnlineUerRep.GetListAsync(u => u.UserId == userId);
-        foreach (var user in users)
-        {
-            await ForceOffline(user);
-        }
-    }
-
-    /// <summary>
-    /// 清理在线用户（开启单设备登录时只留相同账号最后登录的）
-    /// </summary>
-    /// <returns></returns>
-    [HttpPost]
-    [DisplayName("清理在线用户")]
-    public async Task ClearOnline()
-    {
         if (!await _sysConfigService.GetConfigValueByCode<bool>(ConfigConst.SysSingleLogin)) return;
 
-        // 相同账号最后登录的用户Id集合
-        var onlineUsers = await _sysOnlineUerRep.AsQueryable().GroupBy(u => u.UserId)
-            .Select(u => new
-            {
-                UserId = u.UserId,
-                Count = SqlFunc.AggregateCount(u.UserId),
-                Id = SqlFunc.AggregateMax(u.Id)
-            })
-            .ToListAsync();
-        if (onlineUsers.Count < 1) return;
-
-        // 无效登录用户集合
-        var onlineUserIds = onlineUsers.Select(u => u.Id).ToList();
-        var offlineUsers = await _sysOnlineUerRep.AsQueryable().Where(u => !onlineUserIds.Contains(u.Id)).ToListAsync();
-        foreach (var user in offlineUsers)
+        var users = SysCacheService.HashGetAll<OnlineUser>(CacheConst.KeyUserOnline).Where(u => u.Value.UserId == userId).Select(u => u.Value).ToList();
+        foreach (var user in users)
         {
-            await ForceOffline(user);
+            if (user.LoginMode == loginMode)
+            {
+                await ForceOffline(user);
+            }
         }
     }
 }

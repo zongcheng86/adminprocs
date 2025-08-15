@@ -12,81 +12,44 @@
  * Do not edit the class manually.
  */
 
-import { Filter } from './filter';
-import { Search } from './search';
+import { LoginModeEnum } from './login-mode-enum';
  /**
- * 
+ * 在线用户
  *
  * @export
- * @interface PageOnlineUserInput
+ * @interface OnlineUser
  */
-export interface PageOnlineUserInput {
+export interface OnlineUser {
 
     /**
-     * @type {Search}
-     * @memberof PageOnlineUserInput
-     */
-    search?: Search;
-
-    /**
-     * 模糊查询关键字
+     * 连接Id
      *
      * @type {string}
-     * @memberof PageOnlineUserInput
+     * @memberof OnlineUser
      */
-    keyword?: string | null;
+    connectionId?: string | null;
 
     /**
-     * @type {Filter}
-     * @memberof PageOnlineUserInput
-     */
-    filter?: Filter;
-
-    /**
-     * 当前页码
+     * 租户Id
      *
      * @type {number}
-     * @memberof PageOnlineUserInput
+     * @memberof OnlineUser
      */
-    page?: number;
+    tenantId?: number;
 
     /**
-     * 页码容量
+     * 用户Id
      *
      * @type {number}
-     * @memberof PageOnlineUserInput
+     * @memberof OnlineUser
      */
-    pageSize?: number;
+    userId?: number;
 
     /**
-     * 排序字段
+     * 账号
      *
      * @type {string}
-     * @memberof PageOnlineUserInput
-     */
-    field?: string | null;
-
-    /**
-     * 排序方向
-     *
-     * @type {string}
-     * @memberof PageOnlineUserInput
-     */
-    order?: string | null;
-
-    /**
-     * 降序排序
-     *
-     * @type {string}
-     * @memberof PageOnlineUserInput
-     */
-    descStr?: string | null;
-
-    /**
-     * 账号名称
-     *
-     * @type {string}
-     * @memberof PageOnlineUserInput
+     * @memberof OnlineUser
      */
     userName?: string | null;
 
@@ -94,7 +57,53 @@ export interface PageOnlineUserInput {
      * 真实姓名
      *
      * @type {string}
-     * @memberof PageOnlineUserInput
+     * @memberof OnlineUser
      */
     realName?: string | null;
+
+    /**
+     * 上线时间
+     *
+     * @type {Date}
+     * @memberof OnlineUser
+     */
+    time?: Date;
+
+    /**
+     * 登录IP
+     *
+     * @type {string}
+     * @memberof OnlineUser
+     */
+    ip?: string | null;
+
+    /**
+     * 浏览器
+     *
+     * @type {string}
+     * @memberof OnlineUser
+     */
+    browser?: string | null;
+
+    /**
+     * 操作系统
+     *
+     * @type {string}
+     * @memberof OnlineUser
+     */
+    os?: string | null;
+
+    /**
+     * @type {LoginModeEnum}
+     * @memberof OnlineUser
+     */
+    loginMode?: LoginModeEnum;
+
+    /**
+     * 登录设备
+     *
+     * @type {string}
+     * @memberof OnlineUser
+     */
+    device?: string | null;
 }

@@ -103,7 +103,7 @@ public class SysCacheService : IDynamicApiController, ISingleton
     {
         var key = Key(cacheName, obs);
         // 使用分布式锁
-        using (_cacheProvider.Cache.AcquireLock($@"lock:AdGetAsync:{cacheName}", 1000))
+        using (_cacheProvider.Cache.AcquireLock($@"lock:AdGetAsync:{cacheName}", expiry != null ? (int)expiry.Value.TotalSeconds * 1000 : 1000))
         {
             var value = Get<T>(key);
             value ??= await ((dynamic)del).DynamicInvokeAsync(obs);

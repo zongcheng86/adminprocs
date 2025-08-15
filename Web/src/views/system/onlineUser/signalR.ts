@@ -54,7 +54,7 @@ connection.on('ReceiveMessage', (message: any) => {
 		type: message.messageType.toString().toLowerCase(),
 		position: 'top-right',
 		dangerouslyUseHTMLString: true,
-		duration: 0,
+		duration: 5000,
 	});
 });
 

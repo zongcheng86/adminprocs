@@ -28,6 +28,5 @@ public class Startup : AppStartup
     /// <param name="componentContext"></param>
     public void LoadAppComponent(object application, IWebHostEnvironment env, ComponentContext componentContext)
     {
-        WebApplication webApplication = application as WebApplication;
     }
 }

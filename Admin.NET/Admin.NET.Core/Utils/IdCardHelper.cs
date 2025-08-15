@@ -84,18 +84,18 @@ public class IdCardHelper
         long n = 0;
         if (long.TryParse(idNumber, out n) == false || n < Math.Pow(10, 14))
         {
-            return false;//数字验证
+            return false; // 数字验证
         }
         string address = "11x22x35x44x53x12x23x36x45x54x13x31x37x46x61x14x32x41x50x62x15x33x42x51x63x21x34x43x52x64x65x71x81x82x91";
         if (address.IndexOf(idNumber.Remove(2)) == -1)
         {
-            return false;//省份验证
+            return false; // 省份验证
         }
         string birth = idNumber.Substring(6, 6).Insert(4, "-").Insert(2, "-");
         DateTime time = new DateTime();
         if (DateTime.TryParse(birth, out time) == false)
         {
-            return false;//生日验证
+            return false; // 生日验证
         }
         return true;
     }
@@ -131,7 +131,7 @@ public class IdCardHelper
             string strSex = "";
             if (idNumber.Length == 18) strSex = idNumber.Substring(14, 3);
 
-            //性别代码为偶数是女性奇数为男性
+            // 性别代码为偶数是女性奇数为男性
             strSex = int.Parse(strSex) % 2 == 0 ? "女" : "男";
             return strSex;
         }
@@ -220,7 +220,7 @@ public class IdCardHelper
             DateTime birthDate = DateTime.Parse(birthDay);
             DateTime nowDateTime = DateTime.Now;
             int _age = nowDateTime.Year - birthDate.Year;
-            //再考虑月、天的因素
+            // 再考虑月、天的因素
             if (nowDateTime.Month < birthDate.Month || (nowDateTime.Month == birthDate.Month && nowDateTime.Day < birthDate.Day))
             {
                 _age--;

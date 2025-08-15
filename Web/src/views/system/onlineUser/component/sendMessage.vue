@@ -47,12 +47,15 @@
 
 <script lang="ts" setup name="sendMessage">
 import { reactive, ref } from 'vue';
+import { ElMessage } from 'element-plus';
 import { useUserInfo } from '/@/stores/userInfo';
 import { storeToRefs } from 'pinia';
-import Editor from '/@/components/editor/index.vue';
+import { useI18n } from 'vue-i18n';
 
+import Editor from '/@/components/editor/index.vue';
 import { signalR } from '../signalR';
 
+const i18n = useI18n();
 const stores = useUserInfo();
 const { userInfos } = storeToRefs(stores);
 const props = defineProps({
@@ -85,6 +88,7 @@ const submit = () => {
 
 		// 发送消息给某人（对应后台Hub的方法名称）
 		signalR.send('SendMessageToUser', state.ruleForm);
+		ElMessage.success(i18n.t('message.list.operationSuccessful'));
 	});
 };
 

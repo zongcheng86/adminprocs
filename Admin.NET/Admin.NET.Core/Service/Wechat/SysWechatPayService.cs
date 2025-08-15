@@ -521,9 +521,7 @@ public class SysWechatPayService : IDynamicApiController, ITransient
     [DisplayName("微信退款申请)")]
     public async Task Refund(RefundRequestInput input)
     {
-        var vechatPay = await _sysWechatPayRep.GetFirstAsync(u => u.OutTradeNumber == input.OutTradeNumber);
-        if (vechatPay == null)
-            throw Oops.Bah("没有相应支付记录");
+        var vechatPay = await _sysWechatPayRep.GetFirstAsync(u => u.OutTradeNumber == input.OutTradeNumber) ?? throw Oops.Bah("没有相应支付记录");
 
         var request = new CreateRefundDomesticRefundRequest()
         {

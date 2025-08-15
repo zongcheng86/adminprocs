@@ -264,7 +264,7 @@ public class SysUserService : IDynamicApiController, ITransient
         var user = await _sysUserRep.GetByIdAsync(input.Id) ?? throw Oops.Oh(ErrorCodeEnum.D0009);
         user.ValidateIsSuperAdminAccountType(ErrorCodeEnum.D1015);
 
-        if (!Enum.IsDefined(typeof(StatusEnum), input.Status))
+        if (!Enum.IsDefined(input.Status))
             throw Oops.Oh(ErrorCodeEnum.D3005);
 
         if (input.Status != StatusEnum.Enable)
