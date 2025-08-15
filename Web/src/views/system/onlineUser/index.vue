@@ -55,10 +55,6 @@ const xGrid = ref<VxeGridInstance>();
 const sendMessageRef = ref<InstanceType<typeof SendMessage>>();
 const state = reactive({
 	isVisible: false,
-	lastUserState: {
-		online: false,
-		realName: '',
-	}, // 用户状态信息
 });
 
 // 表格参数配置
@@ -95,7 +91,6 @@ onMounted(async () => {
 	signalR.on('OnlineUserList', async (data: any) => {
 		options.data = data.userList;
 
-		console.log('dddddd');
 		// 上下线通知
 		if (!themeConfig.value.onlineNotice) return;
 		ElNotification({
@@ -137,7 +132,7 @@ const forceOffline = async (row: any) => {
 		type: 'warning',
 	})
 		.then(async () => {
-			// 调用服务器上指定的方法名称和参数
+			// 强制用户下线（对应后台Hub的方法名称）
 			await signalR.send('ForceOffline', { connectionId: row.connectionId }).catch(function (err: any) {
 				ElMessage.error(err);
 			});

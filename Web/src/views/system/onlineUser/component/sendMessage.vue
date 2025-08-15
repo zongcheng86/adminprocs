@@ -61,7 +61,6 @@ const { userInfos } = storeToRefs(stores);
 const props = defineProps({
 	title: String,
 });
-// const emits = defineEmits(['handleQuery']);
 const ruleFormRef = ref();
 const state = reactive({
 	isShowDialog: false,
