@@ -78,9 +78,10 @@ const viteConfig = defineConfig((mode: ConfigEnv) => {
 				isClear: true,
 				// 翻译器
 				translator: new EmptyTranslator(),
+				// 火山引擎AI翻译器 https://www.volcengine.com/docs/82379/1330310
 				// translator: new VolcengineTranslator({
 				// 	apiKey: '',
-				// 	model: '',
+				// 	model: 'deepseek-r1-250528',
 				// }),
 				// translator: new YoudaoTranslator({
 				// 	appId: '',

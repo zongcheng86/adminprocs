@@ -32,14 +32,19 @@ connection.onclose(async () => {
 connection.onreconnecting(() => {
 	ElNotification({
 		title: '提示',
-		message: '服务器已断线...',
+		message: '服务器已下线...',
 		type: 'error',
 		position: 'bottom-right',
 	});
 });
 // 重连成功
 connection.onreconnected(() => {
-	console.log('重连成功');
+	ElNotification({
+		title: '提示',
+		message: '服务器已上线...',
+		type: 'success',
+		position: 'bottom-right',
+	});
 });
 // 用户列表
 connection.on('OnlineUserList', () => {});
