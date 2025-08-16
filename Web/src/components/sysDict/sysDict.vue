@@ -193,6 +193,18 @@ watch(
 	(newValue) => setDictValue(newValue),
 	{ immediate: true }
 );
+
+watch(
+    () => userStore.dictList,
+    () => setDictValue(state.value),
+    { immediate: true }
+);
+
+watch(
+    () => userStore.constList,
+    () => setDictValue(state.value),
+    { immediate: true }
+);
 </script>
 
 <template>
