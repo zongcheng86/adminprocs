@@ -1,10 +1,13 @@
 <!-- 组件使用文档： https://gitee.com/zuohuaijun/Admin.NET/pulls/1559  -->
+<script lang="ts">
+const renderTypeArray = ['tag', 'select', 'radio', 'checkbox', 'radio-button'] as const;
+</script>
+
 <script setup lang="ts">
 import { reactive, watch, PropType } from 'vue';
 import { useUserInfo } from '/@/stores/userInfo';
 
-const renderTypeArray = ['tag', 'select', 'radio', 'checkbox', 'radio-button'] as const;
-type RenderType = typeof renderTypeArray[number];
+type RenderType = (typeof renderTypeArray)[number];
 type DictItem = {
 	[key: string]: any;
 	tagType?: string;
@@ -84,7 +87,7 @@ const props = defineProps({
 	 */
 	renderAs: {
 		type: String as PropType<RenderType>,
-		default: renderTypeArray[0],
+		default: 'tag',
 		validator(value: any) {
 			return renderTypeArray.includes(value);
 		},
@@ -195,15 +198,15 @@ watch(
 );
 
 watch(
-    () => userStore.dictList,
-    () => setDictValue(state.value),
-    { immediate: true }
+	() => userStore.dictList,
+	() => setDictValue(state.value),
+	{ immediate: true }
 );
 
 watch(
-    () => userStore.constList,
-    () => setDictValue(state.value),
-    { immediate: true }
+	() => userStore.constList,
+	() => setDictValue(state.value),
+	{ immediate: true }
 );
 </script>
 
@@ -248,13 +251,13 @@ watch(
 		</el-radio-group>
 	</template>
 
-  <!-- 渲染单选框按钮 -->
-  <template v-if="props.renderAs === 'radio-button'">
-    <el-radio-group v-model="state.value" v-bind="$attrs" @change="updateValue">
-      <el-radio-button v-for="(item, index) in state.dictData" :key="index" :value="item[propValue]">
-        {{ getDisplayText(item) }}
-      </el-radio-button>
-    </el-radio-group>
-  </template>
+	<!-- 渲染单选框按钮 -->
+	<template v-if="props.renderAs === 'radio-button'">
+		<el-radio-group v-model="state.value" v-bind="$attrs" @change="updateValue">
+			<el-radio-button v-for="(item, index) in state.dictData" :key="index" :value="item[propValue]">
+				{{ getDisplayText(item) }}
+			</el-radio-button>
+		</el-radio-group>
+	</template>
 </template>
 <style scoped lang="scss"></style>
