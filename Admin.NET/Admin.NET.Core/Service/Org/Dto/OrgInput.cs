@@ -35,7 +35,7 @@ public class AddOrgInput : SysOrg
     /// <summary>
     /// 机构类型
     /// </summary>
-    [Dict("org_type", ErrorMessage = "机构类型不能合法", AllowNullValue = true, AllowEmptyStrings = true)]
+    [Dict("org_type", ErrorMessage = "机构类型不能合法")]
     public override string? Type { get; set; }
 }
 

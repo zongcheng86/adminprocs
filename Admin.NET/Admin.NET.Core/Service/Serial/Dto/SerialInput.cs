@@ -80,13 +80,13 @@ public class PageSerialInput : BasePageInput
     /// <summary>
     /// 使用分类
     /// </summary>
-    [Dict(nameof(SerialTypeEnum), AllowNullValue = true)]
+    [Dict(nameof(SerialTypeEnum))]
     public SerialTypeEnum? Type { get; set; }
 
     /// <summary>
     /// 状态
     /// </summary>
-    [Dict(nameof(StatusEnum), AllowNullValue = true)]
+    [Dict(nameof(StatusEnum))]
     public StatusEnum? Status { get; set; }
 }
 
