@@ -58,7 +58,7 @@ const props = defineProps({
 	/**
 	 * 获取表数据的异步方法
 	 * @example
-   * // 异步方式示例
+	 * // 异步方式示例
 	 * const handleSysUserTable = (params: any) => {
 	 *  return getAPI(SysUserApi).apiSysUserPagePost(params);
 	 * };
@@ -240,7 +240,7 @@ const remoteMethod = debounce((query) => {
 			state.tableQuery = query;
 		}
 		props.fetchOptions(Object.assign({}, props.queryParams, state.tableQuery)).then((res: any) => {
-      const result = res.data?.result;
+			const result = res.data?.result;
 			state.tableData.items = result?.items ?? [];
 			state.tableData.total = result.total;
 			state.loading = false;
@@ -293,12 +293,13 @@ const setDefaultOptions = (options: any[]) => {
 
 // 设置查询参数
 const setQueryParams = (query: any, append: boolean = true) => {
-  if (!pagination) { // 不启用分页，则全量显示
-    query = Object.assign(query, {
-      page: 1,
-      pageSize: 99999,
-    });
-  }
+	if (!props.pagination) {
+		// 不启用分页，则全量显示
+		query = Object.assign(query, {
+			page: 1,
+			pageSize: 99999,
+		});
+	}
 	query = Object.assign({}, props.queryParams, query ?? {});
 	state.tableQuery = append ? Object.assign(state.tableQuery, query) : query;
 };
@@ -320,72 +321,79 @@ defineExpose({
 	setDefaultOptions,
 });
 </script>
+
 <template>
-  <el-select
-      v-model="state.selectedValues"
-      :clearable="clearable"
-      :multiple="multiple"
-      :disabled="disabled"
-      :placeholder="placeholder"
-      :allow-create="allowCreate"
-      :remote-method="remoteMethod"
-      :default-first-option="allowCreate"
-      @visible-change="(val: boolean) => (val ? handleQuery() : null)"
-      popper-class="popper-class"
-      ref="selectRef"
-      remote-show-suffix
-      filterable
-      remote
-  >
-    <!-- 隐藏的选项，用于占位 -->
-    <el-option style="width: 0; height: 0" />
+	<el-select
+		v-model="state.selectedValues"
+		:clearable="clearable"
+		:multiple="multiple"
+		:disabled="disabled"
+		:placeholder="placeholder"
+		:allow-create="allowCreate"
+		:remote-method="remoteMethod"
+		:default-first-option="allowCreate"
+		@visible-change="(val: boolean) => (val ? handleQuery() : null)"
+		popper-class="popper-class"
+		ref="selectRef"
+		remote-show-suffix
+		filterable
+		remote
+	>
+		<!-- 隐藏的选项，用于占位 -->
+		<el-option style="width: 0; height: 0" />
 
-    <!-- 默认选项，用于回显数据 -->
-    <el-option v-for="item in (state.defaultOptions ?? []).filter((e) => !state.tableData?.items?.find((e2) => e2[valueProp] === e[valueProp]))" :key="item[valueProp]" :label="labelFormat(item) || item[labelProp]" :value="item[valueProp]" style="width: 0; height: 0" />
+		<!-- 默认选项，用于回显数据 -->
+		<el-option
+			v-for="item in (state.defaultOptions ?? []).filter((e) => !state.tableData?.items?.find((e2) => e2[valueProp] === e[valueProp]))"
+			:key="item[valueProp]"
+			:label="labelFormat(item) || item[labelProp]"
+			:value="item[valueProp]"
+			style="width: 0; height: 0"
+		/>
 
-    <!-- 下拉框内容区域 -->
-    <div class="w100" v-loading="state.loading">
-      <el-form :model="state.tableQuery" v-if="$slots.queryForm" class="mg5 query-form" @click.stop>
-        <el-row :gutter="10">
-          <!-- 查询表单插槽内容 -->
-          <slot name="queryForm" :query="state.tableQuery" :handleQuery="handleQuery"></slot>
-          <!-- 查询和重置按钮 -->
-          <el-button-group style="position: absolute; right: 10px;">
-            <el-button type="primary" icon="ele-Search" @click="remoteMethod(state.tableQuery)"> 查询 </el-button>
-            <el-button icon="ele-Refresh" @click="resetQuery"> 重置 </el-button>
-          </el-button-group>
-        </el-row>
-      </el-form>
+		<!-- 下拉框内容区域 -->
+		<div class="w100" v-loading="state.loading">
+			<el-form :model="state.tableQuery" v-if="$slots.queryForm" class="mg5 query-form" @click.stop>
+				<el-row :gutter="10">
+					<!-- 查询表单插槽内容 -->
+					<slot name="queryForm" :query="state.tableQuery" :handleQuery="handleQuery"></slot>
+					<!-- 查询和重置按钮 -->
+					<el-button-group style="position: absolute; right: 10px">
+						<el-button type="primary" icon="ele-Search" @click="remoteMethod(state.tableQuery)"> 查询 </el-button>
+						<el-button icon="ele-Refresh" @click="resetQuery"> 重置 </el-button>
+					</el-button-group>
+				</el-row>
+			</el-form>
 
-      <!-- 数据表格 -->
-      <el-table
-          ref="tableRef"
-          @row-click="handleChange"
-          :data="state.tableData?.items ?? []"
-          :height="`calc(${dropdownHeight} - 175px${$slots.queryForm ? ' - 35px' : ''})`"
-          :style="{ width: dropdownWidth }"
-          highlight-current-row
-      >
-        <template #empty><el-empty :image-size="25" /></template>
-        <slot name="columns"></slot>
-      </el-table>
+			<!-- 数据表格 -->
+			<el-table
+				ref="tableRef"
+				@row-click="handleChange"
+				:data="state.tableData?.items ?? []"
+				:height="`calc(${dropdownHeight} - 175px${$slots.queryForm ? ' - 35px' : ''})`"
+				:style="{ width: dropdownWidth }"
+				highlight-current-row
+			>
+				<template #empty><el-empty :image-size="25" /></template>
+				<slot name="columns"></slot>
+			</el-table>
 
-      <!-- 分页组件 -->
-      <el-pagination
-          v-if="props.showPagination"
-          :disabled="state.loading"
-          :currentPage="state.tableQuery.page"
-          :page-size="state.tableQuery.pageSize"
-          :total="state.tableData.total"
-          :pager-count="4"
-          @size-change="handleSizeChange"
-          @current-change="handleCurrentChange"
-          layout="prev, pager, next"
-          size="small"
-          background
-      />
-    </div>
-  </el-select>
+			<!-- 分页组件 -->
+			<el-pagination
+				v-if="props.pagination"
+				:disabled="state.loading"
+				:currentPage="state.tableQuery.page"
+				:page-size="state.tableQuery.pageSize"
+				:total="state.tableData.total"
+				:pager-count="4"
+				@size-change="handleSizeChange"
+				@current-change="handleCurrentChange"
+				layout="prev, pager, next"
+				size="small"
+				background
+			/>
+		</div>
+	</el-select>
 </template>
 <style scoped>
 .query-form {

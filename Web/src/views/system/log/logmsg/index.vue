@@ -134,6 +134,10 @@ const state = reactive({
 	logMaxValue: 1,
 });
 
+// 获取主题颜色变量
+const colors = ['--el-color-primary-light-9', '--el-color-primary-light-7', '--el-color-primary-light-5', '--el-color-primary-light-3', '--el-color-primary-light-1', '--el-color-primary'].map(
+	(variable) => getComputedStyle(document.documentElement).getPropertyValue(variable).trim()
+);
 const echartsOption = ref({
 	title: {
 		top: 30,
@@ -148,9 +152,12 @@ const echartsOption = ref({
 	},
 	visualMap: {
 		show: true,
-		// inRange: {
-		// 	color: ['#fbeee2', '#f2cac9', '#efafad', '#f19790', '#f1908c', '#f17666', '#f05a46', '#ed3b2f', '#ec2b24', '#de2a18'],
-		// },
+		inRange: {
+			color: colors,
+		},
+		outOfRange: {
+			color: ['#000000'],
+		},
 		min: 0,
 		max: 1000,
 		maxOpen: {
