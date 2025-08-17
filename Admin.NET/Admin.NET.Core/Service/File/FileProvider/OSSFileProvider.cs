@@ -75,6 +75,11 @@ public class OSSFileProvider : ICustomFileProvider, ITransient
                     customHost = _OSSProviderOptions.Endpoint;
                 sysFile.Url = $"{(_OSSProviderOptions.IsEnableHttps ? "https" : "http")}://{customHost}/{sysFile.BucketName}/{filePath}";
                 break;
+
+            case OSSProvider.Qiniu:
+                // 获取七牛文件的下载或者预览地址
+                sysFile.Url = $"{(_OSSProviderOptions.IsEnableHttps ? "https" : "http")}://{_OSSProviderOptions.CustomHost}/{filePath}";
+                break;
         }
         return sysFile;
     }
