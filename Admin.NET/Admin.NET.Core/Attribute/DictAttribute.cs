@@ -26,11 +26,13 @@ public class DictAttribute : ValidationAttribute, ITransient
     /// <summary>
     /// 是否允许空字符串
     /// </summary>
+    [Obsolete("参数已废弃，逻辑已删除，请使用[Required]特性校验必填")]
     public bool AllowEmptyStrings { get; set; } = false;
 
     /// <summary>
     /// 允许空值，有值才验证，默认 false
     /// </summary>
+    [Obsolete("参数已废弃，逻辑已删除，请使用[Required]特性校验必填")]
     public bool AllowNullValue { get; set; } = false;
 
     /// <summary>

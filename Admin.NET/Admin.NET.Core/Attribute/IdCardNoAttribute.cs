@@ -10,31 +10,44 @@ namespace Admin.NET.Core;
 /// 身份证号码合规性校验特性
 /// </summary>
 [SuppressSniffer]
-[AttributeUsage(AttributeTargets.Property | AttributeTargets.Field, AllowMultiple = true, Inherited = true)]
+[AttributeUsage(AttributeTargets.Property | AttributeTargets.Field)]
 public class IdCardNoAttribute : ValidationAttribute
 {
     /// <summary>
     /// 是否允许空字符串
     /// </summary>
-    private bool AllowEmptyStrings { get; set; } = false;
+    [Obsolete("参数已废弃，逻辑已删除，请使用[Required]特性校验必填")]
+    public bool AllowEmptyStrings { get; set; } = false;
 
     /// <summary>
     /// 允许空值，有值才验证，默认 false
     /// </summary>
-    private bool AllowNullValue { get; set; } = false;
+    [Obsolete("参数已废弃，逻辑已删除，请使用[Required]特性校验必填")]
+    public bool AllowNullValue { get; set; } = false;
 
     protected override ValidationResult IsValid(object value, ValidationContext validationContext)
     {
         // 判断是否允许空值
-        if (AllowNullValue && value == null) return ValidationResult.Success;
-
+        if (IsEmpty(value)) return ValidationResult.Success;
         string idCardNo = value?.ToString();
 
-        // 是否允许空字符串
-        if (AllowEmptyStrings && string.IsNullOrEmpty(idCardNo)) return ValidationResult.Success;
-
-        if (!IdCardHelper.CheckIdCard(idCardNo)) return new ValidationResult($"身份证号码({idCardNo})校验未通过, 请检查证件号的有效性！");
+        if (!IdCardHelper.CheckIdCard(idCardNo))
+            return new ValidationResult($"身份证号格式不正确");
 
         return ValidationResult.Success;
+    }
+
+    /// <summary>
+    /// 判断值是否为空（null、空字符串、空集合）
+    /// </summary>
+    private static bool IsEmpty(object? value)
+    {
+        return value switch
+        {
+            null => true,
+            string s => string.IsNullOrWhiteSpace(s),
+            IList list => list.Count == 0,
+            _ => false
+        };
     }
 }
