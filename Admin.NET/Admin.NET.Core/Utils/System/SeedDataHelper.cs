@@ -47,6 +47,16 @@ public static class SeedDataHelper
     }
 
     /// <summary>
+    /// 根据委托方法获取种子数据类型
+    /// </summary>
+    /// <returns></returns>
+    public static List<Type> GetSeedDataTypeList(Func<Type, Type, bool> func = null)
+    {
+        return GetAllSeedDataTypeList().WhereIF(func != null, u => func!(u, u.GetInterfaces().FirstOrDefault()
+            ?.GetGenericArguments().FirstOrDefault())).SeedOrder().ToList();
+    }
+
+    /// <summary>
     /// 获取租户种子数据类型
     /// </summary>
     /// <returns></returns>
