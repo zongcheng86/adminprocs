@@ -497,7 +497,7 @@ public class SysDatabaseService : IDynamicApiController, ITransient
                 var pkInfo = entityTypes[0].GetProperties().FirstOrDefault(u => u.GetCustomAttribute<SugarColumn>()?.IsPrimaryKey == true);
                 if (pkInfo != null)
                 {
-                    var seedDataTypes = App.EffectiveTypes.Where(u => !u.IsInterface && !u.IsAbstract && u.IsClass && u.GetInterfaces().Any(i => i.HasImplementedRawGeneric(typeof(ISqlSugarEntitySeedData<>)) && i.GenericTypeArguments[0] == entityTypes[0])).ToList();
+                    var seedDataTypes = SeedDataHelper.GetSeedDataTypeList(entityTypes[0]);
                     // 可能会重名的种子数据不作为过滤项
                     string doNotFilterFullName1 = $"{input.Position}.SeedData.{input.SeedDataName}";
                     string doNotFilterFullName2 = $"{input.Position}.{input.SeedDataName}"; // Core中的命名空间没有SeedData
@@ -639,10 +639,7 @@ public class SysDatabaseService : IDynamicApiController, ITransient
     [DisplayName("获取种子数据列表")]
     public List<DataInitItemOutput> GetSeedDataList([FromQuery] string configId)
     {
-        var seedDataTypes = App.EffectiveTypes.Where(u => !u.IsInterface && !u.IsAbstract && u.IsClass && u.GetInterfaces().Any(i => i.HasImplementedRawGeneric(typeof(ISqlSugarEntitySeedData<>))))
-            .Where(u => !u.IsDefined(typeof(TenantSeedAttribute), false))
-            .OrderBy(u => u.GetCustomAttributes(typeof(SeedDataAttribute), false).Length > 0 ? ((SeedDataAttribute)u.GetCustomAttributes(typeof(SeedDataAttribute), false)[0]).Order : 0).ToList();
-
+        var seedDataTypes = SeedDataHelper.GetInitSeedDataTypeList();
         var outputList = new List<DataInitItemOutput>();
         foreach (var seedDataType in seedDataTypes)
         {

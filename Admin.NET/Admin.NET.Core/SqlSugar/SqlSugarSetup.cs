@@ -440,10 +440,7 @@ public static class SqlSugarSetup
 
         var totalWatch = Stopwatch.StartNew(); // 开始总计时
         Log.Information($"初始化种子数据 {config.DbType} - {config.ConfigId}");
-        var seedDataTypes = App.EffectiveTypes.Where(u => !u.IsInterface && !u.IsAbstract && u.IsClass && u.GetInterfaces().Any(i => i.HasImplementedRawGeneric(typeof(ISqlSugarEntitySeedData<>))))
-            .Where(u => !u.IsDefined(typeof(TenantSeedAttribute), false))
-            .WhereIF(enableIncreSeed, u => u.IsDefined(typeof(IncreSeedAttribute), false))
-            .OrderBy(u => u.GetCustomAttributes(typeof(SeedDataAttribute), false).Length > 0 ? ((SeedDataAttribute)u.GetCustomAttributes(typeof(SeedDataAttribute), false)[0]).Order : 0).ToList();
+        var seedDataTypes = SeedDataHelper.GetInitSeedDataTypeList(enableIncreSeed);
 
         // 过滤指定程序集种子
         if (seedTypes != null && seedTypes.Count > 0)
@@ -574,9 +571,7 @@ public static class SqlSugarSetup
     /// <param name="tenantId">租户Id</param>
     public static void InitTenantData(ITenant iTenant, long dbConfigId, long tenantId)
     {
-        var seedDataTypes = App.EffectiveTypes.Where(u => !u.IsInterface && !u.IsAbstract && u.IsClass && u.GetInterfaces().Any(i => i.HasImplementedRawGeneric(typeof(ISqlSugarEntitySeedData<>))))
-            .Where(u => u.IsDefined(typeof(TenantSeedAttribute), false))
-            .OrderBy(u => u.GetCustomAttributes(typeof(SeedDataAttribute), false).Length > 0 ? ((SeedDataAttribute)u.GetCustomAttributes(typeof(SeedDataAttribute), false)[0]).Order : 0).ToList();
+        var seedDataTypes = SeedDataHelper.GetTenantSeedDataTypeList();
         if (seedDataTypes.Count < 1) return;
 
         var db = iTenant.GetConnectionScope(dbConfigId);
