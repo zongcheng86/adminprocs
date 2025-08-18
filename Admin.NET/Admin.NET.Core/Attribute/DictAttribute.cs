@@ -76,7 +76,7 @@ public class DictAttribute : ValidationAttribute, ITransient
 
         // 5. 异步获取字典数据
         var dictDataList = await sysDictDataService.GetDataList(DictTypeCode);
-        var dictHashSet = new HashSet<string>(dictDataList.Select(d => d.Code), StringComparer.OrdinalIgnoreCase);
+        var dictHashSet = new HashSet<string>(dictDataList.Select(d => d.Value), StringComparer.OrdinalIgnoreCase);
 
         // 6. 单选校验
         if (!Multiple)
