@@ -16,7 +16,7 @@
  * @constant
  */
 const RENDER_TYPES = ['tag', 'select', 'radio', 'checkbox', 'radio-button'] as const;
-type RenderType = typeof RENDER_TYPES[number];
+type RenderType = (typeof RENDER_TYPES)[number];
 
 /**
  * 支持的标签类型常量
@@ -24,7 +24,7 @@ type RenderType = typeof RENDER_TYPES[number];
  * @constant
  */
 const TAG_TYPES = ['success', 'warning', 'info', 'primary', 'danger'] as const;
-type TagType = typeof TAG_TYPES[number];
+type TagType = (typeof TAG_TYPES)[number];
 
 /**
  * 字典项数据结构
@@ -218,13 +218,11 @@ const props = defineProps({
  * @returns {DictItem[]} - 过滤并格式化后的字典数据
  */
 const formattedDictData = computed(() => {
-	return state.dictData
-			.filter(props.onItemFilter)
-			.map(item => ({
-				...item,
-				label: item[props.propLabel],
-				value: item[props.propValue],
-			}));
+	return state.dictData.filter(props.onItemFilter).map((item) => ({
+		...item,
+		label: item[props.propLabel],
+		value: item[props.propValue],
+	}));
 });
 
 /**
@@ -238,12 +236,10 @@ const currentDictItems = computed(() => {
 	if (Array.isArray(state.value)) {
 		// 确保回显时也去重
 		const uniqueValues = [...new Set(state.value)];
-		return formattedDictData.value.filter(item =>
-				uniqueValues.includes(item.value)
-		);
+		return formattedDictData.value.filter((item) => uniqueValues.includes(item.value));
 	}
 
-	return formattedDictData.value.find(item => item.value == state.value) || null;
+	return formattedDictData.value.find((item) => item.value == state.value) || null;
 });
 
 /**
@@ -260,9 +256,7 @@ const getDataList = (): DictItem[] => {
 		}
 
 		const source = props.isConst ? userStore.constList : userStore.dictList;
-		const data = props.isConst
-				? source?.find((x: any) => x.code === props.code)?.data?.result ?? []
-				: source[props.code] ?? [];
+		const data = props.isConst ? (source?.find((x: any) => x.code === props.code)?.data?.result ?? []) : (source[props.code] ?? []);
 
 		return data.map((item: any) => ({
 			...item,
@@ -282,7 +276,7 @@ const getDataList = (): DictItem[] => {
  */
 const processNumericValues = (value: any) => {
 	if (typeof value === 'number' || (Array.isArray(value) && typeof value[0] === 'number')) {
-		state.dictData.forEach(item => {
+		state.dictData.forEach((item) => {
 			if (!isEmpty(item.value)) {
 				item.value = Number(item.value);
 			}
@@ -324,11 +318,14 @@ const parseMultipleValue = (value: any): any => {
 		// 处理逗号分隔格式
 		if (props.multipleModel === MultipleModel.Comma && trimmedValue.includes(',')) {
 			// 去重处理
-			return [...new Set(
-					trimmedValue.split(',')
-							.map(item => item.trim())
-							.filter(Boolean)
-			)];
+			return [
+				...new Set(
+					trimmedValue
+						.split(',')
+						.map((item) => item.trim())
+						.filter(Boolean)
+				),
+			];
 		}
 
 		// 处理单个值情况
@@ -353,7 +350,7 @@ const updateValue = (newValue: any) => {
 	// 先对值进行去重处理
 	let processedValue = newValue;
 	if (Array.isArray(newValue)) {
-		processedValue = [...new Set(newValue.filter(v => v !== null && v !== undefined && v !== ''))];
+		processedValue = [...new Set(newValue.filter((v) => v !== null && v !== undefined && v !== ''))];
 	}
 
 	let emitValue = processedValue;
@@ -377,7 +374,7 @@ const updateValue = (newValue: any) => {
  * @returns {TagType} - 合法的标签类型
  */
 const ensureTagType = (item: DictItem): TagType => {
-	return TAG_TYPES.includes(item.tagType as TagType) ? item.tagType as TagType : 'primary';
+	return TAG_TYPES.includes(item.tagType as TagType) ? (item.tagType as TagType) : 'primary';
 };
 
 /**
@@ -416,9 +413,12 @@ const state = reactive({
 });
 
 // 监听数据变化
-watch(() => props.modelValue, (newValue) => {
-	state.value = parseMultipleValue(newValue);
-});
+watch(
+	() => props.modelValue,
+	(newValue) => {
+		state.value = parseMultipleValue(newValue);
+	}
+);
 
 watch(() => [userStore.dictList, userStore.constList], initData, { immediate: true });
 </script>
@@ -440,7 +440,7 @@ watch(() => [userStore.dictList, userStore.constList], initData, { immediate: tr
 	</template>
 
 	<!-- 渲染选择器 -->
-	<el-select v-else-if="props.renderAs === 'select'" v-model="state.value" v-bind="$attrs" :multiple="props.multiple" @change="updateValue" clearable>
+	<el-select v-else-if="props.renderAs === 'select'" v-model="state.value" v-bind="$attrs" :multiple="props.multiple" @change="updateValue" filterable clearable>
 		<el-option v-for="(item, index) in formattedDictData" :key="index" :label="getDisplayText(item)" :value="item.value" />
 	</el-select>
 

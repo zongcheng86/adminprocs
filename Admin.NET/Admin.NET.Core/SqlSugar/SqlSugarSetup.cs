@@ -47,11 +47,11 @@ public static class SqlSugarSetup
         // 初始化SqlSugar
         SqlSugarScope sqlSugar = new(dbOptions.ConnectionConfigs.Adapt<List<ConnectionConfig>>(), db =>
         {
-            dbOptions.ConnectionConfigs.ForEach(config =>
+            dbOptions.ConnectionConfigs.ForEach(dbConfig =>
             {
-                var dbProvider = db.GetConnectionScope(config.ConfigId);
+                var dbProvider = db.GetConnectionScope(dbConfig.ConfigId);
                 SetDbAop(dbProvider, dbOptions.EnableConsoleSql);
-                SetDbDiffLog(dbProvider, config);
+                SetDbDiffLog(dbProvider, dbConfig);
             });
         });
         ITenant = sqlSugar;
