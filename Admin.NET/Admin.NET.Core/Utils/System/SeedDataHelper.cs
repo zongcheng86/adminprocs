@@ -81,6 +81,6 @@ public static class SeedDataHelper
     /// <returns></returns>
     private static IEnumerable<Type> SeedOrder(this IEnumerable<Type> types)
     {
-        return types.OrderBy(u => u.GetCustomAttribute<SeedDataAttribute>(false)?.Order ?? 0).ToList();
+        return types.OrderBy(u => u.GetCustomAttribute<SeedDataAttribute>(false)?.Order ?? 0);
     }
 }
