@@ -187,7 +187,7 @@ public class SysDictDataService : IDynamicApiController, ITransient
         if (dictDataList == null)
         {
             dictDataList = await _sysDictDataRep.Change<SysDictType>().AsQueryable()
-                .LeftJoin<SysDictData>((u, a) => u.Id == a.DictTypeId).ClearFilter()
+                .LeftJoin<SysDictData>((u, a) => u.Id == a.DictTypeId).IgnoreTenant()
                 .WhereIF(!string.IsNullOrWhiteSpace(code), u => u.Code == code)
                 .WhereIF(typeId != null && typeId > 0, u => u.Id == typeId)
                 .Where((u, a) => u.Status == StatusEnum.Enable && a.Status == StatusEnum.Enable)

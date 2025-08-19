@@ -46,6 +46,11 @@ public class SqlSugarPagedList<TEntity>
     /// 是否有下一页
     /// </summary>
     public bool HasNextPage { get; set; }
+
+    /// <summary>
+    /// 统计数据
+    /// </summary>
+    public dynamic TotalInfo { get; set; }
 }
 
 /// <summary>

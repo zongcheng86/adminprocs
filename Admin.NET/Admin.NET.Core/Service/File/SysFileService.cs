@@ -61,7 +61,7 @@ public class SysFileService : IDynamicApiController, ITransient
     public async Task<SqlSugarPagedList<SysFile>> Page(PageFileInput input)
     {
         // 获取所有公开文件
-        var publicList = _sysFileRep.AsQueryable().ClearFilter().Where(u => u.IsPublic == true);
+        var publicList = _sysFileRep.AsQueryable().IgnoreTenant().Where(u => u.IsPublic == true);
         // 获取私有文件
         var privateList = _sysFileRep.AsQueryable().Where(u => u.IsPublic == false);
         // 合并公开和私有并分页
@@ -179,7 +179,7 @@ public class SysFileService : IDynamicApiController, ITransient
     [DisplayName("下载指定文件Base64格式")]
     public async Task<string> DownloadFileBase64([FromBody] string url)
     {
-        var sysFile = await _sysFileRep.AsQueryable().ClearFilter().FirstAsync(u => u.Url == url) ?? throw Oops.Oh($"文件不存在");
+        var sysFile = await _sysFileRep.AsQueryable().IgnoreTenant().FirstAsync(u => u.Url == url) ?? throw Oops.Oh($"文件不存在");
         return await _customFileProvider.DownloadFileBase64Async(sysFile);
     }
 
@@ -222,7 +222,7 @@ public class SysFileService : IDynamicApiController, ITransient
     public async Task<SysFile> GetFile([FromQuery] long id, [FromQuery] bool isClearFilter = false)
     {
         var file = isClearFilter
-            ? await _sysFileRep.CopyNew().AsQueryable().ClearFilter().FirstAsync(u => u.Id == id)
+            ? await _sysFileRep.CopyNew().AsQueryable().IgnoreTenant().FirstAsync(u => u.Id == id)
             : await _sysFileRep.CopyNew().GetByIdAsync(id);
         return file ?? throw Oops.Oh(ErrorCodeEnum.D8000);
     }
@@ -456,7 +456,7 @@ public class SysFileService : IDynamicApiController, ITransient
     public async Task<List<SysFile>> GetFileListByDataId([FromQuery] long dataId, [FromQuery] bool isClearFilter = false)
     {
         return isClearFilter
-            ? await _sysFileRep.CopyNew().AsQueryable().ClearFilter().Where(u => u.DataId == dataId).ToListAsync()
+            ? await _sysFileRep.CopyNew().AsQueryable().IgnoreTenant().Where(u => u.DataId == dataId).ToListAsync()
             : await _sysFileRep.CopyNew().GetListAsync(u => u.DataId == dataId);
     }
 
