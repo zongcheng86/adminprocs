@@ -76,4 +76,12 @@ export interface SqlSugarPagedListChatListOutput {
      * @memberof SqlSugarPagedListChatListOutput
      */
     hasNextPage?: boolean;
+
+    /**
+     * 统计数据
+     *
+     * @type {any}
+     * @memberof SqlSugarPagedListChatListOutput
+     */
+    totalInfo?: any | null;
 }

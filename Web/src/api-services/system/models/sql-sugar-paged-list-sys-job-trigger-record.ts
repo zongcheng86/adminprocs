@@ -76,4 +76,12 @@ export interface SqlSugarPagedListSysJobTriggerRecord {
      * @memberof SqlSugarPagedListSysJobTriggerRecord
      */
     hasNextPage?: boolean;
+
+    /**
+     * 统计数据
+     *
+     * @type {any}
+     * @memberof SqlSugarPagedListSysJobTriggerRecord
+     */
+    totalInfo?: any | null;
 }

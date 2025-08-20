@@ -76,4 +76,12 @@ export interface SqlSugarPagedListSysWechatPay {
      * @memberof SqlSugarPagedListSysWechatPay
      */
     hasNextPage?: boolean;
+
+    /**
+     * 统计数据
+     *
+     * @type {any}
+     * @memberof SqlSugarPagedListSysWechatPay
+     */
+    totalInfo?: any | null;
 }

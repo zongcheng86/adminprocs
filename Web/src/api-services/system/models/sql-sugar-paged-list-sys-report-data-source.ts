@@ -76,4 +76,12 @@ export interface SqlSugarPagedListSysReportDataSource {
      * @memberof SqlSugarPagedListSysReportDataSource
      */
     hasNextPage?: boolean;
+
+    /**
+     * 统计数据
+     *
+     * @type {any}
+     * @memberof SqlSugarPagedListSysReportDataSource
+     */
+    totalInfo?: any | null;
 }

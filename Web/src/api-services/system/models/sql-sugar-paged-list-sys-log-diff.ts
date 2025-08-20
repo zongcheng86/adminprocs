@@ -76,4 +76,12 @@ export interface SqlSugarPagedListSysLogDiff {
      * @memberof SqlSugarPagedListSysLogDiff
      */
     hasNextPage?: boolean;
+
+    /**
+     * 统计数据
+     *
+     * @type {any}
+     * @memberof SqlSugarPagedListSysLogDiff
+     */
+    totalInfo?: any | null;
 }

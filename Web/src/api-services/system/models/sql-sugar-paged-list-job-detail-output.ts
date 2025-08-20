@@ -76,4 +76,12 @@ export interface SqlSugarPagedListJobDetailOutput {
      * @memberof SqlSugarPagedListJobDetailOutput
      */
     hasNextPage?: boolean;
+
+    /**
+     * 统计数据
+     *
+     * @type {any}
+     * @memberof SqlSugarPagedListJobDetailOutput
+     */
+    totalInfo?: any | null;
 }

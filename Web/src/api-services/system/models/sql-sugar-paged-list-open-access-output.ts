@@ -76,4 +76,12 @@ export interface SqlSugarPagedListOpenAccessOutput {
      * @memberof SqlSugarPagedListOpenAccessOutput
      */
     hasNextPage?: boolean;
+
+    /**
+     * 统计数据
+     *
+     * @type {any}
+     * @memberof SqlSugarPagedListOpenAccessOutput
+     */
+    totalInfo?: any | null;
 }
