@@ -11,7 +11,6 @@ namespace Admin.NET.Core;
 /// </summary>
 public class HttpLoggingHandler : DelegatingHandler, ITransient
 {
-    private const string HttpName = "__HTTP_CLIENT_NAME__";
     private readonly Dictionary<string, bool> _enabledLogMap;
     private readonly SysConfigService _sysConfigService;
     private readonly IEventPublisher _eventPublisher;
@@ -35,11 +34,17 @@ public class HttpLoggingHandler : DelegatingHandler, ITransient
         if (!enabledLog) return await base.SendAsync(request, cancellationToken);
 
         // 判断当前配置日志开关
-        request.Options.TryGetValue<string>(HttpName, out var clientName);
+        request.Options.TryGetValue<string>(CommonConst.HttpRemoteClientName, out var clientName);
         if (!string.IsNullOrWhiteSpace(clientName)) enabledLog = _enabledLogMap.GetOrDefault(clientName);
         if (!enabledLog) return await base.SendAsync(request, cancellationToken);
 
         var sysLogHttp = new SysLogHttp();
+        sysLogHttp.HttpClientName = clientName;
+
+        // 获取接口描述，并移除
+        sysLogHttp.HttpApiDesc = request.Headers.FirstOrDefault(u => u.Key == CommonConst.HttpRemoteApiDescHeaderName).Value?.FirstOrDefault();
+        request.Headers.Remove(CommonConst.HttpRemoteApiDescHeaderName);
+
         sysLogHttp.HttpMethod = request.Method.Method;
         sysLogHttp.RequestUrl = request.RequestUri?.ToString();
         sysLogHttp.RequestHeaders = request.Headers.ToDictionary(u => u.Key, u => u.Value.Join(";")).ToJson();

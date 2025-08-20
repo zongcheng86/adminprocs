@@ -17,6 +17,20 @@ namespace Admin.NET.Core;
 public partial class SysLogHttp : EntityBaseId
 {
     /// <summary>
+    /// 客户端名称
+    /// </summary>
+    [SugarColumn(ColumnDescription = "客户端名称", Length = 32)]
+    [MaxLength(32)]
+    public string? HttpClientName { get; set; }
+
+    /// <summary>
+    /// 接口描述
+    /// </summary>
+    [SugarColumn(ColumnDescription = "接口描述", Length = 32)]
+    [MaxLength(32)]
+    public string? HttpApiDesc { get; set; }
+
+    /// <summary>
     /// 请求方式
     /// </summary>
     [SugarColumn(ColumnDescription = "请求方式", Length = 8)]

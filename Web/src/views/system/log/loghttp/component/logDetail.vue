@@ -10,6 +10,12 @@
 			<el-form :model="data" label-width="auto">
 				<el-tabs v-model="state.selectedTabName">
 					<el-tab-pane label="请求信息">
+						<el-form-item label="客户端">
+							{{ data.httpClientName }}
+						</el-form-item>
+						<el-form-item label="接口描述">
+							{{ data.httpApiDesc }}
+						</el-form-item>
 						<el-form-item label="请求地址">
 							{{ data.requestUrl?.indexOf('?') == -1 ? data.requestUrl : data.requestUrl?.substring(0, data.requestUrl.indexOf('?')) }}
 						</el-form-item>
