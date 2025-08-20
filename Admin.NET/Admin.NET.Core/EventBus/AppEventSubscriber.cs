@@ -19,6 +19,20 @@ public class AppEventSubscriber : IEventSubscriber, ISingleton, IDisposable
     }
 
     /// <summary>
+    /// 增加Http日志
+    /// </summary>
+    /// <param name="context"></param>
+    /// <returns></returns>
+    [EventSubscribe(nameof(CreateHttpLog))]
+    public async Task CreateHttpLog(EventHandlerExecutingContext context)
+    {
+        var db = SqlSugarSetup.ITenant.IsAnyConnection(SqlSugarConst.LogConfigId)
+            ? SqlSugarSetup.ITenant.GetConnectionScope(SqlSugarConst.LogConfigId)
+            : SqlSugarSetup.ITenant.GetConnectionScope(SqlSugarConst.MainConfigId);
+        await db.CopyNew().Insertable(context.GetPayload<SysLogHttp>()).ExecuteCommandAsync();
+    }
+
+    /// <summary>
     /// 增加异常日志
     /// </summary>
     /// <param name="context"></param>

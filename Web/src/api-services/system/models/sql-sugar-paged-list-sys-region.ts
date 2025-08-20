@@ -76,4 +76,12 @@ export interface SqlSugarPagedListSysRegion {
      * @memberof SqlSugarPagedListSysRegion
      */
     hasNextPage?: boolean;
+
+    /**
+     * 统计数据
+     *
+     * @type {any}
+     * @memberof SqlSugarPagedListSysRegion
+     */
+    totalInfo?: any | null;
 }

@@ -76,4 +76,12 @@ export interface SqlSugarPagedListSysNotice {
      * @memberof SqlSugarPagedListSysNotice
      */
     hasNextPage?: boolean;
+
+    /**
+     * 统计数据
+     *
+     * @type {any}
+     * @memberof SqlSugarPagedListSysNotice
+     */
+    totalInfo?: any | null;
 }

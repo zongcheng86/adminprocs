@@ -76,4 +76,12 @@ export interface SqlSugarPagedListPageRoleOutput {
      * @memberof SqlSugarPagedListPageRoleOutput
      */
     hasNextPage?: boolean;
+
+    /**
+     * 统计数据
+     *
+     * @type {any}
+     * @memberof SqlSugarPagedListPageRoleOutput
+     */
+    totalInfo?: any | null;
 }

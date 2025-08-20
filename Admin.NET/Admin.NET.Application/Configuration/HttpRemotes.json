@@ -1,0 +1,27 @@
+﻿{
+  "$schema": "https://gitee.com/dotnetchina/Furion/raw/v4/schemas/v4/furion-schema.json",
+
+  "HttpRemotes": {
+    "Proxy": { // 代理配置
+      "Encrypt": false,
+      "MaxRetries": 3,
+      "Address": "http://route.xiongmaodaili.com/xxxxxxxx",
+      "Account": "",
+      "Password": ""
+    },
+    "HttpBin": { // 测试接口服务配置
+      "EnabledLog": true,
+      "UseCookies": false,
+      "EnabledProxy": false,
+      "HttpName": "HTTP_BIN",
+      "BaseAddress": "http://httpbin.org/ip",
+      "Headers": {
+        "Connection": "Keep-Alive",
+        "Sec-Fetch-Mode": "cors",
+        "Sec-Fetch-Site": "same-origin",
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36"
+      },
+      "Timeout": 5
+    }
+  }
+}

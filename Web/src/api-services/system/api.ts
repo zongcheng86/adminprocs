@@ -38,6 +38,7 @@ export * from './apis/sys-job-api';
 export * from './apis/sys-ldap-api';
 export * from './apis/sys-log-diff-api';
 export * from './apis/sys-log-ex-api';
+export * from './apis/sys-log-http-api';
 export * from './apis/sys-log-msg-api';
 export * from './apis/sys-log-op-api';
 export * from './apis/sys-log-vis-api';
