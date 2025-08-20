@@ -142,6 +142,11 @@ public class ConfigConst
     public const string SysOnlineNotice = "sys_online_notice";
 
     /// <summary>
+    /// 请求日志
+    /// </summary>
+    public const string SysLogHttp = "sys_http_log";
+
+    /// <summary>
     /// 支付宝授权页面地址
     /// </summary>
     public const string AlipayAuthPageUrl = "alipay_auth_page_url_";

@@ -32,6 +32,8 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.Net;
+using System.Net.Http;
 using System.Text.Encodings.Web;
 using System.Text.Json;
 using System.Text.Json.Serialization;
@@ -317,6 +319,9 @@ public class Startup : AppStartup
         // 注册启动执行任务
         services.AddHostedService<StartHostedService>();
         services.AddHostedService<MqttHostedService>();
+
+        // 添加自定义的Http远程服务
+        services.AddHttpRemoteClientService();
     }
 
     public void Configure(IApplicationBuilder app, IWebHostEnvironment env)
