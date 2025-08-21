@@ -9,7 +9,7 @@
       "Account": "",
       "Password": ""
     },
-    "HttpBin": { // 测试接口服务配置
+    "HttpBin": { // 获取Ip
       "EnabledLog": true,
       "UseCookies": false,
       "EnabledProxy": false,
@@ -22,6 +22,17 @@
         "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36"
       },
       "Timeout": 5
+    },
+    "WorkWeixin": { // 企业微信
+      "EnabledLog": true,
+      "UseCookies": false,
+      "EnabledProxy": false,
+      "HttpName": "WORK_WEIXIN",
+      "BaseAddress": "https://qyapi.weixin.qq.com",
+      "Headers": {
+        "User-Agent": "WORK_WEIXIN"
+      },
+      "Timeout": 60
     }
   }
 }

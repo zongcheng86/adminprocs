@@ -9,7 +9,22 @@ namespace Admin.NET.Plugin.WorkWeixin.Const;
 public class WorkWeixinConst
 {
     /// <summary>
-    /// API分组名称
+    /// 企业微信缓存建
     /// </summary>
-    public const string GroupName = "WorkWeixin";
+    public const string KeyWorkWeixinToken = "work_weixin_token";
+
+    /// <summary>
+    /// 企业微信CorpId
+    /// </summary>
+    public const string WorkWeixinCorpId = "work_weixin_corp_id";
+
+    /// <summary>
+    /// 企业微信CorpSecret
+    /// </summary>
+    public const string WorkWeixinCorpSecret = "work_weixin_corp_secret";
+
+    /// <summary>
+    /// 企业微信分布式锁
+    /// </summary>
+    public const string KeyLockWorkWeixin = "dis_lock_work_weixin";
 }
