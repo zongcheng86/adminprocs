@@ -21,13 +21,7 @@
 						</el-form-item>
             <el-form-item label="Query参数" v-if="data.requestUrl?.indexOf('?') != -1">
               <el-row v-for="(value, key, index) in queryObject">
-                <el-col :span="4">
-                  <el-input :value="key" readonly>
-                </el-input>
-                </el-col>
-                <el-col :span="20">
-                  <vue-json-pretty :data="tryJsonParse(value)" showLength showIcon showSelectController />
-                </el-col>
+								<span class="query-key">{{ key }}</span> = <span class="query-value">{{ value }}</span>&
               </el-row>
             </el-form-item>
 						<el-form-item label="请求头">
@@ -90,3 +84,11 @@ defineExpose({
 	openDialog,
 });
 </script>
+<style lang="less" scoped>
+.query-value {
+	color: #13ce66;
+}
+.query-key {
+	color: #d55fde;
+}
+</style>

@@ -9,17 +9,53 @@ namespace Admin.NET.Core;
 /// <summary>
 /// 远程请求接口特性
 /// </summary>
+[SuppressSniffer]
 [AttributeUsage(AttributeTargets.Class)]
 public class HttpRemoteApiAttribute : Attribute
 {
     /// <summary>
-    /// 编码
+    /// 方法名
     /// </summary>
     [Required]
-    public string Code { get; set; }
+    public string Action { get; set; }
 
     /// <summary>
     /// 描述
     /// </summary>
+    [Required]
     public string Desc { get; set; }
+
+    /// <summary>
+    /// 请求方式
+    /// </summary>
+    [Required]
+    public HttpMethodEnum HttpMethod { get; set; } = HttpMethodEnum.Post;
+
+    /// <summary>
+    /// 参数类型
+    /// </summary>
+    public HttpParameterTypeEnum? Type { get; set; }
+}
+
+/// <summary>
+/// 远程请求接口参数类型枚举
+/// </summary>
+[SuppressSniffer]
+[Description("远程请求接口参数类型枚举")]
+public enum HttpParameterTypeEnum
+{
+    [Description("查询")]
+    Query = 1,
+
+    [Description("表单")]
+    FormData = 2,
+
+    [Description("JSON")]
+    Json = 3,
+
+    [Description("XML")]
+    Xml = 4,
+
+    [Description("自定义")]
+    Custom = 5
 }
