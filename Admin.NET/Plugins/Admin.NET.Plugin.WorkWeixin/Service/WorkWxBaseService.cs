@@ -25,6 +25,22 @@ public class WorkWxBaseService(
     IOptions<HttpRemotesOptions> options) : ITransient
 {
     /// <summary>
+    /// 获取企业微信接口凭证
+    /// </summary>
+    /// <returns></returns>
+    private async Task<string> GetTokenAsync()
+    {
+        using var disposable = sysCacheService.BeginCacheLock(WorkWeixinConst.KeyLockWorkWeixin);
+        var result = await SendAsync<TokenWorkWxInput, TokenWorkWxOutput>(new()
+        {
+            CorpId = await sysConfigService.GetConfigValueByCode(WorkWeixinConst.WorkWeixinCorpId),
+            CorpSecret = await sysConfigService.GetConfigValueByCode(WorkWeixinConst.WorkWeixinCorpSecret)
+        });
+        sysCacheService.Set(WorkWeixinConst.KeyWorkWeixinToken, result.AccessToken, TimeSpan.FromSeconds(result.ExpiresIn));
+        return result.AccessToken;
+    }
+
+    /// <summary>
     /// 发起请求
     /// </summary>
     /// <typeparam name="T">输入类型</typeparam>
@@ -33,12 +49,13 @@ public class WorkWxBaseService(
     /// <returns>返回结果</returns>
     public async Task<R> SendAsync<T, R>(T input) where R : BaseWorkWxOutput
     {
+        var opt = options.Value.WorkWeixin;
         var attr = typeof(T).GetCustomAttribute<HttpRemoteApiAttribute>();
         if (attr == null || string.IsNullOrWhiteSpace(attr.Action) || string.IsNullOrWhiteSpace(attr.Desc))
             throw Oops.Oh($"接口入参类型({typeof(T).FullName})未正确配置[HttpRemoteApi]特性");
 
         // 拼接请求地址，并设置token
-        var url = options.Value.WorkWeixin.BaseAddress + $"/cgi-bin/{attr.Action}?";
+        var url = opt.BaseAddress + $"/cgi-bin/{attr.Action}?";
         if (input is AuthWorkWxInput)
         {
             var token = sysCacheService.Get<string>(WorkWeixinConst.KeyWorkWeixinToken) ?? await GetTokenAsync();
@@ -52,9 +69,9 @@ public class WorkWxBaseService(
             {
                 HttpMethodEnum.Get => await httpRemoteService.GetAsync(
                     url + input.ToCustomJsonPropertyQueryString(),
-                    builder => builder.SetHttpOptions(options.Value.WorkWeixin, attr.Desc)),
+                    builder => builder.SetRemoteApiAttr(opt.HttpName, attr.Desc)),
                 HttpMethodEnum.Post => await httpRemoteService.PostAsync(url,
-                    builder => builder.SetHttpOptions(options.Value.WorkWeixin, attr.Desc)
+                    builder => builder.SetRemoteApiAttr(opt.HttpName, attr.Desc)
                         .SetContent(new StringContent(JSON.Serialize(input, CustomJsonPropertyConverter.Options), Encoding.UTF8, "application/json"))),
                 _ => throw Oops.Oh($"[企业微信] 不支持的请求方式{attr.HttpMethod.ToString()}：({typeof(T).FullName})"),
             };
@@ -84,28 +101,12 @@ public class WorkWxBaseService(
         {
             var resp = JSON.Deserialize<R>(responseContent, CustomJsonPropertyConverter.Options);
             if (resp?.ErrCode == 0) return resp;
-            throw Oops.Oh("[企业微信] 请求失败：" + resp?.ErrMsg);
+            throw Oops.Oh("[企业微信] " + resp?.ErrMsg);
         }
         catch (Exception ex)
         {
             Log.Error(ex.Message);
             throw Oops.Oh((ex is AppFriendlyException ? "" : "[企业微信] 序列化失败：") + ex.Message);
         }
-    }
-
-    /// <summary>
-    /// 获取企业微信接口凭证
-    /// </summary>
-    /// <returns></returns>
-    private async Task<string> GetTokenAsync()
-    {
-        using var disposable = sysCacheService.BeginCacheLock(WorkWeixinConst.KeyLockWorkWeixin);
-        var result = await SendAsync<TokenWorkWxInput, TokenWorkWxOutput>(new()
-        {
-            CorpId = await sysConfigService.GetConfigValueByCode(WorkWeixinConst.WorkWeixinCorpId),
-            CorpSecret = await sysConfigService.GetConfigValueByCode(WorkWeixinConst.WorkWeixinCorpSecret)
-        });
-        sysCacheService.Set(WorkWeixinConst.KeyWorkWeixinToken, result.AccessToken, TimeSpan.FromSeconds(result.ExpiresIn));
-        return result.AccessToken;
     }
 }
