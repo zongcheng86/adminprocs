@@ -114,7 +114,7 @@ const props = defineProps({
 	 * <g-sys-dict v-model="selectedValues" code="roles" renderAs="select" multiple multiple-model="comma" />
 	 */
 	modelValue: {
-		type: [String, Number, Boolean, Array, null] as PropType<string | number | boolean | any[] | null>,
+		type: [String, Number, Boolean, Array, null] as PropType<string | number | boolean | any[] | Nullable>,
 		default: null,
 		required: true,
 	},

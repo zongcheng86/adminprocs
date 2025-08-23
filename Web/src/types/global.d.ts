@@ -77,6 +77,12 @@ declare interface RouteToFrom<T = any> extends RouteItem {
 	children?: T[];
 }
 
+// 声明 Nullable 可空类型
+declare type Nullable = null | undefined;
+declare type NullableString = Nullable | String;
+declare type NullableNumber = Nullable | Number;
+declare type NullableBoolean = Nullable | Boolean;
+
 // 声明路由当前项类型集合
 declare type RouteItems<T extends RouteItem = any> = T[];
 
