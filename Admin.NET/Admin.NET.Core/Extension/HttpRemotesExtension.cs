@@ -34,4 +34,14 @@ public static class HttpRemotesExtension {
         }
         return services;
     }
+
+    /// <summary>
+    /// 设置Http远程服务选项
+    /// </summary>
+    public static HttpRequestBuilder SetHttpOptions(this HttpRequestBuilder builder, HttpRemoteItem option, string apiDesc = "")
+    {
+        builder.SetHttpClientName(option.HttpName);
+        builder.WithHeader(CommonConst.HttpRemoteApiDescHeaderName, apiDesc, replace:true);
+        return builder;
+    }
 }

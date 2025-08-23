@@ -7,6 +7,16 @@
 			<el-form :model="state.queryParams" ref="queryForm" :show-message="false" :inlineMessage="true" label-width="auto" style="flex: 1 1 0%">
 				<el-row :gutter="10">
 					<el-col class="mb5" :sm="12" :md="8" :lg="6" :xl="6">
+						<el-form-item label="客户端" prop="httpClientName">
+							<el-input v-model="state.queryParams.httpClientName" placeholder="请输入客户端" clearable @keyup.enter.native="handleQuery(true)" />
+						</el-form-item>
+					</el-col>
+					<el-col class="mb5" :sm="12" :md="8" :lg="6" :xl="6">
+						<el-form-item label="接口描述" prop="httpApiDesc">
+							<el-input v-model="state.queryParams.httpApiDesc" placeholder="请输入接口描述" clearable @keyup.enter.native="handleQuery(true)" />
+						</el-form-item>
+					</el-col>
+					<el-col class="mb5" :sm="12" :md="8" :lg="6" :xl="6">
 						<el-form-item label="请求方式" prop="httpMethod">
 							<el-input v-model="state.queryParams.httpMethod" placeholder="请输入请求方式" clearable @keyup.enter.native="handleQuery(true)" />
 						</el-form-item>
@@ -144,8 +154,10 @@ const options = useVxeTable<PageLogHttpOutput>(
 			// { type: 'checkbox', width: 40, fixed: 'left' },
 			{ field: 'seq', type: 'seq', title: '序号', width: 60, fixed: 'left' },
       { field: 'createTime', title: '创建时间', minWidth: 150, showOverflow: 'tooltip' },
+			{ field: 'httpClientName', title: '客户端', minWidth: 110, showOverflow: 'tooltip' },
 			{ field: 'httpMethod', title: '请求方式', minWidth: 60, showOverflow: 'tooltip' },
 			{ field: 'isSuccessStatusCode', title: '是否成功', minWidth: 60, showOverflow: 'tooltip', slots: { default: 'row_isSuccessStatusCode' } },
+			{ field: 'httpApiDesc', title: '接口描述', minWidth: 150, showOverflow: 'tooltip' },
 			{ field: 'requestUrl', title: '请求地址', minWidth: 150, align: 'left', showOverflow: 'tooltip', slots: { default: 'row_requestUrl' } },
 			{ field: 'requestHeaders', title: '请求头', minWidth: 150, showOverflow: 'tooltip' },
 			{ field: 'requestBody', title: '请求体', minWidth: 150, showOverflow: 'tooltip', slots: { default: 'row_requestBody' } },

@@ -19,6 +19,11 @@ public class ConstOutput
     public dynamic Code { get; set; }
 
     /// <summary>
+    /// 描述
+    /// </summary>
+    public string Desc { get; set; }
+
+    /// <summary>
     /// 扩展字段
     /// </summary>
     public dynamic Data { get; set; }

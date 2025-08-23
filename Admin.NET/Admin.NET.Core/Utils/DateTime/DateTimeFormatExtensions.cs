@@ -232,6 +232,56 @@ public static class DateTimeFormatExtensions
     }
 
     /// <summary>
+    /// 将 TimeSpan 格式化为 y年M月d天h小时m分钟 的字符串，值为0的单位不显示
+    /// 注意：此方法对年、月的计算是基于近似值（1年≈365.25天，1月≈30.44天），适用于显示目的，不保证绝对精确
+    /// </summary>
+    /// <param name="timeSpan">要格式化的 TimeSpan</param>
+    /// <param name="maxUnits">保留的最大时间单位数量</param>
+    /// <returns>格式化后的字符串</returns>
+    public static string FormatTimeSpanText(this TimeSpan timeSpan, int maxUnits = int.MaxValue)
+    {
+        if (timeSpan < TimeSpan.Zero) timeSpan = TimeSpan.Zero; // 确保非负
+        if (maxUnits <= 0) throw new ArgumentException("maxUnits 必须大于0", nameof(maxUnits));
+
+        long totalMinutes = (long)timeSpan.TotalMinutes;
+        if (totalMinutes == 0) return "0分钟";
+
+        // 计算年、月、日、小时、分钟
+        // 使用近似值进行计算
+        const double minutesInYear = 365 * 24 * 60;
+        const double minutesInMonth = 30 * 24 * 60; // 平均每月天数
+        const long minutesInDay = 24 * 60;
+        const long minutesInHour = 60;
+
+        int years = (int)(totalMinutes / minutesInYear);
+        totalMinutes %= (long)minutesInYear;
+
+        int months = (int)(totalMinutes / minutesInMonth);
+        totalMinutes %= (long)minutesInMonth;
+
+        int days = (int)(totalMinutes / minutesInDay);
+        totalMinutes %= minutesInDay;
+
+        int hours = (int)(totalMinutes / minutesInHour);
+        int minutes = (int)(totalMinutes % minutesInHour);
+
+        var parts = new List<string>();
+        if (years > 0) parts.Add($"{years}年");
+        if (months > 0) parts.Add($"{months}个月");
+        if (days > 0) parts.Add($"{days}天");
+        if (hours > 0) parts.Add($"{hours}小时");
+        if (minutes > 0) parts.Add($"{minutes}分钟");
+
+        // 如果指定了最大单位数量，则截取前 maxUnits 个非零单位
+        if (maxUnits < int.MaxValue && parts.Count > maxUnits)
+        {
+            parts = parts.Take(maxUnits).ToList();
+        }
+
+        return parts.Count == 0 ? "0分钟" : string.Join("", parts);
+    }
+
+    /// <summary>
     /// 时间转换简易字符串
     /// </summary>
     /// <param name="value"></param>

@@ -4,30 +4,16 @@
 //
 // 不得利用本项目从事危害国家安全、扰乱社会秩序、侵犯他人合法权益等法律法规禁止的活动！任何基于本项目二次开发而产生的一切法律纠纷和责任，我们不承担任何责任！
 
-namespace Admin.NET.Plugin.WorkWeixin.Proxy;
+namespace Admin.NET.Core;
 
 /// <summary>
-/// 新增标签输出参数
+/// 自定义Json转换字段名
 /// </summary>
-public class TagIdHttpOutput : BaseWorkOutput
+[AttributeUsage(AttributeTargets.Property)]
+public class CustomJsonPropertyAttribute(string name) : Attribute
 {
     /// <summary>
-    /// 标签Id
+    /// 序列化名称
     /// </summary>
-    [JsonProperty("tagid")]
-    [JsonPropertyName("tagid")]
-    public long? TagId { get; set; }
-}
-
-/// <summary>
-/// 标签列表输出参数
-/// </summary>
-public class TagListHttpOutput : BaseWorkOutput
-{
-    /// <summary>
-    /// 标签Id
-    /// </summary>
-    [JsonProperty("taglist")]
-    [JsonPropertyName("taglist")]
-    public List<TagHttpInput> TagList { get; set; }
+    public string Name { get; } = name;
 }

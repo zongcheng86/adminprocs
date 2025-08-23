@@ -64,6 +64,7 @@ public class SysConstService : IDynamicApiController, ITransient
                     .Select(u => new ConstOutput
                     {
                         Name = u.Name,
+                        Desc = u.GetCustomAttribute<DescriptionAttribute>()?.Description,
                         Code = isEnum ? (int)u.GetValue(BindingFlags.Instance)! : u.GetValue(BindingFlags.Instance)
                     }).ToList();
                 _sysCacheService.Set(key, constList);

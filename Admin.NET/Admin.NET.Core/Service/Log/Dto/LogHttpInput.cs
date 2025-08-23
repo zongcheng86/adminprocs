@@ -88,6 +88,16 @@ public class PageLogHttpInput : BasePageInput
     public string SearchKey { get; set; }
 
     /// <summary>
+    /// 客户端名称
+    /// </summary>
+    public string HttpClientName { get; set; }
+
+    /// <summary>
+    /// 请求接口描述
+    /// </summary>
+    public string HttpApiDesc { get; set; }
+
+    /// <summary>
     /// 请求方式
     /// </summary>
     public string HttpMethod { get; set; }

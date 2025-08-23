@@ -55,7 +55,28 @@ public static partial class ObjectExtension
     /// <returns></returns>
     public static string ToQueryString(this Dictionary<string, string> dict, bool urlEncode = true)
     {
-        return string.Join("&", dict.Select(p => $"{(urlEncode ? p.Key?.UrlEncode() : "")}={(urlEncode ? p.Value?.UrlEncode() : "")}"));
+        return string.Join("&", dict.Select(p => $"{(urlEncode ? p.Key?.UrlEncode() : p.Key)}={(urlEncode ? p.Value?.UrlEncode() : p.Value)}"));
+    }
+
+    /// <summary>
+    /// 根据[CustomJsonProperty]特性转换属性为Query参数
+    /// </summary>
+    /// <param name="obj"></param>
+    /// <param name="urlEncode"></param>
+    /// <returns></returns>
+    public static string ToCustomJsonPropertyQueryString(this object obj, bool urlEncode = true)
+    {
+        var properties = obj.GetType().GetProperties();
+        return string.Join("&", properties.Select(p =>
+        {
+            var name = p.GetCustomAttribute<CustomJsonPropertyAttribute>()?.Name ?? p.Name.ToFirstLetterLowerCase();
+            var val = p.GetValue(obj)?.ToString();
+            if (!urlEncode) return $"{name}={val}";
+
+            val = val?.UrlEncode();
+            name = name?.UrlEncode();
+            return $"{name}={val}";
+        }));
     }
 
     /// <summary>
