@@ -203,6 +203,7 @@ public class SysEnumService : IDynamicApiController, ITransient
             Remark = u.TypeRemark,
             Status = StatusEnum.Enable,
             SysFlag = YesNoEnum.Y,
+            IsEnum = YesNoEnum.Y
         }).ToList();
 
         // 新增字典数据
@@ -218,6 +219,7 @@ public class SysEnumService : IDynamicApiController, ITransient
                 Remark = t2.Remark,
                 OrderNo = u.Value + OrderOffset,
                 TagType = u.Theme != "" ? u.Theme : DefaultTagType,
+                IsEnum = YesNoEnum.Y
             }).ToList()
         }).SelectMany(x => x.Data).ToList();
 
@@ -253,6 +255,7 @@ public class SysEnumService : IDynamicApiController, ITransient
             var updatedDictType = value;
             updatedDictType.Name = e.TypeDescribe;
             updatedDictType.Remark = e.TypeRemark;
+            updatedDictType.IsEnum = YesNoEnum.Y;
             updatedSysDictTypes.Add(updatedDictType);
             var updatedDictData = updatedDictType.Children.Where(u => u.DictTypeId == updatedDictType.Id).ToList();
 
@@ -267,6 +270,7 @@ public class SysEnumService : IDynamicApiController, ITransient
                     dictData.Value = enumData.Value.ToString();
                     dictData.OrderNo = enumData.Value + OrderOffset;
                     dictData.TagType = enumData.Theme != "" ? enumData.Theme : dictData.TagType != "" ? dictData.TagType : DefaultTagType;
+                    dictData.IsEnum = YesNoEnum.Y;
                     updatedSysDictData.Add(dictData);
                 }
             }
@@ -288,6 +292,7 @@ public class SysEnumService : IDynamicApiController, ITransient
                         Remark = updatedDictType.Remark,
                         OrderNo = enumData.Value + OrderOffset,
                         TagType = enumData.Theme != "" ? enumData.Theme : DefaultTagType,
+                        IsEnum = YesNoEnum.Y
                     };
                     dictData.TagType = enumData.Theme != "" ? enumData.Theme : dictData.TagType != "" ? dictData.TagType : DefaultTagType;
                     newSysDictData.Add(dictData);

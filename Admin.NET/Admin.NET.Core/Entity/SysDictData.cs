@@ -95,4 +95,13 @@ public partial class SysDictData : EntityBase
     /// </summary>
     [SugarColumn(ColumnDescription = "状态", DefaultValue = "1")]
     public StatusEnum Status { get; set; } = StatusEnum.Enable;
+
+    /// <summary>
+    /// 是否是枚举转换字典（Y-是，N-否）
+    /// </summary>
+    /// <remarks>
+    /// 这里为Y时，导出种子数据时不导出这些记录，如果有其它由代码自动生成的字典数据，也可以借用这个字段来处理。
+    /// </remarks>
+    [SugarColumn(ColumnDescription = "是否是枚举转换字典", DefaultValue = "2")]
+    public virtual YesNoEnum IsEnum { get; set; } = YesNoEnum.N;
 }
