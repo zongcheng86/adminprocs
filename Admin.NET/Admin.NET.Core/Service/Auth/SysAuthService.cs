@@ -233,16 +233,23 @@ public class SysAuthService : IDynamicApiController, ITransient
         var accessToken = JWTEncryption.Encrypt(new Dictionary<string, object>
         {
             { ClaimConst.UserId, user.Id },
-            { ClaimConst.TenantId, user.TenantId },
-            { ClaimConst.Account, user.Account },
-            { ClaimConst.RealName, user.RealName },
-            { ClaimConst.AccountType, user.AccountType },
-            { ClaimConst.OrgId, user.OrgId },
-            { ClaimConst.OrgName, user.SysOrg?.Name },
-            { ClaimConst.OrgType, user.SysOrg?.Type },
-            { ClaimConst.OrgLevel, user.SysOrg?.Level },
             { ClaimConst.TokenVersion, user.TokenVersion },
         }, tokenExpire);
+
+        // 缓存用户Session
+        _userManager.SetSession(new()
+        {
+            UserId = user.Id,
+            TenantId = user.TenantId,
+            Account = user.Account,
+            RealName = user.RealName,
+            AccountType = user.AccountType,
+            OrgId = user.OrgId,
+            OrgName = user.SysOrg?.Name,
+            OrgType = user.SysOrg?.Type,
+            OrgLevel = user.SysOrg?.Level,
+            TokenVersion = user.TokenVersion,
+        }, TimeSpan.FromMinutes(tokenExpire));
 
         // 生成刷新Token令牌
         var refreshTokenExpire = await _sysConfigService.GetRefreshTokenExpire();
@@ -281,10 +288,10 @@ public class SysAuthService : IDynamicApiController, ITransient
     }
 
     /// <summary>
-    /// 获取登录账号 🔖
+    /// 获取当前登陆用户信息 🔖
     /// </summary>
     /// <returns></returns>
-    [DisplayName("获取登录账号")]
+    [DisplayName("获取当前登陆用户信息")]
     public virtual async Task<LoginUserOutput> GetUserInfo()
     {
         var user = await _sysUserRep.GetByIdAsync(_userManager.UserId) ?? throw Oops.Oh(ErrorCodeEnum.D1011).StatusCode(401);
@@ -348,16 +355,18 @@ public class SysAuthService : IDynamicApiController, ITransient
     {
         var httpContext = _httpContextAccessor.HttpContext ?? throw Oops.Oh(ErrorCodeEnum.D1016);
 
-        var accessToken = httpContext.Request.Headers.Authorization.ToString();
-        if (string.IsNullOrWhiteSpace(accessToken) || string.IsNullOrWhiteSpace(_userManager.Account))
+        var userId = httpContext.User.FindFirst(ClaimConst.UserId)?.Value;
+        var version = httpContext.User.FindFirst(ClaimConst.TokenVersion)?.Value;
+        if (string.IsNullOrWhiteSpace(userId) || string.IsNullOrWhiteSpace(version) || string.IsNullOrWhiteSpace(_userManager.Account))
             throw Oops.Oh(ErrorCodeEnum.D1011);
 
         // 写入Token黑名单
         var tokenExpire = await _sysConfigService.GetTokenExpire();
-        _sysCacheService.Set($"{CacheConst.KeyTokenBlacklist}:{accessToken}", _userManager.Account, TimeSpan.FromMinutes(tokenExpire));
+        _sysCacheService.Set($"{CacheConst.KeyTokenBlacklist}:{userId}:{version}", _userManager.Account, TimeSpan.FromMinutes(tokenExpire));
 
         // 发布系统退出事件
         await _eventPublisher.PublishAsync(UserEventTypeEnum.Logout, _userManager);
+        _userManager.RemoveSession(_userManager.UserId);
 
         // 退出Swagger/设置无效Token响应头
         _httpContextAccessor.HttpContext.SignoutToSwagger();

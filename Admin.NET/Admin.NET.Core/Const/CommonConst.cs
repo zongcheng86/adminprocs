@@ -15,6 +15,7 @@ public class CommonConst
     /// <summary>
     /// 系统管理员角色编码
     /// </summary>
+    [Description("系统管理员角色编码")]
     public const string SysAdminRole = "sys_admin";
 
     /// <summary>

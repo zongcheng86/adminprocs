@@ -6,16 +6,25 @@
 
 using Microsoft.AspNetCore.Http;
 
-namespace Admin.NET.Application.Service.App;
+namespace Admin.NET.Application;
 
-public class AppUserManager : UserManager
+/// <summary>
+/// 业务层用户Session管理
+/// </summary>
+/// <param name="sysCacheService"></param>
+/// <param name="httpContextAccessor"></param>
+public class AppUserManager(
+    SysCacheService sysCacheService,
+    IHttpContextAccessor httpContextAccessor)
+    : UserManager(sysCacheService, httpContextAccessor)
 {
-    private readonly IHttpContextAccessor _httpContextAccessor;
+    // 扩展属性
+}
 
-    public AppUserManager(IHttpContextAccessor httpContextAccessor) : base(httpContextAccessor)
-    {
-        _httpContextAccessor = httpContextAccessor;
-    }
-
+/// <summary>
+/// 用户会话信息
+/// </summary>
+public partial class UserSessionDao
+{
     // 扩展属性
 }

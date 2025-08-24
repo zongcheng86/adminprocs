@@ -13,21 +13,22 @@ namespace Admin.NET.Core.Service;
 public class SysWxOpenService : IDynamicApiController, ITransient
 {
     private readonly SqlSugarRepository<SysOAuthUser> _sysOAuthUserRep;
-    private readonly SysConfigService _sysConfigService;
+    private readonly SysAuthService _sysAuthService;
     private readonly WechatApiClient _wechatApiClient;
     private readonly SysFileService _sysFileService;
     private readonly WechatApiClientFactory _wechatApiClientFactory;
 
-    public SysWxOpenService(SqlSugarRepository<SysOAuthUser> sysOAuthUserRep,
-        SysConfigService sysConfigService,
+    public SysWxOpenService(
+        SqlSugarRepository<SysOAuthUser> sysOAuthUserRep,
+        SysAuthService sysAuthService,
         WechatApiClientFactory wechatApiClientFactory,
         SysFileService sysFileService)
     {
         _sysOAuthUserRep = sysOAuthUserRep;
-        _sysConfigService = sysConfigService;
-        _wechatApiClient = wechatApiClientFactory.CreateWxOpenClient();
+        _sysAuthService = sysAuthService;
         _sysFileService = sysFileService;
         _wechatApiClientFactory = wechatApiClientFactory;
+        _wechatApiClient = wechatApiClientFactory.CreateWxOpenClient();
     }
 
     /// <summary>
@@ -119,17 +120,14 @@ public class SysWxOpenService : IDynamicApiController, ITransient
     [DisplayName("微信小程序登录OpenId")]
     public async Task<dynamic> WxOpenIdLogin(WxOpenIdLoginInput input)
     {
-        var wxUser = await _sysOAuthUserRep.GetFirstAsync(p => p.OpenId == input.OpenId) ?? throw Oops.Oh("微信小程序登录失败");
-        var tokenExpire = await _sysConfigService.GetTokenExpire();
+        var wxUser = await _sysOAuthUserRep.AsQueryable().Includes(u => u.SysUser, u => u.SysOrg).FirstAsync(p => p.OpenId == input.OpenId) ?? throw Oops.Oh("微信小程序登录失败");
+        if (wxUser.SysUser == null) throw Oops.Oh("微信未关联该用户");
+
+        var tokenInfo = await _sysAuthService.CreateToken(wxUser.SysUser, LoginModeEnum.APP);
         return new
         {
             wxUser.Avatar,
-            accessToken = JWTEncryption.Encrypt(new Dictionary<string, object>
-            {
-                { ClaimConst.UserId, wxUser.Id },
-                { ClaimConst.RealName, wxUser.NickName },
-                { ClaimConst.LoginMode, LoginModeEnum.APP },
-            }, tokenExpire)
+            accessToken = tokenInfo.AccessToken
         };
     }
 

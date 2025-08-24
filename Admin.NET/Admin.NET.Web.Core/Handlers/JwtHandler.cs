@@ -23,6 +23,7 @@ namespace Admin.NET.Web.Core
     public class JwtHandler : AppAuthorizeHandler
     {
         private readonly IServiceProvider _serviceProvider;
+        private static readonly Lazy<UserManager> _userManager = new(() => App.GetService<UserManager>());
 
         public JwtHandler(IServiceProvider serviceProvider)
         {
@@ -50,6 +51,7 @@ namespace Admin.NET.Web.Core
             else
             {
                 context.Fail(new AuthorizationFailureReason(this, "登录已过期，请重新登录。"));
+                context.StatusCode(StatusCodes.Status401Unauthorized);
                 var currentHttpContext = context.GetCurrentHttpContext();
                 // 跳过签名 SignatureAuthentication 引发的失败
                 if (currentHttpContext.Items.ContainsKey(SignatureAuthenticationDefaults.AuthenticateFailMsgKey)) return;
@@ -58,16 +60,17 @@ namespace Admin.NET.Web.Core
             }
 
             // 验证Token黑名单
-            var accessToken = httpContext.Request.Headers.Authorization.ToString();
-            if (sysCacheService.ExistKey($"{CacheConst.KeyTokenBlacklist}:{accessToken}"))
+            var userId = httpContext.User.FindFirst(ClaimConst.UserId)?.Value;
+            var version = httpContext.User.FindFirst(ClaimConst.TokenVersion)?.Value;
+            if (sysCacheService.ExistKey($"{CacheConst.KeyTokenBlacklist}:{userId}:{version}") || !sysCacheService.ExistKey($"{CacheConst.KeyUserSession}{userId}"))
             {
                 context.Fail(new AuthorizationFailureReason(this, "令牌已失效，请重新登录。"));
+                context.StatusCode(StatusCodes.Status401Unauthorized);
                 context.GetCurrentHttpContext().SignoutToSwagger();
                 return;
             }
 
             // 验证Token版本号
-            var userId = httpContext.User.FindFirst(ClaimConst.UserId)?.Value;
             var tokenVersion1 = httpContext.User.FindFirst(ClaimConst.TokenVersion)?.Value;
             var tokenVersion2 = sysCacheService.Get<string>($"{CacheConst.KeyUserToken}{userId}");
             if (string.IsNullOrWhiteSpace(tokenVersion2) && !string.IsNullOrWhiteSpace(userId))
@@ -77,6 +80,7 @@ namespace Admin.NET.Web.Core
                 if (user == null || user.Status == StatusEnum.Disable)
                 {
                     context.Fail(new AuthorizationFailureReason(this, "账号不存在或已被停用，请联系管理员。"));
+                    context.StatusCode(StatusCodes.Status401Unauthorized);
                     context.GetCurrentHttpContext().SignoutToSwagger();
                     return;
                 }
@@ -86,18 +90,20 @@ namespace Admin.NET.Web.Core
             if (string.IsNullOrWhiteSpace(tokenVersion1) || tokenVersion1 != tokenVersion2)
             {
                 context.Fail(new AuthorizationFailureReason(this, "令牌已失效，请重新登录。"));
+                context.StatusCode(StatusCodes.Status401Unauthorized);
                 context.GetCurrentHttpContext().SignoutToSwagger();
                 return;
             }
 
             // 验证租户有效期
-            var tenantId = httpContext.User.FindFirst(ClaimConst.TenantId)?.Value;
+            var tenantId = _userManager.Value.TenantId?.ToString();
             if (!string.IsNullOrWhiteSpace(tenantId))
             {
                 var tenant = sysCacheService.Get<List<SysTenant>>(CacheConst.KeyTenant)?.FirstOrDefault(u => u.Id == long.Parse(tenantId));
                 if (tenant != null && tenant.ExpirationTime != null && DateTime.Now > tenant.ExpirationTime)
                 {
                     context.Fail(new AuthorizationFailureReason(this, "租户已过期，请联系管理员。"));
+                    context.StatusCode(StatusCodes.Status401Unauthorized);
                     context.GetCurrentHttpContext().SignoutToSwagger();
                 }
             }
@@ -117,7 +123,7 @@ namespace Admin.NET.Web.Core
         private static async Task<bool> CheckAuthorizeAsync(DefaultHttpContext httpContext)
         {
             // 排除超管权限判断
-            if (App.User.FindFirst(ClaimConst.AccountType)?.Value == ((int)AccountTypeEnum.SuperAdmin).ToString())
+            if (_userManager.Value?.AccountType == AccountTypeEnum.SuperAdmin)
                 return true;
 
             var serviceScope = httpContext.RequestServices.CreateScope();
@@ -126,7 +132,7 @@ namespace Admin.NET.Web.Core
             var path = httpContext.Request.Path.ToString();
 
             // 移动端接口权限判断
-            if (App.User.FindFirst(ClaimConst.LoginMode)?.Value == ((int)LoginModeEnum.APP).ToString())
+            if (_userManager.Value?.LoginMode == LoginModeEnum.APP)
             {
                 var appApiList = serviceScope.ServiceProvider.GetRequiredService<SysCommonService>().GetAppApiList();
                 return appApiList.Exists(u => path.EndsWith(u, StringComparison.CurrentCultureIgnoreCase));

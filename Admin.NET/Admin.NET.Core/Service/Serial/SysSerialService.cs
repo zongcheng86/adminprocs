@@ -172,7 +172,7 @@ public class SysSerialService : IDynamicApiController, ITransient
     public async Task<string> NextSeqNo(SerialTypeEnum? type, bool isGlobal = false, bool isTran = true)
     {
         // 获取租户Id, 以及分布式锁缓存键名
-        long tenantId = isGlobal ? SqlSugarConst.DefaultTenantId : _userManager.TenantId;
+        long? tenantId = isGlobal ? SqlSugarConst.DefaultTenantId : _userManager.TenantId;
         string cacheKey = $"{CacheConst.KeySerialLock}:{tenantId}:{type}";
 
         // 获取分布式锁

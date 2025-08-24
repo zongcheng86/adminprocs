@@ -24,6 +24,7 @@ public class AppAuthService : IDynamicApiController, ITransient
     private readonly SysRoleService _sysRoleService;
     private readonly SysOnlineUserService _sysOnlineUserService;
     private readonly SysConfigService _sysConfigService;
+    private readonly SysAuthService _sysAuthService;
     private readonly ICaptcha _captcha;
     private readonly SysCacheService _sysCacheService;
 
@@ -33,9 +34,11 @@ public class AppAuthService : IDynamicApiController, ITransient
         SysRoleService sysRoleService,
         SysOnlineUserService sysOnlineUserService,
         SysConfigService sysConfigService,
+        SysAuthService sysAuthService,
         ICaptcha captcha,
         SysCacheService sysCacheService)
     {
+        _sysAuthService = sysAuthService;
         _appUserManager = appUserManager;
         _sysUserRep = sysUserRep;
         _httpContextAccessor = httpContextAccessor;
@@ -100,8 +103,7 @@ public class AppAuthService : IDynamicApiController, ITransient
 
         // 登录成功则清空密码错误次数
         _sysCacheService.Remove(keyPasswordErrorTimes);
-
-        return await CreateToken(user);
+        return await _sysAuthService.CreateToken(user, LoginModeEnum.APP);
     }
 
     /// <summary>
@@ -149,61 +151,14 @@ public class AppAuthService : IDynamicApiController, ITransient
         // 账号是否存在
         var user = await _sysUserRep.AsQueryable().Includes(u => u.SysOrg).IgnoreTenant().FirstAsync(u => u.Phone.Equals(input.Phone));
         _ = user ?? throw Oops.Oh(ErrorCodeEnum.D0009);
-
-        return await CreateToken(user);
+        return await _sysAuthService.CreateToken(user, LoginModeEnum.APP);
     }
 
     /// <summary>
-    /// 生成Token令牌 🔖
-    /// </summary>
-    /// <param name="user"></param>
-    /// <param name="loginMode"></param>
-    /// <returns></returns>
-    [NonAction]
-    public virtual async Task<LoginOutput> CreateToken(SysUser user, LoginModeEnum loginMode = LoginModeEnum.APP)
-    {
-        // 单用户登录
-        await _sysOnlineUserService.SingleLogin(user.Id, loginMode);
-
-        // 生成Token令牌
-        var tokenExpire = await _sysConfigService.GetTokenExpire();
-        var accessToken = JWTEncryption.Encrypt(new Dictionary<string, object>
-        {
-            { AppClaimConst.UserId, user.Id },
-            { AppClaimConst.TenantId, user.TenantId },
-            { AppClaimConst.Account, user.Account },
-            { AppClaimConst.RealName, user.RealName },
-            { AppClaimConst.AccountType, user.AccountType },
-            { AppClaimConst.OrgId, user.OrgId },
-            { AppClaimConst.OrgName, user.SysOrg?.Name },
-            { AppClaimConst.OrgType, user.SysOrg?.Type },
-            { AppClaimConst.OrgLevel, user.SysOrg?.Level },
-            { ClaimConst.LoginMode, loginMode },
-            { ClaimConst.TokenVersion, user.TokenVersion },
-        }, tokenExpire);
-
-        // 生成刷新Token令牌
-        var refreshTokenExpire = await _sysConfigService.GetRefreshTokenExpire();
-        var refreshToken = JWTEncryption.GenerateRefreshToken(accessToken, refreshTokenExpire);
-
-        // 设置响应报文头
-        _httpContextAccessor.HttpContext.SetTokensOfResponseHeaders(accessToken, refreshToken);
-
-        // 缓存用户Token版本
-        _sysCacheService.Set($"{CacheConst.KeyUserToken}{user.Id}", $"{user.TokenVersion}");
-
-        return new LoginOutput
-        {
-            AccessToken = accessToken,
-            RefreshToken = refreshToken
-        };
-    }
-
-    /// <summary>
-    /// 获取登录账号 🔖
+    /// 获取当前登陆用户信息 🔖
     /// </summary>
     /// <returns></returns>
-    [DisplayName("获取登录账号")]
+    [DisplayName("获取当前登陆用户信息")]
     public virtual async Task<LoginUserOutput> GetUserInfo()
     {
         var user = await _sysUserRep.GetByIdAsync(_appUserManager.UserId) ?? throw Oops.Oh(ErrorCodeEnum.D1011).StatusCode(401);
@@ -261,6 +216,7 @@ public class AppAuthService : IDynamicApiController, ITransient
         if (string.IsNullOrWhiteSpace(_appUserManager.Account))
             throw Oops.Oh(ErrorCodeEnum.D1011);
 
+        _appUserManager.RemoveSession(_appUserManager.UserId);
         _httpContextAccessor.HttpContext.SignoutToSwagger();
     }
 

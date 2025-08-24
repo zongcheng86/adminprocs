@@ -12,7 +12,7 @@ namespace Admin.NET.Core;
 [SugarTable(null, "系统消息日志表")]
 [SysTable]
 [LogTable]
-public partial class SysLogMsg : EntityTenant
+public partial class SysLogMsg : EntityTenantId
 {
     /// <summary>
     /// 消息类型
@@ -125,4 +125,23 @@ public partial class SysLogMsg : EntityTenant
     [SugarColumn(ColumnDescription = "发送者设备", Length = 256)]
     [MaxLength(256)]
     public string? SendDevice { get; set; }
+
+    /// <summary>
+    /// 创建时间
+    /// </summary>
+    [SugarColumn(ColumnDescription = "创建时间", IsNullable = true, IsOnlyIgnoreUpdate = true)]
+    public virtual DateTime CreateTime { get; set; }
+
+    /// <summary>
+    /// 创建者Id
+    /// </summary>
+    [OwnerUser]
+    [SugarColumn(ColumnDescription = "创建者Id", IsOnlyIgnoreUpdate = true)]
+    public virtual long? CreateUserId { get; set; }
+
+    /// <summary>
+    /// 创建者姓名
+    /// </summary>
+    [SugarColumn(ColumnDescription = "创建者姓名", Length = 64, IsOnlyIgnoreUpdate = true)]
+    public virtual string? CreateUserName { get; set; }
 }

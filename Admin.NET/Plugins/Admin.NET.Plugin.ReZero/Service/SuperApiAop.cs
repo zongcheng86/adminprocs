@@ -18,6 +18,7 @@ namespace Admin.NET.Plugin.ReZero.Service;
 /// </summary>
 public class SuperApiAop : DefaultSuperApiAop
 {
+    private static readonly Lazy<UserManager> _userManager = new(() => App.GetService<UserManager>());
     public override async Task OnExecutingAsync(InterfaceContext aopContext)
     {
         ////if (aopContext.InterfaceType == InterfaceType.DynamicApi)
@@ -59,13 +60,6 @@ public class SuperApiAop : DefaultSuperApiAop
         var api = aopContext.InterfaceInfo;
         var context = aopContext.HttpContext;
 
-        var accessToken = context.Request.Headers.Authorization.ToString();
-        if (!string.IsNullOrWhiteSpace(accessToken) && accessToken.StartsWith("Bearer "))
-            accessToken = accessToken.Replace("Bearer ", "");
-        var claims = JWTEncryption.ReadJwtToken(accessToken)?.Claims;
-        var userName = claims?.FirstOrDefault(u => u.Type == ClaimConst.Account)?.Value;
-        var realName = claims?.FirstOrDefault(u => u.Type == ClaimConst.RealName)?.Value;
-
         var paths = api.Url.Split('/');
         var actionName = paths[paths.Length - 1];
 
@@ -86,13 +80,13 @@ public class SuperApiAop : DefaultSuperApiAop
             {
                 new
                 {
-                    type = ClaimConst.Account,
-                    value = userName
+                    type = _userManager.Value?.Account,
+                    value = _userManager.Value?.RealName
                 },
                 new
                 {
-                    type = ClaimConst.RealName,
-                    value = realName
+                    type = _userManager.Value?.RealName,
+                    value = _userManager.Value?.RealName
                 },
             },
             exception = aopContext.Exception == null ? null : JSON.Serialize(aopContext.Exception)
