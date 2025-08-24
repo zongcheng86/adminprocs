@@ -36,12 +36,14 @@ public static class HttpRemotesExtension {
     }
 
     /// <summary>
-    /// 设置Http远程服务选项
+    /// 携带接口描述相关属性
     /// </summary>
-    public static HttpRequestBuilder SetHttpOptions(this HttpRequestBuilder builder, HttpRemoteItem option, string apiDesc = "")
+    /// <param name="builder"></param>
+    /// <param name="httpName"></param>
+    /// <param name="desc"></param>
+    /// <returns></returns>
+    public static HttpRequestBuilder SetRemoteApiAttr(this HttpRequestBuilder builder, string httpName, string desc = "")
     {
-        builder.SetHttpClientName(option.HttpName);
-        builder.WithHeader(CommonConst.HttpRemoteApiDescHeaderName, apiDesc, replace:true);
-        return builder;
+        return HttpLoggingHandler.SetRemoteApiAttr(builder, httpName, desc);
     }
 }

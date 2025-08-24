@@ -38,6 +38,7 @@ public class HttpLoggingHandler : DelegatingHandler, ITransient
         if (!string.IsNullOrWhiteSpace(clientName)) enabledLog = _enabledLogMap.GetOrDefault(clientName);
         if (!enabledLog) return await base.SendAsync(request, cancellationToken);
 
+        var stopWatch = Stopwatch.StartNew();
         var sysLogHttp = new SysLogHttp();
         sysLogHttp.HttpClientName = clientName;
 
@@ -48,20 +49,17 @@ public class HttpLoggingHandler : DelegatingHandler, ITransient
         sysLogHttp.HttpMethod = request.Method.Method;
         sysLogHttp.RequestUrl = request.RequestUri?.ToString();
         sysLogHttp.RequestHeaders = request.Headers.ToDictionary(u => u.Key, u => u.Value.Join(";")).ToJson();
-
         if (request.Content != null) sysLogHttp.RequestBody = await request.Content.ReadAsStringAsync(cancellationToken);
 
         sysLogHttp.StartTime = DateTime.Now;
-        var stopWatch = Stopwatch.StartNew();
         try
         {
             var response = await base.SendAsync(request, cancellationToken);
             stopWatch.Stop();
             sysLogHttp.EndTime = DateTime.Now;
+            sysLogHttp.StatusCode = response.StatusCode;
             sysLogHttp.ResponseHeaders = response.Headers.ToDictionary(u => u.Key, u => u.Value.Join(";")).ToJson();
             sysLogHttp.IsSuccessStatusCode = response.IsSuccessStatusCode ? YesNoEnum.Y : YesNoEnum.N;
-            sysLogHttp.StatusCode = response.StatusCode;
-
             sysLogHttp.ResponseBody = await response.Content.ReadAsStringAsync(cancellationToken);
             return response;
         }
@@ -78,5 +76,19 @@ public class HttpLoggingHandler : DelegatingHandler, ITransient
             sysLogHttp.Elapsed = stopWatch.ElapsedMilliseconds;
             await _eventPublisher.PublishAsync(nameof(AppEventSubscriber.CreateHttpLog), sysLogHttp, cancellationToken);
         }
+    }
+
+    /// <summary>
+    /// 设置接口描述相关属性
+    /// </summary>
+    /// <param name="builder"></param>
+    /// <param name="httpName"></param>
+    /// <param name="desc"></param>
+    /// <returns></returns>
+    public static HttpRequestBuilder SetRemoteApiAttr(HttpRequestBuilder builder, string httpName, string desc = "")
+    {
+        builder.WithHeader(CommonConst.HttpRemoteApiDescHeaderName, desc, replace:true);
+        builder.SetHttpClientName(httpName);
+        return builder;
     }
 }
