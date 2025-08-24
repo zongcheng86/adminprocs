@@ -12,7 +12,7 @@ namespace Admin.NET.Core;
 [SugarTable(null, "系统访问日志表")]
 [SysTable]
 [LogTable]
-public partial class SysLogVis : EntityTenant
+public partial class SysLogVis : EntityTenantId
 {
     /// <summary>
     /// 模块名称
@@ -113,4 +113,24 @@ public partial class SysLogVis : EntityTenant
     [SugarColumn(ColumnDescription = "真实姓名", Length = 32)]
     [MaxLength(32)]
     public string? RealName { get; set; }
+
+    /// <summary>
+    /// 创建时间
+    /// </summary>
+    [SugarColumn(ColumnDescription = "创建时间", IsOnlyIgnoreUpdate = true)]
+    public virtual DateTime CreateTime { get; set; }
+
+    /// <summary>
+    /// 创建者Id
+    /// </summary>
+    [OwnerUser]
+    [SugarColumn(ColumnDescription = "创建者Id", IsOnlyIgnoreUpdate = true)]
+    public virtual long? CreateUserId { get; set; }
+
+    /// <summary>
+    /// 创建者姓名
+    /// </summary>
+    [SugarColumn(ColumnDescription = "创建者姓名", Length = 64, IsOnlyIgnoreUpdate = true)]
+    public virtual string? CreateUserName { get; set; }
+
 }
