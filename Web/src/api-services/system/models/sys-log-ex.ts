@@ -30,62 +30,6 @@ export interface SysLogEx {
     id?: number;
 
     /**
-     * 创建时间
-     *
-     * @type {Date}
-     * @memberof SysLogEx
-     */
-    createTime?: Date;
-
-    /**
-     * 更新时间
-     *
-     * @type {Date}
-     * @memberof SysLogEx
-     */
-    updateTime?: Date | null;
-
-    /**
-     * 创建者Id
-     *
-     * @type {number}
-     * @memberof SysLogEx
-     */
-    createUserId?: number | null;
-
-    /**
-     * 创建者姓名
-     *
-     * @type {string}
-     * @memberof SysLogEx
-     */
-    createUserName?: string | null;
-
-    /**
-     * 修改者Id
-     *
-     * @type {number}
-     * @memberof SysLogEx
-     */
-    updateUserId?: number | null;
-
-    /**
-     * 修改者姓名
-     *
-     * @type {string}
-     * @memberof SysLogEx
-     */
-    updateUserName?: string | null;
-
-    /**
-     * 软删除
-     *
-     * @type {boolean}
-     * @memberof SysLogEx
-     */
-    isDelete?: boolean;
-
-    /**
      * 租户Id
      *
      * @type {number}
@@ -210,6 +154,30 @@ export interface SysLogEx {
      * @memberof SysLogEx
      */
     realName?: string | null;
+
+    /**
+     * 创建时间
+     *
+     * @type {Date}
+     * @memberof SysLogEx
+     */
+    createTime?: Date;
+
+    /**
+     * 创建者Id
+     *
+     * @type {number}
+     * @memberof SysLogEx
+     */
+    createUserId?: number | null;
+
+    /**
+     * 创建者姓名
+     *
+     * @type {string}
+     * @memberof SysLogEx
+     */
+    createUserName?: string | null;
 
     /**
      * 请求方式

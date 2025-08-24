@@ -30,62 +30,6 @@ export interface SysLogVis {
     id?: number;
 
     /**
-     * 创建时间
-     *
-     * @type {Date}
-     * @memberof SysLogVis
-     */
-    createTime?: Date;
-
-    /**
-     * 更新时间
-     *
-     * @type {Date}
-     * @memberof SysLogVis
-     */
-    updateTime?: Date | null;
-
-    /**
-     * 创建者Id
-     *
-     * @type {number}
-     * @memberof SysLogVis
-     */
-    createUserId?: number | null;
-
-    /**
-     * 创建者姓名
-     *
-     * @type {string}
-     * @memberof SysLogVis
-     */
-    createUserName?: string | null;
-
-    /**
-     * 修改者Id
-     *
-     * @type {number}
-     * @memberof SysLogVis
-     */
-    updateUserId?: number | null;
-
-    /**
-     * 修改者姓名
-     *
-     * @type {string}
-     * @memberof SysLogVis
-     */
-    updateUserName?: string | null;
-
-    /**
-     * 软删除
-     *
-     * @type {boolean}
-     * @memberof SysLogVis
-     */
-    isDelete?: boolean;
-
-    /**
      * 租户Id
      *
      * @type {number}
@@ -210,4 +154,28 @@ export interface SysLogVis {
      * @memberof SysLogVis
      */
     realName?: string | null;
+
+    /**
+     * 创建时间
+     *
+     * @type {Date}
+     * @memberof SysLogVis
+     */
+    createTime?: Date;
+
+    /**
+     * 创建者Id
+     *
+     * @type {number}
+     * @memberof SysLogVis
+     */
+    createUserId?: number | null;
+
+    /**
+     * 创建者姓名
+     *
+     * @type {string}
+     * @memberof SysLogVis
+     */
+    createUserName?: string | null;
 }

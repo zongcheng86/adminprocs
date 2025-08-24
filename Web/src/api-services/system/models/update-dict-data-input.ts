@@ -13,6 +13,7 @@
  */
 
 import { StatusEnum } from './status-enum';
+import { YesNoEnum } from './yes-no-enum';
  /**
  * 
  *
@@ -170,4 +171,10 @@ export interface UpdateDictDataInput {
      * @memberof UpdateDictDataInput
      */
     status?: StatusEnum;
+
+    /**
+     * @type {YesNoEnum}
+     * @memberof UpdateDictDataInput
+     */
+    isEnum?: YesNoEnum;
 }

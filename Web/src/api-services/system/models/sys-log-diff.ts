@@ -29,62 +29,6 @@ export interface SysLogDiff {
     id?: number;
 
     /**
-     * 创建时间
-     *
-     * @type {Date}
-     * @memberof SysLogDiff
-     */
-    createTime?: Date;
-
-    /**
-     * 更新时间
-     *
-     * @type {Date}
-     * @memberof SysLogDiff
-     */
-    updateTime?: Date | null;
-
-    /**
-     * 创建者Id
-     *
-     * @type {number}
-     * @memberof SysLogDiff
-     */
-    createUserId?: number | null;
-
-    /**
-     * 创建者姓名
-     *
-     * @type {string}
-     * @memberof SysLogDiff
-     */
-    createUserName?: string | null;
-
-    /**
-     * 修改者Id
-     *
-     * @type {number}
-     * @memberof SysLogDiff
-     */
-    updateUserId?: number | null;
-
-    /**
-     * 修改者姓名
-     *
-     * @type {string}
-     * @memberof SysLogDiff
-     */
-    updateUserName?: string | null;
-
-    /**
-     * 软删除
-     *
-     * @type {boolean}
-     * @memberof SysLogDiff
-     */
-    isDelete?: boolean;
-
-    /**
      * 租户Id
      *
      * @type {number}
@@ -147,4 +91,28 @@ export interface SysLogDiff {
      * @memberof SysLogDiff
      */
     elapsed?: number | null;
+
+    /**
+     * 创建时间
+     *
+     * @type {Date}
+     * @memberof SysLogDiff
+     */
+    createTime?: Date;
+
+    /**
+     * 创建者Id
+     *
+     * @type {number}
+     * @memberof SysLogDiff
+     */
+    createUserId?: number | null;
+
+    /**
+     * 创建者姓名
+     *
+     * @type {string}
+     * @memberof SysLogDiff
+     */
+    createUserName?: string | null;
 }
