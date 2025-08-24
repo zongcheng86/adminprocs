@@ -35,6 +35,11 @@ public class HttpRemoteApiAttribute : Attribute
     /// 参数类型
     /// </summary>
     public HttpParameterTypeEnum? Type { get; set; }
+
+    /// <summary>
+    /// 忽略记录日志
+    /// </summary>
+    public bool IgnoreLog { get; set; }
 }
 
 /// <summary>

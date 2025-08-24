@@ -69,9 +69,9 @@ public class WorkWxBaseService(
             {
                 HttpMethodEnum.Get => await httpRemoteService.GetAsync(
                     url + input.ToCustomJsonPropertyQueryString(),
-                    builder => builder.SetRemoteApiAttr(opt.HttpName, attr.Desc)),
+                    builder => builder.SetRemoteApiAttr(opt.HttpName, attr)),
                 HttpMethodEnum.Post => await httpRemoteService.PostAsync(url,
-                    builder => builder.SetRemoteApiAttr(opt.HttpName, attr.Desc)
+                    builder => builder.SetRemoteApiAttr(opt.HttpName, attr)
                         .SetContent(new StringContent(JSON.Serialize(input, CustomJsonPropertyConverter.Options), Encoding.UTF8, "application/json"))),
                 _ => throw Oops.Oh($"[企业微信] 不支持的请求方式{attr.HttpMethod.ToString()}：({typeof(T).FullName})"),
             };

@@ -40,10 +40,10 @@ public static class HttpRemotesExtension {
     /// </summary>
     /// <param name="builder"></param>
     /// <param name="httpName"></param>
-    /// <param name="desc"></param>
+    /// <param name="attr"></param>
     /// <returns></returns>
-    public static HttpRequestBuilder SetRemoteApiAttr(this HttpRequestBuilder builder, string httpName, string desc = "")
+    public static HttpRequestBuilder SetRemoteApiAttr(this HttpRequestBuilder builder, string httpName, HttpRemoteApiAttribute attr)
     {
-        return HttpLoggingHandler.SetRemoteApiAttr(builder, httpName, desc);
+        return HttpLoggingHandler.SetRemoteApiAttr(builder, httpName, attr);
     }
 }
