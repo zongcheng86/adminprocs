@@ -4,6 +4,8 @@
 // 邮箱：ir0nmax@wogof.com
 ////////////////////////////////////////////////////////////////////
 
+using System.Net.Http.Headers;
+
 namespace Admin.NET.Core;
 
 /// <summary>
@@ -11,6 +13,10 @@ namespace Admin.NET.Core;
 /// </summary>
 public class HttpLoggingHandler : DelegatingHandler, ITransient
 {
+    private static readonly string HttpNameKey = CommonConst.HttpRemoteHeaderKeyPrefix + "NAME__";
+    private static readonly string ApiDescKey = CommonConst.HttpRemoteHeaderKeyPrefix + "API_DESC__";
+    private static readonly string IgnoreLogKey = CommonConst.HttpRemoteHeaderKeyPrefix + "IGNORE_LOG__";
+
     private readonly Dictionary<string, bool> _enabledLogMap;
     private readonly SysConfigService _sysConfigService;
     private readonly IEventPublisher _eventPublisher;
@@ -34,21 +40,19 @@ public class HttpLoggingHandler : DelegatingHandler, ITransient
         if (!enabledLog) return await base.SendAsync(request, cancellationToken);
 
         // 判断当前配置日志开关
-        request.Options.TryGetValue<string>(CommonConst.HttpRemoteClientName, out var clientName);
-        if (!string.IsNullOrWhiteSpace(clientName)) enabledLog = _enabledLogMap.GetOrDefault(clientName);
-        if (!enabledLog) return await base.SendAsync(request, cancellationToken);
+        var attrInfo = GetRemoteApiAttrAndRemove(request.Headers);
+        if (!string.IsNullOrWhiteSpace(attrInfo.HttpName)) enabledLog = _enabledLogMap.GetOrDefault(attrInfo.HttpName);
+        if (!enabledLog || attrInfo.IgnoreLog) return await base.SendAsync(request, cancellationToken);
 
         var stopWatch = Stopwatch.StartNew();
-        var sysLogHttp = new SysLogHttp();
-        sysLogHttp.HttpClientName = clientName;
-
-        // 获取接口描述，并移除
-        sysLogHttp.HttpApiDesc = request.Headers.FirstOrDefault(u => u.Key == CommonConst.HttpRemoteApiDescHeaderName).Value?.FirstOrDefault();
-        request.Headers.Remove(CommonConst.HttpRemoteApiDescHeaderName);
-
-        sysLogHttp.HttpMethod = request.Method.Method;
-        sysLogHttp.RequestUrl = request.RequestUri?.ToString();
-        sysLogHttp.RequestHeaders = request.Headers.ToDictionary(u => u.Key, u => u.Value.Join(";")).ToJson();
+        var sysLogHttp = new SysLogHttp
+        {
+            HttpApiDesc = attrInfo.ApiDesc,
+            HttpClientName = attrInfo.HttpName,
+            HttpMethod = request.Method.Method,
+            RequestUrl = request.RequestUri?.ToString(),
+            RequestHeaders = request.Headers.ToDictionary(u => u.Key, u => u.Value.Join(";")).ToJson()
+        };
         if (request.Content != null) sysLogHttp.RequestBody = await request.Content.ReadAsStringAsync(cancellationToken);
 
         sysLogHttp.StartTime = DateTime.Now;
@@ -79,16 +83,66 @@ public class HttpLoggingHandler : DelegatingHandler, ITransient
     }
 
     /// <summary>
+    /// 获取接口描述相关属性
+    /// </summary>
+    /// <param name="headers"></param>
+    /// <returns></returns>
+    private static HttpRemoteApiAttrDto GetRemoteApiAttrAndRemove(HttpRequestHeaders headers)
+    {
+        var result = new HttpRemoteApiAttrDto
+        {
+            HttpName = headers?.FirstOrDefault(u => u.Key == HttpNameKey).Value?.ToString(),
+            ApiDesc = headers?.FirstOrDefault(u => u.Key == ApiDescKey).Value?.ToString(),
+            IgnoreLog = headers?.FirstOrDefault(u => u.Key == IgnoreLogKey).Value?.ToBoolean() ?? false,
+        };
+        RemoveRemoteApiAttr(headers);
+        return result;
+    }
+
+    /// <summary>
+    /// 移除接口描述相关属性
+    /// </summary>
+    /// <param name="headers"></param>
+    /// <returns></returns>
+    private static void RemoveRemoteApiAttr(HttpRequestHeaders headers)
+    {
+        if (headers == null) return;
+        foreach (var kv in headers.Where(kv => kv.Key.StartsWith(CommonConst.HttpRemoteHeaderKeyPrefix))) headers.Remove(kv.Key);
+    }
+
+    /// <summary>
     /// 设置接口描述相关属性
     /// </summary>
     /// <param name="builder"></param>
     /// <param name="httpName"></param>
-    /// <param name="desc"></param>
+    /// <param name="attr"></param>
     /// <returns></returns>
-    public static HttpRequestBuilder SetRemoteApiAttr(HttpRequestBuilder builder, string httpName, string desc = "")
+    public static HttpRequestBuilder SetRemoteApiAttr(HttpRequestBuilder builder, string httpName, HttpRemoteApiAttribute attr)
     {
-        builder.WithHeader(CommonConst.HttpRemoteApiDescHeaderName, desc, replace:true);
+        builder.WithHeader(IgnoreLogKey, attr.IgnoreLog, replace:true);
+        builder.WithHeader(HttpNameKey, attr.Desc, replace:true);
         builder.SetHttpClientName(httpName);
         return builder;
     }
+}
+
+/// <summary>
+/// 远程请求相关属性
+/// </summary>
+public class HttpRemoteApiAttrDto
+{
+    /// <summary>
+    /// 客户端名称
+    /// </summary>
+    public string HttpName { get; set; }
+
+    /// <summary>
+    /// 接口描述
+    /// </summary>
+    public string ApiDesc { get; set; }
+
+    /// <summary>
+    /// 是否忽略日志
+    /// </summary>
+    public bool IgnoreLog { get; set; }
 }

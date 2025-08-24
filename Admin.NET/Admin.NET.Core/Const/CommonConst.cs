@@ -39,13 +39,8 @@ public class CommonConst
     public const string SendErrorMail = "Send:ErrorMail";
 
     /// <summary>
-    /// 远程请求配置客户端名称键名
+    /// 远程请求请求头参数键值
     /// </summary>
-    public const string HttpRemoteClientName = "__HTTP_CLIENT_NAME__";
-
-    /// <summary>
-    /// 远程请求请求头接口描述键值
-    /// </summary>
-    public const string HttpRemoteApiDescHeaderName = "__HTTP_CLIENT_API_DESC__";
+    public const string HttpRemoteHeaderKeyPrefix = "__HTTP_CLIENT_";
 
 }
