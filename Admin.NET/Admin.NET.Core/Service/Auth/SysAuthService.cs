@@ -288,10 +288,10 @@ public class SysAuthService : IDynamicApiController, ITransient
     }
 
     /// <summary>
-    /// 获取登录账号 🔖
+    /// 获取当前登陆用户信息 🔖
     /// </summary>
     /// <returns></returns>
-    [DisplayName("获取登录账号")]
+    [DisplayName("获取当前登陆用户信息")]
     public virtual async Task<LoginUserOutput> GetUserInfo()
     {
         var user = await _sysUserRep.GetByIdAsync(_userManager.UserId) ?? throw Oops.Oh(ErrorCodeEnum.D1011).StatusCode(401);
