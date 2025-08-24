@@ -36,7 +36,11 @@ public class WorkWxBaseService(
             CorpId = await sysConfigService.GetConfigValueByCode(WorkWeixinConst.WorkWeixinCorpId),
             CorpSecret = await sysConfigService.GetConfigValueByCode(WorkWeixinConst.WorkWeixinCorpSecret)
         });
-        if (string.IsNullOrWhiteSpace(result.AccessToken)) return null;
+        if (string.IsNullOrWhiteSpace(result.AccessToken))
+        {
+            Log.Error("[企业微信] 获取接口凭证失败");
+            return null;
+        }
         sysCacheService.Set(WorkWeixinConst.KeyWorkWeixinToken, result.AccessToken, TimeSpan.FromSeconds(result.ExpiresIn));
         return result.AccessToken;
     }

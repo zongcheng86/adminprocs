@@ -21,13 +21,13 @@ namespace Admin.NET.Plugin.WorkWeixin;
 public class CreateDeptWorkWxInput : AuthWorkWxInput
 {
     /// <summary>
-    /// 部门名称。同一个层级的部门名称不能重复。长度限制为1~64个UTF-8字符，字符不能包括\:*?"<>｜
+    /// 部门名称。同一个层级的部门名称不能重复。长度限制为1~64个UTF-8字符，字符不能包括\:*?"&lt;&gt;|
     /// </summary>
     /// <remarks>是否必填：是</remarks>
     [CustomJsonProperty("name")]
     [Required(ErrorMessage = "部门名称不能为空")]
     [StringLength(64, MinimumLength = 1, ErrorMessage = "部门名称长度必须在1-64个字符之间")]
-    [RegularExpression(@"^[^\\:*?""<>｜]+$", ErrorMessage = "部门名称不能包含\\:*?\"<>｜字符")]
+    [RegularExpression(@"^[^\\:*?""<>|]+$", ErrorMessage = "部门名称不能包含\\:*?\"<>|字符")]
     public string Name { get; set; }
 
     /// <summary>
@@ -36,7 +36,7 @@ public class CreateDeptWorkWxInput : AuthWorkWxInput
     /// <remarks>是否必填：否</remarks>
     [CustomJsonProperty("name_en")]
     [StringLength(64, MinimumLength = 1, ErrorMessage = "英文名称长度必须在1-64个字符之间")]
-    [RegularExpression(@"^[^\\:*?""<>｜]*$", ErrorMessage = "英文名称不能包含\\:*?\"<>｜字符")]
+    [RegularExpression(@"^[^\\:*?""<>|]*$", ErrorMessage = "英文名称不能包含\\:*?\"<>|字符")]
     public string NameEn { get; set; }
 
     /// <summary>
@@ -89,12 +89,12 @@ public class UpdateDeptWorkWxInput : AuthWorkWxInput
     public long Id { get; set; }
 
     /// <summary>
-    /// 部门名称。长度限制为1~64个UTF-8字符，字符不能包括\:*?"<>｜
+    /// 部门名称。长度限制为1~64个UTF-8字符，字符不能包括\:*?"&lt;&gt;|
     /// </summary>
     /// <remarks>是否必填：否</remarks>
     [CustomJsonProperty("name")]
     [StringLength(64, MinimumLength = 1, ErrorMessage = "部门名称长度必须在1-64个字符之间")]
-    [RegularExpression(@"^[^\\:*?""<>｜]+$", ErrorMessage = "部门名称不能包含\\:*?\"<>｜字符")]
+    [RegularExpression(@"^[^\\:*?""<>|]+$", ErrorMessage = "部门名称不能包含\\:*?\"<>|字符")]
     public string Name { get; set; }
 
     /// <summary>
@@ -103,7 +103,7 @@ public class UpdateDeptWorkWxInput : AuthWorkWxInput
     /// <remarks>是否必填：否</remarks>
     [CustomJsonProperty("name_en")]
     [StringLength(64, MinimumLength = 1, ErrorMessage = "英文名称长度必须在1-64个字符之间")]
-    [RegularExpression(@"^[^\\:*?""<>｜]*$", ErrorMessage = "英文名称不能包含\\:*?\"<>｜字符")]
+    [RegularExpression(@"^[^\\:*?""<>|]*$", ErrorMessage = "英文名称不能包含\\:*?\"<>|字符")]
     public string NameEn { get; set; }
 
     /// <summary>
