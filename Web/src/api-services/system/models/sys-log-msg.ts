@@ -29,62 +29,6 @@ export interface SysLogMsg {
     id?: number;
 
     /**
-     * 创建时间
-     *
-     * @type {Date}
-     * @memberof SysLogMsg
-     */
-    createTime?: Date;
-
-    /**
-     * 更新时间
-     *
-     * @type {Date}
-     * @memberof SysLogMsg
-     */
-    updateTime?: Date | null;
-
-    /**
-     * 创建者Id
-     *
-     * @type {number}
-     * @memberof SysLogMsg
-     */
-    createUserId?: number | null;
-
-    /**
-     * 创建者姓名
-     *
-     * @type {string}
-     * @memberof SysLogMsg
-     */
-    createUserName?: string | null;
-
-    /**
-     * 修改者Id
-     *
-     * @type {number}
-     * @memberof SysLogMsg
-     */
-    updateUserId?: number | null;
-
-    /**
-     * 修改者姓名
-     *
-     * @type {string}
-     * @memberof SysLogMsg
-     */
-    updateUserName?: string | null;
-
-    /**
-     * 软删除
-     *
-     * @type {boolean}
-     * @memberof SysLogMsg
-     */
-    isDelete?: boolean;
-
-    /**
      * 租户Id
      *
      * @type {number}
@@ -227,4 +171,28 @@ export interface SysLogMsg {
      * @memberof SysLogMsg
      */
     sendDevice?: string | null;
+
+    /**
+     * 创建时间
+     *
+     * @type {Date}
+     * @memberof SysLogMsg
+     */
+    createTime?: Date;
+
+    /**
+     * 创建者Id
+     *
+     * @type {number}
+     * @memberof SysLogMsg
+     */
+    createUserId?: number | null;
+
+    /**
+     * 创建者姓名
+     *
+     * @type {string}
+     * @memberof SysLogMsg
+     */
+    createUserName?: string | null;
 }

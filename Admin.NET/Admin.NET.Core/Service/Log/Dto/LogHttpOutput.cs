@@ -17,6 +17,11 @@ public class PageLogHttpOutput
     public long? Id { get; set; }
 
     /// <summary>
+    /// 请求模块
+    /// </summary>
+    public string ActionName { get; set; }
+
+    /// <summary>
     /// 客户端名称
     /// </summary>
     public string HttpClientName { get; set; }
@@ -90,6 +95,11 @@ public class PageLogHttpOutput
     /// 创建时间
     /// </summary>
     public DateTime? CreateTime { get; set; }
+
+    /// <summary>
+    /// 创建用户
+    /// </summary>
+    public string CreateUserName { get; set; }
 
 }
 

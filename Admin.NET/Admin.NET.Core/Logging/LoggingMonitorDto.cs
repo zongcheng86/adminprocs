@@ -262,7 +262,7 @@ public class LoggingParametersDto
 public class LoggingReturnInformationDto
 {
     /// <summary>
-    /// 返回类型（如X.Core.XResult<System.Object>）
+    /// 返回类型
     /// </summary>
     public string Type { get; set; }
 
@@ -272,7 +272,7 @@ public class LoggingReturnInformationDto
     public int? HttpStatusCode { get; set; }
 
     /// <summary>
-    /// 实际返回类型（如Task<List<T>>）
+    /// 实际返回类型
     /// </summary>
     public string ActType { get; set; }
 

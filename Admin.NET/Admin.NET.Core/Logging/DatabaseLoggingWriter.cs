@@ -13,8 +13,8 @@ namespace Admin.NET.Core;
 /// </summary>
 public class DatabaseLoggingWriter : IDatabaseLoggingWriter, IDisposable
 {
-    private static readonly Lazy<UserManager> _userManager = new(() => App.GetService<UserManager>());
     private static readonly Lazy<SqlSugarRepository<SysUser>> _sysUserRep = new(() => App.GetService<SqlSugarRepository<SysUser>>());
+    private static readonly Lazy<UserManager> _userManager = new(() => App.GetService<UserManager>());
     private readonly ILogger<DatabaseLoggingWriter> _logger;
     private readonly SysConfigService _sysConfigService;
     private readonly IEventPublisher _eventPublisher;

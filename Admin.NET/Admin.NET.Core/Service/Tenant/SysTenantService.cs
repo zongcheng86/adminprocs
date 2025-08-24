@@ -43,8 +43,10 @@ public class SysTenantService : IDynamicApiController, ITransient
         SysRoleMenuService sysRoleMenuService,
         SysConfigService sysConfigService,
         SysCacheService sysCacheService,
-        IEventPublisher eventPublisher)
+        IEventPublisher eventPublisher,
+        UserManager userManager)
     {
+        _userManager = userManager;
         _sysTenantRep = sysTenantRep;
         _sysOrgRep = sysOrgRep;
         _sysRoleRep = sysRoleRep;

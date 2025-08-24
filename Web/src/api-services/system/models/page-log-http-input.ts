@@ -92,6 +92,30 @@ export interface PageLogHttpInput {
     searchKey?: string | null;
 
     /**
+     * 模块名称
+     *
+     * @type {string}
+     * @memberof PageLogHttpInput
+     */
+    actionName?: string | null;
+
+    /**
+     * 客户端名称
+     *
+     * @type {string}
+     * @memberof PageLogHttpInput
+     */
+    httpClientName?: string | null;
+
+    /**
+     * 请求接口描述
+     *
+     * @type {string}
+     * @memberof PageLogHttpInput
+     */
+    httpApiDesc?: string | null;
+
+    /**
      * 请求方式
      *
      * @type {string}

@@ -59,7 +59,7 @@ public class BaseIdWorkWxOutput : BaseWorkWxOutput
 /// 获取接口凭证输入参数
 /// </summary>
 /// https://developer.work.weixin.qq.com/document/path/91039
-[HttpRemoteApi(Action = "gettoken", Desc = "获取接口凭证", HttpMethod = HttpMethodEnum.Get, IgnoreLog = true)]
+[HttpRemoteApi(Action = "gettoken", Desc = "获取接口凭证", HttpMethod = HttpMethodEnum.Get, IgnoreLog = false)]
 public class TokenWorkWxInput
 {
     /// <summary>

@@ -36,6 +36,11 @@ public class WorkWxBaseService(
             CorpId = await sysConfigService.GetConfigValueByCode(WorkWeixinConst.WorkWeixinCorpId),
             CorpSecret = await sysConfigService.GetConfigValueByCode(WorkWeixinConst.WorkWeixinCorpSecret)
         });
+        if (string.IsNullOrWhiteSpace(result.AccessToken))
+        {
+            Log.Error("[企业微信] 获取接口凭证失败");
+            return null;
+        }
         sysCacheService.Set(WorkWeixinConst.KeyWorkWeixinToken, result.AccessToken, TimeSpan.FromSeconds(result.ExpiresIn));
         return result.AccessToken;
     }
@@ -58,7 +63,14 @@ public class WorkWxBaseService(
         var url = opt.BaseAddress + $"/cgi-bin/{attr.Action}?";
         if (input is AuthWorkWxInput)
         {
+            // 重试3次
+            var retryMax = 3;
             var token = sysCacheService.Get<string>(WorkWeixinConst.KeyWorkWeixinToken) ?? await GetTokenAsync();
+            while (retryMax-- > 0 && string.IsNullOrWhiteSpace(token))
+            {
+                token = await GetTokenAsync();
+                await Task.Delay(1500);
+            }
             url += "access_token=" + token;
         }
 
@@ -73,13 +85,13 @@ public class WorkWxBaseService(
                 HttpMethodEnum.Post => await httpRemoteService.PostAsync(url,
                     builder => builder.SetRemoteApiAttr(opt.HttpName, attr)
                         .SetContent(new StringContent(JSON.Serialize(input, CustomJsonPropertyConverter.Options), Encoding.UTF8, "application/json"))),
-                _ => throw Oops.Oh($"[企业微信] 不支持的请求方式{attr.HttpMethod.ToString()}：({typeof(T).FullName})"),
+                _ => throw Oops.Oh($"[企业微信] 不支持的请求方式：{attr.HttpMethod.ToString()}：({typeof(T).FullName})"),
             };
         }
         catch (Exception ex)
         {
             Log.Error(ex.Message);
-            throw Oops.Oh("[企业微信] 服务不可用，请检查网路是否正常" + ex.Message);
+            throw Oops.Oh("[企业微信] 服务不可用，请检查网路是否正常：" + ex.Message);
         }
         return await HandleHttpResponseAsync<R>(response);
     }
@@ -101,7 +113,7 @@ public class WorkWxBaseService(
         {
             var resp = JSON.Deserialize<R>(responseContent, CustomJsonPropertyConverter.Options);
             if (resp?.ErrCode == 0) return resp;
-            throw Oops.Oh("[企业微信] " + resp?.ErrMsg);
+            throw Oops.Oh("[企业微信] 请求失败：" + resp?.ErrMsg);
         }
         catch (Exception ex)
         {

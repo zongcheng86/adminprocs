@@ -138,6 +138,12 @@ export interface SysDictType {
     isTenant?: YesNoEnum;
 
     /**
+     * @type {YesNoEnum}
+     * @memberof SysDictType
+     */
+    isEnum?: YesNoEnum;
+
+    /**
      * 字典值集合
      *
      * @type {Array<SysDictData>}

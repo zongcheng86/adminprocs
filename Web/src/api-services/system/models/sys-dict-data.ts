@@ -13,6 +13,7 @@
  */
 
 import { StatusEnum } from './status-enum';
+import { YesNoEnum } from './yes-no-enum';
  /**
  * 系统字典值表
  *
@@ -170,4 +171,10 @@ export interface SysDictData {
      * @memberof SysDictData
      */
     status?: StatusEnum;
+
+    /**
+     * @type {YesNoEnum}
+     * @memberof SysDictData
+     */
+    isEnum?: YesNoEnum;
 }

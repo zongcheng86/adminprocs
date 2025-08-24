@@ -31,6 +31,30 @@ export interface SysLogHttp {
     id?: number;
 
     /**
+     * 租户Id
+     *
+     * @type {number}
+     * @memberof SysLogHttp
+     */
+    tenantId?: number | null;
+
+    /**
+     * 客户端名称
+     *
+     * @type {string}
+     * @memberof SysLogHttp
+     */
+    httpClientName?: string | null;
+
+    /**
+     * 接口描述
+     *
+     * @type {string}
+     * @memberof SysLogHttp
+     */
+    httpApiDesc?: string | null;
+
+    /**
      * 请求方式
      *
      * @type {string}
@@ -43,6 +67,14 @@ export interface SysLogHttp {
      * @memberof SysLogHttp
      */
     isSuccessStatusCode?: YesNoEnum;
+
+    /**
+     * 模块名称
+     *
+     * @type {string}
+     * @memberof SysLogHttp
+     */
+    actionName?: string | null;
 
     /**
      * 请求地址
@@ -129,4 +161,20 @@ export interface SysLogHttp {
      * @memberof SysLogHttp
      */
     createTime?: Date;
+
+    /**
+     * 创建者Id
+     *
+     * @type {number}
+     * @memberof SysLogHttp
+     */
+    createUserId?: number | null;
+
+    /**
+     * 创建者姓名
+     *
+     * @type {string}
+     * @memberof SysLogHttp
+     */
+    createUserName?: string | null;
 }

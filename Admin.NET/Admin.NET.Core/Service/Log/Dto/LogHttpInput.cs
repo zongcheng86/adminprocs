@@ -88,6 +88,11 @@ public class PageLogHttpInput : BasePageInput
     public string SearchKey { get; set; }
 
     /// <summary>
+    /// 模块名称
+    /// </summary>
+    public string ActionName { get; set; }
+
+    /// <summary>
     /// 客户端名称
     /// </summary>
     public string HttpClientName { get; set; }
@@ -142,7 +147,6 @@ public class PageLogHttpInput : BasePageInput
     /// 创建时间范围
     /// </summary>
     public DateTime?[] CreateTimeRange { get; set; }
-
 }
 
 /// <summary>
@@ -164,6 +168,27 @@ public class ExportLogHttpInput : PageLogHttpInput
 [ExcelImporter(SheetIndex = 1, IsOnlyErrorRows = true)]
 public class ImportLogHttpInput : BaseImportInput
 {
+    /// <summary>
+    /// 请求模块
+    /// </summary>
+    [ImporterHeader(Name = "请求模块")]
+    [ExporterHeader("请求模块", Format = "", Width = 25, IsBold = true)]
+    public string ActionName { get; set; }
+
+    /// <summary>
+    /// 客户端名称
+    /// </summary>
+    [ImporterHeader(Name = "客户端名称")]
+    [ExporterHeader("客户端名称", Format = "", Width = 25, IsBold = true)]
+    public string HttpClientName { get; set; }
+
+    /// <summary>
+    /// 接口描述
+    /// </summary>
+    [ImporterHeader(Name = "接口描述")]
+    [ExporterHeader("接口描述", Format = "", Width = 25, IsBold = true)]
+    public string HttpApiDesc { get; set; }
+
     /// <summary>
     /// 请求方式
     /// </summary>
@@ -248,4 +273,11 @@ public class ImportLogHttpInput : BaseImportInput
     [ImporterHeader(Name = "耗时（毫秒）")]
     [ExporterHeader("耗时（毫秒）", Format = "", Width = 25, IsBold = true)]
     public long? Elapsed { get; set; }
+
+    /// <summary>
+    /// 创建用户
+    /// </summary>
+    [ImporterHeader(Name = "创建用户")]
+    [ExporterHeader("创建用户", Format = "", Width = 25, IsBold = true)]
+    public string CreateUserName { get; set; }
 }

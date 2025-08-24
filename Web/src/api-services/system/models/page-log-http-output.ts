@@ -30,6 +30,30 @@ export interface PageLogHttpOutput {
     id?: number | null;
 
     /**
+     * 请求模块
+     *
+     * @type {string}
+     * @memberof PageLogHttpOutput
+     */
+    actionName?: string | null;
+
+    /**
+     * 客户端名称
+     *
+     * @type {string}
+     * @memberof PageLogHttpOutput
+     */
+    httpClientName?: string | null;
+
+    /**
+     * 请求接口描述
+     *
+     * @type {string}
+     * @memberof PageLogHttpOutput
+     */
+    httpApiDesc?: string | null;
+
+    /**
      * 请求方式
      *
      * @type {string}
@@ -130,4 +154,12 @@ export interface PageLogHttpOutput {
      * @memberof PageLogHttpOutput
      */
     createTime?: Date | null;
+
+    /**
+     * 创建用户
+     *
+     * @type {string}
+     * @memberof PageLogHttpOutput
+     */
+    createUserName?: string | null;
 }

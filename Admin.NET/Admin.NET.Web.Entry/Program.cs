@@ -4,63 +4,6 @@
 //
 // 不得利用本项目从事危害国家安全、扰乱社会秩序、侵犯他人合法权益等法律法规禁止的活动！任何基于本项目二次开发而产生的一切法律纠纷和责任，我们不承担任何责任！
 
-using Furion;
-using Microsoft.AspNetCore.Http.Features;
-using System.Reflection;
+using Admin.NET.Web.Core;
 
 Serve.Run(RunOptions.Default.AddWebComponent<WebComponent>().UseComponent<ApplicationComponent>());
-
-public class WebComponent : IWebComponent
-{
-    public void Load(WebApplicationBuilder builder, ComponentContext componentContext)
-    {
-        // 设置日志过滤
-        builder.Logging.AddFilter((provider, category, logLevel) =>
-        {
-            return !new[] { "Microsoft.Hosting", "Microsoft.AspNetCore" }.Any(u => category.StartsWith(u)) && logLevel >= LogLevel.Information;
-        });
-
-        // 配置接口超时时间和请求大小（Kestrel方式）
-        builder.WebHost.ConfigureKestrel(options =>
-        {
-            options.Limits.KeepAliveTimeout = TimeSpan.FromMinutes(30);
-            options.Limits.RequestHeadersTimeout = TimeSpan.FromMinutes(30);
-            options.Limits.MaxRequestBodySize = 1073741824; // 限制大小1GB（默认28.6MB）
-        });
-        // 配置 Formoptions（multipart/form-data）请求大小
-        builder.Services.Configure<FormOptions>(options =>
-        {
-            options.MultipartBodyLengthLimit = 1073741824; // 限制大小1GB（默认128MB）
-        });
-    }
-}
-
-public class ApplicationComponent : IApplicationComponent
-{
-    /// <summary>
-    /// 构建 WebApplication 对象过程中装载中间件
-    /// </summary>
-    /// <param name="app"></param>
-    /// <param name="env"></param>
-    /// <param name="componentContext"></param>
-    public void Load(IApplicationBuilder app, IWebHostEnvironment env, ComponentContext componentContext)
-    {
-        // 扫描所有继承 AppStartup 的类（排序执行顺序）
-        var startups = App.EffectiveTypes
-            .Where(u => typeof(AppStartup).IsAssignableFrom(u) && u.IsClass && !u.IsAbstract && !u.IsGenericType && u.GetMethod("LoadAppComponent") != null)
-            .OrderByDescending(u => !u.IsDefined(typeof(AppStartupAttribute), true) ? 0 : u.GetCustomAttribute<AppStartupAttribute>(true).Order);
-        if (startups == null || !startups.Any())
-            return;
-
-        try
-        {
-            foreach (var type in startups)
-            {
-                var startup = Activator.CreateInstance(type) as AppStartup;
-                var initDataMethod = type.GetMethod("LoadAppComponent");
-                initDataMethod?.Invoke(startup, [app, env, componentContext]);
-            }
-        }
-        catch { }
-    }
-}

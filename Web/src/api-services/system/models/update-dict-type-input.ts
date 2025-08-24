@@ -132,6 +132,12 @@ export interface UpdateDictTypeInput {
     isTenant?: YesNoEnum;
 
     /**
+     * @type {YesNoEnum}
+     * @memberof UpdateDictTypeInput
+     */
+    isEnum?: YesNoEnum;
+
+    /**
      * 字典值集合
      *
      * @type {Array<SysDictData>}

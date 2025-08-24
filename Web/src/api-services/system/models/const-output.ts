@@ -37,6 +37,14 @@ export interface ConstOutput {
     code?: any | null;
 
     /**
+     * 描述
+     *
+     * @type {string}
+     * @memberof ConstOutput
+     */
+    desc?: string | null;
+
+    /**
      * 扩展字段
      *
      * @type {any}
