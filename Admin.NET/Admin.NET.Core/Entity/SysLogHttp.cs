@@ -11,10 +11,11 @@ namespace Admin.NET.Core;
 /// <summary>
 /// Http请求日志表
 /// </summary>
-[SugarTable(null, "Http请求日志表")]
 [SysTable]
 [LogTable]
-public partial class SysLogHttp : EntityBaseId
+[SugarTable(null, "Http请求日志表")]
+[SugarIndex("i_{table}_n", nameof(HttpClientName), OrderByType.Asc)]
+public partial class SysLogHttp : EntityTenantId
 {
     /// <summary>
     /// 客户端名称
@@ -42,6 +43,12 @@ public partial class SysLogHttp : EntityBaseId
     /// </summary>
     [SugarColumn(ColumnDescription = "是否成功")]
     public YesNoEnum? IsSuccessStatusCode { get; set; }
+
+    /// <summary>
+    /// 模块名称
+    /// </summary>
+    [SugarColumn(ColumnDescription = "模块名称")]
+    public string? ActionName { get; set; }
 
     /// <summary>
     /// 请求地址
@@ -108,4 +115,17 @@ public partial class SysLogHttp : EntityBaseId
     /// </summary>
     [SugarColumn(ColumnDescription = "创建时间")]
     public DateTime CreateTime { get; set; }
+
+    /// <summary>
+    /// 创建者Id
+    /// </summary>
+    [OwnerUser]
+    [SugarColumn(ColumnDescription = "创建者Id", IsOnlyIgnoreUpdate = true)]
+    public virtual long? CreateUserId { get; set; }
+
+    /// <summary>
+    /// 创建者姓名
+    /// </summary>
+    [SugarColumn(ColumnDescription = "创建者姓名", Length = 64, IsOnlyIgnoreUpdate = true)]
+    public virtual string? CreateUserName { get; set; }
 }

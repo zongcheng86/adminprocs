@@ -14,9 +14,10 @@ namespace Admin.NET.Core;
 /// </summary>
 public class HttpLoggingHandler : DelegatingHandler, ITransient
 {
-    private static readonly string HttpNameKey = CommonConst.HttpRemoteHeaderKeyPrefix + "NAME__";
-    private static readonly string ApiDescKey = CommonConst.HttpRemoteHeaderKeyPrefix + "API_DESC__";
     private static readonly string IgnoreLogKey = CommonConst.HttpRemoteHeaderKeyPrefix + "IGNORE_LOG__";
+    private static readonly string ApiDescKey = CommonConst.HttpRemoteHeaderKeyPrefix + "API_DESC__";
+    private static readonly string HttpNameKey = CommonConst.HttpRemoteHeaderKeyPrefix + "NAME__";
+    private static readonly Lazy<UserManager> _userManager = new(() => App.GetService<UserManager>());
 
     private readonly Dictionary<string, bool> _enabledLogMap;
     private readonly SysConfigService _sysConfigService;
@@ -41,19 +42,26 @@ public class HttpLoggingHandler : DelegatingHandler, ITransient
         if (!enabledLog) return await base.SendAsync(request, cancellationToken);
 
         // 判断当前配置日志开关
-        var attrInfo = GetRemoteApiAttrAndRemove(request.Headers);
-        if (!string.IsNullOrWhiteSpace(attrInfo.HttpName)) enabledLog = _enabledLogMap.GetOrDefault(attrInfo.HttpName);
-        if (!enabledLog || attrInfo.IgnoreLog) return await base.SendAsync(request, cancellationToken);
+        (string apiDesc, bool ignoreLog) = GetRemoteApiAttrAndRemove(request.Headers);
+        _ = request.Options.TryGetValue<string>(HttpNameKey, out var httpName);
+        if (!string.IsNullOrWhiteSpace(httpName)) enabledLog = _enabledLogMap.GetOrDefault(httpName);
+        if (!enabledLog || ignoreLog) return await base.SendAsync(request, cancellationToken);
 
         var stopWatch = Stopwatch.StartNew();
+        var urlList = request.RequestUri?.LocalPath.Split("/") ?? [];
         var sysLogHttp = new SysLogHttp
         {
-            HttpApiDesc = attrInfo.ApiDesc,
-            HttpClientName = attrInfo.HttpName,
+            HttpClientName = httpName,
+            HttpApiDesc = apiDesc,
             HttpMethod = request.Method.Method,
+            ActionName = urlList.Length >= 2 ? $"{urlList[^2]}/{urlList[^1]}" : urlList.Length >= 1 ? urlList[^1] : null,
             RequestUrl = request.RequestUri?.ToString(),
-            RequestHeaders = request.Headers.ToDictionary(u => u.Key, u => u.Value.Join(";")).ToJson()
+            RequestHeaders = request.Headers.ToDictionary(u => u.Key, u => u.Value.Join(";")).ToJson(),
+            TenantId = _userManager.Value?.TenantId,
+            CreateUserId = _userManager.Value?.UserId,
+            CreateUserName = _userManager.Value?.RealName,
         };
+        // _userManager
         if (request.Content != null) sysLogHttp.RequestBody = await request.Content.ReadAsStringAsync(cancellationToken);
 
         sysLogHttp.StartTime = DateTime.Now;
@@ -88,16 +96,15 @@ public class HttpLoggingHandler : DelegatingHandler, ITransient
     /// </summary>
     /// <param name="headers"></param>
     /// <returns></returns>
-    private static HttpRemoteApiAttrDto GetRemoteApiAttrAndRemove(HttpRequestHeaders headers)
+    private static (string apiDesc, bool ignoreLog) GetRemoteApiAttrAndRemove(HttpRequestHeaders headers)
     {
-        var result = new HttpRemoteApiAttrDto
+        var result = new
         {
-            HttpName = headers?.FirstOrDefault(u => u.Key == HttpNameKey).Value?.ToString(),
-            ApiDesc = headers?.FirstOrDefault(u => u.Key == ApiDescKey).Value?.ToString(),
+            ApiDesc = headers?.FirstOrDefault(u => u.Key == ApiDescKey).Value?.FirstOrDefault()?.ToString(),
             IgnoreLog = headers?.FirstOrDefault(u => u.Key == IgnoreLogKey).Value?.ToBoolean() ?? false,
         };
         RemoveRemoteApiAttr(headers);
-        return result;
+        return (result.ApiDesc, result.IgnoreLog);
     }
 
     /// <summary>
@@ -108,7 +115,11 @@ public class HttpLoggingHandler : DelegatingHandler, ITransient
     private static void RemoveRemoteApiAttr(HttpRequestHeaders headers)
     {
         if (headers == null) return;
-        foreach (var kv in headers.Where(kv => kv.Key.StartsWith(CommonConst.HttpRemoteHeaderKeyPrefix))) headers.Remove(kv.Key);
+        var keys = headers
+            .Where(kv => kv.Key.StartsWith(CommonConst.HttpRemoteHeaderKeyPrefix))
+            .Select(u => u.Key)
+            .ToList();
+        foreach (var key in keys) headers.Remove(key);
     }
 
     /// <summary>
@@ -121,29 +132,8 @@ public class HttpLoggingHandler : DelegatingHandler, ITransient
     public static HttpRequestBuilder SetRemoteApiAttr(HttpRequestBuilder builder, string httpName, HttpRemoteApiAttribute attr)
     {
         builder.WithHeader(IgnoreLogKey, attr.IgnoreLog, replace:true);
-        builder.WithHeader(HttpNameKey, attr.Desc, replace:true);
+        builder.WithHeader(ApiDescKey, attr.Desc, replace:true);
         builder.SetHttpClientName(httpName);
         return builder;
     }
-}
-
-/// <summary>
-/// 远程请求相关属性
-/// </summary>
-public class HttpRemoteApiAttrDto
-{
-    /// <summary>
-    /// 客户端名称
-    /// </summary>
-    public string HttpName { get; set; }
-
-    /// <summary>
-    /// 接口描述
-    /// </summary>
-    public string ApiDesc { get; set; }
-
-    /// <summary>
-    /// 是否忽略日志
-    /// </summary>
-    public bool IgnoreLog { get; set; }
 }

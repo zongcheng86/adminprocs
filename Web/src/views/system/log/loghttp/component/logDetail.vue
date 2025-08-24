@@ -53,17 +53,18 @@
 <script lang="ts" setup>
 import {ref, reactive, computed} from 'vue';
 import { StringToObj } from '/@/utils/json-utils';
+import { SysLogHttp } from '/@/api-services/system/models';
 import VueJsonPretty from 'vue-json-pretty';
-import { LogHttp } from '/@/api-services/system';
+
 const state = reactive({
 	visible: false,
 	selectedTabName: '0',
 });
-const data = ref<LogHttp>({});
+const data = ref<SysLogHttp>({});
 const openDialog = (row: any) => {
 	state.visible = true;
-	data.value ??= {};
 	state.selectedTabName = '0';
+	Object.assign(data.value, row);
 	data.value.requestUrl = StringToObj(row.requestUrl);
 	data.value.requestHeaders = StringToObj(row.requestHeaders);
 	data.value.requestBody = StringToObj(row.requestBody);
@@ -73,13 +74,6 @@ const openDialog = (row: any) => {
 };
 
 const queryObject = computed(() => Object.fromEntries(new URLSearchParams(new URL(data.value?.requestUrl ?? '').search)) ?? {});
-const tryJsonParse = (str: string) => {
-  try {
-    return JSON.parse(str);
-  } catch (e) {
-    return str;
-  }
-};
 defineExpose({
 	openDialog,
 });

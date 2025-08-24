@@ -8,7 +8,14 @@
 				<el-row :gutter="10">
 					<el-col class="mb5" :sm="12" :md="8" :lg="6" :xl="6">
 						<el-form-item label="客户端" prop="httpClientName">
-							<el-input v-model="state.queryParams.httpClientName" placeholder="请输入客户端" clearable @keyup.enter.native="handleQuery(true)" />
+							<el-select v-model="state.queryParams.httpClientName" placeholder="请选择客户端" clearable @keyup.enter.native="handleQuery(true)">
+								<el-option v-for="item in state.clientNameList" :key="item" :label="item" :value="item" />
+							</el-select>
+						</el-form-item>
+					</el-col>
+					<el-col class="mb5" :sm="12" :md="8" :lg="6" :xl="6">
+						<el-form-item label="模块名" prop="actionName">
+							<el-input v-model="state.queryParams.actionName" placeholder="请输入模块名" clearable @keyup.enter.native="handleQuery(true)" />
 						</el-form-item>
 					</el-col>
 					<el-col class="mb5" :sm="12" :md="8" :lg="6" :xl="6">
@@ -87,8 +94,7 @@
 				</template>
 				<template #row_requestUrl="{ row, $index }">
           <el-button v-if="row.requestUrl" class="ml5" icon="ele-CopyDocument" text type="primary" @click="(event: any) => handleCopyUrl(event, row.requestUrl)" />
-					{{ row.requestUrl.substring(0, row.requestUrl.length >= 50 ? 50 : row.requestUrl.length) }}
-          {{ row.requestUrl.length >= 50 ? '...' : ''}}
+					{{ row.requestUrl }}
 				</template>
 				<template #row_requestBody="{ row, $index }">
 					{{ row.requestBody }}
@@ -142,6 +148,7 @@ const state = reactive({
 	},
 	visible: false,
 	logMaxValue: 1,
+	clientNameList: [] as string[],
 });
 // 本地存储参数
 const localPageParamKey = 'localPageParam:sysLogHttp';
@@ -155,6 +162,7 @@ const options = useVxeTable<PageLogHttpOutput>(
 			{ field: 'seq', type: 'seq', title: '序号', width: 60, fixed: 'left' },
       { field: 'createTime', title: '创建时间', minWidth: 150, showOverflow: 'tooltip' },
 			{ field: 'httpClientName', title: '客户端', minWidth: 110, showOverflow: 'tooltip' },
+			{ field: 'actionName', title: '模块名', minWidth: 110, showOverflow: 'tooltip' },
 			{ field: 'httpMethod', title: '请求方式', minWidth: 60, showOverflow: 'tooltip' },
 			{ field: 'isSuccessStatusCode', title: '是否成功', minWidth: 60, showOverflow: 'tooltip', slots: { default: 'row_isSuccessStatusCode' } },
 			{ field: 'httpApiDesc', title: '接口描述', minWidth: 150, showOverflow: 'tooltip' },
@@ -168,6 +176,7 @@ const options = useVxeTable<PageLogHttpOutput>(
       { field: 'startTime', title: '开始时间', minWidth: 150, showOverflow: 'tooltip', slots: { default: 'row_startTime' } },
       { field: 'endTime', title: '结束时间', minWidth: 150, showOverflow: 'tooltip', slots: { default: 'row_endTime' } },
       { field: 'elapsed', title: '耗时（毫秒）', minWidth: 90, showOverflow: 'tooltip' },
+      { field: 'createUserName', title: '创建用户', minWidth: 90, showOverflow: 'tooltip' },
 		],
 	},
 	// vxeGrid配置参数(此处可覆写任何参数)，参考vxe-table官方文档
@@ -187,6 +196,7 @@ const options = useVxeTable<PageLogHttpOutput>(
 
 // 页面初始化
 onMounted(async () => {
+	state.clientNameList = await getAPI(SysLogHttpApi).apiSysLogHttpHttpClientNameGet().then(res => res.data.result ?? []);
 	state.localPageParam = Local.get(localPageParamKey) || state.localPageParam;
 });
 
