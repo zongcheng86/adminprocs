@@ -15,12 +15,15 @@ public class ElasticSearchLoggingWriter : IDatabaseLoggingWriter, IDisposable
 {
     private readonly IServiceScope _serviceScope;
     private readonly ElasticsearchClient _esClient;
+    private readonly SysCacheService _sysCacheService;
     private readonly SysConfigService _sysConfigService;
+    private static readonly Lazy<UserManager> _userManager = new(() => App.GetService<UserManager>());
 
     public ElasticSearchLoggingWriter(IServiceScopeFactory scopeFactory)
     {
         _serviceScope = scopeFactory.CreateScope();
         _esClient = _serviceScope.ServiceProvider.GetRequiredService<ElasticsearchClient>();
+        _sysCacheService = _serviceScope.ServiceProvider.GetRequiredService<SysCacheService>();
         _sysConfigService = _serviceScope.ServiceProvider.GetRequiredService<SysConfigService>();
     }
 
@@ -43,17 +46,17 @@ public class ElasticSearchLoggingWriter : IDatabaseLoggingWriter, IDisposable
         string account = "", realName = "", userId = "", tenantId = "";
         if (loggingMonitor.authorizationClaims != null)
         {
+            UserSessionDao userSession = null;
             foreach (var item in loggingMonitor.authorizationClaims)
             {
-                if (item.type == ClaimConst.Account)
-                    account = item.value;
-                if (item.type == ClaimConst.RealName)
-                    realName = item.value;
-                if (item.type == ClaimConst.TenantId)
-                    tenantId = item.value;
-                if (item.type == ClaimConst.UserId)
-                    userId = item.value;
+                if (item.type != ClaimConst.UserId) continue;
+                userId = item.value;
+                userSession = _userManager.Value?.GetSession(userId);
+                break;
             }
+            tenantId = userSession?.TenantId.ToString();
+            realName = userSession?.RealName;
+            account = userSession?.Account;
         }
 
         string remoteIPv4 = loggingMonitor.remoteIPv4;

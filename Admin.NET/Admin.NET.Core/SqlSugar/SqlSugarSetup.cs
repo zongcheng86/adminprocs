@@ -212,6 +212,7 @@ public static class SqlSugarSetup
         };
 
         // 数据审计
+        Lazy<UserManager> userManager = new(() => App.GetService<UserManager>());
         dbProvider.Aop.DataExecuting = (oldValue, entityInfo) =>
         {
             // 新增/插入 操作
@@ -249,7 +250,7 @@ public static class SqlSugarSetup
                 if (entityInfo.PropertyName == nameof(EntityTenantId.TenantId))
                 {
                     if (entityValue.TenantId == null || entityValue.TenantId == 0)
-                        entityInfo.SetValue(App.User.FindFirst(ClaimConst.TenantId)?.Value ?? SqlSugarConst.DefaultTenantId.ToString());
+                        entityInfo.SetValue(userManager.Value.TenantId?.ToString() ?? SqlSugarConst.DefaultTenantId.ToString());
                 }
                 else if (entityInfo.PropertyName == nameof(EntityBase.CreateUserId))
                 {
@@ -259,17 +260,17 @@ public static class SqlSugarSetup
                 else if (entityInfo.PropertyName == nameof(EntityBase.CreateUserName))
                 {
                     if (string.IsNullOrWhiteSpace(entityValue.CreateUserName))
-                        entityInfo.SetValue(App.User.FindFirst(ClaimConst.RealName)?.Value);
+                        entityInfo.SetValue(userManager.Value.RealName);
                 }
                 else if (entityInfo.PropertyName == nameof(EntityBaseData.CreateOrgId))
                 {
                     if (entityValue.CreateOrgId == null || entityValue.CreateOrgId == 0)
-                        entityInfo.SetValue(App.User.FindFirst(ClaimConst.OrgId)?.Value);
+                        entityInfo.SetValue(userManager.Value.OrgId);
                 }
                 else if (entityInfo.PropertyName == nameof(EntityBaseData.CreateOrgName))
                 {
                     if (string.IsNullOrWhiteSpace(entityValue.CreateOrgName))
-                        entityInfo.SetValue(App.User.FindFirst(ClaimConst.OrgName)?.Value);
+                        entityInfo.SetValue(userManager.Value.OrgName);
                 }
             }
             // 编辑/更新 操作
@@ -280,7 +281,7 @@ public static class SqlSugarSetup
                 else if (entityInfo.PropertyName == nameof(EntityBase.UpdateUserId))
                     entityInfo.SetValue(App.User?.FindFirst(ClaimConst.UserId)?.Value);
                 else if (entityInfo.PropertyName == nameof(EntityBase.UpdateUserName))
-                    entityInfo.SetValue(App.User?.FindFirst(ClaimConst.RealName)?.Value);
+                    entityInfo.SetValue(userManager.Value.RealName);
             }
 
             // 设置绑定简称字段数据
@@ -294,14 +295,14 @@ public static class SqlSugarSetup
         };
 
         // 超管不受任何过滤器限制
-        if (App.User?.FindFirst(ClaimConst.AccountType)?.Value == ((int)AccountTypeEnum.SuperAdmin).ToString())
+        if (userManager.Value.AccountType?.ToString() == ((int)AccountTypeEnum.SuperAdmin).ToString())
             return;
 
         // 配置假删除过滤器
         dbProvider.QueryFilter.AddTableFilter<IDeletedFilter>(u => u.IsDelete == false);
 
         // 配置租户过滤器
-        var tenantId = App.User?.FindFirst(ClaimConst.TenantId)?.Value;
+        var tenantId = userManager.Value.TenantId?.ToString();
         if (!string.IsNullOrWhiteSpace(tenantId))
             dbProvider.QueryFilter.AddTableFilter<ITenantIdFilter>(u => u.TenantId == long.Parse(tenantId));
 

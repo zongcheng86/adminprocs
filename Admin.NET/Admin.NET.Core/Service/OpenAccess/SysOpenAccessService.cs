@@ -17,15 +17,22 @@ public class SysOpenAccessService : IDynamicApiController, ITransient
 {
     private readonly SqlSugarRepository<SysOpenAccess> _sysOpenAccessRep;
     private readonly SysCacheService _sysCacheService;
+    private readonly SysAuthService _sysAuthService;
+    private readonly UserManager _userManager;
 
     /// <summary>
     /// 开放接口身份服务构造函数
     /// </summary>
-    public SysOpenAccessService(SqlSugarRepository<SysOpenAccess> sysOpenAccessRep,
-        SysCacheService sysCacheService)
+    public SysOpenAccessService(
+        SqlSugarRepository<SysOpenAccess> sysOpenAccessRep,
+        SysCacheService sysCacheService,
+        SysAuthService sysAuthService,
+        UserManager userManager)
     {
         _sysOpenAccessRep = sysOpenAccessRep;
         _sysCacheService = sysCacheService;
+        _sysAuthService = sysAuthService;
+        _userManager = userManager;
     }
 
     /// <summary>
@@ -157,6 +164,17 @@ public class SysOpenAccessService : IDynamicApiController, ITransient
     }
 
     /// <summary>
+    /// 根据 Key 获取对象
+    /// </summary>
+    /// <param name="openAccess"></param>
+    /// <returns></returns>
+    [NonAction]
+    private async Task TryCreateSession(SysOpenAccess openAccess)
+    {
+        if (!_userManager.ExistSession(openAccess.Id)) await _sysAuthService.CreateToken(openAccess.BindUser);
+    }
+
+    /// <summary>
     /// Signature 身份验证事件默认实现
     /// </summary>
     [NonAction]
@@ -188,15 +206,9 @@ public class SysOpenAccessService : IDynamicApiController, ITransient
                 identity.AddClaims(
                 [
                     new Claim(ClaimConst.UserId, openAccess.BindUserId + ""),
-                    new Claim(ClaimConst.TenantId, openAccess.BindTenantId + ""),
-                    new Claim(ClaimConst.Account, openAccess.BindUser.Account + ""),
-                    new Claim(ClaimConst.RealName, openAccess.BindUser.RealName),
-                    new Claim(ClaimConst.AccountType, ((int)openAccess.BindUser.AccountType).ToString()),
-                    new Claim(ClaimConst.OrgId, openAccess.BindUser.OrgId + ""),
-                    new Claim(ClaimConst.OrgName, openAccess.BindUser.SysOrg?.Name + ""),
-                    new Claim(ClaimConst.OrgType, openAccess.BindUser.SysOrg?.Type + ""),
                     new Claim(ClaimConst.TokenVersion, openAccess.BindUser.TokenVersion + ""),
                 ]);
+                openAccessService.TryCreateSession(openAccess).GetAwaiter().GetResult();
                 return Task.CompletedTask;
             }
         };

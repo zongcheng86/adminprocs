@@ -12,6 +12,11 @@ namespace Admin.NET.Core;
 public class CacheConst
 {
     /// <summary>
+    /// 用户会话缓存
+    /// </summary>
+    public const string KeyUserSession = "sys_user_session:";
+
+    /// <summary>
     /// 用户Token版本缓存
     /// </summary>
     public const string KeyUserToken = "sys_user_token:";

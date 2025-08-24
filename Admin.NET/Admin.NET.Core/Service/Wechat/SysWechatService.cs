@@ -13,16 +13,20 @@ namespace Admin.NET.Core.Service;
 public class SysWechatService : IDynamicApiController, ITransient
 {
     private readonly SqlSugarRepository<SysOAuthUser> _sysOAuthUserRep;
-    private readonly SysConfigService _sysConfigService;
     private readonly WechatApiClientFactory _wechatApiClientFactory;
     private readonly WechatApiClient _wechatApiClient;
+    private readonly SysAuthService _sysAuthService;
 
-    public SysWechatService(SqlSugarRepository<SysOAuthUser> sysOAuthUserRep,
+
+    public SysWechatService(
+        UserManager userManager,
+        SysAuthService sysAuthService,
         SysConfigService sysConfigService,
+        SqlSugarRepository<SysOAuthUser> sysOAuthUserRep,
         WechatApiClientFactory wechatApiClientFactory)
     {
+        _sysAuthService = sysAuthService;
         _sysOAuthUserRep = sysOAuthUserRep;
-        _sysConfigService = sysConfigService;
         _wechatApiClientFactory = wechatApiClientFactory;
         _wechatApiClient = wechatApiClientFactory.CreateWechatClient();
     }
@@ -92,20 +96,14 @@ public class SysWechatService : IDynamicApiController, ITransient
     [DisplayName("微信用户登录OpenId")]
     public async Task<dynamic> OpenIdLogin(WechatUserLogin input)
     {
-        var wxUser = await _sysOAuthUserRep.GetFirstAsync(p => p.OpenId == input.OpenId);
-        if (wxUser == null)
-            throw Oops.Oh("微信用户登录OpenId错误");
-
-        var tokenExpire = await _sysConfigService.GetTokenExpire();
+        var wxUser = await _sysOAuthUserRep.AsQueryable().Includes(u => u.SysUser, u => u.SysOrg).FirstAsync(p => p.OpenId == input.OpenId);
+        if (wxUser == null) throw Oops.Oh("微信用户登录OpenId错误");
+        if (wxUser.SysUser == null) throw Oops.Oh("微信用户未关联");
+        var tokenInfo = await _sysAuthService.CreateToken(wxUser.SysUser);
         return new
         {
             wxUser.Avatar,
-            accessToken = JWTEncryption.Encrypt(new Dictionary<string, object>
-            {
-                { ClaimConst.UserId, wxUser.Id },
-                { ClaimConst.NickName, wxUser.NickName },
-                { ClaimConst.LoginMode, LoginModeEnum.APP },
-            }, tokenExpire)
+            accessToken = tokenInfo.AccessToken
         };
     }
 

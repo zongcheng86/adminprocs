@@ -13,6 +13,7 @@ namespace Admin.NET.Core;
 /// </summary>
 public class DatabaseLoggingWriter : IDatabaseLoggingWriter, IDisposable
 {
+    private static readonly Lazy<UserManager> _userManager = new(() => App.GetService<UserManager>());
     private readonly IServiceScope _serviceScope;
     private readonly IEventPublisher _eventPublisher;
     private readonly ILogger<DatabaseLoggingWriter> _logger;
@@ -100,10 +101,11 @@ public class DatabaseLoggingWriter : IDatabaseLoggingWriter, IDisposable
         if (loggingMonitor.authorizationClaims != null)
         {
             var authDict = (loggingMonitor.authorizationClaims as IEnumerable<dynamic>)!.ToDictionary(u => u.type.ToString(), u => u.value.ToString());
-            account = authDict?.GetValueOrDefault(ClaimConst.Account);
-            realName = authDict?.GetValueOrDefault(ClaimConst.RealName);
-            tenantId = authDict?.GetValueOrDefault(ClaimConst.TenantId);
-            userId = authDict?.GetValueOrDefault(ClaimConst.UserId);
+            userId = authDict.GetValueOrDefault(ClaimConst.UserId);
+            var userSession = _userManager.Value.GetSession(userId);
+            account = userSession?.Account;
+            realName = userSession?.RealName;
+            tenantId = userSession?.TenantId?.ToString();
         }
 
         // 优先获取 X-Forwarded-For 头部信息携带的IP地址（如nginx代理配置转发）
