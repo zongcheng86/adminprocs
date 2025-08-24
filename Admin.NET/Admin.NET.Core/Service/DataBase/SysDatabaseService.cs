@@ -477,6 +477,15 @@ public class SysDatabaseService : IDynamicApiController, ITransient
 
         // 查询所有数据
         var query = db.QueryableByObject(entityType);
+        // 如果 entityType.Name=="SysDictType"或"SysDictData"或"SysDictDataTenant" 加入查询条件 u.IsEnum!=1
+        if (entityType.Name == "SysDictType" || entityType.Name == "SysDictData" || entityType.Name == "SysDictDataTenant")
+        {
+            if (config.DbSettings.EnableUnderLine)
+                query = query.Where("is_enum != 1");
+            else
+                query = query.Where("IsEnum != 1");
+        }
+
         // 优先用创建时间排序
         DbColumnInfo orderField = dbColumnInfos.FirstOrDefault(u => u.DbColumnName.ToLower() == "create_time" || u.DbColumnName.ToLower() == "createtime");
         if (orderField != null) query = query.OrderBy(orderField.DbColumnName);
