@@ -14,10 +14,10 @@ namespace Admin.NET.Core;
 public class HttpRemoteApiAttribute : Attribute
 {
     /// <summary>
-    /// 方法名
+    /// 业务编码 / 方法名
     /// </summary>
     [Required]
-    public string Action { get; set; }
+    public object Action { get; set; }
 
     /// <summary>
     /// 描述
