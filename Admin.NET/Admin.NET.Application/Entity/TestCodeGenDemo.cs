@@ -22,7 +22,7 @@ public class TestCodeGenDemo : EntityBase
     /// <summary>
     /// 流水号
     /// </summary>
-    [BindSerial(nameof(SysSerialTypeProvider.Test))]
+    [BindSerial(nameof(SerialTypeProvider.Test))]
     [SugarColumn(ColumnDescription = "流水号", Length = 128)]
     public string? SeqNo { get; set; }
 

@@ -4,16 +4,12 @@
 //
 // 不得利用本项目从事危害国家安全、扰乱社会秩序、侵犯他人合法权益等法律法规禁止的活动！任何基于本项目二次开发而产生的一切法律纠纷和责任，我们不承担任何责任！
 
-namespace Admin.NET.Application;
+namespace Admin.NET.Core.Service;
 
 /// <summary>
-/// 业务流水号类型常量
+/// 流水号插槽提供者接口
 /// </summary>
-public class SysSerialTypeProvider : ISysSerialTypeProvider
+public interface ISerialSlotProvider
 {
-    /// <summary>
-    /// 测试流水号
-    /// </summary>
-    [Description("测试")]
-    public const string Test = nameof(Test);
+    public Dictionary<string, Func<long, long, DateTime, string>> GetSlotMap();
 }

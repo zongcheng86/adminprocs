@@ -134,15 +134,18 @@ public class SysSerialService : IDynamicApiController, ITransient
     [DisplayName("获取流水号类型"), HttpGet]
     public List<SelectListItem> GetTypeList()
     {
-        return _sysCacheService.GetOrAdd(CacheConst.KeySysSerialType, _ =>
-        {
-            return App.EffectiveTypes
-                .Where(u => !u.IsInterface && u.IsClass && u.HasImplementedRawGeneric(typeof(ISysSerialTypeProvider)))
-                .SelectMany(u => u.GetFields())
-                .DistinctBy(u => u.Name)
-                .Select(u => new SelectListItem(u.GetCustomAttribute<DescriptionAttribute>()?.Description ?? u.Name, u.Name))
-                .ToList();
-        });
+        var typeList = _sysCacheService.Get<List<SelectListItem>>(CacheConst.KeySysSerialType);
+        if (typeList != null) return typeList;
+
+        typeList = App.EffectiveTypes
+            .Where(u => !u.IsInterface && u.IsClass && u.HasImplementedRawGeneric(typeof(ISerialTypeProvider)))
+            .SelectMany(u => u.GetFields())
+            .Select(u => new SelectListItem(u.GetCustomAttribute<DescriptionAttribute>()?.Description ?? u.Name, u.Name))
+            .ToList();
+
+        if (typeList.GroupBy(u => u.Value).Any(u => u.Count() > 1)) throw Oops.Oh(ErrorCodeEnum.S0008);
+        _sysCacheService.Set(CacheConst.KeySysSerialType, typeList);
+        return typeList;
     }
 
     /// <summary>
@@ -332,8 +335,8 @@ public class SysSerialService : IDynamicApiController, ITransient
 
             // 扩展插槽提供者
             var providers = App.EffectiveTypes
-                .Where(u => !u.IsInterface && u.IsClass && u.HasImplementedRawGeneric(typeof(ISysSerialSlotProvider)))
-                .Select(u => (ISysSerialSlotProvider)Activator.CreateInstance(u))
+                .Where(u => !u.IsInterface && u.IsClass && u.HasImplementedRawGeneric(typeof(ISerialSlotProvider)))
+                .Select(u => (ISerialSlotProvider)Activator.CreateInstance(u))
                 .ToList();
             foreach (var provider in providers)
             {
