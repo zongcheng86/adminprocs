@@ -6,6 +6,7 @@
 
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Hosting;
+using Microsoft.Extensions.Hosting;
 
 namespace Admin.NET.Application;
 
@@ -14,6 +15,14 @@ public class Startup : AppStartup
 {
     public void ConfigureServices(IServiceCollection services)
     {
+        // 注册RabbitMQ服务
+        services.AddRabbitMQ<RabbitMqHandler>();
+
+        // 后台服务异常，不影响主程序（配置的服务器连接异常）
+        services.Configure<HostOptions>(options =>
+        {
+            options.BackgroundServiceExceptionBehavior = BackgroundServiceExceptionBehavior.Ignore;
+        });
     }
 
     public void Configure(IApplicationBuilder app, IWebHostEnvironment env)
