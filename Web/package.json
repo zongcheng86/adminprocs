@@ -15,6 +15,7 @@
 		"build-approvalFlow-api": "cd api_build/ && build.bat approvalFlow",
 		"build-dingTalk-api": "cd api_build/ && build.bat dingTalk",
 		"build-goView-api": "cd api_build/ && build.bat goView",
+		"genEleIconTypes": "node script/genEleIconTypes.js",
 		"translate": "node script/translate.cjs"
 	},
 	"dependencies": {
