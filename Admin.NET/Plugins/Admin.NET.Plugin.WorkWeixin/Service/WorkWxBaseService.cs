@@ -55,9 +55,11 @@ public class WorkWxBaseService(
     public async Task<R> SendAsync<T, R>(T input) where R : BaseWorkWxOutput
     {
         var opt = options.Value.WorkWeixin;
+        if (opt == null || string.IsNullOrWhiteSpace(opt.BaseAddress)) throw Oops.Oh("[企业微信] 服务配置缺失");
+
         var attr = typeof(T).GetCustomAttribute<HttpRemoteApiAttribute>();
-        if (attr == null || string.IsNullOrWhiteSpace(attr.Action) || string.IsNullOrWhiteSpace(attr.Desc))
-            throw Oops.Oh($"接口入参类型({typeof(T).FullName})未正确配置[HttpRemoteApi]特性");
+        if (attr == null || string.IsNullOrWhiteSpace(attr.Action as string))
+            throw Oops.Oh("[企业微信] 接口入参未正确配置[HttpRemoteApi]特性");
 
         // 拼接请求地址，并设置token
         var url = opt.BaseAddress + $"/cgi-bin/{attr.Action}?";

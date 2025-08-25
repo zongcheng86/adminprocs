@@ -1,4 +1,6 @@
 // 申明外部 npm 插件模块
+import sysDict from '/@/components/sysDict/sysDict.vue';
+
 declare module 'vue-grid-layout';
 declare module 'qrcodejs2-fixes';
 declare module 'splitpanes';
@@ -27,6 +29,13 @@ declare module '*.vue' {
 	import type { DefineComponent } from 'vue';
 	const component: DefineComponent<{}, {}, any>;
 	export default component;
+}
+
+// 声明全局组件
+declare module 'vue' {
+	export interface GlobalComponents {
+		GSysDict: typeof sysDict
+	}
 }
 
 // 声明文件，定义全局变量
