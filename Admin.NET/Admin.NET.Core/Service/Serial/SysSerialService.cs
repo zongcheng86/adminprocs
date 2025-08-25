@@ -4,6 +4,8 @@
 //
 // 不得利用本项目从事危害国家安全、扰乱社会秩序、侵犯他人合法权益等法律法规禁止的活动！任何基于本项目二次开发而产生的一切法律纠纷和责任，我们不承担任何责任！
 
+using Microsoft.AspNetCore.Mvc.Rendering;
+
 namespace Admin.NET.Core.Service;
 
 /// <summary>
@@ -17,6 +19,11 @@ public class SysSerialService : IDynamicApiController, ITransient
 
     private readonly UserManager _userManager;
     private readonly ISqlSugarClient _db;
+
+    /// <summary>
+    /// 因为缓存的是代理，无法序列化，所以只能用字典缓存
+    /// </summary>
+    private readonly ConcurrentDictionary<string, Dictionary<string, Func<long, long, DateTime, string>>> _slotTempMap = new();
 
     public SysSerialService(SqlSugarRepository<SysSerial> sysSerialRep,
         SysCacheService sysCacheService, ISqlSugarClient db,
@@ -67,6 +74,8 @@ public class SysSerialService : IDynamicApiController, ITransient
     [ApiDescriptionSettings(Name = "Add"), HttpPost]
     public async Task<long> Add(AddSerialInput input)
     {
+        var typeList = GetTypeList();
+        if (typeList.All(u => u.Value != input.Type)) throw Oops.Oh(ErrorCodeEnum.S0007, input.Type);
         if (await _sysSerialRep.IsAnyAsync(u => u.Type == input.Type && u.TenantId == _userManager.TenantId)) throw Oops.Oh(ErrorCodeEnum.D1006);
 
         var entity = input.Adapt<SysSerial>();
@@ -84,6 +93,8 @@ public class SysSerialService : IDynamicApiController, ITransient
     [ApiDescriptionSettings(Name = "Update"), HttpPost]
     public async Task Update(UpdateSerialInput input)
     {
+        var typeList = GetTypeList();
+        if (typeList.All(u => u.Value != input.Type)) throw Oops.Oh(ErrorCodeEnum.S0007, input.Type);
         var seq = await _sysSerialRep.GetFirstAsync(u => u.Id == input.Id) ?? throw Oops.Oh(ErrorCodeEnum.D1002);
         if (await _sysSerialRep.IsAnyAsync(u => u.Type == input.Type && u.TenantId == _userManager.TenantId && input.Id != seq.Id)) throw Oops.Oh(ErrorCodeEnum.D1006);
 
@@ -114,6 +125,24 @@ public class SysSerialService : IDynamicApiController, ITransient
     public async Task SetStatus(BaseStatusInput input)
     {
         await _sysSerialRep.AsUpdateable().SetColumns(u => u.Status, input.Status).Where(u => u.Id == input.Id).ExecuteCommandAsync();
+    }
+
+    /// <summary>
+    /// 获取流水号类型
+    /// </summary>
+    /// <returns></returns>
+    [DisplayName("获取流水号类型"), HttpGet]
+    public List<SelectListItem> GetTypeList()
+    {
+        return _sysCacheService.GetOrAdd(CacheConst.KeySysSerialType, _ =>
+        {
+            return App.EffectiveTypes
+                .Where(u => !u.IsInterface && u.IsClass && u.HasImplementedRawGeneric(typeof(ISysSerialTypeProvider)))
+                .SelectMany(u => u.GetFields())
+                .DistinctBy(u => u.Name)
+                .Select(u => new SelectListItem(u.GetCustomAttribute<DescriptionAttribute>()?.Description ?? u.Name, u.Name))
+                .ToList();
+        });
     }
 
     /// <summary>
@@ -169,7 +198,7 @@ public class SysSerialService : IDynamicApiController, ITransient
     /// <param name="isTran">是否开启事务</param>
     /// <returns></returns>
     [NonAction]
-    public async Task<string> NextSeqNo(SerialTypeEnum? type, bool isGlobal = false, bool isTran = true)
+    public async Task<string> NextSeqNo(string type, bool isGlobal = false, bool isTran = true)
     {
         // 获取租户Id, 以及分布式锁缓存键名
         long? tenantId = isGlobal ? SqlSugarConst.DefaultTenantId : _userManager.TenantId;
@@ -279,18 +308,50 @@ public class SysSerialService : IDynamicApiController, ITransient
     [NonAction]
     private Dictionary<string, Func<string>> GetSlotMap(long seq, long max, DateTime nowDate)
     {
-        // 使用 "插槽名 - 代理方法" 映射表，这样匹配到的插槽才渲染，减少不必要的运算
-        return new Dictionary<string, Func<string>>
+        // 获取插槽逻辑模板
+        var slotLogic = _slotTempMap.GetOrAdd(CacheConst.KeySysSerialSlot, _ =>
         {
-            ["{yyyy}"] = () => nowDate.Year.ToString(),
-            ["{yy}"] = () => nowDate.Year.ToString()[2..],
-            ["{MM}"] = () => nowDate.Month.ToString("D2"),
-            ["{dd}"] = () => nowDate.Day.ToString("D2"),
-            ["{HH}"] = () => nowDate.Hour.ToString("D2"),
-            ["{mm}"] = () => nowDate.Minute.ToString("D2"),
-            ["{ss}"] = () => nowDate.Second.ToString("D2"),
-            ["{SEQ}"] = () => seq.ToString("D" + max.ToString().Length),
-            ["{TenantId}"] = () => _userManager.TenantId.ToString(),
-        };
+            // 默认插槽逻辑
+            var logicMap = new Dictionary<string, Func<long, long, DateTime, string>>
+            {
+                // 序号格式化
+                ["{SEQ}"] = (s, m, d) => s.ToString($"D{m.ToString().Length}"),
+                // 时间相关（依赖 nowDate）
+                ["{yyyy}"] = (_, _, d) => d.Year.ToString(),
+                ["{yy}"] = (_, _, d) => d.Year.ToString().Substring(2),
+                ["{MM}"] = (_, _, d) => d.Month.ToString("D2"),
+                ["{dd}"] = (_, _, d) => d.Day.ToString("D2"),
+                ["{HH}"] = (_, _, d) => d.Hour.ToString("D2"),
+                ["{mm}"] = (_, _, d) => d.Minute.ToString("D2"),
+                ["{ss}"] = (_, _, d) => d.Second.ToString("D2"),
+                ["{TenantId}"] = (_, _, d) => _userManager?.TenantId.ToString(),
+                ["{UserId}"] = (_, _, d) => _userManager?.UserId.ToString(),
+                ["{OrgId}"] = (_, _, d) => _userManager?.OrgId.ToString(),
+                ["{OrgType}"] = (_, _, d) => _userManager?.OrgType,
+            };
+
+            // 扩展插槽提供者
+            var providers = App.EffectiveTypes
+                .Where(u => !u.IsInterface && u.IsClass && u.HasImplementedRawGeneric(typeof(ISysSerialSlotProvider)))
+                .Select(u => (ISysSerialSlotProvider)Activator.CreateInstance(u))
+                .ToList();
+            foreach (var provider in providers)
+            {
+                var providerLogic = provider.GetSlotMap();
+                foreach (var kv in providerLogic) logicMap[kv.Key] = kv.Value;
+            }
+
+            logicMap.TryAdd("{TenantId}", (_, _, _) => _userManager.TenantId.ToString());
+            logicMap.TryAdd("{UserId}", (_, _, _) => _userManager.UserId.ToString());
+            logicMap.TryAdd("{OrgId}", (_, _, _) => _userManager.OrgId.ToString());
+            logicMap.TryAdd("{OrgType}", (_, _, _) => _userManager.OrgType);
+
+            return logicMap;
+        });
+
+        // 将逻辑模板绑定到当前参数，生成最终的 Func<string>
+        var result = new Dictionary<string, Func<string>>();
+        foreach (var kv in slotLogic) result.TryAdd(kv.Key, () => kv.Value(seq, max, nowDate));
+        return result;
     }
 }

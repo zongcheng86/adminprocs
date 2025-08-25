@@ -5,7 +5,9 @@
 				<el-row :gutter="10">
 					<el-col class="mb5" :sm="12" :md="8" :lg="6" :xl="6">
 						<el-form-item label="分类" prop="type">
-							<g-sys-dict v-model="state.queryParams.type" :code="'SerialTypeEnum'" render-as="select" clearable @keyup.enter.native="handleQuery(false)" />
+							<el-select v-model="state.queryParams.type" placeholder="分类" clearable @keyup.enter.native="handleQuery(false)">
+								<el-option v-for="item in state.typeData" :key="item.value" :label="item.text" :value="item.value" />
+							</el-select>
 						</el-form-item>
 					</el-col>
 					<el-col class="mb5" :sm="12" :md="8" :lg="6" :xl="6">
@@ -38,7 +40,7 @@
 					{{ commonFun.dateFormatYMDHMS(row, $index, row.expy) }}
 				</template>
 				<template #row_type="{ row, $index }">
-					<g-sys-dict v-model="row.type" :code="'SerialTypeEnum'" />
+					<el-tag v-for="item in state.typeData" v-show="item.value === row.type">{{ item.text }}</el-tag>
 				</template>
 				<template #row_resetInterval="{ row, $index }">
 					<g-sys-dict v-model="row.resetInterval" :code="'ResetIntervalEnum'" />
@@ -86,6 +88,7 @@ const state = reactive({
 		pageSize: 20 as number,
 		defaultSort: { field: 'id', order: 'asc', descStr: 'desc' },
 	},
+	typeData: [] as any[],
 	visible: false,
 	title: '',
 });
@@ -99,14 +102,14 @@ const options = useVxeTable<PageSerialOutput>(
 		name: '流水号',
 		columns: [
 			// { type: 'checkbox', width: 40, fixed: 'left' },
-			// { field: 'seq', type: 'seq', title: '序号', width: 60, fixed: 'left' },
-			{ field: 'seq', title: '序列号', minWidth: 80, showOverflow: 'tooltip' },
-			{ field: 'expy', title: '有效期', minWidth: 150, showOverflow: 'tooltip', slots: { default: 'row_expy' } },
+			{ field: 'seq', type: 'seq', title: '序号', width: 60, fixed: 'left' },
 			{ field: 'type', title: '分类', minWidth: 150, showOverflow: 'tooltip', slots: { default: 'row_type' } },
 			{ field: 'resetInterval', title: '重置间隔', minWidth: 120, showOverflow: 'tooltip', slots: { default: 'row_resetInterval' } },
 			{ field: 'formater', title: '表达式', minWidth: 220, showOverflow: 'tooltip' },
+			{ field: 'seq', title: '当前序列号', minWidth: 80, showOverflow: 'tooltip' },
 			{ field: 'min', title: '最小值', minWidth: 80, showOverflow: 'tooltip' },
 			{ field: 'max', title: '最大值', minWidth: 150, showOverflow: 'tooltip' },
+			{ field: 'expy', title: '有效期', minWidth: 150, showOverflow: 'tooltip', slots: { default: 'row_expy' } },
 			{ field: 'orderNo', title: '排序', minWidth: 100, sortable: true, showOverflow: 'tooltip' },
 			{ field: 'status', title: '状态', minWidth: 100, showOverflow: 'tooltip', slots: { default: 'row_status' } },
 			{ field: 'remark', title: '备注', minWidth: 150, showOverflow: 'tooltip' },
@@ -132,6 +135,7 @@ const options = useVxeTable<PageSerialOutput>(
 // 页面初始化
 onMounted(async () => {
 	state.localPageParam = Local.get(localPageParamKey) || state.localPageParam;
+	state.typeData = await getAPI(SysSerialApi).apiSysSerialTypeListGet().then(res => res.data.result ?? []);
 	handleQuery(true);
 });
 
@@ -158,13 +162,13 @@ const resetQuery = async () => {
 // 打开新增页面
 const handleAdd = () => {
 	state.title = '添加流水号'; // i18n.t('message.list.addPosition');
-	editSerialRef.value?.openDialog({ type: 999, resetInterval: 1, min: 1, max: 99999999, status: 1, orderNo: 100 });
+	editSerialRef.value?.openDialog({ resetInterval: 1, min: 1, max: 99999999, status: 1, orderNo: 100 }, state.typeData);
 };
 
 // 打开编辑页面
 const handleEdit = async (row: any) => {
 	state.title = '编辑流水号'; //i18n.t('message.list.editPosition');
-	editSerialRef.value?.openDialog(row);
+	editSerialRef.value?.openDialog(row, state.typeData);
 };
 
 // 删除

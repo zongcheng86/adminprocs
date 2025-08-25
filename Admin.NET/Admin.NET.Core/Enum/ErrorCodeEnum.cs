@@ -905,5 +905,11 @@ public enum ErrorCodeEnum
     /// 无效的流水号重置类型
     /// </summary>
     [ErrorCodeItemMetadata("无效的流水号重置类型")]
-    S0006
+    S0006,
+
+    /// <summary>
+    /// 无效的流水号类型
+    /// </summary>
+    [ErrorCodeItemMetadata("无效的流水号类型：{0}")]
+    S0007,
 }

@@ -125,4 +125,14 @@ public class CacheConst
     /// 流水号分布式锁缓存
     /// </summary>
     public const string KeySerialLock = "sys_serial_lock";
+
+    /// <summary>
+    /// 流水号插槽缓存
+    /// </summary>
+    public const string KeySysSerialSlot = "sys_serial_slot";
+
+    /// <summary>
+    /// 流水号类型
+    /// </summary>
+    public const string KeySysSerialType = "sys_serial_type";
 }

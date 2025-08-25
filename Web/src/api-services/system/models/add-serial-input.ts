@@ -13,7 +13,6 @@
  */
 
 import { ResetIntervalEnum } from './reset-interval-enum';
-import { SerialTypeEnum } from './serial-type-enum';
 import { StatusEnum } from './status-enum';
  /**
  * 本地序列增加输入参数
@@ -46,10 +45,12 @@ export interface AddSerialInput {
     tenantId?: number | null;
 
     /**
-     * @type {SerialTypeEnum}
+     * 使用分类
+     *
+     * @type {string}
      * @memberof AddSerialInput
      */
-    type: SerialTypeEnum;
+    type: string;
 
     /**
      * @type {ResetIntervalEnum}

@@ -12,7 +12,6 @@
  * Do not edit the class manually.
  */
 
-import { SerialTypeEnum } from './serial-type-enum';
  /**
  * 获取下一个输入参数
  *
@@ -22,8 +21,10 @@ import { SerialTypeEnum } from './serial-type-enum';
 export interface GetNextSeqInput {
 
     /**
-     * @type {SerialTypeEnum}
+     * 使用分类
+     *
+     * @type {string}
      * @memberof GetNextSeqInput
      */
-    type?: SerialTypeEnum;
+    type?: string | null;
 }

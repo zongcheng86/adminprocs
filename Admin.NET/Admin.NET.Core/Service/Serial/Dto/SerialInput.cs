@@ -24,7 +24,7 @@ public class SerialBaseInput
     /// <summary>
     /// 使用分类
     /// </summary>
-    public virtual SerialTypeEnum? Type { get; set; }
+    public virtual string Type { get; set; }
 
     /// <summary>
     /// 重置间隔
@@ -80,8 +80,7 @@ public class PageSerialInput : BasePageInput
     /// <summary>
     /// 使用分类
     /// </summary>
-    [Dict(nameof(SerialTypeEnum))]
-    public SerialTypeEnum? Type { get; set; }
+    public string Type { get; set; }
 
     /// <summary>
     /// 状态
@@ -99,8 +98,7 @@ public class AddSerialInput : SerialBaseInput
     /// 使用分类
     /// </summary>
     [Required(ErrorMessage = "使用分类不能为空")]
-    [Enum]
-    public override SerialTypeEnum? Type { get; set; }
+    public override string Type { get; set; }
 
     /// <summary>
     /// 重置间隔
@@ -160,9 +158,8 @@ public class UpdateSerialInput : SerialBaseInput
     /// <summary>
     /// 使用分类
     /// </summary>
-    [Enum]
     [Required(ErrorMessage = "使用分类不能为空")]
-    public override SerialTypeEnum? Type { get; set; }
+    public override string Type { get; set; }
 
     /// <summary>
     /// 重置间隔
@@ -238,6 +235,5 @@ public class GetNextSeqInput
     /// <summary>
     /// 使用分类
     /// </summary>
-    [Dict(nameof(SerialTypeEnum))]
-    public virtual SerialTypeEnum? Type { get; set; }
+    public virtual string Type { get; set; }
 }

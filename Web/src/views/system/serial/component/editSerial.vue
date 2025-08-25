@@ -16,7 +16,9 @@
 					</el-col>
 					<el-col :xs="24" :sm="12" :md="12" :lg="12" :xl="12" class="mb20">
 						<el-form-item label="使用分类" prop="type">
-							<g-sys-dict v-model="state.ruleForm.type" :code="'SerialTypeEnum'" render-as="select" clearable />
+							<el-select v-model="state.ruleForm.type" placeholder="分类">
+								<el-option v-for="item in state.typeData" :key="item.value" :label="item.text" :value="item.value" />
+							</el-select>
 						</el-form-item>
 					</el-col>
 
@@ -98,6 +100,7 @@ const state = reactive({
 	loading: false,
 	showDialog: false,
 	previewSeqNo: '',
+	typeData: [] as any[],
 	slotList: [] as any[],
 	ruleForm: {} as UpdateSerialInput,
 });
@@ -119,8 +122,10 @@ onMounted(async () => {
 });
 
 // 打开弹窗
-const openDialog = async (row: any) => {
+const openDialog = async (row: any, typeData: any[]) => {
 	state.ruleForm = JSON.parse(JSON.stringify(row));
+	state.ruleForm.formater ??= '';
+	state.typeData = typeData;
 	state.showDialog = true;
 	ruleFormRef.value?.resetFields();
 };
