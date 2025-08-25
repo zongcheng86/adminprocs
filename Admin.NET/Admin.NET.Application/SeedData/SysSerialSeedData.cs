@@ -4,17 +4,24 @@
 //
 // 不得利用本项目从事危害国家安全、扰乱社会秩序、侵犯他人合法权益等法律法规禁止的活动！任何基于本项目二次开发而产生的一切法律纠纷和责任，我们不承担任何责任！
 
-namespace Admin.NET.Core;
+namespace Admin.NET.Application;
 
 /// <summary>
-/// 系统流水号类型枚举
+/// 流水号种子数据
 /// </summary>
-[Description("系统流水号类型枚举")]
-public enum SerialTypeEnum
+[SeedData(500)]
+[IncreSeed]
+public class SysSerialSeedData : ISqlSugarEntitySeedData<SysSerial>
 {
     /// <summary>
-    /// 其他
+    /// 种子数据
     /// </summary>
-    [Description("其他")]
-    Other = 999,
+    /// <returns></returns>
+    public IEnumerable<SysSerial> HasData()
+    {
+        return
+        [
+            new(){ Id=1300000000101, Type=SerialTypeProvider.Test, ResetInterval=ResetIntervalEnum.Day, Formater="T{yyyy}{MM}{SEQ}", Seq=0, Min=1, Max=9999999, Expy=DateTime.Parse("2025-01-01 12:00:00"), TenantId=SqlSugarConst.DefaultTenantId, OrderNo=100 },
+        ];
+    }
 }

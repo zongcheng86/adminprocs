@@ -12,12 +12,23 @@
  * Do not edit the class manually.
  */
 
-/**
- * 系统流水号类型枚举<br />&nbsp;其他 Other = 999<br />
+ /**
+ * 
+ *
  * @export
- * @enum {string}
+ * @interface SelectListGroup
  */
-export enum SerialTypeEnum {
-    NUMBER_999 = 999
-}
+export interface SelectListGroup {
 
+    /**
+     * @type {boolean}
+     * @memberof SelectListGroup
+     */
+    disabled?: boolean;
+
+    /**
+     * @type {string}
+     * @memberof SelectListGroup
+     */
+    name?: string | null;
+}

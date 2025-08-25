@@ -29,7 +29,7 @@ public class PageSerialOutput
     /// <summary>
     /// 使用分类
     /// </summary>
-    public SerialTypeEnum? Type { get; set; }
+    public string Type { get; set; }
 
     /// <summary>
     /// 重置间隔

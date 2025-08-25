@@ -32,9 +32,10 @@ public class SysSerial : EntityTenantId
     /// <summary>
     /// 使用分类
     /// </summary>
-    [SugarColumn(ColumnDescription = "使用分类")]
+    [SugarColumn(ColumnDescription = "使用分类", Length = 32)]
+    [MaxLength(32)]
     [Required]
-    public virtual SerialTypeEnum Type { get; set; }
+    public virtual string Type { get; set; }
 
     /// <summary>
     /// 重置间隔

@@ -10,12 +10,12 @@ namespace Admin.NET.Core;
 /// 绑定序列号特性类
 /// </summary>
 [AttributeUsage(AttributeTargets.Property, AllowMultiple = true)]
-public class BindSerialAttribute(SerialTypeEnum type, bool isGlobal = false) : Attribute
+public class BindSerialAttribute(string type, bool isGlobal = false) : Attribute
 {
     /// <summary>
     /// 序列号类型
     /// </summary>
-    public SerialTypeEnum Type { get; set; } = type;
+    public string Type { get; set; } = type;
 
     /// <summary>
     /// 是否全局

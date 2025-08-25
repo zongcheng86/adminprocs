@@ -13,7 +13,6 @@
  */
 
 import { ResetIntervalEnum } from './reset-interval-enum';
-import { SerialTypeEnum } from './serial-type-enum';
 import { StatusEnum } from './status-enum';
  /**
  * 本地序列更新输入参数
@@ -48,10 +47,12 @@ export interface UpdateSerialInput {
     seq: number;
 
     /**
-     * @type {SerialTypeEnum}
+     * 使用分类
+     *
+     * @type {string}
      * @memberof UpdateSerialInput
      */
-    type: SerialTypeEnum;
+    type: string;
 
     /**
      * @type {ResetIntervalEnum}

@@ -13,7 +13,6 @@
  */
 
 import { ResetIntervalEnum } from './reset-interval-enum';
-import { SerialTypeEnum } from './serial-type-enum';
 import { StatusEnum } from './status-enum';
  /**
  * 本地序列输出参数
@@ -48,10 +47,12 @@ export interface PageSerialOutput {
     expy?: Date | null;
 
     /**
-     * @type {SerialTypeEnum}
+     * 使用分类
+     *
+     * @type {string}
      * @memberof PageSerialOutput
      */
-    type?: SerialTypeEnum;
+    type?: string | null;
 
     /**
      * @type {ResetIntervalEnum}

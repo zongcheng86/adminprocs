@@ -13,7 +13,6 @@
  */
 
 import { ResetIntervalEnum } from './reset-interval-enum';
-import { SerialTypeEnum } from './serial-type-enum';
 import { StatusEnum } from './status-enum';
  /**
  * 系统流水号表
@@ -56,10 +55,12 @@ export interface SysSerial {
     expy: Date;
 
     /**
-     * @type {SerialTypeEnum}
+     * 使用分类
+     *
+     * @type {string}
      * @memberof SysSerial
      */
-    type: SerialTypeEnum;
+    type: string;
 
     /**
      * @type {ResetIntervalEnum}

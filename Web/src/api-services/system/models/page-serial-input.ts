@@ -14,7 +14,6 @@
 
 import { Filter } from './filter';
 import { Search } from './search';
-import { SerialTypeEnum } from './serial-type-enum';
 import { StatusEnum } from './status-enum';
  /**
  * 本地序列分页查询输入参数
@@ -93,10 +92,12 @@ export interface PageSerialInput {
     searchKey?: string | null;
 
     /**
-     * @type {SerialTypeEnum}
+     * 使用分类
+     *
+     * @type {string}
      * @memberof PageSerialInput
      */
-    type?: SerialTypeEnum;
+    type?: string | null;
 
     /**
      * @type {StatusEnum}

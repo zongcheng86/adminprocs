@@ -905,5 +905,17 @@ public enum ErrorCodeEnum
     /// 无效的流水号重置类型
     /// </summary>
     [ErrorCodeItemMetadata("无效的流水号重置类型")]
-    S0006
+    S0006,
+
+    /// <summary>
+    /// 无效的流水号类型
+    /// </summary>
+    [ErrorCodeItemMetadata("无效的流水号类型：{0}")]
+    S0007,
+
+    /// <summary>
+    /// 存在相同流水号类型，请检查所有实现了ISerialTypeProvider接口的类字段
+    /// </summary>
+    [ErrorCodeItemMetadata("存在相同流水号类型，请检查所有实现了ISerialTypeProvider接口的类字段")]
+    S0008,
 }
