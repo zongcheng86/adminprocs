@@ -11,12 +11,11 @@ namespace Admin.NET.Application;
 /// </summary>
 public class SerialSlotProvider : ISerialSlotProvider
 {
-    private static Lazy<UserManager> UserManager => new(() => App.GetService<UserManager>());
-    public Dictionary<string, Func<long, long, DateTime, string>> GetSlotMap()
+    public Dictionary<string, Func<long, long, DateTime, UserManager, string>> GetSlotMap()
     {
         return new()
         {
-            { "{Account}", (seq, max, nowDate) => UserManager.Value?.Account }
+            { "{Account}", (seq, max, nowDate, userManager) => userManager.Account[..2] }
         };
     }
 }

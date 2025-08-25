@@ -11,5 +11,5 @@ namespace Admin.NET.Core.Service;
 /// </summary>
 public interface ISerialSlotProvider
 {
-    public Dictionary<string, Func<long, long, DateTime, string>> GetSlotMap();
+    public Dictionary<string, Func<long, long, DateTime, UserManager, string>> GetSlotMap();
 }
