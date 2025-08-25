@@ -13,6 +13,7 @@ using Furion.SpecificationDocument;
 using Furion.VirtualFileServer;
 using IGeekFan.AspNetCore.Knife4jUI;
 using IPTools.Core;
+using Mapster;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Hosting;
@@ -231,6 +232,9 @@ public class Startup : AppStartup
             }
             else if (eventBusOpt.EventSourceType == "RabbitMQ")
             {
+                var rmq = App.GetConfig<RabbitMqOptions>("RabbitMQ");
+                eventBusOpt.RabbitMQ = rmq.Adapt<RabbitMQSettings>();
+
                 // RabbitMQ消息队列
                 var rbmqEventSourceStorer = new RabbitMQEventSourceStore(new ConnectionFactory
                 {
