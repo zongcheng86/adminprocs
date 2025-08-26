@@ -14,11 +14,6 @@ namespace Admin.NET.Application;
 public sealed class HttpRemotesOptions : IConfigurableOptions
 {
     /// <summary>
-    /// 获取Ip地址接口
-    /// </summary>
-    public HttpRemoteItem HttpBin { get; set; }
-
-    /// <summary>
     /// 企业微信接口配置
     /// </summary>
     public HttpRemoteItem WorkWeixin { get; set; }
