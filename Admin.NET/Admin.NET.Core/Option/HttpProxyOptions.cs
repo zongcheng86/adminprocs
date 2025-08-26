@@ -9,7 +9,7 @@ namespace Admin.NET.Core;
 /// <summary>
 /// 远程请求代理配置
 /// </summary>
-public sealed class HttpProxyOption : IConfigurableOptions
+public sealed class HttpProxyOptions : IConfigurableOptions
 {
     /// <summary>
     /// 是否加密
