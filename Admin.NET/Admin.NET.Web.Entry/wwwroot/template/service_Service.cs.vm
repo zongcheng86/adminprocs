@@ -37,7 +37,7 @@ namespace @Model.NameSpace;
 public partial class @(@Model.ClassName)Service : IDynamicApiController, ITransient
 {
     private readonly SysCacheService _sysCacheService;//默认CacheService
-    private readonly UserSession _userManager;//默认用户管理
+    private readonly UserManager _userManager;//默认用户管理
     private readonly IEventPublisher _eventPublisher;//默认事件总线
     private readonly SqlSugarRepository<@(@Model.ClassName)> _@(@Model.LowerClassName)Rep;
     @foreach (var column in Model.TableField){
@@ -51,7 +51,7 @@ public partial class @(@Model.ClassName)Service : IDynamicApiController, ITransi
 
     public @(@Model.ClassName)Service(SqlSugarRepository<@(@Model.ClassName)> @(@Model.LowerClassName)Rep
         ,SysCacheService sysCacheService
-        , UserSession userManager
+        , UserManager userManager
         ,IEventPublisher eventPublisher
     @foreach (var column in Model.TableField){
                 if(@column.EffectType == "ForeignKey"||@column.EffectType == "ApiTreeSelector"){
