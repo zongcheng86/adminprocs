@@ -23,15 +23,16 @@ public class HttpLoggingHandler : DelegatingHandler, ITransient
     private readonly SysConfigService _sysConfigService;
     private readonly IEventPublisher _eventPublisher;
 
-    public HttpLoggingHandler(IEventPublisher eventPublisher, SysConfigService sysConfigService, IOptions<HttpRemotesOptions> options)
+    public HttpLoggingHandler(IEventPublisher eventPublisher, SysConfigService sysConfigService)
     {
         _eventPublisher = eventPublisher;
-        HttpRemotesOptions httpRemotesOptions = options.Value;
         _sysConfigService = sysConfigService;
-        _enabledLogMap = typeof(HttpRemotesOptions).GetProperties()
+
+        var options = App.GetConfig<object>("HttpRemotes") ?? throw new Exception("未正确配置HttpRemotes.json");
+        _enabledLogMap = options.GetType().GetProperties()
             .Where(u => u.PropertyType == typeof(HttpRemoteItem))
-            .ToDictionary(u => u.GetValue(httpRemotesOptions) is HttpRemoteItem opt ? opt.HttpName : "",
-                u => u.GetValue(httpRemotesOptions) is HttpRemoteItem { EnabledLog: true });
+            .ToDictionary(u => u.GetValue(options) is HttpRemoteItem opt ? opt.HttpName : "",
+                u => u.GetValue(options) is HttpRemoteItem { EnabledLog: true });
     }
 
     protected override async Task<HttpResponseMessage> SendAsync(HttpRequestMessage request,
