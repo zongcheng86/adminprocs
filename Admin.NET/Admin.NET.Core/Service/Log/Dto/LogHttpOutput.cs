@@ -57,6 +57,11 @@ public class PageLogHttpOutput
     public string RequestBody { get; set; }
 
     /// <summary>
+    /// 请求体（明文）
+    /// </summary>
+    public string RequestBodyPlaintext { get; set; }
+
+    /// <summary>
     /// 响应状态码
     /// </summary>
     public int? StatusCode { get; set; }
@@ -70,6 +75,11 @@ public class PageLogHttpOutput
     /// 响应体
     /// </summary>
     public string ResponseBody { get; set; }
+
+    /// <summary>
+    /// 响应体（明文）
+    /// </summary>
+    public string ResponseBodyPlaintext { get; set; }
 
     /// <summary>
     /// 异常信息
@@ -100,6 +110,7 @@ public class PageLogHttpOutput
     /// 创建用户
     /// </summary>
     public string CreateUserName { get; set; }
+
 }
 
 /// <summary>

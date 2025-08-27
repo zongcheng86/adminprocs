@@ -27,7 +27,7 @@ public partial class SysLogHttp : EntityTenantId
     /// <summary>
     /// 接口描述
     /// </summary>
-    [SugarColumn(ColumnDescription = "接口描述", Length = 32)]
+    [SugarColumn(ColumnDescription = "接口描述", Length = 64)]
     [MaxLength(32)]
     public string? HttpApiDesc { get; set; }
 
@@ -47,7 +47,8 @@ public partial class SysLogHttp : EntityTenantId
     /// <summary>
     /// 模块名称
     /// </summary>
-    [SugarColumn(ColumnDescription = "模块名称")]
+    [SugarColumn(ColumnDescription = "模块名称", Length = 64)]
+    [MaxLength(32)]
     public string? ActionName { get; set; }
 
     /// <summary>
@@ -69,6 +70,12 @@ public partial class SysLogHttp : EntityTenantId
     public string? RequestBody { get; set; }
 
     /// <summary>
+    /// 请求体明文
+    /// </summary>
+    [SugarColumn(ColumnDescription = "请求体明文", ColumnDataType = StaticConfig.CodeFirst_BigString)]
+    public string? RequestBodyPlaintext { get; set; }
+
+    /// <summary>
     /// 响应状态码
     /// </summary>
     [SugarColumn(ColumnDescription = "响应状态码")]
@@ -85,6 +92,12 @@ public partial class SysLogHttp : EntityTenantId
     /// </summary>
     [SugarColumn(ColumnDescription = "响应体", ColumnDataType = StaticConfig.CodeFirst_BigString)]
     public string? ResponseBody { get; set; }
+
+    /// <summary>
+    /// 响应体明文
+    /// </summary>
+    [SugarColumn(ColumnDescription = "响应体明文", ColumnDataType = StaticConfig.CodeFirst_BigString)]
+    public string? ResponseBodyPlaintext { get; set; }
 
     /// <summary>
     /// 异常信息

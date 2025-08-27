@@ -8,11 +8,14 @@ using System.Net.Http.Headers;
 
 namespace Admin.NET.Core;
 
+
 /// <summary>
 /// http日志处理
 /// </summary>
 public class HttpLoggingHandler : DelegatingHandler, ITransient
 {
+    private static readonly string RespPlaintextKey = CommonConst.HttpRemoteHeaderKeyPrefix + "RESP_PLAINTEXT__";
+    private static readonly string ReqPlaintextKey = CommonConst.HttpRemoteHeaderKeyPrefix + "REQ_PLAINTEXT__";
     private static readonly string IgnoreLogKey = CommonConst.HttpRemoteHeaderKeyPrefix + "IGNORE_LOG__";
     private static readonly string ApiDescKey = CommonConst.HttpRemoteHeaderKeyPrefix + "API_DESC__";
     private static readonly string HttpNameKey = CommonConst.HttpRemoteHeaderKeyPrefix + "NAME__";
@@ -27,10 +30,10 @@ public class HttpLoggingHandler : DelegatingHandler, ITransient
         _eventPublisher = eventPublisher;
         _sysConfigService = sysConfigService;
 
-        var options = App.GetConfig<object>("HttpRemotes") ?? throw new Exception("未正确配置HttpRemotes.json");
+        var options = App.GetOptions<HttpRemotesOptions>() ?? throw new Exception("[HttpRemote] 未正确配置HttpRemotes.json");
         _enabledLogMap = options.GetType().GetProperties()
             .Where(u => u.PropertyType == typeof(HttpRemoteItem))
-            .ToDictionary(u => u.GetValue(options) is HttpRemoteItem opt ? opt.HttpName : "",
+            .ToDictionary(u => u.GetValue(options) is HttpRemoteItem opt ? opt.HttpName : throw new Exception("[HttpRemote] 未正确配置HttpName"),
                 u => u.GetValue(options) is HttpRemoteItem { EnabledLog: true });
     }
 
@@ -42,7 +45,7 @@ public class HttpLoggingHandler : DelegatingHandler, ITransient
         if (!enabledLog) return await base.SendAsync(request, cancellationToken);
 
         // 判断当前配置日志开关
-        (string apiDesc, bool ignoreLog) = GetRemoteApiAttrAndRemove(request.Headers);
+        (string apiDesc, bool ignoreLog, string reqPlaintext) = GetRemoteApiAttrAndRemove(request.Headers);
         _ = request.Options.TryGetValue<string>(HttpNameKey, out var httpName);
         if (!string.IsNullOrWhiteSpace(httpName)) enabledLog = _enabledLogMap.GetOrDefault(httpName);
         if (!enabledLog || ignoreLog) return await base.SendAsync(request, cancellationToken);
@@ -57,6 +60,7 @@ public class HttpLoggingHandler : DelegatingHandler, ITransient
             ActionName = urlList.Length >= 2 ? $"{urlList[^2]}/{urlList[^1]}" : urlList.Length >= 1 ? urlList[^1] : null,
             RequestUrl = request.RequestUri?.ToString(),
             RequestHeaders = request.Headers.ToDictionary(u => u.Key, u => u.Value.Join(";")).ToJson(),
+            RequestBodyPlaintext = reqPlaintext,
             TenantId = _userManager.Value?.TenantId,
             CreateUserId = _userManager.Value?.UserId,
             CreateUserName = _userManager.Value?.RealName,
@@ -96,15 +100,16 @@ public class HttpLoggingHandler : DelegatingHandler, ITransient
     /// </summary>
     /// <param name="headers"></param>
     /// <returns></returns>
-    private static (string apiDesc, bool ignoreLog) GetRemoteApiAttrAndRemove(HttpRequestHeaders headers)
+    private static (string apiDesc, bool ignoreLog, string reqPlaintext) GetRemoteApiAttrAndRemove(HttpRequestHeaders headers)
     {
         var result = new
         {
+            ReqPlaintext = headers?.FirstOrDefault(u => u.Key == ReqPlaintextKey).Value?.FirstOrDefault()?.ToString(),
             ApiDesc = headers?.FirstOrDefault(u => u.Key == ApiDescKey).Value?.FirstOrDefault()?.ToString(),
             IgnoreLog = headers?.FirstOrDefault(u => u.Key == IgnoreLogKey).Value?.ToBoolean() ?? false,
         };
         RemoveRemoteApiAttr(headers);
-        return (result.ApiDesc, result.IgnoreLog);
+        return (result.ApiDesc, result.IgnoreLog, result.ReqPlaintext);
     }
 
     /// <summary>
@@ -126,14 +131,14 @@ public class HttpLoggingHandler : DelegatingHandler, ITransient
     /// 设置接口描述相关属性
     /// </summary>
     /// <param name="builder"></param>
-    /// <param name="httpName"></param>
     /// <param name="attr"></param>
+    /// <param name="reqPlaintext">请求文明</param>
     /// <returns></returns>
-    public static HttpRequestBuilder SetRemoteApiAttr(HttpRequestBuilder builder, string httpName, HttpRemoteApiAttribute attr)
+    public static HttpRequestBuilder SetRemoteApiAttr(HttpRequestBuilder builder, HttpRemoteApiAttribute attr, string reqPlaintext = null)
     {
-        builder.WithHeader(IgnoreLogKey, attr.IgnoreLog, replace: true);
-        builder.WithHeader(ApiDescKey, attr.Desc, replace: true);
-        builder.SetHttpClientName(httpName);
+        builder.WithHeader(ReqPlaintextKey, reqPlaintext, replace:true);
+        builder.WithHeader(IgnoreLogKey, attr.IgnoreLog, replace:true);
+        builder.WithHeader(ApiDescKey, attr.Desc, replace:true);
         return builder;
     }
 }

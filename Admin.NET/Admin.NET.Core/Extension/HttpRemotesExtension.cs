@@ -9,8 +9,7 @@ namespace Admin.NET.Core;
 /// <summary>
 /// Http远程服务扩展
 /// </summary>
-public static class HttpRemotesExtension
-{
+public static class HttpRemotesExtension {
     /// <summary>
     /// 添加Http远程服务
     /// </summary>
@@ -18,7 +17,7 @@ public static class HttpRemotesExtension
     /// <returns></returns>
     public static IServiceCollection AddHttpRemoteClientService(this IServiceCollection services)
     {
-        var options = App.GetConfig<object>("HttpRemotes") ?? throw new Exception("未正确配置HttpRemotes.json");
+        var options = App.GetOptions<HttpRemotesOptions>() ?? throw new Exception("未正确配置HttpRemotes.json");
         foreach (var prop in options.GetType().GetProperties())
         {
             if (prop.GetValue(options) is not HttpRemoteItem opt) continue;
@@ -28,11 +27,10 @@ public static class HttpRemotesExtension
                     client.Timeout = TimeSpan.FromSeconds(opt.Timeout);
                     foreach (var kv in opt.Headers) client.DefaultRequestHeaders.Add(kv.Key, kv.Value);
                 })
-                .AddHttpMessageHandler<HttpLoggingHandler>()
-                .ConfigurePrimaryHttpMessageHandler(() => new HttpClientHandler
-                {
+                .ConfigurePrimaryHttpMessageHandler(() => new HttpClientHandler {
                     UseCookies = opt.UseCookies
-                });
+                })
+                .AddHttpMessageHandler<HttpLoggingHandler>();
         }
         return services;
     }
@@ -41,52 +39,11 @@ public static class HttpRemotesExtension
     /// 携带接口描述相关属性
     /// </summary>
     /// <param name="builder"></param>
-    /// <param name="httpName"></param>
     /// <param name="attr"></param>
+    /// <param name="reqPlaintext"></param>
     /// <returns></returns>
-    public static HttpRequestBuilder SetRemoteApiAttr(this HttpRequestBuilder builder, string httpName, HttpRemoteApiAttribute attr)
+    public static HttpRequestBuilder SetRemoteApiAttr(this HttpRequestBuilder builder, HttpRemoteApiAttribute attr, string reqPlaintext = null)
     {
-        return HttpLoggingHandler.SetRemoteApiAttr(builder, httpName, attr);
+        return HttpLoggingHandler.SetRemoteApiAttr(builder, attr, reqPlaintext);
     }
-}
-
-/// <summary>
-/// 远程请求配置项
-/// </summary>
-public sealed class HttpRemoteItem
-{
-    /// <summary>
-    /// 是否启用日志
-    /// </summary>
-    public bool EnabledLog { get; set; }
-
-    /// <summary>
-    /// 是否启用代理
-    /// </summary>
-    public bool EnabledProxy { get; set; }
-
-    /// <summary>
-    /// 服务名称
-    /// </summary>
-    public string HttpName { get; set; }
-
-    /// <summary>
-    /// 服务地址
-    /// </summary>
-    public string BaseAddress { get; set; }
-
-    /// <summary>
-    /// 请求超时时间
-    /// </summary>
-    public int Timeout { get; set; }
-
-    /// <summary>
-    /// 是否自动处理Cookie
-    /// </summary>
-    public bool UseCookies { get; set; }
-
-    /// <summary>
-    /// 请求头
-    /// </summary>
-    public Dictionary<string, string> Headers { get; set; }
 }

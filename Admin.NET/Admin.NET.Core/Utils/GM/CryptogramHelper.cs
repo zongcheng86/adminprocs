@@ -4,6 +4,7 @@
 //
 // 不得利用本项目从事危害国家安全、扰乱社会秩序、侵犯他人合法权益等法律法规禁止的活动！任何基于本项目二次开发而产生的一切法律纠纷和责任，我们不承担任何责任！
 
+using Microsoft.AspNetCore.WebUtilities;
 using Org.BouncyCastle.Crypto.Parameters;
 using Org.BouncyCastle.Utilities.Encoders;
 
@@ -33,6 +34,31 @@ public class CryptogramHelper
             PrivateKey = privateKey,
             PublicKey = publicKey,
         };
+    }
+
+    /// <summary>
+    /// 根据字符串生成SM4密钥
+    /// </summary>
+    public static string GetSm4Key(string identity)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(identity, nameof(identity));
+
+        try
+        {
+            byte[] decoded = WebEncoders.Base64UrlDecode(identity);
+
+            if (decoded.Length < 16)
+                throw new ArgumentException($"Base64 解码后数据长度不足 16 字节，实际长度: {decoded.Length}", nameof(identity));
+
+            byte[] keyCode = new byte[16];
+            Buffer.BlockCopy(decoded, 0, keyCode, 0, 16);
+
+            return Hex.ToHexString(keyCode);
+        }
+        catch (FormatException ex)
+        {
+            throw new ArgumentException("无效的 Base64Url 编码格式", nameof(identity), ex);
+        }
     }
 
     /// <summary>

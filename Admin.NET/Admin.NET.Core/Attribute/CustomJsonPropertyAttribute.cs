@@ -7,13 +7,12 @@
 namespace Admin.NET.Core;
 
 /// <summary>
-/// 自定义Json转换字段名
+/// 自定义JSON属性特性，仅在三方接口序列化时生效
 /// </summary>
 [AttributeUsage(AttributeTargets.Property)]
 public class CustomJsonPropertyAttribute(string name) : Attribute
 {
-    /// <summary>
-    /// 序列化名称
-    /// </summary>
     public string Name { get; } = name;
+
+    public string DateFormat { get; set; } = "yyyy-MM-dd HH:mm:ss";
 }
