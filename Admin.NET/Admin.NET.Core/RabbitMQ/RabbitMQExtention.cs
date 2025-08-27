@@ -14,10 +14,13 @@ public static class RabbitMQExtention
     public static IServiceCollection AddRabbitMQ<THandler>(this IServiceCollection services)
         where THandler : class, IMessageHandler
     {
-        services.AddSingleton<IMessageHandler, THandler>();
-        services.AddSingleton<RabbitMqConnection>();
-        services.AddSingleton<RabbitMqProducer>();
-        services.AddHostedService<RabbitMqConsumer>();
+        if (App.GetConfig<string>("EventBus:EventSourceType", true) == "RabbitMQ")
+        {
+            services.AddSingleton<IMessageHandler, THandler>();
+            services.AddSingleton<RabbitMqConnection>();
+            services.AddSingleton<RabbitMqProducer>();
+            services.AddHostedService<RabbitMqConsumer>();
+        }
         return services;
     }
 }
