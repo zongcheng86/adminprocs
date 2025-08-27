@@ -786,7 +786,7 @@ public class JoinQrcodeWorkWxOutput : BaseWorkWxOutput
     {
         get
         {
-            if (string.IsNullOrEmpty(JoinQrcode)) return null;
+            if (string.IsNullOrEmpty(JoinQrcode))return null;
             var match = Regex.Match(JoinQrcode, @"qr_size=(\d)");
             return match.Success ? int.Parse(match.Groups[1].Value) : null;
         }

@@ -12,7 +12,48 @@ namespace Admin.NET.Core;
 public sealed class HttpRemotesOptions : IConfigurableOptions
 {
     /// <summary>
-    /// 企业微信接口配置
+    /// 企业微信接
     /// </summary>
     public HttpRemoteItem WorkWeixin { get; set; }
+}
+
+/// <summary>
+/// 远程请求配置项
+/// </summary>
+public sealed class HttpRemoteItem
+{
+    /// <summary>
+    /// 是否启用日志
+    /// </summary>
+    public bool EnabledLog { get; set; }
+
+    /// <summary>
+    /// 是否启用代理
+    /// </summary>
+    public bool EnabledProxy { get; set; }
+
+    /// <summary>
+    /// 服务名称
+    /// </summary>
+    public string HttpName { get; set; }
+
+    /// <summary>
+    /// 服务地址
+    /// </summary>
+    public string BaseAddress { get; set; }
+
+    /// <summary>
+    /// 请求超时时间
+    /// </summary>
+    public int Timeout { get; set; }
+
+    /// <summary>
+    /// 是否自动处理Cookie
+    /// </summary>
+    public bool UseCookies { get; set; }
+
+    /// <summary>
+    /// 请求头
+    /// </summary>
+    public Dictionary<string, string> Headers { get; set; }
 }
