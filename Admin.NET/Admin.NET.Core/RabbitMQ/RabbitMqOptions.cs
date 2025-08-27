@@ -6,6 +6,9 @@
 
 namespace Admin.NET.Core;
 
+/// <summary>
+/// RabbitMq 配置选项
+/// </summary>
 public class RabbitMqOptions : IConfigurableOptions
 {
     /// <summary>

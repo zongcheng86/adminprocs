@@ -8,12 +8,15 @@ namespace Admin.NET.Application;
 
 public class RabbitMqHandler : IMessageHandler
 {
-    public string QueueName => "admin.net.rabbitmq";//队列名称
+    public string QueueName => "admin.net.rabbitmq"; // 队列名称
 
-    //消息处理函数
+    /// <summary>
+    /// 消息处理
+    /// </summary>
+    /// <param name="message"></param>
+    /// <returns></returns>
     public async Task HandleMessageAsync(string message)
     {
-        //Todo
         Console.WriteLine(message);
 
         await Task.CompletedTask;

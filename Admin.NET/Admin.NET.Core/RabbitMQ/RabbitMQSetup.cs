@@ -6,23 +6,21 @@
 
 namespace Admin.NET.Core;
 
-public static class RabbitMQExtention
+public static class RabbitMQSetup
 {
     /// <summary>
     /// 注册RabbitMQ
     /// </summary>
     /// <param name="services"></param>
     /// <returns></returns>
-    public static IServiceCollection AddRabbitMQ<THandler>(this IServiceCollection services)
+    public static void AddRabbitMQ<THandler>(this IServiceCollection services)
         where THandler : class, IMessageHandler
     {
-        if (App.GetConfig<string>("EventBus:EventSourceType", true) == "RabbitMQ")
-        {
-            services.AddSingleton<IMessageHandler, THandler>();
-            services.AddSingleton<RabbitMqConnection>();
-            services.AddSingleton<RabbitMqProducer>();
-            services.AddHostedService<RabbitMqConsumer>();
-        }
-        return services;
+        if (App.GetConfig<string>("EventBus:EventSourceType", true) != "RabbitMQ") return;
+
+        services.AddSingleton<IMessageHandler, THandler>();
+        services.AddSingleton<RabbitMqConnection>();
+        services.AddSingleton<RabbitMqProducer>();
+        services.AddHostedService<RabbitMqConsumer>();
     }
 }

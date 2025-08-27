@@ -9,6 +9,9 @@ using RabbitMQ.Client.Events;
 
 namespace Admin.NET.Core;
 
+/// <summary>
+/// 消费者
+/// </summary>
 public class RabbitMqConsumer : BackgroundService
 {
     private readonly RabbitMqConnection _connection;

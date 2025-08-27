@@ -35,7 +35,7 @@ public static class ProjectOptions
         services.AddConfigurableOptions<EmailOptions>();
         services.AddConfigurableOptions<OAuthOptions>();
         services.AddConfigurableOptions<SMSOptions>();
-        services.AddConfigurableOptions<EventBusOptions>();
+        services.AddConfigurableOptions<RabbitMqOptions>();
         services.AddConfigurableOptions<AlipayOptions>();
         services.AddConfigurableOptions<MqttOptions>();
         services.AddConfigurableOptions<HttpRemotesOptions>();

@@ -13,7 +13,6 @@ using Furion.SpecificationDocument;
 using Furion.VirtualFileServer;
 using IGeekFan.AspNetCore.Knife4jUI;
 using IPTools.Core;
-using Mapster;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Hosting;
@@ -216,10 +215,10 @@ public class Startup : AppStartup
             //options.AddMonitor<EventHandlerMonitor>();
 
             // 自定义事件源存储器
-            var eventBusOpt = App.GetConfig<EventBusOptions>("EventBus", true);
-            if (eventBusOpt.EventSourceType == "Redis")
+            var eventSourceType = App.GetConfig<string>("EventBus:EventSourceType", true);
+            // Redis
+            if (eventSourceType == "Redis")
             {
-                // Redis消息队列
                 if (App.GetConfig<CacheOptions>("Cache", true).CacheType == CacheTypeEnum.Redis.ToString())
                 {
                     options.ReplaceStorerOrFallback(serviceProvider =>
@@ -229,19 +228,17 @@ public class Startup : AppStartup
                     });
                 }
             }
-            else if (eventBusOpt.EventSourceType == "RabbitMQ")
+            // RabbitMQ
+            else if (eventSourceType == "RabbitMQ")
             {
-                var rmq = App.GetConfig<RabbitMqOptions>("RabbitMQ");
-                eventBusOpt.RabbitMQ = rmq.Adapt<RabbitMQSettings>();
-
-                // RabbitMQ消息队列
+                var rabbitMqOption = App.GetConfig<RabbitMqOptions>("RabbitMQ");
                 var rbmqEventSourceStorer = new RabbitMQEventSourceStore(new ConnectionFactory
                 {
-                    UserName = eventBusOpt.RabbitMQ.UserName,
-                    Password = eventBusOpt.RabbitMQ.Password,
-                    HostName = eventBusOpt.RabbitMQ.HostName,
-                    Port = eventBusOpt.RabbitMQ.Port,
-                    VirtualHost = eventBusOpt.RabbitMQ.VirtualHost,
+                    UserName = rabbitMqOption.UserName,
+                    Password = rabbitMqOption.Password,
+                    HostName = rabbitMqOption.HostName,
+                    Port = rabbitMqOption.Port,
+                    VirtualHost = rabbitMqOption.VirtualHost,
                 }, "adminnet_eventsource_queue", 3000);
                 options.ReplaceStorerOrFallback(serviceProvider => { return rbmqEventSourceStorer; });
             }

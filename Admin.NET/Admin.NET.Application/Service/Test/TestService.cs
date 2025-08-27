@@ -93,6 +93,11 @@ public class TestService : IDynamicApiController
         return await App.GetRequiredService<SysFileService>().UploadFile(input);
     }
 
+    /// <summary>
+    /// 生产消息测试
+    /// </summary>
+    /// <param name="input"></param>
+    /// <returns></returns>
     [AllowAnonymous]
     [ApiDescriptionSettings(Name = "SendMessageToRabbitMQ", Description = "测试")]
     public async Task SendMessageToRabbitMQ([FromQuery] string input)

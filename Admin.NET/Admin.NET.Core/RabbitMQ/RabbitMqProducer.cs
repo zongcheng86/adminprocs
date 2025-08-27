@@ -8,6 +8,9 @@ using RabbitMQ.Client;
 
 namespace Admin.NET.Core;
 
+/// <summary>
+/// 生产者
+/// </summary>
 public class RabbitMqProducer
 {
     private readonly RabbitMqConnection _connection;
