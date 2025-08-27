@@ -37,15 +37,34 @@ public class RabbitMqConsumer : BackgroundService
 
         consumer.ReceivedAsync += async (sender, ea) =>
         {
-            byte[] body = ea.Body.ToArray();
-            var message = Encoding.UTF8.GetString(body);
+            try
+            {
+                byte[] body = ea.Body.ToArray();
+                var message = Encoding.UTF8.GetString(body);
 
-            await _handler.HandleMessageAsync(message);
+                await _handler.HandleMessageAsync(message);
 
-            Console.WriteLine($"[x] Received from {_handler.QueueName}: {message}");
-            await channel.BasicAckAsync(deliveryTag: ea.DeliveryTag, multiple: false);
+                Console.WriteLine($"[x] Received from {_handler.QueueName}: {message}");
+                await channel.BasicAckAsync(deliveryTag: ea.DeliveryTag, multiple: false);
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "消息处理失败");
+                await channel.BasicNackAsync(deliveryTag: ea.DeliveryTag, multiple: false, requeue: true);
+            }
         };
 
         await channel.BasicConsumeAsync(queue: _handler.QueueName, autoAck: false, consumer: consumer);
+
+        // 注册取消回调
+        stoppingToken.Register(async () =>
+        {
+            _logger.LogInformation("Stopping RabbitMQ consumer");
+            if (channel.IsOpen)
+            {
+                await channel.CloseAsync();
+            }
+            _connection.Dispose();
+        });
     }
 }
