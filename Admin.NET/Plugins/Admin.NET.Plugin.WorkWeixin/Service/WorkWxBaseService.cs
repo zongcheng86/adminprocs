@@ -5,12 +5,11 @@
 // 不得利用本项目从事危害国家安全、扰乱社会秩序、侵犯他人合法权益等法律法规禁止的活动！任何基于本项目二次开发而产生的一切法律纠纷和责任，我们不承担任何责任！
 
 
-using Admin.NET.Plugin.WorkWeixin.Const;
-using Furion.FriendlyException;
-using Furion.JsonSerialization;
-using Furion.Logging;
 using System.Reflection;
 using System.Text;
+using Admin.NET.Plugin.WorkWeixin.Const;
+using Furion.FriendlyException;
+using Furion.Logging;
 
 namespace Admin.NET.Plugin.WorkWeixin;
 
@@ -85,7 +84,7 @@ public class WorkWxBaseService(
                     builder => builder.SetHttpClientName(_options.Value.HttpName).SetRemoteApiAttr(attr)),
                 HttpMethodEnum.Post => await httpRemoteService.PostAsync(url,
                     builder => builder.SetHttpClientName(_options.Value.HttpName).SetRemoteApiAttr(attr)
-                        .SetContent(new StringContent(JSON.Serialize(input), Encoding.UTF8, "application/json"))),
+                        .SetContent(new StringContent(CustomJsonHelper.Serialize(input), Encoding.UTF8, "application/json"))),
                 _ => throw Oops.Oh($"[企业微信] 不支持的请求方式：{attr.HttpMethod.ToString()}：({typeof(T).FullName})"),
             };
         }
@@ -112,7 +111,7 @@ public class WorkWxBaseService(
 
         try
         {
-            var resp = JSON.Deserialize<R>(responseContent);
+            var resp = CustomJsonHelper.Deserialize<R>(responseContent);
             if (resp?.ErrCode == 0) return resp;
             throw Oops.Oh("[企业微信] 请求失败：" + resp?.ErrMsg);
         }

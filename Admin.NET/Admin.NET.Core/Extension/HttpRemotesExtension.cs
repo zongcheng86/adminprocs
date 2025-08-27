@@ -9,8 +9,7 @@ namespace Admin.NET.Core;
 /// <summary>
 /// Http远程服务扩展
 /// </summary>
-public static class HttpRemotesExtension
-{
+public static class HttpRemotesExtension {
     /// <summary>
     /// 添加Http远程服务
     /// </summary>
@@ -23,13 +22,12 @@ public static class HttpRemotesExtension
         {
             if (prop.GetValue(options) is not HttpRemoteItem opt) continue;
             services.AddHttpClient(opt.HttpName, client =>
-            {
-                client.BaseAddress = new Uri(opt.BaseAddress);
-                client.Timeout = TimeSpan.FromSeconds(opt.Timeout);
-                foreach (var kv in opt.Headers) client.DefaultRequestHeaders.Add(kv.Key, kv.Value);
-            })
-                .ConfigurePrimaryHttpMessageHandler(() => new HttpClientHandler
                 {
+                    client.BaseAddress = new Uri(opt.BaseAddress);
+                    client.Timeout = TimeSpan.FromSeconds(opt.Timeout);
+                    foreach (var kv in opt.Headers) client.DefaultRequestHeaders.Add(kv.Key, kv.Value);
+                })
+                .ConfigurePrimaryHttpMessageHandler(() => new HttpClientHandler {
                     UseCookies = opt.UseCookies
                 })
                 .AddHttpMessageHandler<HttpLoggingHandler>();

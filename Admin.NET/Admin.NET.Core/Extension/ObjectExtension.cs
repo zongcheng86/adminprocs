@@ -4,6 +4,8 @@
 //
 // 不得利用本项目从事危害国家安全、扰乱社会秩序、侵犯他人合法权益等法律法规禁止的活动！任何基于本项目二次开发而产生的一切法律纠纷和责任，我们不承担任何责任！
 
+using System.Text.Json;
+
 namespace Admin.NET.Core;
 
 /// <summary>
@@ -351,4 +353,16 @@ public static partial class ObjectExtension
 
         return obj;
     }
+
+    /// <summary>
+    /// 对象转为自定义JSON字符串
+    /// </summary>
+    public static string ToCustomJson<T>(this T obj, JsonSerializerOptions options = null)
+        => CustomJsonHelper.Serialize(obj, options);
+
+    /// <summary>
+    /// 自定义JSON字符串转为对象
+    /// </summary>
+    public static T FromCustomJson<T>(this string json, JsonSerializerOptions options = null)
+        => CustomJsonHelper.Deserialize<T>(json, options);
 }
