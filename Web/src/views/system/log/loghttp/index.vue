@@ -3,6 +3,7 @@
 		<el-card shadow="hover" :body-style="{ padding: '5px 5px 0 5px' }">
 			<scEcharts v-if="echartsOption.series.data" height="200px" :option="echartsOption" @clickData="clickData"></scEcharts>
 		</el-card>
+
 		<el-card shadow="hover" :body-style="{ padding: '5px', display: 'flex', width: '100%', height: '100%', alignItems: 'start' }">
 			<el-form :model="state.queryParams" ref="queryForm" :show-message="false" :inlineMessage="true" label-width="auto" style="flex: 1 1 0%">
 				<el-row :gutter="10">
@@ -93,7 +94,7 @@
 					<g-sys-dict v-model="row.isSuccessStatusCode" :code="'YesNoEnum'" />
 				</template>
 				<template #row_requestUrl="{ row, $index }">
-          <el-button v-if="row.requestUrl" class="ml5" icon="ele-CopyDocument" text type="primary" @click="(event: any) => handleCopyUrl(event, row.requestUrl)" />
+					<el-button v-if="row.requestUrl" class="ml5" icon="ele-CopyDocument" text type="primary" @click="(event: any) => handleCopyUrl(event, row.requestUrl)" />
 					{{ row.requestUrl }}
 				</template>
 				<template #row_requestBody="{ row, $index }">
@@ -121,6 +122,7 @@
 	</div>
 </template>
 
+<!-- 请求日志 -->
 <script lang="ts" setup name="sysLogHttp">
 import { ElMessage } from 'element-plus';
 import { Local } from '/@/utils/storage';
@@ -160,7 +162,7 @@ const options = useVxeTable<PageLogHttpOutput>(
 		columns: [
 			// { type: 'checkbox', width: 40, fixed: 'left' },
 			{ field: 'seq', type: 'seq', title: '序号', width: 60, fixed: 'left' },
-      { field: 'createTime', title: '创建时间', minWidth: 150, showOverflow: 'tooltip' },
+			{ field: 'createTime', title: '创建时间', minWidth: 150, showOverflow: 'tooltip' },
 			{ field: 'httpClientName', title: '客户端', minWidth: 110, showOverflow: 'tooltip' },
 			{ field: 'actionName', title: '模块名', minWidth: 110, showOverflow: 'tooltip' },
 			{ field: 'httpMethod', title: '请求方式', minWidth: 60, showOverflow: 'tooltip' },
@@ -173,10 +175,10 @@ const options = useVxeTable<PageLogHttpOutput>(
 			{ field: 'responseHeaders', title: '响应头', minWidth: 150, showOverflow: 'tooltip' },
 			{ field: 'responseBody', title: '响应体', minWidth: 150, showOverflow: 'tooltip', slots: { default: 'row_responseBody' } },
 			{ field: 'exception', title: '异常信息', minWidth: 150, showOverflow: 'tooltip', slots: { default: 'row_exception' } },
-      { field: 'startTime', title: '开始时间', minWidth: 150, showOverflow: 'tooltip', slots: { default: 'row_startTime' } },
-      { field: 'endTime', title: '结束时间', minWidth: 150, showOverflow: 'tooltip', slots: { default: 'row_endTime' } },
-      { field: 'elapsed', title: '耗时（毫秒）', minWidth: 90, showOverflow: 'tooltip' },
-      { field: 'createUserName', title: '创建用户', minWidth: 90, showOverflow: 'tooltip' },
+			{ field: 'startTime', title: '开始时间', minWidth: 150, showOverflow: 'tooltip', slots: { default: 'row_startTime' } },
+			{ field: 'endTime', title: '结束时间', minWidth: 150, showOverflow: 'tooltip', slots: { default: 'row_endTime' } },
+			{ field: 'elapsed', title: '耗时（毫秒）', minWidth: 90, showOverflow: 'tooltip' },
+			{ field: 'createUserName', title: '创建用户', minWidth: 90, showOverflow: 'tooltip' },
 		],
 	},
 	// vxeGrid配置参数(此处可覆写任何参数)，参考vxe-table官方文档
@@ -196,7 +198,9 @@ const options = useVxeTable<PageLogHttpOutput>(
 
 // 页面初始化
 onMounted(async () => {
-	state.clientNameList = await getAPI(SysLogHttpApi).apiSysLogHttpHttpClientNameGet().then(res => res.data.result ?? []);
+	state.clientNameList = await getAPI(SysLogHttpApi)
+		.apiSysLogHttpHttpClientNameGet()
+		.then((res) => res.data.result ?? []);
 	state.localPageParam = Local.get(localPageParamKey) || state.localPageParam;
 });
 
@@ -222,9 +226,9 @@ const handleQuery = async (reset = false) => {
 
 // 复制请求地址操作
 const handleCopyUrl = (event: PointerEvent, url: string) => {
-  event.stopPropagation(); // 阻止事件冒泡
-  commonFun.copyText(url);
-}
+	event.stopPropagation(); // 阻止事件冒泡
+	commonFun.copyText(url);
+};
 
 // 重置操作
 const resetQuery = async () => {
@@ -241,7 +245,7 @@ const resetQuery = async () => {
 
 // 获取主题颜色变量
 const colors = ['--el-color-primary-light-9', '--el-color-primary-light-7', '--el-color-primary-light-5', '--el-color-primary-light-3', '--el-color-primary-light-1', '--el-color-primary'].map(
-		(variable) => getComputedStyle(document.documentElement).getPropertyValue(variable).trim()
+	(variable) => getComputedStyle(document.documentElement).getPropertyValue(variable).trim()
 );
 const echartsOption = ref({
 	title: {
@@ -345,4 +349,5 @@ const gridEvents: VxeGridListeners<PageLogHttpOutput> = {
 	},
 };
 </script>
-<style scoped></style>
+
+<style lang="scss" scoped></style>

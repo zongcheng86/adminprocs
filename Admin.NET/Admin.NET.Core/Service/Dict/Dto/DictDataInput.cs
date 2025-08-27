@@ -26,6 +26,11 @@ public class PageDictDataInput : BasePageInput
     /// 编码
     /// </summary>
     public string Code { get; set; }
+
+    /// <summary>
+    /// 值
+    /// </summary>
+    public string Value { get; set; }
 }
 
 public class AddDictDataInput : SysDictData

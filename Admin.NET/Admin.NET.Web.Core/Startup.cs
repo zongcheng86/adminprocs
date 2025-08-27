@@ -33,8 +33,6 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
-using System.Net;
-using System.Net.Http;
 using System.Text.Encodings.Web;
 using System.Text.Json;
 using System.Text.Json.Serialization;
@@ -88,7 +86,7 @@ public class Startup : AppStartup
         services.AddTaskQueue(builder =>
         {
             builder.NumRetries = 0; // 默认重试 0 次
-                                    //builder.RetryTimeout = 1000; // 每次重试间隔 1000ms
+            //builder.RetryTimeout = 1000; // 每次重试间隔 1000ms
 
             // 订阅 TaskQueue 意外未捕获异常
             builder.UnobservedTaskExceptionHandler = (obj, args) =>
@@ -148,6 +146,7 @@ public class Startup : AppStartup
         // NewtonsoftJson 序列化设置
         static void SetNewtonsoftJsonSetting(JsonSerializerSettings setting)
         {
+            setting.DateTimeZoneHandling = DateTimeZoneHandling.Local;
             //setting.ContractResolver = new DefaultContractResolver(); // 序列化属性名大写（属性原样输出）
             setting.DateFormatString = "yyyy-MM-dd HH:mm:ss"; // 时间格式化
             //setting.Converters.AddDateTimeTypeConverters("yyyy-MM-dd HH:mm:ss", localized: true); // 时间格式化

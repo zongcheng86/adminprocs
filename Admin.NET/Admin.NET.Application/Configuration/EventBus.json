@@ -12,7 +12,6 @@
   "EventBus": {
     // 事件源存储器类型，默认内存存储（Redis则需要配合缓存相关配置）
     "EventSourceType": "Memory", // Memory、Redis、RabbitMQ、Kafka
-
     "Kafka": {
     }
   }

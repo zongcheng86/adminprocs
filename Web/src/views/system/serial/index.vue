@@ -135,7 +135,9 @@ const options = useVxeTable<PageSerialOutput>(
 // 页面初始化
 onMounted(async () => {
 	state.localPageParam = Local.get(localPageParamKey) || state.localPageParam;
-	state.typeData = await getAPI(SysSerialApi).apiSysSerialTypeListGet().then(res => res.data.result ?? []);
+	state.typeData = await getAPI(SysSerialApi)
+		.apiSysSerialTypeListGet()
+		.then((res) => res.data.result ?? []);
 	handleQuery(true);
 });
 

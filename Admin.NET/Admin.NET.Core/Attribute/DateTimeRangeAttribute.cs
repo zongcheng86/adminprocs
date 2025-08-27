@@ -125,7 +125,7 @@ public class DateTimeRangeAttribute : ValidationAttribute
     /// </summary>
     private string NowString => NowProvider().ToString("yyyy-MM-dd HH:mm:ss");
 
-        /// <summary>
+    /// <summary>
     /// 执行验证逻辑
     /// </summary>
     protected override ValidationResult IsValid(object? value, ValidationContext validationContext)

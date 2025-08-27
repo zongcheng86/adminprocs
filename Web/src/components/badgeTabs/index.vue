@@ -67,7 +67,7 @@ const props = defineProps({
 	 * @example [5, -2]
 	 */
 	offset: {
-		type: (Array as unknown) as PropType<[number, number]>,
+		type: Array as unknown as PropType<[number, number]>,
 		default: [5, -2] as const,
 	},
 	/**
@@ -87,25 +87,32 @@ const state = reactive({
 	data: props.data,
 });
 
-watch(() => state.active, (newValue) => {
-	emit('update:modelValue', newValue);
-	emit('change', newValue, state.data);
-}, { immediate: true })
-watch(() => props.data, (newValue) => {
-	state.data = newValue ?? [];
-	console.log(state.data);
-}, { immediate: true })
+watch(
+	() => state.active,
+	(newValue) => {
+		emit('update:modelValue', newValue);
+		emit('change', newValue, state.data);
+	},
+	{ immediate: true }
+);
+watch(
+	() => props.data,
+	(newValue) => {
+		state.data = newValue ?? [];
+		console.log(state.data);
+	},
+	{ immediate: true }
+);
 </script>
 
 <template>
 	<el-tabs v-model="state.active" class="ml5 mt5" v-bind="$attrs">
 		<el-tab-pane v-for="(item, index) in state.data" :key="index" :label="item.label" :name="item.value" :disabled="item.disabled" v-show="item.visible === undefined || item.visible">
-			<template #label v-if="(props.hideZero && item.count || !props.hideZero)">
+			<template #label v-if="(props.hideZero && item.count) || !props.hideZero">
 				<el-badge :value="item.count ?? 0" :max="props.max" :offset="props.offset">{{ item.label }}</el-badge>
 			</template>
 		</el-tab-pane>
 		<slot></slot>
 	</el-tabs>
 </template>
-<style scoped lang="scss">
-</style>
+<style scoped lang="scss"></style>

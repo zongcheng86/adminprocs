@@ -87,6 +87,7 @@ export default {
 		pinyin: '簡拼',
 		allPinyin: '全拼',
 		jobTitle: '职位名称',
+		jobNumb: '工号',
 		phoneNumber: '手机号码',
 		resetPassword: '重置密码',
 		unlockAccount: '解除锁定',

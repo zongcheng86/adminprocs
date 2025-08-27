@@ -5,6 +5,7 @@
 // 不得利用本项目从事危害国家安全、扰乱社会秩序、侵犯他人合法权益等法律法规禁止的活动！任何基于本项目二次开发而产生的一切法律纠纷和责任，我们不承担任何责任！
 
 namespace Admin.NET.Application;
+
 public class RabbitMqHandler : IMessageHandler
 {
     public string QueueName => "admin.net.rabbitmq";//队列名称
@@ -12,7 +13,7 @@ public class RabbitMqHandler : IMessageHandler
     //消息处理函数
     public async Task HandleMessageAsync(string message)
     {
-        //Todo 
+        //Todo
         Console.WriteLine(message);
 
         await Task.CompletedTask;

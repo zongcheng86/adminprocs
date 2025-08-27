@@ -17,7 +17,6 @@ public class SysWechatService : IDynamicApiController, ITransient
     private readonly WechatApiClient _wechatApiClient;
     private readonly SysAuthService _sysAuthService;
 
-
     public SysWechatService(
         UserManager userManager,
         SysAuthService sysAuthService,

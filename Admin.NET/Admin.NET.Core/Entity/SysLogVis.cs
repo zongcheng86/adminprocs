@@ -132,5 +132,4 @@ public partial class SysLogVis : EntityTenantId
     /// </summary>
     [SugarColumn(ColumnDescription = "创建者姓名", Length = 64, IsOnlyIgnoreUpdate = true)]
     public virtual string? CreateUserName { get; set; }
-
 }

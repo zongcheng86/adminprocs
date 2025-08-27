@@ -6,7 +6,6 @@
 
 using NewLife.IO;
 using NewLife.Reflection;
-using SixLabors.ImageSharp.Processing;
 using System.Text.Json;
 
 namespace Admin.NET.Core;

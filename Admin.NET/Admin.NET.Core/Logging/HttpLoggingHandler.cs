@@ -8,7 +8,6 @@ using System.Net.Http.Headers;
 
 namespace Admin.NET.Core;
 
-
 /// <summary>
 /// http日志处理
 /// </summary>
@@ -132,8 +131,8 @@ public class HttpLoggingHandler : DelegatingHandler, ITransient
     /// <returns></returns>
     public static HttpRequestBuilder SetRemoteApiAttr(HttpRequestBuilder builder, string httpName, HttpRemoteApiAttribute attr)
     {
-        builder.WithHeader(IgnoreLogKey, attr.IgnoreLog, replace:true);
-        builder.WithHeader(ApiDescKey, attr.Desc, replace:true);
+        builder.WithHeader(IgnoreLogKey, attr.IgnoreLog, replace: true);
+        builder.WithHeader(ApiDescKey, attr.Desc, replace: true);
         builder.SetHttpClientName(httpName);
         return builder;
     }

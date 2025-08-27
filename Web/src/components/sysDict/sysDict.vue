@@ -296,7 +296,7 @@ const getDataList = (): DictItem[] => {
 
 		return data.map((item: any) => ({
 			...item,
-			label: item[props.propLabel] ?? [item.name, item.desc].filter(x => x).join("-"),
+			label: item[props.propLabel] ?? [item.name, item.desc].filter((x) => x).join('-'),
 			value: item[props.propValue] ?? item.code,
 		}));
 	} catch (error) {
@@ -491,12 +491,12 @@ const validateInitialValue = () => {
 	return new Promise((resolve, reject) => {
 		if (props.renderAs === 'tag' || !state.value) return resolve(undefined);
 		if (Array.isArray(state.value)) {
-			const errorValues = state.value.filter(val => state.dictData.find(e => e[props.propValue] == val) === undefined);
+			const errorValues = state.value.filter((val) => state.dictData.find((e) => e[props.propValue] == val) === undefined);
 			if (errorValues && errorValues.length > 0) {
 				reject(`[g-sys-dict] 未匹配到选项值：${JSON.stringify(errorValues)}`);
 			}
 		} else if (state.value) {
-			if (!state.dictData.find(e => e[props.propValue] === state.value)) {
+			if (!state.dictData.find((e) => e[props.propValue] === state.value)) {
 				reject(`[g-sys-dict] 未匹配到选项值：${state.value}`);
 			}
 		}
@@ -515,10 +515,13 @@ const state = reactive({
 });
 
 // 监听数据变化
-watch(() => props.modelValue, (newValue) => {
-	state.value = parseMultipleValue(newValue);
-	validateInitialValue();
-});
+watch(
+	() => props.modelValue,
+	(newValue) => {
+		state.value = parseMultipleValue(newValue);
+		validateInitialValue();
+	}
+);
 watch(() => [userStore.dictList, userStore.constList, state], initData, { immediate: true });
 </script>
 

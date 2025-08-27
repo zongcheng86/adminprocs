@@ -105,4 +105,12 @@ export interface PageDictDataInput {
      * @memberof PageDictDataInput
      */
     code?: string | null;
+
+    /**
+     * 值
+     *
+     * @type {string}
+     * @memberof PageDictDataInput
+     */
+    value?: string | null;
 }

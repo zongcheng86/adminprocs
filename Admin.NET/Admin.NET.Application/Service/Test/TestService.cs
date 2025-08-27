@@ -5,7 +5,6 @@
 // 不得利用本项目从事危害国家安全、扰乱社会秩序、侵犯他人合法权益等法律法规禁止的活动！任何基于本项目二次开发而产生的一切法律纠纷和责任，我们不承担任何责任！
 
 using Admin.NET.Plugin.WorkWeixin;
-using AngleSharp.Dom;
 using Furion.Localization;
 using Furion.Logging;
 using Microsoft.Extensions.Logging;
@@ -31,7 +30,6 @@ public class TestService : IDynamicApiController
         _workWxUserService = workWxUserService;
         _logger = loggerFactory.CreateLogger(CommonConst.SysLogCategoryName); // 日志过滤标识（会写入数据库）
         _producer = producer;
-
     }
 
     [HttpGet("helloWord")]
@@ -99,7 +97,6 @@ public class TestService : IDynamicApiController
     [ApiDescriptionSettings(Name = "SendMessageToRabbitMQ", Description = "测试")]
     public async Task SendMessageToRabbitMQ([FromQuery] string input)
     {
-        await _producer.SendMessage("admin.net.rabbitmq",$"Hello {input}!");
+        await _producer.SendMessage("admin.net.rabbitmq", $"Hello {input}!");
     }
-
 }

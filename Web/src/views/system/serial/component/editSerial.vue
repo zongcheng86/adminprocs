@@ -138,6 +138,8 @@ const closeDialog = () => {
 
 // 预览
 const preview = () => {
+	if (state.ruleForm.formater == '') return;
+
 	getAPI(SysSerialApi)
 		.apiSysSerialPreviewPost(state.ruleForm)
 		.then((res) => {

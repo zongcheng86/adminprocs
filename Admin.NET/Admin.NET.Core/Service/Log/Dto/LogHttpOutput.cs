@@ -100,7 +100,6 @@ public class PageLogHttpOutput
     /// 创建用户
     /// </summary>
     public string CreateUserName { get; set; }
-
 }
 
 /// <summary>

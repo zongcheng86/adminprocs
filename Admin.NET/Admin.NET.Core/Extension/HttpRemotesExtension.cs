@@ -9,7 +9,8 @@ namespace Admin.NET.Core;
 /// <summary>
 /// Http远程服务扩展
 /// </summary>
-public static class HttpRemotesExtension {
+public static class HttpRemotesExtension
+{
     /// <summary>
     /// 添加Http远程服务
     /// </summary>
@@ -28,7 +29,8 @@ public static class HttpRemotesExtension {
                     foreach (var kv in opt.Headers) client.DefaultRequestHeaders.Add(kv.Key, kv.Value);
                 })
                 .AddHttpMessageHandler<HttpLoggingHandler>()
-                .ConfigurePrimaryHttpMessageHandler(() => new HttpClientHandler {
+                .ConfigurePrimaryHttpMessageHandler(() => new HttpClientHandler
+                {
                     UseCookies = opt.UseCookies
                 });
         }

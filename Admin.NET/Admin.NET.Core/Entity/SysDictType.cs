@@ -69,7 +69,6 @@ public partial class SysDictType : EntityBase
     [SugarColumn(ColumnDescription = "是否是枚举转换字典", DefaultValue = "2")]
     public virtual YesNoEnum IsEnum { get; set; } = YesNoEnum.N;
 
-
     /// <summary>
     /// 字典值集合
     /// </summary>

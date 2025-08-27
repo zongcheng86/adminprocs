@@ -3,10 +3,12 @@
 // 本项目主要遵循 MIT 许可证和 Apache 许可证（版本 2.0）进行分发和使用。许可证位于源代码树根目录中的 LICENSE-MIT 和 LICENSE-APACHE 文件。
 //
 // 不得利用本项目从事危害国家安全、扰乱社会秩序、侵犯他人合法权益等法律法规禁止的活动！任何基于本项目二次开发而产生的一切法律纠纷和责任，我们不承担任何责任！
+
 using RabbitMQ.Client;
 using RabbitMQ.Client.Events;
 
 namespace Admin.NET.Core;
+
 public class RabbitMqConsumer : BackgroundService
 {
     private readonly RabbitMqConnection _connection;
@@ -19,6 +21,7 @@ public class RabbitMqConsumer : BackgroundService
         _handler = handler ?? throw new ArgumentNullException(nameof(handler));
         _logger = loggerFactory.CreateLogger(CommonConst.SysLogCategoryName); // 日志过滤标识（会写入数据库）
     }
+
     protected override async Task ExecuteAsync(CancellationToken stoppingToken)
     {
         if (!await _connection.TryConnectAsync())

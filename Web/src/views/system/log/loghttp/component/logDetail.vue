@@ -19,11 +19,12 @@
 						<el-form-item label="请求地址">
 							{{ data.requestUrl?.indexOf('?') == -1 ? data.requestUrl : data.requestUrl?.substring(0, data.requestUrl.indexOf('?')) }}
 						</el-form-item>
-            <el-form-item label="Query参数" v-if="data.requestUrl?.indexOf('?') != -1">
-              <el-row v-for="(value, key, index) in queryObject">
-								<span class="query-key">{{ key }}</span> = <span class="query-value">{{ value }}</span>&
-              </el-row>
-            </el-form-item>
+						<el-form-item label="Query参数" v-if="data.requestUrl?.indexOf('?') != -1">
+							<el-row v-for="(value, key, index) in queryObject">
+								<span class="query-key">{{ key }}</span> = <span class="query-value">{{ value }}</span
+								>&
+							</el-row>
+						</el-form-item>
 						<el-form-item label="请求头">
 							<vue-json-pretty :data="data.requestHeaders" showLength showIcon showLineNumber showSelectController />
 						</el-form-item>
@@ -50,17 +51,19 @@
 		</template>
 	</el-dialog>
 </template>
+
 <script lang="ts" setup>
-import {ref, reactive, computed} from 'vue';
+import { ref, reactive, computed } from 'vue';
 import { StringToObj } from '/@/utils/json-utils';
 import { SysLogHttp } from '/@/api-services/system/models';
 import VueJsonPretty from 'vue-json-pretty';
 
+const data = ref<SysLogHttp>({});
 const state = reactive({
 	visible: false,
 	selectedTabName: '0',
 });
-const data = ref<SysLogHttp>({});
+
 const openDialog = (row: any) => {
 	state.visible = true;
 	state.selectedTabName = '0';
@@ -74,10 +77,12 @@ const openDialog = (row: any) => {
 };
 
 const queryObject = computed(() => Object.fromEntries(new URLSearchParams(new URL(data.value?.requestUrl ?? '').search)) ?? {});
+
 defineExpose({
 	openDialog,
 });
 </script>
+
 <style lang="less" scoped>
 .query-value {
 	color: #13ce66;

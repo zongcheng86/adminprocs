@@ -116,10 +116,8 @@ import { useRoutesList } from '/@/stores/routesList';
 import other from '/@/utils/other';
 import mittBus from '/@/utils/mitt';
 import { Local, Session } from '/@/utils/storage';
-import { decryptJWT } from '/@/utils/request';
 import Push from 'push.js';
 import { signalR } from '/@/views/system/onlineUser/signalR';
-// 多语言
 import { languageList, getCountryCode } from '/@/i18n';
 import '/node_modules/flag-icons/css/flag-icons.min.css';
 
@@ -346,8 +344,7 @@ const receiveNotice = (msg: any) => {
 // 修改密码
 const changePassword = async () => {
 	// 若是超管则不进行强制修改密码和有效期验证
-	let userToken = decryptJWT(Local.get('access-token'));
-	if (userToken.AccountType == 999) return;
+	if (userInfos.value.accountType == 999) return;
 
 	// 开启强制修改密码
 	var enabledForceChangePassword = themeConfig.value.forceChangePassword ?? true;

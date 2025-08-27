@@ -9,7 +9,7 @@ namespace Admin.NET.Core;
 /// <summary>
 /// 当前登录用户信息
 /// </summary>
-public class UserManager (
+public class UserManager(
     SysCacheService sysCacheService,
     IHttpContextAccessor httpContextAccessor) : UserSessionDao, IScoped
 {

@@ -7,6 +7,7 @@
 using RabbitMQ.Client;
 
 namespace Admin.NET.Core;
+
 public class RabbitMqConnection
 {
     private IConnection _connection;
@@ -31,12 +32,11 @@ public class RabbitMqConnection
             _channel = await _connection.CreateChannelAsync();
             return true;
         }
-        catch(Exception ex) 
+        catch (Exception ex)
         {
             Console.WriteLine($"RabbitMQ 连接失败: {ex.Message}");
             return false;
         }
-        
     }
 
     public void Dispose()

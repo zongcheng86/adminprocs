@@ -85,6 +85,7 @@ export default {
 		account: 'Account',
 		realName: 'Real Name',
 		jobTitle: 'Job Title',
+		jobNumb: 'Job Number',
 		phoneNumber: 'Phone Number',
 		resetPassword: 'Reset',
 		unlockAccount: 'Unlock',

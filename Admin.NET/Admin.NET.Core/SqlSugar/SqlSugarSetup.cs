@@ -295,7 +295,7 @@ public static class SqlSugarSetup
         };
 
         // 超管不受任何过滤器限制
-        if (userManager.Value.AccountType == AccountTypeEnum.SuperAdmin)return;
+        if (userManager.Value.AccountType == AccountTypeEnum.SuperAdmin) return;
 
         // 配置假删除过滤器
         dbProvider.QueryFilter.AddTableFilter<IDeletedFilter>(u => u.IsDelete == false);
