@@ -16,15 +16,35 @@ namespace Admin.NET.Application;
 public class AppUserManager(
     SysCacheService sysCacheService,
     IHttpContextAccessor httpContextAccessor)
-    : UserManager(sysCacheService, httpContextAccessor)
+    : UserManager(sysCacheService, httpContextAccessor), IUserSessionExtProps
 {
-    // 扩展属性
-}
+    /// <summary>
+    /// 工号
+    /// </summary>
+    public string JobNum => base.GetExtProp<string>(nameof(JobNum));
 
-/// <summary>
-/// 用户会话信息
-/// </summary>
-public partial class UserSessionDao
-{
-    // 扩展属性
+    /// <summary>
+    /// 最新登录Ip
+    /// </summary>
+    public string LastLoginIp => base.GetExtProp<string>(nameof(LastLoginIp));
+
+    /// <summary>
+    /// 最新登录Ip
+    /// </summary>
+    public string LastLoginDevice => base.GetExtProp<string>(nameof(LastLoginDevice));
+
+    /// <summary>
+    /// 初始化扩展属性
+    /// </summary>
+    /// <param name="user"></param>
+    /// <returns></returns>
+    public Dictionary<string, object> GetInitExtProps(SysUser user)
+    {
+        return new()
+        {
+            { nameof(JobNum), user.JobNum },
+            { nameof(LastLoginIp), user.LastLoginIp },
+            { nameof(LastLoginDevice), user.LastLoginDevice },
+        };
+    }
 }
