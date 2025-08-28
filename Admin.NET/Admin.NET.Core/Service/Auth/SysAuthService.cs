@@ -366,7 +366,7 @@ public class SysAuthService : IDynamicApiController, ITransient
 
         // 写入Token黑名单
         var tokenExpire = await _sysConfigService.GetTokenExpire();
-        _sysCacheService.Set($"{CacheConst.KeyTokenBlacklist}:{userId}:{version}", _userManager.Account, TimeSpan.FromMinutes(tokenExpire));
+        _sysCacheService.Set($"{CacheConst.KeyTokenBlacklist}{userId}:{version}", _userManager.Account, TimeSpan.FromMinutes(tokenExpire));
 
         // 发布系统退出事件
         await _eventPublisher.PublishAsync(UserEventTypeEnum.Logout, _userManager);
