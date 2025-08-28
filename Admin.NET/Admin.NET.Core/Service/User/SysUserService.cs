@@ -476,6 +476,7 @@ public class SysUserService : IDynamicApiController, ITransient
     {
         _sysUserRep.AsUpdateable()
             .Where(u => u.TokenVersion > int.MaxValue / 2)
+            .SetColumns(u => u.TokenVersion, 1)
             .UpdateColumns(u => u.TokenVersion)
             .ExecuteCommand();
     }
