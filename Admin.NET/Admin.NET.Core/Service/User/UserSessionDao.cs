@@ -66,6 +66,11 @@ public partial class UserSessionDao
     public virtual long OrgId { get; set; }
 
     /// <summary>
+    /// 组织机构编码
+    /// </summary>
+    public virtual string OrgCode { get; set; }
+
+    /// <summary>
     /// 组织机构名称
     /// </summary>
     public virtual string OrgName { get; set; }

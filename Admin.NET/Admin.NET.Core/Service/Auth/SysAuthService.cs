@@ -245,6 +245,7 @@ public class SysAuthService : IDynamicApiController, ITransient
             RealName = user.RealName,
             AccountType = user.AccountType,
             OrgId = user.OrgId,
+            OrgCode = user.SysOrg?.Code,
             OrgName = user.SysOrg?.Name,
             OrgType = user.SysOrg?.Type,
             OrgLevel = user.SysOrg?.Level,
