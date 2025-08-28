@@ -38,3 +38,14 @@ public interface IOrgIdFilter
     /// </summary>
     long? CreateOrgId { get; set; }
 }
+
+/// <summary>
+/// 应用Id接口过滤器
+/// </summary>
+public interface IAppIdFilter
+{
+    /// <summary>
+    /// 系统层应用Id
+    /// </summary>
+    long? AppId { get; set; }
+}
