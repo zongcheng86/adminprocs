@@ -90,5 +90,4 @@
     <PackageReference Include="Microsoft.AspNetCore.SignalR.StackExchangeRedis" Version="9.0.8" />
     <PackageReference Include="My.Extensions.Localization.Json" Version="3.4.0" />
   </ItemGroup>
-
 </Project>
