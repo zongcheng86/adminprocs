@@ -92,6 +92,14 @@ export interface PageLogHttpOutput {
     requestBody?: string | null;
 
     /**
+     * 请求体（明文）
+     *
+     * @type {string}
+     * @memberof PageLogHttpOutput
+     */
+    requestBodyPlaintext?: string | null;
+
+    /**
      * 响应状态码
      *
      * @type {number}
@@ -114,6 +122,14 @@ export interface PageLogHttpOutput {
      * @memberof PageLogHttpOutput
      */
     responseBody?: string | null;
+
+    /**
+     * 响应体（明文）
+     *
+     * @type {string}
+     * @memberof PageLogHttpOutput
+     */
+    responseBodyPlaintext?: string | null;
 
     /**
      * 异常信息

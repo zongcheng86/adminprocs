@@ -8,7 +8,6 @@ using System.Net.Http.Headers;
 
 namespace Admin.NET.Core;
 
-
 /// <summary>
 /// http日志处理
 /// </summary>

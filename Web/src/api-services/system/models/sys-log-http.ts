@@ -101,6 +101,14 @@ export interface SysLogHttp {
     requestBody?: string | null;
 
     /**
+     * 请求体明文
+     *
+     * @type {string}
+     * @memberof SysLogHttp
+     */
+    requestBodyPlaintext?: string | null;
+
+    /**
      * @type {HttpStatusCode}
      * @memberof SysLogHttp
      */
@@ -121,6 +129,14 @@ export interface SysLogHttp {
      * @memberof SysLogHttp
      */
     responseBody?: string | null;
+
+    /**
+     * 响应体明文
+     *
+     * @type {string}
+     * @memberof SysLogHttp
+     */
+    responseBodyPlaintext?: string | null;
 
     /**
      * 异常信息

@@ -9,7 +9,8 @@ namespace Admin.NET.Core;
 /// <summary>
 /// Http远程服务扩展
 /// </summary>
-public static class HttpRemotesExtension {
+public static class HttpRemotesExtension
+{
     private static readonly HttpRequestOptionsKey<string> HttpNameKey = new("__HTTP_CLIENT_NAME__");
     private static readonly HttpRequestOptionsKey<HttpRemoteApiAttribute> AttrKey = new(nameof(HttpRemoteApiAttribute));
     private static readonly HttpRequestOptionsKey<string> ReqPlaintextKey = new(nameof(SysLogHttp.RequestBodyPlaintext));
@@ -32,7 +33,8 @@ public static class HttpRemotesExtension {
                     client.Timeout = TimeSpan.FromSeconds(opt.Timeout);
                     foreach (var kv in opt.Headers) client.DefaultRequestHeaders.Add(kv.Key, kv.Value);
                 })
-                .ConfigurePrimaryHttpMessageHandler(() => new HttpClientHandler {
+                .ConfigurePrimaryHttpMessageHandler(() => new HttpClientHandler
+                {
                     UseCookies = opt.UseCookies
                 })
                 .AddHttpMessageHandler<HttpLoggingHandler>();
