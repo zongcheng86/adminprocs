@@ -10,6 +10,11 @@ namespace Admin.NET.Core;
 /// Http远程服务扩展
 /// </summary>
 public static class HttpRemotesExtension {
+    private static readonly HttpRequestOptionsKey<string> HttpNameKey = new("__HTTP_CLIENT_NAME__");
+    private static readonly HttpRequestOptionsKey<HttpRemoteApiAttribute> AttrKey = new(nameof(HttpRemoteApiAttribute));
+    private static readonly HttpRequestOptionsKey<string> ReqPlaintextKey = new(nameof(SysLogHttp.RequestBodyPlaintext));
+    private static readonly HttpRequestOptionsKey<Func<HttpResponseMessage, Task<string>>> RespPlaintextFunc = new(nameof(SysLogHttp.ResponseBodyPlaintext) + "Func");
+
     /// <summary>
     /// 添加Http远程服务
     /// </summary>
@@ -36,14 +41,73 @@ public static class HttpRemotesExtension {
     }
 
     /// <summary>
-    /// 携带接口描述相关属性
+    /// 设置请求接口相关属性
     /// </summary>
     /// <param name="builder"></param>
     /// <param name="attr"></param>
-    /// <param name="reqPlaintext"></param>
+    /// <param name="plaintext">请求明文</param>
+    /// <param name="decryption">获取响应体明文的代理方法(解密)</param>
     /// <returns></returns>
-    public static HttpRequestBuilder SetRemoteApiAttr(this HttpRequestBuilder builder, HttpRemoteApiAttribute attr, string reqPlaintext = null)
+    public static HttpRequestBuilder SetReqRemoteApiAttr(this HttpRequestBuilder builder, HttpRemoteApiAttribute attr, string plaintext = null, Func<HttpResponseMessage, Task<string>> decryption = null)
     {
-        return HttpLoggingHandler.SetRemoteApiAttr(builder, attr, reqPlaintext);
+        builder.SetOnPreSendRequest(conf =>
+        {
+            conf.Options.Set(AttrKey, attr);
+            conf.Options.Set(ReqPlaintextKey, plaintext);
+            conf.Options.Set(RespPlaintextFunc, decryption);
+        });
+        return builder;
+    }
+
+    /// <summary>
+    /// 获取客户端名称
+    /// </summary>
+    /// <param name="request"></param>
+    /// <returns></returns>
+    public static string GetHttpClientName(this HttpRequestMessage request)
+    {
+        return request.Options.TryGetValue(HttpNameKey, out var name) ? name : null;
+    }
+
+    /// <summary>
+    /// 获取Http远程接口属性
+    /// </summary>
+    /// <param name="request"></param>
+    /// <returns></returns>
+    public static HttpRemoteApiAttribute GetHttpRemoteApiAttr(this HttpRequestMessage request)
+    {
+        return request.Options.TryGetValue(AttrKey, out var attr) ? attr : null;
+    }
+
+    /// <summary>
+    /// 获取请求明文
+    /// </summary>
+    /// <param name="request"></param>
+    /// <returns></returns>
+    public static string GetRequestBodyPlaintext(this HttpRequestMessage request)
+    {
+        return request.Options.TryGetValue(ReqPlaintextKey, out var plaintext) ? plaintext : null;
+    }
+
+    /// <summary>
+    /// 获取响应明文
+    /// </summary>
+    /// <param name="response"></param>
+    /// <returns></returns>
+    public static async Task<string> GetResponseBodyPlaintext(this HttpResponseMessage response)
+    {
+        try
+        {
+            if (response.RequestMessage != null && response.RequestMessage.Options.TryGetValue(RespPlaintextFunc, out var decryptionFunc))
+            {
+                return await decryptionFunc.Invoke(response);
+            }
+        }
+        catch (Exception e)
+        {
+            Log.Error("Http远程服务响应体解密失败", e);
+            throw;
+        }
+        return null;
     }
 }

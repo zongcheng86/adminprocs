@@ -4,6 +4,7 @@
 //
 // 不得利用本项目从事危害国家安全、扰乱社会秩序、侵犯他人合法权益等法律法规禁止的活动！任何基于本项目二次开发而产生的一切法律纠纷和责任，我们不承担任何责任！
 
+using System.Globalization;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 
@@ -11,9 +12,6 @@ namespace Admin.NET.Core;
 
 /// <summary>
 /// 自定义JSON转换器
-/// </summary>
-/// <summary>
-/// 自定义JSON转换器工厂类
 /// </summary>
 public class CustomJsonConverter : JsonConverterFactory
 {
@@ -113,10 +111,10 @@ public class CustomJsonConverter : JsonConverterFactory
                 if (reader.TokenType == JsonTokenType.PropertyName)
                 {
                     var propertyName = reader.GetString();
-                    if (_jsonToPropertyMap.TryGetValue(propertyName, out var prop))
+                    if (_jsonToPropertyMap.TryGetValue(propertyName!, out var prop))
                     {
                         reader.Read();
-                        var value = JsonSerializer.Deserialize(ref reader, prop.PropertyType, _baseOptions);
+                        var value = DeserializeWithCustomFormat(ref reader, prop, _baseOptions);
                         prop.SetValue(instance, value);
                     }
                     else
@@ -146,13 +144,79 @@ public class CustomJsonConverter : JsonConverterFactory
                     continue;
 
                 var customAttr = prop.GetCustomAttribute<CustomJsonPropertyAttribute>();
-                var jsonName = customAttr?.Name ?? _baseOptions.PropertyNamingPolicy?.ConvertName(prop.Name) ?? prop.Name;
+                var jsonName = customAttr?.Name ?? ToCamelCase(prop.Name);
 
                 writer.WritePropertyName(jsonName);
-                JsonSerializer.Serialize(writer, propValue, prop.PropertyType, _baseOptions);
+
+                // 处理日期格式化
+                if (!string.IsNullOrEmpty(customAttr?.DateFormat))
+                {
+                    if (propValue is DateTime dateTime)
+                    {
+                        writer.WriteStringValue(dateTime.ToString(customAttr.DateFormat));
+                    }
+                    else if (prop.PropertyType == typeof(DateTime?) && propValue != null)
+                    {
+                        var nullableDateTime = (DateTime?)propValue;
+                        writer.WriteStringValue(nullableDateTime.Value.ToString(customAttr.DateFormat));
+                    }
+                    else
+                    {
+                        JsonSerializer.Serialize(writer, propValue, prop.PropertyType, _baseOptions);
+                    }
+                }
+                else
+                {
+                    JsonSerializer.Serialize(writer, propValue, prop.PropertyType, _baseOptions);
+                }
             }
 
             writer.WriteEndObject();
+        }
+
+        /// <summary>
+        /// 转换属性名
+        /// </summary>
+        /// <param name="name"></param>
+        /// <returns></returns>
+        private string ToCamelCase(string name)
+        {
+            if (string.IsNullOrEmpty(name)) return name;
+
+            return char.ToLowerInvariant(name[0]) + name.Substring(1);
+        }
+
+        /// <summary>
+        /// 反序列化JSON为对象，处理自定义格式
+        /// </summary>
+        private object DeserializeWithCustomFormat(ref Utf8JsonReader reader, PropertyInfo prop, JsonSerializerOptions options)
+        {
+            var customAttr = prop.GetCustomAttribute<CustomJsonPropertyAttribute>();
+
+            // 特殊处理日期类型
+            if (!string.IsNullOrEmpty(customAttr?.DateFormat))
+            {
+                if (prop.PropertyType == typeof(DateTime) && reader.TokenType == JsonTokenType.String)
+                {
+                    var dateString = reader.GetString();
+                    if (DateTime.TryParseExact(dateString, customAttr.DateFormat, null, DateTimeStyles.None, out var dateTime))
+                    {
+                        return dateTime;
+                    }
+                }
+                else if (prop.PropertyType == typeof(DateTime?) && reader.TokenType == JsonTokenType.String)
+                {
+                    var dateString = reader.GetString();
+                    if (DateTime.TryParseExact(dateString, customAttr.DateFormat, null, DateTimeStyles.None, out var dateTime))
+                    {
+                        return (DateTime?)dateTime;
+                    }
+                    return null;
+                }
+            }
+
+            // 默认处理
+            return JsonSerializer.Deserialize(ref reader, prop.PropertyType, options);
         }
     }
 }

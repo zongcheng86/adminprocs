@@ -21,7 +21,7 @@ public class WorkWxBaseService(
     SysConfigService sysConfigService,
     IHttpRemoteService httpRemoteService) : ITransient
 {
-    private static readonly Lazy<HttpRemoteItem> _options = new(() => App.GetOptions<HttpRemotesOptions>().WorkWeixin);
+    private static readonly Lazy<HttpRemoteItem> Options = new(() => App.GetOptions<HttpRemotesOptions>().WorkWeixin);
 
     /// <summary>
     /// 获取企业微信接口凭证
@@ -53,14 +53,14 @@ public class WorkWxBaseService(
     /// <returns>返回结果</returns>
     public async Task<R> SendAsync<T, R>(T input) where R : BaseWorkWxOutput
     {
-        if (_options.Value == null || string.IsNullOrWhiteSpace(_options.Value.BaseAddress)) throw Oops.Oh("[企业微信] 服务配置缺失");
+        if (Options.Value == null || string.IsNullOrWhiteSpace(Options.Value.BaseAddress)) throw Oops.Oh("[企业微信] 服务配置缺失");
 
         var attr = typeof(T).GetCustomAttribute<HttpRemoteApiAttribute>();
         if (attr == null || string.IsNullOrWhiteSpace(attr.Action as string))
             throw Oops.Oh("[企业微信] 接口入参未正确配置[HttpRemoteApi]特性");
 
         // 拼接请求地址，并设置token
-        var url = _options.Value.BaseAddress + $"/cgi-bin/{attr.Action}?";
+        var url = Options.Value.BaseAddress + $"/cgi-bin/{attr.Action}?";
         if (input is AuthWorkWxInput)
         {
             // 重试3次
@@ -81,9 +81,9 @@ public class WorkWxBaseService(
             {
                 HttpMethodEnum.Get => await httpRemoteService.GetAsync(
                     url + input.ToCustomJsonPropertyQueryString(),
-                    builder => builder.SetHttpClientName(_options.Value.HttpName).SetRemoteApiAttr(attr)),
+                    builder => builder.SetHttpClientName(Options.Value.HttpName).SetReqRemoteApiAttr(attr)),
                 HttpMethodEnum.Post => await httpRemoteService.PostAsync(url,
-                    builder => builder.SetHttpClientName(_options.Value.HttpName).SetRemoteApiAttr(attr)
+                    builder => builder.SetHttpClientName(Options.Value.HttpName).SetReqRemoteApiAttr(attr)
                         .SetContent(new StringContent(CustomJsonHelper.Serialize(input), Encoding.UTF8, "application/json"))),
                 _ => throw Oops.Oh($"[企业微信] 不支持的请求方式：{attr.HttpMethod.ToString()}：({typeof(T).FullName})"),
             };

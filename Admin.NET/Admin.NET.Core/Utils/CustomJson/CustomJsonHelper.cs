@@ -37,8 +37,9 @@ public static class CustomJsonHelper
     /// </summary>
     private static JsonSerializerOptions CreateOptions(JsonSerializerOptions globalOptions)
     {
-        var options = globalOptions != null ? new JsonSerializerOptions(globalOptions) : new JsonSerializerOptions();
+        JsonSerializerOptions options = globalOptions != null ? new(globalOptions) : new();
         options.Encoder = System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping;
+        options.ReferenceHandler = ReferenceHandler.IgnoreCycles;
         options.Converters.Add(new JsonStringEnumConverter());
         options.Converters.Add(new CustomJsonConverter());
         return options;
