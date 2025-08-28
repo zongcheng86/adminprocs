@@ -9,14 +9,20 @@
 				<div class="notice-box">
 					<template v-if="noticeList.length > 0">
 						<div class="notice-item" v-for="(v, k) in noticeList" :key="k" @click="viewNoticeDetail(v)" v-show="v.readStatus == 1 ? false : true">
-							<div class="notice-title">{{ v.type == 1 ? '【' + $t('message.list.notice') + '】' : '【' + $t('message.list.announcement') + '】' }}{{ v.title }}</div>
-							<div class="notice-content">{{ removeHtmlSub(v.content) }}</div>
-
-							<div class="notice-time">{{ v.publicTime }}</div>
-							<el-divider border-style="dashed" style="margin: 10px 0" />
+							<div class="notice-item-icon">
+								<el-icon size="24" color="var(--el-color-primary)">
+									<ele-Notification v-if="v.type == 1" />
+									<ele-Message v-else />
+								</el-icon>
+							</div>
+							<div>
+								<div class="notice-title">{{ v.title }}</div>
+								<div class="notice-content">{{ removeHtmlSub(v.content) }}</div>
+								<div class="notice-time">{{ v.publicTime }}</div>
+							</div>
 						</div>
 					</template>
-					<el-empty :description="$t('message.list.empty')" v-else></el-empty>
+					<el-empty v-else :description="$t('message.list.empty')" style="height: 85%"></el-empty>
 				</div>
 				<div class="notice-foot" @click="goToNotice" v-if="noticeList.length > 0">{{ $t('message.list.goToNotice') }}</div>
 			</el-tab-pane>
@@ -26,8 +32,8 @@
 					<el-icon><ele-Position /></el-icon>
 					<span style="margin-left: 5px">{{ $t('message.list.my') }}</span>
 				</template>
-				<div style="height: 400px; overflow-y: auto; padding-right: 10px">
-					<el-empty :description="$t('message.list.empty')"></el-empty>
+				<div class="notice-box" style="height: 435px">
+					<el-empty :description="$t('message.list.empty')" style="height: 85%"></el-empty>
 				</div>
 			</el-tab-pane>
 		</el-tabs>
@@ -88,24 +94,43 @@ const viewNoticeDetail = async (notice: any) => {
 		font-size: 12px;
 		.notice-box {
 			height: 400px;
-			padding-right: 10px;
+			// padding-right: 10px;
 
-			margin-bottom: 35px;
-			&:hover {
-				overflow-y: scroll;
-			}
+			// margin-bottom: 35px;
+			// &:hover {
+			// 	overflow-y: scroll;
+			// }
+			padding: 0 5px;
+			overflow-y: auto;
 		}
 		.notice-item {
+			display: flex;
+
+			padding: 10px 0;
+			border-bottom: 1px dashed var(--el-border-color);
+
+			&-icon {
+				margin: 0 15px;
+				display: inline-flex;
+				justify-content: center;
+				align-items: center;
+			}
+
 			&:hover {
-				background-color: rgba(#b8b8b8, 0.1);
+				background-color: var(--el-color-primary-light-9);
+				cursor: pointer;
+			}
+			.notice-title {
+				font-size: 14px;
+				font-weight: 600;
+				//color: var(--el-color-primary);
 			}
 			// .notice-title {
 			// 	color: var(--el-color-primary);
 			// }
 			.notice-content {
 				color: var(--el-text-color-secondary);
-				margin-top: 3px;
-				margin-bottom: 3px;
+				margin: 10px 0;
 			}
 			.notice-time {
 				color: var(--el-text-color-secondary);
@@ -119,15 +144,24 @@ const viewNoticeDetail = async (notice: any) => {
 		color: var(--el-color-primary);
 		font-size: 14px;
 		cursor: pointer;
-		position: absolute;
-		bottom: 0px;
+		// position: absolute;
+		// bottom: 0px;
 		background-color: #fff;
 		display: flex;
 		align-items: center;
 		justify-content: center;
+
+		border-top: 1px solid #eee;
+		padding-top: 9px;
 	}
 }
-:deep(.el-dialog__body) {
-	min-height: 700px !important;
+.el-tabs {
+	:deep(.el-tabs__header) {
+		margin: 0;
+	}
+	.el-tab-pane {
+		display: flex;
+		flex-direction: column;
+	}
 }
 </style>

@@ -333,7 +333,7 @@
 				</el-tab-pane>
 				<el-tab-pane label="选择模板" name="template" style="height: 700px">
 					<el-table ref="templateTableRef" :data="templateTableData" @selection-change="handleSelectionChange" style="width: 100%">
-						<el-table-column type="selection" width="55" />
+						<el-table-column type="selection" width="65" />
 						<el-table-column property="name" label="模板文件名" width="280" />
 						<el-table-column property="describe" label="描述" show-overflow-tooltip />
 					</el-table>

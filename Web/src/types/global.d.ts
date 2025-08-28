@@ -5,16 +5,17 @@ declare module 'vue-grid-layout';
 declare module 'qrcodejs2-fixes';
 declare module 'splitpanes';
 declare module 'js-cookie';
-declare module '@wangeditor/editor-for-vue';
-declare module 'js-table2excel';
-declare module 'qs';
-declare module 'sortablejs';
+// declare module '@wangeditor/editor-for-vue';
+// declare module 'js-table2excel';
+// declare module 'qs';
+// declare module 'sortablejs';
 declare module 'vue-plugin-hiprint';
 declare module 'vcrontab-3';
 declare module 'vue-signature-pad';
 declare module 'vform3-builds';
 declare module 'jwchat';
 declare module 'crypto-js';
+declare module '@liveqing/liveplayer-v3';
 
 // 声明一个模块，防止引入文件时报错
 declare module '*.json';
@@ -34,7 +35,7 @@ declare module '*.vue' {
 // 声明全局组件
 declare module 'vue' {
 	export interface GlobalComponents {
-		GSysDict: typeof sysDict
+		GSysDict: typeof sysDict;
 	}
 }
 

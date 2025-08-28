@@ -47,7 +47,7 @@ const setLockScreen = computed(() => {
 
 // 获取全局组件大小
 const getGlobalComponentSize = computed(() => {
-	return other.globalComponentSize();
+	return themeConfig.value.globalComponentSize;
 });
 
 // 获取全局 i18n

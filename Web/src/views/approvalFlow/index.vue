@@ -39,7 +39,7 @@
 		</el-card>
 		<el-card class="full-table" shadow="hover" style="margin-top: 5px">
 			<el-table :data="state.tableData" style="width: 100%" v-loading="state.loading" row-key="id" border>
-				<el-table-column type="index" label="序号" width="55" align="center" />
+				<el-table-column type="index" label="序号" width="65" align="center" />
 				<el-table-column prop="code" label="编号" width="140" show-overflow-tooltip />
 				<el-table-column prop="name" label="名称" show-overflow-tooltip />
 				<el-table-column prop="formJson" label="表单" align="center" show-overflow-tooltip>

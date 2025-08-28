@@ -31,7 +31,7 @@
 
 		<el-card class="full-table" shadow="hover" style="margin-top: 5px">
 			<el-table :data="state.tableData" style="width: 100%" v-loading="state.loading" border>
-				<el-table-column type="index" label="序号" width="55" align="center" />
+				<el-table-column type="index" label="序号" width="65" align="center" />
 				<el-table-column prop="outTradeNumber" label="商户订单号" width="180"></el-table-column>
 				<el-table-column prop="transactionId" label="支付订单号" width="220"></el-table-column>
 				<el-table-column prop="description" label="描述" width="180"></el-table-column>
@@ -127,7 +127,7 @@
 				</div>
 			</template>
 			<el-table :data="subTableData" style="width: 100%" tooltip-effect="light" row-key="id" border>
-				<el-table-column type="index" label="序号" width="55" align="center" />
+				<el-table-column type="index" label="序号" width="65" align="center" />
 				<el-table-column prop="outRefundNumber" label="商户退款号" width="210"></el-table-column>
 				<el-table-column prop="transactionId" label="支付订单号" width="220"></el-table-column>
 				<el-table-column prop="refund" label="金额(分)" width="70"></el-table-column>

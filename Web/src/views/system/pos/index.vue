@@ -57,7 +57,7 @@
 							</el-text>
 						</template>
 						<el-table :data="row.userList" stripe border>
-							<el-table-column type="index" label="序号" width="55" align="center" />
+							<el-table-column type="index" label="序号" width="65" align="center" />
 							<el-table-column prop="account" label="账号" />
 							<el-table-column prop="realName" label="姓名" />
 						</el-table>
