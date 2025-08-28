@@ -99,4 +99,9 @@ public partial class UserSessionDao
     /// token版本
     /// </summary>
     public virtual long TokenVersion { get; set; }
+
+    /// <summary>
+    /// 扩展属性
+    /// </summary>
+    public virtual Dictionary<string, object> ExtProps { get; set; }
 }

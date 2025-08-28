@@ -251,6 +251,7 @@ public class SysAuthService : IDynamicApiController, ITransient
             OrgType = user.SysOrg?.Type,
             OrgLevel = user.SysOrg?.Level,
             TokenVersion = user.TokenVersion,
+            ExtProps = App.GetServices<IUserSessionExtProps>().SelectMany(u => u.GetInitExtProps(user)).ToDictionary(u => u.Key, u => u.Value)
         }, TimeSpan.FromMinutes(tokenExpire));
 
         // 生成刷新Token令牌

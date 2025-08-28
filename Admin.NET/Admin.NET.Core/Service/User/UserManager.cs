@@ -4,6 +4,8 @@
 //
 // 不得利用本项目从事危害国家安全、扰乱社会秩序、侵犯他人合法权益等法律法规禁止的活动！任何基于本项目二次开发而产生的一切法律纠纷和责任，我们不承担任何责任！
 
+using System.Text.Json;
+
 namespace Admin.NET.Core;
 
 /// <summary>
@@ -18,14 +20,14 @@ public class UserManager(
     /// </summary>
     [System.Text.Json.Serialization.JsonIgnore]
     [Newtonsoft.Json.JsonIgnore]
-    private UserSessionDao Session { get; set; }
+    protected virtual UserSessionDao _session { get; set; }
 
     /// <summary>
     /// 代理对象
     /// </summary>
     [System.Text.Json.Serialization.JsonIgnore]
     [Newtonsoft.Json.JsonIgnore]
-    protected UserSessionDao session => Session ??= sysCacheService.Get<UserSessionDao>(CacheConst.KeyUserSession + UserId);
+    protected virtual UserSessionDao Session => _session ??= sysCacheService.Get<UserSessionDao>(CacheConst.KeyUserSession + UserId);
 
     /// <summary>
     /// 用户Id
@@ -37,62 +39,67 @@ public class UserManager(
     /// <summary>
     /// 应用Id
     /// </summary>
-    public override long? AppId => session?.AppId;
+    public override long? AppId => Session?.AppId;
 
     /// <summary>
     /// 租户Id
     /// </summary>
-    public override long? TenantId => session?.TenantId;
+    public override long? TenantId => Session?.TenantId;
 
     /// <summary>
     /// 用户账号
     /// </summary>
-    public override string Account => session?.Account;
+    public override string Account => Session?.Account;
 
     /// <summary>
     /// 真实姓名
     /// </summary>
-    public override string RealName => session?.RealName;
+    public override string RealName => Session?.RealName;
 
     /// <summary>
     /// 昵称
     /// </summary>
-    public override string NickName => session?.NickName;
+    public override string NickName => Session?.NickName;
 
     /// <summary>
     /// 账号类型
     /// </summary>
-    public override AccountTypeEnum? AccountType => session?.AccountType;
+    public override AccountTypeEnum? AccountType => Session?.AccountType;
 
     /// <summary>
     /// 组织机构Id
     /// </summary>
-    public override long OrgId => session?.OrgId ?? 0;
+    public override long OrgId => Session?.OrgId ?? 0;
 
     /// <summary>
     /// 组织机构名称
     /// </summary>
-    public override string OrgName => session?.OrgName;
+    public override string OrgName => Session?.OrgName;
 
     /// <summary>
     /// 组织机构Id
     /// </summary>
-    public override string OrgType => session?.OrgType;
+    public override string OrgType => Session?.OrgType;
 
     /// <summary>
     /// 组织机构级别
     /// </summary>
-    public override int? OrgLevel => session?.OrgLevel;
+    public override int? OrgLevel => Session?.OrgLevel;
 
     /// <summary>
     /// 登录模式
     /// </summary>
-    public override LoginModeEnum? LoginMode => session?.LoginMode;
+    public override LoginModeEnum? LoginMode => Session?.LoginMode;
 
     /// <summary>
     /// 微信OpenId
     /// </summary>
-    public override string OpenId => session?.OpenId;
+    public override string OpenId => Session?.OpenId;
+
+    /// <summary>
+    /// 扩展属性
+    /// </summary>
+    public override Dictionary<string, dynamic> ExtProps => Session?.ExtProps;
 
     /// <summary>
     /// 用户Session是否存在
@@ -124,5 +131,22 @@ public class UserManager(
     public UserSessionDao GetSession(dynamic userId)
     {
         return sysCacheService.Get<UserSessionDao>(CacheConst.KeyUserSession + userId);
+    }
+
+    /// <summary>
+    /// 获取扩展属性
+    /// </summary>
+    public T GetExtProp<T>(string key, T defaultValue = default)
+    {
+        if (ExtProps == null || !ExtProps.TryGetValue(key, out var value) || value is null) return defaultValue;
+        if (value is JsonElement element) return element.Deserialize<T>();
+        try
+        {
+            return (T)Convert.ChangeType(value, typeof(T));
+        }
+        catch
+        {
+            return defaultValue;
+        }
     }
 }
