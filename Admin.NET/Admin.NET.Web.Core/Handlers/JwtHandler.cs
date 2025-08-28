@@ -70,10 +70,7 @@ namespace Admin.NET.Web.Core
                 return;
             }
 
-            // 验证Token版本号
-            var tokenVersion1 = httpContext.User.FindFirst(ClaimConst.TokenVersion)?.Value;
-            var tokenVersion2 = sysCacheService.Get<string>($"{CacheConst.KeyUserToken}{userId}");
-            if (string.IsNullOrWhiteSpace(tokenVersion2) && !string.IsNullOrWhiteSpace(userId))
+            if (!string.IsNullOrWhiteSpace(userId))
             {
                 // 查库并缓存用户Token版本
                 var user = await serviceScope.ServiceProvider.GetRequiredService<ISqlSugarClient>().Queryable<SysUser>().FirstAsync(u => u.Id == long.Parse(userId));
@@ -85,14 +82,6 @@ namespace Admin.NET.Web.Core
                     return;
                 }
                 sysCacheService.Set($"{CacheConst.KeyUserToken}{user.Id}", $"{user.TokenVersion}");
-                tokenVersion2 = user.TokenVersion.ToString();
-            }
-            if (string.IsNullOrWhiteSpace(tokenVersion1) || tokenVersion1 != tokenVersion2)
-            {
-                context.Fail(new AuthorizationFailureReason(this, "令牌已失效，请重新登录。"));
-                context.StatusCode(StatusCodes.Status401Unauthorized);
-                context.GetCurrentHttpContext().SignoutToSwagger();
-                return;
             }
 
             // 验证租户有效期

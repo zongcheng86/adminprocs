@@ -37,9 +37,4 @@ public class CommonConst
     /// 事件-发送异常邮件
     /// </summary>
     public const string SendErrorMail = "Send:ErrorMail";
-
-    /// <summary>
-    /// 远程请求请求头参数键值前缀
-    /// </summary>
-    public const string HttpRemoteHeaderKeyPrefix = "__HTTP_CLIENT_";
 }

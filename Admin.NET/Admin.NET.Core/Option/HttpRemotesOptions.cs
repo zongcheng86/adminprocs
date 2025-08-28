@@ -12,7 +12,7 @@ namespace Admin.NET.Core;
 public sealed class HttpRemotesOptions : IConfigurableOptions
 {
     /// <summary>
-    /// 企业微信接
+    /// 企业微信
     /// </summary>
     public HttpRemoteItem WorkWeixin { get; set; }
 }

@@ -469,6 +469,18 @@ public class SysUserService : IDynamicApiController, ITransient
     }
 
     /// <summary>
+    /// 重置用户Token版本
+    /// </summary>
+    [NonAction]
+    public void ResetTokenVersion()
+    {
+        _sysUserRep.AsUpdateable()
+            .Where(u => u.TokenVersion > int.MaxValue / 2)
+            .UpdateColumns(u => u.TokenVersion)
+            .ExecuteCommand();
+    }
+
+    /// <summary>
     /// 强制下线账号和失效Token
     /// </summary>
     /// <param name="user"></param>

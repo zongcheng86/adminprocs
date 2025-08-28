@@ -14,12 +14,8 @@ namespace Admin.NET.Core;
 /// </summary>
 public class HttpLoggingHandler : DelegatingHandler, ITransient
 {
-    private static readonly string RespPlaintextKey = CommonConst.HttpRemoteHeaderKeyPrefix + "RESP_PLAINTEXT__";
-    private static readonly string ReqPlaintextKey = CommonConst.HttpRemoteHeaderKeyPrefix + "REQ_PLAINTEXT__";
-    private static readonly string IgnoreLogKey = CommonConst.HttpRemoteHeaderKeyPrefix + "IGNORE_LOG__";
-    private static readonly string ApiDescKey = CommonConst.HttpRemoteHeaderKeyPrefix + "API_DESC__";
-    private static readonly string HttpNameKey = CommonConst.HttpRemoteHeaderKeyPrefix + "NAME__";
-    private static readonly Lazy<UserManager> _userManager = new(() => App.GetService<UserManager>());
+    private static readonly Lazy<UserManager> UserManager = new(() => App.GetService<UserManager>());
+    private static readonly string HttpNameKey = "__HTTP_CLIENT_NAME__";
 
     private readonly Dictionary<string, bool> _enabledLogMap;
     private readonly SysConfigService _sysConfigService;
@@ -45,27 +41,26 @@ public class HttpLoggingHandler : DelegatingHandler, ITransient
         if (!enabledLog) return await base.SendAsync(request, cancellationToken);
 
         // 判断当前配置日志开关
-        (string apiDesc, bool ignoreLog, string reqPlaintext) = GetRemoteApiAttrAndRemove(request.Headers);
-        _ = request.Options.TryGetValue<string>(HttpNameKey, out var httpName);
-        if (!string.IsNullOrWhiteSpace(httpName)) enabledLog = _enabledLogMap.GetOrDefault(httpName);
-        if (!enabledLog || ignoreLog) return await base.SendAsync(request, cancellationToken);
+        var httpClientName = request.GetHttpClientName();
+        var attr = request.GetHttpRemoteApiAttr();
+        if (!string.IsNullOrWhiteSpace(httpClientName)) enabledLog = _enabledLogMap.GetOrDefault(httpClientName);
+        if (!enabledLog || attr?.IgnoreLog == true) return await base.SendAsync(request, cancellationToken);
 
         var stopWatch = Stopwatch.StartNew();
         var urlList = request.RequestUri?.LocalPath.Split("/") ?? [];
         var sysLogHttp = new SysLogHttp
         {
-            HttpClientName = httpName,
-            HttpApiDesc = apiDesc,
+            HttpApiDesc = attr?.Desc,
+            HttpClientName = httpClientName,
             HttpMethod = request.Method.Method,
             ActionName = urlList.Length >= 2 ? $"{urlList[^2]}/{urlList[^1]}" : urlList.Length >= 1 ? urlList[^1] : null,
             RequestUrl = request.RequestUri?.ToString(),
             RequestHeaders = request.Headers.ToDictionary(u => u.Key, u => u.Value.Join(";")).ToJson(),
-            RequestBodyPlaintext = reqPlaintext,
-            TenantId = _userManager.Value?.TenantId,
-            CreateUserId = _userManager.Value?.UserId,
-            CreateUserName = _userManager.Value?.RealName,
+            RequestBodyPlaintext = request.GetRequestBodyPlaintext(),
+            TenantId = UserManager.Value?.TenantId,
+            CreateUserId = UserManager.Value?.UserId,
+            CreateUserName = UserManager.Value?.RealName,
         };
-        // _userManager
         if (request.Content != null) sysLogHttp.RequestBody = await request.Content.ReadAsStringAsync(cancellationToken);
 
         sysLogHttp.StartTime = DateTime.Now;
@@ -75,6 +70,7 @@ public class HttpLoggingHandler : DelegatingHandler, ITransient
             stopWatch.Stop();
             sysLogHttp.EndTime = DateTime.Now;
             sysLogHttp.StatusCode = response.StatusCode;
+            sysLogHttp.ResponseBodyPlaintext = await response.GetResponseBodyPlaintext();
             sysLogHttp.ResponseHeaders = response.Headers.ToDictionary(u => u.Key, u => u.Value.Join(";")).ToJson();
             sysLogHttp.IsSuccessStatusCode = response.IsSuccessStatusCode ? YesNoEnum.Y : YesNoEnum.N;
             sysLogHttp.ResponseBody = await response.Content.ReadAsStringAsync(cancellationToken);
@@ -91,54 +87,7 @@ public class HttpLoggingHandler : DelegatingHandler, ITransient
         finally
         {
             sysLogHttp.Elapsed = stopWatch.ElapsedMilliseconds;
-            await _eventPublisher.PublishAsync(nameof(AppEventSubscriber.CreateHttpLog), sysLogHttp, cancellationToken);
+            await _eventPublisher.PublishAsync(nameof(AppEventSubscriber.CreateHttpLog), sysLogHttp);
         }
-    }
-
-    /// <summary>
-    /// 获取接口描述相关属性
-    /// </summary>
-    /// <param name="headers"></param>
-    /// <returns></returns>
-    private static (string apiDesc, bool ignoreLog, string reqPlaintext) GetRemoteApiAttrAndRemove(HttpRequestHeaders headers)
-    {
-        var result = new
-        {
-            ReqPlaintext = headers?.FirstOrDefault(u => u.Key == ReqPlaintextKey).Value?.FirstOrDefault()?.ToString(),
-            ApiDesc = headers?.FirstOrDefault(u => u.Key == ApiDescKey).Value?.FirstOrDefault()?.ToString(),
-            IgnoreLog = headers?.FirstOrDefault(u => u.Key == IgnoreLogKey).Value?.ToBoolean() ?? false,
-        };
-        RemoveRemoteApiAttr(headers);
-        return (result.ApiDesc, result.IgnoreLog, result.ReqPlaintext);
-    }
-
-    /// <summary>
-    /// 移除接口描述相关属性
-    /// </summary>
-    /// <param name="headers"></param>
-    /// <returns></returns>
-    private static void RemoveRemoteApiAttr(HttpRequestHeaders headers)
-    {
-        if (headers == null) return;
-        var keys = headers
-            .Where(kv => kv.Key.StartsWith(CommonConst.HttpRemoteHeaderKeyPrefix))
-            .Select(u => u.Key)
-            .ToList();
-        foreach (var key in keys) headers.Remove(key);
-    }
-
-    /// <summary>
-    /// 设置接口描述相关属性
-    /// </summary>
-    /// <param name="builder"></param>
-    /// <param name="attr"></param>
-    /// <param name="reqPlaintext">请求文明</param>
-    /// <returns></returns>
-    public static HttpRequestBuilder SetRemoteApiAttr(HttpRequestBuilder builder, HttpRemoteApiAttribute attr, string reqPlaintext = null)
-    {
-        builder.WithHeader(ReqPlaintextKey, reqPlaintext, replace:true);
-        builder.WithHeader(IgnoreLogKey, attr.IgnoreLog, replace:true);
-        builder.WithHeader(ApiDescKey, attr.Desc, replace:true);
-        return builder;
     }
 }

@@ -5,12 +5,11 @@
 // 不得利用本项目从事危害国家安全、扰乱社会秩序、侵犯他人合法权益等法律法规禁止的活动！任何基于本项目二次开发而产生的一切法律纠纷和责任，我们不承担任何责任！
 
 
-using Admin.NET.Plugin.WorkWeixin.Const;
-using Furion.FriendlyException;
-using Furion.JsonSerialization;
-using Furion.Logging;
 using System.Reflection;
 using System.Text;
+using Admin.NET.Plugin.WorkWeixin.Const;
+using Furion.FriendlyException;
+using Furion.Logging;
 
 namespace Admin.NET.Plugin.WorkWeixin;
 
@@ -22,7 +21,7 @@ public class WorkWxBaseService(
     SysConfigService sysConfigService,
     IHttpRemoteService httpRemoteService) : ITransient
 {
-    private static readonly Lazy<HttpRemoteItem> _options = new(() => App.GetOptions<HttpRemotesOptions>().WorkWeixin);
+    private static readonly Lazy<HttpRemoteItem> Options = new(() => App.GetOptions<HttpRemotesOptions>().WorkWeixin);
 
     /// <summary>
     /// 获取企业微信接口凭证
@@ -54,14 +53,14 @@ public class WorkWxBaseService(
     /// <returns>返回结果</returns>
     public async Task<R> SendAsync<T, R>(T input) where R : BaseWorkWxOutput
     {
-        if (_options.Value == null || string.IsNullOrWhiteSpace(_options.Value.BaseAddress)) throw Oops.Oh("[企业微信] 服务配置缺失");
+        if (Options.Value == null || string.IsNullOrWhiteSpace(Options.Value.BaseAddress)) throw Oops.Oh("[企业微信] 服务配置缺失");
 
         var attr = typeof(T).GetCustomAttribute<HttpRemoteApiAttribute>();
         if (attr == null || string.IsNullOrWhiteSpace(attr.Action as string))
             throw Oops.Oh("[企业微信] 接口入参未正确配置[HttpRemoteApi]特性");
 
         // 拼接请求地址，并设置token
-        var url = _options.Value.BaseAddress + $"/cgi-bin/{attr.Action}?";
+        var url = Options.Value.BaseAddress + $"/cgi-bin/{attr.Action}?";
         if (input is AuthWorkWxInput)
         {
             // 重试3次
@@ -82,10 +81,10 @@ public class WorkWxBaseService(
             {
                 HttpMethodEnum.Get => await httpRemoteService.GetAsync(
                     url + input.ToCustomJsonPropertyQueryString(),
-                    builder => builder.SetHttpClientName(_options.Value.HttpName).SetRemoteApiAttr(attr)),
+                    builder => builder.SetHttpClientName(Options.Value.HttpName).SetReqRemoteApiAttr(attr)),
                 HttpMethodEnum.Post => await httpRemoteService.PostAsync(url,
-                    builder => builder.SetHttpClientName(_options.Value.HttpName).SetRemoteApiAttr(attr)
-                        .SetContent(new StringContent(JSON.Serialize(input), Encoding.UTF8, "application/json"))),
+                    builder => builder.SetHttpClientName(Options.Value.HttpName).SetReqRemoteApiAttr(attr)
+                        .SetContent(new StringContent(CustomJsonHelper.Serialize(input), Encoding.UTF8, "application/json"))),
                 _ => throw Oops.Oh($"[企业微信] 不支持的请求方式：{attr.HttpMethod.ToString()}：({typeof(T).FullName})"),
             };
         }
@@ -112,7 +111,7 @@ public class WorkWxBaseService(
 
         try
         {
-            var resp = JSON.Deserialize<R>(responseContent);
+            var resp = CustomJsonHelper.Deserialize<R>(responseContent);
             if (resp?.ErrCode == 0) return resp;
             throw Oops.Oh("[企业微信] 请求失败：" + resp?.ErrMsg);
         }
