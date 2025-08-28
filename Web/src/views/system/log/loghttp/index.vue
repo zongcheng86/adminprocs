@@ -3,7 +3,6 @@
 		<el-card shadow="hover" :body-style="{ padding: '5px 5px 0 5px' }">
 			<scEcharts v-if="echartsOption.series.data" height="200px" :option="echartsOption" @clickData="clickData"></scEcharts>
 		</el-card>
-
 		<el-card shadow="hover" :body-style="{ padding: '5px', display: 'flex', width: '100%', height: '100%', alignItems: 'start' }">
 			<el-form :model="state.queryParams" ref="queryForm" :show-message="false" :inlineMessage="true" label-width="auto" style="flex: 1 1 0%">
 				<el-row :gutter="10">
@@ -122,20 +121,22 @@
 	</div>
 </template>
 
-<!-- 请求日志 -->
+<!-- 远程请求日志 -->
 <script lang="ts" setup name="sysLogHttp">
+import { defineAsyncComponent, onMounted, reactive, ref } from 'vue';
 import { ElMessage } from 'element-plus';
 import { Local } from '/@/utils/storage';
-import { getAPI } from '/@/utils/axios-utils';
 import { useVxeTable } from '/@/hooks/useVxeTableOptionsHook';
-import { defineAsyncComponent, onMounted, reactive, ref } from 'vue';
 import { VxeGridInstance, VxeGridListeners, VxeGridPropTypes } from 'vxe-table';
-import { PageLogHttpInput, PageLogHttpOutput } from '/@/api-services/system/models';
-import { SysLogHttpApi } from '/@/api-services/system/api';
-import ModifyRecord from '/@/components/table/modifyRecord.vue';
 import commonFunction from '/@/utils/commonFunction';
-import logDetail from './component/logDetail.vue';
 import 'vue-json-pretty/lib/styles.css';
+
+import logDetail from './component/logDetail.vue';
+import ModifyRecord from '/@/components/table/modifyRecord.vue';
+
+import { getAPI } from '/@/utils/axios-utils';
+import { SysLogHttpApi } from '/@/api-services/system/api';
+import { PageLogHttpInput, PageLogHttpOutput } from '/@/api-services/system/models';
 
 const scEcharts = defineAsyncComponent(() => import('/@/components/scEcharts/index.vue'));
 
@@ -163,11 +164,11 @@ const options = useVxeTable<PageLogHttpOutput>(
 			// { type: 'checkbox', width: 40, fixed: 'left' },
 			{ field: 'seq', type: 'seq', title: '序号', width: 60, fixed: 'left' },
 			{ field: 'createTime', title: '创建时间', minWidth: 150, showOverflow: 'tooltip' },
+			{ field: 'httpApiDesc', title: '接口描述', minWidth: 150, showOverflow: 'tooltip' },
 			{ field: 'httpClientName', title: '客户端', minWidth: 110, showOverflow: 'tooltip' },
 			{ field: 'actionName', title: '模块名', minWidth: 110, showOverflow: 'tooltip' },
 			{ field: 'httpMethod', title: '请求方式', minWidth: 60, showOverflow: 'tooltip' },
 			{ field: 'isSuccessStatusCode', title: '是否成功', minWidth: 60, showOverflow: 'tooltip', slots: { default: 'row_isSuccessStatusCode' } },
-			{ field: 'httpApiDesc', title: '接口描述', minWidth: 150, showOverflow: 'tooltip' },
 			{ field: 'requestUrl', title: '请求地址', minWidth: 150, align: 'left', showOverflow: 'tooltip', slots: { default: 'row_requestUrl' } },
 			{ field: 'requestHeaders', title: '请求头', minWidth: 150, showOverflow: 'tooltip' },
 			{ field: 'requestBody', title: '请求体', minWidth: 150, showOverflow: 'tooltip', slots: { default: 'row_requestBody' } },
@@ -316,6 +317,7 @@ const clickData = (e: any) => {
 	state.queryParams.createTimeRange.push(new Date(endTime));
 	xGrid.value?.commitProxy('query');
 };
+
 // 获取统计日志数据
 const getYearDayStatsData = async () => {
 	let data = [] as any;
@@ -350,4 +352,4 @@ const gridEvents: VxeGridListeners<PageLogHttpOutput> = {
 };
 </script>
 
-<style lang="scss" scoped></style>
+<style lang="less" scoped></style>
