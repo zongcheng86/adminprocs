@@ -65,6 +65,8 @@ export async function loadSysInfo(tenantid: number) {
 		themeConfig.value.onlineNotice = data.onlineNotice;
 		// 密码加解密公匙
 		window.__env__.VITE_SM_PUBLIC_KEY = data.publicKey;
+		// 服务器时间
+		themeConfig.value.serverTime = res.data.time ? new Date(Date.parse(res.data.time as any)) : undefined;
 
 		// 更新 favicon
 		updateFavicon(data.logo);

@@ -168,6 +168,9 @@ public class SysUserService : IDynamicApiController, ITransient
         // 更新域账号
         await _sysUserLdapService.AddUserLdap(user.TenantId!.Value, user.Id, user.Account, input.DomainAccount);
 
+        // 清除用户session
+        _userManager.RemoveSession(input.Id);
+
         // 发布更新用户事件
         await _eventPublisher.PublishAsync(UserEventTypeEnum.Update, input);
     }
@@ -246,8 +249,11 @@ public class SysUserService : IDynamicApiController, ITransient
     [DisplayName("更新用户基本信息")]
     public virtual async Task<int> UpdateBaseInfo(SysUser user)
     {
-        return await _sysUserRep.AsUpdateable(user)
+        var count = await _sysUserRep.AsUpdateable(user)
             .IgnoreColumns(u => new { u.CreateTime, u.Account, u.Password, u.AccountType, u.OrgId, u.PosId }).ExecuteCommandAsync();
+        // 清除用户session
+        _userManager.RemoveSession(user.Id);
+        return count;
     }
 
     /// <summary>
@@ -492,5 +498,8 @@ public class SysUserService : IDynamicApiController, ITransient
 
         // 强制下线账号
         await _sysOnlineUserService.ForceOfflineByUserId(user.Id);
+
+        // 清除用户session
+        _userManager.RemoveSession(user.Id);
     }
 }
