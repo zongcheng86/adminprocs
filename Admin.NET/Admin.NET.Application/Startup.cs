@@ -4,9 +4,11 @@
 //
 // 不得利用本项目从事危害国家安全、扰乱社会秩序、侵犯他人合法权益等法律法规禁止的活动！任何基于本项目二次开发而产生的一切法律纠纷和责任，我们不承担任何责任！
 
+using Admin.NET.Core;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.Extensions.Hosting;
+using NewLife.Reflection;
 
 namespace Admin.NET.Application;
 
@@ -15,8 +17,11 @@ public class Startup : AppStartup
 {
     public void ConfigureServices(IServiceCollection services)
     {
+        var option = App.GetConfig<RabbitMqConsumerOptions>("RabbitMqConsumerOptions");
+        var consumerCount = option.ConsumerCount.ToIntOrDefault(1);
+
         // 注册RabbitMQ服务
-        services.AddRabbitMQ<RabbitMqHandler>();
+        services.AddRabbitMQ<RabbitMqHandler>(consumerCount);
 
         // 后台服务异常，不影响主程序（配置的服务器连接异常）
         services.Configure<HostOptions>(options =>
