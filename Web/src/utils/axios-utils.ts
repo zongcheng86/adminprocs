@@ -11,8 +11,8 @@ import { BaseAPI, BASE_PATH } from '../api-services/system/base';
 
 import { ElMessage } from 'element-plus';
 import { Local, Session } from '../utils/storage';
-import {useThemeConfig} from "/@/stores/themeConfig";
-import {storeToRefs} from "pinia";
+import { useThemeConfig } from '/@/stores/themeConfig';
+import { storeToRefs } from 'pinia';
 
 const storesThemeConfig = useThemeConfig();
 const { themeConfig } = storeToRefs(storesThemeConfig);

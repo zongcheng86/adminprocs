@@ -7,7 +7,7 @@
 namespace Admin.NET.Core;
 
 /// <summary>
-/// RabbitMQ消费者配置
+/// RabbitMQ 消费者配置
 /// </summary>
 public class RabbitMqConsumerOptions : IConfigurableOptions
 {

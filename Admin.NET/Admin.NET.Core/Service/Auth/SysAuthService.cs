@@ -339,17 +339,16 @@ public class SysAuthService : IDynamicApiController, ITransient
         };
     }
 
-    ///// <summary>
-    ///// 获取刷新Token 🔖
-    ///// </summary>
-    ///// <param name="accessToken"></param>
-    ///// <returns></returns>
-    //[DisplayName("获取刷新Token")]
-    //public string GetRefreshToken([FromQuery] string accessToken)
-    //{
-    //    var refreshTokenExpire = _sysConfigService.GetRefreshTokenExpire().GetAwaiter().GetResult();
-    //    return JWTEncryption.GenerateRefreshToken(accessToken, refreshTokenExpire);
-    //}
+    /// <summary>
+    /// 刷新Token
+    /// </summary>
+    /// <param name="userId"></param>
+    [NonAction]
+    public async Task RefreshToken(long userId)
+    {
+        var user = await _sysUserRep.AsQueryable().IgnoreTenant().Includes(u => u.SysOrg).FirstAsync(u => u.Id == userId);
+        await CreateToken(user);
+    }
 
     /// <summary>
     /// 退出系统 🔖
@@ -439,16 +438,5 @@ public class SysAuthService : IDynamicApiController, ITransient
         {
             return 401;
         }
-    }
-
-    /// <summary>
-    /// 刷新token
-    /// </summary>
-    /// <param name="userId"></param>
-    [NonAction]
-    public async Task RefreshToken(long userId)
-    {
-        var user = await _sysUserRep.AsQueryable().IgnoreTenant().Includes(u => u.SysOrg).FirstAsync(u => u.Id == userId);
-        await CreateToken(user);
     }
 }

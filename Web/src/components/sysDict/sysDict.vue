@@ -65,10 +65,10 @@ interface MutexConfig {
 const MultipleModel = {
 	Array: 'array',
 	Comma: 'comma',
-} as const
+} as const;
 
 // 多选值模式枚举类型
-type MultipleModelType = typeof MultipleModel[keyof typeof MultipleModel];
+type MultipleModelType = (typeof MultipleModel)[keyof typeof MultipleModel];
 
 /**
  * 检查是否为合法的渲染类型
@@ -94,7 +94,7 @@ function isMultipleModel(value: any): value is MultipleModelType {
 <script setup lang="ts">
 import { reactive, watch, computed, PropType } from 'vue';
 import { useUserInfo } from '/@/stores/userInfo';
-import {Nullable} from "/@/types/global";
+import { Nullable } from '/@/types/global';
 
 const userStore = useUserInfo();
 const emit = defineEmits(['update:modelValue', 'change']);
@@ -308,7 +308,7 @@ const getDataList = (): DictItem[] => {
 			}));
 		}
 
-		if (!props.code ) {
+		if (!props.code) {
 			console.error('[g-sys-dict] code和data不能同时为空');
 			return [];
 		}

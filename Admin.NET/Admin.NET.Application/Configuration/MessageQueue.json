@@ -16,8 +16,8 @@
     "VirtualHost": "/"
   },
 
-  //RabbitMQ消费者配置
+  // RabbitMQ 消费者配置
   "RabbitMqConsumerOptions": {
-    "ConsumerCount": 1    // 消费者数量，多消费者实现多线程消费队列
+    "ConsumerCount": 1 // 消费者数量，多消费者实现多线程消费队列
   }
 }
