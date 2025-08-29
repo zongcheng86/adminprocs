@@ -18,13 +18,15 @@ public class SysUserRoleSeedData : ISqlSugarEntitySeedData<SysUserRole>
     /// <returns></returns>
     public IEnumerable<SysUserRole> HasData()
     {
+        var userList = new SysUserSeedData().HasData().ToList();
+        var roleList = new SysRoleSeedData().HasData().ToList();
         return
         [
-            new SysUserRole{ Id=1300000000101, UserId=1300000000111, RoleId=1300000000101 },
-            new SysUserRole{ Id=1300000000102, UserId=1300000000112, RoleId=1300000000102 },
-            new SysUserRole{ Id=1300000000103, UserId=1300000000113, RoleId=1300000000103 },
-            new SysUserRole{ Id=1300000000104, UserId=1300000000114, RoleId=1300000000104 },
-            new SysUserRole{ Id=1300000000105, UserId=1300000000115, RoleId=1300000000105 },
+            new SysUserRole{ Id=1300000000101, UserId=userList[1].Id, RoleId=roleList[0].Id },
+            new SysUserRole{ Id=1300000000102, UserId=userList[2].Id, RoleId=roleList[1].Id },
+            new SysUserRole{ Id=1300000000103, UserId=userList[3].Id, RoleId=roleList[2].Id },
+            new SysUserRole{ Id=1300000000104, UserId=userList[4].Id, RoleId=roleList[3].Id },
+            new SysUserRole{ Id=1300000000105, UserId=userList[5].Id, RoleId=roleList[4].Id },
         ];
     }
 }
