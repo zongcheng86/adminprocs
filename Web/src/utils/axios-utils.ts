@@ -11,6 +11,11 @@ import { BaseAPI, BASE_PATH } from '../api-services/system/base';
 
 import { ElMessage } from 'element-plus';
 import { Local, Session } from '../utils/storage';
+import {useThemeConfig} from "/@/stores/themeConfig";
+import {storeToRefs} from "pinia";
+
+const storesThemeConfig = useThemeConfig();
+const { themeConfig } = storeToRefs(storesThemeConfig);
 
 // 接口服务器配置
 export const serveConfig = new Configuration({
@@ -66,7 +71,7 @@ axiosInstance.interceptors.request.use(
 			const exp = getJWTDate(jwt.exp as number);
 
 			// token 已经过期
-			if (new Date() >= exp) {
+			if (themeConfig.value.serverTime && themeConfig.value.serverTime >= exp) {
 				// 获取刷新 token
 				const refreshAccessToken = Local.get(refreshAccessTokenKey);
 
@@ -103,6 +108,9 @@ axiosInstance.interceptors.request.use(
 // axios 响应拦截
 axiosInstance.interceptors.response.use(
 	(res) => {
+		// 记录服务器时间
+		themeConfig.value.serverTime = res.data.time ? new Date(res.data.time) : undefined;
+
 		// 获取状态码和返回数据
 		var status = res.status;
 		var serve = res.data;

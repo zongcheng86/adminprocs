@@ -46,6 +46,7 @@ declare interface RoutesListState<T = any> {
 // 布局配置
 declare interface ThemeConfigState {
 	themeConfig: {
+		serverTime?: Date; // 服务器时间
 		isDrawer: boolean; // 是否开启抽屉配置
 		primary: string; // 主题颜色
 		topBar: string; // 顶部栏背景
