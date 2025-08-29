@@ -14,5 +14,10 @@
     "HostName": "127.0.0.1",
     "Port": 5672,
     "VirtualHost": "/"
+  },
+
+  //RabbitMQ消费者配置
+  "RabbitMqConsumerOptions": {
+    "ConsumerCount": 1    // 消费者数量，多消费者实现多线程消费队列
   }
 }
