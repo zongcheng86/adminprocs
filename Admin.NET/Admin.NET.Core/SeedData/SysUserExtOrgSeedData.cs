@@ -18,10 +18,13 @@ public class SysUserExtOrgSeedData : ISqlSugarEntitySeedData<SysUserExtOrg>
     /// <returns></returns>
     public IEnumerable<SysUserExtOrg> HasData()
     {
+        var userList = new SysUserSeedData().HasData().ToList();
+        var orgList = new SysOrgSeedData().HasData().ToList();
+        var posList = new SysPosSeedData().HasData().ToList();
         return
         [
-            new SysUserExtOrg{ Id=1300000000101, UserId=1300000000111, OrgId=1300000000202, PosId=1300000000106 },
-            new SysUserExtOrg{ Id=1300000000102, UserId=1300000000114, OrgId=1300000000302, PosId=1300000000108  }
+            new SysUserExtOrg{ Id=1300000000101, UserId=userList[1].Id, OrgId=orgList[1].Id, PosId=posList[2].Id },
+            new SysUserExtOrg{ Id=1300000000102, UserId=userList[4].Id, OrgId=orgList[2].Id, PosId=posList[4].Id  }
         ];
     }
 }
