@@ -136,4 +136,26 @@ public static class StringExtension
             return paramDict.TryGetValue(key, out string value) ? value : string.Empty;
         });
     }
+
+    /// <summary>
+    /// string转int
+    /// </summary>
+    /// <param name="str"></param>
+    /// <param name="defaultValue"></param>
+    /// <returns></returns>
+    public static int ToIntOrDefault(this string? str, int defaultValue = 0)
+    {
+        return int.TryParse(str, out var value) ? value : defaultValue;
+    }
+
+    /// <summary>
+    /// string转long
+    /// </summary>
+    /// <param name="str"></param>
+    /// <param name="defaultValue"></param>
+    /// <returns></returns>
+    public static long ToLongOrDefault(this string? str, long defaultValue = 0)
+    {
+        return long.TryParse(str, out var value) ? value : defaultValue;
+    }
 }
