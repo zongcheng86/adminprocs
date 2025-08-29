@@ -54,9 +54,9 @@
 						<template #empty>
 							<el-empty :image-size="200" />
 						</template>
-						<!-- <template #row_avatar="{ row }">
+						<template #row_avatar="{ row }">
 							<el-avatar :src="row.avatar" size="small"> {{ row.nickName?.slice(0, 1) ?? row.realName?.slice(0, 1) }} </el-avatar>
-						</template> -->
+						</template>
 						<template #row_sex="{ row }">
 							<el-tag v-if="row.sex === 1" type="success"> {{ $t('message.list.male') }} </el-tag>
 							<el-tag v-else-if="row.sex === 2" type="danger"> {{ $t('message.list.female') }} </el-tag>
@@ -153,7 +153,7 @@ const options = useVxeTable<UserOutput>(
 		columns: [
 			// { type: 'checkbox', width: 40, fixed: 'left' },
 			{ field: 'seq', type: 'seq', title: t('message.list.seq'), width: 60, fixed: 'left' },
-			// { field: 'avatar', title: t('message.list.avatar'), minWidth: 80, showOverflow: 'tooltip', slots: { default: 'row_avatar' } },
+			{ field: 'avatar', title: t('message.list.avatar'), showOverflow: 'tooltip', slots: { default: 'row_avatar' } },
 			{ field: 'account', title: t('message.list.account'), minWidth: 100, showOverflow: 'tooltip' },
 			{ field: 'nickName', title: t('message.list.nickname'), minWidth: 100, showOverflow: 'tooltip' },
 			{ field: 'realName', title: t('message.list.realName'), minWidth: 100, showOverflow: 'tooltip' },
