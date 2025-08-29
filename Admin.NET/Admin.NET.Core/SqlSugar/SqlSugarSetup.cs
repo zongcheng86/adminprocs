@@ -377,8 +377,8 @@ public static class SqlSugarSetup
         // 由于修改定时任务后数据库无法更新,先清空定时任务数据
         if (config.ConfigId.ToString() == SqlSugarConst.MainConfigId)
         {
-            dbProvider.DbMaintenance.TruncateTable(nameof(SysJobDetail));
-            dbProvider.DbMaintenance.TruncateTable(nameof(SysJobTrigger));
+            dbProvider.DbMaintenance.TruncateTable<SysJobDetail>();
+            dbProvider.DbMaintenance.TruncateTable<SysJobTrigger>();
         }
     }
 
