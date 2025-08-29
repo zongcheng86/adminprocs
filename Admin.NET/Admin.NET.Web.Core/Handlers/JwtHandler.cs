@@ -62,11 +62,19 @@ namespace Admin.NET.Web.Core
             // 验证Token黑名单
             var userId = httpContext.User.FindFirst(ClaimConst.UserId)?.Value;
             var version = httpContext.User.FindFirst(ClaimConst.TokenVersion)?.Value;
-            if (sysCacheService.ExistKey($"{CacheConst.KeyTokenBlacklist}{userId}:{version}") || !sysCacheService.ExistKey($"{CacheConst.KeyUserSession}{userId}"))
+            if (sysCacheService.ExistKey($"{CacheConst.KeyTokenBlacklist}{userId}:{version}"))
             {
                 context.Fail(new AuthorizationFailureReason(this, "令牌已失效，请重新登录。"));
                 context.StatusCode(StatusCodes.Status401Unauthorized);
                 context.GetCurrentHttpContext().SignoutToSwagger();
+                return;
+            }
+
+            // 刷新 Session
+            if (sysCacheService.NotExistKey($"{CacheConst.KeyUserSession}{userId}"))
+            {
+                var sysAuthService = serviceScope.ServiceProvider.GetRequiredService<SysAuthService>();
+                await sysAuthService.RefreshToken(long.Parse(userId!));
                 return;
             }
 

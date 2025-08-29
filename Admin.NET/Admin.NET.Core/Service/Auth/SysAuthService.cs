@@ -440,4 +440,15 @@ public class SysAuthService : IDynamicApiController, ITransient
             return 401;
         }
     }
+
+    /// <summary>
+    /// 刷新token
+    /// </summary>
+    /// <param name="userId"></param>
+    [NonAction]
+    public async Task RefreshToken(long userId)
+    {
+        var user = await _sysUserRep.AsQueryable().IgnoreTenant().Includes(u => u.SysOrg).FirstAsync(u => u.Id == userId);
+        await CreateToken(user);
+    }
 }
