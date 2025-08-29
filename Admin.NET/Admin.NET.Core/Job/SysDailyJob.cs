@@ -9,8 +9,8 @@ namespace Admin.NET.Core;
 /// <summary>
 /// 系统每日作业任务（每天 00:00:00 执行）
 /// </summary>
-[JobDetail("job_daily", Description = "系统每日作业任务", GroupName = "default", Concurrent = false)]
-[Daily(TriggerId = "trigger_daily", Description = "系统每日作业任务")]
+[JobDetail("job_sys_daily", Description = "系统每日作业任务", GroupName = "default", Concurrent = false)]
+[Daily(TriggerId = "trigger_sys_daily", Description = "系统每日作业任务")]
 public class SysDailyJob(IServiceScopeFactory serviceScopeFactory) : IJob
 {
     public async Task ExecuteAsync(JobExecutingContext context, CancellationToken stoppingToken)
