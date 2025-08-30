@@ -4,6 +4,8 @@
 //
 // 不得利用本项目从事危害国家安全、扰乱社会秩序、侵犯他人合法权益等法律法规禁止的活动！任何基于本项目二次开发而产生的一切法律纠纷和责任，我们不承担任何责任！
 
+using HandlebarsDotNet;
+
 namespace Admin.NET.Core;
 
 /// <summary>
@@ -23,10 +25,9 @@ public static class HttpRemotesExtension
     /// <returns></returns>
     public static IServiceCollection AddHttpRemoteClientService(this IServiceCollection services)
     {
-        var options = App.GetOptions<HttpRemotesOptions>() ?? throw new Exception("未正确配置HttpRemotes.json");
-        foreach (var prop in options.GetType().GetProperties())
+        var options = App.Configuration.GetSection("HttpRemotes").GetChildren().Select(u => u.Get<HttpRemoteItem>());
+        foreach (var opt in options)
         {
-            if (prop.GetValue(options) is not HttpRemoteItem opt) continue;
             services.AddHttpClient(opt.HttpName, client =>
                 {
                     client.BaseAddress = new Uri(opt.BaseAddress);
@@ -112,4 +113,45 @@ public static class HttpRemotesExtension
         }
         return null;
     }
+}
+
+/// <summary>
+/// 远程请求配置项
+/// </summary>
+public sealed class HttpRemoteItem
+{
+    /// <summary>
+    /// 是否启用日志
+    /// </summary>
+    public bool EnabledLog { get; set; }
+
+    /// <summary>
+    /// 是否启用代理
+    /// </summary>
+    public bool EnabledProxy { get; set; }
+
+    /// <summary>
+    /// 服务名称
+    /// </summary>
+    public string HttpName { get; set; }
+
+    /// <summary>
+    /// 服务地址
+    /// </summary>
+    public string BaseAddress { get; set; }
+
+    /// <summary>
+    /// 请求超时时间
+    /// </summary>
+    public int Timeout { get; set; }
+
+    /// <summary>
+    /// 是否自动处理Cookie
+    /// </summary>
+    public bool UseCookies { get; set; }
+
+    /// <summary>
+    /// 请求头
+    /// </summary>
+    public Dictionary<string, string> Headers { get; set; }
 }

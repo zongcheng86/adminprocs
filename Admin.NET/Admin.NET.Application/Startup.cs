@@ -26,6 +26,9 @@ public class Startup : AppStartup
         {
             options.BackgroundServiceExceptionBehavior = BackgroundServiceExceptionBehavior.Ignore;
         });
+
+        // 添加远程请求服务配置
+        services.AddConfigurableOptions<HttpRemotesOptions>();
     }
 
     public void Configure(IApplicationBuilder app, IWebHostEnvironment env)
