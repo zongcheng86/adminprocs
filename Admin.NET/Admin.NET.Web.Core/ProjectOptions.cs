@@ -39,7 +39,6 @@ public static class ProjectOptions
         services.AddConfigurableOptions<RabbitMqConsumerOptions>();
         services.AddConfigurableOptions<AlipayOptions>();
         services.AddConfigurableOptions<MqttOptions>();
-        services.AddConfigurableOptions<HttpRemotesOptions>();
         services.Configure<IpRateLimitOptions>(App.Configuration.GetSection("IpRateLimiting"));
         services.Configure<IpRateLimitPolicies>(App.Configuration.GetSection("IpRateLimitPolicies"));
         services.Configure<ClientRateLimitOptions>(App.Configuration.GetSection("ClientRateLimiting"));

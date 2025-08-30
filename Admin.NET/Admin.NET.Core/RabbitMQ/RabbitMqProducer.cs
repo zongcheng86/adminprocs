@@ -11,7 +11,7 @@ namespace Admin.NET.Core;
 /// <summary>
 /// 生产者
 /// </summary>
-public class RabbitMqProducer
+public class RabbitMqProducer : ISingleton
 {
     private readonly RabbitMqConnection _connection;
 

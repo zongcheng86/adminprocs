@@ -380,12 +380,13 @@ public static class SqlSugarSetup
         // 初始化文本简称表数据
         if (config.ConfigId.ToString() == SqlSugarConst.MainConfigId) dbProvider.InitTextAbbData();
 
-        // 由于修改定时任务后数据库无法更新,先清空定时任务数据
+        #region 由于修改定时任务后数据库无法更新,先清空定时任务数据,用于临时过渡，后期将删除
         if (config.ConfigId.ToString() == SqlSugarConst.MainConfigId)
         {
-            dbProvider.DbMaintenance.TruncateTable<SysJobDetail>();
-            dbProvider.DbMaintenance.TruncateTable<SysJobTrigger>();
+            dbProvider.Deleteable<SysJobDetail>().Where(u => u.JobId == "job_log").ExecuteCommandAsync();
+            dbProvider.Deleteable<SysJobTrigger>().Where(u => u.TriggerId == "trigger_log").ExecuteCommandAsync();
         }
+        #endregion 由于修改定时任务后数据库无法更新,先清空定时任务数据,用于临时过渡，后期将删除
     }
 
     /// <summary>

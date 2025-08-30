@@ -6,7 +6,7 @@
 
 namespace Admin.NET.Application;
 
-public class RabbitMqHandler : IMessageHandler
+public class RabbitMqHandler : IMessageHandler, ISingleton
 {
     public string QueueName => "admin.net.rabbitmq"; // 队列名称
 

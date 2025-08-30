@@ -8,7 +8,7 @@ using RabbitMQ.Client;
 
 namespace Admin.NET.Core;
 
-public class RabbitMqConnection
+public class RabbitMqConnection : ISingleton
 {
     private IConnection _connection;
     private IChannel _channel;

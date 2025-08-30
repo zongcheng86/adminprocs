@@ -20,7 +20,7 @@ public class WorkWxBaseService(
     SysConfigService sysConfigService,
     IHttpRemoteService httpRemoteService) : ITransient
 {
-    private static readonly Lazy<HttpRemoteItem> Options = new(() => App.GetOptions<HttpRemotesOptions>().WorkWeixin);
+    private static readonly Lazy<HttpRemoteItem> Options = new(() => App.GetConfig<HttpRemoteItem>("HttpRemotes:WorkWeixin", true));
 
     /// <summary>
     /// 获取企业微信接口凭证

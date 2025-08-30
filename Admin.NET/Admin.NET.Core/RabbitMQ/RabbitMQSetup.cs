@@ -14,14 +14,9 @@ public static class RabbitMQSetup
     /// <param name="services"></param>
     /// <param name="consumerCount">消费者数量，默认1个</param>
     /// <returns></returns>
-    public static void AddRabbitMQ<THandler>(this IServiceCollection services, int consumerCount = 1)
-        where THandler : class, IMessageHandler
+    public static void AddRabbitMQ(this IServiceCollection services, int consumerCount = 1)
     {
         if (App.GetConfig<string>("EventBus:EventSourceType", true) != "RabbitMQ") return;
-
-        services.AddSingleton<IMessageHandler, THandler>();
-        services.AddSingleton<RabbitMqConnection>();
-        services.AddSingleton<RabbitMqProducer>();
 
         // 注册多个消费者服务
         for (int i = 0; i < consumerCount; i++)

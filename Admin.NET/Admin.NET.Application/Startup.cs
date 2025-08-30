@@ -19,13 +19,16 @@ public class Startup : AppStartup
         var consumerCount = option.ConsumerCount.ToIntOrDefault(1);
 
         // 注册RabbitMQ服务
-        services.AddRabbitMQ<RabbitMqHandler>(consumerCount);
+        services.AddRabbitMQ(consumerCount);
 
         // 后台服务异常，不影响主程序（配置的服务器连接异常）
         services.Configure<HostOptions>(options =>
         {
             options.BackgroundServiceExceptionBehavior = BackgroundServiceExceptionBehavior.Ignore;
         });
+
+        // 添加远程请求服务配置
+        services.AddConfigurableOptions<HttpRemotesOptions>();
     }
 
     public void Configure(IApplicationBuilder app, IWebHostEnvironment env)

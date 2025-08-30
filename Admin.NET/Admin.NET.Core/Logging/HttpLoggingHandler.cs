@@ -12,9 +12,7 @@ namespace Admin.NET.Core;
 public class HttpLoggingHandler : DelegatingHandler, ITransient
 {
     private static readonly Lazy<UserManager> UserManager = new(() => App.GetService<UserManager>());
-    private static readonly string HttpNameKey = "__HTTP_CLIENT_NAME__";
-
-    private readonly Dictionary<string, bool> _enabledLogMap;
+    private readonly Dictionary<string, HttpRemoteItem> _optionMap;
     private readonly SysConfigService _sysConfigService;
     private readonly IEventPublisher _eventPublisher;
 
@@ -22,12 +20,9 @@ public class HttpLoggingHandler : DelegatingHandler, ITransient
     {
         _eventPublisher = eventPublisher;
         _sysConfigService = sysConfigService;
-
-        var options = App.GetOptions<HttpRemotesOptions>() ?? throw new Exception("[HttpRemote] 未正确配置HttpRemotes.json");
-        _enabledLogMap = options.GetType().GetProperties()
-            .Where(u => u.PropertyType == typeof(HttpRemoteItem))
-            .ToDictionary(u => u.GetValue(options) is HttpRemoteItem opt ? opt.HttpName : throw new Exception("[HttpRemote] 未正确配置HttpName"),
-                u => u.GetValue(options) is HttpRemoteItem { EnabledLog: true });
+        _optionMap = App.Configuration.GetSection("HttpRemotes").GetChildren()
+            .Select(u => u.Get<HttpRemoteItem>())
+            .ToDictionary(opt => opt.HttpName, opt => opt);
     }
 
     protected override async Task<HttpResponseMessage> SendAsync(HttpRequestMessage request,
@@ -40,7 +35,7 @@ public class HttpLoggingHandler : DelegatingHandler, ITransient
         // 判断当前配置日志开关
         var httpClientName = request.GetHttpClientName();
         var attr = request.GetHttpRemoteApiAttr();
-        if (!string.IsNullOrWhiteSpace(httpClientName)) enabledLog = _enabledLogMap.GetOrDefault(httpClientName);
+        if (!string.IsNullOrWhiteSpace(httpClientName)) enabledLog = _optionMap.GetOrDefault(httpClientName).EnabledLog;
         if (!enabledLog || attr?.IgnoreLog == true) return await base.SendAsync(request, cancellationToken);
 
         var stopWatch = Stopwatch.StartNew();
@@ -84,7 +79,7 @@ public class HttpLoggingHandler : DelegatingHandler, ITransient
         finally
         {
             sysLogHttp.Elapsed = stopWatch.ElapsedMilliseconds;
-            await _eventPublisher.PublishAsync(nameof(AppEventSubscriber.CreateHttpLog), sysLogHttp);
+            await _eventPublisher.PublishAsync(nameof(AppEventSubscriber.CreateHttpLog), sysLogHttp, cancellationToken);
         }
     }
 }
