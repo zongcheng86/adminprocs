@@ -19,7 +19,7 @@ public class Startup : AppStartup
         var consumerCount = option.ConsumerCount.ToIntOrDefault(1);
 
         // 注册RabbitMQ服务
-        services.AddRabbitMQ<RabbitMqHandler>(consumerCount);
+        services.AddRabbitMQ(consumerCount);
 
         // 后台服务异常，不影响主程序（配置的服务器连接异常）
         services.Configure<HostOptions>(options =>
