@@ -552,4 +552,15 @@ public static class CommonHelper
         { }
         return "未知";
     }
+
+    /// <summary>
+    /// 判断是否为移动端UA
+    /// </summary>
+    /// <param name="userAgent"></param>
+    /// <returns></returns>
+    public static bool IsMobile(string userAgent)
+    {
+        var mobilePatterns = new []{ "android.*mobile", "iphone", "ipod", "windows phone", "blackberry", "nokia", "mobile", "opera mini", "opera mobi", "palm", "webos", "bb\\d+", "meego" };
+        return mobilePatterns.Any(pattern => Regex.IsMatch(userAgent, pattern, RegexOptions.IgnoreCase));
+    }
 }

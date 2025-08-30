@@ -221,15 +221,16 @@ public class SysAuthService : IDynamicApiController, ITransient
     /// </summary>
     /// <param name="user"></param>
     /// <param name="loginMode"></param>
+    /// <param name="isRefresh"></param>
     /// <returns></returns>
     [NonAction]
-    public async Task<LoginOutput> CreateToken(SysUser user, LoginModeEnum loginMode = LoginModeEnum.PC)
+    public async Task<LoginOutput> CreateToken(SysUser user, LoginModeEnum loginMode = LoginModeEnum.PC, bool isRefresh = false)
     {
         // 单用户登录
         await App.GetRequiredService<SysOnlineUserService>().SingleLogin(user.Id, loginMode);
 
         // 生成Token令牌
-        user.TokenVersion += 1;
+        if(!isRefresh) user.TokenVersion += 1;
         var tokenExpire = await _sysConfigService.GetTokenExpire();
         var accessToken = JWTEncryption.Encrypt(new Dictionary<string, object>
         {
@@ -250,6 +251,7 @@ public class SysAuthService : IDynamicApiController, ITransient
             OrgName = user.SysOrg?.Name,
             OrgType = user.SysOrg?.Type,
             OrgLevel = user.SysOrg?.Level,
+            LoginMode = loginMode,
             TokenVersion = user.TokenVersion,
             ExtProps = App.GetServices<IUserSessionExtProps>().SelectMany(u => u.GetInitExtProps(user)).ToDictionary(u => u.Key, u => u.Value)
         }, TimeSpan.FromMinutes(tokenExpire));
@@ -265,24 +267,27 @@ public class SysAuthService : IDynamicApiController, ITransient
         // ke.global.setAllHeader('Authorization', 'Bearer ' + ke.response.headers['access-token']);
 
         // 更新用户登录信息
-        user.LastLoginIp = _httpContextAccessor.HttpContext.GetRemoteIpAddressToIPv4(true);
-        (user.LastLoginAddress, double? longitude, double? latitude) = CommonHelper.GetIpAddress(user.LastLoginIp);
-        user.LastLoginTime = DateTime.Now;
-        user.LastLoginDevice = CommonHelper.GetClientDeviceInfo(_httpContextAccessor.HttpContext?.Request?.Headers?.UserAgent);
-        await _sysUserRep.AsUpdateable(user).UpdateColumns(u => new
+        if (!isRefresh)
         {
-            u.TokenVersion,
-            u.LastLoginIp,
-            u.LastLoginAddress,
-            u.LastLoginTime,
-            u.LastLoginDevice,
-        }).ExecuteCommandAsync();
+            user.LastLoginIp = _httpContextAccessor.HttpContext.GetRemoteIpAddressToIPv4(true);
+            (user.LastLoginAddress, double? longitude, double? latitude) = CommonHelper.GetIpAddress(user.LastLoginIp);
+            user.LastLoginTime = DateTime.Now;
+            user.LastLoginDevice = CommonHelper.GetClientDeviceInfo(_httpContextAccessor.HttpContext?.Request?.Headers?.UserAgent);
+            await _sysUserRep.AsUpdateable(user).UpdateColumns(u => new
+            {
+                u.TokenVersion,
+                u.LastLoginIp,
+                u.LastLoginAddress,
+                u.LastLoginTime,
+                u.LastLoginDevice,
+            }).ExecuteCommandAsync();
 
-        // 缓存用户Token版本
-        _sysCacheService.Set($"{CacheConst.KeyUserToken}{user.Id}", $"{user.TokenVersion}");
+            // 缓存用户Token版本
+            _sysCacheService.Set($"{CacheConst.KeyUserToken}{user.Id}", $"{user.TokenVersion}");
 
-        // 发布系统登录事件
-        await _eventPublisher.PublishAsync(UserEventTypeEnum.Login, user);
+            // 发布系统登录事件
+            await _eventPublisher.PublishAsync(UserEventTypeEnum.Login, user);
+        }
 
         return new LoginOutput
         {
@@ -339,16 +344,17 @@ public class SysAuthService : IDynamicApiController, ITransient
         };
     }
 
-    /// <summary>
-    /// 刷新Token
-    /// </summary>
-    /// <param name="userId"></param>
-    [NonAction]
-    public async Task RefreshToken(long userId)
-    {
-        var user = await _sysUserRep.AsQueryable().IgnoreTenant().Includes(u => u.SysOrg).FirstAsync(u => u.Id == userId);
-        await CreateToken(user);
-    }
+    ///// <summary>
+    ///// 获取刷新Token 🔖
+    ///// </summary>
+    ///// <param name="accessToken"></param>
+    ///// <returns></returns>
+    //[DisplayName("获取刷新Token")]
+    //public string GetRefreshToken([FromQuery] string accessToken)
+    //{
+    //    var refreshTokenExpire = _sysConfigService.GetRefreshTokenExpire().GetAwaiter().GetResult();
+    //    return JWTEncryption.GenerateRefreshToken(accessToken, refreshTokenExpire);
+    //}
 
     /// <summary>
     /// 退出系统 🔖
@@ -438,5 +444,16 @@ public class SysAuthService : IDynamicApiController, ITransient
         {
             return 401;
         }
+    }
+
+    /// <summary>
+    /// 刷新token
+    /// </summary>
+    /// <param name="userId"></param>
+    [NonAction]
+    public async Task RefreshToken(long userId)
+    {
+        var user = await _sysUserRep.AsQueryable().IgnoreTenant().Includes(u => u.SysOrg).FirstAsync(u => u.Id == userId);
+        await CreateToken(user, CommonHelper.IsMobile(_httpContextAccessor.HttpContext?.Request.Headers.UserAgent ?? "") ? LoginModeEnum.APP : LoginModeEnum.PC, true);
     }
 }
