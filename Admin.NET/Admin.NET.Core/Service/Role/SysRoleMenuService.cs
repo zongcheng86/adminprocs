@@ -34,10 +34,13 @@ public class SysRoleMenuService : ITransient
     /// 授权角色菜单
     /// </summary>
     /// <param name="input"></param>
+    /// <param name="isDelete"></param>
     /// <returns></returns>
-    public async Task GrantRoleMenu(RoleMenuInput input)
+    public async Task GrantRoleMenu(RoleMenuInput input, bool isDelete = true)
     {
-        await _sysRoleMenuRep.DeleteAsync(u => u.RoleId == input.Id);
+        if (isDelete)
+            await _sysRoleMenuRep.DeleteAsync(u => u.RoleId == input.Id);
+
         var menus = input.MenuIdList.Select(u => new SysRoleMenu
         {
             RoleId = input.Id,
