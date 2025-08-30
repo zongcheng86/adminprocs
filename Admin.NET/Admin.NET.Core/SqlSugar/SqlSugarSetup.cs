@@ -388,6 +388,7 @@ public static class SqlSugarSetup
             var jobIds = dbProvider.Queryable<SysJobDetail>().Where(u => u.CreateType == JobCreateTypeEnum.BuiltIn).Select(u => u.JobId).ToList();
             dbProvider.Deleteable<SysJobDetail>().Where(u => jobIds.Contains(u.JobId)).ExecuteCommand();
             dbProvider.Deleteable<SysJobTrigger>().Where(u => jobIds.Contains(u.JobId)).ExecuteCommandAsync();
+            dbProvider.Deleteable<SysJobTriggerRecord>().Where(u => jobIds.Contains(u.JobId)).ExecuteCommandAsync();
         }
     }
 
