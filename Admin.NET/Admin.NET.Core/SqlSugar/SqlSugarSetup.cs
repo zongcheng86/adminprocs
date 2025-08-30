@@ -352,7 +352,7 @@ public static class SqlSugarSetup
                 DiffType = u.DiffType.ToString().ToUpper(),
                 Sql = u.Sql,
                 Parameters = JSON.Serialize(u.Parameters.Select(e => new
-                    { e.ParameterName, e.Value, TypeName = e.DbType.ToString() })),
+                { e.ParameterName, e.Value, TypeName = e.DbType.ToString() })),
                 Elapsed = u.Time == null ? 0 : (long)u.Time.Value.TotalMilliseconds
             };
             var logDb = ITenant.IsAnyConnection(SqlSugarConst.LogConfigId)
@@ -396,11 +396,9 @@ public static class SqlSugarSetup
         // 由于修改定时任务后数据库无法更新,暂时先清空内置的定时任务数据
         if (config.ConfigId.ToString() == SqlSugarConst.MainConfigId)
         {
-            var jobIds = dbProvider.Queryable<SysJobDetail>().Where(u => u.CreateType == JobCreateTypeEnum.BuiltIn)
-                .Select(u => u.JobId).ToList();
+            var jobIds = dbProvider.Queryable<SysJobDetail>().Where(u => u.CreateType == JobCreateTypeEnum.BuiltIn).Select(u => u.JobId).ToList();
             dbProvider.Deleteable<SysJobDetail>().Where(u => jobIds.Contains(u.JobId)).ExecuteCommand();
             dbProvider.Deleteable<SysJobTrigger>().Where(u => jobIds.Contains(u.JobId)).ExecuteCommand();
-            dbProvider.Deleteable<SysJobTriggerRecord>().Where(u => jobIds.Contains(u.JobId)).ExecuteCommand();
         }
     }
 
