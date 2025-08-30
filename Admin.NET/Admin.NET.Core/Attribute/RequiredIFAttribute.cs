@@ -84,8 +84,10 @@ public sealed class RequiredIFAttribute(
         {
             case Operator.Equal:
                 return TargetValue == null ? IsEmpty(targetValue) : CompareValues(targetValue, TargetValue, Comparison);
+
             case Operator.NotEqual:
                 return TargetValue == null ? !IsEmpty(targetValue) : CompareValues(targetValue, TargetValue, Comparison);
+
             case Operator.GreaterThan:
             case Operator.LessThan:
             case Operator.GreaterThanOrEqual:
@@ -94,6 +96,7 @@ public sealed class RequiredIFAttribute(
             case Operator.NotContains:
                 if (targetValue is IEnumerable enumerable) return enumerable.Cast<object>().Any(item => CompareValues(item, TargetValue, Comparison));
                 return TargetValue == null ? !IsEmpty(targetValue) : CompareValues(targetValue, TargetValue, Comparison);
+
             default:
                 return false;
         }
@@ -131,11 +134,13 @@ public sealed class RequiredIFAttribute(
                     };
                 }
                 return false;
+
             case Operator.Contains:
             case Operator.NotContains:
                 if (targetValue is not IEnumerable enumerable) return false;
                 bool contains = enumerable.Cast<object>().Any(item => item != null && item.Equals(sourceValue));
                 return comparison == Operator.Contains ? contains : !contains;
+
             default:
                 return false;
         }

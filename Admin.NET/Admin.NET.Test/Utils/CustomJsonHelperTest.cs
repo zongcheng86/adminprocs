@@ -185,7 +185,6 @@ public class CustomJsonHelperTest
         Assert.Equal(obj.StringList, deserialized.StringList);
     }
 
-
     // 测试模型类
     private class BasicTypesModel
     {

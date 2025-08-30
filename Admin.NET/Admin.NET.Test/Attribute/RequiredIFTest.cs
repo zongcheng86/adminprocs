@@ -19,7 +19,7 @@ public class RequiredIFTest
 
     private static bool IsValid(object instance) => Validator.TryValidateObject(instance, new ValidationContext(instance), null, true);
 
-    #endregion
+    #endregion 辅助方法：对象校验
 
     #region 示例1：等于时必填 [RequiredIF(nameof(TarProperty), 1)]
 
@@ -39,11 +39,12 @@ public class RequiredIFTest
     private class RequiredIfTest1Input
     {
         public int TarProperty { get; set; }
+
         [RequiredIF(nameof(TarProperty), 1, ErrorMessage = "TarProperty为1时，SomeProperty不能为空")]
         public string SomeProperty { get; set; }
     }
 
-    #endregion
+    #endregion 示例1：等于时必填 [RequiredIF(nameof(TarProperty), 1)]
 
     #region 示例2：不等于时必填 [RequiredIF(nameof(TarProperty), 1, Operator.NotEqual)]
 
@@ -62,11 +63,12 @@ public class RequiredIFTest
     private class RequiredIfTest2Input
     {
         public int TarProperty { get; set; }
+
         [RequiredIF(nameof(TarProperty), 1, Operator.NotEqual, ErrorMessage = "TarProperty不为1时，SomeProperty不能为空")]
         public string SomeProperty { get; set; }
     }
 
-    #endregion
+    #endregion 示例2：不等于时必填 [RequiredIF(nameof(TarProperty), 1, Operator.NotEqual)]
 
     #region 示例3：包含时必填 [RequiredIF(nameof(TarProperty), new[]{1,2}, Operator.Contains)]
 
@@ -85,11 +87,12 @@ public class RequiredIFTest
     private class RequiredIfTest3Input
     {
         public int[] TarProperty { get; set; }
+
         [RequiredIF(nameof(TarProperty), new object[] { 1, 2 }, Operator.Contains, ErrorMessage = "TarProperty包含1或2时，SomeProperty不能为空")]
         public string SomeProperty { get; set; }
     }
 
-    #endregion
+    #endregion 示例3：包含时必填 [RequiredIF(nameof(TarProperty), new[]{1,2}, Operator.Contains)]
 
     #region 示例4：不包含时必填 [RequiredIF(nameof(TarProperty), new[]{1,2}, Operator.NotContains)]
 
@@ -112,7 +115,7 @@ public class RequiredIFTest
         public string SomeProperty { get; set; }
     }
 
-    #endregion
+    #endregion 示例4：不包含时必填 [RequiredIF(nameof(TarProperty), new[]{1,2}, Operator.NotContains)]
 
     #region 特殊类型支持：long、string、IList 等
 
@@ -153,7 +156,7 @@ public class RequiredIFTest
         public string SomeProperty { get; set; }
     }
 
-    #endregion
+    #endregion 特殊类型支持：long、string、IList 等
 
     #region 边界情况：属性不存在、null比较、可比较类型（IComparable）
 
@@ -210,5 +213,5 @@ public class RequiredIFTest
         public int TargetValue { get; set; }
     }
 
-    #endregion
+    #endregion 边界情况：属性不存在、null比较、可比较类型（IComparable）
 }

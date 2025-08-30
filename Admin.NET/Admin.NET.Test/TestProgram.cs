@@ -10,6 +10,7 @@ using Furion.Xunit;
 using Xunit.Abstractions;
 
 [assembly: TestFramework("Admin.NET.Test.TestProgram", "Admin.NET.Test")]
+
 namespace Admin.NET.Test;
 
 /// <summary>
