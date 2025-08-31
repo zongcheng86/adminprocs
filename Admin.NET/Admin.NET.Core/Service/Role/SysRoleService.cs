@@ -395,7 +395,6 @@ public class SysRoleService : IDynamicApiController, ITransient
         //return roleApis.Union(roleButtons).ToList();
     }
 
-
     /// <summary>
     /// 获取用户接口集合
     /// </summary>
@@ -415,7 +414,7 @@ public class SysRoleService : IDynamicApiController, ITransient
             {
                 if (item.Children is { Count: > 0 }) queue.EnqueueRange(item.Children);
                 else apiList.Add(item.Route);
-                item = queue.Count  > 0 ? queue.Dequeue() : null;
+                item = queue.Count > 0 ? queue.Dequeue() : null;
             }
         }
         else

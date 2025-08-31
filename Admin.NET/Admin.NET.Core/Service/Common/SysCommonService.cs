@@ -179,7 +179,7 @@ public class SysCommonService : IDynamicApiController, ITransient
         {
             if (item.Children is { Count: > 0 }) queue.EnqueueRange(item.Children);
             else apiList.Add(item.Route);
-            item = queue.Count  > 0 ? queue.Dequeue() : null;
+            item = queue.Count > 0 ? queue.Dequeue() : null;
         }
         return apiList;
     }
