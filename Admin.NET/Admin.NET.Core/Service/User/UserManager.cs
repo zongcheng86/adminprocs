@@ -44,6 +44,13 @@ public class UserManager(
     public override long UserId => (httpContextAccessor.HttpContext?.User.FindFirst(nameof(UserId))?.Value).ToLong();
 
     /// <summary>
+    /// Token版本号
+    /// </summary>
+    [System.Text.Json.Serialization.JsonIgnore]
+    [Newtonsoft.Json.JsonIgnore]
+    public override int TokenVersion => (httpContextAccessor.HttpContext?.User.FindFirst(nameof(UserId))?.Value).ToInt();
+
+    /// <summary>
     /// 应用Id
     /// </summary>
     public override long? AppId => Session?.AppId;
@@ -89,6 +96,21 @@ public class UserManager(
     public override string OrgType => Session?.OrgType;
 
     /// <summary>
+    /// 职位Id
+    /// </summary>
+    public override long? PosId => Session?.PosId;
+
+    /// <summary>
+    /// 职位名称
+    /// </summary>
+    public override string PosName => Session?.PosName;
+
+    /// <summary>
+    /// 职位编码
+    /// </summary>
+    public override string PosCode => Session?.PosCode;
+
+    /// <summary>
     /// 组织机构级别
     /// </summary>
     public override int? OrgLevel => Session?.OrgLevel;
@@ -102,6 +124,41 @@ public class UserManager(
     /// 微信OpenId
     /// </summary>
     public override string OpenId => Session?.OpenId;
+
+    /// <summary>
+    /// 最大数据范围权限
+    /// </summary>
+    public override DataScopeEnum? MaxDataScope => Session?.MaxDataScope;
+
+    /// <summary>
+    /// 角色Id集
+    /// </summary>
+    public override List<long> RoleIds => Session?.RoleIds;
+
+    /// <summary>
+    /// 机构Id集
+    /// </summary>
+    public override List<long> OrgIds => Session?.OrgIds;
+
+    /// <summary>
+    /// 职位Id集
+    /// </summary>
+    public override List<long> PosIds => Session?.PosIds;
+
+    /// <summary>
+    /// 权限集
+    /// </summary>
+    public override List<string> Permissions => Session?.Permissions;
+
+    /// <summary>
+    /// App权限集
+    /// </summary>
+    public override List<string> AppPermissions => Session?.AppPermissions;
+
+    /// <summary>
+    /// 无权权限集
+    /// </summary>
+    public override List<string> UnauthorizedPermissions => Session?.UnauthorizedPermissions;
 
     /// <summary>
     /// 扩展属性
@@ -119,9 +176,9 @@ public class UserManager(
     /// <summary>
     /// 设置用户Session
     /// </summary>
-    public void SetSession(UserSessionDao userSession, TimeSpan expire)
+    public void SetSession(UserSessionDao userSession)
     {
-        sysCacheService.Set(CacheConst.KeyUserSession + userSession.UserId, userSession, expire);
+        sysCacheService.Set(CacheConst.KeyUserSession + userSession.UserId, userSession);
     }
 
     /// <summary>
@@ -137,6 +194,25 @@ public class UserManager(
     /// </summary>
     public UserSessionDao GetSession(dynamic userId)
     {
+        return sysCacheService.Get<UserSessionDao>(CacheConst.KeyUserSession + userId);
+    }
+
+    /// <summary>
+    /// 获取指定用户Session，如果不存在则刷新
+    /// </summary>
+    public UserSessionDao GetSessionOrRefresh(dynamic userId = null)
+    {
+        userId ??= UserId;
+        var session = sysCacheService.Get<UserSessionDao>(CacheConst.KeyUserSession + userId);
+        if (session == null)
+        {
+            if ((Nullable.GetUnderlyingType(userId.GetType()) ?? userId.GetType()) != typeof(long))
+            {
+                if (long.TryParse(userId.ToString(), out long tempId)) userId = tempId;
+                else return null;
+            }
+            LazyHelper.GetService<SysAuthService>().RefreshSession(userId).GetAwaiter().GetResult();
+        }
         return sysCacheService.Get<UserSessionDao>(CacheConst.KeyUserSession + userId);
     }
 

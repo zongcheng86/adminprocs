@@ -17,8 +17,6 @@ namespace Admin.NET.Plugin.ReZero.Service;
 /// </summary>
 public class SuperApiAop : DefaultSuperApiAop
 {
-    private static readonly Lazy<UserManager> _userManager = new(() => App.GetService<UserManager>());
-
     public override async Task OnExecutingAsync(InterfaceContext aopContext)
     {
         ////if (aopContext.InterfaceType == InterfaceType.DynamicApi)
@@ -60,33 +58,34 @@ public class SuperApiAop : DefaultSuperApiAop
         var api = aopContext.InterfaceInfo;
         var context = aopContext.HttpContext;
 
-        var paths = api.Url.Split('/');
-        var actionName = paths[paths.Length - 1];
+        var paths = api?.Url?.Split('/');
+        var actionName = paths?[^1];
 
+        var userManager = LazyHelper.GetService<UserManager>();
         var apiInfo = new
         {
-            requestUrl = api.Url,
-            httpMethod = api.HttpMethod,
-            displayTitle = api.Name,
+            requestUrl = api?.Url,
+            httpMethod = api?.HttpMethod,
+            displayTitle = api?.Name,
             actionTypeName = actionName,
-            controllerName = aopContext.InterfaceType == InterfaceType.DynamicApi ? $"ReZero动态-{api.GroupName}" : $"ReZero系统-{api.GroupName}",
+            controllerName = aopContext.InterfaceType == InterfaceType.DynamicApi ? $"ReZero动态-{api?.GroupName}" : $"ReZero系统-{api?.GroupName}",
             remoteIPv4 = context.GetRemoteIpAddressToIPv4(),
-            userAgent = context.Request.Headers["User-Agent"],
+            userAgent = context?.Request.Headers["User-Agent"],
             returnInformation = new
             {
-                httpStatusCode = context.Response.StatusCode,
+                httpStatusCode = context?.Response.StatusCode,
             },
             authorizationClaims = new[]
             {
                 new
                 {
-                    type = _userManager.Value?.Account,
-                    value = _userManager.Value?.RealName
+                    type = userManager?.Account,
+                    value = userManager?.RealName
                 },
                 new
                 {
-                    type = _userManager.Value?.RealName,
-                    value = _userManager.Value?.RealName
+                    type = userManager?.RealName,
+                    value = userManager?.RealName
                 },
             },
             exception = aopContext.Exception == null ? null : JSON.Serialize(aopContext.Exception)

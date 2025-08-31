@@ -215,8 +215,8 @@ public static class SqlSugarSetup
             Log.Warning(log);
         };
 
+        var userManager = LazyHelper.GetService<UserManager>();
         // 数据审计
-        Lazy<UserManager> userManager = new(() => App.GetService<UserManager>());
         dbProvider.Aop.DataExecuting = (oldValue, entityInfo) =>
         {
             // 新增/插入 操作
@@ -249,7 +249,7 @@ public static class SqlSugarSetup
                 }
 
                 // 若当前用户非空（web线程时）
-                if (App.User == null || userManager.Value == null) return;
+                if (App.User == null) return;
 
                 dynamic entityValue = entityInfo.EntityValue;
                 // 若应用Id为空则赋值当前用户应用Id，若当前用户应用Id为空，则取默认应用Id
@@ -257,33 +257,33 @@ public static class SqlSugarSetup
                 {
                     var appId = entityInfo.EntityColumnInfo.PropertyInfo.GetValue(entityInfo.EntityValue)!;
                     if (appId == null || appId.Equals(0))
-                        entityInfo.SetValue(userManager.Value?.AppId ?? SqlSugarConst.DefaultAppId);
+                        entityInfo.SetValue(userManager.AppId ?? SqlSugarConst.DefaultAppId);
                 }
                 else if (entityInfo.PropertyName == nameof(EntityTenantId.TenantId))
                 {
                     if (entityValue.TenantId == null || entityValue.TenantId == 0)
-                        entityInfo.SetValue(userManager.Value.TenantId?.ToString() ??
+                        entityInfo.SetValue(userManager.TenantId?.ToString() ??
                                             SqlSugarConst.DefaultTenantId.ToString());
                 }
                 else if (entityInfo.PropertyName == nameof(EntityBase.CreateUserId))
                 {
                     if (entityValue.CreateUserId == null || entityValue.CreateUserId == 0)
-                        entityInfo.SetValue(userManager.Value.UserId);
+                        entityInfo.SetValue(userManager.UserId);
                 }
                 else if (entityInfo.PropertyName == nameof(EntityBase.CreateUserName))
                 {
                     if (string.IsNullOrWhiteSpace(entityValue.CreateUserName))
-                        entityInfo.SetValue(userManager.Value.RealName);
+                        entityInfo.SetValue(userManager.RealName);
                 }
                 else if (entityInfo.PropertyName == nameof(EntityBaseData.CreateOrgId))
                 {
                     if (entityValue.CreateOrgId == null || entityValue.CreateOrgId == 0)
-                        entityInfo.SetValue(userManager.Value.OrgId);
+                        entityInfo.SetValue(userManager.OrgId);
                 }
                 else if (entityInfo.PropertyName == nameof(EntityBaseData.CreateOrgName))
                 {
                     if (string.IsNullOrWhiteSpace(entityValue.CreateOrgName))
-                        entityInfo.SetValue(userManager.Value.OrgName);
+                        entityInfo.SetValue(userManager.OrgName);
                 }
             }
             // 编辑/更新 操作
@@ -294,7 +294,7 @@ public static class SqlSugarSetup
                 else if (entityInfo.PropertyName == nameof(EntityBase.UpdateUserId))
                     entityInfo.SetValue(App.User?.FindFirst(ClaimConst.UserId)?.Value);
                 else if (entityInfo.PropertyName == nameof(EntityBase.UpdateUserName))
-                    entityInfo.SetValue(userManager.Value.RealName);
+                    entityInfo.SetValue(userManager.RealName);
             }
 
             // 设置绑定简称字段数据
@@ -308,13 +308,13 @@ public static class SqlSugarSetup
         };
 
         // 超管不受任何过滤器限制
-        if (userManager.Value.AccountType == AccountTypeEnum.SuperAdmin) return;
+        if (userManager.AccountType == AccountTypeEnum.SuperAdmin) return;
 
         // 配置假删除过滤器
         dbProvider.QueryFilter.AddTableFilter<IDeletedFilter>(u => u.IsDelete == false);
 
         // 配置租户过滤器
-        var tenantId = userManager.Value.TenantId?.ToString();
+        var tenantId = userManager.TenantId?.ToString();
         if (!string.IsNullOrWhiteSpace(tenantId))
             dbProvider.QueryFilter.AddTableFilter<ITenantIdFilter>(u => u.TenantId == long.Parse(tenantId));
 

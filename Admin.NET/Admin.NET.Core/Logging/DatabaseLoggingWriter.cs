@@ -11,8 +11,6 @@ namespace Admin.NET.Core;
 /// </summary>
 public class DatabaseLoggingWriter : IDatabaseLoggingWriter, IDisposable
 {
-    private static readonly Lazy<SqlSugarRepository<SysUser>> _sysUserRep = new(() => App.GetService<SqlSugarRepository<SysUser>>());
-    private static readonly Lazy<UserManager> _userManager = new(() => App.GetService<UserManager>());
     private readonly ILogger<DatabaseLoggingWriter> _logger;
     private readonly SysConfigService _sysConfigService;
     private readonly IEventPublisher _eventPublisher;
@@ -190,6 +188,7 @@ public class DatabaseLoggingWriter : IDatabaseLoggingWriter, IDisposable
     /// <returns></returns>
     private LoggingUserInfo GetUserInfo(LoggingMonitorDto loggingMonitor)
     {
+        var userManger = LazyHelper.GetService<UserManager>();
         LoggingUserInfo result = new();
         if (loggingMonitor.AuthorizationClaims != null)
         {
@@ -198,7 +197,7 @@ public class DatabaseLoggingWriter : IDatabaseLoggingWriter, IDisposable
                 .GetValueOrDefault(ClaimConst.UserId) ?? ""
                 , out var temp) ? temp : null;
 
-            var userSession = _userManager.Value.GetSession(result.UserId);
+            var userSession = userManger.GetSession(result.UserId);
             result.TenantId = long.TryParse(userSession?.TenantId?.ToString() ?? "", out temp) ? temp : null;
             result.RealName = userSession?.RealName;
             result.Account = userSession?.Account;
@@ -207,7 +206,7 @@ public class DatabaseLoggingWriter : IDatabaseLoggingWriter, IDisposable
         // 退出登陆时没有session，尝试从数据库中获取
         if (string.IsNullOrWhiteSpace(result.Account) && result.UserId != null)
         {
-            var user = _sysUserRep.Value.GetById(result.UserId);
+            var user = _db.Queryable<SysUser>().First(u => u.Id == result.UserId);
             result.Account = user?.TenantId?.ToString();
             result.RealName = user?.RealName;
             result.Account = user?.Account;
@@ -221,7 +220,7 @@ public class DatabaseLoggingWriter : IDatabaseLoggingWriter, IDisposable
                 result.Account = (loggingMonitor.Parameters[0].Value as JObject)!.GetValue("account")?.ToString();
                 if (!string.IsNullOrEmpty(result.Account))
                 {
-                    var user = _sysUserRep.Value.AsQueryable().First(u => u.Account == result.Account);
+                    var user = _db.Queryable<SysUser>().First(u => u.Account == result.Account);
                     result.TenantId = user?.TenantId;
                     result.RealName = user?.RealName;
                     result.UserId = user?.Id;

@@ -17,7 +17,6 @@ public class ElasticSearchLoggingWriter : IDatabaseLoggingWriter, IDisposable
     private readonly ElasticsearchClient _esClient;
     private readonly SysCacheService _sysCacheService;
     private readonly SysConfigService _sysConfigService;
-    private static readonly Lazy<UserManager> _userManager = new(() => App.GetService<UserManager>());
 
     public ElasticSearchLoggingWriter(IServiceScopeFactory scopeFactory)
     {
@@ -51,7 +50,7 @@ public class ElasticSearchLoggingWriter : IDatabaseLoggingWriter, IDisposable
             {
                 if (item.type != ClaimConst.UserId) continue;
                 userId = item.value;
-                userSession = _userManager.Value?.GetSession(userId);
+                userSession = LazyHelper.GetService<UserManager>().GetSessionOrRefresh(userId);
                 break;
             }
             tenantId = userSession?.TenantId.ToString();
