@@ -171,8 +171,6 @@ public class AppAuthService : IDynamicApiController, ITransient
             .LeftJoin<SysRole>((u, a) => u.RoleId == a.Id)
             .Where(u => u.UserId == user.Id)
             .Select((u, a) => new RoleDto { Id = a.Id, Name = a.Name, Code = a.Code }).ToListAsync();
-        // 接口集合
-        var apis = (await _sysRoleService.GetUserApiList())[0];
 
         return new LoginUserOutput
         {
@@ -190,8 +188,8 @@ public class AppAuthService : IDynamicApiController, ITransient
             OrgName = org?.Name,
             OrgType = org?.Type,
             PosName = pos?.Name,
-            Apis = apis,
-            Roles = roles
+            Roles = roles,
+            Apis = _appUserManager.Permissions,
         };
     }
 

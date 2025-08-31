@@ -9,12 +9,19 @@ namespace Admin.NET.Core;
 /// <summary>
 /// 用户会话信息
 /// </summary>
-public partial class UserSessionDao
+public class UserSessionDao
 {
     /// <summary>
     /// 用户Id
     /// </summary>
     public virtual long UserId { get; set; }
+
+    /// <summary>
+    /// token版本
+    /// </summary>
+    [System.Text.Json.Serialization.JsonIgnore]
+    [Newtonsoft.Json.JsonIgnore]
+    public virtual int TokenVersion { get; set; }
 
     /// <summary>
     /// 平台应用Id
@@ -61,6 +68,11 @@ public partial class UserSessionDao
     public bool SysAdmin => AccountType == AccountTypeEnum.SysAdmin;
 
     /// <summary>
+    /// 最大数据范围权限
+    /// </summary>
+    public virtual DataScopeEnum? MaxDataScope { get; set; }
+
+    /// <summary>
     /// 组织机构Id
     /// </summary>
     public virtual long OrgId { get; set; }
@@ -86,6 +98,51 @@ public partial class UserSessionDao
     public virtual int? OrgLevel { get; set; }
 
     /// <summary>
+    /// 职位Id
+    /// </summary>
+    public virtual long? PosId { get; set; }
+
+    /// <summary>
+    /// 职位名称
+    /// </summary>
+    public virtual string PosName { get; set; }
+
+    /// <summary>
+    /// 职位编码
+    /// </summary>
+    public virtual string PosCode { get; set; }
+
+    /// <summary>
+    /// 角色Id集
+    /// </summary>
+    public virtual List<long> RoleIds { get; set; }
+
+    /// <summary>
+    /// 机构Id集
+    /// </summary>
+    public virtual List<long> OrgIds { get; set; }
+
+    /// <summary>
+    /// 职位Id集
+    /// </summary>
+    public virtual List<long> PosIds { get; set; }
+
+    /// <summary>
+    /// 移动端权限集
+    /// </summary>
+    public virtual List<string> AppPermissions { get; set; }
+
+    /// <summary>
+    /// 权限集
+    /// </summary>
+    public virtual List<string> Permissions { get; set; }
+
+    /// <summary>
+    /// 无权-权限集
+    /// </summary>
+    public virtual List<string> UnauthorizedPermissions { get; set; }
+
+    /// <summary>
     /// 登录模式
     /// </summary>
     public virtual LoginModeEnum? LoginMode { get; set; }
@@ -94,11 +151,6 @@ public partial class UserSessionDao
     /// 微信OpenId
     /// </summary>
     public virtual string OpenId { get; set; }
-
-    /// <summary>
-    /// token版本
-    /// </summary>
-    public virtual long TokenVersion { get; set; }
 
     /// <summary>
     /// 扩展属性

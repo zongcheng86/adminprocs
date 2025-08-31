@@ -73,7 +73,7 @@ namespace Admin.NET.Web.Core
             if (sysCacheService.NotExistKey($"{CacheConst.KeyUserSession}{userId}"))
             {
                 var sysAuthService = serviceScope.ServiceProvider.GetRequiredService<SysAuthService>();
-                await sysAuthService.RefreshToken(long.Parse(userId!));
+                await sysAuthService.RefreshSession(long.Parse(userId!));
                 return;
             }
 

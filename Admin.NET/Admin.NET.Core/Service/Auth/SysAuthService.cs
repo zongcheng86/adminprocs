@@ -221,40 +221,21 @@ public class SysAuthService : IDynamicApiController, ITransient
     /// </summary>
     /// <param name="user"></param>
     /// <param name="loginMode"></param>
-    /// <param name="isRefresh"></param>
     /// <returns></returns>
     [NonAction]
-    public async Task<LoginOutput> CreateToken(SysUser user, LoginModeEnum loginMode = LoginModeEnum.PC, bool isRefresh = false)
+    public async Task<LoginOutput> CreateToken(SysUser user, LoginModeEnum loginMode = LoginModeEnum.PC)
     {
         // 单用户登录
         await App.GetRequiredService<SysOnlineUserService>().SingleLogin(user.Id, loginMode);
 
         // 生成Token令牌
-        if(!isRefresh) user.TokenVersion += 1;
+        user.TokenVersion += 1;
         var tokenExpire = await _sysConfigService.GetTokenExpire();
         var accessToken = JWTEncryption.Encrypt(new Dictionary<string, object>
         {
             { ClaimConst.UserId, user.Id },
             { ClaimConst.TokenVersion, user.TokenVersion },
         }, tokenExpire);
-
-        // 缓存用户Session
-        _userManager.SetSession(new()
-        {
-            UserId = user.Id,
-            TenantId = user.TenantId,
-            Account = user.Account,
-            RealName = user.RealName,
-            AccountType = user.AccountType,
-            OrgId = user.OrgId,
-            OrgCode = user.SysOrg?.Code,
-            OrgName = user.SysOrg?.Name,
-            OrgType = user.SysOrg?.Type,
-            OrgLevel = user.SysOrg?.Level,
-            LoginMode = loginMode,
-            TokenVersion = user.TokenVersion,
-            ExtProps = App.GetServices<IUserSessionExtProps>().SelectMany(u => u.GetInitExtProps(user)).ToDictionary(u => u.Key, u => u.Value)
-        }, TimeSpan.FromMinutes(tokenExpire));
 
         // 生成刷新Token令牌
         var refreshTokenExpire = await _sysConfigService.GetRefreshTokenExpire();
@@ -267,33 +248,83 @@ public class SysAuthService : IDynamicApiController, ITransient
         // ke.global.setAllHeader('Authorization', 'Bearer ' + ke.response.headers['access-token']);
 
         // 更新用户登录信息
-        if (!isRefresh)
+        user.LastLoginIp = _httpContextAccessor.HttpContext.GetRemoteIpAddressToIPv4(true);
+        (user.LastLoginAddress, double? longitude, double? latitude) = CommonHelper.GetIpAddress(user.LastLoginIp);
+        user.LastLoginTime = DateTime.Now;
+        user.LastLoginDevice = CommonHelper.GetClientDeviceInfo(_httpContextAccessor.HttpContext?.Request?.Headers?.UserAgent);
+        await _sysUserRep.AsUpdateable(user).UpdateColumns(u => new
         {
-            user.LastLoginIp = _httpContextAccessor.HttpContext.GetRemoteIpAddressToIPv4(true);
-            (user.LastLoginAddress, double? longitude, double? latitude) = CommonHelper.GetIpAddress(user.LastLoginIp);
-            user.LastLoginTime = DateTime.Now;
-            user.LastLoginDevice = CommonHelper.GetClientDeviceInfo(_httpContextAccessor.HttpContext?.Request?.Headers?.UserAgent);
-            await _sysUserRep.AsUpdateable(user).UpdateColumns(u => new
-            {
-                u.TokenVersion,
-                u.LastLoginIp,
-                u.LastLoginAddress,
-                u.LastLoginTime,
-                u.LastLoginDevice,
-            }).ExecuteCommandAsync();
+            u.TokenVersion,
+            u.LastLoginIp,
+            u.LastLoginAddress,
+            u.LastLoginTime,
+            u.LastLoginDevice,
+        }).ExecuteCommandAsync();
 
-            // 缓存用户Token版本
-            _sysCacheService.Set($"{CacheConst.KeyUserToken}{user.Id}", $"{user.TokenVersion}");
+        // 缓存用户Token版本
+        _sysCacheService.Set($"{CacheConst.KeyUserToken}{user.Id}", $"{user.TokenVersion}");
 
-            // 发布系统登录事件
-            await _eventPublisher.PublishAsync(UserEventTypeEnum.Login, user);
-        }
+        // 发布系统登录事件
+        await _eventPublisher.PublishAsync(UserEventTypeEnum.Login, user);
+
+        // 缓存用户Session
+        await SetUserSession(user, loginMode);
 
         return new LoginOutput
         {
             AccessToken = accessToken,
             RefreshToken = refreshToken
         };
+    }
+
+    /// <summary>
+    /// 设置用户Session
+    /// </summary>
+    /// <param name="user"></param>
+    /// <param name="loginMode"></param>
+    private async Task SetUserSession(SysUser user, LoginModeEnum loginMode = LoginModeEnum.PC)
+    {
+        var db = _sysUserRep.Context.CopyNew();
+        user.SysPos ??= await db.Queryable<SysPos>().FirstAsync(u => u.Id == user.PosId);
+        user.SysOrg ??= await db.Queryable<SysOrg>().FirstAsync(u => u.Id == user.OrgId);
+
+        var permissions = await LazyHelper.GetService<SysRoleService>().GetUserApiList(user.Id);
+        var unauthorizedPermissions = await LazyHelper.GetService<SysRoleService>().GetUnAuthApiList(user.Id);
+        var orgIds = await LazyHelper.GetService<SysOrgService>().GetUserOrgIdList(user.Id, user.OrgId);
+        var roleIds = await db.Queryable<SysUserRole>().Where(u => u.UserId == user.Id).Select(u => u.RoleId).ToListAsync();
+        var postIds = await db.Queryable<SysUserExtOrg>().Where(u => u.UserId == user.Id).Select(u => u.PosId).ToListAsync() ?? [];
+        var maxDataScope = await db.Queryable<SysRole>().Where(u => roleIds.Contains(u.Id)).MinAsync(u => u.DataScope);
+        if (maxDataScope == 0) maxDataScope = DataScopeEnum.Self;
+        postIds.Add(user.PosId);
+
+        // 缓存用户Session
+        _userManager.SetSession(new()
+        {
+            UserId = user.Id,
+            TenantId = user.TenantId,
+            Account = user.Account,
+            RealName = user.RealName,
+            NickName = user.NickName,
+            AccountType = user.AccountType,
+            OrgId = user.OrgId,
+            OrgCode = user.SysOrg?.Code,
+            OrgName = user.SysOrg?.Name,
+            OrgType = user.SysOrg?.Type,
+            OrgLevel = user.SysOrg?.Level,
+            PosId = user.PosId,
+            PosName = user.SysPos?.Name,
+            PosCode = user.SysPos?.Code,
+            LoginMode = loginMode,
+            TokenVersion = user.TokenVersion,
+            OrgIds = orgIds,
+            PosIds = postIds,
+            RoleIds = roleIds,
+            Permissions = permissions,
+            UnauthorizedPermissions = unauthorizedPermissions,
+            AppPermissions = loginMode == LoginModeEnum.APP ? LazyHelper.GetService<SysCommonService>().GetAppApiList() : null,
+            MaxDataScope = user.AccountType == AccountTypeEnum.SuperAdmin ? DataScopeEnum.All : maxDataScope,
+            ExtProps = App.GetServices<IUserSessionExtProps>().SelectMany(u => u.GetInitExtProps(user)).ToDictionary(u => u.Key, u => u.Value)
+        });
     }
 
     /// <summary>
@@ -313,8 +344,6 @@ public class SysAuthService : IDynamicApiController, ITransient
             .LeftJoin<SysRole>((u, a) => u.RoleId == a.Id)
             .Where(u => u.UserId == user.Id)
             .Select((u, a) => new RoleDto { Id = a.Id, Name = a.Name, Code = a.Code }).ToListAsync();
-        // 接口集合
-        var apis = (await App.GetRequiredService<SysRoleService>().GetUserApiList())[0];
         // 个性化水印文字（若系统水印为空则不显示）
         var watermarkText = await _sysUserRep.ChangeRepository<SqlSugarRepository<SysTenant>>().AsQueryable().Where(u => u.Id == user.TenantId).Select(u => u.Watermark).FirstAsync();
         if (!string.IsNullOrWhiteSpace(watermarkText))
@@ -337,7 +366,7 @@ public class SysAuthService : IDynamicApiController, ITransient
             OrgName = org?.Name,
             OrgType = org?.Type,
             PosName = pos?.Name,
-            Apis = apis,
+            Apis = _userManager.Permissions,
             Roles = roles,
             WatermarkText = watermarkText,
             LastChangePasswordTime = user.LastChangePasswordTime
@@ -447,13 +476,13 @@ public class SysAuthService : IDynamicApiController, ITransient
     }
 
     /// <summary>
-    /// 刷新token
+    /// 刷新Session
     /// </summary>
     /// <param name="userId"></param>
     [NonAction]
-    public async Task RefreshToken(long userId)
+    public async Task RefreshSession(long userId)
     {
         var user = await _sysUserRep.AsQueryable().IgnoreTenant().Includes(u => u.SysOrg).FirstAsync(u => u.Id == userId);
-        await CreateToken(user, CommonHelper.IsMobile(_httpContextAccessor.HttpContext?.Request.Headers.UserAgent ?? "") ? LoginModeEnum.APP : LoginModeEnum.PC, true);
+        await SetUserSession(user, CommonHelper.IsMobile(_httpContextAccessor.HttpContext?.Request.Headers.UserAgent ?? "") ? LoginModeEnum.APP : LoginModeEnum.PC);
     }
 }

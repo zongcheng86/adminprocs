@@ -395,54 +395,65 @@ public class SysRoleService : IDynamicApiController, ITransient
         //return roleApis.Union(roleButtons).ToList();
     }
 
+
     /// <summary>
-    /// 获取用户接口集合 🔖
+    /// 获取用户接口集合
     /// </summary>
+    /// <param name="userId"></param>
     /// <returns></returns>
-    [DisplayName("获取用户接口集合")]
-    public async Task<List<List<string>>> GetUserApiList()
+    [NonAction]
+    public async Task<List<string>> GetUserApiList(long userId)
     {
-        var userId = _userManager.UserId;
-        var apiList = _sysCacheService.Get<List<List<string>>>(CacheConst.KeyUserApi + userId);
-        if (apiList != null) return apiList;
-
-        apiList = [[], []];
-        // 所有按钮权限集合
-        var allButtonList = await GetButtonList();
+        List<string> apiList = [];
         // 超管账号获取所有接口
-        if (_userManager.SuperAdmin)
+        if (await _sysRoleRep.Context.Queryable<SysUser>().IgnoreTenant().AnyAsync(u => u.Id == userId && u.AccountType == AccountTypeEnum.SuperAdmin))
         {
-            var allApiList = _sysCommonService.GetApiList();
-            foreach (var apiOutput in allApiList)
+            // 获取所有接口
+            var queue = new Queue<ApiOutput>(_sysCommonService.GetApiList());
+            var item = queue.Dequeue();
+            while (item != null)
             {
-                foreach (var controller in apiOutput.Children)
-                    apiList[0].AddRange(controller.Children.Select(u => u.Route));
+                if (item.Children is { Count: > 0 }) queue.EnqueueRange(item.Children);
+                else apiList.Add(item.Route);
+                item = queue.Count  > 0 ? queue.Dequeue() : null;
             }
-
-            // 接口没有对应的按钮权限集合
-            var diffButtonList = allButtonList.Except(apiList[0]).ToList(); // 差集
-            apiList[0].AddRange(diffButtonList);
         }
         else
         {
-            // 当前账号所有角色集合
-            var roleIdList = await _sysUserRoleService.GetUserRoleIdList(_userManager.UserId);
-            // 已有按钮权限集合
-            var menuIdList = await _sysRoleMenuService.GetRoleMenuIdList(roleIdList);
-            apiList[0] = await GetButtonList(menuIdList, false);
-
-            // 未有按钮权限集合（放到接口黑名单里面）
-            apiList[1] = allButtonList.Except(apiList[0]).ToList(); // 差集
-            // 接口黑名单集合
-            var roleApiList = await _sysRoleApiService.GetRoleApiList(roleIdList);
-            apiList[1].AddRange(roleApiList);
+            // 获取账号所有权限集
+            var menuIdList = await _sysRoleMenuService.GetRoleMenuIdList(await _sysUserRoleService.GetUserRoleIdList(userId));
+            apiList = await GetButtonList(menuIdList, false);
         }
-
-        // 排序接口名称
-        apiList[0].Sort();
-        apiList[1].Sort();
-        _sysCacheService.Set(CacheConst.KeyUserApi + userId, apiList, TimeSpan.FromDays(7)); // 缓存7天
+        apiList = apiList.Distinct().ToList();
+        apiList.Sort();
         return apiList;
+    }
+
+    /// <summary>
+    /// 获取无权访问接口集合 🔖
+    /// </summary>
+    [NonAction]
+    public async Task<List<string>> GetUnAuthApiList(long userId)
+    {
+        if (await _sysRoleRep.Context.Queryable<SysUser>().IgnoreTenant().AnyAsync(u => u.Id == userId && u.AccountType == AccountTypeEnum.SuperAdmin)) return [];
+
+        // 所有按钮权限集合
+        var allButtonList = await GetButtonList();
+
+        // 当前账号所有角色集合
+        var roleIds = await _sysUserRoleService.GetUserRoleIdList(userId);
+
+        // 菜单中已有的权限集与当前用户的权限集差集，就是无权访问的权限集
+        var menuIdList = await _sysRoleMenuService.GetRoleMenuIdList(roleIds);
+        var apiList = await GetButtonList(menuIdList, false);
+        var blackList = allButtonList.Except(apiList).ToList(); // 差集
+
+        // 角色接口黑名单集合
+        blackList.AddRange(await _sysRoleApiService.GetRoleApiList(roleIds));
+        blackList = blackList.Distinct().ToList();
+
+        blackList.Sort();
+        return blackList;
     }
 
     ///// <summary>
@@ -485,7 +496,8 @@ public class SysRoleService : IDynamicApiController, ITransient
             .WhereIF(menuIds != null && menuIds.Count > 0, u => menuIds.Contains(u.Id))
             .WhereIF(!isAll, u => u.Status == StatusEnum.Enable)
             .Where(u => u.Type == MenuTypeEnum.Btn)
-            .Select(u => u.Permission).ToListAsync();
+            .Select(u => u.Permission)
+            .ToListAsync();
     }
 
     /// <summary>
@@ -497,9 +509,6 @@ public class SysRoleService : IDynamicApiController, ITransient
     public async Task ClearUserApiCache(long roleId)
     {
         var userIdList = await _sysUserRoleService.GetUserIdList(roleId);
-        foreach (var userId in userIdList)
-        {
-            _sysCacheService.Remove(CacheConst.KeyUserApi + userId);
-        }
+        foreach (var userId in userIdList) _sysCacheService.Remove(CacheConst.KeyUserSession + userId);
     }
 }

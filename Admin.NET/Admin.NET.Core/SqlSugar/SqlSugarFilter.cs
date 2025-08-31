@@ -28,6 +28,10 @@ public static class SqlSugarFilter
         sysCacheService.Remove($"{CacheConst.KeyRoleMaxDataScope}{userId}");
         // 用户权限缓存（接口集合）
         sysCacheService.Remove($"{CacheConst.KeyUserApi}{userId}");
+
+        // 清除用户session
+        sysCacheService.Remove($"{CacheConst.KeyUserSession}{userId}");
+
         // 删除用户机构（数据范围）缓存——过滤器
         _cache.Remove($"db:{dbConfigId}:orgList:{userId}");
     }
@@ -54,6 +58,10 @@ public static class SqlSugarFilter
         var userId = App.User?.FindFirst(ClaimConst.UserId)?.Value;
         if (string.IsNullOrWhiteSpace(userId)) return;
 
+        // 获取用户session
+        var session = LazyHelper.GetService<UserManager>().GetSessionOrRefresh(userId);
+        if (session == null) return;
+
         // 配置用户机构集合缓存
         var cacheKey = $"db:{db.CurrentConnectionConfig.ConfigId}:orgList:{userId}";
         var orgFilter = _cache.Get<ConcurrentDictionary<Type, LambdaExpression>>(cacheKey);
@@ -63,12 +71,7 @@ public static class SqlSugarFilter
             if (maxDataScope == (int)DataScopeEnum.All) return;
 
             // 获取用户所属机构，保证同一作用域
-            var orgIds = new List<long>();
-            Scoped.Create((factory, scope) =>
-            {
-                var services = scope.ServiceProvider;
-                orgIds = services.GetRequiredService<SysOrgService>().GetUserOrgIdList().GetAwaiter().GetResult();
-            });
+            var orgIds = session.OrgIds;
             if (orgIds == null || orgIds.Count == 0) return;
 
             // 获取业务实体数据表
@@ -109,19 +112,12 @@ public static class SqlSugarFilter
         var userId = App.User?.FindFirst(ClaimConst.UserId)?.Value;
         if (string.IsNullOrWhiteSpace(userId)) return maxDataScope;
 
+        // 获取用户session
+        var session = LazyHelper.GetService<UserManager>().GetSessionOrRefresh(userId);
+        if (session == null) return (int)DataScopeEnum.Self;
+
         // 获取用户最大数据范围---仅本人数据
-        maxDataScope = App.GetRequiredService<SysCacheService>().Get<int>(CacheConst.KeyRoleMaxDataScope + userId);
-        // 若为0则获取用户机构组织集合建立缓存
-        if (maxDataScope == 0)
-        {
-            // 获取用户所属机构，保证同一作用域
-            Scoped.Create((factory, scope) =>
-            {
-                var services = scope.ServiceProvider;
-                services.GetRequiredService<SysOrgService>().GetUserOrgIdList().GetAwaiter().GetResult();
-                maxDataScope = services.GetRequiredService<SysCacheService>().Get<int>(CacheConst.KeyRoleMaxDataScope + userId);
-            });
-        }
+        maxDataScope = (int)session.MaxDataScope!;
         if (maxDataScope != (int)DataScopeEnum.Self) return maxDataScope;
 
         // 配置用户数据范围缓存
@@ -130,8 +126,7 @@ public static class SqlSugarFilter
         if (dataScopeFilter == null)
         {
             // 获取业务实体数据表
-            var entityTypes = App.EffectiveTypes.Where(u => !u.IsInterface && !u.IsAbstract && u.IsClass
-                && u.IsSubclassOf(typeof(EntityBaseData)));
+            var entityTypes = App.EffectiveTypes.Where(u => !u.IsInterface && !u.IsAbstract && u.IsClass && u.IsSubclassOf(typeof(EntityBaseData))).ToList();
             if (!entityTypes.Any()) return maxDataScope;
 
             dataScopeFilter = new ConcurrentDictionary<Type, LambdaExpression>();
@@ -139,8 +134,7 @@ public static class SqlSugarFilter
             {
                 // 排除非当前数据库实体
                 var tAtt = entityType.GetCustomAttribute<TenantAttribute>();
-                if ((tAtt != null && db.CurrentConnectionConfig.ConfigId.ToString() != tAtt.configId.ToString()))
-                    continue;
+                if ((tAtt != null && db.CurrentConnectionConfig.ConfigId.ToString() != tAtt.configId.ToString())) continue;
 
                 //var lambda = DynamicExpressionParser.ParseLambda(new[] {
                 //    Expression.Parameter(entityType, "u") }, typeof(bool), $"u.{nameof(EntityBaseData.CreateUserId)}=@0", userId);
@@ -172,7 +166,8 @@ public static class SqlSugarFilter
         {
             // 获取自定义实体过滤器
             var entityFilterTypes = App.EffectiveTypes.Where(u => !u.IsInterface && !u.IsAbstract && u.IsClass
-                && u.GetInterfaces().Any(i => i.HasImplementedRawGeneric(typeof(IEntityFilter))));
+                && u.GetInterfaces().Any(i => i.HasImplementedRawGeneric(typeof(IEntityFilter))))
+                .ToList();
             if (!entityFilterTypes.Any()) return;
 
             var tableFilterItems = new List<TableFilterItem<object>>();
@@ -186,9 +181,9 @@ public static class SqlSugarFilter
                 foreach (var u in entityFilters)
                 {
                     var tableFilterItem = (TableFilterItem<object>)u;
-                    var entityType = tableFilterItem.GetType().GetProperty("type", BindingFlags.Instance | BindingFlags.NonPublic).GetValue(tableFilterItem, null) as Type;
+                    var entityType = tableFilterItem.GetType().GetProperty("type", BindingFlags.Instance | BindingFlags.NonPublic)?.GetValue(tableFilterItem, null) as Type;
                     // 排除非当前数据库实体
-                    var tAtt = entityType.GetCustomAttribute<TenantAttribute>();
+                    var tAtt = entityType?.GetCustomAttribute<TenantAttribute>();
                     if ((tAtt != null && db.CurrentConnectionConfig.ConfigId.ToString() != tAtt.configId.ToString()) ||
                         (tAtt == null && db.CurrentConnectionConfig.ConfigId.ToString() != SqlSugarConst.MainConfigId))
                         continue;
