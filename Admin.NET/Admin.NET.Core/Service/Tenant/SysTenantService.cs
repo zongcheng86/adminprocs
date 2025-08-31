@@ -132,7 +132,8 @@ public class SysTenantService : IDynamicApiController, ITransient
             throw Oops.Oh(ErrorCodeEnum.D1302);
 
         // 以租户Id作为库标识
-        input.Id = YitIdHelper.NextId();
+        if (input.Id < 1)
+            input.Id = YitIdHelper.NextId();
         input.ConfigId = input.Id.ToString();
 
         var tenant = input.Adapt<TenantOutput>();
