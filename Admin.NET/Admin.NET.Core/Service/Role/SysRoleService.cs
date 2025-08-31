@@ -417,6 +417,8 @@ public class SysRoleService : IDynamicApiController, ITransient
                 else apiList.Add(item.Route);
                 item = queue.Count  > 0 ? queue.Dequeue() : null;
             }
+            var allButtonList = await GetButtonList();
+            apiList.AddRange(allButtonList);
         }
         else
         {
