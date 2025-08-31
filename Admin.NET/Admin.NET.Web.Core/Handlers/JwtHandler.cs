@@ -23,7 +23,6 @@ namespace Admin.NET.Web.Core
     public class JwtHandler : AppAuthorizeHandler
     {
         private readonly IServiceProvider _serviceProvider;
-        private static readonly Lazy<UserManager> _userManager = new(() => App.GetService<UserManager>());
 
         public JwtHandler(IServiceProvider serviceProvider)
         {
@@ -93,7 +92,7 @@ namespace Admin.NET.Web.Core
             }
 
             // 验证租户有效期
-            var tenantId = _userManager.Value.TenantId?.ToString();
+            var tenantId = LazyHelper.GetService<UserManager>().TenantId?.ToString();
             if (!string.IsNullOrWhiteSpace(tenantId))
             {
                 var tenant = sysCacheService.Get<List<SysTenant>>(CacheConst.KeyTenant)?.FirstOrDefault(u => u.Id == long.Parse(tenantId));
@@ -119,32 +118,31 @@ namespace Admin.NET.Web.Core
         /// <returns></returns>
         private static async Task<bool> CheckAuthorizeAsync(DefaultHttpContext httpContext)
         {
-            // 排除超管权限判断
-            if (_userManager.Value?.AccountType == AccountTypeEnum.SuperAdmin)
-                return true;
+            var userManager = LazyHelper.GetService<UserManager>();
 
-            var serviceScope = httpContext.RequestServices.CreateScope();
+            // 排除超管权限判断
+            if (userManager?.AccountType == AccountTypeEnum.SuperAdmin) return true;
 
             // 当前接口路由
             var path = httpContext.Request.Path.ToString();
 
             // 移动端接口权限判断
-            if (_userManager.Value?.LoginMode == LoginModeEnum.APP)
+            if (userManager?.LoginMode == LoginModeEnum.APP)
             {
-                var appApiList = serviceScope.ServiceProvider.GetRequiredService<SysCommonService>().GetAppApiList();
-                return appApiList.Exists(u => path.EndsWith(u, StringComparison.CurrentCultureIgnoreCase));
+                var appPermissions = userManager.AppPermissions ?? [];
+                return appPermissions.Exists(u => path.EndsWith(u, StringComparison.CurrentCultureIgnoreCase));
             }
 
             // 获取当前用户按钮权限集合和接口黑名单
-            var sysRoleService = serviceScope.ServiceProvider.GetRequiredService<SysRoleService>();
-            var roleApis = await sysRoleService.GetUserApiList();
+            var unauthorizedPermissions = userManager?.UnauthorizedPermissions ?? [];
+            var permissions = userManager?.Permissions ?? [];
 
             // 若当前路由在按钮权限集合里面则放行
-            if (roleApis[0].Exists(u => path.EndsWith(u, StringComparison.CurrentCultureIgnoreCase)))
+            if (permissions.Exists(u => path.EndsWith(u, StringComparison.CurrentCultureIgnoreCase)))
                 return true;
 
             // 若当前路由在已接口黑名单里面则禁止
-            return roleApis[1].TrueForAll(u => !path.EndsWith(u, StringComparison.CurrentCultureIgnoreCase));
+            return unauthorizedPermissions.TrueForAll(u => !path.EndsWith(u, StringComparison.CurrentCultureIgnoreCase));
         }
     }
 }

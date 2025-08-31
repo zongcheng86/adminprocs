@@ -523,11 +523,6 @@ public static class SqlSugarExtension
     private static readonly ConcurrentDictionary<Type, Dictionary<string, (PropertyInfo Prop, BindTextAbbrAttribute Attr)>?> _textAbbrPropCache = new();
 
     /// <summary>
-    /// 系统通用服务
-    /// </summary>
-    private static readonly Lazy<SysCommonService> _lazySysCommonService = new(() => App.GetService<SysCommonService>());
-
-    /// <summary>
     /// 初始化文本简称数据
     /// </summary>
     /// <param name="dbProvider"></param>
@@ -588,7 +583,7 @@ public static class SqlSugarExtension
         if (string.IsNullOrWhiteSpace(value)) return;
 
         // 使用线程安全的延迟初始化服务实例获取文本缩写
-        var abbrValue = _lazySysCommonService.Value
+        var abbrValue = LazyHelper.GetService<SysCommonService>()
             .GetNameAbbr(new() { Text = value, All = attribute.SaveFullAbbr })
             .GetAwaiter()
             .GetResult();
@@ -603,11 +598,6 @@ public static class SqlSugarExtension
     /// 包含流水号特性的类型属性缓存表
     /// </summary>
     private static readonly ConcurrentDictionary<Type, Dictionary<string, (PropertyInfo Prop, BindSerialAttribute Attr)>?> _serialPropCache = new();
-
-    /// <summary>
-    /// 系统通用服务
-    /// </summary>
-    private static readonly Lazy<SysSerialService> _lazySysSerialService = new(() => App.GetService<SysSerialService>());
 
     /// <summary>
     /// 自动生成流水号到绑定字段
@@ -643,7 +633,7 @@ public static class SqlSugarExtension
         var (_, attribute) = propData;
 
         // 使用线程安全的延迟初始化服务实例获取流水号
-        var serial = _lazySysSerialService.Value
+        var serial = LazyHelper.GetService<SysSerialService>()
             .NextSeqNo(attribute.Type, attribute.IsGlobal)
             .GetAwaiter()
             .GetResult();

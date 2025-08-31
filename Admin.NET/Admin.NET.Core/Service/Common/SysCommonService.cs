@@ -172,17 +172,14 @@ public class SysCommonService : IDynamicApiController, ITransient
     [DisplayName("获取所有移动端接口")]
     public List<string> GetAppApiList()
     {
-        var apiList = _sysCacheService.Get<List<string>>(CacheConst.KeyAppApi);
-        if (apiList == null)
+        List<string> apiList = [];
+        var queue = new Queue<ApiOutput>(GetApiList());
+        var item = queue.Dequeue();
+        while (item != null)
         {
-            apiList = [];
-            var allApiList = GetApiList("", true);
-            foreach (var apiOutput in allApiList)
-            {
-                foreach (var controller in apiOutput.Children)
-                    apiList.AddRange(controller.Children.Select(u => u.Route));
-            }
-            _sysCacheService.Set(CacheConst.KeyAppApi, apiList, TimeSpan.FromDays(7));
+            if (item.Children is { Count: > 0 }) queue.EnqueueRange(item.Children);
+            else apiList.Add(item.Route);
+            item = queue.Count  > 0 ? queue.Dequeue() : null;
         }
         return apiList;
     }

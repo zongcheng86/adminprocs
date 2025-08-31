@@ -11,7 +11,6 @@ namespace Admin.NET.Core;
 /// </summary>
 public class HttpLoggingHandler : DelegatingHandler, ITransient
 {
-    private static readonly Lazy<UserManager> UserManager = new(() => App.GetService<UserManager>());
     private readonly Dictionary<string, HttpRemoteItem> _optionMap;
     private readonly SysConfigService _sysConfigService;
     private readonly IEventPublisher _eventPublisher;
@@ -39,6 +38,7 @@ public class HttpLoggingHandler : DelegatingHandler, ITransient
         if (!enabledLog || attr?.IgnoreLog == true) return await base.SendAsync(request, cancellationToken);
 
         var stopWatch = Stopwatch.StartNew();
+        var userManger = LazyHelper.GetService<UserManager>();
         var urlList = request.RequestUri?.LocalPath.Split("/") ?? [];
         var sysLogHttp = new SysLogHttp
         {
@@ -49,9 +49,9 @@ public class HttpLoggingHandler : DelegatingHandler, ITransient
             RequestUrl = request.RequestUri?.ToString(),
             RequestHeaders = request.Headers.ToDictionary(u => u.Key, u => u.Value.Join(";")).ToJson(),
             RequestBodyPlaintext = request.GetRequestBodyPlaintext(),
-            TenantId = UserManager.Value?.TenantId,
-            CreateUserId = UserManager.Value?.UserId,
-            CreateUserName = UserManager.Value?.RealName,
+            TenantId = userManger?.TenantId,
+            CreateUserId = userManger?.UserId,
+            CreateUserName = userManger?.RealName,
         };
         if (request.Content != null) sysLogHttp.RequestBody = await request.Content.ReadAsStringAsync(cancellationToken);
 

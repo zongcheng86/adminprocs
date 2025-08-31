@@ -12,7 +12,6 @@ namespace Admin.NET.Core.Service;
 [ApiDescriptionSettings(Order = 400, Description = "系统缓存")]
 public class SysCacheService : IDynamicApiController, ISingleton
 {
-    private readonly Lazy<UserManager> _userManager = new(() => App.GetService<UserManager>());
     private static ICacheProvider _cacheProvider;
     private readonly CacheOptions _cacheOptions;
 
@@ -432,7 +431,7 @@ public class SysCacheService : IDynamicApiController, ISingleton
     public void Clear()
     {
         // 超管用户操作，清空所有缓存
-        if (_userManager.Value.SuperAdmin)
+        if (LazyHelper.GetService<UserManager>().SuperAdmin)
         {
             _cacheProvider.Cache.Clear();
             Cache.Default.Clear();
