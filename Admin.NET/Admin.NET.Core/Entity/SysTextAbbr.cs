@@ -16,8 +16,8 @@ public partial class SysTextAbbr : EntityBaseId
     /// <summary>
     /// 文字
     /// </summary>
-    [SugarColumn(ColumnDescription = "文字", Length = 1)]
-    [MaxLength(1)]
+    [SugarColumn(ColumnDescription = "文字", Length = 4)]
+    [MaxLength(4)]
     public virtual string Word { get; set; }
 
     /// <summary>
