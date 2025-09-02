@@ -6,7 +6,7 @@
 
 namespace Admin.NET.Core;
 
-public interface IMessageHandler: ITransient
+public interface IMessageHandler : ITransient
 {
     string QueueName { get; }
 
