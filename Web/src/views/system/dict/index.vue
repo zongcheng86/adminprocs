@@ -70,6 +70,11 @@
 					<el-form :model="state.queryParamsDictData" :show-message="false" :inlineMessage="true" label-width="auto" style="flex: 1 1 0%">
 						<el-row :gutter="10">
 							<el-col class="mb5" :xs="24" :sm="8" :md="8" :lg="8" :xl="8">
+								<el-form-item label="文本" prop="code">
+									<el-input v-model="state.queryParamsDictData.label" placeholder="文本" clearable @keyup.enter.native="handleQueryDictData(true)" />
+								</el-form-item>
+							</el-col>
+							<el-col class="mb5" :xs="24" :sm="8" :md="8" :lg="8" :xl="8">
 								<el-form-item label="字典值" prop="value">
 									<el-input v-model="state.queryParamsDictData.value" placeholder="字典值" clearable @keyup.enter.native="handleQueryDictData(true)" />
 								</el-form-item>
@@ -77,11 +82,6 @@
 							<el-col class="mb5" :xs="24" :sm="8" :md="8" :lg="8" :xl="8">
 								<el-form-item label="编码" prop="code">
 									<el-input v-model="state.queryParamsDictData.code" placeholder="编码" clearable @keyup.enter.native="handleQueryDictData(true)" />
-								</el-form-item>
-							</el-col>
-							<el-col class="mb5" :xs="24" :sm="8" :md="8" :lg="8" :xl="8">
-								<el-form-item label="文本" prop="code">
-									<el-input v-model="state.queryParamsDictData.label" placeholder="文本" clearable @keyup.enter.native="handleQueryDictData(true)" />
 								</el-form-item>
 							</el-col>
 						</el-row>
