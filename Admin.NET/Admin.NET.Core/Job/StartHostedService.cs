@@ -41,6 +41,13 @@ public class StartHostedService(IServiceScopeFactory serviceScopeFactory) : IHos
             Console.WriteLine(message);
             Log.Information(message);
 
+            // 持久化系统接口数据
+            var sysAuthService = serviceScope.ServiceProvider.GetRequiredService<SysAuthService>();
+            await sysAuthService.ResetSysApiInfo();
+            message = $"【启动任务】持久化系统接口数据 {DateTime.Now}";
+            Console.WriteLine(message);
+            Log.Information(message);
+
             Console.ForegroundColor = originColor;
         }, cancellationToken);
     }
