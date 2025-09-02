@@ -61,7 +61,7 @@ public class SuperApiAop : DefaultSuperApiAop
         var paths = api?.Url?.Split('/');
         var actionName = paths?[^1];
 
-        var userManager = LazyHelper.GetService<UserManager>();
+        var userManager = LazyHelper.GetService<UserManager>().Value;
         var apiInfo = new
         {
             requestUrl = api?.Url,

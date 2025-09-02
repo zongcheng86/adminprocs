@@ -91,7 +91,8 @@ namespace Admin.NET.Web.Core
             }
 
             // 验证租户有效期
-            var tenantId = LazyHelper.GetService<UserManager>().TenantId?.ToString();
+            var userManager = LazyHelper.GetService<UserManager>().Value;
+            var tenantId = userManager.TenantId?.ToString();
             if (!string.IsNullOrWhiteSpace(tenantId))
             {
                 var tenant = sysCacheService.Get<List<SysTenant>>(CacheConst.KeyTenant)?.FirstOrDefault(u => u.Id == long.Parse(tenantId));
@@ -117,7 +118,7 @@ namespace Admin.NET.Web.Core
         /// <returns></returns>
         private static async Task<bool> CheckAuthorizeAsync(DefaultHttpContext httpContext)
         {
-            var userManager = LazyHelper.GetService<UserManager>();
+            var userManager = LazyHelper.GetService<UserManager>().Value;
 
             // 排除超管权限判断
             if (userManager?.AccountType == AccountTypeEnum.SuperAdmin) return true;

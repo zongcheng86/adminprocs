@@ -188,7 +188,7 @@ public class DatabaseLoggingWriter : IDatabaseLoggingWriter, IDisposable
     /// <returns></returns>
     private LoggingUserInfo GetUserInfo(LoggingMonitorDto loggingMonitor)
     {
-        var userManger = LazyHelper.GetService<UserManager>();
+        var userManger = LazyHelper.GetService<UserManager>().Value;
         LoggingUserInfo result = new();
         if (loggingMonitor.AuthorizationClaims != null)
         {

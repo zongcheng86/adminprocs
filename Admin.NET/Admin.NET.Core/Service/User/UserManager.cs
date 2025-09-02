@@ -211,7 +211,7 @@ public class UserManager(
                 if (long.TryParse(userId.ToString(), out long tempId)) userId = tempId;
                 else return null;
             }
-            LazyHelper.GetService<SysAuthService>().RefreshSession(userId).GetAwaiter().GetResult();
+            LazyHelper.GetService<SysAuthService>().Value.RefreshSession(userId).GetAwaiter().GetResult();
         }
         return sysCacheService.Get<UserSessionDao>(CacheConst.KeyUserSession + userId);
     }
