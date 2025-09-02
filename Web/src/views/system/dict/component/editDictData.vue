@@ -20,7 +20,7 @@
 						</el-form-item>
 					</el-col>
 					<el-col :xs="24" :sm="8" :md="8" :lg="8" :xl="8" class="mb20">
-						<el-form-item label="编码">
+						<el-form-item label="编码" prop="code">
 							<el-input v-model="state.ruleForm.code" placeholder="编码" clearable />
 						</el-form-item>
 					</el-col>
@@ -57,10 +57,10 @@
 					</el-col>
 					<el-col :xs="24" :sm="24" :md="24" :lg="24" :xl="24" class="mb20">
 						<el-form-item label="拓展数据">
-							<div style="display: flex; flex-direction: column; gap: 10px; width: 100%">
-								<el-input v-model="state.ruleForm.extData" placeholder="请输入拓展数据" clearable type="textarea" :rows="12" style="width: 100%" />
-								<div style="width: 100%">
-									<el-button type="primary" @click="formatJSON" style="width: 100%">格式化JSON</el-button>
+							<div style="display: flex; flex-direction: column; gap: 10px; width: 100%;">
+								<el-input v-model="state.ruleForm.extData" placeholder="请输入拓展数据" clearable type="textarea" :rows="12" style="width: 100%;" />
+								<div style="width: 100%;">
+									<el-button type="primary" @click="formatJSON" style="width: 100%;">格式化JSON</el-button>
 								</div>
 							</div>
 						</el-form-item>
