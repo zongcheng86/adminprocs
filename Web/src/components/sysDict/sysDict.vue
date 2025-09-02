@@ -315,6 +315,7 @@ const getDataList = (): DictItem[] => {
 
 		const source = props.isConst ? userStore.constList : userStore.dictList;
 		const data = props.isConst ? (source?.find((x: any) => x.code === props.code)?.data?.result ?? []) : (source[props.code] ?? []);
+		data.sort((a: number, b: number) => a - b);
 
 		return data.map((item: any) => ({
 			...item,
