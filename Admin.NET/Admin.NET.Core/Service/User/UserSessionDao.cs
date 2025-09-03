@@ -68,9 +68,14 @@ public class UserSessionDao
     public bool SysAdmin => AccountType == AccountTypeEnum.SysAdmin;
 
     /// <summary>
+    /// 数据范围权限列表
+    /// </summary>
+    public virtual List<DataScopeEnum> DataScopeList { get; set; }
+
+    /// <summary>
     /// 最大数据范围权限
     /// </summary>
-    public virtual DataScopeEnum? MaxDataScope { get; set; }
+    public DataScopeEnum MaxDataScope => DataScopeList.Any(u => u == DataScopeEnum.All) ? DataScopeEnum.All : DataScopeList.Any(u => u == DataScopeEnum.Define) ? DataScopeEnum.Define : DataScopeList.Min();
 
     /// <summary>
     /// 组织机构Id

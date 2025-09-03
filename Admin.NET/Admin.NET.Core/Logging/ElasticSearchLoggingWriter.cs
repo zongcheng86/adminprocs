@@ -42,7 +42,7 @@ public class ElasticSearchLoggingWriter : IDatabaseLoggingWriter, IDisposable
             return;
 
         // 获取当前操作者
-        var userManager = LazyHelper.GetService<UserManager>().Value;
+        var userManager = LazyHelper.GetService<UserManager>();
         string account = "", realName = "", userId = "", tenantId = "";
         if (loggingMonitor.authorizationClaims != null)
         {
@@ -51,7 +51,7 @@ public class ElasticSearchLoggingWriter : IDatabaseLoggingWriter, IDisposable
             {
                 if (item.type != ClaimConst.UserId) continue;
                 userId = item.value;
-                userSession = userManager.GetSessionOrRefresh(userId);
+                userSession = userManager.Value.GetSessionOrRefresh(userId);
                 break;
             }
             tenantId = userSession?.TenantId.ToString();

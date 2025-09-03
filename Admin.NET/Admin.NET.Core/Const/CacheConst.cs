@@ -12,6 +12,11 @@ namespace Admin.NET.Core;
 public class CacheConst
 {
     /// <summary>
+    /// 接口信息缓存
+    /// </summary>
+    public const string KeyAllApi = "sys_all_api";
+
+    /// <summary>
     /// 用户会话缓存
     /// </summary>
     public const string KeyUserSession = "sys_user_session:";
