@@ -273,8 +273,8 @@ public class SysAuthService : IDynamicApiController, ITransient
         // 发布系统登录事件
         await _eventPublisher.PublishAsync(UserEventTypeEnum.Login, user);
 
-        // 缓存用户Session
-        await SetUserSession(user, loginMode);
+        // 缓存用户状态
+        await SetUserManager(user, loginMode);
 
         return new LoginOutput
         {
@@ -284,11 +284,11 @@ public class SysAuthService : IDynamicApiController, ITransient
     }
 
     /// <summary>
-    /// 设置用户Session
+    /// 设置用户状态
     /// </summary>
     /// <param name="user"></param>
     /// <param name="loginMode"></param>
-    private async Task SetUserSession(SysUser user, LoginModeEnum loginMode = LoginModeEnum.PC)
+    private async Task SetUserManager(SysUser user, LoginModeEnum loginMode = LoginModeEnum.PC)
     {
         var db = _sysUserRep.Context.CopyNew();
         user.SysPos ??= await db.Queryable<SysPos>().FirstAsync(u => u.Id == user.PosId);
@@ -305,8 +305,8 @@ public class SysAuthService : IDynamicApiController, ITransient
         var permissions =  GetUserPermissions(user, roleIds);
         var unauthorizedPermissions =  GetUserUnPermissions(user, roleIds);
 
-        // 缓存用户Session
-        _userManager.SetSession(new()
+        // 缓存用户状态
+        _userManager.Set(new()
         {
             UserId = user.Id,
             TenantId = user.TenantId,
@@ -331,7 +331,7 @@ public class SysAuthService : IDynamicApiController, ITransient
             UnauthorizedPermissions = unauthorizedPermissions,
             DataScopeList = user.AccountType == AccountTypeEnum.SuperAdmin ? [DataScopeEnum.All] : maxDataScope,
             AppPermissions = loginMode == LoginModeEnum.APP ? LazyHelper.GetService<SysCommonService>().Value.GetAppApiList() : null,
-            ExtProps = App.GetServices<IUserSessionExtProps>().SelectMany(u => u.GetInitExtProps(user)).ToDictionary(u => u.Key, u => u.Value)
+            ExtProps = App.GetServices<IUserManagerExtProps>().SelectMany(u => u.GetInitExtProps(user)).ToDictionary(u => u.Key, u => u.Value)
         });
     }
 
@@ -412,7 +412,6 @@ public class SysAuthService : IDynamicApiController, ITransient
 
         // 发布系统退出事件
         await _eventPublisher.PublishAsync(UserEventTypeEnum.Logout, _userManager);
-        _userManager.RemoveSession(_userManager.UserId);
 
         // 退出Swagger/设置无效Token响应头
         _httpContextAccessor.HttpContext.SignoutToSwagger();
@@ -635,13 +634,13 @@ public class SysAuthService : IDynamicApiController, ITransient
     }
 
     /// <summary>
-    /// 刷新Session
+    /// 刷新用户状态
     /// </summary>
     /// <param name="userId"></param>
     [NonAction]
-    public async Task RefreshSession(long userId)
+    public async Task RefreshUserManager(long userId)
     {
         var user = await _sysUserRep.AsQueryable().IgnoreTenant().Includes(u => u.SysOrg).FirstAsync(u => u.Id == userId);
-        await SetUserSession(user, CommonHelper.IsMobile(_httpContextAccessor.HttpContext?.Request.Headers.UserAgent ?? "") ? LoginModeEnum.APP : LoginModeEnum.PC);
+        await SetUserManager(user, CommonHelper.IsMobile(_httpContextAccessor.HttpContext?.Request.Headers.UserAgent ?? "") ? LoginModeEnum.APP : LoginModeEnum.PC);
     }
 }

@@ -7,9 +7,9 @@
 namespace Admin.NET.Core;
 
 /// <summary>
-/// 用户Session属性扩展接口
+/// 用户状态属性扩展接口
 /// </summary>
-public interface IUserSessionExtProps
+public interface IUserManagerExtProps
 {
     Dictionary<string, object> GetInitExtProps(SysUser user);
 }

@@ -39,7 +39,7 @@ public class SysUserRoleService : ITransient
         await _sysUserRoleRep.InsertRangeAsync(userRoles);
 
         // 清除缓存
-        _sysCacheService.Remove(CacheConst.KeyUserSession + input.UserId);
+        _sysCacheService.Remove(CacheConst.KeyUserManager + input.UserId);
     }
 
     /// <summary>
@@ -61,7 +61,7 @@ public class SysUserRoleService : ITransient
         // 清除缓存
         foreach (var userId in input.UserIdList)
         {
-            _sysCacheService.Remove(CacheConst.KeyUserSession + userId);
+            _sysCacheService.Remove(CacheConst.KeyUserManager + userId);
         }
     }
 
@@ -80,7 +80,7 @@ public class SysUserRoleService : ITransient
         // 清除缓存
         foreach (var userId in userIdList)
         {
-            _sysCacheService.Remove(CacheConst.KeyUserSession + userId);
+            _sysCacheService.Remove(CacheConst.KeyUserManager + userId);
         }
 
         await _sysUserRoleRep.DeleteAsync(u => u.RoleId == roleId);
@@ -96,7 +96,7 @@ public class SysUserRoleService : ITransient
         await _sysUserRoleRep.DeleteAsync(u => u.UserId == userId);
 
         // 清除缓存
-        _sysCacheService.Remove(CacheConst.KeyUserSession + userId);
+        _sysCacheService.Remove(CacheConst.KeyUserManager + userId);
     }
 
     /// <summary>

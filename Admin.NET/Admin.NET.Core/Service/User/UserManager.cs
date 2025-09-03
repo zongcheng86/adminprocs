@@ -13,26 +13,26 @@ namespace Admin.NET.Core;
 /// </summary>
 public class UserManager(
     SysCacheService sysCacheService,
-    IHttpContextAccessor httpContextAccessor) : UserSessionDao, IScoped
+    IHttpContextAccessor httpContextAccessor) : UserManagerDao, IScoped
 {
     /// <summary>
-    /// 用户Session
+    /// 用户状态
     /// </summary>
     [System.Text.Json.Serialization.JsonIgnore]
     [Newtonsoft.Json.JsonIgnore]
-    protected virtual UserSessionDao _session { get; set; }
+    protected virtual UserManagerDao _manager { get; set; }
 
     /// <summary>
     /// 代理对象
     /// </summary>
     [System.Text.Json.Serialization.JsonIgnore]
     [Newtonsoft.Json.JsonIgnore]
-    protected virtual UserSessionDao Session
+    protected virtual UserManagerDao Manager
     {
         get
         {
-            if (_session == null || _session.UserId != UserId) _session = sysCacheService.Get<UserSessionDao>(CacheConst.KeyUserSession + UserId);
-            return _session;
+            if (_manager == null || _manager.UserId != UserId) _manager = sysCacheService.Get<UserManagerDao>(CacheConst.KeyUserManager + UserId);
+            return _manager;
         }
     }
 
@@ -53,167 +53,167 @@ public class UserManager(
     /// <summary>
     /// 应用Id
     /// </summary>
-    public override long? AppId => Session?.AppId;
+    public override long? AppId => Manager?.AppId;
 
     /// <summary>
     /// 租户Id
     /// </summary>
-    public override long? TenantId => Session?.TenantId;
+    public override long? TenantId => Manager?.TenantId;
 
     /// <summary>
     /// 用户账号
     /// </summary>
-    public override string Account => Session?.Account;
+    public override string Account => Manager?.Account;
 
     /// <summary>
     /// 真实姓名
     /// </summary>
-    public override string RealName => Session?.RealName;
+    public override string RealName => Manager?.RealName;
 
     /// <summary>
     /// 昵称
     /// </summary>
-    public override string NickName => Session?.NickName;
+    public override string NickName => Manager?.NickName;
 
     /// <summary>
     /// 账号类型
     /// </summary>
-    public override AccountTypeEnum? AccountType => Session?.AccountType;
+    public override AccountTypeEnum? AccountType => Manager?.AccountType;
 
     /// <summary>
     /// 组织机构Id
     /// </summary>
-    public override long OrgId => Session?.OrgId ?? 0;
+    public override long OrgId => Manager?.OrgId ?? 0;
 
     /// <summary>
     /// 组织机构名称
     /// </summary>
-    public override string OrgName => Session?.OrgName;
+    public override string OrgName => Manager?.OrgName;
 
     /// <summary>
     /// 组织机构Id
     /// </summary>
-    public override string OrgType => Session?.OrgType;
+    public override string OrgType => Manager?.OrgType;
 
     /// <summary>
     /// 职位Id
     /// </summary>
-    public override long? PosId => Session?.PosId;
+    public override long? PosId => Manager?.PosId;
 
     /// <summary>
     /// 职位名称
     /// </summary>
-    public override string PosName => Session?.PosName;
+    public override string PosName => Manager?.PosName;
 
     /// <summary>
     /// 职位编码
     /// </summary>
-    public override string PosCode => Session?.PosCode;
+    public override string PosCode => Manager?.PosCode;
 
     /// <summary>
     /// 组织机构级别
     /// </summary>
-    public override int? OrgLevel => Session?.OrgLevel;
+    public override int? OrgLevel => Manager?.OrgLevel;
 
     /// <summary>
     /// 登录模式
     /// </summary>
-    public override LoginModeEnum? LoginMode => Session?.LoginMode;
+    public override LoginModeEnum? LoginMode => Manager?.LoginMode;
 
     /// <summary>
     /// 微信OpenId
     /// </summary>
-    public override string OpenId => Session?.OpenId;
+    public override string OpenId => Manager?.OpenId;
 
     /// <summary>
     /// 数据范围权限列表
     /// </summary>
-    public override List<DataScopeEnum> DataScopeList => Session?.DataScopeList;
+    public override List<DataScopeEnum> DataScopeList => Manager?.DataScopeList;
 
     /// <summary>
     /// 角色Id集
     /// </summary>
-    public override List<long> RoleIds => Session?.RoleIds;
+    public override List<long> RoleIds => Manager?.RoleIds;
 
     /// <summary>
     /// 机构Id集
     /// </summary>
-    public override List<long> OrgIds => Session?.OrgIds;
+    public override List<long> OrgIds => Manager?.OrgIds;
 
     /// <summary>
     /// 职位Id集
     /// </summary>
-    public override List<long> PosIds => Session?.PosIds;
+    public override List<long> PosIds => Manager?.PosIds;
 
     /// <summary>
     /// 权限集
     /// </summary>
-    public override List<string> Permissions => Session?.Permissions;
+    public override List<string> Permissions => Manager?.Permissions;
 
     /// <summary>
     /// App权限集
     /// </summary>
-    public override List<string> AppPermissions => Session?.AppPermissions;
+    public override List<string> AppPermissions => Manager?.AppPermissions;
 
     /// <summary>
     /// 无权权限集
     /// </summary>
-    public override List<string> UnauthorizedPermissions => Session?.UnauthorizedPermissions;
+    public override List<string> UnauthorizedPermissions => Manager?.UnauthorizedPermissions;
 
     /// <summary>
     /// 扩展属性
     /// </summary>
-    public override Dictionary<string, dynamic> ExtProps => Session?.ExtProps;
+    public override Dictionary<string, dynamic> ExtProps => Manager?.ExtProps;
 
     /// <summary>
-    /// 用户Session是否存在
+    /// 用户状态是否存在
     /// </summary>
-    public bool ExistSession(long userId)
+    public bool Exist(long userId)
     {
-        return sysCacheService.ExistKey(CacheConst.KeyUserSession + userId);
+        return sysCacheService.ExistKey(CacheConst.KeyUserManager + userId);
     }
 
     /// <summary>
-    /// 设置用户Session
+    /// 设置用户状态
     /// </summary>
-    public void SetSession(UserSessionDao userSession)
+    public void Set(UserManagerDao userManager)
     {
-        sysCacheService.Set(CacheConst.KeyUserSession + userSession.UserId, userSession);
+        sysCacheService.Set(CacheConst.KeyUserManager + userManager.UserId, userManager);
     }
 
     /// <summary>
-    /// 清除指定用户Session
+    /// 清除指定用户状态
     /// </summary>
-    public void RemoveSession(long userId)
+    public void Remove(long userId)
     {
-        sysCacheService.Remove(CacheConst.KeyUserSession + userId);
+        sysCacheService.Remove(CacheConst.KeyUserManager + userId);
     }
 
     /// <summary>
-    /// 获取指定用户Session
+    /// 获取指定用户状态
     /// </summary>
-    public UserSessionDao GetSession(dynamic userId)
+    public UserManagerDao Get(dynamic userId)
     {
-        return sysCacheService.Get<UserSessionDao>(CacheConst.KeyUserSession + userId);
+        return sysCacheService.Get<UserManagerDao>(CacheConst.KeyUserManager + userId);
     }
 
     /// <summary>
-    /// 获取指定用户Session，如果不存在则刷新
+    /// 获取指定用户状态，如果不存在则刷新
     /// </summary>
-    public UserSessionDao GetSessionOrRefresh(dynamic userId = null)
+    public UserManagerDao GetOrRefresh(dynamic userId = null)
     {
         userId ??= UserId;
-        var session = sysCacheService.Get<UserSessionDao>(CacheConst.KeyUserSession + userId);
-        if (session == null)
+        var userManager = sysCacheService.Get<UserManagerDao>(CacheConst.KeyUserManager + userId);
+        if (userManager == null)
         {
             if ((Nullable.GetUnderlyingType(userId.GetType()) ?? userId.GetType()) != typeof(long))
             {
                 if (long.TryParse(userId.ToString(), out long tempId)) userId = tempId;
                 else return null;
             }
-            LazyHelper.GetService<SysAuthService>().Value.RefreshSession(userId).GetAwaiter().GetResult();
+            LazyHelper.GetService<SysAuthService>().Value.RefreshUserManager(userId).GetAwaiter().GetResult();
         }
-        return sysCacheService.Get<UserSessionDao>(CacheConst.KeyUserSession + userId);
+        return sysCacheService.Get<UserManagerDao>(CacheConst.KeyUserManager + userId);
     }
 
     /// <summary>

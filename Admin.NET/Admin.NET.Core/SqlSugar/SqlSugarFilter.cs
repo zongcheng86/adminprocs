@@ -29,8 +29,8 @@ public static class SqlSugarFilter
         // 用户权限缓存（接口集合）
         sysCacheService.Remove($"{CacheConst.KeyUserApi}{userId}");
 
-        // 清除用户session
-        sysCacheService.Remove($"{CacheConst.KeyUserSession}{userId}");
+        // 清除用户状态
+        sysCacheService.Remove($"{CacheConst.KeyUserManager}{userId}");
 
         // 删除用户机构（数据范围）缓存——过滤器
         _cache.Remove($"db:{dbConfigId}:orgList:{userId}");
@@ -58,9 +58,9 @@ public static class SqlSugarFilter
         var userId = App.User?.FindFirst(ClaimConst.UserId)?.Value;
         if (string.IsNullOrWhiteSpace(userId)) return;
 
-        // 获取用户session
-        var session = LazyHelper.GetService<UserManager>().Value.GetSessionOrRefresh(userId);
-        if (session == null) return;
+        // 获取用户状态
+        var userManager = LazyHelper.GetService<UserManager>().Value.GetOrRefresh(userId);
+        if (userManager == null) return;
 
         // 配置用户机构集合缓存
         var cacheKey = $"db:{db.CurrentConnectionConfig.ConfigId}:orgList:{userId}";
@@ -71,7 +71,7 @@ public static class SqlSugarFilter
             if (maxDataScope == (int)DataScopeEnum.All) return;
 
             // 获取用户所属机构，保证同一作用域
-            var orgIds = session.OrgIds;
+            var orgIds = userManager.OrgIds;
             if (orgIds == null || orgIds.Count == 0) return;
 
             // 获取业务实体数据表
@@ -112,12 +112,12 @@ public static class SqlSugarFilter
         var userId = App.User?.FindFirst(ClaimConst.UserId)?.Value;
         if (string.IsNullOrWhiteSpace(userId)) return maxDataScope;
 
-        // 获取用户session
-        var session = LazyHelper.GetService<UserManager>().Value.GetSessionOrRefresh(userId);
-        if (session == null) return (int)DataScopeEnum.Self;
+        // 获取用户状态
+        var userManager = LazyHelper.GetService<UserManager>().Value.GetOrRefresh(userId);
+        if (userManager == null) return (int)DataScopeEnum.Self;
 
         // 获取用户最大数据范围--- 全部数据 -> 自定义
-        maxDataScope = (int)session.MaxDataScope;
+        maxDataScope = (int)userManager.MaxDataScope;
         if (maxDataScope != (int)DataScopeEnum.Self) return maxDataScope;
 
         // 配置用户数据范围缓存

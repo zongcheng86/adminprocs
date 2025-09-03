@@ -510,6 +510,6 @@ public class SysRoleService : IDynamicApiController, ITransient
     public async Task ClearUserApiCache(long roleId)
     {
         var userIdList = await _sysUserRoleService.GetUserIdList(roleId);
-        foreach (var userId in userIdList) _sysCacheService.Remove(CacheConst.KeyUserSession + userId);
+        foreach (var userId in userIdList) _sysCacheService.Remove(CacheConst.KeyUserManager + userId);
     }
 }
