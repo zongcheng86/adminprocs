@@ -6,6 +6,8 @@
 
 using Furion.SpecificationDocument;
 using Lazy.Captcha.Core;
+using Microsoft.AspNetCore.Mvc.ApiExplorer;
+using Microsoft.AspNetCore.Mvc.Controllers;
 
 namespace Admin.NET.Core.Service;
 
@@ -20,7 +22,9 @@ public class SysAuthService : IDynamicApiController, ITransient
     private readonly SqlSugarRepository<SysUser> _sysUserRep;
     private readonly SysConfigService _sysConfigService;
     private readonly SysCacheService _sysCacheService;
+
     private readonly IHttpContextAccessor _httpContextAccessor;
+    private readonly IApiDescriptionGroupCollectionProvider _apiProvider;
     private readonly ICaptcha _captcha;
     private readonly IEventPublisher _eventPublisher;
 
@@ -28,12 +32,14 @@ public class SysAuthService : IDynamicApiController, ITransient
         SqlSugarRepository<SysUser> sysUserRep,
         SysConfigService sysConfigService,
         SysCacheService sysCacheService,
+        IApiDescriptionGroupCollectionProvider apiProvider,
         IHttpContextAccessor httpContextAccessor,
         ICaptcha captcha,
         IEventPublisher eventPublisher)
     {
         _userManager = userManager;
         _sysUserRep = sysUserRep;
+        _apiProvider = apiProvider;
         _sysConfigService = sysConfigService;
         _sysCacheService = sysCacheService;
         _httpContextAccessor = httpContextAccessor;
@@ -288,14 +294,28 @@ public class SysAuthService : IDynamicApiController, ITransient
         user.SysPos ??= await db.Queryable<SysPos>().FirstAsync(u => u.Id == user.PosId);
         user.SysOrg ??= await db.Queryable<SysOrg>().FirstAsync(u => u.Id == user.OrgId);
 
-        var permissions = await LazyHelper.GetService<SysRoleService>().GetUserApiList(user.Id);
-        var unauthorizedPermissions = await LazyHelper.GetService<SysRoleService>().GetUnAuthApiList(user.Id);
-        var orgIds = await LazyHelper.GetService<SysOrgService>().GetUserOrgIdList(user.Id, user.OrgId);
-        var roleIds = await db.Queryable<SysUserRole>().Where(u => u.UserId == user.Id).Select(u => u.RoleId).ToListAsync();
-        var postIds = await db.Queryable<SysUserExtOrg>().Where(u => u.UserId == user.Id).Select(u => u.PosId).ToListAsync() ?? [];
+        var orgIds = await db.Queryable<VSysUserOrg>().Where(u => u.UserId == user.Id).Select(u => u.OrgId).ToListAsync();
+        var roleIds = await db.Queryable<SysRole>().InnerJoinIF<SysUserRole>(user.AccountType != AccountTypeEnum.SuperAdmin, (u, a) => a.RoleId == u.Id && a.UserId == user.Id).Select((u, a) => u.Id).ToListAsync();
+        var posIds = await db.Queryable<SysPos>().InnerJoinIF<SysUserExtOrg>(user.AccountType != AccountTypeEnum.SuperAdmin, (u, a) => a.PosId == u.Id && a.UserId == user.Id).Select((u, a) => u.Id).ToListAsync();
+        posIds = posIds.Concat([user.PosId]).Where(u => u != 0).ToList();
+
         var maxDataScope = await db.Queryable<SysRole>().Where(u => roleIds.Contains(u.Id)).MinAsync(u => u.DataScope);
         if (maxDataScope == 0) maxDataScope = DataScopeEnum.Self;
-        postIds.Add(user.PosId);
+
+        var permissions = user.AccountType != AccountTypeEnum.SuperAdmin ? await db.Queryable<VSysPermissions>()
+            .InnerJoin<SysRoleMenu>((u, a) => roleIds.Contains(a.RoleId) && u.MenuId == a.MenuId)
+            .InnerJoin<SysRoleApi>((u, a, b) => u.Permission != b.Route)
+            .Select(u => u.Permission)
+            .ToListAsync()
+            : await db.Queryable<VSysPermissions>().Select(u => u.Permission).ToListAsync();
+
+        var unauthorizedPermissions =  user.AccountType != AccountTypeEnum.SuperAdmin ? await db.Union(
+            db.Queryable<SysRoleApi>().Where(u => roleIds.Contains(u.RoleId)).Select(u => u.Route),
+            db.Queryable<VSysPermissions>().Where(u => u.MenuId != 0 && SqlFunc.Subqueryable<SysRoleMenu>()
+                    .Where(z => roleIds.Contains(z.RoleId) && z.MenuId == u.MenuId).NotAny())
+                .Select(u => u.Permission)
+            ).ToListAsync()
+                : [];
 
         // 缓存用户Session
         _userManager.SetSession(new()
@@ -317,11 +337,11 @@ public class SysAuthService : IDynamicApiController, ITransient
             LoginMode = loginMode,
             TokenVersion = user.TokenVersion,
             OrgIds = orgIds,
-            PosIds = postIds,
+            PosIds = posIds,
             RoleIds = roleIds,
             Permissions = permissions,
             UnauthorizedPermissions = unauthorizedPermissions,
-            AppPermissions = loginMode == LoginModeEnum.APP ? LazyHelper.GetService<SysCommonService>().GetAppApiList() : null,
+            AppPermissions = loginMode == LoginModeEnum.APP ? LazyHelper.GetService<SysCommonService>().Value.GetAppApiList() : null,
             MaxDataScope = user.AccountType == AccountTypeEnum.SuperAdmin ? DataScopeEnum.All : maxDataScope,
             ExtProps = App.GetServices<IUserSessionExtProps>().SelectMany(u => u.GetInitExtProps(user)).ToDictionary(u => u.Key, u => u.Value)
         });
@@ -484,5 +504,60 @@ public class SysAuthService : IDynamicApiController, ITransient
     {
         var user = await _sysUserRep.AsQueryable().IgnoreTenant().Includes(u => u.SysOrg).FirstAsync(u => u.Id == userId);
         await SetUserSession(user, CommonHelper.IsMobile(_httpContextAccessor.HttpContext?.Request.Headers.UserAgent ?? "") ? LoginModeEnum.APP : LoginModeEnum.PC);
+    }
+
+    /// <summary>
+    /// 重置系统接口信息
+    /// </summary>
+    [NonAction]
+    public async Task ResetSysApiInfo()
+    {
+        var id = SqlSugarConst.DefaultTenantId + 10000000000;
+        var apiList = new List<SysApiInfo>();
+        var apiDescriptionGroups = _apiProvider.ApiDescriptionGroups.Items;
+        foreach (ApiDescriptionGroup group in apiDescriptionGroups)
+        {
+            foreach (var action in group.Items)
+            {
+                // 控制器信息
+                if (action.ActionDescriptor is not ControllerActionDescriptor actionDescriptor) continue;
+                var apiDescription = actionDescriptor.ControllerTypeInfo.GetCustomAttribute<ApiDescriptionSettingsAttribute>(true);
+
+                // 路由
+                var route = action.RelativePath!.Contains('{') ? action.RelativePath[..(action.RelativePath.IndexOf('{') - 1)] : action.RelativePath; // 去掉路由参数
+                route = route[(route.IndexOf('/') + 1)..]; // 去掉路由前缀
+
+                // 获取分组名称和接口名称
+                string groupName = null, displayText = null;
+                foreach (var attr in action.ActionDescriptor.EndpointMetadata)
+                {
+                    switch (attr)
+                    {
+                        case ApiDescriptionSettingsAttribute settings:
+                            if (!string.IsNullOrWhiteSpace(settings.GroupName)) groupName = settings.GroupName;
+                            break;
+                        case DisplayNameAttribute displayName:
+                            if (!string.IsNullOrWhiteSpace(displayName.DisplayName)) displayText = displayName.DisplayName;
+                            break;
+                    }
+                }
+
+                apiList.Add(new SysApiInfo
+                {
+                    Id = id++,
+                    Route = route,
+                    HttpMethod = action.HttpMethod,
+                    Order = apiDescription?.Order ?? 0,
+                    Action = actionDescriptor.ActionName,
+                    Name = actionDescriptor.ControllerName,
+                    GroupName = groupName ?? group.GroupName,
+                    IsAppApi = actionDescriptor.ControllerTypeInfo.GetCustomAttribute<AppApiDescriptionAttribute>(true) != null,
+                    Desc = displayText ?? (string.IsNullOrWhiteSpace(apiDescription?.Description) ? actionDescriptor.ControllerName : apiDescription?.Description),
+                });
+            }
+        }
+
+        await _sysUserRep.Context.Deleteable<SysApiInfo>().ExecuteCommandAsync();
+        await _sysUserRep.Context.Insertable(apiList).ExecuteCommandAsync();
     }
 }

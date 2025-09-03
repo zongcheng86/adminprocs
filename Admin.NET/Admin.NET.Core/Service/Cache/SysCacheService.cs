@@ -431,7 +431,8 @@ public class SysCacheService : IDynamicApiController, ISingleton
     public void Clear()
     {
         // 超管用户操作，清空所有缓存
-        if (LazyHelper.GetService<UserManager>().SuperAdmin)
+        var userManager = App.GetService<UserManager>();
+        if (userManager.SuperAdmin)
         {
             _cacheProvider.Cache.Clear();
             Cache.Default.Clear();

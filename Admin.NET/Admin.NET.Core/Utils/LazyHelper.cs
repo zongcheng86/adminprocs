@@ -6,18 +6,28 @@
 
 namespace Admin.NET.Core;
 
+/// <summary>
+/// 懒加载帮助类
+/// </summary>
 public class LazyHelper
 {
-    private static readonly Dictionary<Type, Lazy<object>> _cache = new();
+    private static readonly ConcurrentDictionary<Type, dynamic> Cache = new();
 
     /// <summary>
     /// 获取服务
     /// </summary>
     /// <typeparam name="T"></typeparam>
     /// <returns></returns>
-    public static T GetService<T>() where T : class
+    public static Lazy<T> GetService<T>() where T : class
     {
-        if (_cache.TryGetValue(typeof(T), out var lazy)) return (T)lazy.Value;
-        return (T)(_cache[typeof(T)] = new Lazy<object>(() => App.GetService<T>())).Value;
+        try
+        {
+            return Cache.GetOrAdd(typeof(T), _ => new Lazy<T>(() => App.GetService<T>()));
+        }
+        catch (Exception)
+        {
+            Cache.Remove(typeof(T), out _);
+            return null;
+        }
     }
 }

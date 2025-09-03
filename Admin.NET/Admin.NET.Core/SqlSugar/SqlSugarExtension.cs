@@ -584,7 +584,7 @@ public static class SqlSugarExtension
 
         // 使用线程安全的延迟初始化服务实例获取文本缩写
         var abbrValue = LazyHelper.GetService<SysCommonService>()
-            .GetNameAbbr(new() { Text = value, All = attribute.SaveFullAbbr })
+            .Value.GetNameAbbr(new() { Text = value, All = attribute.SaveFullAbbr })
             .GetAwaiter()
             .GetResult();
         entityInfo.SetValue(abbrValue);
@@ -634,7 +634,7 @@ public static class SqlSugarExtension
 
         // 使用线程安全的延迟初始化服务实例获取流水号
         var serial = LazyHelper.GetService<SysSerialService>()
-            .NextSeqNo(attribute.Type, attribute.IsGlobal)
+            .Value.NextSeqNo(attribute.Type, attribute.IsGlobal)
             .GetAwaiter()
             .GetResult();
         entityInfo.SetValue(serial);

@@ -326,9 +326,9 @@ public enum ErrorCodeEnum
     D3001,
 
     /// <summary>
-    /// 字典类型下面有字典值禁止删除
+    /// 字典编码已存在
     /// </summary>
-    [ErrorCodeItemMetadata("字典类型下面有字典值禁止删除")]
+    [ErrorCodeItemMetadata("字典编码已存在")]
     D3002,
 
     /// <summary>

@@ -215,7 +215,7 @@ public static class SqlSugarSetup
             Log.Warning(log);
         };
 
-        var userManager = LazyHelper.GetService<UserManager>();
+        var userManager = LazyHelper.GetService<UserManager>().Value;
         // 数据审计
         dbProvider.Aop.DataExecuting = (oldValue, entityInfo) =>
         {
