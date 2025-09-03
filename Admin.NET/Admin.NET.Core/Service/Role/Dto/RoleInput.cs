@@ -11,6 +11,7 @@ public class RoleInput : BaseIdInput
     /// <summary>
     /// 状态
     /// </summary>
+    [Enum]
     public virtual StatusEnum Status { get; set; }
 }
 

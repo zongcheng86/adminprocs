@@ -9,7 +9,7 @@ namespace Admin.NET.Core;
 /// <summary>
 /// 用户会话信息
 /// </summary>
-public class UserSessionDao
+public class UserManagerDao
 {
     /// <summary>
     /// 用户Id

@@ -35,6 +35,7 @@ public class SysRoleOrgService : ITransient
             }).ToList();
             await _sysRoleOrgRep.InsertRangeAsync(roleOrgList);
         }
+        LazyHelper.GetService<UserManager>().Value.RemoveByRoleId([input.Id]);
     }
 
     /// <summary>
@@ -50,7 +51,7 @@ public class SysRoleOrgService : ITransient
                 .Where(u => roleIdList.Contains(u.RoleId))
                 .Select(u => u.OrgId).ToListAsync();
         }
-        else return new List<long>();
+        return new List<long>();
     }
 
     /// <summary>
@@ -60,7 +61,9 @@ public class SysRoleOrgService : ITransient
     /// <returns></returns>
     public async Task DeleteRoleOrgByOrgIdList(List<long> orgIdList)
     {
+        var roleIdList = await _sysRoleOrgRep.AsQueryable().Where(u => orgIdList.Contains(u.OrgId)).Select(u => u.RoleId).Distinct().ToListAsync();
         await _sysRoleOrgRep.DeleteAsync(u => orgIdList.Contains(u.OrgId));
+        LazyHelper.GetService<UserManager>().Value.RemoveByRoleId(roleIdList);
     }
 
     /// <summary>
@@ -71,6 +74,7 @@ public class SysRoleOrgService : ITransient
     public async Task DeleteRoleOrgByRoleId(long roleId)
     {
         await _sysRoleOrgRep.DeleteAsync(u => u.RoleId == roleId);
+        LazyHelper.GetService<UserManager>().Value.RemoveByRoleId([roleId]);
     }
 
     /// <summary>
@@ -88,5 +92,8 @@ public class SysRoleOrgService : ITransient
             u.RoleId = newRoleId;
         });
         await _sysRoleOrgRep.InsertRangeAsync(roleOrgList);
+
+        // 清除关联用户状态
+        LazyHelper.GetService<UserManager>().Value.RemoveByRoleId([newRoleId]);
     }
 }

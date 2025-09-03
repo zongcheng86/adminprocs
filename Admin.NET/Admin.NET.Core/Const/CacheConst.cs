@@ -19,7 +19,7 @@ public class CacheConst
     /// <summary>
     /// 用户会话缓存
     /// </summary>
-    public const string KeyUserSession = "sys_user_session:";
+    public const string KeyUserManager = "sys_user_manager:";
 
     /// <summary>
     /// 用户Token版本缓存

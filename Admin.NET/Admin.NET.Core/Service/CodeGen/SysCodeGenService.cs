@@ -603,7 +603,7 @@ public class SysCodeGenService : IDynamicApiController, ITransient
         await _db.Insertable(menus).ExecuteCommandAsync();
 
         // 删除角色菜单按钮缓存
-        _sysCacheService.RemoveByPrefixKey(CacheConst.KeyUserSession);
+        _sysCacheService.RemoveByPrefixKey(CacheConst.KeyUserManager);
     }
 
     /// <summary>

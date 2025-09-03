@@ -68,11 +68,11 @@ namespace Admin.NET.Web.Core
                 return;
             }
 
-            // 刷新 Session
-            if (sysCacheService.NotExistKey($"{CacheConst.KeyUserSession}{userId}"))
+            // 刷新 用户状态
+            if (sysCacheService.NotExistKey($"{CacheConst.KeyUserManager}{userId}"))
             {
                 var sysAuthService = serviceScope.ServiceProvider.GetRequiredService<SysAuthService>();
-                await sysAuthService.RefreshSession(long.Parse(userId!));
+                await sysAuthService.RefreshUserManager(long.Parse(userId!));
                 return;
             }
 

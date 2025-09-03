@@ -9,14 +9,14 @@ using Microsoft.AspNetCore.Http;
 namespace Admin.NET.Application;
 
 /// <summary>
-/// 业务层用户Session管理
+/// 业务层用户状态管理
 /// </summary>
 /// <param name="sysCacheService"></param>
 /// <param name="httpContextAccessor"></param>
 public class AppUserManager(
     SysCacheService sysCacheService,
     IHttpContextAccessor httpContextAccessor)
-    : UserManager(sysCacheService, httpContextAccessor), IUserSessionExtProps
+    : UserManager(sysCacheService, httpContextAccessor), IUserManagerExtProps
 {
     /// <summary>
     /// 工号

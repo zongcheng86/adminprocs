@@ -347,7 +347,8 @@ public class SysTenantService : IDynamicApiController, ITransient
         input.Id = adminRole.Id; // 重置租户管理员角色Id
         await _sysRoleMenuService.GrantRoleMenu(input);
 
-        await _sysRoleService.ClearUserApiCache(input.Id);
+        // 清除关联用户状态
+        LazyHelper.GetService<UserManager>().Value.RemoveByRoleId([input.Id]);
     }
 
     /// <summary>

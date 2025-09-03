@@ -197,19 +197,19 @@ public class DatabaseLoggingWriter : IDatabaseLoggingWriter, IDisposable
                 .GetValueOrDefault(ClaimConst.UserId) ?? ""
                 , out var temp) ? temp : null;
 
-            var userSession = userManger.GetSession(result.UserId);
-            result.TenantId = long.TryParse(userSession?.TenantId?.ToString() ?? "", out temp) ? temp : null;
-            result.RealName = userSession?.RealName;
-            result.Account = userSession?.Account;
+            var userManager = userManger.Get(result.UserId);
+            result.TenantId = long.TryParse(userManager?.TenantId?.ToString() ?? "", out temp) ? temp : null;
+            result.RealName = userManager?.RealName;
+            result.Account = userManager?.Account;
         }
 
-        // 退出登陆时没有session，尝试从数据库中获取
+        // 退出登陆时没有用户状态，尝试从userManger中获取
         if (string.IsNullOrWhiteSpace(result.Account) && result.UserId != null)
         {
-            var user = _db.Queryable<SysUser>().First(u => u.Id == result.UserId);
-            result.Account = user?.TenantId?.ToString();
-            result.RealName = user?.RealName;
-            result.Account = user?.Account;
+            var userManager = userManger.GetOrRefresh(result.UserId);
+            result.Account =userManager?.TenantId?.ToString();
+            result.RealName = userManager?.RealName;
+            result.Account = userManager?.Account;
         }
 
         // 用户登陆时没有userId，需要根据入参获取

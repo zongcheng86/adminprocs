@@ -214,7 +214,6 @@ public class AppAuthService : IDynamicApiController, ITransient
         if (string.IsNullOrWhiteSpace(_appUserManager.Account))
             throw Oops.Oh(ErrorCodeEnum.D1011);
 
-        _appUserManager.RemoveSession(_appUserManager.UserId);
         _httpContextAccessor.HttpContext.SignoutToSwagger();
     }
 

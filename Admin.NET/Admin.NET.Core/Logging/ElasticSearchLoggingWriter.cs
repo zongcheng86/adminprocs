@@ -46,17 +46,17 @@ public class ElasticSearchLoggingWriter : IDatabaseLoggingWriter, IDisposable
         string account = "", realName = "", userId = "", tenantId = "";
         if (loggingMonitor.authorizationClaims != null)
         {
-            UserSessionDao userSession = null;
+            UserManagerDao manager = null;
             foreach (var item in loggingMonitor.authorizationClaims)
             {
                 if (item.type != ClaimConst.UserId) continue;
                 userId = item.value;
-                userSession = userManager.Value.GetSessionOrRefresh(userId);
+                manager = userManager.Value.GetOrRefresh(userId);
                 break;
             }
-            tenantId = userSession?.TenantId.ToString();
-            realName = userSession?.RealName;
-            account = userSession?.Account;
+            tenantId = manager?.TenantId.ToString();
+            realName = manager?.RealName;
+            account = manager?.Account;
         }
 
         string remoteIPv4 = loggingMonitor.remoteIPv4;

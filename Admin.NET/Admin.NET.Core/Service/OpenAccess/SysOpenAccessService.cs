@@ -169,9 +169,9 @@ public class SysOpenAccessService : IDynamicApiController, ITransient
     /// <param name="openAccess"></param>
     /// <returns></returns>
     [NonAction]
-    private async Task TryCreateSession(SysOpenAccess openAccess)
+    private async Task TryRefreshUserManager(SysOpenAccess openAccess)
     {
-        if (!_userManager.ExistSession(openAccess.Id)) await _sysAuthService.CreateToken(openAccess.BindUser);
+        if (!_userManager.Exist(openAccess.BindUser.Id)) await _sysAuthService.RefreshUserManager(openAccess.BindUser.Id);
     }
 
     /// <summary>
@@ -208,7 +208,7 @@ public class SysOpenAccessService : IDynamicApiController, ITransient
                     new Claim(ClaimConst.UserId, openAccess.BindUserId + ""),
                     new Claim(ClaimConst.TokenVersion, openAccess.BindUser.TokenVersion + ""),
                 ]);
-                openAccessService.TryCreateSession(openAccess).GetAwaiter().GetResult();
+                openAccessService.TryRefreshUserManager(openAccess).GetAwaiter().GetResult();
                 return Task.CompletedTask;
             }
         };

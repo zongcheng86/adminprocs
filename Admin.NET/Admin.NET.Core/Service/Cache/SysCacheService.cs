@@ -439,10 +439,10 @@ public class SysCacheService : IDynamicApiController, ISingleton
             return;
         }
 
-        // 排除非本租户、以及超管的Session缓存
+        // 排除非本租户、以及超管的 用户状态 缓存
         var sysUserRep = App.GetService<SqlSugarRepository<SysUser>>();
         var userIds = sysUserRep.AsQueryable().Where(u => u.AccountType != AccountTypeEnum.SuperAdmin).Select(u => u.Id).ToList().Select(u => u.ToString()).ToList();
-        var keys = _cacheProvider.Cache.Keys.Where(key => !key.StartsWith(CacheConst.KeyUserSession) || userIds.Any(key.EndsWith)).ToList();
+        var keys = _cacheProvider.Cache.Keys.Where(key => !key.StartsWith(CacheConst.KeyUserManager) || userIds.Any(key.EndsWith)).ToList();
         keys.ForEach(key => _cacheProvider.Cache.Remove(key));
     }
 
