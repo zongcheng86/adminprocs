@@ -116,8 +116,8 @@ public static class SqlSugarFilter
         var session = LazyHelper.GetService<UserManager>().Value.GetSessionOrRefresh(userId);
         if (session == null) return (int)DataScopeEnum.Self;
 
-        // 获取用户最大数据范围---仅本人数据
-        maxDataScope = (int)session.MaxDataScope!;
+        // 获取用户最大数据范围--- 全部数据 -> 自定义
+        maxDataScope = (int)session.MaxDataScope;
         if (maxDataScope != (int)DataScopeEnum.Self) return maxDataScope;
 
         // 配置用户数据范围缓存

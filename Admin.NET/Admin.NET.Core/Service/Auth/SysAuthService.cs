@@ -294,28 +294,16 @@ public class SysAuthService : IDynamicApiController, ITransient
         user.SysPos ??= await db.Queryable<SysPos>().FirstAsync(u => u.Id == user.PosId);
         user.SysOrg ??= await db.Queryable<SysOrg>().FirstAsync(u => u.Id == user.OrgId);
 
-        var orgIds = await db.Queryable<VSysUserOrg>().Where(u => u.UserId == user.Id).Select(u => u.OrgId).ToListAsync();
         var roleIds = await db.Queryable<SysRole>().InnerJoinIF<SysUserRole>(user.AccountType != AccountTypeEnum.SuperAdmin, (u, a) => a.RoleId == u.Id && a.UserId == user.Id).Select((u, a) => u.Id).ToListAsync();
         var posIds = await db.Queryable<SysPos>().InnerJoinIF<SysUserExtOrg>(user.AccountType != AccountTypeEnum.SuperAdmin, (u, a) => a.PosId == u.Id && a.UserId == user.Id).Select((u, a) => u.Id).ToListAsync();
         posIds = posIds.Concat([user.PosId]).Where(u => u != 0).ToList();
 
-        var maxDataScope = await db.Queryable<SysRole>().Where(u => roleIds.Contains(u.Id)).MinAsync(u => u.DataScope);
-        if (maxDataScope == 0) maxDataScope = DataScopeEnum.Self;
+        var maxDataScope = await db.Queryable<SysRole>().Where(u => roleIds.Contains(u.Id)).Select(u => u.DataScope).ToListAsync();
+        if (!maxDataScope.Any()) maxDataScope = [DataScopeEnum.Self];
 
-        var permissions = user.AccountType != AccountTypeEnum.SuperAdmin ? await db.Queryable<VSysPermissions>()
-            .InnerJoin<SysRoleMenu>((u, a) => roleIds.Contains(a.RoleId) && u.MenuId == a.MenuId)
-            .InnerJoin<SysRoleApi>((u, a, b) => u.Permission != b.Route)
-            .Select(u => u.Permission)
-            .ToListAsync()
-            : await db.Queryable<VSysPermissions>().Select(u => u.Permission).ToListAsync();
-
-        var unauthorizedPermissions = user.AccountType != AccountTypeEnum.SuperAdmin ? await db.Union(
-            db.Queryable<SysRoleApi>().Where(u => roleIds.Contains(u.RoleId)).Select(u => u.Route),
-            db.Queryable<VSysPermissions>().Where(u => u.MenuId != 0 && SqlFunc.Subqueryable<SysRoleMenu>()
-                    .Where(z => roleIds.Contains(z.RoleId) && z.MenuId == u.MenuId).NotAny())
-                .Select(u => u.Permission)
-            ).ToListAsync()
-                : [];
+        var orgIds = GetUserOrgIdList(user, roleIds);
+        var permissions =  GetUserPermissions(user, roleIds);
+        var unauthorizedPermissions =  GetUserUnPermissions(user, roleIds);
 
         // 缓存用户Session
         _userManager.SetSession(new()
@@ -341,8 +329,8 @@ public class SysAuthService : IDynamicApiController, ITransient
             RoleIds = roleIds,
             Permissions = permissions,
             UnauthorizedPermissions = unauthorizedPermissions,
+            DataScopeList = user.AccountType == AccountTypeEnum.SuperAdmin ? [DataScopeEnum.All] : maxDataScope,
             AppPermissions = loginMode == LoginModeEnum.APP ? LazyHelper.GetService<SysCommonService>().Value.GetAppApiList() : null,
-            MaxDataScope = user.AccountType == AccountTypeEnum.SuperAdmin ? DataScopeEnum.All : maxDataScope,
             ExtProps = App.GetServices<IUserSessionExtProps>().SelectMany(u => u.GetInitExtProps(user)).ToDictionary(u => u.Key, u => u.Value)
         });
     }
@@ -496,6 +484,157 @@ public class SysAuthService : IDynamicApiController, ITransient
     }
 
     /// <summary>
+    /// 获取系统所有接口列表
+    /// </summary>
+    [NonAction]
+    public List<ApiOutput> GetSysAllApiInfoList()
+    {
+        return _sysCacheService.GetOrAdd(CacheConst.KeyAllApi, _ =>
+        {
+            var apiList = new List<ApiOutput>();
+            var apiDescriptionGroups = _apiProvider.ApiDescriptionGroups.Items;
+            foreach (ApiDescriptionGroup group in apiDescriptionGroups)
+            {
+                foreach (var action in group.Items)
+                {
+                    // 控制器信息
+                    if (action.ActionDescriptor is not ControllerActionDescriptor actionDescriptor) continue;
+                    var apiDescription = actionDescriptor.ControllerTypeInfo.GetCustomAttribute<ApiDescriptionSettingsAttribute>(true);
+
+                    // 路由
+                    var route = action.RelativePath!.Contains('{') ? action.RelativePath[..(action.RelativePath.IndexOf('{') - 1)] : action.RelativePath; // 去掉路由参数
+                    route = route[(route.IndexOf('/') + 1)..]; // 去掉路由前缀
+
+                    // 获取分组名称和接口名称
+                    string groupName = null, displayText = null;
+                    foreach (var attr in action.ActionDescriptor.EndpointMetadata)
+                    {
+                        switch (attr)
+                        {
+                            case ApiDescriptionSettingsAttribute settings:
+                                if (!string.IsNullOrWhiteSpace(settings.GroupName)) groupName = settings.GroupName;
+                                break;
+                            case DisplayNameAttribute displayName:
+                                if (!string.IsNullOrWhiteSpace(displayName.DisplayName)) displayText = displayName.DisplayName;
+                                break;
+                        }
+                    }
+
+                    apiList.Add(new ApiOutput
+                    {
+                        Route = route,
+                        HttpMethod = action.HttpMethod,
+                        Order = apiDescription?.Order ?? 0,
+                        Action = actionDescriptor.ActionName,
+                        Name = actionDescriptor.ControllerName,
+                        GroupName = groupName ?? group.GroupName,
+                        IsAppApi = actionDescriptor.ControllerTypeInfo.GetCustomAttribute<AppApiDescriptionAttribute>(true) != null,
+                        Desc = displayText ?? (string.IsNullOrWhiteSpace(apiDescription?.Description) ? actionDescriptor.ControllerName : apiDescription?.Description),
+                    });
+                }
+            }
+            return apiList;
+        });
+    }
+
+    /// <summary>
+    /// 获取用户权限
+    /// </summary>
+    /// <param name="user"></param>
+    /// <param name="roleIds"></param>
+    /// <returns></returns>
+    private List<string> GetUserPermissions(SysUser user, List<long> roleIds)
+    {
+        var superAdmin = user.AccountType == AccountTypeEnum.SuperAdmin;
+        var db = _sysUserRep.Context.CopyNew();
+
+        var allApi = GetSysAllApiInfoList().Select(u => u.Route).ToArray();
+        var menuPermissions = db.Queryable<SysMenu>()
+            .Where(u => u.Status == StatusEnum.Enable && u.Type == MenuTypeEnum.Btn)
+            .Select(u => u.Permission)
+            .Distinct()
+            .ToList();
+
+        // 超管返回所有权限
+        if (superAdmin) return allApi.Union(menuPermissions).Distinct().Order().ToList();
+
+        // 普通用户返回已授权标识 + 未不在菜单中的权限标识
+        var permissions = db.Queryable<SysMenu>()
+            .InnerJoin<SysRoleMenu>((u, a) => u.Id == a.MenuId)
+            .Where((u, a) => u.Status == StatusEnum.Enable && u.Type == MenuTypeEnum.Btn)
+            .Where((u, a) => roleIds.Contains(a.RoleId) && SqlFunc.Subqueryable<SysRoleApi>()
+                .Where(z => roleIds.Contains(z.RoleId) && u.Permission == z.Route).NotAny())
+            .Select(u => u.Permission)
+            .Distinct()
+            .ToList();
+        return allApi.Except(menuPermissions).Union(permissions).Distinct().Order().ToList();
+    }
+
+    /// <summary>
+    /// 获取用户不能访问的权限
+    /// </summary>
+    /// <param name="user"></param>
+    /// <param name="roleIds"></param>
+    /// <returns></returns>
+    private List<string> GetUserUnPermissions(SysUser user, List<long> roleIds)
+    {
+        var superAdmin = user.AccountType == AccountTypeEnum.SuperAdmin;
+        var db = _sysUserRep.Context.CopyNew();
+        if (superAdmin) return [];
+        return db.Union(db.Queryable<SysMenu>()
+                    .InnerJoin<SysRoleMenu>((u, a) => u.Id == a.MenuId)
+                    .Where((u, a) => u.Status == StatusEnum.Enable && u.Type == MenuTypeEnum.Btn)
+                    .Where((u, a) => !roleIds.Contains(a.RoleId))
+                    .Select(u => u.Permission),
+                db.Queryable<SysRoleApi>().Where(u => roleIds.Contains(u.RoleId)).Select(u => u.Route))
+            .ToList();
+    }
+
+    /// <summary>
+    /// 获取用户已授权的机构Id
+    /// </summary>
+    /// <param name="user"></param>
+    /// <param name="roleIds"></param>
+    /// <returns></returns>
+    private List<long> GetUserOrgIdList(SysUser user, List<long> roleIds)
+    {
+        var db = _sysUserRep.Context.CopyNew();
+        var orgIds = db.Union(
+                // 获取用户表中的机构Id
+                db.Queryable<SysUser>().IgnoreTenant().Select(u => new { UserId = u.Id, u.OrgId }),
+                // 获取用户创建的机构Id
+                db.Queryable<SysOrg>().IgnoreTenant().Where(u => u.CreateUserId != null).Select(u => new { UserId = u.CreateUserId.Value, OrgId = u.Id }),
+                // 获取用户扩展机构Id
+                db.Queryable<SysUserExtOrg>().Select(u => new { u.UserId, u.OrgId }),
+                // 获取用户角色关联的机构Id
+                db.Queryable<SysRoleOrg>().InnerJoin<SysUserRole>((u, a) => u.RoleId == a.RoleId).Select((u, a) => new { a.UserId, u.OrgId }),
+                // 获取包含全部数据权限的机构Id
+                db.Queryable<SysOrg>().IgnoreTenant().FullJoin<SysUserRole>((u, a) => a.SysRole.DataScope == DataScopeEnum.All).Select((u, a) => new { a.UserId, OrgId = u.Id }),
+                // 超管获取全部机构Id
+                db.Queryable<SysOrg>().IgnoreTenant().FullJoin<SysUser>((u, a) => a.AccountType == AccountTypeEnum.SuperAdmin).Select((u, a) => new { UserId = a.Id, OrgId = u.Id }))
+            .Where(u => SqlFunc.IsNull(u.OrgId, 0) != 0 && u.UserId == user.Id)
+            .Select(u => u.OrgId)
+            .Distinct()
+            .ToList();
+
+        // 如果存在本部门及以下，则获取本部门及以下机构的Id
+        var dataScopes = db.Queryable<SysRole>().Where(u => roleIds.Contains(u.Id)).Select(u => u.DataScope).Distinct().ToList();
+        if (dataScopes.Any(u => u == DataScopeEnum.DeptChild))
+        {
+            var childOrg = db.Queryable<SysOrg>().IgnoreTenant().ToTree(u => u.Children, u => u.Pid, user.OrgId);
+            if (childOrg == null || childOrg.Count > 0) return orgIds;
+            var queue = new Queue<SysOrg>(childOrg);
+            while (queue.Count > 0)
+            {
+                var org = queue.Dequeue();
+                if (org.Children is { Count: > 0 }) queue.EnqueueRange(org.Children);
+                orgIds.Add(org.Id);
+            }
+        }
+        return orgIds;
+    }
+
+    /// <summary>
     /// 刷新Session
     /// </summary>
     /// <param name="userId"></param>
@@ -504,61 +643,5 @@ public class SysAuthService : IDynamicApiController, ITransient
     {
         var user = await _sysUserRep.AsQueryable().IgnoreTenant().Includes(u => u.SysOrg).FirstAsync(u => u.Id == userId);
         await SetUserSession(user, CommonHelper.IsMobile(_httpContextAccessor.HttpContext?.Request.Headers.UserAgent ?? "") ? LoginModeEnum.APP : LoginModeEnum.PC);
-    }
-
-    /// <summary>
-    /// 重置系统接口信息
-    /// </summary>
-    [NonAction]
-    public async Task ResetSysApiInfo()
-    {
-        var id = SqlSugarConst.DefaultTenantId + 10000000000;
-        var apiList = new List<SysApiInfo>();
-        var apiDescriptionGroups = _apiProvider.ApiDescriptionGroups.Items;
-        foreach (ApiDescriptionGroup group in apiDescriptionGroups)
-        {
-            foreach (var action in group.Items)
-            {
-                // 控制器信息
-                if (action.ActionDescriptor is not ControllerActionDescriptor actionDescriptor) continue;
-                var apiDescription = actionDescriptor.ControllerTypeInfo.GetCustomAttribute<ApiDescriptionSettingsAttribute>(true);
-
-                // 路由
-                var route = action.RelativePath!.Contains('{') ? action.RelativePath[..(action.RelativePath.IndexOf('{') - 1)] : action.RelativePath; // 去掉路由参数
-                route = route[(route.IndexOf('/') + 1)..]; // 去掉路由前缀
-
-                // 获取分组名称和接口名称
-                string groupName = null, displayText = null;
-                foreach (var attr in action.ActionDescriptor.EndpointMetadata)
-                {
-                    switch (attr)
-                    {
-                        case ApiDescriptionSettingsAttribute settings:
-                            if (!string.IsNullOrWhiteSpace(settings.GroupName)) groupName = settings.GroupName;
-                            break;
-
-                        case DisplayNameAttribute displayName:
-                            if (!string.IsNullOrWhiteSpace(displayName.DisplayName)) displayText = displayName.DisplayName;
-                            break;
-                    }
-                }
-
-                apiList.Add(new SysApiInfo
-                {
-                    Id = id++,
-                    Route = route,
-                    HttpMethod = action.HttpMethod,
-                    Order = apiDescription?.Order ?? 0,
-                    Action = actionDescriptor.ActionName,
-                    Name = actionDescriptor.ControllerName,
-                    GroupName = groupName ?? group.GroupName,
-                    IsAppApi = actionDescriptor.ControllerTypeInfo.GetCustomAttribute<AppApiDescriptionAttribute>(true) != null,
-                    Desc = displayText ?? (string.IsNullOrWhiteSpace(apiDescription?.Description) ? actionDescriptor.ControllerName : apiDescription?.Description),
-                });
-            }
-        }
-
-        await _sysUserRep.Context.Deleteable<SysApiInfo>().ExecuteCommandAsync();
-        await _sysUserRep.Context.Insertable(apiList).ExecuteCommandAsync();
     }
 }

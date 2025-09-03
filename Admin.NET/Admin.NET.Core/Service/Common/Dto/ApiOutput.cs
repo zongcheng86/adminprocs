@@ -12,14 +12,24 @@ namespace Admin.NET.Core.Service;
 public class ApiOutput
 {
     /// <summary>
-    /// 名称（组名、路由名）
+    /// 组名
+    /// </summary>
+    public string GroupName { get; set; }
+
+    /// <summary>
+    /// 控制器名称
     /// </summary>
     public string Name { get; set; }
 
     /// <summary>
     /// 描述
     /// </summary>
-    public string Text { get; set; }
+    public string Desc { get; set; }
+
+    /// <summary>
+    /// 是否是移动端接口
+    /// </summary>
+    public bool IsAppApi { get; set; }
 
     /// <summary>
     /// 路由

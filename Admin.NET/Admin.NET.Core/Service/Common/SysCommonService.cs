@@ -103,7 +103,7 @@ public class SysCommonService : IDynamicApiController, ITransient
             var apiOuput = new ApiOutput
             {
                 Name = "",
-                Text = string.IsNullOrWhiteSpace(group.GroupName) ? "系统接口" : group.GroupName,
+                Desc = string.IsNullOrWhiteSpace(group.GroupName) ? "系统接口" : group.GroupName,
                 Route = "",
             };
             // 获取分组的所有接口
@@ -134,7 +134,7 @@ public class SysCommonService : IDynamicApiController, ITransient
                     apiOuput.Children.Add(new ApiOutput
                     {
                         Name = controllerName,
-                        Text = string.IsNullOrWhiteSpace(controllerText) ? controllerName : controllerText,
+                        Desc = string.IsNullOrWhiteSpace(controllerText) ? controllerName : controllerText,
                         Route = "",
                         Order = apiDescription?.Order ?? 0,
                     });
@@ -149,7 +149,7 @@ public class SysCommonService : IDynamicApiController, ITransient
                 apiController.Children.Add(new ApiOutput
                 {
                     Name = "",
-                    Text = apiText,
+                    Desc = apiText,
                     Route = route,
                     Action = actionName,
                     HttpMethod = action.HttpMethod,
@@ -172,16 +172,8 @@ public class SysCommonService : IDynamicApiController, ITransient
     [DisplayName("获取所有移动端接口")]
     public List<string> GetAppApiList()
     {
-        List<string> apiList = [];
-        var queue = new Queue<ApiOutput>(GetApiList());
-        var item = queue.Dequeue();
-        while (item != null)
-        {
-            if (item.Children is { Count: > 0 }) queue.EnqueueRange(item.Children);
-            else apiList.Add(item.Route);
-            item = queue.Count > 0 ? queue.Dequeue() : null;
-        }
-        return apiList;
+        var allApi = App.GetService<SysAuthService>().GetSysAllApiInfoList();
+        return allApi.Where(u => u.IsAppApi).Select(u => u.Route).ToList();
     }
 
     /// <summary>
@@ -212,7 +204,7 @@ public class SysCommonService : IDynamicApiController, ITransient
                 {
                     var value = item.HttpMethod.Equals("get", StringComparison.CurrentCultureIgnoreCase) ? "params" : "data";
 
-                    stringBuilder.Append($@"// {item.Text}");
+                    stringBuilder.Append($@"// {item.Desc}");
                     stringBuilder.AppendLine();
                     stringBuilder.Append($@"export const {item.Action}Api = ({value}) => http.{item.HttpMethod.ToLower()}('/{defaultRoutePrefix}/{item.Route}', {value})");
                     stringBuilder.AppendLine();

@@ -126,9 +126,9 @@ public class UserManager(
     public override string OpenId => Session?.OpenId;
 
     /// <summary>
-    /// 最大数据范围权限
+    /// 数据范围权限列表
     /// </summary>
-    public override DataScopeEnum? MaxDataScope => Session?.MaxDataScope;
+    public override List<DataScopeEnum> DataScopeList => Session?.DataScopeList;
 
     /// <summary>
     /// 角色Id集
