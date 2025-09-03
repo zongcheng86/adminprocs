@@ -47,11 +47,11 @@ public class VSysPermissions : ISqlSugarView
             db.Queryable<SysApiInfo>()
                 .Where(u => !string.IsNullOrWhiteSpace(u.Route) && SqlFunc.Subqueryable<SysMenu>().Where(z => z.Permission == u.Route).NotAny())
                 .Select(u => new VSysPermissions
-            {
-                MenuId = 0,
-                Status = StatusEnum.Enable,
-                Permission = u.Route,
-            }).Distinct())
+                {
+                    MenuId = 0,
+                    Status = StatusEnum.Enable,
+                    Permission = u.Route,
+                }).Distinct())
             .OrderBy(u => u.Permission)
             .ToMappedSqlString();
     }

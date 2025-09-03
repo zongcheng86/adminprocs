@@ -91,8 +91,7 @@ namespace Admin.NET.Web.Core
             }
 
             // 验证租户有效期
-            var userManager = LazyHelper.GetService<UserManager>().Value;
-            var tenantId = userManager.TenantId?.ToString();
+            var tenantId = LazyHelper.GetService<UserManager>().Value.TenantId?.ToString();
             if (!string.IsNullOrWhiteSpace(tenantId))
             {
                 var tenant = sysCacheService.Get<List<SysTenant>>(CacheConst.KeyTenant)?.FirstOrDefault(u => u.Id == long.Parse(tenantId));

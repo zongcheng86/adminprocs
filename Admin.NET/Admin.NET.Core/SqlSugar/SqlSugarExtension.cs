@@ -583,8 +583,8 @@ public static class SqlSugarExtension
         if (string.IsNullOrWhiteSpace(value)) return;
 
         // 使用线程安全的延迟初始化服务实例获取文本缩写
-        var abbrValue = LazyHelper.GetService<SysCommonService>()
-            .Value.GetNameAbbr(new() { Text = value, All = attribute.SaveFullAbbr })
+        var abbrValue = LazyHelper.GetService<SysCommonService>().Value
+            .GetNameAbbr(new() { Text = value, All = attribute.SaveFullAbbr })
             .GetAwaiter()
             .GetResult();
         entityInfo.SetValue(abbrValue);

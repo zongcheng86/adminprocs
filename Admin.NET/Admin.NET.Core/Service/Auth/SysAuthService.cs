@@ -309,7 +309,7 @@ public class SysAuthService : IDynamicApiController, ITransient
             .ToListAsync()
             : await db.Queryable<VSysPermissions>().Select(u => u.Permission).ToListAsync();
 
-        var unauthorizedPermissions =  user.AccountType != AccountTypeEnum.SuperAdmin ? await db.Union(
+        var unauthorizedPermissions = user.AccountType != AccountTypeEnum.SuperAdmin ? await db.Union(
             db.Queryable<SysRoleApi>().Where(u => roleIds.Contains(u.RoleId)).Select(u => u.Route),
             db.Queryable<VSysPermissions>().Where(u => u.MenuId != 0 && SqlFunc.Subqueryable<SysRoleMenu>()
                     .Where(z => roleIds.Contains(z.RoleId) && z.MenuId == u.MenuId).NotAny())
@@ -536,6 +536,7 @@ public class SysAuthService : IDynamicApiController, ITransient
                         case ApiDescriptionSettingsAttribute settings:
                             if (!string.IsNullOrWhiteSpace(settings.GroupName)) groupName = settings.GroupName;
                             break;
+
                         case DisplayNameAttribute displayName:
                             if (!string.IsNullOrWhiteSpace(displayName.DisplayName)) displayText = displayName.DisplayName;
                             break;

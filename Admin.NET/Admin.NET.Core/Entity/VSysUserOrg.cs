@@ -30,7 +30,7 @@ public class VSysUserOrg : ISqlSugarView
     public string GetQueryableSqlString(SqlSugarScopeProvider db)
     {
         return db.Union(
-                // 获取用户表中的机构Id
+            // 获取用户表中的机构Id
             db.Queryable<SysUser>().IgnoreTenant()
             .Select(u => new VSysUserOrg
             {
@@ -41,10 +41,10 @@ public class VSysUserOrg : ISqlSugarView
             db.Queryable<SysOrg>().IgnoreTenant()
                 .Where(u => u.CreateUserId != null)
                 .Select(u => new VSysUserOrg
-            {
-                UserId = u.CreateUserId.Value,
-                OrgId = u.Id
-            }),
+                {
+                    UserId = u.CreateUserId.Value,
+                    OrgId = u.Id
+                }),
             // 获取用户扩展机构Id
             db.Queryable<SysUserExtOrg>()
                 .Select(u => new VSysUserOrg

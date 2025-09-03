@@ -59,8 +59,7 @@ public static class SqlSugarFilter
         if (string.IsNullOrWhiteSpace(userId)) return;
 
         // 获取用户session
-        var userManager = LazyHelper.GetService<UserManager>().Value;
-        var session = userManager.GetSessionOrRefresh(userId);
+        var session = LazyHelper.GetService<UserManager>().Value.GetSessionOrRefresh(userId);
         if (session == null) return;
 
         // 配置用户机构集合缓存
@@ -114,8 +113,7 @@ public static class SqlSugarFilter
         if (string.IsNullOrWhiteSpace(userId)) return maxDataScope;
 
         // 获取用户session
-        var userManager = LazyHelper.GetService<UserManager>().Value;
-        var session = userManager.GetSessionOrRefresh(userId);
+        var session = LazyHelper.GetService<UserManager>().Value.GetSessionOrRefresh(userId);
         if (session == null) return (int)DataScopeEnum.Self;
 
         // 获取用户最大数据范围---仅本人数据
