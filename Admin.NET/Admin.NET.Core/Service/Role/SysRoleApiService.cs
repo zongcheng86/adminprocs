@@ -36,6 +36,7 @@ public class SysRoleApiService : ITransient
             Route = u
         }).ToList();
         await _sysRoleApiRep.InsertRangeAsync(roleApis);
+        LazyHelper.GetService<UserManager>().Value.RemoveByRoleId([input.Id]);
     }
 
     /// <summary>
@@ -58,6 +59,7 @@ public class SysRoleApiService : ITransient
     public async Task DeleteRoleApiByRoleId(long roleId)
     {
         await _sysRoleApiRep.DeleteAsync(u => u.RoleId == roleId);
+        LazyHelper.GetService<UserManager>().Value.RemoveByRoleId([roleId]);
     }
 
     /// <summary>
@@ -75,5 +77,6 @@ public class SysRoleApiService : ITransient
             u.RoleId = newRoleId;
         });
         await _sysRoleApiRep.InsertRangeAsync(roleApiList);
+        LazyHelper.GetService<UserManager>().Value.RemoveByRoleId([newRoleId]);
     }
 }

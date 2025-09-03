@@ -621,7 +621,7 @@ public class SysAuthService : IDynamicApiController, ITransient
         if (dataScopes.All(u => u != DataScopeEnum.All) && dataScopes.Any(u => u == DataScopeEnum.DeptChild))
         {
             var childOrg = db.Queryable<SysOrg>().IgnoreTenant().ToTree(u => u.Children, u => u.Pid, user.OrgId);
-            if (childOrg == null || childOrg.Count > 0) return orgIds;
+            if (childOrg is not { Count: > 0 }) return orgIds;
             var queue = new Queue<SysOrg>(childOrg);
             while (queue.Count > 0)
             {

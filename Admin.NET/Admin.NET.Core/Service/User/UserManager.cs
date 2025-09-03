@@ -190,11 +190,58 @@ public class UserManager(
     }
 
     /// <summary>
+    /// 清除所有用户状态
+    /// </summary>
+    public void RemoveAll()
+    {
+        sysCacheService.RemoveByPrefixKey(CacheConst.KeyUserManager);
+    }
+
+    /// <summary>
+    /// 根据角色Id集删除用户状态
+    /// </summary>
+    public void RemoveByRoleId(List<long> roleIds)
+    {
+        if (roleIds == null || roleIds.Count == 0) return;
+        var list = GetUserManagerList();
+        foreach (var id in roleIds) list?.Where(x => x.RoleIds.Contains(id)).ToList()?.ForEach(x => sysCacheService.Remove(CacheConst.KeyUserManager + x.UserId));
+    }
+
+    /// <summary>
+    /// 根据机构Id集删除用户状态
+    /// </summary>
+    public void RemoveByOrgId(List<long> orgIds)
+    {
+        if (orgIds == null || orgIds.Count == 0) return;
+        var list = GetUserManagerList();
+        foreach (var id in orgIds) list?.Where(x => x.OrgIds.Contains(id)).ToList()?.ForEach(x => sysCacheService.Remove(CacheConst.KeyUserManager + x.UserId));
+    }
+
+    /// <summary>
+    /// 根据职位Id集删除用户状态
+    /// </summary>
+    public void RemoveByPosId(List<long> posIds)
+    {
+        if (posIds == null || posIds.Count == 0) return;
+        var list = GetUserManagerList();
+        foreach (var id in posIds) list?.Where(x => x.PosIds.Contains(id)).ToList()?.ForEach(x => sysCacheService.Remove(CacheConst.KeyUserManager + x.UserId));
+    }
+
+    /// <summary>
     /// 获取指定用户状态
     /// </summary>
     public UserManagerDao Get(dynamic userId)
     {
         return sysCacheService.Get<UserManagerDao>(CacheConst.KeyUserManager + userId);
+    }
+
+    /// <summary>
+    /// 获取用户状态列表
+    /// </summary>
+    public List<UserManagerDao> GetUserManagerList()
+    {
+        var keys = sysCacheService.GetKeysByPrefixKey(CacheConst.KeyUserManager);
+        return keys?.Select(x => sysCacheService.Get<UserManagerDao>(x)).ToList();
     }
 
     /// <summary>

@@ -132,15 +132,15 @@ public class SysOrgService : IDynamicApiController, ITransient
         }
 
         // 删除与此父机构有关的用户机构缓存
+        var userManager = LazyHelper.GetService<UserManager>().Value;
         if (input.Pid == 0)
         {
-            DeleteAllUserOrgCache(0, 0);
+            userManager.RemoveAll();
         }
         else
         {
             var pOrg = await _sysOrgRep.GetByIdAsync(input.Pid);
-            if (pOrg != null)
-                DeleteAllUserOrgCache(pOrg.Id, pOrg.Pid);
+            if (pOrg != null) userManager.RemoveByOrgId([pOrg.Id, input.Pid]);
         }
 
         var newOrg = await _sysOrgRep.AsInsertable(input.Adapt<SysOrg>()).ExecuteReturnEntityAsync();
@@ -158,6 +158,7 @@ public class SysOrgService : IDynamicApiController, ITransient
         DeleteAllUserOrgCache(0, 0);
         await _sysOrgRep.AsDeleteable().ExecuteCommandAsync();
         await _sysOrgRep.AsInsertable(orgs).ExecuteCommandAsync();
+        LazyHelper.GetService<UserManager>().Value.RemoveAll();
     }
 
     /// <summary>
@@ -170,42 +171,30 @@ public class SysOrgService : IDynamicApiController, ITransient
     [DisplayName("更新机构")]
     public async Task UpdateOrg(UpdateOrgInput input)
     {
-        if (!_userManager.SuperAdmin && input.Pid == 0)
-            throw Oops.Oh(ErrorCodeEnum.D2010);
+        if (!_userManager.SuperAdmin && input.Pid == 0) throw Oops.Oh(ErrorCodeEnum.D2010);
+        if (input.Id == input.Pid) throw Oops.Oh(ErrorCodeEnum.D2001);
 
-        if (input.Pid != 0)
-        {
-            //var pOrg = await _sysOrgRep.GetByIdAsync(input.Pid);
-            //_ = pOrg ?? throw Oops.Oh(ErrorCodeEnum.D2000);
-
-            // 若父机构发生变化则清空用户机构缓存
-            var sysOrg = await _sysOrgRep.GetByIdAsync(input.Id);
-            if (sysOrg != null && sysOrg.Pid != input.Pid)
-            {
-                // 删除与此机构、新父机构有关的用户机构缓存
-                DeleteAllUserOrgCache(sysOrg.Id, input.Pid);
-            }
-        }
-        if (input.Id == input.Pid)
-            throw Oops.Oh(ErrorCodeEnum.D2001);
-
-        if (await _sysOrgRep.IsAnyAsync(u => u.Name == input.Name && u.Code == input.Code && u.Id != input.Id))
-            throw Oops.Oh(ErrorCodeEnum.D2002);
+        if (await _sysOrgRep.IsAnyAsync(u => u.Name == input.Name && u.Code == input.Code && u.Id != input.Id)) throw Oops.Oh(ErrorCodeEnum.D2002);
 
         // 父Id不能为自己的子节点
         var childIdList = await GetChildIdListWithSelfById(input.Id);
-        if (childIdList.Contains(input.Pid))
-            throw Oops.Oh(ErrorCodeEnum.D2001);
+        if (childIdList.Contains(input.Pid)) throw Oops.Oh(ErrorCodeEnum.D2001);
 
         // 是否有权限操作此机构
         if (!_userManager.SuperAdmin)
         {
-            var orgIdList = await GetUserOrgIdList();
-            if (orgIdList.Count < 1 || !orgIdList.Contains(input.Id))
-                throw Oops.Oh(ErrorCodeEnum.D2003);
+            var orgIdList = _userManager.OrgIds;
+            if (orgIdList.Count < 1 || !orgIdList.Contains(input.Id)) throw Oops.Oh(ErrorCodeEnum.D2003);
         }
 
         await _sysOrgRep.AsUpdateable(input.Adapt<SysOrg>()).IgnoreColumns(true).ExecuteCommandAsync();
+
+        if (input.Pid != 0)
+        {
+            // 若父机构发生变化则清空用户机构缓存
+            var sysOrg = await _sysOrgRep.GetByIdAsync(input.Id);
+            if (sysOrg != null && sysOrg.Pid != input.Pid) LazyHelper.GetService<UserManager>().Value.RemoveByOrgId([input.Pid, input.Id]);
+        }
     }
 
     /// <summary>
@@ -224,26 +213,22 @@ public class SysOrgService : IDynamicApiController, ITransient
         if (!_userManager.SuperAdmin)
         {
             var orgIdList = await GetUserOrgIdList();
-            if (orgIdList.Count < 1 || !orgIdList.Contains(sysOrg.Id))
-                throw Oops.Oh(ErrorCodeEnum.D2003);
+            if (orgIdList.Count < 1 || !orgIdList.Contains(sysOrg.Id)) throw Oops.Oh(ErrorCodeEnum.D2003);
         }
 
         // 若机构为租户默认机构禁止删除
         var isTenantOrg = await _sysOrgRep.ChangeRepository<SqlSugarRepository<SysTenant>>()
             .IsAnyAsync(u => u.OrgId == input.Id);
-        if (isTenantOrg)
-            throw Oops.Oh(ErrorCodeEnum.D2008);
+        if (isTenantOrg) throw Oops.Oh(ErrorCodeEnum.D2008);
 
         // 若机构有用户则禁止删除
         var orgHasEmp = await _sysOrgRep.ChangeRepository<SqlSugarRepository<SysUser>>()
             .IsAnyAsync(u => u.OrgId == input.Id);
-        if (orgHasEmp)
-            throw Oops.Oh(ErrorCodeEnum.D2004);
+        if (orgHasEmp) throw Oops.Oh(ErrorCodeEnum.D2004);
 
         // 若扩展机构有用户则禁止删除
         var hasExtOrgEmp = await _sysUserExtOrgService.HasUserOrg(sysOrg.Id);
-        if (hasExtOrgEmp)
-            throw Oops.Oh(ErrorCodeEnum.D2005);
+        if (hasExtOrgEmp) throw Oops.Oh(ErrorCodeEnum.D2005);
 
         // 若子机构有用户则禁止删除
         var childOrgTreeList = await _sysOrgRep.AsQueryable().ToChildListAsync(u => u.Pid, input.Id, true);
@@ -252,8 +237,7 @@ public class SysOrgService : IDynamicApiController, ITransient
         // 若子机构有用户则禁止删除
         var cOrgHasEmp = await _sysOrgRep.ChangeRepository<SqlSugarRepository<SysUser>>()
             .IsAnyAsync(u => childOrgIdList.Contains(u.OrgId));
-        if (cOrgHasEmp)
-            throw Oops.Oh(ErrorCodeEnum.D2007);
+        if (cOrgHasEmp) throw Oops.Oh(ErrorCodeEnum.D2007);
 
         // 删除与此机构、父机构有关的用户机构缓存
         DeleteAllUserOrgCache(sysOrg.Id, sysOrg.Pid);
@@ -266,6 +250,8 @@ public class SysOrgService : IDynamicApiController, ITransient
 
         // 级联删除用户机构数据
         await _sysUserExtOrgService.DeleteUserExtOrgByOrgIdList(childOrgIdList);
+
+        LazyHelper.GetService<UserManager>().Value.RemoveByOrgId([sysOrg.Pid, sysOrg.Id]);
     }
 
     /// <summary>
@@ -344,26 +330,6 @@ public class SysOrgService : IDynamicApiController, ITransient
     }
 
     /// <summary>
-    /// 判定用户是否有某角色权限
-    /// </summary>
-    /// <param name="userId"></param>
-    /// <param name="role">角色代码</param>
-    /// <returns></returns>
-    [NonAction]
-    public async Task<bool> GetUserHasRole(long userId, SysRole role)
-    {
-        if (_userManager.SuperAdmin) return true;
-
-        var userOrgId = _userManager.OrgId;
-        var roleList = await _sysUserRoleService.GetUserRoleList(userId);
-        if (roleList != null && roleList.Exists(r => r.Code == role.Code)) return true;
-
-        roleList = [role];
-        var orgIds = await GetUserOrgIdList(roleList, userId, userOrgId);
-        return orgIds.Contains(userOrgId);
-    }
-
-    /// <summary>
     /// 根据角色Id集合获取机构Id集合
     /// </summary>
     /// <param name="roleList"></param>
@@ -400,8 +366,8 @@ public class SysOrgService : IDynamicApiController, ITransient
             });
         }
 
-        // 缓存当前用户最大角色数据范围
-        _sysCacheService.Set(CacheConst.KeyRoleMaxDataScope + userId, strongerDataScopeType, TimeSpan.FromDays(7));
+        // // 缓存当前用户最大角色数据范围
+        // _sysCacheService.Set(CacheConst.KeyRoleMaxDataScope + userId, strongerDataScopeType, TimeSpan.FromDays(7));
 
         // 根据角色集合获取机构集合
         var roleOrgIdList = await _sysRoleOrgService.GetRoleOrgIdList(customDataScopeRoleIdList);
