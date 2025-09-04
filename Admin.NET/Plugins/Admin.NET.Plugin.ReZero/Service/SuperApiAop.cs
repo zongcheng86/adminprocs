@@ -61,7 +61,7 @@ public class SuperApiAop : DefaultSuperApiAop
         var paths = api?.Url?.Split('/');
         var actionName = paths?[^1];
 
-        var userManager = LazyHelper.GetService<UserManager>().Value;
+        var userManager = LazyHelper.GetService<UserManager>();
         var apiInfo = new
         {
             requestUrl = api?.Url,
@@ -79,13 +79,13 @@ public class SuperApiAop : DefaultSuperApiAop
             {
                 new
                 {
-                    type = userManager?.Account,
-                    value = userManager?.RealName
+                    type = userManager?.Value.Account,
+                    value = userManager?.Value.RealName
                 },
                 new
                 {
-                    type = userManager?.RealName,
-                    value = userManager?.RealName
+                    type = userManager?.Value.RealName,
+                    value = userManager?.Value.RealName
                 },
             },
             exception = aopContext.Exception == null ? null : JSON.Serialize(aopContext.Exception)
