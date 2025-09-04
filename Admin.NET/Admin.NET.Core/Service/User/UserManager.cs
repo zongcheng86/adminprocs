@@ -146,6 +146,11 @@ public class UserManager(
     public override List<long> PosIds => Manager?.PosIds;
 
     /// <summary>
+    /// 菜单Id集
+    /// </summary>
+    public override List<long> MenuIds => Manager?.MenuIds;
+
+    /// <summary>
     /// 权限集
     /// </summary>
     public override List<string> Permissions => Manager?.Permissions;

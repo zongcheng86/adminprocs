@@ -298,6 +298,10 @@ public class SysAuthService : IDynamicApiController, ITransient
         var posIds = await db.Queryable<SysPos>().InnerJoinIF<SysUserExtOrg>(user.AccountType != AccountTypeEnum.SuperAdmin, (u, a) => a.PosId == u.Id && a.UserId == user.Id).Select((u, a) => u.Id).ToListAsync();
         posIds = posIds.Concat([user.PosId]).Where(u => u != 0).ToList();
 
+        var menuIds = await db.Queryable<SysMenu>().InnerJoinIF<SysRoleMenu>(user.AccountType != AccountTypeEnum.SuperAdmin, (u, a) => a.MenuId == u.Id && roleIds.Contains(a.RoleId))
+            .Where(u => u.Status == StatusEnum.Enable)
+            .Select((u, a) => u.Id)
+            .ToListAsync();
         var maxDataScope = await db.Queryable<SysRole>().Where(u => roleIds.Contains(u.Id)).Select(u => u.DataScope).ToListAsync();
         if (!maxDataScope.Any()) maxDataScope = [DataScopeEnum.Self];
 
@@ -327,11 +331,12 @@ public class SysAuthService : IDynamicApiController, ITransient
             OrgIds = orgIds,
             PosIds = posIds,
             RoleIds = roleIds,
+            MenuIds = menuIds,
             Permissions = permissions,
             UnauthorizedPermissions = unauthorizedPermissions,
             DataScopeList = user.AccountType == AccountTypeEnum.SuperAdmin ? [DataScopeEnum.All] : maxDataScope,
             AppPermissions = loginMode == LoginModeEnum.APP ? LazyHelper.GetService<SysCommonService>().Value.GetAppApiList() : null,
-            ExtProps = App.GetServices<IUserManagerExtProps>().SelectMany(u => u.GetInitExtProps(user)).ToDictionary(u => u.Key, u => u.Value)
+            ExtProps = App.GetServices<IUserManagerExtProps>()?.SelectMany(u => u.GetInitExtProps(user)).Where(u => !string.IsNullOrWhiteSpace(u.Key)).ToDictionary(u => u.Key, u => u.Value)
         });
     }
 

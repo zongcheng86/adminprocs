@@ -133,6 +133,11 @@ public class UserManagerDao
     public virtual List<long> PosIds { get; set; }
 
     /// <summary>
+    /// 菜单Id集
+    /// </summary>
+    public virtual List<long> MenuIds { get; set; }
+
+    /// <summary>
     /// 移动端权限集
     /// </summary>
     public virtual List<string> AppPermissions { get; set; }
