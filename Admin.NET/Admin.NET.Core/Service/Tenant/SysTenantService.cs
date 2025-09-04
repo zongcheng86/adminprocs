@@ -27,7 +27,6 @@ public class SysTenantService : IDynamicApiController, ITransient
     private readonly SysConfigService _sysConfigService;
     private readonly SysCacheService _sysCacheService;
     private readonly IEventPublisher _eventPublisher;
-    private readonly UserManager _userManager;
 
     public SysTenantService(SqlSugarRepository<SysTenant> sysTenantRep,
         SqlSugarRepository<SysOrg> sysOrgRep,
@@ -43,10 +42,8 @@ public class SysTenantService : IDynamicApiController, ITransient
         SysRoleMenuService sysRoleMenuService,
         SysConfigService sysConfigService,
         SysCacheService sysCacheService,
-        IEventPublisher eventPublisher,
-        UserManager userManager)
+        IEventPublisher eventPublisher)
     {
-        _userManager = userManager;
         _sysTenantRep = sysTenantRep;
         _sysOrgRep = sysOrgRep;
         _sysRoleRep = sysRoleRep;
@@ -73,8 +70,8 @@ public class SysTenantService : IDynamicApiController, ITransient
     public async Task<SqlSugarPagedList<TenantOutput>> Page(PageTenantInput input)
     {
         return await _sysTenantRep.AsQueryable()
-            .LeftJoin<SysUser>((u, a) => u.UserId == a.Id).IgnoreTenant()
-            .LeftJoin<SysOrg>((u, a, b) => u.OrgId == b.Id).IgnoreTenant()
+            .LeftJoin<SysUser>((u, a) => u.UserId == a.Id).ClearFilter<ITenantIdFilter>()
+            .LeftJoin<SysOrg>((u, a, b) => u.OrgId == b.Id).ClearFilter<ITenantIdFilter>()
             .WhereIF(!string.IsNullOrWhiteSpace(input.Phone), (u, a) => a.Phone.Contains(input.Phone.Trim()))
             .WhereIF(!string.IsNullOrWhiteSpace(input.Name), (u, a, b) => b.Name.Contains(input.Name.Trim()))
             .WhereIF(!input.IncludeDefault, u => u.Id.ToString() != SqlSugarConst.MainConfigId) // 排除默认主库/主租户
@@ -124,7 +121,7 @@ public class SysTenantService : IDynamicApiController, ITransient
         if (await _sysOrgRep.IsAnyAsync(u => u.Name == input.Name))
             throw Oops.Oh(ErrorCodeEnum.D1300);
 
-        if (await _sysUserRep.AsQueryable().IgnoreTenant().AnyAsync(u => u.Account == input.AdminAccount))
+        if (await _sysUserRep.AsQueryable().ClearFilter<ITenantIdFilter>().AnyAsync(u => u.Account == input.AdminAccount))
             throw Oops.Oh(ErrorCodeEnum.D1301);
 
         // 从库配置判断
@@ -241,7 +238,7 @@ public class SysTenantService : IDynamicApiController, ITransient
 
         // 默认租户管理员角色菜单集合（工作台、账号管理、角色管理、机构管理、职位管理、个人中心、通知公告）
         var menuPidList = new List<long> { 1300000000101, 1310000000111, 1310000000131, 1310000000141, 1310000000151, 1310000000161, 1310000000171 };
-        var menuIdList = await _sysMenuRep.AsQueryable().IgnoreTenant()
+        var menuIdList = await _sysMenuRep.AsQueryable().ClearFilter<ITenantIdFilter>()
             .Where(u => menuPidList.Contains(u.Id) || menuPidList.Contains(u.Pid)).Select(u => u.Id).ToListAsync();
         await _sysRoleMenuService.GrantRoleMenu(new RoleMenuInput() { Id = newRole.Id, MenuIdList = menuIdList });
 
@@ -272,7 +269,7 @@ public class SysTenantService : IDynamicApiController, ITransient
         await CacheTenant(input.Id);
 
         // 删除与租户相关的表数据
-        var users = await _sysUserRep.AsQueryable().IgnoreTenant().Where(u => u.TenantId == input.Id).ToListAsync();
+        var users = await _sysUserRep.AsQueryable().ClearFilter<ITenantIdFilter>().Where(u => u.TenantId == input.Id).ToListAsync();
         var userIds = users.Select(u => u.Id).ToList();
         await _sysUserRep.AsDeleteable().Where(u => userIds.Contains(u.Id)).ExecuteCommandAsync();
 
@@ -282,7 +279,7 @@ public class SysTenantService : IDynamicApiController, ITransient
 
         await _sysRoleRep.AsDeleteable().Where(u => u.TenantId == input.Id).ExecuteCommandAsync();
 
-        var roleIds = await _sysRoleRep.AsQueryable().IgnoreTenant().Where(u => u.TenantId == input.Id).Select(u => u.Id).ToListAsync();
+        var roleIds = await _sysRoleRep.AsQueryable().ClearFilter<ITenantIdFilter>().Where(u => u.TenantId == input.Id).Select(u => u.Id).ToListAsync();
         await _sysRoleMenuRep.AsDeleteable().Where(u => roleIds.Contains(u.RoleId)).ExecuteCommandAsync();
 
         await _sysOrgRep.AsDeleteable().Where(u => u.TenantId == input.Id).ExecuteCommandAsync();
@@ -340,15 +337,14 @@ public class SysTenantService : IDynamicApiController, ITransient
     public async Task GrantMenu(RoleMenuInput input)
     {
         // 获取租户管理员角色【sys_admin】
-        var adminRole = await _sysRoleRep.AsQueryable().IgnoreTenant()
+        var adminRole = await _sysRoleRep.AsQueryable().ClearFilter<ITenantIdFilter>()
             .FirstAsync(u => u.Code == CommonConst.SysAdminRole && u.TenantId == input.Id && u.IsDelete == false);
         if (adminRole == null) return;
 
         input.Id = adminRole.Id; // 重置租户管理员角色Id
         await _sysRoleMenuService.GrantRoleMenu(input);
 
-        // 清除关联用户状态
-        LazyHelper.GetService<UserManager>().Value.RemoveByRoleId([input.Id]);
+        await _sysRoleService.ClearUserApiCache(input.Id);
     }
 
     /// <summary>
@@ -475,7 +471,7 @@ public class SysTenantService : IDynamicApiController, ITransient
     [DisplayName("获取租户下的用户列表")]
     public async Task<List<SysUser>> UserList(TenantIdInput input)
     {
-        return await _sysUserRep.AsQueryable().IgnoreTenant().Where(u => u.TenantId == input.TenantId).ToListAsync();
+        return await _sysUserRep.AsQueryable().ClearFilter<ITenantIdFilter>().Where(u => u.TenantId == input.TenantId).ToListAsync();
     }
 
     /// <summary>
@@ -485,7 +481,7 @@ public class SysTenantService : IDynamicApiController, ITransient
     [DisplayName("获取所有租户数据库列表")]
     public async Task<List<DbOutput>> GetTenantDbList()
     {
-        var tenantDbList = await _sysTenantRep.AsQueryable().IgnoreTenant()
+        var tenantDbList = await _sysTenantRep.AsQueryable().ClearFilter<ITenantIdFilter>()
             .LeftJoin<SysOrg>((u, a) => u.OrgId == a.Id)
             //.GroupBy(u => new { u.DbType, u.Connection })
             .Where(u => u.Status == StatusEnum.Enable)
@@ -565,7 +561,7 @@ public class SysTenantService : IDynamicApiController, ITransient
         //// 还可以根据域名判断租户
         //var host = App.HttpContext.Request.Host.ToString();
 
-        if (tenantId < 1) tenantId = _userManager?.TenantId ?? 0;
+        if (tenantId < 1) tenantId = long.Parse(App.User?.FindFirst(ClaimConst.TenantId)?.Value ?? "0");
         if (tenantId < 1) tenantId = SqlSugarConst.DefaultTenantId;
         var tenant = await _sysTenantRep.GetFirstAsync(u => u.Id == tenantId) ?? throw Oops.Oh($"租户信息不存在:{tenantId}");
 
@@ -618,7 +614,7 @@ public class SysTenantService : IDynamicApiController, ITransient
     [DisplayName("保存系统信息")]
     public async Task SaveSysInfo(SysInfoInput input)
     {
-        input.TenantId = input.TenantId < 1 ? (_userManager.TenantId ?? 0) : input.TenantId;
+        input.TenantId = input.TenantId < 1 ? long.Parse(App.User?.FindFirst(ClaimConst.TenantId)?.Value ?? "0") : input.TenantId;
         var tenant = await _sysTenantRep.GetFirstAsync(u => u.Id == input.TenantId) ?? throw Oops.Oh(ErrorCodeEnum.D1002);
         tenant = input.Adapt<SysTenant>();
         tenant.Id = input.TenantId;

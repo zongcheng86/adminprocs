@@ -61,7 +61,7 @@ public class SysUserService : IDynamicApiController, ITransient
     public virtual async Task<SqlSugarPagedList<UserOutput>> Page(PageUserInput input)
     {
         // 获取用户拥有的机构集合
-        var userOrgIdList = _userManager.OrgIds;
+        var userOrgIdList = await _sysOrgService.GetUserOrgIdList();
         List<long> orgList = null;
         List<long> extOrgUserIdList = null;
         if (input.OrgId > 0) // 指定机构查询时
@@ -85,7 +85,6 @@ public class SysUserService : IDynamicApiController, ITransient
             .WhereIF(!string.IsNullOrWhiteSpace(input.RealName), u => u.RealName.Contains(input.RealName))
             .WhereIF(!string.IsNullOrWhiteSpace(input.PosName), (u, a, b) => b.Name.Contains(input.PosName))
             .WhereIF(!string.IsNullOrWhiteSpace(input.Phone), u => u.Phone.Contains(input.Phone))
-            .WhereIF(!string.IsNullOrWhiteSpace(input.Keyword), u => u.Account.Contains(input.Keyword) || u.RealName.Contains(input.Keyword) || u.Phone.Contains(input.Keyword) || u.JobNum.Contains(input.Keyword))
             .OrderBy(u => new { u.OrderNo, u.Id })
             .Select((u, a, b) => new UserOutput
             {
@@ -110,7 +109,7 @@ public class SysUserService : IDynamicApiController, ITransient
         // 是否有权操作此账号
         if (!_userManager.SuperAdmin && input.AccountType is AccountTypeEnum.SuperAdmin) throw Oops.Oh(ErrorCodeEnum.D1033);
 
-        var query = _sysUserRep.AsQueryable().IgnoreTenant();
+        var query = _sysUserRep.AsQueryable().ClearFilter<ITenantIdFilter>();
         if (await query.AnyAsync(u => u.Account == input.Account)) throw Oops.Oh(ErrorCodeEnum.D1003);
         if (!string.IsNullOrWhiteSpace(input.Phone) && await query.AnyAsync(u => u.Phone == input.Phone)) throw Oops.Oh(ErrorCodeEnum.D1032);
 
@@ -143,18 +142,18 @@ public class SysUserService : IDynamicApiController, ITransient
     [DisplayName("更新用户")]
     public virtual async Task UpdateUser(UpdateUserInput input)
     {
-        var query = _sysUserRep.AsQueryable().IgnoreTenant().Where(u => u.Id != input.Id);
+        var query = _sysUserRep.AsQueryable().ClearFilter<ITenantIdFilter>().Where(u => u.Id != input.Id);
         if (await query.AnyAsync(u => u.Account == input.Account)) throw Oops.Oh(ErrorCodeEnum.D1003);
         if (!string.IsNullOrWhiteSpace(input.Phone) && await query.AnyAsync(u => u.Phone == input.Phone)) throw Oops.Oh(ErrorCodeEnum.D1032);
 
         // 若账号的角色和组织架构发生变化,则强制下线账号进行权限更新
         var user = await _sysUserRep.GetByIdAsync(input.Id);
-        // var roleIds = await _sysUserRoleService.GetUserRoleIdList(input.Id);
-        // if (input.OrgId != user.OrgId || !input.RoleIdList.OrderBy(u => u).SequenceEqual(roleIds.OrderBy(u => u)))
-        // {
-        //     // 强制下线账号和失效Token
-        //     await OfflineAndExpireToken(user);
-        // }
+        var roleIds = await _sysUserRoleService.GetUserRoleIdList(input.Id);
+        if (input.OrgId != user.OrgId || !input.RoleIdList.OrderBy(u => u).SequenceEqual(roleIds.OrderBy(u => u)))
+        {
+            // 强制下线账号和失效Token
+            await OfflineAndExpireToken(user);
+        }
 
         // 更新用户
         await _sysUserRep.AsUpdateable(input.Adapt<SysUser>()).IgnoreColumns(true).IgnoreColumns(u => new { u.Password, u.Status, u.TenantId }).ExecuteCommandAsync();
@@ -168,9 +167,6 @@ public class SysUserService : IDynamicApiController, ITransient
         // 更新域账号
         await _sysUserLdapService.AddUserLdap(user.TenantId!.Value, user.Id, user.Account, input.DomainAccount);
 
-        // 清除用户状态
-        _userManager.Remove(input.Id);
-
         // 发布更新用户事件
         await _eventPublisher.PublishAsync(UserEventTypeEnum.Update, input);
     }
@@ -183,6 +179,7 @@ public class SysUserService : IDynamicApiController, ITransient
     private async Task UpdateRoleAndExtOrg(AddUserInput input)
     {
         await GrantRole(new UserRoleInput { UserId = input.Id, RoleIdList = input.RoleIdList });
+
         await _sysUserExtOrgService.UpdateUserExtOrg(input.Id, input.ExtOrgIdList);
     }
 
@@ -228,8 +225,6 @@ public class SysUserService : IDynamicApiController, ITransient
 
         // 发布删除用户事件
         await _eventPublisher.PublishAsync(UserEventTypeEnum.Delete, input);
-
-        LazyHelper.GetService<UserManager>().Value.Remove(user.Id);
     }
 
     /// <summary>
@@ -250,10 +245,8 @@ public class SysUserService : IDynamicApiController, ITransient
     [DisplayName("更新用户基本信息")]
     public virtual async Task<int> UpdateBaseInfo(SysUser user)
     {
-        var count = await _sysUserRep.AsUpdateable(user).IgnoreColumns(u => new { u.CreateTime, u.Account, u.Password, u.AccountType, u.OrgId, u.PosId }).ExecuteCommandAsync();
-        // 清除用户状态
-        _userManager.Remove(user.Id);
-        return count;
+        return await _sysUserRep.AsUpdateable(user)
+            .IgnoreColumns(u => new { u.CreateTime, u.Account, u.Password, u.AccountType, u.OrgId, u.PosId }).ExecuteCommandAsync();
     }
 
     /// <summary>
@@ -265,12 +258,14 @@ public class SysUserService : IDynamicApiController, ITransient
     [DisplayName("设置用户状态")]
     public virtual async Task<int> SetStatus(BaseStatusInput input)
     {
-        if (_userManager.UserId == input.Id) throw Oops.Oh(ErrorCodeEnum.D1026);
+        if (_userManager.UserId == input.Id)
+            throw Oops.Oh(ErrorCodeEnum.D1026);
 
         var user = await _sysUserRep.GetByIdAsync(input.Id) ?? throw Oops.Oh(ErrorCodeEnum.D0009);
         user.ValidateIsSuperAdminAccountType(ErrorCodeEnum.D1015);
 
-        if (!Enum.IsDefined(input.Status)) throw Oops.Oh(ErrorCodeEnum.D3005);
+        if (!Enum.IsDefined(input.Status))
+            throw Oops.Oh(ErrorCodeEnum.D3005);
 
         if (input.Status != StatusEnum.Enable)
         {
@@ -284,8 +279,6 @@ public class SysUserService : IDynamicApiController, ITransient
         // 发布设置用户状态事件
         await _eventPublisher.PublishAsync(UserEventTypeEnum.SetStatus, input);
 
-        _userManager.Remove(user.Id);
-
         return rows;
     }
 
@@ -298,14 +291,16 @@ public class SysUserService : IDynamicApiController, ITransient
     [DisplayName("授权用户角色")]
     public async Task GrantRole(UserRoleInput input)
     {
+        var user = await _sysUserRep.GetByIdAsync(input.UserId) ?? throw Oops.Oh(ErrorCodeEnum.D0009);
+
         // 若角色发生改变则进行更新
         var roles = await _sysUserRoleService.GetUserRoleIdList(input.UserId);
         if (!roles.SequenceEqual(input.RoleIdList))
         {
             // 更新用户角色
             await _sysUserRoleService.GrantUserRole(input);
-            // // 强制下线账号和失效Token
-            // await OfflineAndExpireToken(user);
+            // 强制下线账号和失效Token
+            await OfflineAndExpireToken(user);
             // 发布更新用户角色事件
             await _eventPublisher.PublishAsync(UserEventTypeEnum.UpdateRole, input);
         }
@@ -416,10 +411,10 @@ public class SysUserService : IDynamicApiController, ITransient
         if (int.TryParse(sysConfig.Value, out int expirationTime) && expirationTime > 0)
         {
             var user = await _sysUserRep.GetByIdAsync(_userManager.UserId);
-
-            if (user.LastChangePasswordTime == null) return false;
-
-            if ((DateTime.Now - user.LastChangePasswordTime.Value).Days > expirationTime) return false;
+            if (user.LastChangePasswordTime == null)
+                return false;
+            if ((DateTime.Now - user.LastChangePasswordTime.Value).Days > expirationTime)
+                return false;
         }
         return true;
     }
@@ -473,19 +468,6 @@ public class SysUserService : IDynamicApiController, ITransient
     }
 
     /// <summary>
-    /// 重置用户Token版本
-    /// </summary>
-    [NonAction]
-    public void ResetTokenVersion()
-    {
-        _sysUserRep.AsUpdateable()
-            .Where(u => u.TokenVersion > int.MaxValue / 2)
-            .SetColumns(u => u.TokenVersion, 1)
-            .UpdateColumns(u => u.TokenVersion)
-            .ExecuteCommand();
-    }
-
-    /// <summary>
     /// 强制下线账号和失效Token
     /// </summary>
     /// <param name="user"></param>
@@ -496,8 +478,5 @@ public class SysUserService : IDynamicApiController, ITransient
 
         // 强制下线账号
         await _sysOnlineUserService.ForceOfflineByUserId(user.Id);
-
-        // 清除用户状态
-        _userManager.Remove(user.Id);
     }
 }

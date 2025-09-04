@@ -126,8 +126,6 @@ public class SysRoleService : IDynamicApiController, ITransient
 
         await _sysRoleRep.AsUpdateable(input.Adapt<SysRole>()).IgnoreColumns(true)
             .IgnoreColumns(u => new { u.DataScope }).ExecuteCommandAsync();
-
-        LazyHelper.GetService<UserManager>().Value.RemoveByRoleId([input.Id]);
     }
 
     /// <summary>
@@ -164,9 +162,6 @@ public class SysRoleService : IDynamicApiController, ITransient
 
         // 级联删除角色表格数据
         await _sysRoleTableService.DeleteRolTableByRoleId(sysRole.Id);
-
-        // 删除关联的用户状态
-        LazyHelper.GetService<UserManager>().Value.RemoveByRoleId([input.Id]);
     }
 
     /// <summary>
@@ -206,9 +201,6 @@ public class SysRoleService : IDynamicApiController, ITransient
 
         // 复制角色表格数据
         await _sysRoleTableService.CopyRolTableByRoleId(input.Id, newRoleId);
-
-        // 清除关联用户状态
-        LazyHelper.GetService<UserManager>().Value.RemoveByRoleId([newRoleId]);
     }
 
     /// <summary>
@@ -221,8 +213,18 @@ public class SysRoleService : IDynamicApiController, ITransient
     {
         if (input.MenuIdList == null || input.MenuIdList.Count < 1) return;
 
+        //// 将父节点为0的菜单排除，防止前端全选异常
+        //var pMenuIds = await _sysRoleRep.ChangeRepository<SqlSugarRepository<SysMenu>>().AsQueryable().Where(u => input.MenuIdList.Contains(u.Id) && u.Pid == 0).ToListAsync(u => u.Id);
+        //var menuIds = input.MenuIdList.Except(pMenuIds); // 差集
+        //await _sysRoleMenuService.GrantRoleMenu(new RoleMenuInput()
+        //{
+        //    Id = input.Id,
+        //    MenuIdList = menuIds.ToList()
+        //});
+
         await _sysRoleMenuService.GrantRoleMenu(input);
-        LazyHelper.GetService<UserManager>().Value.RemoveByRoleId([input.Id]);
+
+        await ClearUserApiCache(input.Id);
     }
 
     /// <summary>
@@ -267,7 +269,7 @@ public class SysRoleService : IDynamicApiController, ITransient
                         var grantOrgIdList = input.OrgIdList;
                         if (grantOrgIdList.Count > 0)
                         {
-                            var orgIdList = _userManager.OrgIds;
+                            var orgIdList = await _sysOrgService.GetUserOrgIdList();
                             if (orgIdList.Count < 1) throw Oops.Oh(ErrorCodeEnum.D1016);
                             if (!grantOrgIdList.All(u => orgIdList.Any(c => c == u))) throw Oops.Oh(ErrorCodeEnum.D1016);
                         }
@@ -283,8 +285,6 @@ public class SysRoleService : IDynamicApiController, ITransient
         role.DataScope = (DataScopeEnum)dataScope;
         await _sysRoleRep.AsUpdateable(role).UpdateColumns(u => new { u.DataScope }).ExecuteCommandAsync();
         await _sysRoleOrgService.GrantRoleOrg(input);
-
-        LazyHelper.GetService<UserManager>().Value.RemoveByRoleId([input.Id]);
     }
 
     /// <summary>
@@ -296,8 +296,8 @@ public class SysRoleService : IDynamicApiController, ITransient
     [DisplayName("授权角色接口")]
     public async Task GrantApi(RoleApiInput input)
     {
+        await ClearUserApiCache(input.Id);
         await _sysRoleApiService.GrantRoleApi(input);
-        LazyHelper.GetService<UserManager>().Value.RemoveByRoleId([input.Id]);
     }
 
     /// <summary>
@@ -310,10 +310,6 @@ public class SysRoleService : IDynamicApiController, ITransient
     public async Task GrantUser(RoleUserInput input)
     {
         await _sysUserRoleService.GrantRoleUser(input);
-
-        // 清除关联用户状态
-        var userManager = LazyHelper.GetService<UserManager>().Value;
-        foreach (var userId in input.UserIdList) userManager.Remove(userId);
     }
 
     /// <summary>
@@ -326,15 +322,10 @@ public class SysRoleService : IDynamicApiController, ITransient
     {
         if (!Enum.IsDefined(input.Status)) throw Oops.Oh(ErrorCodeEnum.D3005);
 
-        var result = await _sysRoleRep.AsUpdateable()
-            .SetColumns(u => u.Status, input.Status)
+        return await _sysRoleRep.AsUpdateable()
+            .SetColumns(u => u.Status == input.Status)
             .Where(u => u.Id == input.Id)
             .ExecuteCommandAsync();
-
-        // 清除关联用户状态
-        LazyHelper.GetService<UserManager>().Value.RemoveByRoleId([input.Id]);
-
-        return result;
     }
 
     /// <summary>
@@ -374,7 +365,7 @@ public class SysRoleService : IDynamicApiController, ITransient
     /// <param name="input"></param>
     /// <returns></returns>
     [DisplayName("根据角色Id获取菜单Id集合")]
-    public async Task<List<long>> GetOwnMenuList([FromQuery] RoleInput input)
+    public async Task<List<long>> GetOwnMenuList([FromQuery] BaseIdInput input)
     {
         return await _sysRoleMenuService.GetRoleMenuIdList(new List<long> { input.Id });
     }
@@ -385,7 +376,7 @@ public class SysRoleService : IDynamicApiController, ITransient
     /// <param name="input"></param>
     /// <returns></returns>
     [DisplayName("根据角色Id获取机构Id集合")]
-    public async Task<List<long>> GetOwnOrgList([FromQuery] RoleInput input)
+    public async Task<List<long>> GetOwnOrgList([FromQuery] BaseIdInput input)
     {
         return await _sysRoleOrgService.GetRoleOrgIdList(new List<long> { input.Id });
     }
@@ -396,10 +387,91 @@ public class SysRoleService : IDynamicApiController, ITransient
     /// <param name="input"></param>
     /// <returns></returns>
     [DisplayName("获取角色接口黑名单集合")]
-    public async Task<List<string>> GetRoleApiList([FromQuery] RoleInput input)
+    public async Task<List<string>> GetRoleApiList([FromQuery] BaseIdInput input)
     {
         return await _sysRoleApiService.GetRoleApiList(new List<long> { input.Id });
+
+        //var roleButtons = await GetRoleButtonList(new List<long> { input.Id });
+        //return roleApis.Union(roleButtons).ToList();
     }
+
+    /// <summary>
+    /// 获取用户接口集合 🔖
+    /// </summary>
+    /// <returns></returns>
+    [DisplayName("获取用户接口集合")]
+    public async Task<List<List<string>>> GetUserApiList()
+    {
+        var userId = _userManager.UserId;
+        var apiList = _sysCacheService.Get<List<List<string>>>(CacheConst.KeyUserApi + userId);
+        if (apiList != null) return apiList;
+
+        apiList = [[], []];
+        // 所有按钮权限集合
+        var allButtonList = await GetButtonList();
+        // 超管账号获取所有接口
+        if (_userManager.SuperAdmin)
+        {
+            var allApiList = _sysCommonService.GetApiList();
+            foreach (var apiOutput in allApiList)
+            {
+                foreach (var controller in apiOutput.Children)
+                    apiList[0].AddRange(controller.Children.Select(u => u.Route));
+            }
+
+            // 接口没有对应的按钮权限集合
+            var diffButtonList = allButtonList.Except(apiList[0]).ToList(); // 差集
+            apiList[0].AddRange(diffButtonList);
+        }
+        else
+        {
+            // 当前账号所有角色集合
+            var roleIdList = await _sysUserRoleService.GetUserRoleIdList(_userManager.UserId);
+            // 已有按钮权限集合
+            var menuIdList = await _sysRoleMenuService.GetRoleMenuIdList(roleIdList);
+            apiList[0] = await GetButtonList(menuIdList, false);
+
+            // 未有按钮权限集合（放到接口黑名单里面）
+            apiList[1] = allButtonList.Except(apiList[0]).ToList(); // 差集
+            // 接口黑名单集合
+            var roleApiList = await _sysRoleApiService.GetRoleApiList(roleIdList);
+            apiList[1].AddRange(roleApiList);
+        }
+
+        // 排序接口名称
+        apiList[0].Sort();
+        apiList[1].Sort();
+        _sysCacheService.Set(CacheConst.KeyUserApi + userId, apiList, TimeSpan.FromDays(7)); // 缓存7天
+        return apiList;
+    }
+
+    ///// <summary>
+    ///// 获取用户按钮权限集合
+    ///// </summary>
+    ///// <returns></returns>
+    //[NonAction]
+    //public async Task<List<string>> GetUserButtonList()
+    //{
+    //    var menuIdList = new List<long>();
+    //    if (!_userManager.SuperAdmin)
+    //    {
+    //        var roleIdList = await _sysUserRoleService.GetUserRoleIdList(_userManager.UserId);
+    //        menuIdList = await _sysRoleMenuService.GetRoleMenuIdList(roleIdList);
+    //    }
+    //    return await GetButtonList(menuIdList);
+    //}
+
+    ///// <summary>
+    ///// 获取角色按钮权限集合
+    ///// </summary>
+    ///// <param name="roleIds"></param>
+    ///// <returns></returns>
+    //[NonAction]
+    //public async Task<List<string>> GetRoleButtonList(List<long> roleIds)
+    //{
+    //    var menuIdList = await _sysRoleMenuService.GetRoleMenuIdList(roleIds);
+    //    return await GetButtonList(menuIdList);
+    //}
 
     /// <summary>
     /// 根据菜单Id集合获取按钮集合
@@ -413,7 +485,21 @@ public class SysRoleService : IDynamicApiController, ITransient
             .WhereIF(menuIds != null && menuIds.Count > 0, u => menuIds.Contains(u.Id))
             .WhereIF(!isAll, u => u.Status == StatusEnum.Enable)
             .Where(u => u.Type == MenuTypeEnum.Btn)
-            .Select(u => u.Permission)
-            .ToListAsync();
+            .Select(u => u.Permission).ToListAsync();
+    }
+
+    /// <summary>
+    /// 删除与该角色相关的用户接口缓存
+    /// </summary>
+    /// <param name="roleId"></param>
+    /// <returns></returns>
+    [NonAction]
+    public async Task ClearUserApiCache(long roleId)
+    {
+        var userIdList = await _sysUserRoleService.GetUserIdList(roleId);
+        foreach (var userId in userIdList)
+        {
+            _sysCacheService.Remove(CacheConst.KeyUserApi + userId);
+        }
     }
 }

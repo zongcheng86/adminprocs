@@ -78,6 +78,7 @@ public class SysPosService : IDynamicApiController, ITransient
     public async Task AddPos(AddPosInput input)
     {
         if (await _sysPosRep.IsAnyAsync(u => u.Name == input.Name && u.Code == input.Code)) throw Oops.Oh(ErrorCodeEnum.D6000);
+
         await _sysPosRep.InsertAsync(input.Adapt<SysPos>());
     }
 
@@ -96,7 +97,6 @@ public class SysPosService : IDynamicApiController, ITransient
         if (!_userManager.SuperAdmin && sysPos.CreateUserId != _userManager.UserId) throw Oops.Oh(ErrorCodeEnum.D6002);
 
         await _sysPosRep.AsUpdateable(input.Adapt<SysPos>()).IgnoreColumns(true).ExecuteCommandAsync();
-        LazyHelper.GetService<UserManager>().Value.RemoveByPosId([input.Id]);
     }
 
     /// <summary>
@@ -121,7 +121,6 @@ public class SysPosService : IDynamicApiController, ITransient
         if (hasExtPosEmp) throw Oops.Oh(ErrorCodeEnum.D6001);
 
         await _sysPosRep.DeleteByIdAsync(input.Id);
-        LazyHelper.GetService<UserManager>().Value.RemoveByPosId([input.Id]);
     }
 
     /// <summary>

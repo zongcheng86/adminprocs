@@ -6,45 +6,16 @@
 
 using Microsoft.AspNetCore.Http;
 
-namespace Admin.NET.Application;
+namespace Admin.NET.Application.Service.App;
 
-/// <summary>
-/// 业务层用户状态管理
-/// </summary>
-/// <param name="sysCacheService"></param>
-/// <param name="httpContextAccessor"></param>
-public class AppUserManager(
-    SysCacheService sysCacheService,
-    IHttpContextAccessor httpContextAccessor)
-    : UserManager(sysCacheService, httpContextAccessor), IUserManagerExtProps
+public class AppUserManager : UserManager
 {
-    /// <summary>
-    /// 工号
-    /// </summary>
-    public string JobNum => base.GetExtProp<string>(nameof(JobNum));
+    private readonly IHttpContextAccessor _httpContextAccessor;
 
-    /// <summary>
-    /// 最新登录Ip
-    /// </summary>
-    public string LastLoginIp => base.GetExtProp<string>(nameof(LastLoginIp));
-
-    /// <summary>
-    /// 最新登录Ip
-    /// </summary>
-    public string LastLoginDevice => base.GetExtProp<string>(nameof(LastLoginDevice));
-
-    /// <summary>
-    /// 初始化扩展属性
-    /// </summary>
-    /// <param name="user"></param>
-    /// <returns></returns>
-    public Dictionary<string, object> GetInitExtProps(SysUser user)
+    public AppUserManager(IHttpContextAccessor httpContextAccessor) : base(httpContextAccessor)
     {
-        return new()
-        {
-            { nameof(JobNum), user.JobNum },
-            { nameof(LastLoginIp), user.LastLoginIp },
-            { nameof(LastLoginDevice), user.LastLoginDevice },
-        };
+        _httpContextAccessor = httpContextAccessor;
     }
+
+    // 扩展属性
 }

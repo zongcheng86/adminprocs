@@ -15,14 +15,12 @@ public class ElasticSearchLoggingWriter : IDatabaseLoggingWriter, IDisposable
 {
     private readonly IServiceScope _serviceScope;
     private readonly ElasticsearchClient _esClient;
-    private readonly SysCacheService _sysCacheService;
     private readonly SysConfigService _sysConfigService;
 
     public ElasticSearchLoggingWriter(IServiceScopeFactory scopeFactory)
     {
         _serviceScope = scopeFactory.CreateScope();
         _esClient = _serviceScope.ServiceProvider.GetRequiredService<ElasticsearchClient>();
-        _sysCacheService = _serviceScope.ServiceProvider.GetRequiredService<SysCacheService>();
         _sysConfigService = _serviceScope.ServiceProvider.GetRequiredService<SysConfigService>();
     }
 
@@ -42,21 +40,20 @@ public class ElasticSearchLoggingWriter : IDatabaseLoggingWriter, IDisposable
             return;
 
         // 获取当前操作者
-        var userManager = LazyHelper.GetService<UserManager>();
         string account = "", realName = "", userId = "", tenantId = "";
         if (loggingMonitor.authorizationClaims != null)
         {
-            UserManagerDao manager = null;
             foreach (var item in loggingMonitor.authorizationClaims)
             {
-                if (item.type != ClaimConst.UserId) continue;
-                userId = item.value;
-                manager = userManager.Value.GetOrRefresh(userId);
-                break;
+                if (item.type == ClaimConst.Account)
+                    account = item.value;
+                if (item.type == ClaimConst.RealName)
+                    realName = item.value;
+                if (item.type == ClaimConst.TenantId)
+                    tenantId = item.value;
+                if (item.type == ClaimConst.UserId)
+                    userId = item.value;
             }
-            tenantId = manager?.TenantId.ToString();
-            realName = manager?.RealName;
-            account = manager?.Account;
         }
 
         string remoteIPv4 = loggingMonitor.remoteIPv4;

@@ -9,7 +9,7 @@ namespace Admin.NET.Core;
 /// <summary>
 /// Http远程服务扩展
 /// </summary>
-public static class HttpRemotesExtension
+public static class HttpRemoteExtension
 {
     private static readonly HttpRequestOptionsKey<string> HttpNameKey = new("__HTTP_CLIENT_NAME__");
     private static readonly HttpRequestOptionsKey<HttpRemoteApiAttribute> AttrKey = new(nameof(HttpRemoteApiAttribute));
@@ -23,7 +23,7 @@ public static class HttpRemotesExtension
     /// <returns></returns>
     public static IServiceCollection AddHttpRemoteClientService(this IServiceCollection services)
     {
-        var options = App.Configuration.GetSection("HttpRemotes").GetChildren().Select(u => u.Get<HttpRemoteItem>());
+        var options = App.Configuration.GetSection("HttpRemote").GetChildren().Select(u => u.Get<HttpRemoteItem>());
         foreach (var opt in options)
         {
             services.AddHttpClient(opt.HttpName, client =>

@@ -35,7 +35,6 @@ public class SysMenuService : IDynamicApiController, ITransient
     /// 获取登录菜单树 🔖
     /// </summary>
     /// <returns></returns>
-    [AllowAnonymous]
     [DisplayName("获取登录菜单树")]
     public async Task<List<MenuOutput>> GetLoginMenuTree()
     {
@@ -52,10 +51,11 @@ public class SysMenuService : IDynamicApiController, ITransient
         }
         else
         {
+            var menuIdList = await GetMenuIdList();
             var menuTree = await _sysMenuRep.AsQueryable()
                 .Where(u => u.Status == StatusEnum.Enable)
                 .OrderBy(u => new { u.OrderNo, u.Id })
-                .Distinct().ToTreeAsync(u => u.Children, u => u.Pid, 0, _userManager.MenuIds.Select(d => (object)d).ToArray());
+                .Distinct().ToTreeAsync(u => u.Children, u => u.Pid, 0, menuIdList.Select(d => (object)d).ToArray());
             DeleteBtnFromMenuTree(menuTree);
             return menuTree.Adapt<List<MenuOutput>>();
         }
@@ -99,7 +99,7 @@ public class SysMenuService : IDynamicApiController, ITransient
 
         return _userManager.SuperAdmin ?
             await _sysMenuRep.AsQueryable().OrderBy(u => new { u.OrderNo, u.Id })
-                .Distinct().ToTreeAsync(u => u.Children, u => u.Pid, 0) :
+                .Distinct().Distinct().ToTreeAsync(u => u.Children, u => u.Pid, 0) :
             await _sysMenuRep.AsQueryable().OrderBy(u => new { u.OrderNo, u.Id })
                 .Distinct().ToTreeAsync(u => u.Children, u => u.Pid, 0, menuIdList.Select(d => (object)d).ToArray());
     }
@@ -135,12 +135,7 @@ public class SysMenuService : IDynamicApiController, ITransient
         var sysMenu = input.Adapt<SysMenu>();
         CheckMenuParam(sysMenu);
 
-        var newMenuId = await _sysMenuRep.InsertReturnSnowflakeIdAsync(sysMenu);
-        // 将新增的菜单Id增加到当前账号角色菜单集合
-        await AddRoleMenuId(newMenuId);
-
-        // 菜单按钮增加了权限标识，全部用户状态都需要更新
-        if (input.Type == MenuTypeEnum.Btn) LazyHelper.GetService<UserManager>().Value.RemoveAll();
+        await _sysMenuRep.InsertAsync(sysMenu);
     }
 
     /// <summary>
@@ -152,32 +147,30 @@ public class SysMenuService : IDynamicApiController, ITransient
     [DisplayName("更新菜单")]
     public async Task UpdateMenu(UpdateMenuInput input)
     {
-        if (input.Id == input.Pid) throw Oops.Oh(ErrorCodeEnum.D4008);
+        if (input.Id == input.Pid)
+            throw Oops.Oh(ErrorCodeEnum.D4008);
 
         var isExist = input.Type != MenuTypeEnum.Btn
             ? await _sysMenuRep.IsAnyAsync(u => u.Title == input.Title && u.Type == input.Type && u.Pid == input.Pid && u.Id != input.Id)
             : await _sysMenuRep.IsAnyAsync(u => u.Pid == input.Pid && u.Permission == input.Permission && u.Id != input.Id);
-        if (isExist) throw Oops.Oh(ErrorCodeEnum.D4000);
+        if (isExist)
+            throw Oops.Oh(ErrorCodeEnum.D4000);
 
         if (!string.IsNullOrWhiteSpace(input.Name))
         {
-            if (await _sysMenuRep.IsAnyAsync(u => u.Id != input.Id && u.Name == input.Name)) throw Oops.Oh(ErrorCodeEnum.D4009);
+            if (await _sysMenuRep.IsAnyAsync(u => u.Id != input.Id && u.Name == input.Name))
+                throw Oops.Oh(ErrorCodeEnum.D4009);
         }
 
         if (input.Pid != 0)
         {
-            if (await _sysMenuRep.IsAnyAsync(u => u.Id == input.Pid && u.Type == MenuTypeEnum.Btn)) throw Oops.Oh(ErrorCodeEnum.D4010);
+            if (await _sysMenuRep.IsAnyAsync(u => u.Id == input.Pid && u.Type == MenuTypeEnum.Btn))
+                throw Oops.Oh(ErrorCodeEnum.D4010);
         }
 
         // 校验菜单参数
         var sysMenu = input.Adapt<SysMenu>();
         CheckMenuParam(sysMenu);
-
-        // 菜单按钮增加了权限标识，全部用户状态都需要更新
-        if (input.Type == MenuTypeEnum.Btn || await _sysMenuRep.IsAnyAsync(u => u.Id == input.Id && u.Type == MenuTypeEnum.Btn))
-        {
-            LazyHelper.GetService<UserManager>().Value.RemoveAll();
-        }
 
         await _sysMenuRep.AsUpdateable(sysMenu).ExecuteCommandAsync();
     }
@@ -202,9 +195,6 @@ public class SysMenuService : IDynamicApiController, ITransient
 
         // 级联删除用户收藏菜单
         await _sysUserMenuService.DeleteMenuList(menuIdList);
-
-        // 删除菜单全部数据都需要更新
-        if (menuTreeList.Any(u => u.Type == MenuTypeEnum.Btn)) LazyHelper.GetService<UserManager>().Value.RemoveAll();
     }
 
     /// <summary>
@@ -213,11 +203,11 @@ public class SysMenuService : IDynamicApiController, ITransient
     /// <param name="input"></param>
     /// <returns></returns>
     [DisplayName("设置菜单状态")]
-    public async Task<bool> SetStatus(BaseStatusInput input)
+    public async Task<int> SetStatus(BaseStatusInput input)
     {
         var menu = await _sysMenuRep.GetByIdAsync(input.Id) ?? throw Oops.Oh(ErrorCodeEnum.D1002);
-        if (menu.Type == MenuTypeEnum.Btn) LazyHelper.GetService<UserManager>().Value.RemoveAll();
-        return await _sysMenuRep.UpdateAsync(u => new() { Status = input.Status }, u => u.Id == input.Id);
+        menu.Status = input.Status;
+        return await _sysMenuRep.AsUpdateable(menu).UpdateColumns(u => new { u.Status }).ExecuteCommandAsync();
     }
 
     /// <summary>
@@ -259,16 +249,5 @@ public class SysMenuService : IDynamicApiController, ITransient
     {
         var roleIdList = await _sysUserRoleService.GetUserRoleIdList(_userManager.UserId);
         return await _sysRoleMenuService.GetRoleMenuIdList(roleIdList);
-    }
-
-    /// <summary>
-    /// 当前账号增加菜单后更新对应角色菜单集合
-    /// </summary>
-    /// <returns></returns>
-    private async Task AddRoleMenuId(long menuId)
-    {
-        if (_userManager.SuperAdmin) return;
-        await _sysRoleMenuService.GrantRoleMenu(new RoleMenuInput { Id = _userManager.RoleIds[0], MenuIdList = [menuId] }, false);
-        LazyHelper.GetService<UserManager>().Value.RemoveByRoleId([_userManager.RoleIds[0]]);
     }
 }

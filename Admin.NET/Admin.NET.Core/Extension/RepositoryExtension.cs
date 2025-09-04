@@ -370,75 +370,16 @@ public static class RepositoryExtension
         //});
     }
 
-    #region 忽略租户
-
-    /// <summary>
-    /// 忽略租户
-    /// </summary>
-    /// <param name="queryable"></param>
-    /// <param name="ignore">是否忽略 默认true</param>
-    /// <returns> </returns>
-    public static ISugarQueryable<T> IgnoreTenant<T>(this ISugarQueryable<T> queryable, bool ignore = true)
-    {
-        return ignore ? queryable.ClearFilter<ITenantIdFilter>() : queryable;
-    }
-
-    /// <summary>
-    /// 忽略租户
-    /// </summary>
-    /// <param name="queryable"></param>
-    /// <param name="ignore">是否忽略 默认true</param>
-    /// <returns> </returns>
-    public static ISugarQueryable<T, T2> IgnoreTenant<T, T2>(this ISugarQueryable<T, T2> queryable, bool ignore = true)
-    {
-        return ignore ? queryable.ClearFilter<ITenantIdFilter>() : queryable;
-    }
-
-    /// <summary>
-    /// 忽略租户
-    /// </summary>
-    /// <param name="queryable"></param>
-    /// <param name="ignore">是否忽略 默认true</param>
-    /// <returns> </returns>
-    public static ISugarQueryable<T, T2, T3> IgnoreTenant<T, T2, T3>(this ISugarQueryable<T, T2, T3> queryable, bool ignore = true)
-    {
-        return ignore ? queryable.ClearFilter<ITenantIdFilter>() : queryable;
-    }
-
-    /// <summary>
-    /// 忽略租户
-    /// </summary>
-    /// <param name="queryable"></param>
-    /// <param name="ignore">是否忽略 默认true</param>
-    /// <returns> </returns>
-    public static ISugarQueryable<T, T2, T3, T4> IgnoreTenant<T, T2, T3, T4>(this ISugarQueryable<T, T2, T3, T4> queryable, bool ignore = true)
-    {
-        return ignore ? queryable.ClearFilter<ITenantIdFilter>() : queryable;
-    }
-
-    /// <summary>
-    /// 忽略租户
-    /// </summary>
-    /// <param name="queryable"></param>
-    /// <param name="ignore">是否忽略 默认true</param>
-    /// <returns> </returns>
-    public static ISugarQueryable<T, T2, T3, T4, T5> IgnoreTenant<T, T2, T3, T4, T5>(this ISugarQueryable<T, T2, T3, T4, T5> queryable, bool ignore = true)
-    {
-        return ignore ? queryable.ClearFilter<ITenantIdFilter>() : queryable;
-    }
-
-    /// <summary>
-    /// 忽略租户
-    /// </summary>
-    /// <param name="queryable"></param>
-    /// <param name="ignore">是否忽略 默认true</param>
-    /// <returns> </returns>
-    public static ISugarQueryable<T, T2, T3, T4, T5, T6> IgnoreTenant<T, T2, T3, T4, T5, T6>(this ISugarQueryable<T, T2, T3, T4, T5, T6> queryable, bool ignore = true)
-    {
-        return ignore ? queryable.ClearFilter<ITenantIdFilter>() : queryable;
-    }
-
-    #endregion 忽略租户
+    ///// <summary>
+    ///// 忽略租户
+    ///// </summary>
+    ///// <param name="queryable"></param>
+    ///// <param name="ignore">是否忽略 默认true</param>
+    ///// <returns> </returns>
+    //public static ISugarQueryable<T> IgnoreTenant<T>(this ISugarQueryable<T> queryable, bool ignore = true)
+    //{
+    //    return ignore ? queryable.ClearFilter<ITenantIdFilter>() : queryable;
+    //}
 
     /// <summary>
     /// 只更新某些列

@@ -39,7 +39,7 @@ public class SysUserRoleService : ITransient
         await _sysUserRoleRep.InsertRangeAsync(userRoles);
 
         // 清除缓存
-        _sysCacheService.Remove(CacheConst.KeyUserManager + input.UserId);
+        _sysCacheService.Remove(CacheConst.KeyUserApi + input.UserId);
     }
 
     /// <summary>
@@ -57,6 +57,12 @@ public class SysUserRoleService : ITransient
             RoleId = input.Id
         }).ToList();
         await _sysUserRoleRep.InsertRangeAsync(userRoles);
+
+        // 清除缓存
+        foreach (var userId in input.UserIdList)
+        {
+            _sysCacheService.Remove(CacheConst.KeyUserApi + userId);
+        }
     }
 
     /// <summary>
@@ -66,10 +72,18 @@ public class SysUserRoleService : ITransient
     /// <returns></returns>
     public async Task DeleteUserRoleByRoleId(long roleId)
     {
-        await _sysUserRoleRep.DeleteAsync(u => u.RoleId == roleId);
+        var userIdList = await _sysUserRoleRep.AsQueryable()
+            .Where(u => u.RoleId == roleId)
+            .Select(u => u.UserId)
+            .ToListAsync();
 
-        // 清除关联用户状态
-        LazyHelper.GetService<UserManager>().Value.RemoveByRoleId([roleId]);
+        // 清除缓存
+        foreach (var userId in userIdList)
+        {
+            _sysCacheService.Remove(CacheConst.KeyUserApi + userId);
+        }
+
+        await _sysUserRoleRep.DeleteAsync(u => u.RoleId == roleId);
     }
 
     /// <summary>
@@ -81,8 +95,8 @@ public class SysUserRoleService : ITransient
     {
         await _sysUserRoleRep.DeleteAsync(u => u.UserId == userId);
 
-        // 清除关联用户状态
-        LazyHelper.GetService<UserManager>().Value.Remove(userId);
+        // 清除缓存
+        _sysCacheService.Remove(CacheConst.KeyUserApi + userId);
     }
 
     /// <summary>

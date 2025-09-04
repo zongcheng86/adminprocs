@@ -7,15 +7,17 @@
 namespace Admin.NET.Core;
 
 /// <summary>
-/// 系统每日作业任务（每天 00:00:00 执行）
+/// 清理日志作业任务（每天 00:00:00 执行）
 /// </summary>
-[JobDetail("job_sys_daily", Description = "系统每日作业任务", GroupName = "default", Concurrent = false)]
-[Daily(TriggerId = "trigger_sys_daily", Description = "系统每日作业任务")]
-public class SysDailyJob(IServiceScopeFactory serviceScopeFactory) : IJob
+[JobDetail("sys_job_log", Description = "清理操作日志", GroupName = "default", Concurrent = false)]
+[Daily(TriggerId = "sys_trigger_log", Description = "清理操作日志")]
+public class SysLogJob(IServiceScopeFactory serviceScopeFactory) : IJob
 {
+    private readonly IServiceScopeFactory _serviceScopeFactory = serviceScopeFactory;
+
     public async Task ExecuteAsync(JobExecutingContext context, CancellationToken stoppingToken)
     {
-        using var serviceScope = serviceScopeFactory.CreateScope();
+        using var serviceScope = _serviceScopeFactory.CreateScope();
 
         var db = serviceScope.ServiceProvider.GetRequiredService<ISqlSugarClient>().CopyNew();
         var sysConfigService = serviceScope.ServiceProvider.GetRequiredService<SysConfigService>();
@@ -28,8 +30,6 @@ public class SysDailyJob(IServiceScopeFactory serviceScopeFactory) : IJob
         await db.Deleteable<SysLogOp>().Where(u => u.CreateTime < DateTime.Now.AddDays(-daysAgo)).ExecuteCommandAsync(stoppingToken);
         // 删除差异日志
         await db.Deleteable<SysLogDiff>().Where(u => u.CreateTime < DateTime.Now.AddDays(-daysAgo)).ExecuteCommandAsync(stoppingToken);
-        // 删除请求日志
-        await db.Deleteable<SysLogHttp>().Where(u => u.CreateTime < DateTime.Now.AddDays(-daysAgo)).ExecuteCommandAsync(stoppingToken);
         // 删除作业触发器运行记录
         await db.Deleteable<SysJobTriggerRecord>().Where(u => u.CreatedTime < DateTime.Now.AddDays(-daysAgo)).ExecuteCommandAsync(stoppingToken);
 
@@ -39,11 +39,5 @@ public class SysDailyJob(IServiceScopeFactory serviceScopeFactory) : IJob
         Console.WriteLine(message);
         Log.Information(message);
         Console.ForegroundColor = originColor;
-
-        // 重置用户Token版本号
-        serviceScope.ServiceProvider.GetRequiredService<SysUserService>().ResetTokenVersion();
-        message = $"【启动任务】重置用户Token版本号 {DateTime.Now}";
-        Console.WriteLine(message);
-        Log.Information(message);
     }
 }

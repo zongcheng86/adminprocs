@@ -179,7 +179,6 @@ public class SysDbBackupService : IDynamicApiController, ITransient
     /// <param name="fileName">备份文件名</param>
     [ApiDescriptionSettings(Name = "Download"), HttpGet]
     [DisplayName("下载备份")]
-    [AllowAnonymous]
     [NonUnify]
     public IActionResult Download(string fileName)
     {

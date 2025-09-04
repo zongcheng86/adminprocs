@@ -4,6 +4,8 @@
 //
 // 不得利用本项目从事危害国家安全、扰乱社会秩序、侵犯他人合法权益等法律法规禁止的活动！任何基于本项目二次开发而产生的一切法律纠纷和责任，我们不承担任何责任！
 
+using Furion.Shapeless;
+
 namespace Admin.NET.Core;
 
 /// <summary>
@@ -11,16 +13,13 @@ namespace Admin.NET.Core;
 /// </summary>
 public class DatabaseLoggingWriter : IDatabaseLoggingWriter, IDisposable
 {
+    private readonly IServiceScope _serviceScope;
+    private readonly IEventPublisher _eventPublisher;
     private readonly ILogger<DatabaseLoggingWriter> _logger;
     private readonly SysConfigService _sysConfigService;
-    private readonly IEventPublisher _eventPublisher;
-    private readonly IServiceScope _serviceScope;
     private readonly SqlSugarScopeProvider _db;
 
-    public DatabaseLoggingWriter(
-        IServiceScopeFactory serviceScopeFactory,
-        ILogger<DatabaseLoggingWriter> logger,
-        IEventPublisher eventPublisher)
+    public DatabaseLoggingWriter(IServiceScopeFactory serviceScopeFactory, IEventPublisher eventPublisher, ILogger<DatabaseLoggingWriter> logger)
     {
         _serviceScope = serviceScopeFactory.CreateScope();
         _sysConfigService = _serviceScope.ServiceProvider.GetRequiredService<SysConfigService>();
@@ -95,24 +94,33 @@ public class DatabaseLoggingWriter : IDatabaseLoggingWriter, IDisposable
             return;
         }
 
+        var loggingMonitor = JSON.Deserialize<dynamic>(jsonStr);
         // 获取当前操作者
-        var loggingMonitor = JSON.Deserialize<LoggingMonitorDto>(jsonStr);
-        var userInfo = GetUserInfo(loggingMonitor);
+        string account = "", realName = "", userId = "", tenantId = "";
+        if (loggingMonitor.authorizationClaims != null)
+        {
+            var authDict = (loggingMonitor.authorizationClaims as IEnumerable<dynamic>)!.ToDictionary(u => u.type.ToString(), u => u.value.ToString());
+            account = authDict?.GetValueOrDefault(ClaimConst.Account);
+            realName = authDict?.GetValueOrDefault(ClaimConst.RealName);
+            tenantId = authDict?.GetValueOrDefault(ClaimConst.TenantId);
+            userId = authDict?.GetValueOrDefault(ClaimConst.UserId);
+        }
 
         // 优先获取 X-Forwarded-For 头部信息携带的IP地址（如nginx代理配置转发）
-        var reqHeaders = loggingMonitor.RequestHeaders.ToDictionary(u => u.Key, u => u.Value);
-        var remoteIPv4 = reqHeaders.GetValueOrDefault("X-Forwarded-For")?.ToString();
+        var remoteIPv4 = ((JArray)loggingMonitor.requestHeaders).OfType<JObject>()
+            .FirstOrDefault(header => (string)header["key"] == "X-Forwarded-For")?["value"]?.ToString();
 
         // 获取IP地理位置
-        if (string.IsNullOrEmpty(remoteIPv4)) remoteIPv4 = loggingMonitor.RemoteIPv4;
+        if (string.IsNullOrEmpty(remoteIPv4))
+            remoteIPv4 = loggingMonitor.remoteIPv4;
         (string ipLocation, double? longitude, double? latitude) = CommonHelper.GetIpAddress(remoteIPv4);
 
         // 获取设备信息
-        var os = "";
         var browser = "";
-        if (loggingMonitor.UserAgent != null)
+        var os = "";
+        if (loggingMonitor.userAgent != null)
         {
-            var client = Parser.GetDefault().Parse(loggingMonitor.UserAgent);
+            var client = Parser.GetDefault().Parse(loggingMonitor.userAgent.ToString());
             browser = $"{client.UA.Family} {client.UA.Major}.{client.UA.Minor} / {client.Device.Family}";
             os = $"{client.OS.Family} {client.OS.Major} {client.OS.Minor}";
         }
@@ -120,118 +128,118 @@ public class DatabaseLoggingWriter : IDatabaseLoggingWriter, IDisposable
         // 捕捉异常，否则会由于 unhandled exception 导致程序崩溃
         try
         {
-            var logEntity = new SysLogOp
-            {
-                ControllerName = loggingMonitor.DisplayName,
-                ActionName = loggingMonitor.ActionTypeName,
-                DisplayTitle = loggingMonitor.DisplayTitle,
-                Status = loggingMonitor.ReturnInformation?.HttpStatusCode?.ToString(),
-                RemoteIp = remoteIPv4,
-                Location = ipLocation,
-                Longitude = longitude,
-                Latitude = latitude,
-                Browser = browser,
-                Os = os,
-                Elapsed = loggingMonitor.TimeOperationElapsedMilliseconds,
-                Message = logMsg.Message,
-                HttpMethod = loggingMonitor.HttpMethod,
-                RequestUrl = loggingMonitor.RequestUrl,
-                RequestParam = loggingMonitor.Parameters is { Count: > 0 } ? JSON.Serialize(loggingMonitor.Parameters[0].Value) : null,
-                ReturnResult = loggingMonitor.ReturnInformation?.Value != null ? JSON.Serialize(loggingMonitor.ReturnInformation?.Value) : null,
-                Exception = loggingMonitor.Exception == null ? JSON.Serialize(logMsg.Exception) : JSON.Serialize(loggingMonitor.Exception),
-                LogDateTime = logMsg.LogDateTime,
-                EventId = logMsg.EventId.Id,
-                ThreadId = logMsg.ThreadId,
-                TraceId = logMsg.TraceId,
-                Account = userInfo.Account,
-                RealName = userInfo.RealName,
-                CreateUserId = userInfo.UserId,
-                CreateUserName = userInfo.RealName,
-                TenantId = userInfo.TenantId,
-                LogLevel = logMsg.LogLevel,
-            };
-
             // 记录异常日志-发送邮件
-            if (logMsg.Exception != null || loggingMonitor.Exception != null)
+            if (logMsg.Exception != null || loggingMonitor.exception != null)
             {
-                await _db.Insertable(logEntity.Adapt<SysLogEx>()).ExecuteCommandAsync();
+                await _db.Insertable(new SysLogEx
+                {
+                    ControllerName = loggingMonitor.controllerName,
+                    ActionName = loggingMonitor.actionTypeName,
+                    DisplayTitle = loggingMonitor.displayTitle,
+                    Status = loggingMonitor.returnInformation?.httpStatusCode,
+                    RemoteIp = remoteIPv4,
+                    Location = ipLocation,
+                    Longitude = longitude,
+                    Latitude = latitude,
+                    Browser = browser, // loggingMonitor.userAgent,
+                    Os = os, // loggingMonitor.osDescription + " " + loggingMonitor.osArchitecture,
+                    Elapsed = loggingMonitor.timeOperationElapsedMilliseconds,
+                    LogDateTime = logMsg.LogDateTime,
+                    Account = account,
+                    RealName = realName,
+                    HttpMethod = loggingMonitor.httpMethod,
+                    RequestUrl = loggingMonitor.requestUrl,
+                    RequestParam = (loggingMonitor.parameters == null || loggingMonitor.parameters.Count == 0) ? null : JSON.Serialize(loggingMonitor.parameters[0].value),
+                    ReturnResult = loggingMonitor.returnInformation == null ? null : JSON.Serialize(loggingMonitor.returnInformation),
+                    EventId = logMsg.EventId.Id,
+                    ThreadId = logMsg.ThreadId,
+                    TraceId = logMsg.TraceId,
+                    Exception = JSON.Serialize(loggingMonitor.exception),
+                    Message = logMsg.Message,
+                    CreateUserId = string.IsNullOrWhiteSpace(userId) ? 0 : long.Parse(userId),
+                    TenantId = string.IsNullOrWhiteSpace(tenantId) ? 0 : long.Parse(tenantId),
+                    LogLevel = logMsg.LogLevel
+                }).ExecuteCommandAsync();
+
                 // 将异常日志发送到邮件
-                await _eventPublisher.PublishAsync(CommonConst.SendErrorMail, logMsg.Exception ?? loggingMonitor.Exception);
+                await _eventPublisher.PublishAsync(CommonConst.SendErrorMail, logMsg.Exception ?? loggingMonitor.exception);
+
                 return;
             }
 
             // 记录访问日志-登录退出
-            if (loggingMonitor.ActionName == "login" || loggingMonitor.ActionName == "loginPhone" || loggingMonitor.ActionName == "logout")
+            if (loggingMonitor.actionName == "login" || loggingMonitor.actionName == "loginPhone" || loggingMonitor.actionName == "logout")
             {
-                await _db.Insertable(logEntity.Adapt<SysLogVis>()).ExecuteCommandAsync();
+                if (loggingMonitor.actionName != "logout")
+                {
+                    dynamic para = Clay.Parse((loggingMonitor.parameters == null) ? null : JSON.Serialize(loggingMonitor.parameters[0].value));
+                    if (loggingMonitor.actionName == "login")
+                        account = para.account;
+                    else if (loggingMonitor.actionName == "loginPhone")
+                        account = para.phone;
+                }
+
+                await _db.Insertable(new SysLogVis
+                {
+                    ControllerName = loggingMonitor.displayName,
+                    ActionName = loggingMonitor.actionTypeName,
+                    DisplayTitle = loggingMonitor.displayTitle,
+                    Status = loggingMonitor.returnInformation?.httpStatusCode,
+                    RemoteIp = remoteIPv4,
+                    Location = ipLocation,
+                    Longitude = longitude,
+                    Latitude = latitude,
+                    Browser = browser, // loggingMonitor.userAgent,
+                    Os = os, // loggingMonitor.osDescription + " " + loggingMonitor.osArchitecture,
+                    Elapsed = loggingMonitor.timeOperationElapsedMilliseconds,
+                    LogDateTime = logMsg.LogDateTime,
+                    Account = account,
+                    RealName = realName,
+                    CreateUserId = string.IsNullOrWhiteSpace(userId) ? 0 : long.Parse(userId),
+                    TenantId = string.IsNullOrWhiteSpace(tenantId) ? 0 : long.Parse(tenantId),
+                    LogLevel = logMsg.LogLevel
+                }).ExecuteCommandAsync();
                 return;
             }
 
             // 记录操作日志
             if (!await _sysConfigService.GetConfigValueByCode<bool>(ConfigConst.SysOpLog)) return;
-            await _db.Insertable(logEntity.Adapt<SysLogOp>()).ExecuteCommandAsync();
+            await _db.Insertable(new SysLogOp
+            {
+                ControllerName = loggingMonitor.controllerName,
+                ActionName = loggingMonitor.actionTypeName,
+                DisplayTitle = loggingMonitor.displayTitle,
+                Status = loggingMonitor.returnInformation?.httpStatusCode,
+                RemoteIp = remoteIPv4,
+                Location = ipLocation,
+                Longitude = longitude,
+                Latitude = latitude,
+                Browser = browser, // loggingMonitor.userAgent,
+                Os = os, // loggingMonitor.osDescription + " " + loggingMonitor.osArchitecture,
+                Elapsed = loggingMonitor.timeOperationElapsedMilliseconds,
+                LogDateTime = logMsg.LogDateTime,
+                Account = account,
+                RealName = realName,
+                HttpMethod = loggingMonitor.httpMethod,
+                RequestUrl = loggingMonitor.requestUrl,
+                RequestParam = (loggingMonitor.parameters == null || loggingMonitor.parameters.Count == 0) ? null : JSON.Serialize(loggingMonitor.parameters[0].value),
+                ReturnResult = loggingMonitor.returnInformation == null ? null : JSON.Serialize(loggingMonitor.returnInformation),
+                EventId = logMsg.EventId.Id,
+                ThreadId = logMsg.ThreadId,
+                TraceId = logMsg.TraceId,
+                Exception = loggingMonitor.exception == null ? null : JSON.Serialize(loggingMonitor.exception),
+                Message = logMsg.Message,
+                CreateUserId = string.IsNullOrWhiteSpace(userId) ? 0 : long.Parse(userId),
+                TenantId = string.IsNullOrWhiteSpace(tenantId) ? 0 : long.Parse(tenantId),
+                LogLevel = logMsg.LogLevel
+            }).ExecuteCommandAsync();
 
             await Task.Delay(50); // 延迟 0.05 秒写入数据库，有效减少高频写入数据库导致死锁问题
         }
         catch (Exception ex)
         {
             _logger.LogError(ex, "操作日志入库");
-            // 将异常日志发送到邮件
-            await _eventPublisher.PublishAsync(CommonConst.SendErrorMail, ex);
         }
-    }
-
-    /// <summary>
-    /// 从日志消息中获取用户信息
-    /// </summary>
-    /// <param name="loggingMonitor"></param>
-    /// <returns></returns>
-    private LoggingUserInfo GetUserInfo(LoggingMonitorDto loggingMonitor)
-    {
-        var userManger = LazyHelper.GetService<UserManager>().Value;
-        LoggingUserInfo result = new();
-        if (loggingMonitor.AuthorizationClaims != null)
-        {
-            result.UserId = long.TryParse(loggingMonitor.AuthorizationClaims
-                .ToDictionary(u => u.Type, u => u.Value)
-                .GetValueOrDefault(ClaimConst.UserId) ?? ""
-                , out var temp) ? temp : null;
-
-            var userManager = userManger.Get(result.UserId);
-            result.TenantId = long.TryParse(userManager?.TenantId?.ToString() ?? "", out temp) ? temp : null;
-            result.RealName = userManager?.RealName;
-            result.Account = userManager?.Account;
-        }
-
-        // 退出登陆时没有用户状态，尝试从userManger中获取
-        if (string.IsNullOrWhiteSpace(result.Account) && result.UserId != null)
-        {
-            var userManager = userManger.GetOrRefresh(result.UserId);
-            result.Account = userManager?.TenantId?.ToString();
-            result.RealName = userManager?.RealName;
-            result.Account = userManager?.Account;
-        }
-
-        // 用户登陆时没有userId，需要根据入参获取
-        if (loggingMonitor.ActionName == "login" && loggingMonitor.Parameters is { Count: > 0 })
-        {
-            try
-            {
-                result.Account = (loggingMonitor.Parameters[0].Value as JObject)!.GetValue("account")?.ToString();
-                if (!string.IsNullOrEmpty(result.Account))
-                {
-                    var user = _db.Queryable<SysUser>().First(u => u.Account == result.Account);
-                    result.TenantId = user?.TenantId;
-                    result.RealName = user?.RealName;
-                    result.UserId = user?.Id;
-                }
-            }
-            catch
-            {
-                // ignored
-            }
-        }
-        return result;
     }
 
     /// <summary>

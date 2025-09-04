@@ -215,7 +215,7 @@ public class SysSerialService : IDynamicApiController, ITransient
         try
         {
             // 查询系统流水号配置
-            var seq = await _sysSerialRep.AsQueryable().IgnoreTenant().FirstAsync(u =>
+            var seq = await _sysSerialRep.AsQueryable().ClearFilter<ITenantIdFilter>().FirstAsync(u =>
                 u.Type == type && u.Status == StatusEnum.Enable && u.TenantId == tenantId) ?? throw Oops.Oh(ErrorCodeEnum.S0002);
 
             // 尝试重置系统流水号配置

@@ -130,7 +130,7 @@ public class SysReportDataSourceService : IDynamicApiController, ITransient
 
         // 从租户获取数据源
         var tenantList = await _tenantRep.AsQueryable()
-            .LeftJoin<SysOrg>((u, o) => u.OrgId == o.Id).IgnoreTenant()
+            .LeftJoin<SysOrg>((u, o) => u.OrgId == o.Id).ClearFilter<ITenantIdFilter>()
             .Where((u, o) => u.TenantType == TenantTypeEnum.Db)
             .Select((u, o) => new { u.Id, o.Name, u.DbType, u.Connection })
             .ToListAsync();

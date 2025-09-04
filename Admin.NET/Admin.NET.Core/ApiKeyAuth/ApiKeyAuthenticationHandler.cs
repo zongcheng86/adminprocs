@@ -16,18 +16,12 @@ namespace Admin.NET.Core.ApiKeyAuth;
 public class ApiKeyAuthenticationHandler : AuthenticationHandler<ApiKeyAuthenticationOptions>
 {
     public const string AuthenticationScheme = "ApiKey";
-    private readonly SysAuthService _sysAuthService;
-    private readonly UserManager _userManager;
 
     public ApiKeyAuthenticationHandler(IOptionsMonitor<ApiKeyAuthenticationOptions> options,
         ILoggerFactory logger,
-        UrlEncoder encoder,
-        UserManager userManager,
-        SysAuthService sysAuthService)
+        UrlEncoder encoder)
         : base(options, logger, encoder)
     {
-        _userManager = userManager;
-        _sysAuthService = sysAuthService;
     }
 
     protected override async Task<AuthenticateResult> HandleAuthenticateAsync()
@@ -45,12 +39,15 @@ public class ApiKeyAuthenticationHandler : AuthenticationHandler<ApiKeyAuthentic
         identity.AddClaims(
         [
             new Claim(ClaimConst.UserId, acsInfo.BindUserId + ""),
-            new Claim(ClaimConst.TokenVersion, "1")
+            new Claim(ClaimConst.TenantId, acsInfo.BindTenantId + ""),
+            new Claim(ClaimConst.Account, acsInfo.BindUser.Account + ""),
+            new Claim(ClaimConst.RealName, acsInfo.BindUser.RealName),
+            new Claim(ClaimConst.AccountType, ((int)acsInfo.BindUser.AccountType).ToString()),
+            new Claim(ClaimConst.OrgId, acsInfo.BindUser.OrgId + ""),
+            new Claim(ClaimConst.OrgName, acsInfo.BindUser.SysOrg?.Name + ""),
+            new Claim(ClaimConst.OrgType, acsInfo.BindUser.SysOrg?.Type + ""),
+            new Claim(ClaimConst.TokenVersion,"1")
         ]);
-
-        // 设置用户状态缓存
-        if (!_userManager.Exist(acsInfo.Id)) await _sysAuthService.CreateToken(acsInfo.BindUser);
-
         var user = new ClaimsPrincipal(identity);
         return AuthenticateResult.Success(new AuthenticationTicket(user, AuthenticationScheme));
     }

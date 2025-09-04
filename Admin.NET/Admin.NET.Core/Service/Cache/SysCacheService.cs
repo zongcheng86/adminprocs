@@ -15,9 +15,7 @@ public class SysCacheService : IDynamicApiController, ISingleton
     private static ICacheProvider _cacheProvider;
     private readonly CacheOptions _cacheOptions;
 
-    public SysCacheService(
-        ICacheProvider cacheProvider,
-        IOptions<CacheOptions> cacheOptions)
+    public SysCacheService(ICacheProvider cacheProvider, IOptions<CacheOptions> cacheOptions)
     {
         _cacheProvider = cacheProvider;
         _cacheOptions = cacheOptions.Value;
@@ -430,20 +428,9 @@ public class SysCacheService : IDynamicApiController, ISingleton
     [ApiDescriptionSettings(Name = "Clear"), HttpPost]
     public void Clear()
     {
-        // 超管用户操作，清空所有缓存
-        var userManager = App.GetService<UserManager>();
-        if (userManager.SuperAdmin)
-        {
-            _cacheProvider.Cache.Clear();
-            Cache.Default.Clear();
-            return;
-        }
+        _cacheProvider.Cache.Clear();
 
-        // 排除非本租户、以及超管的 用户状态 缓存
-        var sysUserRep = App.GetService<SqlSugarRepository<SysUser>>();
-        var userIds = sysUserRep.AsQueryable().Where(u => u.AccountType != AccountTypeEnum.SuperAdmin).Select(u => u.Id).ToList().Select(u => u.ToString()).ToList();
-        var keys = _cacheProvider.Cache.Keys.Where(key => !key.StartsWith(CacheConst.KeyUserManager) || userIds.Any(key.EndsWith)).ToList();
-        keys.ForEach(key => _cacheProvider.Cache.Remove(key));
+        Cache.Default.Clear();
     }
 
     /// <summary>
@@ -455,17 +442,6 @@ public class SysCacheService : IDynamicApiController, ISingleton
     public bool ExistKey(string key)
     {
         return _cacheProvider.Cache.ContainsKey($"{_cacheOptions.Prefix}{key}");
-    }
-
-    /// <summary>
-    /// 检查缓存是否不存在
-    /// </summary>
-    /// <param name="key">键</param>
-    /// <returns></returns>
-    [NonAction]
-    public bool NotExistKey(string key)
-    {
-        return !_cacheProvider.Cache.ContainsKey($"{_cacheOptions.Prefix}{key}");
     }
 
     /// <summary>

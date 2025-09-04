@@ -61,9 +61,6 @@ public class SysRoleTableService : ITransient
         }
 
         await _sysRoleTableRep.InsertRangeAsync(sysRoleTableList);
-
-        // 清除关联用户状态
-        LazyHelper.GetService<UserManager>().Value.RemoveByRoleId([input.Id]);
     }
 
     /// <summary>
@@ -170,9 +167,6 @@ public class SysRoleTableService : ITransient
     public async Task DeleteRolTableByRoleId(long roleId)
     {
         await _sysRoleTableRep.DeleteAsync(u => u.RoleId == roleId);
-
-        // 清除关联用户状态
-        LazyHelper.GetService<UserManager>().Value.RemoveByRoleId([roleId]);
     }
 
     /// <summary>
@@ -190,8 +184,5 @@ public class SysRoleTableService : ITransient
             u.RoleId = newRoleId;
         });
         await _sysRoleTableRep.InsertRangeAsync(roleTableList);
-
-        // 清除关联用户状态
-        LazyHelper.GetService<UserManager>().Value.RemoveByRoleId([newRoleId]);
     }
 }

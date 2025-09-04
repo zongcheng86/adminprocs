@@ -17,7 +17,6 @@ public class SysCodeGenService : IDynamicApiController, ITransient
 {
     private readonly ISqlSugarClient _db;
     private readonly CodeGenOptions _codeGenOptions;
-    private readonly SysCacheService _sysCacheService;
     private readonly DbConnectionOptions _dbConnectionOptions;
     private readonly SysCodeGenConfigService _codeGenConfigService;
     private readonly IViewEngine _viewEngine;
@@ -26,14 +25,12 @@ public class SysCodeGenService : IDynamicApiController, ITransient
         IOptions<CodeGenOptions> codeGenOptions,
         IOptions<DbConnectionOptions> dbConnectionOptions,
         SysCodeGenConfigService codeGenConfigService,
-        SysCacheService sysCacheService,
         IViewEngine viewEngine)
     {
         _db = db;
         _dbConnectionOptions = dbConnectionOptions.Value;
         _codeGenOptions = codeGenOptions.Value;
         _codeGenConfigService = codeGenConfigService;
-        _sysCacheService = sysCacheService;
         _viewEngine = viewEngine;
     }
 
@@ -603,7 +600,7 @@ public class SysCodeGenService : IDynamicApiController, ITransient
         await _db.Insertable(menus).ExecuteCommandAsync();
 
         // 删除角色菜单按钮缓存
-        _sysCacheService.RemoveByPrefixKey(CacheConst.KeyUserManager);
+        App.GetRequiredService<SysCacheService>().RemoveByPrefixKey(CacheConst.KeyUserApi);
     }
 
     /// <summary>

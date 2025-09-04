@@ -34,20 +34,16 @@ public class SysRoleMenuService : ITransient
     /// 授权角色菜单
     /// </summary>
     /// <param name="input"></param>
-    /// <param name="isDelete"></param>
     /// <returns></returns>
-    public async Task GrantRoleMenu(RoleMenuInput input, bool isDelete = true)
+    public async Task GrantRoleMenu(RoleMenuInput input)
     {
-        if (isDelete)
-            await _sysRoleMenuRep.DeleteAsync(u => u.RoleId == input.Id);
-
+        await _sysRoleMenuRep.DeleteAsync(u => u.RoleId == input.Id);
         var menus = input.MenuIdList.Select(u => new SysRoleMenu
         {
             RoleId = input.Id,
             MenuId = u
         }).ToList();
         await _sysRoleMenuRep.InsertRangeAsync(menus);
-        LazyHelper.GetService<UserManager>().Value.RemoveByRoleId([input.Id]);
     }
 
     /// <summary>
@@ -57,9 +53,7 @@ public class SysRoleMenuService : ITransient
     /// <returns></returns>
     public async Task DeleteRoleMenuByMenuIdList(List<long> menuIdList)
     {
-        var roleIds = await _sysRoleMenuRep.AsQueryable().Where(u => menuIdList.Contains(u.MenuId)).Select(u => u.RoleId).Distinct().ToListAsync();
         await _sysRoleMenuRep.DeleteAsync(u => menuIdList.Contains(u.MenuId));
-        LazyHelper.GetService<UserManager>().Value.RemoveByRoleId(roleIds);
     }
 
     /// <summary>
@@ -70,7 +64,6 @@ public class SysRoleMenuService : ITransient
     public async Task DeleteRoleMenuByRoleId(long roleId)
     {
         await _sysRoleMenuRep.DeleteAsync(u => u.RoleId == roleId);
-        LazyHelper.GetService<UserManager>().Value.RemoveByRoleId([roleId]);
     }
 
     /// <summary>
@@ -88,6 +81,5 @@ public class SysRoleMenuService : ITransient
             u.RoleId = newRoleId;
         });
         await _sysRoleMenuRep.InsertRangeAsync(roleMenuList);
-        LazyHelper.GetService<UserManager>().Value.RemoveByRoleId([newRoleId]);
     }
 }

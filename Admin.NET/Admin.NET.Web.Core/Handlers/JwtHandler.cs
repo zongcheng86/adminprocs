@@ -6,6 +6,7 @@
 
 using Admin.NET.Core;
 using Admin.NET.Core.Service;
+using Furion;
 using Furion.Authorization;
 using Furion.DataEncryption;
 using Microsoft.AspNetCore.Authorization;
@@ -49,7 +50,6 @@ namespace Admin.NET.Web.Core
             else
             {
                 context.Fail(new AuthorizationFailureReason(this, "登录已过期，请重新登录。"));
-                context.StatusCode(StatusCodes.Status401Unauthorized);
                 var currentHttpContext = context.GetCurrentHttpContext();
                 // 跳过签名 SignatureAuthentication 引发的失败
                 if (currentHttpContext.Items.ContainsKey(SignatureAuthenticationDefaults.AuthenticateFailMsgKey)) return;
@@ -58,47 +58,46 @@ namespace Admin.NET.Web.Core
             }
 
             // 验证Token黑名单
-            var userId = httpContext.User.FindFirst(ClaimConst.UserId)?.Value;
-            var version = httpContext.User.FindFirst(ClaimConst.TokenVersion)?.Value;
-            if (sysCacheService.ExistKey($"{CacheConst.KeyTokenBlacklist}{userId}:{version}"))
+            var accessToken = httpContext.Request.Headers.Authorization.ToString();
+            if (sysCacheService.ExistKey($"{CacheConst.KeyTokenBlacklist}:{accessToken}"))
             {
                 context.Fail(new AuthorizationFailureReason(this, "令牌已失效，请重新登录。"));
-                context.StatusCode(StatusCodes.Status401Unauthorized);
                 context.GetCurrentHttpContext().SignoutToSwagger();
                 return;
             }
 
-            // 刷新 用户状态
-            if (sysCacheService.NotExistKey($"{CacheConst.KeyUserManager}{userId}"))
-            {
-                var sysAuthService = serviceScope.ServiceProvider.GetRequiredService<SysAuthService>();
-                await sysAuthService.RefreshUserManager(long.Parse(userId!));
-                return;
-            }
-
-            if (!string.IsNullOrWhiteSpace(userId))
+            // 验证Token版本号
+            var userId = httpContext.User.FindFirst(ClaimConst.UserId)?.Value;
+            var tokenVersion1 = httpContext.User.FindFirst(ClaimConst.TokenVersion)?.Value;
+            var tokenVersion2 = sysCacheService.Get<string>($"{CacheConst.KeyUserToken}{userId}");
+            if (string.IsNullOrWhiteSpace(tokenVersion2) && !string.IsNullOrWhiteSpace(userId))
             {
                 // 查库并缓存用户Token版本
                 var user = await serviceScope.ServiceProvider.GetRequiredService<ISqlSugarClient>().Queryable<SysUser>().FirstAsync(u => u.Id == long.Parse(userId));
                 if (user == null || user.Status == StatusEnum.Disable)
                 {
                     context.Fail(new AuthorizationFailureReason(this, "账号不存在或已被停用，请联系管理员。"));
-                    context.StatusCode(StatusCodes.Status401Unauthorized);
                     context.GetCurrentHttpContext().SignoutToSwagger();
                     return;
                 }
                 sysCacheService.Set($"{CacheConst.KeyUserToken}{user.Id}", $"{user.TokenVersion}");
+                tokenVersion2 = user.TokenVersion.ToString();
+            }
+            if (string.IsNullOrWhiteSpace(tokenVersion1) || tokenVersion1 != tokenVersion2)
+            {
+                context.Fail(new AuthorizationFailureReason(this, "令牌已失效，请重新登录。"));
+                context.GetCurrentHttpContext().SignoutToSwagger();
+                return;
             }
 
             // 验证租户有效期
-            var tenantId = LazyHelper.GetService<UserManager>().Value.TenantId?.ToString();
+            var tenantId = httpContext.User.FindFirst(ClaimConst.TenantId)?.Value;
             if (!string.IsNullOrWhiteSpace(tenantId))
             {
                 var tenant = sysCacheService.Get<List<SysTenant>>(CacheConst.KeyTenant)?.FirstOrDefault(u => u.Id == long.Parse(tenantId));
                 if (tenant != null && tenant.ExpirationTime != null && DateTime.Now > tenant.ExpirationTime)
                 {
                     context.Fail(new AuthorizationFailureReason(this, "租户已过期，请联系管理员。"));
-                    context.StatusCode(StatusCodes.Status401Unauthorized);
                     context.GetCurrentHttpContext().SignoutToSwagger();
                 }
             }
@@ -117,31 +116,32 @@ namespace Admin.NET.Web.Core
         /// <returns></returns>
         private static async Task<bool> CheckAuthorizeAsync(DefaultHttpContext httpContext)
         {
-            var userManager = LazyHelper.GetService<UserManager>().Value;
-
             // 排除超管权限判断
-            if (userManager?.AccountType == AccountTypeEnum.SuperAdmin) return true;
+            if (App.User.FindFirst(ClaimConst.AccountType)?.Value == ((int)AccountTypeEnum.SuperAdmin).ToString())
+                return true;
+
+            var serviceScope = httpContext.RequestServices.CreateScope();
 
             // 当前接口路由
             var path = httpContext.Request.Path.ToString();
 
             // 移动端接口权限判断
-            if (userManager?.LoginMode == LoginModeEnum.APP)
+            if (App.User.FindFirst(ClaimConst.LoginMode)?.Value == ((int)LoginModeEnum.APP).ToString())
             {
-                var appPermissions = userManager.AppPermissions ?? [];
-                return appPermissions.Exists(u => path.EndsWith(u, StringComparison.CurrentCultureIgnoreCase));
+                var appApiList = serviceScope.ServiceProvider.GetRequiredService<SysCommonService>().GetAppApiList();
+                return appApiList.Exists(u => path.EndsWith(u, StringComparison.CurrentCultureIgnoreCase));
             }
 
             // 获取当前用户按钮权限集合和接口黑名单
-            var unauthorizedPermissions = userManager?.UnauthorizedPermissions ?? [];
-            var permissions = userManager?.Permissions ?? [];
+            var sysRoleService = serviceScope.ServiceProvider.GetRequiredService<SysRoleService>();
+            var roleApis = await sysRoleService.GetUserApiList();
 
             // 若当前路由在按钮权限集合里面则放行
-            if (permissions.Exists(u => path.EndsWith(u, StringComparison.CurrentCultureIgnoreCase)))
+            if (roleApis[0].Exists(u => path.EndsWith(u, StringComparison.CurrentCultureIgnoreCase)))
                 return true;
 
             // 若当前路由在已接口黑名单里面则禁止
-            return unauthorizedPermissions.TrueForAll(u => !path.EndsWith(u, StringComparison.CurrentCultureIgnoreCase));
+            return roleApis[1].TrueForAll(u => !path.EndsWith(u, StringComparison.CurrentCultureIgnoreCase));
         }
     }
 }

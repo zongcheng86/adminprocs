@@ -61,7 +61,6 @@ public abstract class EntityBase : EntityBaseId, IDeletedFilter
     /// <summary>
     /// 修改者Id
     /// </summary>
-    [IgnoreUpdateSeedColumn]
     [SugarColumn(ColumnDescription = "修改者Id")]
     public virtual long? UpdateUserId { get; set; }
 
@@ -76,14 +75,12 @@ public abstract class EntityBase : EntityBaseId, IDeletedFilter
     /// <summary>
     /// 修改者姓名
     /// </summary>
-    [IgnoreUpdateSeedColumn]
     [SugarColumn(ColumnDescription = "修改者姓名", Length = 64)]
     public virtual string? UpdateUserName { get; set; }
 
     /// <summary>
     /// 软删除
     /// </summary>
-    [IgnoreUpdateSeedColumn]
     [SugarColumn(ColumnDescription = "软删除")]
     public virtual bool IsDelete { get; set; } = false;
 }

@@ -28,7 +28,7 @@ public class Startup : AppStartup
         });
 
         // 添加远程请求服务配置
-        services.AddConfigurableOptions<HttpRemotesOptions>();
+        services.AddConfigurableOptions<HttpRemoteOptions>();
     }
 
     public void Configure(IApplicationBuilder app, IWebHostEnvironment env)

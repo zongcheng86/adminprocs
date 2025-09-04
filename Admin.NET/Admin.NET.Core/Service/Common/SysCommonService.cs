@@ -14,7 +14,6 @@ namespace Admin.NET.Core.Service;
 /// 系统通用服务 🧩
 /// </summary>
 [ApiDescriptionSettings(Order = 101, Description = "通用接口")]
-[AllowAnonymous]
 public class SysCommonService : IDynamicApiController, ITransient
 {
     private readonly SqlSugarRepository<SysTextAbbr> _sysTextAbbrRep;
@@ -172,8 +171,16 @@ public class SysCommonService : IDynamicApiController, ITransient
     [DisplayName("获取所有移动端接口")]
     public List<string> GetAppApiList()
     {
-        var allApi = App.GetService<SysAuthService>().GetSysAllApiInfoList();
-        return allApi.Where(u => u.IsAppApi).Select(u => u.Route).ToList();
+        List<string> apiList = [];
+        var queue = new Queue<ApiOutput>(GetApiList());
+        var item = queue.Dequeue();
+        while (item != null)
+        {
+            if (item.Children is { Count: > 0 }) queue.EnqueueRange(item.Children);
+            else apiList.Add(item.Route);
+            item = queue.Count > 0 ? queue.Dequeue() : null;
+        }
+        return apiList;
     }
 
     /// <summary>

@@ -57,7 +57,7 @@ public class GoViewSysService : IDynamicApiController
         tenant.Captcha = true;
         _sysCacheService.Set(CacheConst.KeyTenant, tenantList);
 
-        var sysUser = await _sysUserRep.AsQueryable().IgnoreTenant().FirstAsync(u => u.Account.Equals(input.Username));
+        var sysUser = await _sysUserRep.AsQueryable().ClearFilter<ITenantIdFilter>().FirstAsync(u => u.Account.Equals(input.Username));
         return new GoViewLoginOutput()
         {
             Userinfo = new GoViewLoginUserInfo

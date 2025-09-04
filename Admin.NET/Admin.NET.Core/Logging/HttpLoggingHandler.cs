@@ -19,7 +19,7 @@ public class HttpLoggingHandler : DelegatingHandler, ITransient
     {
         _eventPublisher = eventPublisher;
         _sysConfigService = sysConfigService;
-        _optionMap = App.Configuration.GetSection("HttpRemotes").GetChildren()
+        _optionMap = App.Configuration.GetSection("HttpRemote").GetChildren()
             .Select(u => u.Get<HttpRemoteItem>())
             .ToDictionary(opt => opt.HttpName, opt => opt);
     }
@@ -38,7 +38,7 @@ public class HttpLoggingHandler : DelegatingHandler, ITransient
         if (!enabledLog || attr?.IgnoreLog == true) return await base.SendAsync(request, cancellationToken);
 
         var stopWatch = Stopwatch.StartNew();
-        var userManger = LazyHelper.GetService<UserManager>().Value;
+        var userManger = App.GetService<UserManager>();
         var urlList = request.RequestUri?.LocalPath.Split("/") ?? [];
         var sysLogHttp = new SysLogHttp
         {

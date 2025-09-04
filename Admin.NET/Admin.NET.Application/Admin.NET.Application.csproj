@@ -31,9 +31,9 @@
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
       <CopyToPublishDirectory>Never</CopyToPublishDirectory>
     </Content>
-    <Content Remove="Configuration\HttpRemotes.*.json" />
-    <Content Include="Configuration\HttpRemotes.*.json">
-      <DependentUpon>HttpRemotes.json</DependentUpon>
+    <Content Remove="Configuration\HttpRemote.*.json" />
+    <Content Include="Configuration\HttpRemote.*.json">
+      <DependentUpon>HttpRemote.json</DependentUpon>
       <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
       <CopyToPublishDirectory>Never</CopyToPublishDirectory>
