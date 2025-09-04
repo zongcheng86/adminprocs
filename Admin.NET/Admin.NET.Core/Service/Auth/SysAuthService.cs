@@ -306,8 +306,8 @@ public class SysAuthService : IDynamicApiController, ITransient
         if (!maxDataScope.Any()) maxDataScope = [DataScopeEnum.Self];
 
         var orgIds = GetUserOrgIdList(user, roleIds);
-        var permissions =  GetUserPermissions(user, roleIds);
-        var unauthorizedPermissions =  GetUserUnPermissions(user, roleIds);
+        var permissions = GetUserPermissions(user, roleIds);
+        var unauthorizedPermissions = GetUserUnPermissions(user, roleIds);
 
         // 缓存用户状态
         _userManager.Set(new()
@@ -518,6 +518,7 @@ public class SysAuthService : IDynamicApiController, ITransient
                             case ApiDescriptionSettingsAttribute settings:
                                 if (!string.IsNullOrWhiteSpace(settings.GroupName)) groupName = settings.GroupName;
                                 break;
+
                             case DisplayNameAttribute displayName:
                                 if (!string.IsNullOrWhiteSpace(displayName.DisplayName)) displayText = displayName.DisplayName;
                                 break;
@@ -567,7 +568,7 @@ public class SysAuthService : IDynamicApiController, ITransient
             .InnerJoin<SysRoleMenu>((u, a) => u.Id == a.MenuId)
             .Where((u, a) => u.Status == StatusEnum.Enable && u.Type == MenuTypeEnum.Btn)
             .Where((u, a) => roleIds.Contains(a.RoleId) && SqlFunc.Subqueryable<SysRoleApi>()
-                .Where(z => roleIds.Contains(z.RoleId) && u.Permission == z.Route).NotAny())
+            .Where(z => roleIds.Contains(z.RoleId) && u.Permission == z.Route).NotAny())
             .Select(u => u.Permission)
             .Distinct()
             .ToList();

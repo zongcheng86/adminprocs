@@ -207,7 +207,7 @@ public class DatabaseLoggingWriter : IDatabaseLoggingWriter, IDisposable
         if (string.IsNullOrWhiteSpace(result.Account) && result.UserId != null)
         {
             var userManager = userManger.GetOrRefresh(result.UserId);
-            result.Account =userManager?.TenantId?.ToString();
+            result.Account = userManager?.TenantId?.ToString();
             result.RealName = userManager?.RealName;
             result.Account = userManager?.Account;
         }
