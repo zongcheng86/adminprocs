@@ -91,24 +91,24 @@ public abstract class EntityBase : EntityBaseId, IDeletedFilter
 public abstract class EntityBaseData : EntityBase, IOrgIdFilter
 {
     /// <summary>
-    /// 创建者部门Id
+    /// 创建者机构Id
     /// </summary>
     [OwnerOrg]
-    [SugarColumn(ColumnDescription = "创建者部门Id")]
+    [SugarColumn(ColumnDescription = "创建者机构Id")]
     public virtual long? CreateOrgId { get; set; }
 
     /// <summary>
-    /// 创建者部门
+    /// 创建者机构
     /// </summary>
     [Newtonsoft.Json.JsonIgnore]
     [System.Text.Json.Serialization.JsonIgnore]
     [Navigate(NavigateType.OneToOne, nameof(CreateOrgId))]
-    public virtual SysOrg CreateOrg { get; set; }
+    public virtual SysOrg SysOrg { get; set; }
 
     /// <summary>
-    /// 创建者部门名称
+    /// 创建者机构名称
     /// </summary>
-    [SugarColumn(ColumnDescription = "创建者部门名称", Length = 64)]
+    [SugarColumn(ColumnDescription = "创建者机构名称", Length = 64)]
     public virtual string? CreateOrgName { get; set; }
 }
 
@@ -122,6 +122,14 @@ public abstract class EntityTenant : EntityBase, ITenantIdFilter
     /// </summary>
     [SugarColumn(ColumnDescription = "租户Id", IsOnlyIgnoreUpdate = true)]
     public virtual long? TenantId { get; set; }
+
+    /// <summary>
+    /// 租户
+    /// </summary>
+    [Newtonsoft.Json.JsonIgnore]
+    [System.Text.Json.Serialization.JsonIgnore]
+    [Navigate(NavigateType.OneToOne, nameof(TenantId))]
+    public SysTenant SysTenant { get; set; }
 }
 
 /// <summary>
@@ -134,6 +142,14 @@ public abstract class EntityTenantId : EntityBaseId, ITenantIdFilter
     /// </summary>
     [SugarColumn(ColumnDescription = "租户Id", IsOnlyIgnoreUpdate = true)]
     public virtual long? TenantId { get; set; }
+
+    /// <summary>
+    /// 租户
+    /// </summary>
+    [Newtonsoft.Json.JsonIgnore]
+    [System.Text.Json.Serialization.JsonIgnore]
+    [Navigate(NavigateType.OneToOne, nameof(TenantId))]
+    public SysTenant SysTenant { get; set; }
 }
 
 /// <summary>
@@ -146,4 +162,12 @@ public abstract class EntityTenantBaseData : EntityBaseData, ITenantIdFilter
     /// </summary>
     [SugarColumn(ColumnDescription = "租户Id", IsOnlyIgnoreUpdate = true)]
     public virtual long? TenantId { get; set; }
+
+    /// <summary>
+    /// 租户
+    /// </summary>
+    [Newtonsoft.Json.JsonIgnore]
+    [System.Text.Json.Serialization.JsonIgnore]
+    [Navigate(NavigateType.OneToOne, nameof(TenantId))]
+    public SysTenant SysTenant { get; set; }
 }

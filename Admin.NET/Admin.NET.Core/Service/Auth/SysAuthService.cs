@@ -186,7 +186,7 @@ public class SysAuthService : IDynamicApiController, ITransient
             {
                 VerifyPassword(password, keyPasswordErrorTimes, passwordErrorTimes, user);
             }
-            else if (!await App.GetRequiredService<SysLdapService>().AuthAccount(user.TenantId.Value, userLdap.Account, CryptogramHelper.Decrypt(password)))
+            else if (!await App.GetRequiredService<SysLdapService>().AuthAccount(user.TenantId!.Value, userLdap.Account, CryptogramHelper.Decrypt(password)))
             {
                 _sysCacheService.Set(keyPasswordErrorTimes, ++passwordErrorTimes, TimeSpan.FromMinutes(30));
                 throw Oops.Oh(ErrorCodeEnum.D1000);
@@ -256,9 +256,9 @@ public class SysAuthService : IDynamicApiController, ITransient
 
         // 更新用户登录信息
         user.LastLoginIp = _httpContextAccessor.HttpContext.GetRemoteIpAddressToIPv4(true);
-        (user.LastLoginAddress, double? longitude, double? latitude) = CommonHelper.GetIpAddress(user.LastLoginIp);
+        (user.LastLoginAddress, double? _, double? _) = CommonHelper.GetIpAddress(user.LastLoginIp);
         user.LastLoginTime = DateTime.Now;
-        user.LastLoginDevice = CommonHelper.GetClientDeviceInfo(_httpContextAccessor.HttpContext?.Request?.Headers?.UserAgent);
+        user.LastLoginDevice = CommonHelper.GetClientDeviceInfo(_httpContextAccessor.HttpContext?.Request.Headers.UserAgent);
         await _sysUserRep.AsUpdateable(user).UpdateColumns(u => new
         {
             u.LastLoginIp,
@@ -387,7 +387,7 @@ public class SysAuthService : IDynamicApiController, ITransient
     [AllowAnonymous]
     public int SwaggerCheckUrl()
     {
-        return _httpContextAccessor.HttpContext.User.Identity.IsAuthenticated ? 200 : 401;
+        return _httpContextAccessor.HttpContext!.User.Identity!.IsAuthenticated ? 200 : 401;
     }
 
     /// <summary>
@@ -405,7 +405,7 @@ public class SysAuthService : IDynamicApiController, ITransient
             // 关闭默认租户验证码验证
             var tenantList = _sysCacheService.Get<List<SysTenant>>(CacheConst.KeyTenant);
             var tenant = tenantList.FirstOrDefault(u => u.Id == SqlSugarConst.DefaultTenantId);
-            var tmpCaptcha = tenant.Captcha;
+            var tmpCaptcha = tenant!.Captcha;
             tenant.Captcha = false;
             _sysCacheService.Set(CacheConst.KeyTenant, tenantList);
 
