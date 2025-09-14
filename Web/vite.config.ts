@@ -9,9 +9,6 @@ import { CodeInspectorPlugin } from 'code-inspector-plugin';
 import fs from 'fs';
 import { visualizer } from 'rollup-plugin-visualizer';
 import { webUpdateNotice } from '@plugin-web-update-notification/vite';
-// monaco 菜单汉化 https://wf0.github.io/example/plugins/I18n.html
-import monacoZhHans from './public/monaco/zh-hans.json';
-import nlsPlugin, { Languages, esbuildPluginMonacoEditorNls } from './public/monaco/vite-plugin-i18n-nls';
 import vitePluginsAutoI18n, { EmptyTranslator, VolcengineTranslator, YoudaoTranslator, GoogleTranslator } from 'vite-auto-i18n-plugin';
 
 const pathResolve = (dir: string) => {
@@ -56,11 +53,6 @@ const viteConfig = defineConfig((mode: ConfigEnv) => {
 				// exclude: [/\.(br)$/, /\.(gz)$/], // 排除指定文件
 			}),
 			JSON.parse(env.VITE_OPEN_CDN) ? buildConfig.cdn() : null,
-			// 生产环境 monaco 汉化
-			nlsPlugin({
-				locale: Languages.zh_hans,
-				localeData: monacoZhHans,
-			}),
 			vitePluginsAutoI18n({
 				// 是否触发翻译
 				enabled: false,
@@ -103,15 +95,6 @@ const viteConfig = defineConfig((mode: ConfigEnv) => {
 		base: mode.command === 'serve' ? './' : env.VITE_PUBLIC_PATH,
 		optimizeDeps: {
 			exclude: ['vue-demi'],
-			// 开发环境 monaco 汉化 使用 esbuild 配置实现
-			esbuildOptions: {
-				plugins: [
-					esbuildPluginMonacoEditorNls({
-						locale: Languages.zh_hans,
-						localeData: monacoZhHans,
-					}),
-				],
-			},
 		},
 		server: {
 			host: '0.0.0.0',
