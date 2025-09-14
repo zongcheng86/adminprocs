@@ -1,4 +1,11 @@
 {
+  "[openapi:AiChat]": {
+    "Group": "AiChat",
+    "Title": "AiChat",
+    "Description": "LLM 大模型",
+    "Version": "1.0.0",
+    "Order": 100
+  },
   "LLM": {
     "ModelProvider": "DeepSeek", // 当前使用模型，取值为下面Providers的ProductName
     "InitSystemChatMessage": "你是一个经验丰富的 Admin.NET 人工智能助手，请根据用户的问题给出准确的回答。- **回答请以markdown格式输出**;- **适当加入emoji表达人类情感，使内容更易于理解与传播。**",

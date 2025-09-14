@@ -1,5 +1,5 @@
 ﻿<template>
-	<div class="labApprovalFlow-container">
+	<div class="labDataApproval-container">
 		<el-card shadow="hover" :body-style="{ paddingBottom: '0' }">
 			<el-form :model="state.queryParams" ref="queryForm">
 				<el-row :gutter="10">
@@ -29,7 +29,7 @@
 								<el-button type="primary" icon="ele-Search" @click="handleQuery"> 查询 </el-button>
 								<el-button icon="ele-Refresh" @click="() => (state.queryParams = {})"> 重置 </el-button>
 							</el-button-group>
-							<el-button type="primary" icon="ele-Plus" @click="openAddApprovalFlow" style="margin-left: 30px"> 新增 </el-button>
+							<el-button type="primary" icon="ele-Plus" @click="openAddDataApproval" style="margin-left: 30px"> 新增 </el-button>
 							<el-button icon="ele-ArrowDown" @click="changeAdvanceQueryUI" v-if="!showAdvanceQueryUI" style="margin-left: 5px" text> </el-button>
 							<el-button icon="ele-ArrowUp" @click="changeAdvanceQueryUI" v-if="showAdvanceQueryUI" style="margin-left: 5px" text> </el-button>
 						</el-form-item>
@@ -60,8 +60,8 @@
 				<el-table-column label="操作" width="200" align="center" fixed="right" show-overflow-tooltip>
 					<template #default="scope">
 						<el-button icon="ele-View" size="small" text type="primary" @click="openDetailDialog(scope.row)"> 查看 </el-button>
-						<el-button icon="ele-Edit" size="small" text type="primary" @click="openEditApprovalFlow(scope.row)"> 编辑 </el-button>
-						<el-button icon="ele-Delete" size="small" text type="primary" @click="delApprovalFlow(scope.row)"> 删除 </el-button>
+						<el-button icon="ele-Edit" size="small" text type="primary" @click="openEditDataApproval(scope.row)"> 编辑 </el-button>
+						<el-button icon="ele-Delete" size="small" text type="primary" @click="delDataApproval(scope.row)"> 删除 </el-button>
 					</template>
 				</el-table-column>
 			</el-table>
@@ -86,7 +86,8 @@
 	</div>
 </template>
 
-<script lang="ts" setup name="approvalFlow">
+<!-- 数据审批 -->
+<script lang="ts" setup name="dataApproval">
 import { onMounted, reactive, ref } from 'vue';
 import { ElMessageBox, ElMessage } from 'element-plus';
 // import { auth } from '/@/utils/authFunction';
@@ -99,8 +100,8 @@ import editDialog from './component/editDialog.vue';
 import ModifyRecord from '/@/components/table/modifyRecord.vue';
 
 import { getAPI } from '/@/utils/axios-utils';
-import { ApprovalFlowApi } from '/@/api-services/dataApproval/api';
-import { ApprovalFlowInput, ApprovalFlowOutput } from '/@/api-services/dataApproval/models';
+import { DataApprovalApi } from '/@/api-services/dataApproval/api';
+import { DataApprovalInput, DataApprovalOutput } from '/@/api-services/dataApproval/models';
 
 const showAdvanceQueryUI = ref(false);
 
@@ -112,8 +113,8 @@ const editDialogRef = ref();
 
 const state = reactive({
 	loading: false,
-	tableData: [] as Array<ApprovalFlowOutput>,
-	queryParams: {} as ApprovalFlowInput,
+	tableData: [] as Array<DataApprovalOutput>,
+	queryParams: {} as DataApprovalInput,
 	tableParams: {
 		page: 1,
 		pageSize: 50,
@@ -135,42 +136,42 @@ const changeAdvanceQueryUI = () => {
 const handleQuery = async () => {
 	state.loading = true;
 	let params = Object.assign(state.queryParams, state.tableParams);
-	var res = await getAPI(ApprovalFlowApi).apiApprovalFlowPagePost(params);
+	var res = await getAPI(DataApprovalApi).apiDataApprovalPagePost(params);
 	state.tableData = res.data.result?.items ?? [];
 	state.tableParams.total = res.data.result?.total;
 	state.loading = false;
 };
 
 // 打开新增页面
-const openAddApprovalFlow = () => {
+const openAddDataApproval = () => {
 	state.dialogTitle = '添加审批流';
 	editDialogRef.value.openDialog({ status: 1 });
 };
 
 // 打开编辑页面
-const openEditApprovalFlow = (row: ApprovalFlowOutput) => {
+const openEditDataApproval = (row: DataApprovalOutput) => {
 	state.dialogTitle = '编辑审批流';
 	editDialogRef.value.openDialog(row);
 };
 
 // 打开打印页面
-const openEditDialog = (row: ApprovalFlowOutput) => {
+const openEditDialog = (row: DataApprovalOutput) => {
 	state.dialogTitle = '编辑审批流';
 	editDialogRef.value.openDialog(row);
 };
 
 // 打开打印页面
-const openDetailDialog = (row: ApprovalFlowOutput) => {
+const openDetailDialog = (row: DataApprovalOutput) => {
 	state.dialogTitle = '查看审批流';
 	detailDialogRef.value.openDialog(row);
 };
 
-const openEditFormDialog = (row: ApprovalFlowOutput) => {
+const openEditFormDialog = (row: DataApprovalOutput) => {
 	state.dialogTitle = '编辑表单';
 	editFormDialogRef.value.openDialog(row);
 };
 
-const openEditFlowDialog = (row: ApprovalFlowOutput) => {
+const openEditFlowDialog = (row: DataApprovalOutput) => {
 	state.dialogTitle = '编辑流程';
 	editFlowDialogRef.value.openDialog(row);
 };
@@ -181,7 +182,7 @@ const handleFlow = (json: string) => {
 };
 
 // 删除
-const delApprovalFlow = (row: ApprovalFlowOutput) => {
+const delDataApproval = (row: DataApprovalOutput) => {
 	ElMessageBox.confirm(`确定要删除吗?`, '提示', {
 		confirmButtonText: '确定',
 		cancelButtonText: '取消',
@@ -189,7 +190,7 @@ const delApprovalFlow = (row: ApprovalFlowOutput) => {
 	})
 		.then(async () => {
 			if (row.id) {
-				await getAPI(ApprovalFlowApi).apiApprovalFlowDeletePost({ id: row.id });
+				await getAPI(DataApprovalApi).apiDataApprovalDeletePost({ id: row.id });
 				handleQuery();
 				ElMessage.success('删除成功');
 			}

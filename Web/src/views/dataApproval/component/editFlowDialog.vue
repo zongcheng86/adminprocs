@@ -49,8 +49,8 @@ import PanelDataDialog from './LogicFlow/Panel/PanelDataDialog.vue';
 import PropertyDialog from './LogicFlow/Property/PropertyDialog.vue';
 
 import { getAPI } from '/@/utils/axios-utils';
-import { ApprovalFlowApi } from '/@/api-services/dataApproval/api';
-import { ApprovalFlowOutput, UpdateApprovalFlowInput } from '/@/api-services/dataApproval/models';
+import { DataApprovalApi } from '/@/api-services/dataApproval/api';
+import { DataApprovalOutput, UpdateDataApprovalInput } from '/@/api-services/dataApproval/models';
 
 var props = defineProps({
 	title: {
@@ -70,13 +70,13 @@ const dataVisible = ref(false);
 const state = reactive({
 	loading: false,
 	isShowDialog: false,
-	ruleSource: {} as UpdateApprovalFlowInput,
+	ruleSource: {} as UpdateDataApprovalInput,
 	nodeData: {},
 	graphData: {},
 });
 
-const openDialog = (row: ApprovalFlowOutput) => {
-	state.ruleSource = row as UpdateApprovalFlowInput;
+const openDialog = (row: DataApprovalOutput) => {
+	state.ruleSource = row as UpdateDataApprovalInput;
 	// 初始化数据
 	if (state.ruleSource.flowJson) {
 		flowData.value = JSON.parse(state.ruleSource.flowJson);
@@ -109,7 +109,7 @@ const cancel = () => {
 const submit = async () => {
 	flowData.value = lf.value?.getGraphData();
 	state.ruleSource.flowJson = JSON.stringify(flowData.value);
-	await getAPI(ApprovalFlowApi).apiApprovalFlowUpdatePost(state.ruleSource);
+	await getAPI(DataApprovalApi).apiDataApprovalUpdatePost(state.ruleSource);
 	emit('updateFlow', flowData.value);
 	closeDialog();
 };

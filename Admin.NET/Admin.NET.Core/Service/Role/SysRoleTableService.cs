@@ -92,7 +92,7 @@ public class SysRoleTableService : ITransient
         var ignoreTables = new List<string>
         {
             //"DingTalkUser",
-            //"ApprovalFlow",
+            //"DataApproval",
             //"GoViewPro",
             //"GoViewPro",
             //"GoViewProData"

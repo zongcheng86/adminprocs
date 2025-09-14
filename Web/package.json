@@ -12,7 +12,7 @@
 		"lint-fix": "eslint --fix src/",
 		"format": "prettier --write .",
 		"build-api": "cd api_build/ && build.bat",
-		"build-approvalFlow-api": "cd api_build/ && build.bat approvalFlow",
+		"build-dataApproval-api": "cd api_build/ && build.bat dataApproval",
 		"build-dingTalk-api": "cd api_build/ && build.bat dingTalk",
 		"build-goView-api": "cd api_build/ && build.bat goView",
 		"genEleIconTypes": "node script/genEleIconTypes.js",

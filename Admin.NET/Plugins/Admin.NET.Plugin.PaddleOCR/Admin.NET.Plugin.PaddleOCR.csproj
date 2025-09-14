@@ -25,12 +25,22 @@
   </ItemGroup>
 	
   <ItemGroup>
+    <Content Remove="Configuration\PaddleOCR.json" />
+  </ItemGroup>
+	
+  <ItemGroup>
     <PackageReference Include="PaddleOCRSharp" Version="5.1.0" />
 	<PackageReference Include="Paddle.Runtime.win_x64" Version="3.1.0.1" />
   </ItemGroup>
 
   <ItemGroup>
     <ProjectReference Include="..\..\Admin.NET.Core\Admin.NET.Core.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Update="Configuration\PaddleOCR.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
   </ItemGroup>
 
 </Project>

@@ -1,5 +1,5 @@
 ﻿<template>
-	<div class="labApprovalFlow-container">
+	<div class="labDataApproval-container">
 		<el-dialog v-model="state.isShowDialog" :width="800" draggable>
 			<template #header>
 				<div style="color: #fff">
@@ -70,7 +70,7 @@ import { ElMessage } from 'element-plus';
 import type { FormRules } from 'element-plus';
 
 import { getAPI } from '/@/utils/axios-utils';
-import { ApprovalFlowApi } from '/@/api-services/dataApproval/api';
+import { DataApprovalApi } from '/@/api-services/dataApproval/api';
 
 const getEnumStatusData = ref<any>([]);
 
@@ -115,7 +115,7 @@ onMounted(async () => {
 // 打开弹窗
 const openDialog = async (row: any) => {
 	let rowData = JSON.parse(JSON.stringify(row));
-	state.ruleForm = rowData.id ? (await getAPI(ApprovalFlowApi).apiApprovalFlowDetailGet(rowData.id)).data.result : rowData;
+	state.ruleForm = rowData.id ? (await getAPI(DataApprovalApi).apiDataApprovalDetailGet(rowData.id)).data.result : rowData;
 	state.isShowDialog = true;
 };
 
@@ -135,9 +135,9 @@ const submit = async () => {
 	ruleFormRef.value.validate(async (isValid: boolean, fields?: any) => {
 		if (isValid) {
 			if (state.ruleForm.id == undefined || state.ruleForm.id == null || state.ruleForm.id == 0) {
-				await getAPI(ApprovalFlowApi).apiApprovalFlowAddPost(state.ruleForm);
+				await getAPI(DataApprovalApi).apiDataApprovalAddPost(state.ruleForm);
 			} else {
-				await getAPI(ApprovalFlowApi).apiApprovalFlowUpdatePost(state.ruleForm);
+				await getAPI(DataApprovalApi).apiDataApprovalUpdatePost(state.ruleForm);
 			}
 			closeDialog();
 		} else {

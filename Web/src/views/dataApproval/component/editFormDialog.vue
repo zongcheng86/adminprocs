@@ -47,8 +47,8 @@ import { reactive, ref, onMounted } from 'vue';
 import type { FormRules } from 'element-plus';
 
 import { getAPI } from '/@/utils/axios-utils';
-import { ApprovalFlowApi } from '/@/api-services/dataApproval/api';
-import { ApprovalFlowOutput, UpdateApprovalFlowInput } from '/@/api-services/dataApproval/models';
+import { DataApprovalApi } from '/@/api-services/dataApproval/api';
+import { DataApprovalOutput, UpdateDataApprovalInput } from '/@/api-services/dataApproval/models';
 import { SysDatabaseApi, SysCodeGenApi } from '/@/api-services/system/api';
 import { DatabaseOutput, TableOutput } from '/@/api-services/system/models';
 
@@ -65,7 +65,7 @@ const ruleFormRef = ref();
 const state = reactive({
 	loading: false,
 	isShowDialog: false,
-	ruleSource: {} as UpdateApprovalFlowInput,
+	ruleSource: {} as UpdateDataApprovalInput,
 	ruleForm: {} as any,
 	dbData: [] as Array<DatabaseOutput>,
 	tableData: [] as Array<TableOutput>,
@@ -106,8 +106,8 @@ onMounted(async () => {
 	state.dbData = resDb.data.result;
 });
 
-const openDialog = (row: ApprovalFlowOutput) => {
-	state.ruleSource = row as UpdateApprovalFlowInput;
+const openDialog = (row: DataApprovalOutput) => {
+	state.ruleSource = row as UpdateDataApprovalInput;
 	state.ruleForm = row.formJson ? JSON.parse(row.formJson) : {};
 	state.isShowDialog = true;
 
@@ -125,7 +125,7 @@ const cancel = () => {
 
 const submit = async () => {
 	state.ruleSource.formJson = JSON.stringify(state.ruleForm);
-	await getAPI(ApprovalFlowApi).apiApprovalFlowUpdatePost(state.ruleSource);
+	await getAPI(DataApprovalApi).apiDataApprovalUpdatePost(state.ruleSource);
 	closeDialog();
 };
 

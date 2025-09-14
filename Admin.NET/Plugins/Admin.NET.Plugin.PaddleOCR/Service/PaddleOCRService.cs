@@ -14,7 +14,7 @@ namespace Admin.NET.Plugin.PaddleOCR.Service;
 /// <summary>
 /// PaddleOCR 图像识别服务 🧩
 /// </summary>
-[ApiDescriptionSettings(ApplicationConst.GroupName, Description = "PaddleOCR 图像识别")]
+[ApiDescriptionSettings(PaddleOCRConst.GroupName, Description = "PaddleOCR 图像识别")]
 public class PaddleOCRService : IDynamicApiController, ISingleton
 {
     private readonly PaddleOCREngine _engine;

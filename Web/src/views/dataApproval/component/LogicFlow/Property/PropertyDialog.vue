@@ -7,7 +7,7 @@
 <script setup>
 import { reactive, ref } from 'vue';
 
-import PropertyCommon from '/@/views/approvalFlow/component/LogicFlow/Property/PropertyCommon.vue';
+import PropertyCommon from '/@/views/dataApproval/component/LogicFlow/Property/PropertyCommon.vue';
 
 var props = defineProps({
 	lf: Object,
