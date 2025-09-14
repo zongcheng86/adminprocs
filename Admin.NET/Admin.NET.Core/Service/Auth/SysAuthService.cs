@@ -287,23 +287,13 @@ public class SysAuthService : IDynamicApiController, ITransient
     [DisplayName("获取登录账号")]
     public virtual async Task<LoginUserOutput> GetUserInfo()
     {
-        var user = await _sysUserRep.GetByIdAsync(_userManager.UserId) ?? throw Oops.Oh(ErrorCodeEnum.D1011).StatusCode(401);
-        // 机构
-        var org = await _sysUserRep.ChangeRepository<SqlSugarRepository<SysOrg>>().GetByIdAsync(user.OrgId);
-        // 职位
-        var pos = await _sysUserRep.ChangeRepository<SqlSugarRepository<SysPos>>().GetByIdAsync(user.PosId);
+        var user = await _sysUserRep.AsQueryable().Includes(u => u.SysOrg).Includes(u => u.SysPos).FirstAsync(u => u.Id == _userManager.UserId) ?? throw Oops.Oh(ErrorCodeEnum.D1011).StatusCode(401);
         // 角色集合
-        var roles = await _sysUserRep.ChangeRepository<SqlSugarRepository<SysUserRole>>().AsQueryable()
-            .LeftJoin<SysRole>((u, a) => u.RoleId == a.Id)
-            .Where(u => u.UserId == user.Id)
-            .Select((u, a) => new RoleDto { Id = a.Id, Name = a.Name, Code = a.Code }).ToListAsync();
+        var roles = await App.GetRequiredService<SysUserRoleService>().GetUserRoleInfoList(user.Id);
         // 接口集合
         var apis = (await App.GetRequiredService<SysRoleService>().GetUserApiList())[0];
-        // 个性化水印文字（若系统水印为空则不显示）
-        var watermarkText = await _sysUserRep.ChangeRepository<SqlSugarRepository<SysTenant>>().AsQueryable().Where(u => u.Id == user.TenantId).Select(u => u.Watermark).FirstAsync();
-        if (!string.IsNullOrWhiteSpace(watermarkText))
-            watermarkText += $"-{user.RealName}"; // $"-{user.RealName}-{_httpContextAccessor.HttpContext.GetRemoteIpAddressToIPv4(true)}-{DateTime.Now}";
-
+        // 水印文字（若为空则不显示）
+        var watermarkText = _sysCacheService.Get<List<SysTenant>>(CacheConst.KeyTenant)?.FirstOrDefault(u => u.Id == user.TenantId).Watermark;
         return new LoginUserOutput
         {
             Id = user.Id,
@@ -318,27 +308,15 @@ public class SysAuthService : IDynamicApiController, ITransient
             Address = user.Address,
             Signature = user.Signature,
             OrgId = user.OrgId,
-            OrgName = org?.Name,
-            OrgType = org?.Type,
-            PosName = pos?.Name,
+            OrgName = user.SysOrg?.Name,
+            OrgType = user.SysOrg?.Type,
+            PosName = user.SysPos?.Name,
             Apis = apis,
             Roles = roles,
-            WatermarkText = watermarkText,
+            WatermarkText = string.IsNullOrWhiteSpace(watermarkText) ? watermarkText : watermarkText + $"-{user.RealName}",
             LastChangePasswordTime = user.LastChangePasswordTime
         };
     }
-
-    ///// <summary>
-    ///// 获取刷新Token 🔖
-    ///// </summary>
-    ///// <param name="accessToken"></param>
-    ///// <returns></returns>
-    //[DisplayName("获取刷新Token")]
-    //public string GetRefreshToken([FromQuery] string accessToken)
-    //{
-    //    var refreshTokenExpire = _sysConfigService.GetRefreshTokenExpire().GetAwaiter().GetResult();
-    //    return JWTEncryption.GenerateRefreshToken(accessToken, refreshTokenExpire);
-    //}
 
     /// <summary>
     /// 退出系统 🔖

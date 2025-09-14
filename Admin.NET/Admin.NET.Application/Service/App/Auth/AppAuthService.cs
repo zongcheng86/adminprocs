@@ -9,6 +9,7 @@ using Furion.DataValidation;
 using Lazy.Captcha.Core;
 using Microsoft.AspNetCore.Http;
 using Yitter.IdGenerator;
+using static SKIT.FlurlHttpClient.Wechat.TenpayV3.Models.QueryMarketingMemberCardOpenCardsResponse.Types.Card.Types;
 
 namespace Admin.NET.Application.Service.App;
 
@@ -22,6 +23,7 @@ public class AppAuthService : IDynamicApiController, ITransient
     private readonly SqlSugarRepository<SysUser> _sysUserRep;
     private readonly IHttpContextAccessor _httpContextAccessor;
     private readonly SysRoleService _sysRoleService;
+    private readonly SysUserRoleService _sysUserRoleService;
     private readonly SysOnlineUserService _sysOnlineUserService;
     private readonly SysConfigService _sysConfigService;
     private readonly ICaptcha _captcha;
@@ -31,6 +33,7 @@ public class AppAuthService : IDynamicApiController, ITransient
         SqlSugarRepository<SysUser> sysUserRep,
         IHttpContextAccessor httpContextAccessor,
         SysRoleService sysRoleService,
+        SysUserRoleService sysUserRoleService,
         SysOnlineUserService sysOnlineUserService,
         SysConfigService sysConfigService,
         ICaptcha captcha,
@@ -40,6 +43,7 @@ public class AppAuthService : IDynamicApiController, ITransient
         _sysUserRep = sysUserRep;
         _httpContextAccessor = httpContextAccessor;
         _sysRoleService = sysRoleService;
+        _sysUserRoleService = sysUserRoleService;
         _sysOnlineUserService = sysOnlineUserService;
         _sysConfigService = sysConfigService;
         _captcha = captcha;
@@ -206,19 +210,11 @@ public class AppAuthService : IDynamicApiController, ITransient
     [DisplayName("获取登录账号")]
     public virtual async Task<LoginUserOutput> GetUserInfo()
     {
-        var user = await _sysUserRep.GetByIdAsync(_appUserManager.UserId) ?? throw Oops.Oh(ErrorCodeEnum.D1011).StatusCode(401);
-        // 机构
-        var org = await _sysUserRep.ChangeRepository<SqlSugarRepository<SysOrg>>().GetByIdAsync(user.OrgId);
-        // 职位
-        var pos = await _sysUserRep.ChangeRepository<SqlSugarRepository<SysPos>>().GetByIdAsync(user.PosId);
+        var user = await _sysUserRep.AsQueryable().Includes(u => u.SysOrg).Includes(u => u.SysPos).FirstAsync(u => u.Id == _appUserManager.UserId) ?? throw Oops.Oh(ErrorCodeEnum.D1011).StatusCode(401);
         // 角色集合
-        var roles = await _sysUserRep.ChangeRepository<SqlSugarRepository<SysUserRole>>().AsQueryable()
-            .LeftJoin<SysRole>((u, a) => u.RoleId == a.Id)
-            .Where(u => u.UserId == user.Id)
-            .Select((u, a) => new RoleDto { Id = a.Id, Name = a.Name, Code = a.Code }).ToListAsync();
+        var roles = await _sysUserRoleService.GetUserRoleInfoList(user.Id);
         // 接口集合
         var apis = (await _sysRoleService.GetUserApiList())[0];
-
         return new LoginUserOutput
         {
             Id = user.Id,
@@ -232,9 +228,9 @@ public class AppAuthService : IDynamicApiController, ITransient
             Address = user.Address,
             Signature = user.Signature,
             OrgId = user.OrgId,
-            OrgName = org?.Name,
-            OrgType = org?.Type,
-            PosName = pos?.Name,
+            OrgName = user.SysOrg?.Name,
+            OrgType = user.SysOrg?.Type,
+            PosName = user.SysPos?.Name,
             Apis = apis,
             Roles = roles
         };

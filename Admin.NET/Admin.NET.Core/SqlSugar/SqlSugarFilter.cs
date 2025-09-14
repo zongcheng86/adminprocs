@@ -110,7 +110,7 @@ public static class SqlSugarFilter
         if (string.IsNullOrWhiteSpace(userId)) return maxDataScope;
 
         // 获取用户最大数据范围---仅本人数据
-        maxDataScope = App.GetRequiredService<SysCacheService>().Get<int>(CacheConst.KeyRoleMaxDataScope + userId);
+        maxDataScope = App.GetRequiredService<SysCacheService>().Get<int>($"{CacheConst.KeyRoleMaxDataScope}{userId}");
         // 若为0则获取用户机构组织集合建立缓存
         if (maxDataScope == 0)
         {
@@ -119,7 +119,7 @@ public static class SqlSugarFilter
             {
                 var services = scope.ServiceProvider;
                 services.GetRequiredService<SysOrgService>().GetUserOrgIdList().GetAwaiter().GetResult();
-                maxDataScope = services.GetRequiredService<SysCacheService>().Get<int>(CacheConst.KeyRoleMaxDataScope + userId);
+                maxDataScope = services.GetRequiredService<SysCacheService>().Get<int>($"{CacheConst.KeyRoleMaxDataScope}{userId}");
             });
         }
         if (maxDataScope != (int)DataScopeEnum.Self) return maxDataScope;

@@ -11,10 +11,12 @@ namespace Admin.NET.Application.Service.App;
 public class AppUserManager : UserManager
 {
     private readonly IHttpContextAccessor _httpContextAccessor;
+    private readonly SysCacheService _sysCacheService;
 
-    public AppUserManager(IHttpContextAccessor httpContextAccessor) : base(httpContextAccessor)
+    public AppUserManager(IHttpContextAccessor httpContextAccessor, SysCacheService sysCacheService) : base(httpContextAccessor, sysCacheService)
     {
         _httpContextAccessor = httpContextAccessor;
+        _sysCacheService = sysCacheService;
     }
 
     // 扩展属性

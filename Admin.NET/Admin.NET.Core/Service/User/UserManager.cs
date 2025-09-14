@@ -9,92 +9,118 @@ namespace Admin.NET.Core;
 /// <summary>
 /// 当前登录用户信息
 /// </summary>
-public class UserManager : IScoped
+public class UserManager(IHttpContextAccessor httpContextAccessor, SysCacheService sysCacheService) : IScoped
 {
-    private readonly IHttpContextAccessor _httpContextAccessor;
-
     /// <summary>
     /// 应用Id
     /// </summary>
-    public long AppId => (_httpContextAccessor.HttpContext?.User.FindFirst(ClaimConst.AppId)?.Value).ToLong();
+    public long AppId => (httpContextAccessor.HttpContext?.User.FindFirst(ClaimConst.AppId)?.Value).ToLong();
 
     /// <summary>
     /// 租户Id
     /// </summary>
-    public long TenantId => (_httpContextAccessor.HttpContext?.User.FindFirst(ClaimConst.TenantId)?.Value).ToLong();
+    public long TenantId => (httpContextAccessor.HttpContext?.User.FindFirst(ClaimConst.TenantId)?.Value).ToLong();
 
     /// <summary>
     /// 用户Id
     /// </summary>
-    public long UserId => (_httpContextAccessor.HttpContext?.User.FindFirst(ClaimConst.UserId)?.Value).ToLong();
+    public long UserId => (httpContextAccessor.HttpContext?.User.FindFirst(ClaimConst.UserId)?.Value).ToLong();
 
     /// <summary>
     /// 用户账号
     /// </summary>
-    public string Account => _httpContextAccessor.HttpContext?.User.FindFirst(ClaimConst.Account)?.Value;
+    public string Account => httpContextAccessor.HttpContext?.User.FindFirst(ClaimConst.Account)?.Value;
 
     /// <summary>
     /// 真实姓名
     /// </summary>
-    public string RealName => _httpContextAccessor.HttpContext?.User.FindFirst(ClaimConst.RealName)?.Value;
+    public string RealName => httpContextAccessor.HttpContext?.User.FindFirst(ClaimConst.RealName)?.Value;
 
     /// <summary>
     /// 昵称
     /// </summary>
-    public string NickName => _httpContextAccessor.HttpContext?.User.FindFirst(ClaimConst.NickName)?.Value;
+    public string NickName => httpContextAccessor.HttpContext?.User.FindFirst(ClaimConst.NickName)?.Value;
 
     /// <summary>
     /// 账号类型
     /// </summary>
-    public AccountTypeEnum? AccountType => int.TryParse(_httpContextAccessor.HttpContext?.User.FindFirst(ClaimConst.AccountType)?.Value, out var val) ? (AccountTypeEnum?)val : null;
+    public AccountTypeEnum? AccountType => int.TryParse(httpContextAccessor.HttpContext?.User.FindFirst(ClaimConst.AccountType)?.Value, out var val) ? (AccountTypeEnum?)val : null;
 
     /// <summary>
     /// 是否超级管理员
     /// </summary>
-    public bool SuperAdmin => _httpContextAccessor.HttpContext?.User.FindFirst(ClaimConst.AccountType)?.Value == ((int)AccountTypeEnum.SuperAdmin).ToString();
+    public bool SuperAdmin => httpContextAccessor.HttpContext?.User.FindFirst(ClaimConst.AccountType)?.Value == ((int)AccountTypeEnum.SuperAdmin).ToString();
 
     /// <summary>
     /// 是否系统管理员
     /// </summary>
-    public bool SysAdmin => _httpContextAccessor.HttpContext?.User.FindFirst(ClaimConst.AccountType)?.Value == ((int)AccountTypeEnum.SysAdmin).ToString();
+    public bool SysAdmin => httpContextAccessor.HttpContext?.User.FindFirst(ClaimConst.AccountType)?.Value == ((int)AccountTypeEnum.SysAdmin).ToString();
 
     /// <summary>
     /// 组织机构Id
     /// </summary>
-    public long OrgId => (_httpContextAccessor.HttpContext?.User.FindFirst(ClaimConst.OrgId)?.Value).ToLong();
+    public long OrgId => (httpContextAccessor.HttpContext?.User.FindFirst(ClaimConst.OrgId)?.Value).ToLong();
 
     /// <summary>
     /// 组织机构名称
     /// </summary>
-    public string OrgName => (_httpContextAccessor.HttpContext?.User.FindFirst(ClaimConst.OrgName)?.Value);
+    public string OrgName => (httpContextAccessor.HttpContext?.User.FindFirst(ClaimConst.OrgName)?.Value);
 
     /// <summary>
     /// 组织机构Id
     /// </summary>
-    public string OrgType => (_httpContextAccessor.HttpContext?.User.FindFirst(ClaimConst.OrgType)?.Value);
+    public string OrgType => (httpContextAccessor.HttpContext?.User.FindFirst(ClaimConst.OrgType)?.Value);
 
     /// <summary>
     /// 组织机构级别
     /// </summary>
-    public int OrgLevel => (_httpContextAccessor.HttpContext?.User.FindFirst(ClaimConst.OrgLevel)?.Value).ToInt();
+    public int OrgLevel => (httpContextAccessor.HttpContext?.User.FindFirst(ClaimConst.OrgLevel)?.Value).ToInt();
 
     /// <summary>
     /// 登录模式
     /// </summary>
-    public int LoginMode => (_httpContextAccessor.HttpContext?.User.FindFirst(ClaimConst.LoginMode)?.Value).ToInt();
+    public int LoginMode => (httpContextAccessor.HttpContext?.User.FindFirst(ClaimConst.LoginMode)?.Value).ToInt();
 
     /// <summary>
     /// Token版本号
     /// </summary>
-    public int TokenVersion => (_httpContextAccessor.HttpContext?.User.FindFirst(ClaimConst.TokenVersion)?.Value).ToInt();
+    public int TokenVersion => (httpContextAccessor.HttpContext?.User.FindFirst(ClaimConst.TokenVersion)?.Value).ToInt();
 
     /// <summary>
     /// 微信OpenId
     /// </summary>
-    public string OpenId => _httpContextAccessor.HttpContext?.User.FindFirst(ClaimConst.OpenId)?.Value;
+    public string OpenId => httpContextAccessor.HttpContext?.User.FindFirst(ClaimConst.OpenId)?.Value;
 
-    public UserManager(IHttpContextAccessor httpContextAccessor)
+    ///// <summary>
+    ///// 角色Id集合
+    ///// </summary>
+    //public List<long> RoleIds
+    //{
+    //    get
+    //    {
+    //        return sysCacheService.Get<List<long>>($"{CacheConst.KeyUserOrg}{UserId}");
+    //    }
+    //}
+
+    /// <summary>
+    /// 机构Id集合
+    /// </summary>
+    public List<long> OrgIds
     {
-        _httpContextAccessor = httpContextAccessor;
+        get
+        {
+            return sysCacheService.Get<List<long>>($"{CacheConst.KeyUserOrg}{UserId}");
+        }
+    }
+
+    /// <summary>
+    /// 权限集合
+    /// </summary>
+    public List<List<string>> Permissions
+    {
+        get
+        {
+            return sysCacheService.Get<List<List<string>>>($"{CacheConst.KeyUserApi}{UserId}");
+        }
     }
 }

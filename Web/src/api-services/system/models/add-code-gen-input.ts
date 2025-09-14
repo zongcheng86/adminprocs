@@ -176,14 +176,6 @@ export interface AddCodeGenInput {
     tableList: Array<AddSysCodeGenTable>;
 
     /**
-     * 简拼
-     *
-     * @type {string}
-     * @memberof AddCodeGenInput
-     */
-    pinyin?: string | null;
-
-    /**
      * @type {CodeGenMethodEnum}
      * @memberof AddCodeGenInput
      */

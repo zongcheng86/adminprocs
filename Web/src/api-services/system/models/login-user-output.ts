@@ -13,7 +13,7 @@
  */
 
 import { AccountTypeEnum } from './account-type-enum';
-import { RoleDto } from './role-dto';
+import { RoleOutput } from './role-output';
  /**
  * 用户登录信息
  *
@@ -159,10 +159,10 @@ export interface LoginUserOutput {
     /**
      * 角色集合
      *
-     * @type {Array<RoleDto>}
+     * @type {Array<RoleOutput>}
      * @memberof LoginUserOutput
      */
-    roles?: Array<RoleDto> | null;
+    roles?: Array<RoleOutput> | null;
 
     /**
      * 水印文字

@@ -99,7 +99,7 @@ public class LoginUserOutput
     /// <summary>
     /// 角色集合
     /// </summary>
-    public List<RoleDto> Roles { get; set; }
+    public List<RoleOutput> Roles { get; set; }
 
     /// <summary>
     /// 水印文字
@@ -110,25 +110,4 @@ public class LoginUserOutput
     /// 最新密码修改时间
     /// </summary>
     public DateTime? LastChangePasswordTime;
-}
-
-/// <summary>
-/// 角色
-/// </summary>
-public class RoleDto
-{
-    /// <summary>
-    /// 角色Id
-    /// </summary>
-    public long Id { get; set; }
-
-    /// <summary>
-    /// 名称
-    /// </summary>
-    public string Name { get; set; }
-
-    /// <summary>
-    /// 编码
-    /// </summary>
-    public string Code { get; set; }
 }

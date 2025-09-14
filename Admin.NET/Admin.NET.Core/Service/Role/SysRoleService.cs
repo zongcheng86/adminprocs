@@ -403,7 +403,7 @@ public class SysRoleService : IDynamicApiController, ITransient
     public async Task<List<List<string>>> GetUserApiList()
     {
         var userId = _userManager.UserId;
-        var apiList = _sysCacheService.Get<List<List<string>>>(CacheConst.KeyUserApi + userId);
+        var apiList = _sysCacheService.Get<List<List<string>>>($"{CacheConst.KeyUserApi}{userId}");
         if (apiList != null) return apiList;
 
         apiList = [[], []];
@@ -441,7 +441,7 @@ public class SysRoleService : IDynamicApiController, ITransient
         // 排序接口名称
         apiList[0].Sort();
         apiList[1].Sort();
-        _sysCacheService.Set(CacheConst.KeyUserApi + userId, apiList, TimeSpan.FromDays(7)); // 缓存7天
+        _sysCacheService.Set($"{CacheConst.KeyUserApi}{userId}", apiList, TimeSpan.FromDays(7)); // 缓存7天
         return apiList;
     }
 
@@ -499,7 +499,7 @@ public class SysRoleService : IDynamicApiController, ITransient
         var userIdList = await _sysUserRoleService.GetUserIdList(roleId);
         foreach (var userId in userIdList)
         {
-            _sysCacheService.Remove(CacheConst.KeyUserApi + userId);
+            _sysCacheService.Remove($"{CacheConst.KeyUserApi}{userId}");
         }
     }
 }

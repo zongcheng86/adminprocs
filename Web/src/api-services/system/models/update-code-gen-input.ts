@@ -168,14 +168,6 @@ export interface UpdateCodeGenInput {
     tableList: Array<AddSysCodeGenTable>;
 
     /**
-     * 简拼
-     *
-     * @type {string}
-     * @memberof UpdateCodeGenInput
-     */
-    pinyin?: string | null;
-
-    /**
      * @type {CodeGenMethodEnum}
      * @memberof UpdateCodeGenInput
      */

@@ -216,12 +216,4 @@ export interface SysCodeGen {
      * @memberof SysCodeGen
      */
     tableList?: Array<SysCodeGenTable> | null;
-
-    /**
-     * 简拼
-     *
-     * @type {string}
-     * @memberof SysCodeGen
-     */
-    pinyin?: string | null;
 }
