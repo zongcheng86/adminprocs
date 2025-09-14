@@ -125,12 +125,12 @@ import { JobCreateTypeEnum, UpdateJobDetailInput } from '/@/api-services/system/
 
 // HttpMethod 定义，来源后端 HttpMethod 对象的序列化
 // 下面定义内容【不要】加空格，否则 getHttpJobMessage 中 JSON.stringify(httpJobMessageNet.HttpMethod) 后无法匹配
-const httpMethodDef = {
+const httpMethodDef: Record<string, string> = {
 	get: '{"Method":"GET"}',
 	post: '{"Method":"POST"}',
 	put: '{"Method":"PUT"}',
 	delete: '{"Method":"DELETE"}',
-} as EmptyObjectType;
+};
 
 const props = defineProps({
 	title: String,

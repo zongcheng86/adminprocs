@@ -5,21 +5,21 @@
 .el-button {
 	font-family: var(--el-font-family);
 }
-// 第三方字体图标大小
-.el-button:not(.is-circle) i.el-icon,
-.el-button i.iconfont,
-.el-button i.fa,
-.el-button--default i.iconfont,
-.el-button--default i.fa {
-	font-size: 14px !important;
-	// margin-right: 5px; // vue-next-admin 原有样式
-}
+// // 第三方字体图标大小
+// .el-button:not(.is-circle) i.el-icon,
+// .el-button i.iconfont,
+// .el-button i.fa,
+// .el-button--default i.iconfont,
+// .el-button--default i.fa {
+// 	font-size: 14px !important;
+// 	// margin-right: 5px; // vue-next-admin 原有样式
+// }
 
-.el-button--small i.iconfont,
-.el-button--small i.fa {
-	font-size: 12px !important;
-	// margin-right: 5px; // vue-next-admin 原有样式
-}
+// .el-button--small i.iconfont,
+// .el-button--small i.fa {
+// 	font-size: 12px !important;
+// 	// margin-right: 5px; // vue-next-admin 原有样式
+// }
 
 /* Input 输入框、InputNumber 计数器
 ------------------------------- */
@@ -390,7 +390,7 @@
         height: 28px;
     }
     .el-button [class*=el-icon]+span{
-        margin-left: 0;
+        margin-left: 4px;
     }
 }
 .el-table [class*=el-table__row--level] .el-table__expand-icon {
@@ -483,10 +483,10 @@
 	max-height: 274px !important;
 }
 
-/*修复Cascader 级联选择器高度问题*/
-.el-cascader-menu__wrap.el-scrollbar__wrap {
-	height: 204px !important;
-}
+// /*修复Cascader 级联选择器高度问题*/
+// .el-cascader-menu__wrap.el-scrollbar__wrap {
+// 	height: 204px !important;
+// }
 
 /*用于界面高度自适应（main.vue），区分 scrollbar__view，防止其它使用 scrollbar 的地方出现滚动条消失*/
 .layout-container-view .el-scrollbar__view {
@@ -521,24 +521,24 @@
 	color: var(--el-color-danger) !important;
 }
 
-// 级联选择-点击文本也生效
-.el-cascader-panel .el-radio {
-	width: 100%;
-	height: 100%;
-	z-index: 10;
-	position: absolute;
-	top: 0px;
-	right: -8px;
-}
+// // 级联选择-点击文本也生效
+// .el-cascader-panel .el-radio {
+// 	width: 100%;
+// 	height: 100%;
+// 	z-index: 10;
+// 	position: absolute;
+// 	top: 0px;
+// 	right: -8px;
+// }
 
-.el-cascader-panel .el-checkbox {
-	width: 100%;
-	height: 100%;
-	z-index: 10;
-	position: absolute;
-	top: 0px;
-	right: 0px;
-}
+// .el-cascader-panel .el-checkbox {
+// 	width: 100%;
+// 	height: 100%;
+// 	z-index: 10;
+// 	position: absolute;
+// 	top: 0px;
+// 	right: 0px;
+// }
 
 $--el-table-text-color: #fb6d49;
 
