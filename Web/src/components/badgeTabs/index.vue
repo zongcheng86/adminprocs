@@ -99,7 +99,6 @@ watch(
 	() => props.data,
 	(newValue) => {
 		state.data = newValue ?? [];
-		console.log(state.data);
 	},
 	{ immediate: true }
 );

@@ -112,7 +112,7 @@ const props = defineProps({
 	 */
 	dropdownHeight: {
 		type: String,
-		default: '400px',
+		default: '550px',
 	},
 	/**
 	 * 占位符
@@ -127,6 +127,19 @@ const props = defineProps({
 	defaultOptions: {
 		type: Array<any>,
 		default: [],
+	},
+	/**
+	 * 查询表单高度偏移量
+	 */
+	queryHeightOffset: {
+		type: Number,
+		default: 35,
+	},
+	/**
+	 * 查询表单标签宽度
+	 */
+	queryLabelWidth: {
+		type: String,
 	},
 	/**
 	 * 查询参数
@@ -341,6 +354,7 @@ defineExpose({
 			:remote-method="remoteMethod"
 			:default-first-option="allowCreate"
 			@visible-change="selectVisibleChange"
+			:style="{ width: dropdownWidth }"
 			popper-class="popper-class"
 			ref="selectRef"
 			remote-show-suffix
@@ -355,14 +369,14 @@ defineExpose({
 
 		<!-- 下拉框内容区域 -->
 		<div class="w100" v-loading="state.loading">
-			<el-form :model="state.tableQuery" v-if="$slots.queryForm" class="mg5 query-form" @click.stop>
+			<el-form :model="state.tableQuery" v-if="$slots.queryForm" class="mg5 query-form" :label-width="queryLabelWidth ?? ''" @click.stop>
 				<el-row :gutter="10">
 					<!-- 查询表单插槽内容 -->
 					<slot name="queryForm" :query="state.tableQuery" :handleQuery="handleQuery"></slot>
 					<!-- 查询和重置按钮 -->
 					<el-button-group style="position: absolute; right: 10px">
-						<el-button type="primary" icon="ele-Search" @click="remoteMethod(state.tableQuery)"> 查询 </el-button>
-						<el-button icon="ele-Refresh" @click="resetQuery"> 重置 </el-button>
+						<el-button type="primary" icon="ele-Search" @click="remoteMethod(state.tableQuery)" v-reclick="1000"> 查询 </el-button>
+						<el-button icon="ele-Refresh" @click="resetQuery" v-reclick="1000"> 重置 </el-button>
 					</el-button-group>
 				</el-row>
 			</el-form>
@@ -372,8 +386,7 @@ defineExpose({
 					ref="tableRef"
 					@row-click="handleChange"
 					:data="state.tableData?.items ?? []"
-					:height="`calc(${dropdownHeight} - 175px${$slots.queryForm ? ' - 35px' : ''}${state.tableQuery[keywordProp] && allowCreate ? ' - 35px' : ''})`"
-					:style="{ width: dropdownWidth }"
+					:height="`calc(${dropdownHeight} - 175px${$slots.queryForm ? ` - ${queryHeightOffset}px` : ''}${state.tableQuery[keywordProp] && allowCreate ? ` - ${queryHeightOffset}px` : ''})`"
 					highlight-current-row
 			>
 				<template #empty><el-empty :image-size="25" /></template>
@@ -408,5 +421,20 @@ defineExpose({
 }
 .popper-class {
 	min-width: 400px !important;
+}
+
+/* 组合多个深度选择器 */
+:deep(.popper-class) :deep(.el-select-dropdown__wrap) {
+	max-height: 600px !important;
+}
+</style>
+<style>
+.popper-class .el-select-dropdown__wrap {
+	max-height: 450px !important;
+}
+
+/* 或者使用属性选择器 */
+.el-select-dropdown__wrap[max-height] {
+	max-height: 450px !important;
 }
 </style>
