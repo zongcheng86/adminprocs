@@ -37,37 +37,30 @@
 				<template #empty>
 					<el-empty :image-size="200" />
 				</template>
-				<template #row_generateType="{ row }">
-					<el-tag v-if="row.generateType == 100"> 下载压缩包 </el-tag>
-					<el-tag v-else-if="row.generateType == 111"> 下载压缩包(前端) </el-tag>
-					<el-tag v-else-if="row.generateType == 121"> 下载压缩包(后端) </el-tag>
-					<el-tag v-else-if="row.generateType == 211"> 生成到本项目(前端) </el-tag>
-					<el-tag v-else-if="row.generateType == 221"> 生成到本项目(后端) </el-tag>
-					<el-tag type="danger" v-else> 生成到本项目 </el-tag>
+				<template #row_entityName="{ row }">
+					{{ row.tableList?.[0].entityName }}
+				</template>
+				<template #row_generateMethod="{ row }">
+					<g-sys-dict code="CodeGenMethodEnum" v-model="row.generateMethod" />
+				</template>
+				<template #row_scene="{ row }">
+					<g-sys-dict code="CodeGenSceneEnum" v-model="row.scene" />
+				</template>
+				<template #row_record="{ row }">
+					<ModifyRecord :data="row" />
 				</template>
 				<template #row_buttons="{ row }">
-					<el-tooltip content="编辑" placement="top">
-						<el-button icon="ele-Edit" text type="primary" @click="handleEdit(row)"> </el-button>
-					</el-tooltip>
-					<el-tooltip content="删除" placement="top">
-						<el-button icon="ele-Delete" text type="danger" @click="handleDelete(row)"> </el-button>
-					</el-tooltip>
-					<el-tooltip content="配置" placement="top">
-						<el-button icon="ele-Setting" text type="danger" @click="handleConfig(row)">配置</el-button>
-					</el-tooltip>
-					<el-tooltip content="预览" placement="top">
-						<el-button icon="ele-Camera" text type="primary" @click="handlePreview(row)">预览</el-button>
-					</el-tooltip>
-					<el-tooltip content="开始生成" placement="top">
-						<el-button icon="ele-Cpu" text type="primary" @click="handleGenerate(row)">生成</el-button>
-					</el-tooltip>
+					<el-button icon="ele-Position" text type="primary" @click="handleGenerate(row)" title="生成" v-reclick="1000">生成</el-button>
+					<el-button icon="ele-Camera" text type="primary" @click="handlePreview(row)" title="预览" v-reclick="1000">预览</el-button>
+					<el-button icon="ele-Edit" text type="primary" @click="handleEdit(row)" title="编辑" v-reclick="1000">编辑</el-button>
+					<el-button icon="ele-Delete" text type="danger" @click="handleDelete(row)" title="删除" v-reclick="1000">删除</el-button>
+					<el-button icon="ele-CopyDocument" text type="primary" @click="handleCopy(row)" title="复制" v-reclick="1000">复制</el-button>
 				</template>
 			</vxe-grid>
 		</el-card>
 
-		<EditCodeGenDialog ref="EditCodeGenRef" :title="state.title" :applicationNamespaces="state.applicationNamespaces" @handleQuery="handleQuery" />
-		<CodeConfigDialog ref="CodeConfigRef" @handleQuery="handleQuery" />
-		<PreviewDialog :title="state.title" ref="PreviewRef" />
+		<EditCodeGenDialog ref="EditCodeGenRef" @handleQuery="handleQuery" />
+		<PreviewDialog :title="state.title" ref="previewRef" />
 	</div>
 </template>
 
@@ -77,21 +70,22 @@ import { onMounted, reactive, ref, defineAsyncComponent } from 'vue';
 import { ElMessageBox, ElMessage, ElNotification } from 'element-plus';
 import { VxeGridInstance, VxeGridListeners, VxeGridPropTypes } from 'vxe-table';
 import { useVxeTable } from '/@/hooks/useVxeTableOptionsHook';
-import { Local } from '/@/utils/storage';
 import { downloadByUrl } from '/@/utils/download';
+import { Local } from '/@/utils/storage';
 
 import EditCodeGenDialog from './component/editCodeGenDialog.vue';
-import CodeConfigDialog from './component/genConfigDialog.vue';
+import { useCodeGenStore } from './component/codeGenStore';
+import ModifyRecord from '/@/components/table/modifyRecord.vue';
 
 import { getAPI } from '/@/utils/axios-utils';
 import { SysCodeGenApi } from '/@/api-services/system/api';
 import { SysCodeGen, PageCodeGenInput } from '/@/api-services/system/models';
 
 const PreviewDialog = defineAsyncComponent(() => import('./component/previewDialog.vue'));
+const store = useCodeGenStore();
 const xGrid = ref<VxeGridInstance>();
+const previewRef = ref<InstanceType<typeof PreviewDialog>>();
 const EditCodeGenRef = ref<InstanceType<typeof EditCodeGenDialog>>();
-const CodeConfigRef = ref<InstanceType<typeof CodeConfigDialog>>();
-const PreviewRef = ref<InstanceType<typeof PreviewDialog>>();
 const state = reactive({
 	dbData: [] as any,
 	configId: '',
@@ -103,7 +97,7 @@ const state = reactive({
 		busName: undefined,
 	},
 	localPageParam: {
-		pageSize: 50 as number,
+		pageSize: 20 as number,
 		defaultSort: { field: 'id', order: 'asc', descStr: 'desc' },
 	},
 	visible: false,
@@ -121,13 +115,14 @@ const options = useVxeTable<SysCodeGen>(
 		columns: [
 			// { type: 'checkbox', width: 40, fixed: 'left' },
 			{ field: 'seq', type: 'seq', title: '序号', width: 60, fixed: 'left' },
-			{ field: 'configId', title: '库定位器', minWidth: 200, showOverflow: 'tooltip' },
-			{ field: 'tableName', title: '表名称', minWidth: 200, showOverflow: 'tooltip' },
-			{ field: 'busName', title: '业务名', minWidth: 200, showOverflow: 'tooltip' },
-			{ field: 'nameSpace', title: '命名空间', minWidth: 200, showOverflow: 'tooltip' },
-			{ field: 'authorName', title: '作者姓名', minWidth: 200, showOverflow: 'tooltip' },
-			{ field: 'generateType', title: '生成方式', minWidth: 140, showOverflow: 'tooltip', slots: { default: 'row_generateType' } },
-			{ field: 'buttons', title: '操作', fixed: 'right', width: 280, showOverflow: true, slots: { default: 'row_buttons' } },
+			{ field: 'busName', title: '业务名', align: 'left', minWidth: 120, showOverflow: 'tooltip' },
+			{ field: 'scene', title: '模板场景', align: 'left', minWidth: 100, showOverflow: 'tooltip', slots: { default: 'row_scene' } },
+			{ field: 'entityName', title: '主表实体', align: 'left', minWidth: 120, showOverflow: 'tooltip', slots: { default: 'row_entityName' } },
+			{ field: 'nameSpace', title: '命名空间', align: 'left', showOverflow: 'tooltip' },
+			{ field: 'generateMethod', title: '生成方式', align: 'left', showOverflow: 'tooltip', slots: { default: 'row_generateMethod' } },
+			{ field: 'authorName', title: '作者姓名', align: 'left', showOverflow: 'tooltip' },
+			{ field: 'record', title: '修改记录', width: 100, showOverflow: 'tooltip', slots: { default: 'row_record' } },
+			{ field: 'buttons', title: '操作', fixed: 'right', width: 300, showOverflow: true, slots: { default: 'row_buttons' } },
 		],
 	},
 	// vxeGrid配置参数(此处可覆写任何参数)，参考vxe-table官方文档
@@ -139,17 +134,14 @@ const options = useVxeTable<SysCodeGen>(
 		// 分页配置
 		pagerConfig: { pageSize: Local.get(localPageParamKey)?.pageSize || state.localPageParam.pageSize },
 		// 工具栏配置
-		toolbarConfig: { export: true },
+		toolbarConfig: { export: false },
 	}
 );
 
 // 页面初始化
 onMounted(async () => {
 	state.localPageParam = Local.get(localPageParamKey) || state.localPageParam;
-
-	// 获取命名空间集合
-	let res = await getAPI(SysCodeGenApi).apiSysCodeGenApplicationNamespacesGet();
-	state.applicationNamespaces = res.data.result as Array<string>;
+	store.init();
 });
 
 // 查询api
@@ -174,24 +166,37 @@ const resetQuery = async () => {
 
 // 打开新增页面
 const handleAdd = () => {
-	state.title = '增加代码生成';
 	EditCodeGenRef.value?.openDialog({
 		authorName: 'Admin.NET',
-		template: 'template',
-		generateType: '200',
-		printType: 'off',
+		generateMethod: 200,
+		printType: 1,
 		menuIcon: 'ele-Menu',
 		pagePath: 'main',
+		configObj: {},
 		nameSpace: state.applicationNamespaces[0],
 		generateMenu: false,
-		isApiService: false,
+		isApiService: true,
+		// scene: 1000,
 	});
 };
 
 // 打开编辑页面
 const handleEdit = (row: any) => {
-	state.title = '编辑代码生成';
 	EditCodeGenRef.value?.openDialog(row);
+};
+
+// 打开复制页面
+const handleCopy = async (row: any) => {
+	const data = await store.getDetail(row.id);
+	if (data) {
+		data.moduleName = undefined;
+		data.tableList?.forEach((e) => {
+			e.columnList?.forEach((c) => delete c.id);
+			delete e.id;
+		});
+		delete data.id;
+	}
+	EditCodeGenRef.value?.openDialog(data);
 };
 
 // 删除
@@ -202,7 +207,7 @@ const handleDelete = (row: any) => {
 		type: 'warning',
 	})
 		.then(async () => {
-			await getAPI(SysCodeGenApi).apiSysCodeGenDeletePost([{ id: row.id }]);
+			await getAPI(SysCodeGenApi).apiSysCodeGenDeletePost({ id: row.id });
 			await handleQuery();
 			ElMessage.success('操作成功');
 		})
@@ -221,26 +226,17 @@ const gridEvents: VxeGridListeners<SysCodeGen> = {
 		state.localPageParam.defaultSort = { field: field, order: order!, descStr: 'desc' };
 		Local.set(localPageParamKey, state.localPageParam);
 	},
-	// 双击行事件
-	async cellDblclick({ row }) {
-		await handleEdit(row);
-	},
-};
-
-// 打开配置
-const handleConfig = (row: any) => {
-	CodeConfigRef.value?.openDialog(row);
 };
 
 // 开始生成代码
 const handleGenerate = (row: any) => {
-	ElMessageBox.confirm(`确定要生成【${row.tableName}】表吗?`, '提示', {
+	ElMessageBox.confirm(`确定要生成【${row.busName}】吗?`, '提示', {
 		confirmButtonText: '确定',
 		cancelButtonText: '取消',
 		type: 'warning',
 	})
 		.then(async () => {
-			var res = await getAPI(SysCodeGenApi).apiSysCodeGenRunLocalPost(row);
+			const res = await getAPI(SysCodeGenApi).apiSysCodeGenGeneratePost(row);
 			if (res.data.result != null && res.data.result.url != null) downloadByUrl({ url: res.data.result.url });
 			await handleQuery();
 
@@ -257,6 +253,6 @@ const handleGenerate = (row: any) => {
 // 预览代码
 const handlePreview = (row: any) => {
 	state.title = '预览代码';
-	PreviewRef.value?.openDialog(row);
+	previewRef.value?.openDialog(row);
 };
 </script>

@@ -359,6 +359,7 @@ const showPreviewDialog = async (row: any) => {
 	} else {
 		ElMessage.error('此文件格式不支持预览');
 	}
+	state.loading = false;
 };
 
 // 获取文件地址

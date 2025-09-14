@@ -30,7 +30,7 @@
 								:data="state.allApiData"
 								:filter-node-method="filterNode"
 								node-key="route"
-								:props="{ children: 'children', label: 'text' }"
+								:props="{ children: 'children', label: 'desc' }"
 								show-checkbox
 								icon="ele-Menu"
 								highlight-current

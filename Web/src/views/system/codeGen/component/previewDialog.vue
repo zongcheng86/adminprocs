@@ -17,10 +17,10 @@
 					</template>
 				</el-segmented>
 			</div>
-			<div ref="monacoEditorRef" style="width: 100%; height: 700px; margin-top: 6px"></div>
+			<div ref="monacoEditorRef" style="width: 100%; height: 80vh; margin-top: 6px"></div>
 			<template #footer>
 				<span class="dialog-footer">
-					<el-button icon="ele-Close" @click="cancel">关 闭</el-button>
+					<el-button icon="ele-CircleCloseFilled" @click="cancel">取 消</el-button>
 					<el-button icon="ele-CopyDocument" type="primary" @click="handleCopy">复 制</el-button>
 				</span>
 			</template>
@@ -28,6 +28,7 @@
 	</div>
 </template>
 
+<!-- 代码预览 -->
 <script lang="ts" setup name="sysPreviewCode">
 import { reactive, ref, nextTick } from 'vue';
 import * as monaco from 'monaco-editor';
@@ -38,6 +39,7 @@ import { getAPI } from '/@/utils/axios-utils';
 import { SysCodeGenApi } from '/@/api-services/system/api';
 
 const { copyText } = commonFunction();
+
 const props = defineProps({
 	title: String,
 });
@@ -86,14 +88,14 @@ const initMonacoEditor = () => {
 // 打开弹窗
 const openDialog = async (row: any) => {
 	state.isShowDialog = true;
-	const { data } = await getAPI(SysCodeGenApi).apiSysCodeGenPreviewPost(row);
+	const { data } = await getAPI(SysCodeGenApi).apiSysCodeGenPreviewPost({ id: row.id });
 	state.codes = data.result ?? [];
 	state.options = Object.keys(data.result as any).map((fileName: string) => ({
 		value: fileName,
 		icon: fileName?.endsWith('.cs') ? 'fa fa-hashtag' : fileName?.endsWith('.vue') ? 'fa fa-vimeo' : 'fa fa-file-code-o',
 	}));
 	state.current = state.options?.[0]?.value ?? '';
-	if (monacoEditor == null) initMonacoEditor();
+	if (!monacoEditor) initMonacoEditor();
 	// 防止取不到
 	nextTick(() => {
 		monacoEditor.setValue(state.codes[state.current]);

@@ -65,6 +65,7 @@
 					<el-button icon="ele-Coin" size="small" text type="danger" @click="createTenantData(row)" :v-auth="'sysTenant/createDb'" v-if="row.tenantType === 0"> 创建租户数据 </el-button>
 					<el-button icon="ele-Coin" size="small" text type="danger" @click="createTenantDb(row)" :v-auth="'sysTenant/createDb'" v-else> 创建租户库表 </el-button>
 					<el-button icon="ele-Menu" size="small" text type="primary" @click="openGrantMenu(row)" v-auth="'sysTenant/grantMenu'"> 授权菜单 </el-button>
+					<el-button icon="ele-Position" text type="success" v-auth="'sysTenant/goLoginUser'" @click="goUserLogin(row)">{{ $t('message.list.goTenantUserLogin') }}</el-button>
 					<el-button icon="ele-Link" size="small" text type="primary" @click="openGrantApi(row)"> 接口黑名单 </el-button>
 				</template>
 			</vxe-grid>
@@ -93,6 +94,7 @@ import ModifyRecord from '/@/components/table/modifyRecord.vue';
 import { getAPI } from '/@/utils/axios-utils';
 import { SysTenantApi } from '/@/api-services/system/api';
 import { PageTenantInput, TenantOutput } from '/@/api-services/system/models';
+import { reLoadLoginAccessToken } from '/@/utils/request';
 
 const xGrid = ref<VxeGridInstance>();
 const editTenantRef = ref<InstanceType<typeof EditTenant>>();
@@ -309,5 +311,18 @@ const syncTenantDb = () => {
 			options.loading = false;
 		})
 		.catch(() => {});
+};
+
+// 进入用户端
+const goUserLogin = (row: any) => {
+	ElMessageBox.confirm(`确定要进入【${row.realName}】用户端?`, '提示', {
+		confirmButtonText: '确定',
+		cancelButtonText: '取消',
+		type: 'warning',
+	}).then(() =>
+		getAPI(SysTenantApi)
+			.apiSysTenantGoLoginUserPost({ id: row.id })
+			.then((res) => reLoadLoginAccessToken(res.data.result))
+	);
 };
 </script>
