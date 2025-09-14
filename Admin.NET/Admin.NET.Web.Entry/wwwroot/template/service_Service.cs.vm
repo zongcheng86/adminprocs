@@ -4,471 +4,463 @@
 //
 // 不得利用本项目从事危害国家安全、扰乱社会秩序、侵犯他人合法权益等法律法规禁止的活动！任何基于本项目二次开发而产生的一切法律纠纷和责任，我们不承担任何责任！
 
-using Admin.NET.Core.Service;
-using Microsoft.AspNetCore.Http;
-using System.Linq.Expressions;
-using Furion.EventBus;
-using OfficeOpenXml.FormulaParsing.Excel.Functions.Text;
-@{
-    string joinTableName = "u";
-    Dictionary<string, int> definedObjects = new Dictionary<string, int>();
-    bool haveLikeCdt = false;
-    string RemoteField="";
-    string PKName="";
-    foreach (var column in Model.TableField){
-        if (column.QueryWhether == "Y" && column.QueryType == "like"){
-            haveLikeCdt = true;
-        }
-        if(column.RemoteVerify){
-            RemoteField=@column.PropertyName;
-        }
-        if(column.ColumnKey == "True"){
-            PKName=column.PropertyName;
-        }
-    }
-}
+////////////////////////////////////////////////////////////////////
+// 作者：@(Model.AuthorName ?? "Admin.NET")
+// 时间：@(DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss"))
+// 邮箱：@(Model.Email ?? "Admin.NET@qq.com")
+////////////////////////////////////////////////////////////////////
 
-namespace @Model.NameSpace;
+namespace @(Model.NameSpace);
 
 /// <summary>
-/// @(@Model.BusName)服务
+/// @(Model.BusName)服务 🧩
 /// </summary>
-[ApiDescriptionSettings(@(@Model.ProjectLastName)Const.GroupName, Name = "@(@Model.LowerClassName)", Order = 100)]
-public partial class @(@Model.ClassName)Service : IDynamicApiController, ITransient
+[ApiDescriptionSettings(@(Model.ProjectLastName)Const.GroupName, Order = 100)]
+public class @(Model.ClassName)Service : IDynamicApiController, ITransient
 {
-    private readonly SysCacheService _sysCacheService;//默认CacheService
-    private readonly UserManager _userManager;//默认用户管理
-    private readonly IEventPublisher _eventPublisher;//默认事件总线
-    private readonly SqlSugarRepository<@(@Model.ClassName)> _@(@Model.LowerClassName)Rep;
-    @foreach (var column in Model.TableField){
-                if(@column.EffectType == "ForeignKey"||@column.EffectType == "ApiTreeSelector"){
-                   if(@column.FkEntityName != @Model.ClassName){
-    @:private readonly SqlSugarRepository<@(@column.FkEntityName)> _@(@column.LowerFkEntityName)Rep;
-                   }
+    private readonly SqlSugarRepository<@(Model.ClassName)> _@(Model.LowerClassName)Rep;
+    @if (Model.ImportFields.Any()) {
+    @:private readonly SysDictTypeService _sysDictTypeService;
+    }
+    @if (Model.UploadFields.Any()) {
+    @:private readonly SysFileService _sysFileService;
+    }
+    @if (Model.DropdownFields.Any() || Model.UploadFields.Any()) {
+    @:private readonly ISqlSugarClient _db;
+    }
+
+    public @(Model.ClassName)Service(SqlSugarRepository<@(Model.ClassName)> @(Model.LowerClassName)Rep@(Model.ImportFields.Any() ? ", SysDictTypeService sysDictTypeService" : "")@(Model.DropdownFields.Any() ? ", ISqlSugarClient sqlSugarClient" : "")@(Model.UploadFields.Any() ? ", SysFileService sysFileService" : ""))
+    {
+        _@(Model.LowerClassName)Rep = @(Model.LowerClassName)Rep;
+        @if (Model.DropdownFields.Any()) {
+        @:_db = sqlSugarClient;
+        }
+        @if (Model.UploadFields.Any()) {
+        @:_sysFileService = sysFileService;
+        }
+        @if (Model.ImportFields.Any()) {
+        @:_sysDictTypeService = sysDictTypeService;
+        }
+    }
+
+    /// <summary>
+    /// 分页查询@(Model.BusName) 🔖
+    /// </summary>
+    /// <param name="input"></param>
+    /// <returns></returns>
+    [DisplayName("分页查询@(Model.BusName)")]
+    [ApiDescriptionSettings(Name = "Page"), HttpPost]
+    public async Task<SqlSugarPagedList<Page@(Model.ClassName)Output>> Page(Page@(Model.ClassName)Input input)
+    {
+        input.Keyword = input.Keyword?.Trim();
+        var query = _@(Model.LowerClassName)Rep.AsQueryable()
+@{
+        string joinTableName = "u";
+          // 关键字模糊查询
+        if (Model.QueryFields.Any(u => u.QueryType == "like")) {
+            @:.WhereIF(!string.IsNullOrWhiteSpace(input.Keyword), u => @string.Join(" || ", Model.QueryFields.Where(u => u.QueryType == "like").Select(col => $"u.{col.PropertyName}.Contains(input.Keyword)")))
+        }
+
+        // 单字段模糊查询
+        foreach(var column in Model.QueryFields.Where(u => u.QueryType == "like")) {
+            @:.WhereIF(!string.IsNullOrWhiteSpace(input.@(column.PropertyName)), u => u.@(column.PropertyName).Contains(input.@(column.PropertyName).Trim()))
+        }
+
+        // 字段组合查询
+        foreach(var column in Model.QueryFields.Where(u => u.QueryType != "like")) {
+            if (column.NetType.TrimEnd('?') == "string") {
+            @:.WhereIF(!string.IsNullOrWhiteSpace(input.@(column.PropertyName)), u => u.@(column.PropertyName) == input.@(column.PropertyName))
+            } else if (column.NetType.TrimEnd('?') == "int" || column.NetType.TrimEnd('?') == "long") {
+            @:.WhereIF(input.@(column.PropertyName) != null, u => u.@(column.PropertyName) @(column.QueryType) input.@(column.PropertyName))
+            } else if (column.NetType.TrimEnd('?').EndsWith("Enum") || column.NetType.TrimEnd('?').EndsWith("bool")) {
+            @:.WhereIF(input.@(column.PropertyName).HasValue, u => u.@(column.PropertyName) == input.@(column.PropertyName))
+            } else if (column.NetType.TrimEnd('?') == "DateTime" && column.QueryType == "~") {
+            @:.WhereIF(input.@(column.PropertyName)Range?.Length == 2, u => u.@(column.PropertyName) >= input.@(column.PropertyName)Range[0] && u.@(column.PropertyName) <= input.@(column.PropertyName)Range[1])
+            }
+        }
+        // 联表
+        if (Model.HasJoinTable) {
+            foreach (var column in Model.TableFields.Where(u => (u.IsForeignKey || u.IsTree) && !u.Multiple)) {
+            joinTableName += ", " + column.LeftJoinAliasName;
+            @:.LeftJoin<@(column.JoinConfig?.EntityName)>((@joinTableName) => u.@(column.PropertyName) == @(column.LeftJoinAliasName).@(column.JoinConfig?.LinkPropertyName))
+            }
+            // 查询列表
+            @:.Select((@joinTableName) => new Page@(Model.ClassName)Output
+            @:{
+            foreach (var column in Model.TableFields) {
+                @:@(column.PropertyName) = u.@(column.PropertyName),
+                if (column.IsForeignKey || column.IsTree) {
+                    if (column.Multiple) {
+                @:@(column.LeftJoinPropertyName) = SqlFunc.Subqueryable<@(column.JoinConfig?.EntityName)>().Where(@(column.LeftJoinAliasName) => u.@(column.PropertyName).Contains(@(column.LeftJoinAliasName).@(column.JoinConfig?.LinkPropertyName).ToString())).SelectStringJoin(@(column.LeftJoinAliasName) => @(column.LeftJoinAliasName).@(column.JoinConfig.DisplayPropertyNames.Split(",").First()), ","),
+                    } else {
+                @:@(column.LeftJoinPropertyName) = @(column.DisplayPropertyNames),
+                    }
                 }
+            }
+            @:}, true);
+        } else {
+            // 无联表
+            @:.Select<Page@(Model.ClassName)Output>();
+        }
+        @:query = query.MergeTable();
+        if (Model.TableFields.Any(u => u.IsUpload)) {
+        @:query = query.Mapper(u => {
+        foreach (var column in Model.TableFields.Where(u => u.IsUpload)) {
+           @:if (u.@(column.PropertyName) > 0) u.@(column.LeftJoinPropertyName) =  _db.Queryable<SysFile>().First(w => w.Id == u.@(column.PropertyName)@(column.NetType.Last() == '?' ? "!.Value" : ""));
+        }
+        @:});
+        }
+}
+		return await query.OrderBuilder(input).ToPagedListAsync(input.Page, input.PageSize);
     }
-    private TypeAdapterConfig _typeAdapterConfig = TypeAdapterConfig.GlobalSettings;
 
-    public @(@Model.ClassName)Service(SqlSugarRepository<@(@Model.ClassName)> @(@Model.LowerClassName)Rep
-        ,SysCacheService sysCacheService
-        , UserManager userManager
-        ,IEventPublisher eventPublisher
-    @foreach (var column in Model.TableField){
-                if(@column.EffectType == "ForeignKey"||@column.EffectType == "ApiTreeSelector"){
-                   if(@column.FkEntityName != @Model.ClassName){
-      @:,SqlSugarRepository<@(@column.FkEntityName)> @(@column.LowerFkEntityName)Rep
-                   }
+    /// <summary>
+    /// 获取@(Model.BusName)列表 🔖
+    /// </summary>
+    /// <returns></returns>
+    [DisplayName("获取@(Model.BusName)列表")]
+    [ApiDescriptionSettings(Name = "List"), HttpGet]
+    public async Task<List<@(Model.ClassName)>> GetList([FromQuery] Page@(@Model.ClassName)Input input) {
+        return await _@(Model.LowerClassName)Rep.AsQueryable()
+        @foreach(var column in Model.QueryFields.Where(u => u.QueryType == "like")) {
+            @:.WhereIF(!string.IsNullOrWhiteSpace(input.@(column.PropertyName)?.Trim()), u => u.@(column.PropertyName).Contains(input.@(column.PropertyName).Trim()))
+        }
+        @foreach(var column in Model.QueryFields.Where(u => u.QueryType != "like")) {
+            if (column.NetType.TrimEnd('?') == "string") {
+            @:.WhereIF(!string.IsNullOrWhiteSpace(input.@(column.PropertyName)?.Trim()), u => u.@(column.PropertyName) == input.@(column.PropertyName))
+            } else if (column.NetType.TrimEnd('?') == "int" || column.NetType.TrimEnd('?') == "long") {
+            @:.WhereIF(input.@(column.PropertyName) != null, u => u.@(column.PropertyName) @(column.QueryType) input.@(column.PropertyName))
+            } else if (column.NetType.TrimEnd('?').EndsWith("Enum") || column.NetType.TrimEnd('?').EndsWith("bool")) {
+            @:.WhereIF(input.@(column.PropertyName).HasValue, u => u.@(column.PropertyName) == input.@(column.PropertyName))
+            } else if (column.NetType.TrimEnd('?') == "DateTime" && column.QueryType == "~") {
+            @:.WhereIF(input.@(column.PropertyName)Range?.Length == 2, u => u.@(column.PropertyName) >= input.@(column.PropertyName)Range[0] && u.@(column.PropertyName) <= input.@(column.PropertyName)Range[1])
+            }
+        }
+            .ToListAsync();
+    }
+
+    /// <summary>
+    /// 获取@(Model.BusName)详情 ℹ️
+    /// </summary>
+    /// <param name="input"></param>
+    /// <returns></returns>
+    [DisplayName("获取@(Model.BusName)详情")]
+    [ApiDescriptionSettings(Name = "Detail"), HttpGet]
+    public async Task<Detail@(@Model.ClassName)Output> Detail([FromQuery] QueryById@(Model.ClassName)Input input)
+    {
+        var query = _@(Model.LowerClassName)Rep.AsQueryable()
+@{
+        joinTableName = "u";
+        // 联表
+        if (Model.HasJoinTable) {
+            foreach (var column in Model.TableFields.Where(u => (u.IsForeignKey || u.IsTree) && !u.Multiple)) {
+            joinTableName += ", " + column.LeftJoinAliasName;
+            @:.LeftJoin<@(column.JoinConfig?.EntityName)>((@joinTableName) => u.@(column.PropertyName) == @(column.LeftJoinAliasName).@(column.JoinConfig?.LinkPropertyName))
+            }
+            // 查询列表
+            @:.Select((@joinTableName) => new Detail@(@Model.ClassName)Output
+            @:{
+            foreach (var column in Model.TableFields) {
+                @:@(column.PropertyName) = u.@(column.PropertyName),
+                if (column.IsForeignKey || column.IsTree) {
+                    if (column.Multiple) {
+                @:@(column.LeftJoinPropertyName) = SqlFunc.Subqueryable<@(column.JoinConfig?.EntityName)>().Where(@(column.LeftJoinAliasName) => u.@(column.PropertyName).Contains(@(column.LeftJoinAliasName).@(column.JoinConfig?.LinkPropertyName).ToString())).SelectStringJoin(@(column.LeftJoinAliasName) => @(column.LeftJoinAliasName).@(column.JoinConfig.DisplayPropertyNames.Split(",").First()), ","),
+                    } else {
+                @:@(column.LeftJoinPropertyName) = @(column.DisplayPropertyNames),
+                    }
                 }
-    } 
-    
-    )
-    {
-        _@(@Model.LowerClassName)Rep = @(@Model.LowerClassName)Rep;
-    @foreach (var column in Model.TableField){
-                if(@column.EffectType == "ForeignKey"||@column.EffectType == "ApiTreeSelector"){
-                   if(@column.FkEntityName != @Model.ClassName){
-      @:_@(@column.LowerFkEntityName)Rep = @(@column.LowerFkEntityName)Rep;
-                   }
-                }
-    }
-        _typeAdapterConfig.ForType<T, @(@Model.ClassName)>().IgnoreNullValues(true);
-        _sysCacheService = sysCacheService;
-        _eventPublisher = eventPublisher;
-        _userManager = userManager;
-    }
-
-    /// <summary>
-    /// 分页查询@(@Model.BusName)
-    /// </summary>
-    /// <param name="input"></param>
-    /// <returns></returns>    
-    [ApiDescriptionSettings(Name = "Page", Description = "分页查询", Order = 1000), HttpPost]
-    [DisplayName("分页查询@(@Model.BusName)")]
-    public async Task<SqlSugarPagedList<Page@(@Model.ClassName)Output>> Page(Page@(@Model.ClassName)Input input)
-    {
-        return await @(@Model.ClassName)Mid.GetQuery(_@(@Model.LowerClassName)Rep, input).Select<Page@(@Model.ClassName)Output>().OrderBuilder(input).ToPagedListAsync(input.Page, input.PageSize);    
-    }
-
-    /// <summary>
-    /// 增加@(@Model.BusName)
-    /// </summary>
-    /// <param name="input"></param>
-    /// <returns></returns>
-    [ApiDescriptionSettings(Name = "Add", Description = "增加@(@Model.BusName)", Order = 990), HttpPost]
-    [DisplayName("增加@(@Model.BusName)")]
-    public async Task<object> Add(Add@(@Model.ClassName)Input input)
-    {
-        var entity = input.Adapt<@(@Model.ClassName)>(_typeAdapterConfig);
-    	@if(Model.RemoteVerify){
-        @://验证重复值
-        @:if (await _@(@Model.LowerClassName)Rep.IsAnyAsync(t => t.@(RemoteField) == entity.@(RemoteField)))
-        @:{
-            @://已存在
-            @:throw Oops.Oh(ErrorCodeEnum.D1006);
-        @:}
+            }
+            @:}, true);
+        } else {
+        // 无联表
+            @:.Select<Detail@(@Model.ClassName)Output>();
         }
-        await _@(@Model.LowerClassName)Rep.InsertAsync(entity);
-        return entity.@(@PKName);
-    }
-
-    /// <summary>
-    /// 删除@(@Model.BusName)
-    /// </summary>
-    /// <param name="input"></param>
-    /// <returns></returns>
-    [ApiDescriptionSettings(Name = "Delete", Description = "删除(@Model.BusName)", Order = 980), HttpPost]
-    [DisplayName("删除@(@Model.BusName)")]
-    public async Task Delete(Delete@(@Model.ClassName)Input input)
-    {
-@foreach (var column in Model.TableField){
-if (@column.ColumnKey == "True"){
-        @:var entity = await _@(@Model.LowerClassName)Rep.GetFirstAsync(u => u.@(@column.PropertyName) == input.@(@column.PropertyName)) ?? throw Oops.Oh(ErrorCodeEnum.D1002);
 }
-}
-
-        //HJ:通过模板判断是否存在IsDelete字段，决定删除方式
-    @if (Model.TableField.Any(c => c.PropertyName == "IsDelete"))
-    {
-        @:await _@(Model.LowerClassName)Rep.FakeDeleteAsync(entity); // 假删除（存在IsDelete字段）
-    }
-    else
-    {
-        @:await _@(Model.LowerClassName)Rep.DeleteAsync(entity); // 真删除（不存在IsDelete字段）
-    }
+        return await query.FirstAsync(u => @Model.PrimaryKeysFormat(" && ", "u.{0} == input.{0}"));
     }
 
     /// <summary>
-    /// 更新@(@Model.BusName)
+    /// 增加@(Model.BusName) ➕
     /// </summary>
     /// <param name="input"></param>
     /// <returns></returns>
-    [ApiDescriptionSettings(Name = "Update", Description = "更新@(@Model.BusName)", Order = 970), HttpPost]
-    [DisplayName("更新@(@Model.BusName)")]
-    public async Task Update(Update@(@Model.ClassName)Input input)
+    [DisplayName("增加@(Model.BusName)")]
+    [ApiDescriptionSettings(Name = "Add"), HttpPost]
+    public async Task<@(Model.PrimaryFields.First().NetType)> Add(Add@(Model.ClassName)Input input)
     {
-        var entity = input.Adapt<@(@Model.ClassName)>(_typeAdapterConfig);
-        entity.Id = input.Id;
-        @if(Model.RemoteVerify){
-        @://验证重复值
-        @:if (await _@(@Model.LowerClassName)Rep.IsAnyAsync(t => t.@(RemoteField) == entity.@(RemoteField) && t.@(@PKName) != entity.@(@PKName)))
-        @:{
-            @://已存在
-            @:throw Oops.Oh(ErrorCodeEnum.D1006);
-        @:}
+        var entity = input.Adapt<@(Model.ClassName)>();
+
+        @foreach (var column in Model.AllFields.Where(u => u.IsUnique)) {
+        @:if (@(column.IsRequired ? "" : $"input.{column.PropertyName} != null && ")await _@(Model.LowerClassName)Rep.IsAnyAsync(u => u.@(column.PropertyName) == input.@(column.PropertyName))) throw Oops.Oh("@(column.ColumnComment)已存在");
         }
-        await _@(@Model.LowerClassName)Rep.AsUpdateable(entity).IgnoreColumns(ignoreAllNullColumns: true).ExecuteCommandAsync();
+
+        return await _@(Model.LowerClassName)Rep.InsertAsync(entity) ? entity.@(Model.PrimaryFields.First().PropertyName) : default;
     }
 
     /// <summary>
-    /// 获取@(@Model.BusName)详情
+    /// 更新@(Model.BusName) ✏️
     /// </summary>
     /// <param name="input"></param>
     /// <returns></returns>
-    [ApiDescriptionSettings(Name = "Detail", Description = "获取@(@Model.BusName)", Order = 960), HttpGet]
-    [DisplayName("获取@(@Model.BusName)")]
-    public async Task<@(@Model.ClassName)> Detail([FromQuery] QueryById@(@Model.ClassName)Input input)
+    [DisplayName("更新@(Model.BusName)")]
+    [ApiDescriptionSettings(Name = "Update"), HttpPost]
+    public async Task Update(Update@(Model.ClassName)Input input)
     {
-@foreach (var column in Model.TableField){
-if (@column.ColumnKey == "True"){
-        @:return await _@(@Model.LowerClassName)Rep.GetFirstAsync(u => u.@(@column.PropertyName) == input.@(@column.PropertyName));
-}   
-}            
+        @foreach (var column in Model.AllFields.Where(u => u.IsUnique)) {
+        var preWhere = column.IsRequired ? "" : $"input.{column.PropertyName} != null && ";
+        var preWhere2 = Model.PrimaryKeysFormat(" && ", "u.{0} != input.{0}");
+        @:if (@(preWhere)await _@(Model.LowerClassName)Rep.IsAnyAsync(u => @preWhere2 && u.@(column.PropertyName) == input.@(column.PropertyName))) throw Oops.Oh("@(column.ColumnComment)已存在");
+        }
+        var entity = await _@(Model.LowerClassName)Rep.GetFirstAsync(u => @Model.PrimaryKeysFormat(" && ", "u.{0} == input.{0}")) ?? throw Oops.Oh(ErrorCodeEnum.D1002);
+        entity.Copy(input);
+        await _@(Model.LowerClassName)Rep.AsUpdateable(entity).ExecuteCommandAsync();
     }
 
     /// <summary>
-    /// 导入@(@Model.BusName)
-    /// </summary>
-    /// <param name="file"></param>
-    /// <returns></returns>
-    [DisplayName("导入@(@Model.BusName)")]
-    public async Task Import([Required] IFormFile file)
-    {
-        using MemoryStream stream = new();
-        await file.CopyToAsync(stream);
-
-        var res = await new ExcelImporter().Import<@(@Model.ClassName)Dto>(stream);
-
-        if (res == null || res.Exception != null)
-            throw Oops.Oh(res.Exception);
-
-        var importData = res.Data.ToList();
-        // 按照编码条件进行批量更新或者新增
-        await _@(@Model.LowerClassName)Rep.Context.Storageable(importData.Adapt<List<@(@Model.ClassName)>>()).WhereColumns(u => u.Id).ExecuteCommandAsync();
-    }
-
-    /// <summary>
-    /// 导出@(@Model.BusName)
-    /// </summary>
-    /// <returns></returns>
-    [DisplayName("导出@(@Model.BusName)")]
-    public async Task<IActionResult> Export(Page@(@Model.ClassName)Input input)
-    {
-
-        var list = await @(@Model.ClassName)Mid.GetQuery(_@(@Model.LowerClassName)Rep, input).Select<@(@Model.ClassName)Dto>().OrderBuilder(input).ToListAsync();
-
-        if (list == null || list.Count < 1)
-            throw Oops.Oh("数据为空，导出已取消");
-
-        var res = await new ExcelExporter().ExportAsByteArray(list);
-        return new FileStreamResult(new MemoryStream(res), "application/octet-stream") { FileDownloadName = DateTime.Now.ToString("yyyyMMddHHmm") + "@(@Model.BusName)列表.xlsx" };
-    }
-
-    /// <summary>
-    /// 下载导入@(@Model.BusName)模板
-    /// </summary>
-    /// <returns></returns>
-    [DisplayName("下载导入@(@Model.BusName)模板")]
-    public async Task<IActionResult> DownloadTemplate()
-    {
-        var res = await new ExcelImporter().GenerateTemplateBytes<@(@Model.ClassName)Dto>();
-        return new FileStreamResult(new MemoryStream(res), "application/octet-stream") { FileDownloadName = "@(@Model.BusName)导入模板.xlsx" };
-    }
-
-    /// <summary>
-    /// 获取@(@Model.BusName)列表
+    /// 删除@(Model.BusName) ❌
     /// </summary>
     /// <param name="input"></param>
     /// <returns></returns>
-    [ApiDescriptionSettings(Name = "List", Description = "获取@(@Model.BusName)列表", Order = 950), HttpPost]
-    [DisplayName("获取@(@Model.BusName)列表")]
-    public async Task<List<List@(@Model.ClassName)Output>> List(Page@(@Model.ClassName)Input input)
+    [DisplayName("删除@(Model.BusName)")]
+    [ApiDescriptionSettings(Name = "Delete"), HttpPost]
+    public async Task Delete(Primarykey@(Model.ClassName)Input input)
     {
-        return await @(@Model.ClassName)Mid.GetQuery(_@(@Model.LowerClassName)Rep, input).Select<List@(@Model.ClassName)Output>().OrderBuilder(input).ToListAsync();
+        var entity = await _@(Model.LowerClassName)Rep.GetFirstAsync(u => @Model.PrimaryKeysFormat(" && ", "u.{0} == input.{0}")) ?? throw Oops.Oh(ErrorCodeEnum.D1002);
+        @if (Model.AllFields.Any(u => u.PropertyName == "IsDelete")) {
+        @:await _@(Model.LowerClassName)Rep.FakeDeleteAsync(entity);   // 假删除
+        // await _@(Model.LowerClassName)Rep.DeleteAsync(entity);   //真删除
+        } else {
+        // await _@(Model.LowerClassName)Rep.FakeDeleteAsync(entity);   // 假删除
+        @:await _@(Model.LowerClassName)Rep.DeleteAsync(entity);   //真删除
+        }
     }
 
-    /*HJ:不要这应该在视图里,或者用ReZero里用
     /// <summary>
-    /// 获取@(@Model.BusName)
+    /// 批量删除@(Model.BusName) ❌
     /// </summary>
     /// <param name="input"></param>
     /// <returns></returns>
-    [ApiDescriptionSettings(Name = "GetTotalSum", Description = "获取@(@Model.BusName)统计", Order = 960), HttpPost]
-    [DisplayName("获取@(@Model.BusName)统计")]
-    public async Task<List<@(@Model.ClassName)Output>> GetTotalSum(Page@(@Model.ClassName)Input input)
+    [DisplayName("批量删除@(Model.BusName)")]
+    [ApiDescriptionSettings(Name = "BatchDelete"), HttpPost]
+    public async Task<int> BatchDelete([Required(ErrorMessage = "主键列表不能为空")]List<@(Model.IsOnlyIdPrimary ? Model.PrimaryFields.First().NetType : $"Delete{Model.ClassName}")> input)
     {
-        // 单次查询同时获取统计值
-        var querystats = @(@Model.ClassName)Mid.GetQuery(_@(@Model.LowerClassName)Rep, input)
-        @if(@Model.TableField.Any(x=>x.IsGroupBy == "Y")){
-        @foreach (var column in Model.TableField){
-        if (@column.IsGroupBy == "Y"){
-        @:    .GroupByIF(input.GroupBy.Contains("@column.PropertyName"), u => u.@column.PropertyName)
-        } 
+        @if (Model.IsOnlyIdPrimary) {
+        @:var list = await _@(Model.LowerClassName)Rep.AsQueryable().Where(u => input.Contains(u.Id)).ToListAsync();
+        } else {
+        @:var exp = Expressionable.Create<@(Model.ClassName)>();
+        @:foreach (var row in input) exp = exp.Or(it => @Model.PrimaryKeysFormat(" && ", "it.{0} == row.{0}"));
+        @:var list = await _@(Model.LowerClassName)Rep.AsQueryable().Where(exp.ToExpression()).ToListAsync();
         }
-        @:  //.Having(it => SqlFunc.AggregateCount(it.Id) > 0)//聚合函数过滤
-        }
-          .Select(it => new @(@Model.ClassName)Output
-          {
-              // count = SqlFunc.AggregateCount(it.Id),
-        @foreach (var column in Model.TableField){
-        if (@column.IsGroupBy == "Y"){
-        @:      @(@column.PropertyName) = it.@(@column.PropertyName),
-        }
-        if (@column.Statistical == "Y"){
-        @:      @(@column.PropertyName) = SqlFunc.AggregateSum(it.@(@column.PropertyName)) ?? 0,
-        }
-        }
-          });
-        return await querystats.ToListAsync();
-    }
-    */
-
-    /*HJ:不要危险度大,容易SQL注入,且不符合规范
-    /// <summary>
-    /// 根据输入参数获取@(@Model.BusName)统计
-    /// 支持双模式聚合配置：
-    /// 常规模式：Field + Function
-    /// 高级模式：CustomExpression（支持任意合法SQL表达式）
-    /// 智能条件组合：
-    /// 多个HAVING条件自动用AND连接
-    /// 条件表达式自动包裹聚合函数（如SUM(cost) > 10000）
-    /// 可扩展支持OR条件
-    /// </summary>
-    /// <param name="input"></param>
-    /// <returns></returns>
-    [ApiDescriptionSettings(Name = "GetAggregTotalSum", Order = 970), HttpPost]
-    [DisplayName("根据输入参数获取@(@Model.BusName)统计")]
-    public async Task<List<@(@Model.ClassName)Output>> GetAggregTotalSum(Page@(@Model.ClassName)Input input)
-    {
-        
-        var query = @(@Model.ClassName)Mid.GetQuery(_@(@Model.LowerClassName)Rep, input);
-        // 输入参数示例
-        //input = new Page@(@Model.ClassName)Input
-        //{
-        //    GroupBy = ["department", "project"],
-        //    GroupBy = input.GroupBy,
-        //    Aggregations =
-        //    [
-        //        new AggregationConfig
-        //{
-        //    Field = "cost",
-        //    Function = AggregateFunction.Sum,
-        //    Alias = "totalCost",
-        //    HavingCondition = "> 10000"
-        //},
-        //new AggregationConfig
-        //{
-        //    CustomExpression = "AVG(CAST(response_time AS FLOAT))",
-        //    Alias = "avgResponse",
-        //    HavingCondition = "< 500"
-        //}
-        //    ]
-        //};
-        // 生成SQL示例
-        // SELECT
-        //     department, project,
-        // SUM(cost) AS totalCost,
-        // AVG(CAST(response_time AS FLOAT)) AS avgResponse
-        // FROM...
-        // GROUP BY department, project
-        // HAVING(SUM(cost) > 10000) AND(AVG(CAST(response_time AS FLOAT)) < 500)
-        @if(@Model.TableField.Any(x=>x.Statistical == "Y")){
-
-        @:// 处理分组字段
-        @:var groupFields = AggregationBuilder.ValidateFields<@(@Model.ClassName)Output>(input.GroupBy, typeof(@(@Model.ClassName)Output));
-        @:if (groupFields.Count > 0)
-        @:{
-        @:    query = query.GroupBy(string.Join(",", groupFields));
-        @:}
-        @:// 构建聚合配置
-        @:var aggregator = new AggregationBuilder(
-        @:    configs: input.Aggregations,
-        @:    entityType: typeof(@(@Model.ClassName)),
-        @:    outputType: typeof(@(@Model.ClassName)Output)
-        @:);
-
-        @:// 组合SELECT语句
-        @:var selectParts = groupFields.Select(f => $"{f} AS {f}")
-        @:    .Concat(aggregator.SelectParts)
-        @:    .ToList();
-
-        @:// 应用HAVING条件
-        @:if (aggregator.HavingConditions.Count > 0)
-        @:{
-        @:    query = query.Having(string.Join(" AND ", aggregator.HavingConditions));
-        @:}
-        
-        @:// 执行查询
-        @:return await query.Select<@(@Model.ClassName)Output>(string.Join(", ", selectParts)).ToListAsync();
-        }
-        else
-        {
-        @:return await query.ToListAsync();
+        @if (Model.AllFields.Any(u => u.PropertyName == "IsDelete")) {
+        @:return await _@(Model.LowerClassName)Rep.FakeDeleteAsync(list);   // 假删除
+        //return await _@(Model.LowerClassName)Rep.DeleteAsync(list);   //真删除
+        } else {
+        //return await _@(Model.LowerClassName)Rep.FakeDeleteAsync(list) ? list.Count : 0;  // 假删除
+        @:return await _@(Model.LowerClassName)Rep.DeleteAsync(list) ? list.Count : 0;   //真删除
         }
     }
 
-    */
-    
-@foreach (var column in Model.TableField){
-if(@column.EffectType == "ForeignKey" && (@column.WhetherAddUpdate == "Y" || column.QueryWhether == "Y")){  
+@if (Model.HasStatus) {
+    @:
     @:/// <summary>
-    @:/// 获取@(@column.ColumnComment)列表
-    @:/// </summary>
-    @:/// <returns></returns>
-    @:[ApiDescriptionSettings(Name = "@(LowerFirstLetter(@column.FkEntityName))@(@column.PropertyName)Dropdown", Description = "获取@(@column.ColumnComment)列表", Order = 940), HttpGet]
-    @:[DisplayName("获取@(@column.ColumnComment)列表")]
-    @:public async Task<List<LabelValueOutput>> @(@column.FkEntityName)@(@column.PropertyName)Dropdown()
-    @:{
-        @:return (await _@(@column.LowerFkEntityName)Rep.GetListAsync(t => t.Id > 0))
-                @:.Select(u => new LabelValueOutput
-                @:{
-                    @:Label = u.@(@column.FkColumnName),
-                    @:Value = u.@(@column.FkLinkColumnName).ToString()
-                @:}
-                @:).ToList();
-    @:}
-}
-}
-
-@foreach (var column in Model.TableField){
-if(@column.EffectType == "Upload"){  
-    @:/// <summary>
-    @:/// 上传@(@column.ColumnComment)
-    @:/// </summary>
-    @:/// <param name="file"></param>
-    @:/// <returns></returns>
-    @:[ApiDescriptionSettings(Name = "Upload@(@column.PropertyName)",  Description = "上传@(@column.ColumnComment)", Order = 930), HttpPost]
-    @:[DisplayName("上传@(@column.ColumnComment)")]
-    @:public async Task<SysFile> Upload@(@column.PropertyName)([Required] IFormFile file)
-    @:{
-            @:var service = App.GetRequiredService<SysFileService>();
-            @:return await service.UploadFile(new UploadFileInput { File = file},   "upload/@(@column.PropertyName)" ); 
-    @:} 
-}
-}
-
-@foreach (var column in Model.TableField){
- 
-if(@column.EffectType == "ApiTreeSelector" && !definedObjects.ContainsKey("@(@column.FkEntityName)Tree")){
-    @:/// <summary>
-    @:/// 获取@(@Model.BusName)树列表
+    @:/// 设置@(Model.BusName)状态 🚫
     @:/// </summary>
     @:/// <param name="input"></param>
     @:/// <returns></returns>
-    @:[ApiDescriptionSettings(Name = "Tree", Description = "获取@(@Model.BusName)树列表", Order = 960), HttpPost]
-    @:[DisplayName("获取@(@Model.BusName)树列表")]
-    @:public async Task<dynamic> Tree(Page@(@Model.ClassName)Input input)
+    @:[DisplayName("设置@(Model.BusName)状态")]
+    @:[ApiDescriptionSettings(Name = "SetStatus"), HttpPost]
+    @:public async Task SetStatus(Set@(Model.ClassName)StatusInput input)
     @:{
-
-        @:// 有筛选条件时返回list列表（防止构造不出树）
-        @:var isSearch=false;
- 
-          foreach (var columnTree in Model.TableField){
-        if (@columnTree.QueryWhether == "Y"){
-            if (@columnTree.NetType?.TrimEnd('?') == "string"){
-        @:if(!string.IsNullOrWhiteSpace(input.@columnTree.PropertyName))isSearch=true;
-              
-            }else if((@columnTree.NetType?.TrimEnd('?') == "int" || @columnTree.NetType?.TrimEnd('?') == "long")){
-        @:if(input.@columnTree.PropertyName>0)isSearch=true;
-             
-            }else if((@columnTree.NetType?.TrimEnd('?') == "DateTime" && @columnTree.QueryType == "~")){
-         @:if(input.@(@columnTree.PropertyName)Range != null)isSearch=true;
-            } }}
-      
-
-        @:if (isSearch||!string.IsNullOrEmpty(input.SearchKey?.Trim()))
-        @:{
-        @:// 有筛选条件时返回列表
-        @:return await @(@Model.ClassName)Mid.GetQuery(_@(@Model.LowerClassName)Rep, input).OrderBuilder(input).Distinct().ToListAsync();
-        @:}
-
-        @:// 无筛选条件时返回树列表
-        @:return await @(@Model.ClassName)Mid.GetQuery(_@(@Model.LowerClassName)Rep, input).OrderBuilder(input).ToTreeAsync(u => u.Children, u => u.Pid, 0, u => u.Id);
+        @:await _@(Model.LowerClassName)Rep.AsUpdateable().SetColumns(u => u.Status, input.Status).Where(u => @Model.PrimaryKeysFormat(" && ", "u.{0} == input.{0}")).ExecuteCommandAsync();
     @:}
 }
-}
 
-@if(Model.RemoteVerify){
+@foreach (var column in Model.UploadFields) {
     @:/// <summary>
-    @:/// 检查@(RemoteField)字段是否可用
+    @:/// 上传@(column.ColumnComment) ⬆️
     @:/// </summary>
-    @:/// <param name="param">检查字段参数</param>
+    @:/// <param name="file"></param>
     @:/// <returns></returns>
-    @:[ApiDescriptionSettings(Name = "exists@(RemoteField)",Description = "检查@(RemoteField)字段是否可用", Order = 910), HttpPost]
-    @:[DisplayName("检查@(RemoteField)字段是否可用")]
-    @:public async Task<bool> Exists@(RemoteField)Async(Exists@(RemoteField)Input param)
+    @:[DisplayName("上传@(column.ColumnComment)")]
+    @:[ApiDescriptionSettings(Name = "Upload@(column.PropertyName)"), HttpPost]
+    @:public async Task<SysFile> Upload@(column.PropertyName)([Required] IFormFile file)
     @:{
-        @:if (string.IsNullOrWhiteSpace(param.FieldValue))
-        @:{
-            @:return false;
-        @:}
-        @:if (!string.IsNullOrWhiteSpace(param.OldFieldValue))
-        @:{
-            @:if (param.FieldValue.Trim() == param.OldFieldValue.Trim())
-            @:{
-                @://编辑状态下触发的
-                @:return true;
-            @:}
-        @:}
-
-        @:return !(await _@(@Model.LowerClassName)Rep.IsAnyAsync(t => t.@(RemoteField).Equals(param.FieldValue.Trim())));
+        @:return await _sysFileService.UploadFile(new UploadFileInput { File = file, SavePath = "upload/@(Model.ClassName)/@(column.PropertyName)" });
     @:}
+    @:
+    }
+
+@foreach (var column in Model.ApiFields.GroupBy(u => new { u.IsTree, u.JoinConfig.EntityName }).Select(u => u.First()).ToList()) {
+    var extarName = column.IsTree ? "Tree" : "Page";
+    var methodName = column.JoinConfig.EntityName + extarName;
+    @:/// <summary>
+    @:/// 获取@(column.JoinConfig.TableComment)数据 ⬆️
+    @:/// </summary>
+    @:/// <param name="input"></param>
+    @:/// <returns></returns>
+    @:[DisplayName("获取@(column.JoinConfig.TableComment)数据")]
+    @:[ApiDescriptionSettings(Name = "@(methodName)"), HttpPost]
+    @:public async Task<@(column.IsTree ? "List" : "SqlSugarPagedList")<@(column.JoinConfig.EntityName)>> @(methodName)(@(extarName + Model.ClassName + column.JoinConfig.EntityName)Input input)
+    @:{
+        @:return await _db.Queryable<@(column.JoinConfig.EntityName)>()
+    if (!string.IsNullOrWhiteSpace(column.JoinConfig.SearchPropertyName)) {
+            @:.WhereIF(!string.IsNullOrWhiteSpace(input.Keyword), u => u.@(column.JoinConfig.SearchPropertyName).Contains(input.Keyword))
+    }
+    if (column.IsTree) {
+        if (string.IsNullOrWhiteSpace(column.JoinConfig.ParentPropertyName)) {
+            @:.ToListAsync();
+        } else {
+            @:.ToTreeAsync(u => u.Children, u => u.@(column.JoinConfig.ParentPropertyName), 0);
+        }
+    } else {
+            @:.InnerJoinIF<@Model.ClassName>(!input.All, (u, r) => @(column.Multiple ? $"r.{column.PropertyName}.Contains(u.{column.JoinConfig.LinkPropertyName}.ToString())" : $"u.{column.JoinConfig.LinkPropertyName} == r.{column.PropertyName}"))
+            @:.Select(u => u).MergeTable().OrderBuilder(input)
+            @:.ToPagedListAsync(input.Page, input.PageSize);
+    }
+    @:}
+    @:
 }
 
-}
+@if (Model.ImportFields.Count > 0) {
+    @:/// <summary>
+    @:/// 导出@(Model.BusName)记录 🔖
+    @:/// </summary>
+    @:/// <param name="input"></param>
+    @:/// <returns></returns>
+    @:[DisplayName("导出@(Model.BusName)记录")]
+    @:[ApiDescriptionSettings(Name = "Export"), HttpPost, NonUnify]
+    @:public async Task<IActionResult> Export(Export@(@Model.ClassName)Input input)
+    @:{
+        @:var list = (await Page(input)).Items?.Adapt<List<Export@(Model.ClassName)Output>>() ?? new();
+        @:if (input.SelectKeyList?.Count > 0) list = list.Where(x => input.SelectKeyList.Contains(x.@(Model.PrimaryFields.First().PropertyName))).ToList();
+        var dictFields = Model.TableFields.Where(x => x.IsImport && x.IsDict) ?? default;
+        foreach (var column in dictFields) {
+        @:var @(column.LowerPropertyName)DictMap = _sysDictTypeService.GetDataList(new GetDataDictTypeInput { Code = "@(column.DictConfig.Code)" }).Result.ToDictionary(x => x.Value, x => x.Label);
+        }
+        if (dictFields.Count() > 0) {
+        @:list.ForEach(e => {
+        foreach (var column in dictFields) {
+            @:e.@(column.PropertyName + "Label") = @(column.LowerPropertyName)DictMap.GetValueOrDefault(e.@(column.PropertyName) ?? "", e.@(column.PropertyName));
+        }
+        @:});
+        }
+        @:return ExcelHelper.ExportTemplate(list, "@(Model.BusName)导出记录");
+    @:}
+    @:
+    @:/// <summary>
+    @:/// 下载@(Model.BusName)数据导入模板 ⬇️
+    @:/// </summary>
+    @:/// <returns></returns>
+    @:[DisplayName("下载@(Model.BusName)数据导入模板")]
+    @:[ApiDescriptionSettings(Name = "Import"), HttpGet, NonUnify]
+    @:public IActionResult DownloadTemplate()
+    @:{
+        var fieldsList = Model.ImportFields.Where(u => u.IsForeignKey || u.IsTree).ToList();
+        if (fieldsList.Any()) {
+        @:return ExcelHelper.ExportTemplate(new List<Export@(Model.ClassName)Output>(), "@(Model.BusName)导入模板", (_, info) =>
+        @:{
+            @:// 自定义指定列下拉框数据源
+            foreach (var column in fieldsList) {
+            var columnList = column.JoinConfig.DisplayPropertyNames.Split(",").Select(n => $"{{u.{n}}}").ToList();
+            @:if (nameof(Export@(Model.ClassName)Output.@(column.PropertyName + "Label")) == info.Name) return _db.Queryable<@(column.JoinConfig.EntityName)>().Select(u => $"@(string.Join("-", columnList))").Distinct().ToList();
+            }
+            @:return null;
+        @:});
+        } else {
+        @:return ExcelHelper.ExportTemplate(new List<Export@(Model.ClassName)Output>(), "@(Model.BusName)导入模板");
+        }
+    @:}
+    @:
+    @:/// <summary>
+    @:/// 导入@(Model.BusName)记录 💾
+    @:/// </summary>
+    @:/// <returns></returns>
+    @:[DisplayName("导入@(Model.BusName)记录")]
+    @:[ApiDescriptionSettings(Name = "Import"), HttpPost, NonUnify, UnitOfWork]
+    @:public IActionResult ImportData([Required] IFormFile file)
+    @:{
+        @:lock (this)
+        @:{
+            var dictTableField = Model.TableFields.Where(x => x.IsImport && x.IsDict) ?? default;
+            foreach (var column in dictTableField) {
+            @:var @(column.LowerPropertyName)DictMap = _sysDictTypeService.GetDataList(new GetDataDictTypeInput { Code = "@(column.DictConfig.Code)" }).Result.ToDictionary(x => x.Label!, x => x.Value);
+            }
 
-@{
-string LowerFirstLetter(string text)
-{
-return text.ToString()[..1].ToLower() + text[1..]; // 首字母小写
+            @:var stream = ExcelHelper.ImportData<Import@(Model.ClassName)Input, @(Model.ClassName)>(file, (list, markerErrorAction) =>
+            @:{
+                @:_db.Utilities.PageEach(list, 1024, pageItems =>
+                @:{
+                    foreach (var column in Model.ImportFields.Where(u => u.IsForeignKey || u.IsTree)) {
+                    @:// 链接 @(column.ColumnComment)
+                    @:var @(column.LowerPropertyName)LabelList = pageItems.Where(x => x.@(column.PropertyName + "Label") != null).Select(x => x.@(column.PropertyName + "Label")).Distinct().ToList();
+                    @:if (@(column.LowerPropertyName)LabelList.Any()) {
+                        var columnList = column.JoinConfig.DisplayPropertyNames.Split(",").Select(n => $"{{u.{n}}}").ToList();
+                        @:var @(column.LowerPropertyName)LinkMap = _db.Queryable<@(column.JoinConfig.EntityName)>().Where(u => @(column.LowerPropertyName)LabelList.Contains($"@(string.Join("-", columnList))")).ToList().ToDictionary(u => $"@(string.Join("-", columnList))", u => u.@(column.JoinConfig.LinkPropertyName));
+                        @:pageItems.ForEach(e => {
+                            if (column.Multiple) {
+                            @:e.@(column.PropertyName) = e.@(column.PropertyName + "Label").Split(",").Select(x => @(column.LowerPropertyName)LinkMap.GetValueOrDefault(x)).Join();
+                            } else {
+                            @:e.@(column.PropertyName) = @(column.LowerPropertyName)LinkMap.GetValueOrDefault(e.@(column.PropertyName + "Label") ?? "");
+                            }
+                            @:if (e.@(column.PropertyName) == null) e.Error = "@(column.ColumnComment)链接失败";
+                        @:});
+                    @:}
+                    }
+
+                    if (dictTableField.Any()) {
+                    @:
+                    @:// 映射字典值
+                    @:foreach(var item in pageItems) {
+                        foreach (var column in dictTableField) {
+                        @:if (string.IsNullOrWhiteSpace(item.@(column.PropertyName + "Label"))) continue;
+                        @:item.@(column.PropertyName) = @(column.LowerPropertyName)DictMap.GetValueOrDefault(item.@(column.PropertyName + "Label"));
+                        @:if (item.@(column.PropertyName) == null) item.Error = "@(column.ColumnComment)字典映射失败";
+                        }
+                    @:}
+                    }
+
+                    @:
+                    @:// 校验并过滤必填基本类型为null的字段
+                    @:var rows = pageItems.Where(x => {
+                        foreach (var column in Model.ImportFields.Where(x => x.IsRequired && Regex.IsMatch(x.NetType, "(int|long|double|float|bool|Enum[?]?)"))){
+                        @:if (!string.IsNullOrWhiteSpace(x.Error)) return false;
+                        @:if (x.@(column.PropertyName) == null) {
+                            @:x.Error = "@(column.ColumnComment)不能为空";
+                            @:return false;
+                        @:}
+                        }
+                        @:return true;
+                    @:}).Adapt<List<@(Model.ClassName)>>();
+
+                    @:
+                    @:var storageable = _@(Model.LowerClassName)Rep.Context.Storageable(rows)
+                        foreach (var column in Model.ImportFields) {
+                        if (column.IsRequired) {
+                        if(column.NetType.TrimEnd('?') == "string") {
+                        @:.SplitError(it => string.IsNullOrWhiteSpace(it.Item.@(column.PropertyName)), "@(column.ColumnComment)不能为空")
+                        } else if(column.NetType.EndsWith('?') == true) {
+                        @:.SplitError(it => it.Item.@(column.PropertyName) == null, "@(column.ColumnComment)不能为空")
+                        }}
+                        if (column.NetType?.TrimEnd('?') == "string" && column.ColumnLength > 0) {
+                        @:.SplitError(it => it.Item.@(column.PropertyName)?.Length > @(column.ColumnLength), "@(column.ColumnComment)长度不能超过@(column.ColumnLength)个字符")
+                        }
+                        if (column.IsUnique) {
+                        @:.WhereColumns(it => it.@(column.PropertyName)).SplitError(it => it.Any(), "@(column.ColumnComment)已存在")
+                        }}
+                        @:.SplitInsert(_ => true)
+                        @:.ToStorage();
+
+                    @:
+                    @:storageable.BulkCopy();
+                    @:storageable.BulkUpdate();
+                    @:
+                    @:// 标记错误信息
+                    @:markerErrorAction.Invoke(storageable, pageItems, rows);
+                @:});
+            @:});
+            @:
+            @:return stream;
+        @:}
+    @:}
 }
 }

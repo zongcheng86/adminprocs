@@ -4,110 +4,69 @@
 //
 // 不得利用本项目从事危害国家安全、扰乱社会秩序、侵犯他人合法权益等法律法规禁止的活动！任何基于本项目二次开发而产生的一切法律纠纷和责任，我们不承担任何责任！
 
+////////////////////////////////////////////////////////////////////
+// 作者：@(Model.AuthorName ?? "Admin.NET")
+// 时间：@(DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss"))
+// 邮箱：@(Model.Email ?? "Admin.NET@qq.com")
+////////////////////////////////////////////////////////////////////
+
 namespace @Model.NameSpace;
 
 /// <summary>
-/// 这里做优化 如果是富文本不传入
-/// @(@Model.BusName)基类输出参数
+/// @(@Model.BusName)输出参数
 /// </summary>
-public partial class Base@(@Model.ClassName)Output
+public class Page@(@Model.ClassName)Output
 {
-@foreach (var column in Model.TableField){
-
+@foreach (var column in Model.AllFields) {
     @:/// <summary>
     @:/// @column.ColumnComment
     @:/// </summary>
-if(column.EffectType == "ForeignKey")
+if (column.IsForeignKey)
 {
-    @:public @column.NetType @column.PropertyName { get; set; } 
+    @:public @column.NullableNetType @column.PropertyName { get; set; }
     @:
     @:/// <summary>
     @:/// @(column.ColumnComment) 描述
     @:/// </summary>
-    @:public @(@column.FkColumnNetType) @(@column.PropertyName)@(@column.FkColumnName) { get; set; } 
+    @:public string @(column.LeftJoinPropertyName) { get; set; }
 
-}else if(column.EffectType == "Upload"){
-    @:public @column.NetType @column.PropertyName { get; set; }
-    @:public SysFile @(@column.PropertyName)Attachment { get; set; }
-}else if(column.EffectType == "ApiTreeSelector"){
-    @:public @column.NetType @column.PropertyName { get; set; } 
+} else if (column.IsUpload) {
+    @:public @column.NullableNetType @column.PropertyName { get; set; }
     @:
     @:/// <summary>
-    @:/// 树型@(column.ColumnComment) 描述 
+    @:/// @(column.ColumnComment) 文件对象
     @:/// </summary>
-    @:public string? @(@column.PropertyName)@(@column.DisplayColumn) { get; set; } 
+    @:public SysFile @(column.LeftJoinPropertyName) { get; set; }
+
+} else if (column.IsTree) {
+    @:public @column.NullableNetType @column.PropertyName { get; set; }
     @:
     @:/// <summary>
-    @:/// 树型分类子项
+    @:/// @(column.ColumnComment) 描述
     @:/// </summary>
-    @:public List<@(@Model.ClassName)Output> Children { get; set; } = [];
+    @:public string @(column.LeftJoinPropertyName) { get; set; }
 
-}else if(column.EffectType == "RichTextEditor"){
-    @:/// HJ:富文本不传,提高性能
-}else{
-    @:public @column.NetType @(@column.PropertyName) { get; set; }
+} else {
+    @:public @column.NullableNetType @(@column.PropertyName) { get; set; }
 }
-    @:
+@:
 }
-    }
- 
-/// <summary>
-/// @(@Model.BusName)分页输出参数
-/// </summary>
-public partial class Page@(@Model.ClassName)Output : Base@(@Model.ClassName)Output 
-{
 }
 
 /// <summary>
-/// @(@Model.BusName)列表输出参数
+/// @(@Model.BusName)详情输出参数
 /// </summary>
-public partial class List@(@Model.ClassName)Output : Base@(@Model.ClassName)Output 
-{
+public class Detail@(@Model.ClassName)Output : Page@(@Model.ClassName)Output {
 }
 
-@foreach (var column in Model.TableField){
-if (@column.EffectType == "ApiTreeSelector"){
-    @:// 使用实际实体@(@column.FkTableName),所以这里就删了
-    @:/*
-    @:[SugarTable("@(@column.FkTableName)")]
-    @:public class @(@column.FkEntityName)TreeOutput: EntityBaseId
-    @:{
-        @:[SugarColumn(ColumnName = "@(@column.DisplayColumn)")]
-        @:public @(@Model.GetColumnNetType(@column.FkTableName,@column.DisplayColumn)) Label { get; set; }
-
-        @:[SugarColumn(ColumnName = "@(@column.ValueColumn)", IsPrimaryKey = true, IsIdentity = false)]
-        @:public @(@Model.GetColumnNetType(@column.FkTableName,@column.ValueColumn))  Value { get; set; }
-
-        @:public @(@Model.GetColumnNetType(@column.FkTableName,@column.PidColumn)) @column.PidColumn { get; set; }
-        @:[SugarColumn(IsIgnore = true)]
-        @:public List<@(@column.FkEntityName)TreeOutput> Children { get; set; }
-    @:}
-    @:*/
+@if (Model.ImportFields.Count > 0) {
+@:/// <summary>
+@:/// @(Model.BusName)数据导出模板实体
+@:/// </summary>
+@:public class Export@(Model.ClassName)Output : Import@(Model.ClassName)Input
+@:{
+@:    [ImporterHeader(IsIgnore = true)]
+@:    [ExporterHeader(IsIgnore = true)]
+@:    public override string Error { get; set; }
+@:}
 }
-}
-
-
-/// <summary>
-///  HJ:这里用的标准的Dto,如果有特殊需要可以在Dto中添加
-/// @(@Model.BusName)导入导出输出参数
-/// </summary>
-public partial class @(@Model.ClassName)Dto
-{
-
-@foreach (var column in Model.TableField){
-
-    @:/// <summary>
-    @:/// @column.ColumnComment
-    @:/// </summary>
-    @:[ImporterHeader(Name = "@(column.ColumnComment)")]
-    @:[ExporterHeader(DisplayName = "@(column.ColumnComment)", IsBold = true)]
-    @:public @column.NetType @column.PropertyName { get; set; }
-    @:
-}
-}
- 
-
-
-
- 
-

@@ -11,12 +11,12 @@ public class TableEntityEngine : ViewEngineModel
     /// <summary>
     /// 作者
     /// </summary>
-    public string AuthorName { get; set; } = "喵你个汪呀";
+    public string AuthorName { get; set; } = "Admin.NET";
 
     /// <summary>
     /// 邮箱
     /// </summary>
-    public string Email { get; set; } = "jason-dom@qq.com";
+    public string Email { get; set; } = "Admin.NET@qq.com";
 
     /// <summary>
     /// 命名空间

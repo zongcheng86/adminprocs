@@ -4,222 +4,259 @@
 //
 // 不得利用本项目从事危害国家安全、扰乱社会秩序、侵犯他人合法权益等法律法规禁止的活动！任何基于本项目二次开发而产生的一切法律纠纷和责任，我们不承担任何责任！
 
-using Admin.NET.Core;
-using System.ComponentModel.DataAnnotations;
-@{
-    string RemoteField="";
-    string PKName="";
-    foreach (var column in Model.TableField){
-        if(column.RemoteVerify){
-            RemoteField=@column.PropertyName;
-        }
-        if(column.ColumnKey == "True"){
-            PKName=column.PropertyName;
-        }
-    }
-}
+////////////////////////////////////////////////////////////////////
+// 作者：@(Model.AuthorName ?? "Admin.NET")
+// 时间：@(DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss"))
+// 邮箱：@(Model.Email ?? "Admin.NET@qq.com")
+////////////////////////////////////////////////////////////////////
 
 namespace @Model.NameSpace;
 
-    /// <summary>
-    /// @(@Model.BusName)基础输入参数
-    /// </summary>
-    public class @(@Model.ClassName)BaseInput
-    {
-@foreach (var column in Model.TableField){
-if (@column.ColumnKey != "True"){
-
-        @:/// <summary>
-        @:/// @column.ColumnComment
-        @:/// </summary>
-        @:public virtual @column.NetType @column.PropertyName { get; set; }
-        @:
-}
-}
-    }
-
-    /// <summary>
-    /// @(@Model.BusName)分页查询输入参数
-    /// </summary>
-    public partial class Page@(@Model.ClassName)Input : BasePageInput
-    {
-        /// <summary>
-        /// 关键字查询
-        /// </summary>
-        public string? SearchKey { get; set; }
-
-@foreach (var column in Model.TableField){
-    if (@column.QueryWhether == "Y"){
-
-        @:/// <summary>
-        @:/// @column.ColumnComment
-        @:/// </summary>
-        if(@column.NetType?.EndsWith("?") == true){
-        @:public @column.NetType @column.PropertyName { get; set; }
-        }else {
-        @:public @(@column.NetType)? @column.PropertyName { get; set; }
-        }
-        @:
-
-    if(@column.NetType?.TrimEnd('?') == "DateTime" && @column.QueryType == "~"){
-        @:/// <summary>
-        @: /// @(@column.ColumnComment)范围
-        @: /// </summary>
-        @: public DateTime?[] @(@column.PropertyName)Range { get; set; } 
-
-}
-
-}
-}
-    }
-
-    /// <summary>
-    /// @(@Model.BusName)增加输入参数
-    /// </summary>
-    public class Add@(@Model.ClassName)Input : @(@Model.ClassName)BaseInput
-    {
-@foreach (var column in Model.TableField){
-if (@column.WhetherAddUpdate == "Y"){
-        @:/// <summary>
-        @:/// @column.ColumnComment
-        @:/// </summary>
-        @if(@column.WhetherRequired=="Y"){
-        @:[Required(ErrorMessage = "@(@column.ColumnComment)不能为空")]
-        }
-        @if(@column.NetType.StartsWith("string")&&!@column.RuleItems.Any(t=>t.Type=="length")&&@column.ColumnLength>0){
-        @:[StringLength(@(@column.ColumnLength), ErrorMessage = "@(@column.ColumnComment)不能超过@(@column.ColumnLength)个字符")]
-        }
-        @if(@column.AnyRule){
-        @foreach(var rule in @column.RuleItems){
-        @if(rule.Type=="pattern"){
-        @:[RegularExpression(@@"@(@FormatPattern(rule.Pattern))", ErrorMessage = "@(@rule.Message)")]
-        }
-        @if(rule.Type=="length"&&column.NetType.StartsWith("string")){
-        @:[StringLength(@(@rule.Max),MinimumLength = @(@rule.Min), ErrorMessage = "@(@column.ColumnComment)只能是@(@rule.Min)至@(@rule.Max)字符")]
-        }
-        @if(rule.Type=="length"&&column.NetType.StartsWith("DateTime")){
-        @:[Range(typeof(DateTime), "@(@rule.Min)", "@(@rule.Max)", ErrorMessage = "@(@column.ColumnComment)只能是@(@rule.Min)到@(@rule.Max)")]
-        }
-        @if(rule.Type=="length"&&(column.NetType.StartsWith("int")||column.NetType.StartsWith("long")||column.NetType.StartsWith("decimal")||column.NetType.StartsWith("float")||column.NetType.StartsWith("double"))){
-        @:[Range(@(@rule.Min), @(@rule.Max), ErrorMessage = "@(@column.ColumnComment)只能是@(@rule.Min)至@(@rule.Max)")]
-        }
-        }
-        }
-        @:public override @column.NetType @column.PropertyName { get; set; }
-        @:
-}
-}
-    }
-
-    /// <summary>
-    /// @(@Model.BusName)删除输入参数
-    /// </summary>
-    public class Delete@(@Model.ClassName)Input : BaseIdInput
-    {
-@foreach (var column in Model.TableField){
-if (@column.NetType == "Guid" && @column.PropertyName == "Id"){
-        @:/// <summary>
-        @:/// @column.ColumnComment
-        @:/// </summary>
-        @:public @column.NetType @column.PropertyName { get; set; }
-        @:
-}
-}
-@foreach (var column in Model.TableField){
-if (@column.ColumnKey == "True" && @column.PropertyName != "Id"){
-        @:/// <summary>
-        @:/// @column.ColumnComment
-        @:/// </summary>
-        @:[Required(ErrorMessage = "@(@column.ColumnComment)不能为空")]
-        @:public @column.NetType @column.PropertyName { get; set; }
-        @:
-}
-}
-    }
-
-    /// <summary>
-    /// @(@Model.BusName)更新输入参数
-    /// </summary>
-    public class Update@(@Model.ClassName)Input : @(@Model.ClassName)BaseInput
-    {
-@foreach (var column in Model.TableField){
-if (@column.ColumnKey == "True"){
-        @:/// <summary>
-        @:/// @column.ColumnComment
-        @:/// </summary>
-        @:[Required(ErrorMessage = "@(@column.ColumnComment)不能为空")]
-        @if (@column.NetType == "Guid" && @column.PropertyName == "Id"){
-        @:[AdaptIgnore]
-        }
-        @:public @column.NetType @column.PropertyName { get; set; }
-        @:
-}
-if (@column.WhetherAddUpdate == "Y"){
-        @:/// <summary>
-        @:/// @column.ColumnComment
-        @:/// </summary>
-        @if(@column.WhetherRequired=="Y"){
-        @:[Required(ErrorMessage = "@(@column.ColumnComment)不能为空")]
-        }
-        @if(@column.NetType.StartsWith("string")&&!@column.RuleItems.Any(t=>t.Type=="length")&&@column.ColumnLength>0){
-        @:[StringLength(@(@column.ColumnLength), ErrorMessage = "@(@column.ColumnComment)不能超过@(@column.ColumnLength)个字符")]
-        }
-        @if(@column.AnyRule){
-        @foreach(var rule in @column.RuleItems){
-        @if(rule.Type=="pattern"){
-        @:[RegularExpression(@@"@(@FormatPattern(rule.Pattern))", ErrorMessage = "@(@rule.Message)")]
-        }
-        @if(rule.Type=="length"&&column.NetType.StartsWith("string")){
-        @:[StringLength(@(@rule.Max),MinimumLength = @(@rule.Min), ErrorMessage = "@(@column.ColumnComment)只能是@(@rule.Min)至@(@rule.Max)字符")]
-        }
-        @if(rule.Type=="length"&&column.NetType.StartsWith("DateTime")){
-        @:[Range(typeof(DateTime), "@(@rule.Min)", "@(@rule.Max)", ErrorMessage = "@(@column.ColumnComment)只能是@(@rule.Min)到@(@rule.Max)")]
-        }
-        @if(rule.Type=="length"&&(column.NetType.StartsWith("int")||column.NetType.StartsWith("long")||column.NetType.StartsWith("decimal")||column.NetType.StartsWith("float")||column.NetType.StartsWith("double"))){
-        @:[Range(@(@rule.Min), @(@rule.Max), ErrorMessage = "@(@column.ColumnComment)只能是@(@rule.Min)至@(@rule.Max)")]
-        }
-        }
-        }
-        @:public override @column.NetType @column.PropertyName { get; set; }
-        @:
-}
-}
-    }
-
-    /// <summary>
-    /// @(@Model.BusName)主键查询输入参数
-    /// </summary>
-    public class QueryById@(@Model.ClassName)Input : Delete@(@Model.ClassName)Input
-    {
-
-    }
-
-
-@if(@Model.RemoteVerify){
-    @:/// <summary>
-    @:/// 检查@(RemoteField)字段参数
-    @:/// </summary>
-    @:public class Exists@(RemoteField)Input
-    @:{
-        @:/// <summary>
-        @:/// 字段值
-        @:/// </summary>
-        @:public string FieldValue { get; set; }
-        @:
-        @:/// <summary>
-        @:/// 旧字段值
-        @:/// </summary>
-        @:public string OldFieldValue { get; set; }
-    @:}
-}
-@{
-string FormatPattern(string pattern)
+/// <summary>
+/// @(Model.BusName)基础输入参数
+/// </summary>
+public class @(Model.ClassName)BaseInput
 {
-    if (pattern.EndsWith('g'))
-    {
-        pattern = pattern.TrimEnd('g');
+@{ var i = 0; }
+@foreach (var column in Model.AllFields){
+if (column.IsPrimarykey) continue;
+if (!@column.IsCommon) {
+    if (i++ != 0) {
+    @:
     }
-    pattern = pattern.Trim('/');
-    return pattern;
+    @:/// <summary>
+    @:/// @column.ColumnComment
+    @:/// </summary>
+
+    if (column.IsDict) {
+    @:[Dict("@(column.DictConfig?.Code)")]
+    }
+
+    if (column.IsEnum) {
+    @:[Dict(nameof(@column.DictConfig?.Code))]
+    }
+
+    @:public virtual @column.NullableNetType @column.PropertyName { get; set; }
 }
+}
+}
+
+/// <summary>
+/// @(@Model.BusName)分页查询输入参数
+/// </summary>
+public class Page@(@Model.ClassName)Input : BasePageInput
+{
+@{ i = 0; }
+@foreach (var column in Model.QueryFields) {
+    if (i++ != 0) {
+    @:
+    }
+    @:/// <summary>
+    @:/// @column.ColumnComment
+    @:/// </summary>
+
+    if (column.IsConst) {
+    @:[Const(nameof(@column.DictConfig?.Code))]
+    }
+
+    if (column.IsDict) {
+    @:[Dict("@(column.DictConfig?.Code)")]
+    }
+
+    if (column.IsEnum) {
+    @:[Dict(nameof(@column.DictConfig?.Code))]
+    }
+
+    @:public @column.NullableNetType @column.PropertyName { get; set; }
+
+    if (@column.NetType?.TrimEnd('?') == "DateTime" && @column.QueryType == "~") {
+    @:
+    @:/// <summary>
+    @:/// @(column.ColumnComment)范围
+    @:/// </summary>
+    @:public DateTime?[] @(column.PropertyName)Range { get; set; }
+}
+}
+}
+
+/// <summary>
+/// @(Model.BusName)增加输入参数
+/// </summary>
+public class Add@(Model.ClassName)Input : @(Model.ClassName)BaseInput
+{
+@{ i = 0; }
+@foreach (var column in Model.AddUpdateFields.Where(u => u.IsRequired)) {
+    if (i++ != 0) {
+    @:
+    }
+    @:/// <summary>
+    @:/// @column.ColumnComment
+    @:/// </summary>
+
+    if (@column.IsRequired) {
+    @:[Required(ErrorMessage = "@(column.ColumnComment)不能为空")]
+    } else if (column.FromValid != null && (int)column.FromValid != 100) {
+    @:@(column.GetFromValidAttribute())
+    }
+
+    if (column.IsConst) {
+    @:[Const(nameof(@column.DictConfig?.Code))]
+    }
+
+    if (column.IsDict) {
+    @:[Dict("@(column.DictConfig?.Code)"@(column.IsRequired ? "" : ""))]
+    } else if (column.IsEnum) {
+    @:[Dict(nameof(@column.DictConfig?.Code)@(column.IsRequired ? "" : ""))]
+    }
+
+    @:public override @column.NullableNetType @column.PropertyName { get; set; }
+}
+}
+
+/// <summary>
+/// @(Model.BusName)主键输入参数
+/// </summary>
+public class Primarykey@(Model.ClassName)Input
+{
+@foreach (var column in Model.PrimaryFields){
+    @:/// <summary>
+    @:/// @column.ColumnComment
+    @:/// </summary>
+    @:[Required(ErrorMessage = "@(column.ColumnComment)不能为空")]
+    if (@column.NetType == "Guid" && @column.PropertyName == "Id") {
+    @:public @column.NullableNetType @column.PropertyName { get; set; }
+    } else if (@column.IsPrimarykey) {
+    @:public @column.NullableNetType @column.PropertyName { get; set; }
+    }
+}
+}
+
+/// <summary>
+/// @(@Model.BusName)更新输入参数
+/// </summary>
+public class Update@(Model.ClassName)Input : Add@(Model.ClassName)Input
+{
+@foreach (var column in Model.PrimaryFields){
+    @:/// <summary>
+    @:/// @column.ColumnComment
+    @:/// </summary>
+    @:[Required(ErrorMessage = "@(column.ColumnComment)不能为空")]
+    if (@column.NetType == "Guid" && @column.PropertyName == "Id") {
+    @:public @column.NullableNetType @column.PropertyName { get; set; }
+    } else if (@column.IsPrimarykey) {
+    @:public @column.NullableNetType @column.PropertyName { get; set; }
+    }
+}
+}
+
+@foreach (var column in Model.ApiFields.GroupBy(u => new { u.IsTree, u.JoinConfig.EntityName }).Select(u => u.First()).ToList()) {
+var methodName = (column.IsTree ? "Tree" : "Page") + Model.ClassName + column.JoinConfig.EntityName;
+@:/// <summary>
+@:/// 获取@(column.JoinConfig.TableComment)数据输入参数
+@:/// </summary>
+@:public class @(methodName)Input : Base@(column.IsTree ? "Dropdown" : "Page")Input
+@:{
+    if (!column.IsTree) {
+    @:/// <summary>
+    @:/// 数据来自于表
+    @:/// </summary>
+    @:public bool All { get; set; }
+    }
+@:}
+@:
+}
+@if (Model.HasStatus) {
+@:/// <summary>
+@:/// 设置状态输入参数
+@:/// </summary>
+@:public class Set@(Model.ClassName)StatusInput : BaseStatusInput
+@:{
+foreach (var column in Model.AllFields.Where(u => u.IsPrimarykey && (u.NetType == "Guid" && u.PropertyName == "Id" || !(u.NetType == "long" && u.PropertyName == "Id")))) {
+    @:/// <summary>
+    @:/// @column.ColumnComment
+    @:/// </summary>
+    @:[Required(ErrorMessage = "@(column.ColumnComment)不能为空")]
+    if (column.NetType == "Guid" && column.PropertyName == "Id") {
+    @:public new @column.NullableNetType @column.PropertyName { get; set; }
+    } else if (column.IsPrimarykey) {
+    @:public @column.NullableNetType @column.PropertyName { get; set; }
+    }
+}
+@:}
+@:
+}
+/// <summary>
+/// @(Model.BusName)主键查询输入参数
+/// </summary>
+public class QueryById@(@Model.ClassName)Input : Primarykey@(Model.ClassName)Input
+{
+}
+
+@if (Model.ImportFields?.Count > 0){
+@:/// <summary>
+@:/// @(Model.BusName)主键查询输入参数
+@:/// </summary>
+@:public class Export@(@Model.ClassName)Input : Page@(@Model.ClassName)Input
+@:{
+    @:/// <summary>
+    @:/// 需要导入的主键集
+    @:/// </summary>
+    @:[ImporterHeader(IsIgnore = true)]
+    @:[ExporterHeader(IsIgnore = true)]
+    @:public List<@(Model.PrimaryFields.First().NetType)> SelectKeyList { get; set; }
+@:}
+@:
+@:/// <summary>
+@:/// @(Model.BusName)数据导入实体
+@:/// </summary>
+@:[ExcelImporter(SheetIndex = 1, IsOnlyErrorRows = true)]
+@:public class Import@(Model.ClassName)Input : BaseImportInput
+@:{
+foreach (var column in Model.AllFields) {
+    if (@column.NetType == "Guid" && @column.PropertyName == "Id") {
+    @:/// <summary>
+    @:/// 记录Id
+    @:/// </summary>
+    @:[ImporterHeader(IsIgnore = true)]
+    @:[ExporterHeader(IsIgnore = true)]
+    @:public new @column.NullableNetType @column.PropertyName { get; set; }
+    @:
+    }
+}
+foreach (var column in Model.ImportFields) {
+    var headerName = (column.IsRequired ? "*" : "") + column.ColumnComment;
+    if (column.HasJoinTable || column.IsDict) {
+    @:/// <summary>
+    @:/// @column.ColumnComment 关联值
+    @:/// </summary>
+    @:[ImporterHeader(IsIgnore = true)]
+    @:[ExporterHeader(IsIgnore = true)]
+    @:public @column.NullableNetType @column.PropertyName { get; set; }
+    @:
+    @:/// <summary>
+    @:/// @column.ColumnComment 文本
+    @:/// </summary>
+    if (column.IsDict) {
+    @:[Dict("@(column.DictConfig?.Code)"@(column.IsRequired ? "" : ""))]
+    }
+    @:[ImporterHeader(Name = "@(headerName)")]
+    @:[ExporterHeader("@(headerName)", Format = "@", Width = 25, IsBold = true)]
+    @:public string @(column.PropertyName + "Label") { get; set; }
+    } else {
+    @:/// <summary>
+    @:/// @column.ColumnComment
+    @:/// </summary>
+    if (column.IsConst) {
+    @:[Const(nameof(@column.DictConfig?.Code))]
+    }
+    if (column.IsEnum) {
+    @:[Dict(nameof(@column.DictConfig?.Code)@(column.IsRequired ? "" : ""))]
+    }
+    @:[ImporterHeader(Name = "@(headerName)")]
+    @:[ExporterHeader("@(headerName)", Format = "@", Width = 25, IsBold = true)]
+    @:public @column.NullableNetType @column.PropertyName { get; set; }
+    }
+    @:
+    }
+@:}
 }

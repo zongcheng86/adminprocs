@@ -72,6 +72,7 @@ const openDialog = (row: any) => {
 	state.ruleForm.entityName = upperFirst(camelCase(row.tableName));
 	state.ruleForm.baseClassName = 'EntityBase';
 	state.ruleForm.position = row.position;
+	state.ruleForm.authorName = 'Admin.NET';
 	state.isShowDialog = true;
 };
 
@@ -97,7 +98,7 @@ const submit = () => {
 
 			ElNotification({
 				title: '提示',
-				message: '生成成功，请重启项目以加载最新代码',
+				message: '生成成功，请重启服务加载最新代码',
 				type: 'success',
 				position: 'bottom-right',
 			});

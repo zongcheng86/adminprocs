@@ -434,14 +434,15 @@ public class SysDatabaseService : IDynamicApiController, ITransient
         var tResult = _viewEngine.RunCompileFromCached(tContent, new
         {
             NameSpace = $"{input.Position}.Entity",
-            input.TableName,
-            input.EntityName,
+            TableName = input.TableName,
+            EntityName = input.EntityName,
             BaseClassName = string.IsNullOrWhiteSpace(input.BaseClassName) ? "" : $": {input.BaseClassName}",
-            input.ConfigId,
+            ConfigId = input.ConfigId,
             Description = string.IsNullOrWhiteSpace(dbTableInfo.Description) ? input.EntityName + "业务表" : dbTableInfo.Description,
-            TableField = dbColumnInfos
+            TableFields = dbColumnInfos,
+            AuthorName = "Admin.NET",
+            Email = "Admin.NET@qq.com"
         });
-
         return tResult;
     }
 
