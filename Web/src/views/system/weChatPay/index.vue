@@ -24,7 +24,7 @@
 						<el-button type="primary" icon="ele-Search" @click="handleQuery()"> {{ $t('message.list.query') }} </el-button>
 						<el-button icon="ele-Refresh" @click="resetQuery"> {{ $t('message.list.reset') }} </el-button>
 					</el-button-group>
-					<el-button type="primary" icon="ele-Plus" @click="openAddDialog" style="margin-left: 10px">新增模拟数据</el-button>
+					<el-button type="primary" icon="ele-Plus" @click="openAddDialog" style="margin-left: 10px">添加模拟数据</el-button>
 				</el-col>
 			</el-row>
 		</el-card>
@@ -84,7 +84,7 @@
 			<template #header>
 				<div style="color: #fff">
 					<el-icon size="16" style="margin-right: 3px; display: inline; vertical-align: middle"> <ele-Edit /> </el-icon>
-					<span> 新增模拟数据 </span>
+					<span> 添加模拟数据 </span>
 				</div>
 			</template>
 			<el-form ref="ruleFormRef" :model="addData" label-width="auto">

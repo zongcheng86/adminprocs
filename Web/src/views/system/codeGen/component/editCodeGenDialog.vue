@@ -291,7 +291,7 @@ const openDialog = async (row: any) => {
 		state.loading = true;
 		state.activeTab = '0';
 		ruleFormRef.value?.resetFields();
-		state.title = (row.id ? '编辑' : '新增') + '代码生成';
+		state.title = (row.id ? '编辑' : '添加') + '代码生成';
 		store.ruleForm = row?.id ? await store.getDetail(row.id) : row;
 		store.ruleForm.nameSpace ??= store.namespaceList?.[0] as any;
 		state.isShowDialog = true;

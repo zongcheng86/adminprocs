@@ -42,7 +42,7 @@
 				<el-card class="full-table" shadow="hover" style="margin-top: 5px">
 					<vxe-grid ref="xGrid" class="xGrid-style" v-bind="options" v-on="gridEvents">
 						<template #toolbar_buttons>
-							<el-button type="primary" icon="ele-Plus" @click="showUpload" v-auth="'sysFile/uploadFile'"> 上传 </el-button>
+							<el-button type="primary" icon="ele-UploadFilled" @click="showUpload" v-auth="'sysFile/uploadFile'"> 上传 </el-button>
 						</template>
 						<template #toolbar_tools> </template>
 						<template #empty>
@@ -117,8 +117,8 @@
 					</div>
 					<template #footer>
 						<span class="dialog-footer">
-							<el-button @click="state.visible = false">取消</el-button>
-							<el-button type="primary" @click="handleUpload">确定</el-button>
+							<el-button icon="ele-CircleCloseFilled" @click="state.visible = false">取消</el-button>
+							<el-button icon="ele-CircleCheckFilled" type="primary" @click="handleUpload">确定</el-button>
 						</span>
 					</template>
 				</el-dialog>
