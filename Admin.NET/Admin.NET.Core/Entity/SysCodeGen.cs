@@ -121,12 +121,4 @@ public partial class SysCodeGen : EntityBase
     /// </summary>
     [Navigate(NavigateType.OneToMany, nameof(SysCodeGenTable.CodeGenId))]
     public List<SysCodeGenTable> TableList { get; set; }
-
-    /// <summary>
-    /// 简拼
-    /// </summary>
-    [BindTextAbbr(nameof(BusName))]
-    [SugarColumn(ColumnDescription = "简拼", Length = 128)]
-    [MaxLength(128)]
-    public virtual string? Pinyin { get; set; }
 }

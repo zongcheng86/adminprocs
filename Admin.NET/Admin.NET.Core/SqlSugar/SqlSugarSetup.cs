@@ -282,9 +282,6 @@ public static class SqlSugarSetup
                     entityInfo.SetValue(App.User?.FindFirst(ClaimConst.RealName)?.Value);
             }
 
-            // 设置绑定简称字段数据
-            entityInfo.SetTextAbbrProperty();
-
             // 设置绑定流水号字段数据
             entityInfo.SetSerialProperty();
 
@@ -369,9 +366,6 @@ public static class SqlSugarSetup
 
         // 初始化种子数据
         if (config.SeedSettings.EnableInitSeed) InitSeedData(dbProvider, config.SeedSettings.EnableIncreSeed);
-
-        // 初始化文本简称表数据
-        if (config.ConfigId.ToString() == SqlSugarConst.MainConfigId) dbProvider.InitTextAbbData();
 
         // 由于修改定时任务后数据库无法更新,暂时先清空内置的定时任务数据
         if (config.ConfigId.ToString() == SqlSugarConst.MainConfigId)

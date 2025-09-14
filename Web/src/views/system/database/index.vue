@@ -38,7 +38,7 @@
 							</template>
 						</el-popover>
 					</el-button-group>
-					<el-button icon="ele-Refresh" type="warning" @click="handleInitTableAndSeedData"> 初始化库表结构及种子数据 </el-button>
+					<el-button icon="ele-Refresh" type="warning" plain @click="handleInitTableAndSeedData"> 初始化库表结构及种子数据 </el-button>
 					<el-button icon="ele-View" type="primary" plain @click="visualTable"> 库表关系可视化 </el-button>
 				</template>
 				<template #toolbar_tools> </template>

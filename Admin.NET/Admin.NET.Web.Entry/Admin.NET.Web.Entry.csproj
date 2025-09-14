@@ -20,9 +20,6 @@
     <EmbeddedResource Remove="publish\**" />
     <None Remove="logs\**" />
     <None Remove="publish\**" />
-    <None Update="pinyin.csv">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </None>
   </ItemGroup>
 
   <ItemGroup>

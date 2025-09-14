@@ -717,7 +717,7 @@ public class SysDatabaseService : IDynamicApiController, ITransient
             }
         }
 
-        Type[] cosType = types.Where(u => IsMyAttribute(Attribute.GetCustomAttributes(u, true))).ToArray();
+        Type[] cosType = types.Where(u => IsMyAttribute(Attribute.GetCustomAttributes(u, false))).ToArray();
         foreach (var c in cosType)
         {
             var sugarAttribute = c.GetCustomAttributes(type, true)?.FirstOrDefault();
