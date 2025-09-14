@@ -117,8 +117,7 @@ namespace Admin.NET.Web.Core
         private static async Task<bool> CheckAuthorizeAsync(DefaultHttpContext httpContext)
         {
             // 排除超管权限判断
-            if (App.User.FindFirst(ClaimConst.AccountType)?.Value == ((int)AccountTypeEnum.SuperAdmin).ToString())
-                return true;
+            if (App.User.FindFirst(ClaimConst.AccountType)?.Value == ((int)AccountTypeEnum.SuperAdmin).ToString()) return true;
 
             var serviceScope = httpContext.RequestServices.CreateScope();
 

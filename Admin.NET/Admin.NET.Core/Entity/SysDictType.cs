@@ -54,11 +54,11 @@ public partial class SysDictType : EntityBase
     [SugarColumn(ColumnDescription = "是否是内置字典", DefaultValue = "1")]
     public virtual YesNoEnum SysFlag { get; set; } = YesNoEnum.Y;
 
-    /// <summary>
-    /// 是否是租户字典（Y-是，N-否）
-    /// </summary>
-    [SugarColumn(ColumnDescription = "是否是租户字典", DefaultValue = "2")]
-    public virtual YesNoEnum IsTenant { get; set; } = YesNoEnum.N;
+    ///// <summary>
+    ///// 是否是租户字典（Y-是，N-否）
+    ///// </summary>
+    //[SugarColumn(ColumnDescription = "是否是租户字典", DefaultValue = "2")]
+    //public virtual YesNoEnum IsTenant { get; set; } = YesNoEnum.N;
 
     /// <summary>
     /// 是否是枚举转换字典（Y-是，N-否）

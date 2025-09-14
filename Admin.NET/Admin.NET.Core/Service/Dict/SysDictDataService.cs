@@ -72,7 +72,7 @@ public class SysDictDataService : IDynamicApiController, ITransient
 
         _sysCacheService.Remove($"{CacheConst.KeyDict}{dictType.Code}");
 
-        var dictData = dictType.IsTenant == YesNoEnum.Y ? input.Adapt<SysDictDataTenant>() : input.Adapt<SysDictData>();
+        var dictData = input.Adapt<SysDictData>();
         await _sysDictDataRep.Context.Insertable(dictData).ExecuteCommandAsync();
     }
 
@@ -99,7 +99,7 @@ public class SysDictDataService : IDynamicApiController, ITransient
         if (dictType.SysFlag == YesNoEnum.Y && !_userManager.SuperAdmin) throw Oops.Oh(ErrorCodeEnum.D3009);
 
         _sysCacheService.Remove($"{CacheConst.KeyDict}{dictType.Code}");
-        var dictData = dictType.IsTenant == YesNoEnum.Y ? input.Adapt<SysDictDataTenant>() : input.Adapt<SysDictData>();
+        var dictData = input.Adapt<SysDictData>();
         await _sysDictDataRep.Context.Updateable(dictData).ExecuteCommandAsync();
     }
 
@@ -119,8 +119,8 @@ public class SysDictDataService : IDynamicApiController, ITransient
         if (dictType.SysFlag == YesNoEnum.Y && !_userManager.SuperAdmin) throw Oops.Oh(ErrorCodeEnum.D3010);
 
         _sysCacheService.Remove($"{CacheConst.KeyDict}{dictType.Code}");
-        var entity = dictType.IsTenant == YesNoEnum.Y ? input.Adapt<SysDictDataTenant>() : input.Adapt<SysDictData>();
-        await _sysDictDataRep.Context.Deleteable(entity).ExecuteCommandAsync();
+        var newDictData = input.Adapt<SysDictData>();
+        await _sysDictDataRep.Context.Deleteable(newDictData).ExecuteCommandAsync();
     }
 
     /// <summary>
@@ -151,8 +151,8 @@ public class SysDictDataService : IDynamicApiController, ITransient
         _sysCacheService.Remove($"{CacheConst.KeyDict}{dictType.Code}");
 
         dictData.Status = input.Status;
-        var entity = dictType.IsTenant == YesNoEnum.Y ? input.Adapt<SysDictDataTenant>() : input.Adapt<SysDictData>();
-        await _sysDictDataRep.Context.Updateable(entity).ExecuteCommandAsync();
+        var newDictData = input.Adapt<SysDictData>();
+        await _sysDictDataRep.Context.Updateable(newDictData).ExecuteCommandAsync();
     }
 
     /// <summary>
@@ -252,9 +252,6 @@ public class SysDictDataService : IDynamicApiController, ITransient
         var dictType = await _sysDictDataRep.Change<SysDictType>().AsQueryable().Where(u => u.Id == dictTypeId).FirstAsync();
         _sysCacheService.Remove($"{CacheConst.KeyDict}{dictType?.Code}");
 
-        if (dictType?.IsTenant == YesNoEnum.Y)
-            await _sysDictDataRep.Change<SysDictDataTenant>().DeleteAsync(u => u.DictTypeId == dictTypeId);
-        else
-            await _sysDictDataRep.DeleteAsync(u => u.DictTypeId == dictTypeId);
+        await _sysDictDataRep.DeleteAsync(u => u.DictTypeId == dictTypeId);
     }
 }

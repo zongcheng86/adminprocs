@@ -7,7 +7,7 @@
 namespace Admin.NET.Core;
 
 /// <summary>
-/// 系统用户角色表
+/// 系统用户密码记录表
 /// </summary>
 [SugarTable(null, "系统用户密码记录表")]
 [SysTable]

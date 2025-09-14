@@ -7,7 +7,7 @@
 namespace Admin.NET.Core;
 
 /// <summary>
-/// 微信退款表
+/// 系统微信退款表
 /// </summary>
 [SugarTable(null, "系统微信退款表")]
 [SysTable]

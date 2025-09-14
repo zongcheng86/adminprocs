@@ -79,89 +79,80 @@ public class SysCommonService : IDynamicApiController, ITransient
     /// <summary>
     /// 获取所有接口/动态API 🔖
     /// </summary>
-    /// <param name="groupName"></param>
-    /// <param name="isAppApi"></param>
     /// <returns></returns>
     [DisplayName("获取所有接口/动态API")]
-    public List<ApiOutput> GetApiList([FromQuery] string groupName = "", [FromQuery] bool isAppApi = false)
+    public List<ApiOutput> GetSysAllApiList()
     {
-        var apiList = new List<ApiOutput>();
-
-        //// 路由前缀
-        //var defaultRoutePrefix = App.GetOptions<DynamicApiControllerSettingsOptions>().DefaultRoutePrefix;
-
-        //var menuIdList = _userManager.SuperAdmin ? new List<long>() : await GetMenuIdList();
-
-        // 获取所有接口分组
-        var apiDescriptionGroups = _apiProvider.ApiDescriptionGroups.Items;
-        foreach (ApiDescriptionGroup group in apiDescriptionGroups)
+        return _sysCacheService.GetOrAdd(CacheConst.KeyAllApi, _ =>
         {
-            if (!string.IsNullOrWhiteSpace(groupName) && group.GroupName != groupName)
-                continue;
+            var apiList = new List<ApiOutput>();
 
-            var apiOuput = new ApiOutput
+            //// 路由前缀
+            //var defaultRoutePrefix = App.GetOptions<DynamicApiControllerSettingsOptions>().DefaultRoutePrefix;
+
+            // 获取所有接口分组
+            var apiDescriptionGroups = _apiProvider.ApiDescriptionGroups.Items;
+            foreach (ApiDescriptionGroup group in apiDescriptionGroups)
             {
-                Name = "",
-                Desc = string.IsNullOrWhiteSpace(group.GroupName) ? "系统接口" : group.GroupName,
-                Route = "",
-            };
-            // 获取分组的所有接口
-            var actions = group.Items;
-            foreach (ApiDescription action in actions)
-            {
-                // 路由
-                var route = action.RelativePath.Contains('{') ? action.RelativePath[..(action.RelativePath.IndexOf('{') - 1)] : action.RelativePath; // 去掉路由参数
-                route = route[(route.IndexOf('/') + 1)..]; // 去掉路由前缀
+                //if (!string.IsNullOrWhiteSpace(groupName) && group.GroupName != groupName)
+                //    continue;
 
-                // 接口分组/控制器信息
-                if (action.ActionDescriptor is not ControllerActionDescriptor controllerActionDescriptor)
-                    continue;
-
-                // 是否只获取所有的移动端/AppApi接口
-                if (isAppApi)
-                {
-                    var appApiDescription = controllerActionDescriptor.ControllerTypeInfo.GetCustomAttribute<AppApiDescriptionAttribute>(true);
-                    if (appApiDescription == null) continue;
-                }
-
-                var apiDescription = controllerActionDescriptor.ControllerTypeInfo.GetCustomAttribute<ApiDescriptionSettingsAttribute>(true);
-                var controllerName = controllerActionDescriptor.ControllerName;
-                var actionName = controllerActionDescriptor.ActionName;
-                var controllerText = apiDescription?.Description;
-                if (!apiOuput.Children.Exists(u => u.Name == controllerName))
-                {
-                    apiOuput.Children.Add(new ApiOutput
-                    {
-                        Name = controllerName,
-                        Desc = string.IsNullOrWhiteSpace(controllerText) ? controllerName : controllerText,
-                        Route = "",
-                        Order = apiDescription?.Order ?? 0,
-                    });
-                }
-
-                // 接口信息
-                var apiController = apiOuput.Children.FirstOrDefault(u => u.Name.Equals(controllerName));
-                apiDescription = controllerActionDescriptor.MethodInfo.GetCustomAttribute<ApiDescriptionSettingsAttribute>(true);
-                var apiText = apiDescription?.Description;
-                if (string.IsNullOrWhiteSpace(apiText))
-                    apiText = controllerActionDescriptor.MethodInfo.GetCustomAttribute<DisplayNameAttribute>(true)?.DisplayName;
-                apiController.Children.Add(new ApiOutput
+                var apiOuput = new ApiOutput
                 {
                     Name = "",
-                    Desc = apiText,
-                    Route = route,
-                    Action = actionName,
-                    HttpMethod = action.HttpMethod,
-                    Order = apiDescription?.Order ?? 0,
-                });
+                    Desc = string.IsNullOrWhiteSpace(group.GroupName) ? "系统接口" : group.GroupName,
+                    Route = "",
+                };
+                // 获取分组的所有接口
+                var actions = group.Items;
+                foreach (ApiDescription action in actions)
+                {
+                    // 路由
+                    var route = action.RelativePath.Contains('{') ? action.RelativePath[..(action.RelativePath.IndexOf('{') - 1)] : action.RelativePath; // 去掉路由参数
+                    route = route[(route.IndexOf('/') + 1)..]; // 去掉路由前缀
 
-                // 接口分组/控制器排序
-                apiOuput.Children = [.. apiOuput.Children.OrderByDescending(u => u.Order)];
+                    // 接口分组/控制器信息
+                    if (action.ActionDescriptor is not ControllerActionDescriptor controllerActionDescriptor) continue;
+                    var apiDescription = controllerActionDescriptor.ControllerTypeInfo.GetCustomAttribute<ApiDescriptionSettingsAttribute>(true);
+                    var controllerName = controllerActionDescriptor.ControllerName;
+                    var actionName = controllerActionDescriptor.ActionName;
+                    var controllerText = apiDescription?.Description;
+                    if (!apiOuput.Children.Exists(u => u.Name == controllerName))
+                    {
+                        apiOuput.Children.Add(new ApiOutput
+                        {
+                            Name = controllerName,
+                            Desc = string.IsNullOrWhiteSpace(controllerText) ? controllerName : controllerText,
+                            Route = "",
+                            Order = apiDescription?.Order ?? 0,
+                        });
+                    }
+
+                    // 接口信息
+                    var apiController = apiOuput.Children.FirstOrDefault(u => u.Name.Equals(controllerName));
+                    apiDescription = controllerActionDescriptor.MethodInfo.GetCustomAttribute<ApiDescriptionSettingsAttribute>(true);
+                    var apiText = apiDescription?.Description;
+                    if (string.IsNullOrWhiteSpace(apiText)) apiText = controllerActionDescriptor.MethodInfo.GetCustomAttribute<DisplayNameAttribute>(true)?.DisplayName;
+                    apiController.Children.Add(new ApiOutput
+                    {
+                        Name = "",
+                        Desc = apiText,
+                        Route = route,
+                        Action = actionName,
+                        HttpMethod = action.HttpMethod,
+                        Order = apiDescription?.Order ?? 0,
+                        GroupName = group.GroupName,
+                        IsAppApi = controllerActionDescriptor.ControllerTypeInfo.GetCustomAttribute<AppApiDescriptionAttribute>(true) != null,
+                    });
+
+                    // 接口分组/控制器排序
+                    apiOuput.Children = [.. apiOuput.Children.OrderByDescending(u => u.Order)];
+                }
+
+                apiList.Add(apiOuput);
             }
-
-            apiList.Add(apiOuput);
-        }
-        return apiList;
+            return apiList;
+        });
     }
 
     /// <summary>
@@ -171,16 +162,17 @@ public class SysCommonService : IDynamicApiController, ITransient
     [DisplayName("获取所有移动端接口")]
     public List<string> GetAppApiList()
     {
-        List<string> apiList = [];
-        var queue = new Queue<ApiOutput>(GetApiList());
-        var item = queue.Dequeue();
-        while (item != null)
+        return _sysCacheService.GetOrAdd(CacheConst.KeyAppApi, _ =>
         {
-            if (item.Children is { Count: > 0 }) queue.EnqueueRange(item.Children);
-            else apiList.Add(item.Route);
-            item = queue.Count > 0 ? queue.Dequeue() : null;
-        }
-        return apiList;
+            List<string> appApiList = [];
+            var allApiList = GetSysAllApiList();
+            foreach (var apiOutput in allApiList)
+            {
+                foreach (var controller in apiOutput.Children)
+                    appApiList.AddRange(controller.Children.Where(u => u.IsAppApi).Select(u => u.Route));
+            }
+            return appApiList;
+        });
     }
 
     /// <summary>
@@ -195,7 +187,7 @@ public class SysCommonService : IDynamicApiController, ITransient
         var defaultRoutePrefix = App.GetOptions<DynamicApiControllerSettingsOptions>().DefaultRoutePrefix;
         var apiPath = Path.Combine(App.WebHostEnvironment.ContentRootPath, @"App\api");
 
-        var allApiList = GetApiList("", false); // 此处暂时获取全部
+        var allApiList = GetSysAllApiList();
         foreach (var apiOutput in allApiList)
         {
             foreach (var controller in apiOutput.Children)
@@ -209,8 +201,9 @@ public class SysCommonService : IDynamicApiController, ITransient
                 stringBuilder.AppendLine();
                 foreach (var item in controller.Children)
                 {
-                    var value = item.HttpMethod.Equals("get", StringComparison.CurrentCultureIgnoreCase) ? "params" : "data";
+                    if (!item.IsAppApi) continue;
 
+                    var value = item.HttpMethod.Equals("get", StringComparison.CurrentCultureIgnoreCase) ? "params" : "data";
                     stringBuilder.Append($@"// {item.Desc}");
                     stringBuilder.AppendLine();
                     stringBuilder.Append($@"export const {item.Action}Api = ({value}) => http.{item.HttpMethod.ToLower()}('/{defaultRoutePrefix}/{item.Route}', {value})");
@@ -296,8 +289,7 @@ public class SysCommonService : IDynamicApiController, ITransient
     public async Task<string> GetNameAbbr(NameAbbrInput input)
     {
         if (string.IsNullOrWhiteSpace(input.Text)) return "";
-        var map = (await _sysTextAbbrRep.GetListAsync(u => input.Text.Contains(u.Word)))
-            ?.ToDictionary(u => u.Word, u => u.FullName);
+        var map = (await _sysTextAbbrRep.GetListAsync(u => input.Text.Contains(u.Word)))?.ToDictionary(u => u.Word, u => u.FullName);
         return map == null || map.Count == 0 ? input.Text : input.Text.Select(c =>
         {
             var val = map.GetValueOrDefault(c.ToString(), c.ToString());
