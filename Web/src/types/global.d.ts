@@ -16,6 +16,7 @@ declare module 'vform3-builds';
 declare module 'jwchat';
 declare module 'crypto-js';
 declare module '@liveqing/liveplayer-v3';
+declare module 'vue-element-plus-x';
 
 // 声明一个模块，防止引入文件时报错
 declare module '*.json';
