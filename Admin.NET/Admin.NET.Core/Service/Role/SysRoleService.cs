@@ -412,7 +412,7 @@ public class SysRoleService : IDynamicApiController, ITransient
         // 超管账号获取所有接口
         if (_userManager.SuperAdmin)
         {
-            var allApiList = _sysCommonService.GetApiList();
+            var allApiList = _sysCommonService.GetSysAllApiList();
             foreach (var apiOutput in allApiList)
             {
                 foreach (var controller in apiOutput.Children)

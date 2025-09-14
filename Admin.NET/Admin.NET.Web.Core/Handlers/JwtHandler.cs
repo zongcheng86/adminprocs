@@ -132,15 +132,13 @@ namespace Admin.NET.Web.Core
             }
 
             // 获取当前用户按钮权限集合和接口黑名单
-            var sysRoleService = serviceScope.ServiceProvider.GetRequiredService<SysRoleService>();
-            var roleApis = await sysRoleService.GetUserApiList();
+            var userApiList = await serviceScope.ServiceProvider.GetRequiredService<SysRoleService>().GetUserApiList();
 
             // 若当前路由在按钮权限集合里面则放行
-            if (roleApis[0].Exists(u => path.EndsWith(u, StringComparison.CurrentCultureIgnoreCase)))
-                return true;
+            if (userApiList[0].Exists(u => path.EndsWith(u, StringComparison.CurrentCultureIgnoreCase))) return true;
 
             // 若当前路由在已接口黑名单里面则禁止
-            return roleApis[1].TrueForAll(u => !path.EndsWith(u, StringComparison.CurrentCultureIgnoreCase));
+            return userApiList[1].TrueForAll(u => !path.EndsWith(u, StringComparison.CurrentCultureIgnoreCase));
         }
     }
 }
