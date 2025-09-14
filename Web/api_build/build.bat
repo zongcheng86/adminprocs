@@ -7,10 +7,10 @@ set moduleName=system
 set apiServicesPath=%dir%..\src\api-services\system\
 set apiUrl=http://localhost:5005/swagger/Default/swagger.json
 
-if "%1"=="approvalFlow" (
-  set moduleName=approvalFlow
-  set apiServicesPath=%dir%..\src\api-services\approvalFlow\
-  set apiUrl=http://localhost:5005/swagger/ApprovalFlow/swagger.json
+if "%1"=="dataApproval" (
+  set moduleName=dataApproval
+  set apiServicesPath=%dir%..\src\api-services\dataApproval\
+  set apiUrl=http://localhost:5005/swagger/DataApproval/swagger.json
 ) else if "%1"=="dingTalk" (
   set moduleName=dingTalk
   set apiServicesPath=%dir%..\src\api-services\dingTalk\
@@ -18,7 +18,11 @@ if "%1"=="approvalFlow" (
 ) else if "%1"=="goView" (
   set moduleName=goView
   set apiServicesPath=%dir%..\src\api-services\goView\
-  set apiUrl=http://localhost:5005/swagger/GoView%%20%%E5%%A4%%A7%%E5%%B1%%8F%%E5%%8F%%AF%%E8%%A7%%86%%E5%%8C%%96/swagger.json
+  set apiUrl=http://localhost:5005/swagger/GoView/swagger.json
+) else if "%1"=="aiChat" (
+  set moduleName=aiChat
+  set apiServicesPath=%dir%..\src\api-services\aiChat\
+  set apiUrl=http://localhost:5005/swagger/AiChat/swagger.json
 )
 
 if exist %apiServicesPath% (

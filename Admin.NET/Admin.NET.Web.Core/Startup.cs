@@ -173,10 +173,6 @@ public class Startup : AppStartup
         // SqlSugar
         services.AddSqlSugar();
 
-        // 注册LLM大模型
-        services.AddLLMFactory(); // 注册LLM模型工厂,如果需要切换模型，请引入ILLMFactory接口，调用CreateKernel方法获取Kernel实例
-        services.AddLLM();  // 注册LLM大模型,注意：此扩展不能切换模型，只能使用一个模型
-
         // 三方授权登录OAuth
         services.AddOAuth();
 

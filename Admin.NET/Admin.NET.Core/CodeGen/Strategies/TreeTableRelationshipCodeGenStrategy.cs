@@ -14,6 +14,8 @@ public class TreeTableRelationshipCodeGenStrategy : CodeGenTableStrategyBase<Sys
 {
     public override async Task<List<TemplateContextOutput>> GenerateCode(SysCodeGen input)
     {
+        await Task.CompletedTask;
+
         // TODO 关系对照带树组件生成逻辑
         throw new NotImplementedException();
     }

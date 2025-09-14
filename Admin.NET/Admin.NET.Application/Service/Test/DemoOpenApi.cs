@@ -11,7 +11,7 @@ namespace Admin.NET.Application;
 /// <summary>
 /// 开放接口示例
 /// </summary>
-[ApiDescriptionSettings("开放接口", Name = "Demo", Order = 100)]
+[ApiDescriptionSettings(ApplicationConst.GroupName, Name = "Demo", Order = 100)]
 public class DemoOpenApi : IDynamicApiController
 {
     private readonly UserManager _userManager;

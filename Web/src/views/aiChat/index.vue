@@ -226,8 +226,8 @@ import type { ConversationItem } from 'vue-element-plus-x/types/components/Conve
 import type { TypewriterInstance } from 'vue-element-plus-x/types/components/Typewriter/types';
 
 import { getAPI } from '/@/utils/axios-utils';
-import { LLMChatApi } from '/@/api-services/system/api';
-import { ModelListOutput, ModelListOutputItem, LLMChatHistory, LLMChatSummaryHistory, ChatInput, ChatListInput, ChatOutput, ChatListOutput } from '/@/api-services/system/models';
+import { LLMChatApi } from '/@/api-services/aiChat/api';
+import { ModelListOutput, ModelListOutputItem, LLMChatHistory, LLMChatSummaryHistory, ChatInput, ChatListInput, ChatOutput, ChatListOutput } from '/@/api-services/aiChat/models';
 
 const { t } = useI18n();
 const canSwitchModel = ref(false);

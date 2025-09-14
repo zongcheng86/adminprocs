@@ -15,5 +15,5 @@ public class ApplicationConst
     /// <summary>
     /// API分组名称
     /// </summary>
-    public const string GroupName = "PaddleOCR 图像识别";
+    public const string GroupName = "PaddleOCR";
 }
