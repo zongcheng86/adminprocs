@@ -37,6 +37,13 @@ public class APIJSONService : IDynamicApiController, ITransient
     [DisplayName("APIJSON统一查询")]
     public JObject Query([FromBody] JObject jobject)
     {
+        var database = jobject["@database"]?.ToString();
+        if (!string.IsNullOrEmpty(database))
+        {            
+            var provider = _db.AsTenant().GetConnectionScope(database); // 指定数据库 
+            jobject.Remove("@database");
+            return new SelectTable(_identityService, _tableMapper, provider).Query(jobject);
+        }
         return _selectTable.Query(jobject);
     }
 
