@@ -103,7 +103,7 @@ public abstract class EntityBaseData : EntityBase, IOrgIdFilter
     [Newtonsoft.Json.JsonIgnore]
     [System.Text.Json.Serialization.JsonIgnore]
     [Navigate(NavigateType.OneToOne, nameof(CreateOrgId))]
-    public virtual SysOrg SysOrg { get; set; }
+    public virtual SysOrg CreateOrg { get; set; }
 
     /// <summary>
     /// 创建者机构名称
@@ -129,7 +129,7 @@ public abstract class EntityTenant : EntityBase, ITenantIdFilter
     [Newtonsoft.Json.JsonIgnore]
     [System.Text.Json.Serialization.JsonIgnore]
     [Navigate(NavigateType.OneToOne, nameof(TenantId))]
-    public SysTenant SysTenant { get; set; }
+    public SysTenant Tenant { get; set; }
 }
 
 /// <summary>
@@ -149,7 +149,7 @@ public abstract class EntityTenantId : EntityBaseId, ITenantIdFilter
     [Newtonsoft.Json.JsonIgnore]
     [System.Text.Json.Serialization.JsonIgnore]
     [Navigate(NavigateType.OneToOne, nameof(TenantId))]
-    public SysTenant SysTenant { get; set; }
+    public SysTenant Tenant { get; set; }
 }
 
 /// <summary>
@@ -169,5 +169,5 @@ public abstract class EntityTenantBaseData : EntityBaseData, ITenantIdFilter
     [Newtonsoft.Json.JsonIgnore]
     [System.Text.Json.Serialization.JsonIgnore]
     [Navigate(NavigateType.OneToOne, nameof(TenantId))]
-    public SysTenant SysTenant { get; set; }
+    public SysTenant Tenant { get; set; }
 }

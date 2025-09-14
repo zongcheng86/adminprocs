@@ -382,6 +382,7 @@ public class Startup : AppStartup
         var contentTypeProvider = FS.GetFileExtensionContentTypeProvider();
         // contentTypeProvider.Mappings[".文件后缀"] = "MIME 类型";
         var cpMappings = App.GetConfig<Dictionary<string, string>>("StaticContentTypeMappings");
+        var uploadOption = App.GetConfig<UploadOptions>("Upload");
         if (cpMappings != null)
         {
             if (cpMappings.TryGetValue(".*", out string value))
@@ -401,6 +402,7 @@ public class Startup : AppStartup
                     contentTypeProvider.Mappings[key] = cpMappings[key];
                 app.UseStaticFiles(new StaticFileOptions
                 {
+                    FileProvider = uploadOption.Path.StartsWith('/') ? new PhysicalFileProvider("/") : null,
                     ContentTypeProvider = contentTypeProvider
                 });
             }
@@ -409,6 +411,7 @@ public class Startup : AppStartup
         {
             app.UseStaticFiles(new StaticFileOptions
             {
+                FileProvider = uploadOption.Path.StartsWith('/') ? new PhysicalFileProvider("/") : null,
                 ContentTypeProvider = contentTypeProvider
             });
         }

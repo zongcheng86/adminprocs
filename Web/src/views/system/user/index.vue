@@ -88,9 +88,6 @@
 							<el-tooltip :content="$t('message.list.copy')" placement="top">
 								<el-button icon="ele-CopyDocument" text type="primary" v-auth="'sysUser/add'" @click="openCopyMenu(row)"> </el-button>
 							</el-tooltip>
-							<el-tooltip :content="$t('message.list.goUserLogin')" placement="top">
-								<el-button icon="ele-Position" text type="success" v-auth="'sysTenant/goLoginUser'" @click="goUserLogin(row)"> </el-button>
-							</el-tooltip>
 
 							<el-button icon="ele-RefreshLeft" text type="danger" v-auth="'sysUser/resetPwd'" @click="resetQueryPwd(row)">{{ $t('message.list.resetPassword') }}</el-button>
 							<el-button icon="ele-Unlock" text type="primary" v-auth="'sysUser/unlockLogin'" @click="handleUnlock(row)">{{ $t('message.list.unlockAccount') }}</el-button>
@@ -122,9 +119,8 @@ import EditUser from '/@/views/system/user/component/editUser.vue';
 import ModifyRecord from '/@/components/table/modifyRecord.vue';
 
 import { getAPI } from '/@/utils/axios-utils';
-import { SysUserApi, SysOrgApi, SysTenantApi } from '/@/api-services/system/api';
+import { SysUserApi, SysOrgApi } from '/@/api-services/system/api';
 import { SysOrg, PageTenantInput, UserOutput, UpdateUserInput } from '/@/api-services/system/models';
-import { reLoadLoginAccessToken } from '/@/utils/request';
 
 const { t } = useI18n();
 const xGrid = ref<VxeGridInstance>();
@@ -337,18 +333,5 @@ const handleNodeChange = async (node: any) => {
 	state.queryParams.realName = undefined;
 	state.queryParams.phone = undefined;
 	await handleQuery();
-};
-
-// 进入用户端
-const goUserLogin = (row: any) => {
-	ElMessageBox.confirm(`确定要进入【${row.realName}】用户端?`, '提示', {
-		confirmButtonText: '确定',
-		cancelButtonText: '取消',
-		type: 'warning',
-	}).then(() =>
-		getAPI(SysTenantApi)
-			.apiSysTenantGoLoginUserPost({ id: row.id })
-			.then((res) => reLoadLoginAccessToken(res.data.result))
-	);
 };
 </script>

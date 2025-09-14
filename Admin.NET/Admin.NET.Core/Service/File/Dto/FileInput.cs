@@ -110,4 +110,9 @@ public class UploadFileFromBase64Input
     /// 是否公开
     /// </summary>
     public bool IsPublic { get; set; } = false;
+
+    /// <summary>
+    /// 业务Id
+    /// </summary>
+    public long? DataId { get; set; }
 }
