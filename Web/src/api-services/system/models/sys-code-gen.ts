@@ -12,9 +12,11 @@
  * Do not edit the class manually.
  */
 
-import { DbType } from './db-type';
-import { SysCodeGenTemplateRelation } from './sys-code-gen-template-relation';
-import { TableUniqueConfigItem } from './table-unique-config-item';
+import { CodeGenMethodEnum } from './code-gen-method-enum';
+import { CodeGenPrintTypeEnum } from './code-gen-print-type-enum';
+import { CodeGenSceneEnum } from './code-gen-scene-enum';
+import { SysCodeGenTable } from './sys-code-gen-table';
+import { TreeWithTableConfigInput } from './tree-with-table-config-input';
  /**
  * 代码生成表
  *
@@ -96,66 +98,30 @@ export interface SysCodeGen {
     authorName?: string | null;
 
     /**
-     * 是否移除表前缀
+     * 作者邮箱
      *
      * @type {string}
      * @memberof SysCodeGen
      */
-    tablePrefix?: string | null;
+    email?: string | null;
 
     /**
-     * 生成方式
-     *
-     * @type {string}
+     * @type {CodeGenMethodEnum}
      * @memberof SysCodeGen
      */
-    generateType?: string | null;
+    generateMethod?: CodeGenMethodEnum;
 
     /**
-     * 库定位器名
-     *
-     * @type {string}
+     * @type {CodeGenSceneEnum}
      * @memberof SysCodeGen
      */
-    configId?: string | null;
+    scene?: CodeGenSceneEnum;
 
     /**
-     * 数据库名(保留字段)
-     *
-     * @type {string}
+     * @type {TreeWithTableConfigInput}
      * @memberof SysCodeGen
      */
-    dbName?: string | null;
-
-    /**
-     * @type {DbType}
-     * @memberof SysCodeGen
-     */
-    dbType?: DbType;
-
-    /**
-     * 数据库链接
-     *
-     * @type {string}
-     * @memberof SysCodeGen
-     */
-    connectionString?: string | null;
-
-    /**
-     * 数据库表名
-     *
-     * @type {string}
-     * @memberof SysCodeGen
-     */
-    tableName?: string | null;
-
-    /**
-     * 树控件名称
-     *
-     * @type {string}
-     * @memberof SysCodeGen
-     */
-    treeName?: string | null;
+    treeConfig?: TreeWithTableConfigInput;
 
     /**
      * 命名空间
@@ -174,12 +140,20 @@ export interface SysCodeGen {
     busName?: string | null;
 
     /**
-     * 表唯一字段配置
+     * 模块名称
      *
      * @type {string}
      * @memberof SysCodeGen
      */
-    tableUniqueConfig?: string | null;
+    moduleName?: string | null;
+
+    /**
+     * 是否水平布局
+     *
+     * @type {boolean}
+     * @memberof SysCodeGen
+     */
+    isHorizontal?: boolean;
 
     /**
      * 是否生成菜单
@@ -203,7 +177,7 @@ export interface SysCodeGen {
      * @type {number}
      * @memberof SysCodeGen
      */
-    menuPid?: number | null;
+    menuPid?: number;
 
     /**
      * 页面目录
@@ -214,12 +188,10 @@ export interface SysCodeGen {
     pagePath?: string | null;
 
     /**
-     * 支持打印类型
-     *
-     * @type {string}
+     * @type {CodeGenPrintTypeEnum}
      * @memberof SysCodeGen
      */
-    printType?: string | null;
+    printType?: CodeGenPrintTypeEnum;
 
     /**
      * 打印模版名称
@@ -230,86 +202,6 @@ export interface SysCodeGen {
     printName?: string | null;
 
     /**
-     * 左边树形结构表
-     *
-     * @type {string}
-     * @memberof SysCodeGen
-     */
-    leftTab?: string | null;
-
-    /**
-     * 左边关联字段
-     *
-     * @type {string}
-     * @memberof SysCodeGen
-     */
-    leftKey?: string | null;
-
-    /**
-     * 左边关联主表字段
-     *
-     * @type {string}
-     * @memberof SysCodeGen
-     */
-    leftPrimaryKey?: string | null;
-
-    /**
-     * 左边树名称
-     *
-     * @type {string}
-     * @memberof SysCodeGen
-     */
-    leftName?: string | null;
-
-    /**
-     * 下表名称
-     *
-     * @type {string}
-     * @memberof SysCodeGen
-     */
-    bottomTab?: string | null;
-
-    /**
-     * 下表关联字段
-     *
-     * @type {string}
-     * @memberof SysCodeGen
-     */
-    bottomKey?: string | null;
-
-    /**
-     * 下表关联主表字段
-     *
-     * @type {string}
-     * @memberof SysCodeGen
-     */
-    bottomPrimaryKey?: string | null;
-
-    /**
-     * 模板文件夹
-     *
-     * @type {string}
-     * @memberof SysCodeGen
-     */
-    template?: string | null;
-
-    /**
-     * 表类型
-     *
-     * @type {string}
-     * @memberof SysCodeGen
-     */
-    tabType?: string | null;
-
-    /**
-     * 树控件PidKey字段
-     *
-     * @type {string}
-     * @memberof SysCodeGen
-     */
-    treeKey?: string | null;
-
-    /**
      * 是否使用 Api Service
      *
      * @type {boolean}
@@ -318,18 +210,18 @@ export interface SysCodeGen {
     isApiService?: boolean;
 
     /**
-     * 模板关系：SysCodeGenTemplateRelation表中的CodeGenId，注意禁止给CodeGenTemplateRelations手动赋值
+     * 关联表
      *
-     * @type {Array<SysCodeGenTemplateRelation>}
+     * @type {Array<SysCodeGenTable>}
      * @memberof SysCodeGen
      */
-    codeGenTemplateRelations?: Array<SysCodeGenTemplateRelation> | null;
+    tableList?: Array<SysCodeGenTable> | null;
 
     /**
-     * 表唯一字段列表
+     * 简拼
      *
-     * @type {Array<TableUniqueConfigItem>}
+     * @type {string}
      * @memberof SysCodeGen
      */
-    tableUniqueList?: Array<TableUniqueConfigItem> | null;
+    pinyin?: string | null;
 }

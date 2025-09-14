@@ -13,7 +13,7 @@
  */
 
  /**
- * 微信退款表
+ * 系统微信退款表
  *
  * @export
  * @interface SysWechatRefund

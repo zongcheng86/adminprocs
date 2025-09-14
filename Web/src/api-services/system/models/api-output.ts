@@ -22,7 +22,15 @@ import { ApiOutput } from './api-output';
 export interface ApiOutput {
 
     /**
-     * 名称（组名、路由名）
+     * 组名
+     *
+     * @type {string}
+     * @memberof ApiOutput
+     */
+    groupName?: string | null;
+
+    /**
+     * 控制器名称
      *
      * @type {string}
      * @memberof ApiOutput
@@ -35,7 +43,15 @@ export interface ApiOutput {
      * @type {string}
      * @memberof ApiOutput
      */
-    text?: string | null;
+    desc?: string | null;
+
+    /**
+     * 是否是移动端接口
+     *
+     * @type {boolean}
+     * @memberof ApiOutput
+     */
+    isAppApi?: boolean;
 
     /**
      * 路由

@@ -67,4 +67,12 @@ export interface UploadFileFromBase64Input {
      * @memberof UploadFileFromBase64Input
      */
     isPublic?: boolean;
+
+    /**
+     * 业务Id
+     *
+     * @type {number}
+     * @memberof UploadFileFromBase64Input
+     */
+    dataId?: number | null;
 }

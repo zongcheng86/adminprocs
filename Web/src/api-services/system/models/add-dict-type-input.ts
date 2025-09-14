@@ -129,12 +129,6 @@ export interface AddDictTypeInput {
      * @type {YesNoEnum}
      * @memberof AddDictTypeInput
      */
-    isTenant?: YesNoEnum;
-
-    /**
-     * @type {YesNoEnum}
-     * @memberof AddDictTypeInput
-     */
     isEnum?: YesNoEnum;
 
     /**

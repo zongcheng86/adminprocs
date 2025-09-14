@@ -135,12 +135,6 @@ export interface SysDictType {
      * @type {YesNoEnum}
      * @memberof SysDictType
      */
-    isTenant?: YesNoEnum;
-
-    /**
-     * @type {YesNoEnum}
-     * @memberof SysDictType
-     */
     isEnum?: YesNoEnum;
 
     /**

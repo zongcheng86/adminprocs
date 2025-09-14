@@ -125,7 +125,7 @@ public class DictAttribute : ValidationAttribute, ITransient
     /// </summary>
     protected override ValidationResult IsValid(object? value, ValidationContext validationContext)
     {
-        return IsValidAsync(value, validationContext, CancellationToken.None).GetAwaiter().GetResult();
+        return IsValidAsync(value, validationContext, CancellationToken.None).ConfigureAwait(false).GetAwaiter().GetResult();
     }
 
     /// <summary>

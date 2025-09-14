@@ -85,7 +85,7 @@ export interface SysFile {
     isDelete?: boolean;
 
     /**
-     * 创建者部门Id
+     * 创建者机构Id
      *
      * @type {number}
      * @memberof SysFile
@@ -93,7 +93,7 @@ export interface SysFile {
     createOrgId?: number | null;
 
     /**
-     * 创建者部门名称
+     * 创建者机构名称
      *
      * @type {string}
      * @memberof SysFile

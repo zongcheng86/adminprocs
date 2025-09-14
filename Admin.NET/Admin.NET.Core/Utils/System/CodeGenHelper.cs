@@ -14,6 +14,22 @@ namespace Admin.NET.Core;
 public static class CodeGenHelper
 {
     /// <summary>
+    /// .NET与前端类型映射表
+    /// </summary>
+    private static readonly Dictionary<string, string> NetToTypeScriptMap = new() {
+        { "bool", "boolean" },
+        { "int", "number" },
+        { "long", "number" },
+        { "double", "number" },
+        { "float", "number" },
+        { "decimal", "number" },
+        { "byte", "number" },
+        { "datetime", "string" },
+        { "guid", "string" },
+        { "string", "string" },
+    };
+
+    /// <summary>
     /// 转换大驼峰法命名
     /// </summary>
     /// <param name="columnName">字段名</param>
@@ -179,21 +195,18 @@ public static class CodeGenHelper
     /// </summary>
     /// <param name="dataType"></param>
     /// <returns></returns>
-    public static string DataTypeToEff(string dataType)
+    public static CodeGenEffectTypeEnum DataTypeToEff(string dataType)
     {
-        if (string.IsNullOrEmpty(dataType)) return "";
         return dataType?.TrimEnd('?') switch
         {
-            "string" => "Input",
-            "int" => "InputNumber",
-            "long" => "InputNumber",
-            "float" => "InputNumber",
-            "double" => "InputNumber",
-            "decimal" => "InputNumber",
-            "bool" => "Switch",
-            "Guid" => "Input",
-            "DateTime" => "DatePicker",
-            _ => "Input",
+            "int" => CodeGenEffectTypeEnum.InputNumber,
+            "long" => CodeGenEffectTypeEnum.InputNumber,
+            "float" => CodeGenEffectTypeEnum.InputNumber,
+            "double" => CodeGenEffectTypeEnum.InputNumber,
+            "decimal" => CodeGenEffectTypeEnum.InputNumber,
+            "DateTime" => CodeGenEffectTypeEnum.DatePicker,
+            "bool" => CodeGenEffectTypeEnum.Switch,
+            _ => CodeGenEffectTypeEnum.Input,
         };
     }
 
@@ -214,5 +227,36 @@ public static class CodeGenHelper
             nameof(EntityBase.IsDelete)
         };
         return columnList.Contains(columnName);
+    }
+
+    /// <summary>
+    /// 获取数据库中真实名称
+    /// </summary>
+    /// <param name="name"></param>
+    /// <param name="config"></param>
+    /// <returns></returns>
+    public static string GetRealName(string name, DbConnectionConfig config)
+    {
+        if (string.IsNullOrWhiteSpace(name)) return null;
+        string realName = config!.DbSettings.EnableUnderLine ? UtilMethods.ToUnderLine(name) : name;
+        if (config.DbType == DbType.PostgreSQL) realName = realName.ToLower();
+        return realName;
+    }
+
+    /// <summary>
+    /// 获取前端类型
+    /// </summary>
+    /// <param name="type"></param>
+    /// <returns></returns>脚本
+    public static string GetTypeScriptType(string type)
+    {
+        type = type?.Trim().TrimEnd('?').ToLower();
+        if (string.IsNullOrWhiteSpace(type)) return "";
+
+        // 判断是否为枚举
+        if (type.EndsWith(nameof(Enum))) return "number";
+
+        // 其他类型从类型映射表中取
+        return NetToTypeScriptMap.TryGetValue(type, out var result) ? result : "any";
     }
 }

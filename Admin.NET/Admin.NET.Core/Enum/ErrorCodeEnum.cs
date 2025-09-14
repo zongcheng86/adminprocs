@@ -584,6 +584,12 @@ public enum ErrorCodeEnum
     D9002,
 
     /// <summary>
+    /// 无效的参数键值
+    /// </summary>
+    [ErrorCodeItemMetadata("无效的参数键值")]
+    D9003,
+
+    /// <summary>
     /// 已存在同名任务调度
     /// </summary>
     [ErrorCodeItemMetadata("已存在同名任务调度")]
@@ -626,10 +632,40 @@ public enum ErrorCodeEnum
     D1303,
 
     /// <summary>
-    /// 该表代码模板已经生成过
+    /// 未处理的场景类型
     /// </summary>
-    [ErrorCodeItemMetadata("该表代码模板已经生成过")]
+    [ErrorCodeItemMetadata("未处理的场景类型【{0}】")]
     D1400,
+
+    /// <summary>
+    /// 代码生成表数据为空
+    /// </summary>
+    [ErrorCodeItemMetadata("代码生成表数据为空")]
+    D1401,
+
+    /// <summary>
+    /// 树组件配置参数不能为空
+    /// </summary>
+    [ErrorCodeItemMetadata("树组件配置参数不能为空")]
+    D1402,
+
+    /// <summary>
+    /// 字段控件类型配置不能为空
+    /// </summary>
+    [ErrorCodeItemMetadata("字段控件类型配置不能为空")]
+    D1403,
+
+    /// <summary>
+    /// 后端服务不存在
+    /// </summary>
+    [ErrorCodeItemMetadata("{0}Service后端服务不存在，请检查【使用现有Api】参数")]
+    D1404,
+
+    /// <summary>
+    /// 表实体必须指定至少一个主键
+    /// </summary>
+    [ErrorCodeItemMetadata("[{0}]表实体必须指定至少一个主键")]
+    D1405,
 
     /// <summary>
     /// 该类型不存在

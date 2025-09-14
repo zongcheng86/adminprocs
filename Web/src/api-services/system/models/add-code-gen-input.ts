@@ -12,10 +12,13 @@
  * Do not edit the class manually.
  */
 
-import { Filter } from './filter';
-import { Search } from './search';
+import { AddSysCodeGenTable } from './add-sys-code-gen-table';
+import { CodeGenMethodEnum } from './code-gen-method-enum';
+import { CodeGenPrintTypeEnum } from './code-gen-print-type-enum';
+import { CodeGenSceneEnum } from './code-gen-scene-enum';
+import { EffectTreeConfigInput } from './effect-tree-config-input';
  /**
- * 
+ * 代码生成参数类
  *
  * @export
  * @interface AddCodeGenInput
@@ -23,152 +26,114 @@ import { Search } from './search';
 export interface AddCodeGenInput {
 
     /**
-     * @type {Search}
-     * @memberof AddCodeGenInput
-     */
-    search?: Search;
-
-    /**
-     * 模糊查询关键字
-     *
-     * @type {string}
-     * @memberof AddCodeGenInput
-     */
-    keyword?: string | null;
-
-    /**
-     * @type {Filter}
-     * @memberof AddCodeGenInput
-     */
-    filter?: Filter;
-
-    /**
-     * 当前页码
+     * 雪花Id
      *
      * @type {number}
      * @memberof AddCodeGenInput
      */
-    page?: number;
+    id?: number;
 
     /**
-     * 页码容量
+     * 创建时间
+     *
+     * @type {Date}
+     * @memberof AddCodeGenInput
+     */
+    createTime?: Date;
+
+    /**
+     * 更新时间
+     *
+     * @type {Date}
+     * @memberof AddCodeGenInput
+     */
+    updateTime?: Date | null;
+
+    /**
+     * 创建者Id
      *
      * @type {number}
      * @memberof AddCodeGenInput
      */
-    pageSize?: number;
+    createUserId?: number | null;
 
     /**
-     * 排序字段
+     * 创建者姓名
      *
      * @type {string}
      * @memberof AddCodeGenInput
      */
-    field?: string | null;
+    createUserName?: string | null;
 
     /**
-     * 排序方向
-     *
-     * @type {string}
-     * @memberof AddCodeGenInput
-     */
-    order?: string | null;
-
-    /**
-     * 降序排序
-     *
-     * @type {string}
-     * @memberof AddCodeGenInput
-     */
-    descStr?: string | null;
-
-    /**
-     * 类名
-     *
-     * @type {string}
-     * @memberof AddCodeGenInput
-     */
-    className?: string | null;
-
-    /**
-     * 是否移除表前缀
-     *
-     * @type {string}
-     * @memberof AddCodeGenInput
-     */
-    tablePrefix?: string | null;
-
-    /**
-     * 库定位器名
-     *
-     * @type {string}
-     * @memberof AddCodeGenInput
-     */
-    configId?: string | null;
-
-    /**
-     * 数据库名(保留字段)
-     *
-     * @type {string}
-     * @memberof AddCodeGenInput
-     */
-    dbName?: string | null;
-
-    /**
-     * 数据库类型
-     *
-     * @type {string}
-     * @memberof AddCodeGenInput
-     */
-    dbType?: string | null;
-
-    /**
-     * 数据库链接
-     *
-     * @type {string}
-     * @memberof AddCodeGenInput
-     */
-    connectionString?: string | null;
-
-    /**
-     * 树控件名称
-     *
-     * @type {string}
-     * @memberof AddCodeGenInput
-     */
-    treeName?: string | null;
-
-    /**
-     * 树控件key
-     *
-     * @type {string}
-     * @memberof AddCodeGenInput
-     */
-    treeKey?: string | null;
-
-    /**
-     * 功能名（数据库表名称）
-     *
-     * @type {string}
-     * @memberof AddCodeGenInput
-     */
-    tableComment?: string | null;
-
-    /**
-     * 菜单应用分类（应用编码）
-     *
-     * @type {string}
-     * @memberof AddCodeGenInput
-     */
-    menuApplication?: string | null;
-
-    /**
-     * 菜单父级
+     * 修改者Id
      *
      * @type {number}
      * @memberof AddCodeGenInput
      */
-    menuPid?: number | null;
+    updateUserId?: number | null;
+
+    /**
+     * 修改者姓名
+     *
+     * @type {string}
+     * @memberof AddCodeGenInput
+     */
+    updateUserName?: string | null;
+
+    /**
+     * 软删除
+     *
+     * @type {boolean}
+     * @memberof AddCodeGenInput
+     */
+    isDelete?: boolean;
+
+    /**
+     * 作者姓名
+     *
+     * @type {string}
+     * @memberof AddCodeGenInput
+     */
+    authorName?: string | null;
+
+    /**
+     * 作者邮箱
+     *
+     * @type {string}
+     * @memberof AddCodeGenInput
+     */
+    email?: string | null;
+
+    /**
+     * @type {EffectTreeConfigInput}
+     * @memberof AddCodeGenInput
+     */
+    treeConfig?: EffectTreeConfigInput;
+
+    /**
+     * 模块名称
+     *
+     * @type {string}
+     * @memberof AddCodeGenInput
+     */
+    moduleName?: string | null;
+
+    /**
+     * 是否水平布局
+     *
+     * @type {boolean}
+     * @memberof AddCodeGenInput
+     */
+    isHorizontal?: boolean;
+
+    /**
+     * 是否生成菜单
+     *
+     * @type {boolean}
+     * @memberof AddCodeGenInput
+     */
+    generateMenu?: boolean;
 
     /**
      * 菜单图标
@@ -179,20 +144,12 @@ export interface AddCodeGenInput {
     menuIcon?: string | null;
 
     /**
-     * 页面目录
+     * 菜单编码
      *
-     * @type {string}
+     * @type {number}
      * @memberof AddCodeGenInput
      */
-    pagePath?: string | null;
-
-    /**
-     * 支持打印类型
-     *
-     * @type {string}
-     * @memberof AddCodeGenInput
-     */
-    printType?: string | null;
+    menuPid?: number;
 
     /**
      * 打印模版名称
@@ -203,20 +160,40 @@ export interface AddCodeGenInput {
     printName?: string | null;
 
     /**
-     * 数据库表名
+     * 是否使用 Api Service
      *
-     * @type {string}
+     * @type {boolean}
      * @memberof AddCodeGenInput
      */
-    tableName: string;
+    isApiService?: boolean;
 
     /**
-     * 业务名（业务代码包名称）
+     * 关联表
+     *
+     * @type {Array<AddSysCodeGenTable>}
+     * @memberof AddCodeGenInput
+     */
+    tableList: Array<AddSysCodeGenTable>;
+
+    /**
+     * 简拼
      *
      * @type {string}
      * @memberof AddCodeGenInput
      */
-    busName: string;
+    pinyin?: string | null;
+
+    /**
+     * @type {CodeGenMethodEnum}
+     * @memberof AddCodeGenInput
+     */
+    generateMethod?: CodeGenMethodEnum;
+
+    /**
+     * @type {CodeGenSceneEnum}
+     * @memberof AddCodeGenInput
+     */
+    scene?: CodeGenSceneEnum;
 
     /**
      * 命名空间
@@ -227,114 +204,24 @@ export interface AddCodeGenInput {
     nameSpace: string;
 
     /**
-     * 作者姓名
+     * 业务名
      *
      * @type {string}
      * @memberof AddCodeGenInput
      */
-    authorName: string;
+    busName: string;
 
     /**
-     * 生成方式
+     * 页面目录
      *
      * @type {string}
      * @memberof AddCodeGenInput
      */
-    generateType: string;
+    pagePath: string;
 
     /**
-     * 是否生成菜单
-     *
-     * @type {boolean}
+     * @type {CodeGenPrintTypeEnum}
      * @memberof AddCodeGenInput
      */
-    generateMenu: boolean;
-
-    /**
-     * 是否使用 Api Service
-     *
-     * @type {boolean}
-     * @memberof AddCodeGenInput
-     */
-    isApiService?: boolean;
-
-    /**
-     * 模板Id集合
-     *
-     * @type {Array<number>}
-     * @memberof AddCodeGenInput
-     */
-    codeGenTemplateIds?: Array<number> | null;
-
-    /**
-     * 左边树形结构表
-     *
-     * @type {string}
-     * @memberof AddCodeGenInput
-     */
-    leftTab?: string | null;
-
-    /**
-     * 左边关联字段
-     *
-     * @type {string}
-     * @memberof AddCodeGenInput
-     */
-    leftKey?: string | null;
-
-    /**
-     * 左边关联主表字段
-     *
-     * @type {string}
-     * @memberof AddCodeGenInput
-     */
-    leftPrimaryKey?: string | null;
-
-    /**
-     * 左边树Name
-     *
-     * @type {string}
-     * @memberof AddCodeGenInput
-     */
-    leftName?: string | null;
-
-    /**
-     * 下表名称
-     *
-     * @type {string}
-     * @memberof AddCodeGenInput
-     */
-    bottomTab?: string | null;
-
-    /**
-     * 下表关联字段
-     *
-     * @type {string}
-     * @memberof AddCodeGenInput
-     */
-    bottomKey?: string | null;
-
-    /**
-     * 下表关联主表字段
-     *
-     * @type {string}
-     * @memberof AddCodeGenInput
-     */
-    bottomPrimaryKey?: string | null;
-
-    /**
-     * 模板
-     *
-     * @type {string}
-     * @memberof AddCodeGenInput
-     */
-    template?: string | null;
-
-    /**
-     * 表类型
-     *
-     * @type {string}
-     * @memberof AddCodeGenInput
-     */
-    tabType?: string | null;
+    printType?: CodeGenPrintTypeEnum;
 }

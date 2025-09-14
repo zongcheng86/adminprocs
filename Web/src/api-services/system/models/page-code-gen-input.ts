@@ -83,103 +83,7 @@ export interface PageCodeGenInput {
     descStr?: string | null;
 
     /**
-     * 作者姓名
-     *
-     * @type {string}
-     * @memberof PageCodeGenInput
-     */
-    authorName?: string | null;
-
-    /**
-     * 类名
-     *
-     * @type {string}
-     * @memberof PageCodeGenInput
-     */
-    className?: string | null;
-
-    /**
-     * 是否移除表前缀
-     *
-     * @type {string}
-     * @memberof PageCodeGenInput
-     */
-    tablePrefix?: string | null;
-
-    /**
-     * 库定位器名
-     *
-     * @type {string}
-     * @memberof PageCodeGenInput
-     */
-    configId?: string | null;
-
-    /**
-     * 数据库名(保留字段)
-     *
-     * @type {string}
-     * @memberof PageCodeGenInput
-     */
-    dbName?: string | null;
-
-    /**
-     * 数据库类型
-     *
-     * @type {string}
-     * @memberof PageCodeGenInput
-     */
-    dbType?: string | null;
-
-    /**
-     * 数据库链接
-     *
-     * @type {string}
-     * @memberof PageCodeGenInput
-     */
-    connectionString?: string | null;
-
-    /**
-     * 生成方式
-     *
-     * @type {string}
-     * @memberof PageCodeGenInput
-     */
-    generateType?: string | null;
-
-    /**
-     * 数据库表名
-     *
-     * @type {string}
-     * @memberof PageCodeGenInput
-     */
-    tableName?: string | null;
-
-    /**
-     * 树控件名称
-     *
-     * @type {string}
-     * @memberof PageCodeGenInput
-     */
-    treeName?: string | null;
-
-    /**
-     * 树控件key
-     *
-     * @type {string}
-     * @memberof PageCodeGenInput
-     */
-    treeKey?: string | null;
-
-    /**
-     * 命名空间
-     *
-     * @type {string}
-     * @memberof PageCodeGenInput
-     */
-    nameSpace?: string | null;
-
-    /**
-     * 业务名（业务代码包名称）
+     * 业务名
      *
      * @type {string}
      * @memberof PageCodeGenInput
@@ -187,74 +91,10 @@ export interface PageCodeGenInput {
     busName?: string | null;
 
     /**
-     * 功能名（数据库表名称）
+     * 表名
      *
      * @type {string}
      * @memberof PageCodeGenInput
      */
-    tableComment?: string | null;
-
-    /**
-     * 菜单应用分类（应用编码）
-     *
-     * @type {string}
-     * @memberof PageCodeGenInput
-     */
-    menuApplication?: string | null;
-
-    /**
-     * 是否生成菜单
-     *
-     * @type {boolean}
-     * @memberof PageCodeGenInput
-     */
-    generateMenu?: boolean;
-
-    /**
-     * 菜单父级
-     *
-     * @type {number}
-     * @memberof PageCodeGenInput
-     */
-    menuPid?: number | null;
-
-    /**
-     * 菜单图标
-     *
-     * @type {string}
-     * @memberof PageCodeGenInput
-     */
-    menuIcon?: string | null;
-
-    /**
-     * 页面目录
-     *
-     * @type {string}
-     * @memberof PageCodeGenInput
-     */
-    pagePath?: string | null;
-
-    /**
-     * 支持打印类型
-     *
-     * @type {string}
-     * @memberof PageCodeGenInput
-     */
-    printType?: string | null;
-
-    /**
-     * 打印模版名称
-     *
-     * @type {string}
-     * @memberof PageCodeGenInput
-     */
-    printName?: string | null;
-
-    /**
-     * 是否使用 Api Service
-     *
-     * @type {boolean}
-     * @memberof PageCodeGenInput
-     */
-    isApiService?: boolean;
+    tableName?: string | null;
 }

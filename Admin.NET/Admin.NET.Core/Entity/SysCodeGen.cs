@@ -9,217 +9,124 @@ namespace Admin.NET.Core;
 /// <summary>
 /// 代码生成表
 /// </summary>
-[SugarTable(null, "代码生成表")]
 [SysTable]
-[SugarIndex("i_{table}_b", nameof(BusName), OrderByType.Asc)]
-[SugarIndex("i_{table}_t", nameof(TableName), OrderByType.Asc)]
+[SugarTable(null, "代码生成表")]
+[SugarIndex("index_{table}_b", nameof(BusName), OrderByType.Asc)]
 public partial class SysCodeGen : EntityBase
 {
     /// <summary>
     /// 作者姓名
     /// </summary>
-    [SugarColumn(ColumnDescription = "作者姓名", Length = 32)]
     [MaxLength(32)]
-    public string? AuthorName { get; set; }
+    [SugarColumn(ColumnDescription = "作者姓名", Length = 32)]
+    public virtual string? AuthorName { get; set; }
 
     /// <summary>
-    /// 是否移除表前缀
+    /// 作者邮箱
     /// </summary>
-    [SugarColumn(ColumnDescription = "是否移除表前缀", Length = 8)]
-    [MaxLength(8)]
-    public string? TablePrefix { get; set; }
+    [MaxLength(32)]
+    [SugarColumn(ColumnDescription = "作者邮箱", Length = 32)]
+    public virtual string? Email { get; set; }
 
     /// <summary>
     /// 生成方式
     /// </summary>
-    [SugarColumn(ColumnDescription = "生成方式", Length = 32)]
-    [MaxLength(32)]
-    public string? GenerateType { get; set; }
+    [SugarColumn(ColumnDescription = "生成方式")]
+    public virtual CodeGenMethodEnum GenerateMethod { get; set; }
 
     /// <summary>
-    /// 库定位器名
+    /// 生成场景
     /// </summary>
-    [SugarColumn(ColumnDescription = "库定位器名", Length = 64)]
-    [MaxLength(64)]
-    public string? ConfigId { get; set; }
+    [SugarColumn(ColumnDescription = "生成场景")]
+    public virtual CodeGenSceneEnum Scene { get; set; }
 
     /// <summary>
-    /// 数据库名(保留字段)
+    /// 树组件配置
     /// </summary>
-    [SugarColumn(ColumnDescription = "数据库库名", Length = 64)]
-    [MaxLength(64)]
-    public string? DbName { get; set; }
-
-    /// <summary>
-    /// 数据库类型
-    /// </summary>
-    [SugarColumn(ColumnDescription = "数据库类型", DefaultValue = "4")]
-    public SqlSugar.DbType DbType { get; set; } = SqlSugar.DbType.PostgreSQL;
-
-    /// <summary>
-    /// 数据库链接
-    /// </summary>
-    [SugarColumn(ColumnDescription = "数据库链接", Length = 512)]
-    [MaxLength(512)]
-    public string? ConnectionString { get; set; }
-
-    /// <summary>
-    /// 数据库表名
-    /// </summary>
-    [SugarColumn(ColumnDescription = "数据库表名", Length = 128)]
-    [MaxLength(128)]
-    public string? TableName { get; set; }
-
-    /// <summary>
-    /// 树控件名称
-    /// </summary>
-    [SugarColumn(ColumnDescription = "树控件名称", Length = 64)]
-    [MaxLength(64)]
-    public string? TreeName { get; set; }
+    [SugarColumn(ColumnDescription = "树组件配置", IsJson = true, ColumnDataType = StaticConfig.CodeFirst_BigString)]
+    public virtual TreeWithTableConfigInput? TreeConfig { get; set; }
 
     /// <summary>
     /// 命名空间
     /// </summary>
-    [SugarColumn(ColumnDescription = "命名空间", Length = 128)]
     [MaxLength(128)]
-    public string? NameSpace { get; set; }
+    [SugarColumn(ColumnDescription = "命名空间", Length = 128)]
+    public virtual string NameSpace { get; set; }
 
     /// <summary>
     /// 业务名
     /// </summary>
-    [SugarColumn(ColumnDescription = "业务名", Length = 128)]
     [MaxLength(128)]
-    public string? BusName { get; set; }
+    [SugarColumn(ColumnDescription = "业务名", Length = 128)]
+    public virtual string BusName { get; set; }
 
     /// <summary>
-    /// 表唯一字段配置
+    /// 模块名称
     /// </summary>
-    [SugarColumn(ColumnDescription = "表唯一字段配置", Length = 128)]
-    [MaxLength(128)]
-    public string? TableUniqueConfig { get; set; }
+    [MaxLength(32)]
+    [SugarColumn(ColumnDescription = "模块名称", Length = 32)]
+    public virtual string ModuleName { get; set; }
+
+    /// <summary>
+    /// 是否水平布局
+    /// </summary>
+    [SugarColumn(ColumnDescription = "是否水平布局")]
+    public virtual bool IsHorizontal { get; set; }
 
     /// <summary>
     /// 是否生成菜单
     /// </summary>
     [SugarColumn(ColumnDescription = "是否生成菜单")]
-    public bool GenerateMenu { get; set; } = true;
+    public virtual bool GenerateMenu { get; set; } = true;
 
     /// <summary>
     /// 菜单图标
     /// </summary>
     [SugarColumn(ColumnDescription = "菜单图标", Length = 32)]
-    public string? MenuIcon { get; set; } = "ele-Menu";
+    public virtual string MenuIcon { get; set; } = "ele-Menu";
 
     /// <summary>
     /// 菜单编码
     /// </summary>
     [SugarColumn(ColumnDescription = "菜单编码")]
-    public long? MenuPid { get; set; }
+    public virtual long MenuPid { get; set; }
 
     /// <summary>
     /// 页面目录
     /// </summary>
     [SugarColumn(ColumnDescription = "页面目录", Length = 32)]
-    public string? PagePath { get; set; }
+    public virtual string PagePath { get; set; }
 
     /// <summary>
     /// 支持打印类型
     /// </summary>
-    [SugarColumn(ColumnDescription = "支持打印类型", Length = 32)]
-    [MaxLength(32)]
-    public string? PrintType { get; set; }
+    [SugarColumn(ColumnDescription = "支持打印类型")]
+    public virtual CodeGenPrintTypeEnum PrintType { get; set; }
 
     /// <summary>
     /// 打印模版名称
     /// </summary>
-    [SugarColumn(ColumnDescription = "打印模版名称", Length = 32)]
     [MaxLength(32)]
-    public string? PrintName { get; set; }
-
-    /// <summary>
-    /// 左边树形结构表
-    /// </summary>
-    [SugarColumn(ColumnDescription = "左边树形结构表", Length = 64)]
-    [MaxLength(64)]
-    public string? LeftTab { get; set; }
-
-    /// <summary>
-    /// 左边关联字段
-    /// </summary>
-    [SugarColumn(ColumnDescription = "左边关联字段", Length = 64)]
-    [MaxLength(64)]
-    public string? LeftKey { get; set; }
-
-    /// <summary>
-    /// 左边关联主表字段
-    /// </summary>
-    [SugarColumn(ColumnDescription = "左边关联主表字段", Length = 64)]
-    [MaxLength(64)]
-    public string? LeftPrimaryKey { get; set; }
-
-    /// <summary>
-    /// 左边树名称
-    /// </summary>
-    [SugarColumn(ColumnDescription = "左边树名称", Length = 64)]
-    [MaxLength(64)]
-    public string? LeftName { get; set; }
-
-    /// <summary>
-    /// 下表名称
-    /// </summary>
-    [SugarColumn(ColumnDescription = "右区域下框表名称", Length = 64)]
-    [MaxLength(64)]
-    public string? BottomTab { get; set; }
-
-    /// <summary>
-    /// 下表关联字段
-    /// </summary>
-    [SugarColumn(ColumnDescription = "右区域下框表关联字段", Length = 64)]
-    [MaxLength(64)]
-    public string? BottomKey { get; set; }
-
-    /// <summary>
-    /// 下表关联主表字段
-    /// </summary>
-    [SugarColumn(ColumnDescription = "右区域下框表关联主表字段", Length = 64)]
-    [MaxLength(64)]
-    public string? BottomPrimaryKey { get; set; }
-
-    /// <summary>
-    /// 模板文件夹
-    /// </summary>
-    [SugarColumn(ColumnDescription = "模板文件夹", Length = 64)]
-    [MaxLength(64)]
-    public string? Template { get; set; }
-
-    /// <summary>
-    /// 表类型
-    /// </summary>
-    [SugarColumn(ColumnDescription = "表类型", Length = 64)]
-    public string TabType { get; set; }
-
-    /// <summary>
-    /// 树控件PidKey字段
-    /// </summary>
-    [SugarColumn(ColumnDescription = "树控件PidKey字段", Length = 64)]
-    [MaxLength(64)]
-    public string? TreeKey { get; set; }
+    [SugarColumn(ColumnDescription = "打印模版名称", Length = 32)]
+    public virtual string? PrintName { get; set; }
 
     /// <summary>
     /// 是否使用 Api Service
     /// </summary>
     [SugarColumn(ColumnDescription = "是否使用 Api Service")]
-    public bool IsApiService { get; set; } = false;
+    public virtual bool IsApiService { get; set; } = false;
 
     /// <summary>
-    /// 模板关系：SysCodeGenTemplateRelation表中的CodeGenId，注意禁止给CodeGenTemplateRelations手动赋值
+    /// 关联表
     /// </summary>
-    [Navigate(NavigateType.OneToMany, nameof(SysCodeGenTemplateRelation.CodeGenId))]
-    public List<SysCodeGenTemplateRelation> CodeGenTemplateRelations { get; set; }
+    [Navigate(NavigateType.OneToMany, nameof(SysCodeGenTable.CodeGenId))]
+    public List<SysCodeGenTable> TableList { get; set; }
 
     /// <summary>
-    /// 表唯一字段列表
+    /// 简拼
     /// </summary>
-    [SugarColumn(IsIgnore = true)]
-    public virtual List<TableUniqueConfigItem> TableUniqueList => string.IsNullOrWhiteSpace(TableUniqueConfig) ? null : JSON.Deserialize<List<TableUniqueConfigItem>>(TableUniqueConfig);
+    [BindTextAbbr(nameof(BusName))]
+    [SugarColumn(ColumnDescription = "简拼", Length = 128)]
+    [MaxLength(128)]
+    public virtual string? Pinyin { get; set; }
 }
