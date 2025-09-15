@@ -101,7 +101,7 @@ const fetchTreeData = async (showLoading: boolean = true) => {
 // 设置默认选择
 const setCheckedKeys = (orgData: any) => {
 	state.isShowCheckbox = true;
-	treeRef.value!.setCheckedKeys([]);
+	treeRef.value!.setCheckedKeys(orgData);
 	state.ownOrgData = orgData;
 };
 
