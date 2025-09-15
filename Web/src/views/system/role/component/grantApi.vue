@@ -98,7 +98,7 @@ watch(filterText, (val) => {
 // 初始化树
 const initTreeData = async () => {
 	state.loading = true;
-	var res = await getAPI(SysCommonApi).apiSysCommonSysAllApiListGet();
+	var res = await getAPI(SysCommonApi).apiSysCommonAllSysApiListGet();
 	var tData = res.data.result ?? [];
 	treeRef.value?.setCheckedKeys([]); // 清空选中值
 	state.allApiData = tData;

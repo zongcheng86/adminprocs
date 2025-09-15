@@ -78,7 +78,7 @@ public class SysCommonService : IDynamicApiController, ITransient
     /// </summary>
     /// <returns></returns>
     [DisplayName("获取所有接口/动态API")]
-    public List<ApiOutput> GetSysAllApiList()
+    public List<ApiOutput> GetAllSysApiList()
     {
         return _sysCacheService.GetOrAdd(CacheConst.KeyAllApi, _ =>
         {
@@ -162,7 +162,7 @@ public class SysCommonService : IDynamicApiController, ITransient
         return _sysCacheService.GetOrAdd(CacheConst.KeyAppApi, _ =>
         {
             List<string> appApiList = [];
-            var allApiList = GetSysAllApiList();
+            var allApiList = GetAllSysApiList();
             foreach (var apiOutput in allApiList)
             {
                 foreach (var controller in apiOutput.Children)
@@ -184,7 +184,7 @@ public class SysCommonService : IDynamicApiController, ITransient
         var defaultRoutePrefix = App.GetOptions<DynamicApiControllerSettingsOptions>().DefaultRoutePrefix;
         var apiPath = Path.Combine(App.WebHostEnvironment.ContentRootPath, @"App\api");
 
-        var allApiList = GetSysAllApiList();
+        var allApiList = GetAllSysApiList();
         foreach (var apiOutput in allApiList)
         {
             foreach (var controller in apiOutput.Children)
