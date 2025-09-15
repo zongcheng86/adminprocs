@@ -500,6 +500,7 @@ public class SysRoleService : IDynamicApiController, ITransient
         foreach (var userId in userIdList)
         {
             _sysCacheService.Remove($"{CacheConst.KeyUserApi}{userId}");
+            _sysCacheService.Remove($"{CacheConst.KeyUserRole}{userId}");
         }
     }
 }

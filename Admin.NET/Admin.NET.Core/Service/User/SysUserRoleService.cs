@@ -40,6 +40,7 @@ public class SysUserRoleService : ITransient
 
         // 清除缓存
         _sysCacheService.Remove($"{CacheConst.KeyUserApi}{input.UserId}");
+        _sysCacheService.Remove($"{CacheConst.KeyUserRole}{input.UserId}");
     }
 
     /// <summary>
@@ -62,6 +63,7 @@ public class SysUserRoleService : ITransient
         foreach (var userId in input.UserIdList)
         {
             _sysCacheService.Remove($"{CacheConst.KeyUserApi}{userId}");
+            _sysCacheService.Remove($"{CacheConst.KeyUserRole}{userId}");
         }
     }
 
@@ -72,15 +74,12 @@ public class SysUserRoleService : ITransient
     /// <returns></returns>
     public async Task DeleteUserRoleByRoleId(long roleId)
     {
-        var userIdList = await _sysUserRoleRep.AsQueryable()
-            .Where(u => u.RoleId == roleId)
-            .Select(u => u.UserId)
-            .ToListAsync();
-
+        var userIdList = await _sysUserRoleRep.AsQueryable().Where(u => u.RoleId == roleId).Select(u => u.UserId).ToListAsync();
         // 清除缓存
         foreach (var userId in userIdList)
         {
             _sysCacheService.Remove($"{CacheConst.KeyUserApi}{userId}");
+            _sysCacheService.Remove($"{CacheConst.KeyUserRole}{userId}");
         }
 
         await _sysUserRoleRep.DeleteAsync(u => u.RoleId == roleId);
@@ -97,6 +96,7 @@ public class SysUserRoleService : ITransient
 
         // 清除缓存
         _sysCacheService.Remove($"{CacheConst.KeyUserApi}{userId}");
+        _sysCacheService.Remove($"{CacheConst.KeyUserRole}{userId}");
     }
 
     /// <summary>
@@ -106,8 +106,7 @@ public class SysUserRoleService : ITransient
     /// <returns></returns>
     public async Task<List<SysRole>> GetUserRoleList(long userId)
     {
-        var sysUserRoleList = await _sysUserRoleRep.AsQueryable().Includes(u => u.SysRole)
-            .Where(u => u.UserId == userId).ToListAsync();
+        var sysUserRoleList = await _sysUserRoleRep.AsQueryable().Includes(u => u.SysRole).Where(u => u.UserId == userId).ToListAsync();
         return sysUserRoleList.Where(u => u.SysRole != null).Select(u => u.SysRole).ToList();
     }
 
@@ -118,8 +117,12 @@ public class SysUserRoleService : ITransient
     /// <returns></returns>
     public async Task<List<long>> GetUserRoleIdList(long userId)
     {
-        return await _sysUserRoleRep.AsQueryable()
-            .Where(u => u.UserId == userId).Select(u => u.RoleId).ToListAsync();
+        var roleIds = _sysCacheService.Get<List<long>>($"{CacheConst.KeyUserRole}{userId}");
+        if (roleIds != null) return roleIds;
+
+        roleIds = await _sysUserRoleRep.AsQueryable().Where(u => u.UserId == userId).Select(u => u.RoleId).ToListAsync();
+        _sysCacheService.Set($"{CacheConst.KeyUserRole}{userId}", roleIds);
+        return roleIds;
     }
 
     /// <summary>
@@ -142,7 +145,6 @@ public class SysUserRoleService : ITransient
     /// <returns></returns>
     public async Task<List<long>> GetUserIdList(long roleId)
     {
-        return await _sysUserRoleRep.AsQueryable()
-            .Where(u => u.RoleId == roleId).Select(u => u.UserId).ToListAsync();
+        return await _sysUserRoleRep.AsQueryable().Where(u => u.RoleId == roleId).Select(u => u.UserId).ToListAsync();
     }
 }

@@ -91,16 +91,16 @@ public class UserManager(IHttpContextAccessor httpContextAccessor, SysCacheServi
     /// </summary>
     public string OpenId => httpContextAccessor.HttpContext?.User.FindFirst(ClaimConst.OpenId)?.Value;
 
-    ///// <summary>
-    ///// 角色Id集合
-    ///// </summary>
-    //public List<long> RoleIds
-    //{
-    //    get
-    //    {
-    //        return sysCacheService.Get<List<long>>($"{CacheConst.KeyUserOrg}{UserId}");
-    //    }
-    //}
+    /// <summary>
+    /// 角色Id集合
+    /// </summary>
+    public List<long> RoleIds
+    {
+        get
+        {
+            return sysCacheService.Get<List<long>>($"{CacheConst.KeyUserRole}{UserId}");
+        }
+    }
 
     /// <summary>
     /// 机构Id集合
@@ -114,7 +114,7 @@ public class UserManager(IHttpContextAccessor httpContextAccessor, SysCacheServi
     }
 
     /// <summary>
-    /// 权限集合
+    /// 权限集合（接口按钮）
     /// </summary>
     public List<List<string>> Permissions
     {

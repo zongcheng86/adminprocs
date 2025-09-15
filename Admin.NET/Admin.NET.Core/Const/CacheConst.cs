@@ -42,6 +42,11 @@ public class CacheConst
     public const string KeyUserOrg = "sys_user_org:";
 
     /// <summary>
+    /// 用户角色缓存
+    /// </summary>
+    public const string KeyUserRole = "sys_user_role:";
+
+    /// <summary>
     /// 角色最大数据范围缓存
     /// </summary>
     public const string KeyRoleMaxDataScope = "sys_role_maxDataScope:";

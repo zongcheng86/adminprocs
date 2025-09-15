@@ -24,10 +24,12 @@ public static class SqlSugarFilter
 
         // 删除用户机构集合缓存
         sysCacheService.Remove($"{CacheConst.KeyUserOrg}{userId}");
+        // 删除用户权限集合缓存（接口按钮）
+        sysCacheService.Remove($"{CacheConst.KeyUserApi}{userId}");
+        // 删除用户角色集合缓存
+        sysCacheService.Remove($"{CacheConst.KeyUserRole}{userId}");
         // 删除最大数据权限缓存
         sysCacheService.Remove($"{CacheConst.KeyRoleMaxDataScope}{userId}");
-        // 用户权限缓存（接口集合）
-        sysCacheService.Remove($"{CacheConst.KeyUserApi}{userId}");
         // 删除用户机构（数据范围）缓存——过滤器
         _cache.Remove($"db:{dbConfigId}:orgList:{userId}");
     }
