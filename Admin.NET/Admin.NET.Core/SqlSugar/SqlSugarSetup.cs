@@ -623,17 +623,18 @@ public static class SqlSugarSetup
             if (entityType.GetCustomAttribute<SysTableAttribute>() != null)
                 db = iTenant.GetConnectionScope(SqlSugarConst.MainConfigId);
 
+            // 按主键进行批量增加和更新
             if (entityInfo.Columns.Any(u => u.IsPrimarykey))
             {
-                // 按主键进行批量增加和更新
                 var storage = db.StorageableByObject(seedData).ToStorage();
-                storage.AsInsertable.ExecuteCommand();
                 if (seedType.GetCustomAttribute<IgnoreUpdateSeedAttribute>() == null) // 有忽略更新种子特性时则不更新
-                    storage.AsUpdateable.IgnoreColumns(entityInfo.Columns.Where(c => c.PropertyInfo.GetCustomAttribute<IgnoreUpdateSeedColumnAttribute>() != null).Select(c => c.PropertyName).ToArray()).ExecuteCommand();
+                    storage.AsUpdateable.IgnoreColumns(entityInfo.Columns.Where(c => c.PropertyInfo.GetCustomAttribute<IgnoreUpdateSeedColumnAttribute>() != null)
+                        .Select(c => c.PropertyName).ToArray()).ExecuteCommand();
+                storage.AsInsertable.ExecuteCommand();
             }
+            // 无主键则只进行插入
             else
             {
-                // 无主键则只进行插入
                 if (!db.Queryable(entityInfo.DbTableName, entityInfo.DbTableName).Any())
                     db.InsertableByObject(seedData).ExecuteCommand();
             }

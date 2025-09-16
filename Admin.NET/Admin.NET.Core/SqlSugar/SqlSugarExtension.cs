@@ -4,7 +4,6 @@
 //
 // 不得利用本项目从事危害国家安全、扰乱社会秩序、侵犯他人合法权益等法律法规禁止的活动！任何基于本项目二次开发而产生的一切法律纠纷和责任，我们不承担任何责任！
 
-using NewLife.IO;
 using NewLife.Reflection;
 using System.Text.Json;
 
@@ -437,7 +436,7 @@ public static class SqlSugarExtension
         if (handleBefore != null) foreach (var sd in seedData) handleBefore(sd);
 
         dbProvider.QueryFilter.ClearAndBackup();
-        int total, insertCount = 0, updateCount = 0;
+        int total = 0, insertCount = 0, updateCount = 0;
         if (entityType.GetCustomAttribute<SplitTableAttribute>(true) != null)
         {
             // 拆分表的操作需要实体类型，而通过反射很难实现
@@ -457,13 +456,10 @@ public static class SqlSugarExtension
             // 按主键进行批量增加和更新
             if (entityInfo.Columns.Any(u => u.IsPrimarykey))
             {
-                // 先修改再插入，否则会更新修改时间字段
                 var storage = dbProvider.StorageableByObject(seedDataList).ToStorage();
                 if (seedType.GetCustomAttribute<IgnoreUpdateSeedAttribute>() == null) // 有忽略更新种子特性时则不更新
-                {
                     updateCount = storage.AsUpdateable.IgnoreColumns(entityInfo.Columns.Where(u => u.PropertyInfo.GetCustomAttribute<IgnoreUpdateSeedColumnAttribute>() != null)
                         .Select(u => u.PropertyName).ToArray()).ExecuteCommand();
-                }
                 insertCount = storage.AsInsertable.ExecuteCommand();
             }
             // 无主键则只进行插入
