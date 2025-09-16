@@ -1,11 +1,22 @@
 @echo OFF
- :begin
- REM É¾³ýÇ°¶ËÎÄ¼þ¼°ÎÄ¼þ¼Ð
- DEL /f /s /q ".\Web\node_modules\*.*"
- RD /s /q ".\Web\node_modules"
- REM Ñ­»·É¾³ýÖ¸¶¨ÎÄ¼þ¼ÐÏÂµÄÎÄ¼þ¼Ð
- FOR /d /r ".\Admin.NET\" %%b in (bin,obj,public) do rd /s /q "%%b"
- ECHO ¡¾´¦ÀíÍê±Ï£¬°´ÈÎÒâ¼üÍË³ö¡¿
- PAUSE>NUL
- EXIT
- GOTO BEGIN
+setlocal enabledelayedexpansion
+
+echo æ­£åœ¨æ¸…ç†é¡¹ç›®æ–‡ä»¶...
+
+REM åˆ é™¤å‰ç«¯node_modulesï¼ˆæ›´é«˜æ•ˆçš„æ–¹å¼ï¼‰
+if exist ".\Web\node_modules" (
+    echo æ­£åœ¨åˆ é™¤ Web node_modules...
+    rd /s /q ".\Web\node_modules" 2>nul
+)
+
+REM æ¸…ç†Admin.NETé¡¹ç›®çš„binã€objå’Œpublicæ–‡ä»¶å¤¹
+for /d /r ".\Admin.NET\" %%b in (bin obj public) do (
+    if exist "%%b" (
+        echo æ­£åœ¨åˆ é™¤ %%~b...
+        rd /s /q "%%b" 2>nul
+    )
+)
+
+echo ã€å¤„ç†å®Œæ¯•ï¼ŒæŒ‰ä»»æ„é”®é€€å‡ºã€‘
+pause >nul
+exit /b 0
