@@ -154,5 +154,8 @@
 		"element-plus",
 		"vue-next-admin",
 		"next-admin"
-	]
+	],
+	"volta": {
+		"node": "22.19.0"
+	}
 }
