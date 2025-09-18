@@ -1,7 +1,7 @@
 <template>
 	<el-popover placement="bottom" width="300" trigger="hover">
 		<template #reference>
-			<el-text type="primary" class="cursor-default">
+			<el-text type="primary" class="cursor-pointer">
 				<el-icon><ele-InfoFilled /></el-icon>{{ t('message.list.detail') }}
 			</el-text>
 		</template>
