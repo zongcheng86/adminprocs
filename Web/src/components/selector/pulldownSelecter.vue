@@ -161,10 +161,6 @@ const props = defineProps({
 		default: true,
 	},
 	/**
-	 * 查询字符输入字符醒目展示
-	 */
-	allowCreate: Boolean,
-	/**
 	 * 是否禁用
 	 */
 	disabled: Boolean,
@@ -301,10 +297,10 @@ const selectVisibleChange = (visible: boolean) => {
 // 设置默认选项
 const setDefaultOptions = (options: any[]) => {
 	const list = [] as any[];
-	for(const item of [...options ?? [], ...state.defaultOptions]) {
+	for (const item of [...(options ?? []), ...state.defaultOptions]) {
 		const value = item?.[props.valueProp];
 		const label = props.labelFormat?.(item) || item?.[props.labelProp];
-		if (value && label) list.push({ [props.valueProp]: value, [props.labelProp]: label })
+		if (value && label) list.push({ [props.valueProp]: value, [props.labelProp]: label });
 	}
 	state.defaultOptions = Array.from(new Set(list));
 };
@@ -332,8 +328,16 @@ const setValue = (option: any | any[], row: any) => {
 	emit('change', state.selectedValues, row);
 };
 
-watch(() => props.modelValue, (val: any) => state.selectedValues = val, { immediate: true });
-watch(() => props.defaultOptions, (val: any) => setDefaultOptions(val), { immediate: true });
+watch(
+	() => props.modelValue,
+	(val: any) => (state.selectedValues = val),
+	{ immediate: true }
+);
+watch(
+	() => props.defaultOptions,
+	(val: any) => setDefaultOptions(val),
+	{ immediate: true }
+);
 
 defineExpose({
 	setValue,
@@ -345,21 +349,19 @@ defineExpose({
 
 <template>
 	<el-select
-			v-model="state.selectedValues"
-			:clearable="clearable"
-			:multiple="multiple"
-			:disabled="disabled"
-			:placeholder="placeholder"
-			:allow-create="allowCreate"
-			:remote-method="remoteMethod"
-			:default-first-option="allowCreate"
-			@visible-change="selectVisibleChange"
-			:style="{ width: dropdownWidth }"
-			popper-class="popper-class"
-			ref="selectRef"
-			remote-show-suffix
-			filterable
-			remote
+		v-model="state.selectedValues"
+		:clearable="clearable"
+		:multiple="multiple"
+		:disabled="disabled"
+		:placeholder="placeholder"
+		:remote-method="remoteMethod"
+		@visible-change="selectVisibleChange"
+		:style="{ width: dropdownWidth }"
+		popper-class="popper-class"
+		ref="selectRef"
+		remote-show-suffix
+		filterable
+		remote
 	>
 		<!-- 隐藏的选项，用于占位 -->
 		<el-option style="width: 0; height: 0" />
@@ -383,11 +385,11 @@ defineExpose({
 
 			<!-- 数据表格 -->
 			<el-table
-					ref="tableRef"
-					@row-click="handleChange"
-					:data="state.tableData?.items ?? []"
-					:height="`calc(${dropdownHeight} - 175px${$slots.queryForm ? ` - ${queryHeightOffset}px` : ''}${state.tableQuery[keywordProp] && allowCreate ? ` - ${queryHeightOffset}px` : ''})`"
-					highlight-current-row
+				ref="tableRef"
+				@row-click="handleChange"
+				:data="state.tableData?.items ?? []"
+				:height="`calc(${dropdownHeight} - 175px${$slots.queryForm ? ` - ${queryHeightOffset}px` : ''}${state.tableQuery[keywordProp] && allowCreate ? ` - ${queryHeightOffset}px` : ''})`"
+				highlight-current-row
 			>
 				<template #empty><el-empty :image-size="25" /></template>
 				<slot name="columns"></slot>
@@ -395,22 +397,23 @@ defineExpose({
 
 			<!-- 分页组件 -->
 			<el-pagination
-					v-if="props.pagination"
-					:disabled="state.loading"
-					:currentPage="state.tableQuery.page"
-					:page-size="state.tableQuery.pageSize"
-					:total="state.tableData.total"
-					:pager-count="4"
-					@size-change="handleSizeChange"
-					@current-change="handleCurrentChange"
-					layout="prev, pager, next"
-					size="small"
-					background
+				v-if="props.pagination"
+				:disabled="state.loading"
+				:currentPage="state.tableQuery.page"
+				:page-size="state.tableQuery.pageSize"
+				:total="state.tableData.total"
+				:pager-count="4"
+				@size-change="handleSizeChange"
+				@current-change="handleCurrentChange"
+				layout="prev, pager, next"
+				size="small"
+				background
 			/>
 		</div>
 	</el-select>
 </template>
-<style scoped>
+
+<style scoped lang="scss">
 .query-form {
 	z-index: 9999;
 }
@@ -427,8 +430,7 @@ defineExpose({
 :deep(.popper-class) :deep(.el-select-dropdown__wrap) {
 	max-height: 600px !important;
 }
-</style>
-<style>
+
 .popper-class .el-select-dropdown__wrap {
 	max-height: 450px !important;
 }

@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { PropType, reactive, watch } from 'vue';
+import { NullableNumber, NullableString } from '/@/types/global';
 
 const emit = defineEmits(['update:modelValue', 'change']);
 
@@ -105,7 +106,7 @@ watch(
 </script>
 
 <template>
-	<el-tabs v-model="state.active" class="ml5 mt5" v-bind="$attrs">
+	<el-tabs v-model="state.active" class="ml5 mt5 container" v-bind="$attrs">
 		<el-tab-pane v-for="(item, index) in state.data" :key="index" :label="item.label" :name="item.value" :disabled="item.disabled" v-show="item.visible === undefined || item.visible">
 			<template #label v-if="(props.hideZero && item.count) || !props.hideZero">
 				<el-badge :value="item.count ?? 0" :max="props.max" :offset="props.offset">{{ item.label }}</el-badge>
@@ -114,4 +115,11 @@ watch(
 		<slot></slot>
 	</el-tabs>
 </template>
-<style scoped lang="scss"></style>
+
+<style scoped lang="scss">
+.container {
+	height: 100%;
+	display: flex;
+	flex-direction: column;
+}
+</style>

@@ -364,39 +364,41 @@
 }
 
 .el-tree {
-    --el-tree-node-content-height: 30px;
+	--el-tree-node-content-height: 30px;
 }
 
 .el-table .el-table__cell {
-    &:has(.cell .el-button, .el-tag, .el-switch, .el-avatar) {
-        padding: 0;
-        .cell { text-overflow: clip; }
-    }
+	&:has(.cell .el-button, .el-tag, .el-switch, .el-avatar) {
+		padding: 0;
+		.cell {
+			text-overflow: clip;
+		}
+	}
 
-    .el-button.is-text {
-        height: 20px;
-    }
+	.el-button.is-text {
+		height: 20px;
+	}
 
-    .el-text--large {
-        font-size: var(--el-font-size-base);;
-    }
-    .el-button--large {
-        --el-button-size: 32px;
-    }
-    .el-tag--large {
-        height: 28px;
-    }
-    .el-button--default {
-        height: 28px;
-    }
-    .el-button [class*=el-icon]+span{
-        margin-left: 4px;
-    }
+	.el-text--large {
+		font-size: var(--el-font-size-base);
+	}
+	.el-button--large {
+		--el-button-size: 32px;
+	}
+	.el-tag--large {
+		height: 28px;
+	}
+	.el-button--default {
+		height: 28px;
+	}
+	.el-button [class*='el-icon'] + span {
+		margin-left: 4px;
+	}
 }
-.el-table [class*=el-table__row--level] .el-table__expand-icon {
-    height: 14px;
-    line-height: 14px;
-    width: 14px;
+.el-table [class*='el-table__row--level'] .el-table__expand-icon {
+	height: 14px;
+	line-height: 14px;
+	width: 14px;
 }
 
 /* Card 卡片
@@ -418,6 +420,8 @@
 .el-table {
 	// 表头背景色
 	--el-table-header-bg-color: var(--next-bg-main-color);
+	// 当前行背景色
+	// --el-table-current-row-bg-color: #cbd8e4;
 
 	.el-button.is-text {
 		padding: 0;

@@ -14,99 +14,41 @@ namespace Admin.NET.Core;
 /// </summary>
 [SuppressSniffer]
 [AttributeUsage(AttributeTargets.All, AllowMultiple = true, Inherited = true)]
-public class IdempotentAttribute : Attribute, IAsyncActionFilter
+public class IdempotentAttribute(int intervalTime = 5, bool throwBah = true, string message = "您的操作过于频繁，请稍后再试！") : Attribute, IAsyncActionFilter
 {
-    /// <summary>
-    /// 请求间隔时间/秒
-    /// </summary>
-    public int IntervalTime { get; set; } = 5;
-
-    /// <summary>
-    /// 错误提示内容
-    /// </summary>
-    public string Message { get; set; } = "你操作频率过快，请稍后重试！";
-
-    /// <summary>
-    /// 缓存前缀: Key+请求路由+用户Id+请求参数
-    /// </summary>
-    public string CacheKey { get; set; } = CacheConst.KeyIdempotent;
-
-    /// <summary>
-    /// 是否直接抛出异常：Ture是，False返回上次请求结果
-    /// </summary>
-    public bool ThrowBah { get; set; }
-
-    /// <summary>
-    /// 锁前缀
-    /// </summary>
-    public string LockPrefix { get; set; } = "lock_";
-
-    public IdempotentAttribute()
-    {
-    }
+    private static readonly Lazy<SysCacheService> SysCacheService = new(() => App.GetService<SysCacheService>());
 
     public async Task OnActionExecutionAsync(ActionExecutingContext context, ActionExecutionDelegate next)
     {
         var httpContext = context.HttpContext;
-        var path = httpContext.Request.Path.Value.ToString();
-        var userId = httpContext.User?.FindFirstValue(ClaimConst.UserId);
-        var cacheExpireTime = TimeSpan.FromSeconds(IntervalTime);
-
+        var path = httpContext.Request.Path.Value;
+        var userId = httpContext.User.FindFirstValue(ClaimConst.UserId);
         var parameters = JsonConvert.SerializeObject(context.ActionArguments, Formatting.None, new JsonSerializerSettings
         {
             NullValueHandling = NullValueHandling.Include,
             DefaultValueHandling = DefaultValueHandling.Include
         });
 
-        var cacheKey = CacheKey + MD5Encryption.Encrypt($"{path}{userId}{parameters}");
-        var sysCacheService = httpContext.RequestServices.GetService<SysCacheService>();
-        try
+        // 分布式锁
+        var md5Key = MD5Encryption.Encrypt($"{path}{userId}{parameters}");
+        using var distributedLock = SysCacheService.Value.BeginCacheLock(CacheConst.KeyIdempotent + md5Key);
+        if (distributedLock == null)
         {
-            // 分布式锁
-            using var distributedLock = sysCacheService.BeginCacheLock($"{LockPrefix}{cacheKey}") ?? throw Oops.Oh(Message);
-
-            var cacheValue = sysCacheService.Get<ResponseData>(cacheKey);
-            if (cacheValue != null)
-            {
-                if (ThrowBah) throw Oops.Oh(Message);
-                context.Result = new ObjectResult(cacheValue.Value);
-                return;
-            }
-            else
-            {
-                var resultContext = await next();
-                // 缓存请求结果 null 值不缓存
-                if (resultContext.Result is ObjectResult { Value: { } } objectResult)
-                {
-                    var typeName = objectResult.Value.GetType().Name;
-                    var responseData = new ResponseData
-                    {
-                        Type = typeName,
-                        Value = objectResult.Value
-                    };
-                    sysCacheService.Set(cacheKey, responseData, cacheExpireTime);
-                }
-            }
+            if (throwBah) throw Oops.Oh(message);
+            return;
         }
-        catch (Exception ex)
+
+        // 判断是否存在重复请求
+        var cacheKey = CacheConst.KeyIdempotent + "cache:" + md5Key;
+        var isExist = SysCacheService.Value.ExistKey(cacheKey);
+        if (isExist)
         {
-            throw Oops.Oh($"{Message}-{ex}");
+            if (throwBah) throw Oops.Oh(message);
+            return;
         }
-    }
 
-    /// <summary>
-    /// 请求结果数据
-    /// </summary>
-    private class ResponseData
-    {
-        /// <summary>
-        /// 结果类型
-        /// </summary>
-        public string Type { get; set; }
-
-        /// <summary>
-        /// 请求结果
-        /// </summary>
-        public dynamic Value { get; set; }
+        // 标记请求
+        SysCacheService.Value.Set(cacheKey, 1, TimeSpan.FromSeconds(intervalTime));
+        await next();
     }
 }

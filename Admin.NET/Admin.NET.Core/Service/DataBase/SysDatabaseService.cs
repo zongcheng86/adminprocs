@@ -18,16 +18,19 @@ public class SysDatabaseService : IDynamicApiController, ITransient
     private readonly ISqlSugarClient _db;
     private readonly IViewEngine _viewEngine;
     private readonly CodeGenOptions _codeGenOptions;
+    private readonly CodeGenStrategyFactory _codeGenStrategyFactory;
 
     public SysDatabaseService(UserManager userManager,
         ISqlSugarClient db,
         IViewEngine viewEngine,
-        IOptions<CodeGenOptions> codeGenOptions)
+        IOptions<CodeGenOptions> codeGenOptions,
+        CodeGenStrategyFactory codeGenStrategyFactory)
     {
         _userManager = userManager;
         _db = db;
         _viewEngine = viewEngine;
         _codeGenOptions = codeGenOptions.Value;
+        _codeGenStrategyFactory = codeGenStrategyFactory;
     }
 
     /// <summary>
@@ -363,33 +366,10 @@ public class SysDatabaseService : IDynamicApiController, ITransient
     /// <param name="input"></param>
     [ApiDescriptionSettings(Name = "CreateEntity"), HttpPost]
     [DisplayName("创建实体")]
-    public void CreateEntity(CreateEntityInput input)
+    public async Task CreateEntity(CreateEntityInput input)
     {
-        var tResult = GenerateEntity(input);
-        var targetPath = GetEntityTargetPath(input);
-        File.WriteAllText(targetPath, tResult, Encoding.UTF8);
-    }
-
-    /// <summary>
-    /// 创建实体文件内容
-    /// </summary>
-    /// <param name="ConfigId"></param>
-    /// <param name="TableName"></param>
-    /// <param name="Position"></param>
-    /// <param name="BaseClassName"></param>
-    /// <returns></returns>
-    [DisplayName("创建实体文件内容")]
-    public string GenerateEntity(string ConfigId, string TableName, string Position, string BaseClassName)
-    {
-        var input = new CreateEntityInput
-        {
-            TableName = TableName,
-            EntityName = TableName.ToFirstLetterUpperCase(),
-            ConfigId = ConfigId,
-            Position = string.IsNullOrWhiteSpace(Position) ? "Admin.NET.Application" : Position,
-            BaseClassName = string.IsNullOrWhiteSpace(BaseClassName) ? "EntityBaseId" : BaseClassName
-        };
-        return GenerateEntity(input);
+        var template = await GenerateEntity(input);
+        await File.WriteAllTextAsync(template.OutPath, template.Context, Encoding.UTF8);
     }
 
     /// <summary>
@@ -397,53 +377,12 @@ public class SysDatabaseService : IDynamicApiController, ITransient
     /// </summary>
     /// <param name="input"></param>
     /// <returns></returns>
+    [ApiDescriptionSettings(Name = "GenerateEntity"), HttpPost]
     [DisplayName("创建实体文件内容")]
-    public string GenerateEntity(CreateEntityInput input)
+    public async Task<TemplateContextOutput> GenerateEntity(CreateEntityInput input)
     {
-        var config = App.GetOptions<DbConnectionOptions>().ConnectionConfigs.FirstOrDefault(u => u.ConfigId.ToString() == input.ConfigId);
-        input.Position = string.IsNullOrWhiteSpace(input.Position) ? "Admin.NET.Application" : input.Position;
-        input.EntityName = string.IsNullOrWhiteSpace(input.EntityName)
-            ? (config.DbSettings.EnableUnderLine ? CodeGenHelper.CamelColumnName(input.TableName, null) : input.TableName)
-            : input.EntityName;
-        string[] dbColumnNames = [];
-        // Entity.cs.vm中是允许创建没有基类的实体的，所以这里也要做出相同的判断
-        if (!string.IsNullOrWhiteSpace(input.BaseClassName))
-        {
-            _codeGenOptions.EntityBaseColumn.TryGetValue(input.BaseClassName, out dbColumnNames);
-            if (dbColumnNames is null || dbColumnNames is { Length: 0 })
-                throw Oops.Oh("基类配置文件不存在此类型");
-        }
-
-        var db = _db.AsTenant().GetConnectionScope(input.ConfigId);
-        var dbColumnInfos = db.DbMaintenance.GetColumnInfosByTableName(input.TableName, false);
-        dbColumnInfos.ForEach(u =>
-        {
-            // 禁止字段全是大写的
-            if (u.DbColumnName.ToUpper() == u.DbColumnName)
-                throw new Exception($"字段命名规范错误：{u.DbColumnName} 字段全是大写字母，请用大驼峰式命名规范!");
-
-            u.PropertyName = config.DbSettings.EnableUnderLine ? CodeGenHelper.CamelColumnName(u.DbColumnName, dbColumnNames) : u.DbColumnName; // 转下划线后的列名需要再转回来
-            u.DataType = CodeGenHelper.ConvertDataType(u, config.DbType);
-        });
-        if (_codeGenOptions.BaseEntityNames.Contains(input.BaseClassName, StringComparer.OrdinalIgnoreCase))
-            dbColumnInfos = dbColumnInfos.Where(u => !dbColumnNames.Contains(u.PropertyName, StringComparer.OrdinalIgnoreCase)).ToList();
-
-        var dbTableInfo = db.DbMaintenance.GetTableInfoList(false).FirstOrDefault(u => u.Name == input.TableName || u.Name == input.TableName.ToLower()) ?? throw Oops.Oh(ErrorCodeEnum.db1001);
-        var templatePath = GetEntityTemplatePath();
-        var tContent = File.ReadAllText(templatePath);
-        var tResult = _viewEngine.RunCompileFromCached(tContent, new
-        {
-            NameSpace = $"{input.Position}.Entity",
-            TableName = input.TableName,
-            EntityName = input.EntityName,
-            BaseClassName = string.IsNullOrWhiteSpace(input.BaseClassName) ? "" : $": {input.BaseClassName}",
-            ConfigId = input.ConfigId,
-            Description = string.IsNullOrWhiteSpace(dbTableInfo.Description) ? input.EntityName + "业务表" : dbTableInfo.Description,
-            TableFields = dbColumnInfos,
-            AuthorName = "Admin.NET",
-            Email = "Admin.NET@qq.com"
-        });
-        return tResult;
+        var strategy = _codeGenStrategyFactory.GetStrategy<CreateEntityInput>(CodeGenSceneEnum.TableEntity);
+        return (await strategy.GenerateCode(input))?.FirstOrDefault();
     }
 
     /// <summary>
@@ -454,191 +393,9 @@ public class SysDatabaseService : IDynamicApiController, ITransient
     [DisplayName("创建种子数据")]
     public async Task CreateSeedData(CreateSeedDataInput input)
     {
-        var config = App.GetOptions<DbConnectionOptions>().ConnectionConfigs.FirstOrDefault(u => u.ConfigId.ToString() == input.ConfigId);
-        input.Position = string.IsNullOrWhiteSpace(input.Position) ? "Admin.NET.Core" : input.Position;
-
-        var templatePath = GetSeedDataTemplatePath();
-        var db = _db.AsTenant().GetConnectionScope(input.ConfigId);
-        var tableInfo = db.DbMaintenance.GetTableInfoList(false).First(u => u.Name == input.TableName); // 表名
-        List<DbColumnInfo> dbColumnInfos = db.DbMaintenance.GetColumnInfosByTableName(input.TableName, false); // 所有字段
-        IEnumerable<EntityInfo> entityInfos = await GetEntityInfos();
-        Type entityType = null;
-        foreach (var item in entityInfos)
-        {
-            if (tableInfo.Name.ToLower() != (config.DbSettings.EnableUnderLine ? UtilMethods.ToUnderLine(item.DbTableName) : item.DbTableName).ToLower()) continue;
-            entityType = item.Type;
-            break;
-        }
-
-        if (entityType == null) throw Oops.Oh(ErrorCodeEnum.db1003);
-
-        input.EntityName = entityType.Name;
-        input.SeedDataName = entityType.Name + "SeedData";
-        if (!string.IsNullOrWhiteSpace(input.Suffix)) input.SeedDataName += input.Suffix;
-
-        // 查询所有数据
-        var query = db.QueryableByObject(entityType);
-        // 如果 entityType.Name=="SysDictType"或"SysDictData"或"SysDictDataTenant" 加入查询条件 u.IsEnum!=1
-        if (entityType.Name == "SysDictType" || entityType.Name == "SysDictData" || entityType.Name == "SysDictDataTenant")
-        {
-            if (config.DbSettings.EnableUnderLine)
-                query = query.Where("is_enum != 1");
-            else
-                query = query.Where("IsEnum != 1");
-        }
-
-        // 优先用创建时间排序
-        DbColumnInfo orderField = dbColumnInfos.FirstOrDefault(u => u.DbColumnName.ToLower() == "create_time" || u.DbColumnName.ToLower() == "createtime");
-        if (orderField != null) query = query.OrderBy(orderField.DbColumnName);
-        // 优先用创建时间排序,再使用第一个主键排序
-        if (dbColumnInfos.Any(u => u.IsPrimarykey))
-            query = query.OrderBy(dbColumnInfos.First(u => u.IsPrimarykey).DbColumnName);
-        var records = ((IEnumerable)await query.ToListAsync()).ToDynamicList();
-
-        // 过滤已存在的数据
-        if (input.FilterExistingData && records.Count != 0)
-        {
-            // 获取实体类型-所有种数据数据类型
-            var entityTypes = App.EffectiveTypes.Where(u => !u.IsInterface && !u.IsAbstract && u.IsClass && u.IsDefined(typeof(SugarTable), false) && u.FullName.EndsWith("." + input.EntityName))
-                .Where(u => !u.GetCustomAttributes<IgnoreTableAttribute>().Any()).ToList();
-            if (entityTypes.Count == 1) // 只有一个实体匹配才能过滤
-            {
-                // 获取实体的主键对应的属性名称
-                var pkInfo = entityTypes[0].GetProperties().FirstOrDefault(u => u.GetCustomAttribute<SugarColumn>()?.IsPrimaryKey == true);
-                if (pkInfo != null)
-                {
-                    var seedDataTypes = SeedDataHelper.GetSeedDataTypeList(entityTypes[0]);
-                    // 可能会重名的种子数据不作为过滤项
-                    string doNotFilterFullName1 = $"{input.Position}.SeedData.{input.SeedDataName}";
-                    string doNotFilterFullName2 = $"{input.Position}.{input.SeedDataName}"; // Core中的命名空间没有SeedData
-
-                    PropertyInfo idPropertySeedData = records[0].GetType().GetProperty("Id");
-
-                    for (int i = seedDataTypes.Count - 1; i >= 0; i--)
-                    {
-                        string fullName = seedDataTypes[i].FullName;
-                        if ((fullName == doNotFilterFullName1) || (fullName == doNotFilterFullName2)) continue;
-
-                        // 删除重复数据
-                        var instance = Activator.CreateInstance(seedDataTypes[i]);
-                        var hasDataMethod = seedDataTypes[i].GetMethod("HasData");
-                        var seedData = ((IEnumerable)hasDataMethod?.Invoke(instance, null))?.Cast<object>();
-                        if (seedData == null) continue;
-
-                        List<object> recordsToRemove = [];
-                        foreach (var record in records)
-                        {
-                            object recordId = pkInfo.GetValue(record);
-                            if (seedData.Select(d1 => idPropertySeedData.GetValue(d1)).Any(dataId => recordId != null && dataId != null && recordId.Equals(dataId)))
-                            {
-                                recordsToRemove.Add(record);
-                            }
-                        }
-
-                        foreach (var itemToRemove in recordsToRemove)
-                        {
-                            records.Remove(itemToRemove);
-                        }
-                    }
-                }
-            }
-        }
-
-        // 检查有没有 System.Text.Json.Serialization.JsonIgnore 或 Newtonsoft.Json.JsonIgnore 的属性
-        // 如果 JsonIgnore 和 SugarColumn 都存在，那么后成序更化时就生成这了这些字段，就需要在这里另外补充（以处理用户表SysUser中的Password为例）
-        var jsonIgnoreProperties = entityType.GetProperties().Where(p => (p.GetAttribute<System.Text.Json.Serialization.JsonIgnoreAttribute>() != null ||
-                                                                          p.GetAttribute<Newtonsoft.Json.JsonIgnoreAttribute>() != null) && p.GetAttribute<SugarColumn>() != null).ToList();
-        var jsonIgnoreInfo = new List<List<JsonIgnoredPropertyData>>();
-        if (jsonIgnoreProperties.Count > 0)
-        {
-            int recordIndex = 0;
-            foreach (var r in (IEnumerable)records)
-            {
-                List<JsonIgnoredPropertyData> record = [];
-                foreach (var item in jsonIgnoreProperties)
-                {
-                    object v = item.GetValue(r);
-                    string strValue = "null";
-                    if (v != null)
-                    {
-                        strValue = v.ToString();
-                        if (v.GetType() == typeof(string))
-                            strValue = "\"" + strValue + "\"";
-                        else if (v.GetType() == typeof(DateTime))
-                            strValue = "DateTime.Parse(\"" + ((DateTime)v).ToString("yyyy-MM-dd HH:mm:ss") + "\")";
-                    }
-
-                    record.Add(new JsonIgnoredPropertyData { RecordIndex = recordIndex, Name = item.Name, Value = strValue });
-                }
-
-                recordIndex++;
-                jsonIgnoreInfo.Add(record);
-            }
-        }
-
-        // 获取所有字段信息
-        var propertyList = entityType.GetProperties().Where(x => false == (x.GetCustomAttribute<SugarColumn>()?.IsIgnore ?? false)).ToList();
-        for (var i = 0; i < propertyList.Count; i++)
-        {
-            if (propertyList[i].Name != nameof(EntityBaseId.Id) || !(propertyList[i].GetCustomAttribute<SugarColumn>()?.IsPrimaryKey ?? true)) continue;
-            var temp = propertyList[i];
-            for (var j = i; j > 0; j--) propertyList[j] = propertyList[j - 1];
-            propertyList[0] = temp;
-        }
-        // var timeConverter = new IsoDateTimeConverter { DateTimeFormat = "yyyy-MM-dd HH:mm:ss" };
-        // var recordList = JsonConvert.SerializeObject(records, Formatting.Indented, timeConverter);
-
-        // 拼接种子数据
-        var recordList = records.Select(obj => string.Join(", ", propertyList.Select(prop =>
-        {
-            var propType = Nullable.GetUnderlyingType(prop.PropertyType) ?? prop.PropertyType;
-            object value = prop.GetValue(obj);
-            if (value == null) value = "null";
-            else if (propType == typeof(string))
-            {
-                value = $"@\"{value.ToString().Replace("\"", "\"\"")}\"";
-            }
-            else if (propType.IsEnum)
-            {
-                value = $"{propType.Name}.{value}";
-            }
-            else if (propType == typeof(bool))
-            {
-                value = (bool)value ? "true" : "false";
-            }
-            else if (propType == typeof(DateTime))
-            {
-                value = $"DateTime.Parse(\"{((DateTime)value):yyyy-MM-dd HH:mm:ss.fff}\")";
-            }
-
-            return $"{prop.Name}={value}";
-        }))).ToList();
-
-        var tContent = await File.ReadAllTextAsync(templatePath);
-        var data = new
-        {
-            NameSpace = $"{input.Position}.SeedData",
-            EntityNameSpace = entityType.Namespace,
-            input.TableName,
-            input.EntityName,
-            input.SeedDataName,
-            input.ConfigId,
-            tableInfo.Description,
-            JsonIgnoreInfo = jsonIgnoreInfo,
-            RecordList = recordList
-        };
-        var tResult = await _viewEngine.RunCompileAsync(tContent, data, builderAction: builder =>
-        {
-            builder.AddAssemblyReferenceByName("System.Linq");
-            builder.AddAssemblyReferenceByName("System.Collections");
-            builder.AddAssemblyReferenceByName("System.Text.RegularExpressions");
-            builder.AddUsing("System.Text.RegularExpressions");
-            builder.AddUsing("System.Collections.Generic");
-            builder.AddUsing("System.Linq");
-        });
-
-        var targetPath = GetSeedDataTargetPath(input);
-        await File.WriteAllTextAsync(targetPath, tResult, Encoding.UTF8);
+        var strategy = _codeGenStrategyFactory.GetStrategy<CreateSeedDataInput>(CodeGenSceneEnum.TableSeedData);
+        var result = (await strategy.GenerateCode(input))?.FirstOrDefault();
+        await File.WriteAllTextAsync(result!.OutPath, result!.Context, Encoding.UTF8);
     }
 
     /// <summary>
