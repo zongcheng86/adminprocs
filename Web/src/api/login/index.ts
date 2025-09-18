@@ -1,5 +1,7 @@
 import request from '/@/utils/request';
-
+enum Api {
+	GetTenantIdByHostname = '/api/sysAuth/tenantIdByHostname',
+}
 /**
  * （不建议写成 request.post(xxx)，因为这样 post 时，无法 params 与 data 同时传参）
  *
@@ -25,3 +27,9 @@ export function useLoginApi() {
 		},
 	};
 }
+
+export const getTenantIdByHostname = (hostname: string) =>
+	request({
+		url: `${Api.GetTenantIdByHostname}/${hostname}`,
+		method: 'get',
+	});
