@@ -52,7 +52,10 @@ public class TableEntityCodeGenStrategy : CodeGenEntityStrategyBase<CreateEntity
                 : dbTableInfo.Description,
             TableFields = dbColumnInfos
         };
-        var result = await RenderAsync(_template, (context, builder) => _viewEngine.RunCompile(context, engine, builder));
+        var result = await RenderAsync(_template, (context, builder) => _viewEngine.RunCompile(context, engine, builder =>
+        {
+            builder.AddAssemblyReferenceByName("SqlSugar");
+        }));
         result.OutPath = Path.Combine(Path.Combine(new DirectoryInfo(App.WebHostEnvironment.ContentRootPath).Parent!.FullName, input.Position), result.OutPath.Replace("{ModuleName}", input.EntityName));
         return [result];
     }
