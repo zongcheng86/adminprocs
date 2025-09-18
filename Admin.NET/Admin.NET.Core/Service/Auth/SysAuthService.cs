@@ -21,7 +21,7 @@ public class SysAuthService : IDynamicApiController, ITransient
     private readonly SysConfigService _sysConfigService;
     private readonly SysCacheService _sysCacheService;
     private readonly SysTenantService _sysTenantService;
-    
+
     private readonly IHttpContextAccessor _httpContextAccessor;
     private readonly ICaptcha _captcha;
     private readonly IEventPublisher _eventPublisher;
@@ -118,7 +118,7 @@ public class SysAuthService : IDynamicApiController, ITransient
         //}
 
         // 判断账号是否存在
-        var user = await _sysUserRep.AsQueryable().Includes(t => t.SysOrg)
+        var user = await _sysUserRep.AsQueryable().Includes(u => u.SysOrg)
             .WhereIF(tenantId > 0, u => u.TenantId == tenantId)
             .WhereIF(!string.IsNullOrWhiteSpace(account), u => u.Account.Equals(account))
             .WhereIF(!string.IsNullOrWhiteSpace(phone), u => u.Phone.Equals(phone))
@@ -133,6 +133,19 @@ public class SysAuthService : IDynamicApiController, ITransient
         if (tenant?.Status != StatusEnum.Enable) throw Oops.Oh(ErrorCodeEnum.Z1003);
 
         return user;
+    }
+
+    /// <summary>
+    /// 根据域名获取租户ID 🔖
+    /// </summary>
+    /// <param name="hostname"></param>
+    /// <returns></returns>
+    [DisplayName("根据域名获取租户ID")]
+    [AllowAnonymous]
+    public long GetTenantIdByHostname(string hostname)
+    {
+        var tenant = _sysCacheService.Get<List<SysTenant>>(CacheConst.KeyTenant).FirstOrDefault(u => u.Host == hostname);
+        return tenant != null ? tenant.Id : 0;
     }
 
     /// <summary>
@@ -408,21 +421,5 @@ public class SysAuthService : IDynamicApiController, ITransient
         {
             return 401;
         }
-    }
-
-    /// <summary>
-    /// 根据域名获取租户ID 🔖
-    /// </summary>
-    /// <returns></returns>
-    [SuppressMonitor]
-    [DisplayName("根据域名获取租户ID")]
-    [AllowAnonymous]
-    public long GetTenantIdByHostname(string hostname)
-    {
-        var list = _sysCacheService.Get<List<SysTenant>>(CacheConst.KeyTenant);
-        var tenant = list.Find(p => p.Host.Contains(hostname));
-        if(tenant != null)
-            return tenant.Id;
-        return 0;
     }
 }
