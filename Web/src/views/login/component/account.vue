@@ -229,7 +229,8 @@ const onSignIn = async () => {
 			const publicKey = window.__env__.VITE_SM_PUBLIC_KEY;
 			const password = sm2.doEncrypt(state.ruleForm.password, publicKey, 1);
 
-			const tenantid = route.query.tid ?? 0;
+			//const tenantid = route.query.tid ?? 0;
+			const tenantid = Local.get('tid') ?? 0;
 			const [err, res] = await feature(getAPI(SysAuthApi).apiSysAuthLoginPost({ ...state.ruleForm, password: password, tenantId: Number(tenantid) }));
 			if (err) {
 				getCaptcha(); // 重新获取验证码
