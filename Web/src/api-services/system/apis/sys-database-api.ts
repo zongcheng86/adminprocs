@@ -17,11 +17,13 @@ import { Configuration } from '../configuration';
 // Some imports not used depending on template conditions
 // @ts-ignore
 import { BASE_PATH, COLLECTION_FORMATS, RequestArgs, BaseAPI, RequiredError } from '../base';
+import { AdminNETResultDataTable } from '../models';
 import { AdminNETResultListDataInitItemOutput } from '../models';
 import { AdminNETResultListDbColumnOutput } from '../models';
 import { AdminNETResultListDbOutput } from '../models';
 import { AdminNETResultListDbTableInfo } from '../models';
 import { AdminNETResultListString } from '../models';
+import { AdminNETResultString } from '../models';
 import { AdminNETResultTemplateContextOutput } from '../models';
 import { AdminNETResultVisualDbTable } from '../models';
 import { CreateEntityInput } from '../models';
@@ -30,6 +32,7 @@ import { DbColumnInput } from '../models';
 import { DbTableInput } from '../models';
 import { DeleteDbColumnInput } from '../models';
 import { DeleteDbTableInput } from '../models';
+import { GenerateSQLInput } from '../models';
 import { InitSeedDataInput } from '../models';
 import { InitTableInput } from '../models';
 import { MoveDbColumnInput } from '../models';
@@ -478,6 +481,54 @@ export const SysDatabaseApiAxiosParamCreator = function (configuration?: Configu
         },
         /**
          * 
+         * @summary 执行SQL语句 🔖
+         * @param {GenerateSQLInput} [body] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        apiSysDatabaseExecuteSQLPost: async (body?: GenerateSQLInput, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/api/sysDatabase/executeSQL`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, 'https://example.com');
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+            const localVarRequestOptions :AxiosRequestConfig = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication Bearer required
+            // http bearer authentication required
+            if (configuration && configuration.accessToken) {
+                const accessToken = typeof configuration.accessToken === 'function'
+                    ? await configuration.accessToken()
+                    : await configuration.accessToken;
+                localVarHeaderParameter["Authorization"] = "Bearer " + accessToken;
+            }
+
+            localVarHeaderParameter['Content-Type'] = 'application/json-patch+json';
+
+            const query = new URLSearchParams(localVarUrlObj.search);
+            for (const key in localVarQueryParameter) {
+                query.set(key, localVarQueryParameter[key]);
+            }
+            for (const key in options.params) {
+                query.set(key, options.params[key]);
+            }
+            localVarUrlObj.search = (new URLSearchParams(query)).toString();
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            const needsSerialization = (typeof body !== "string") || localVarRequestOptions.headers['Content-Type'] === 'application/json';
+            localVarRequestOptions.data =  needsSerialization ? JSON.stringify(body !== undefined ? body : {}) : (body || "");
+
+            return {
+                url: localVarUrlObj.pathname + localVarUrlObj.search + localVarUrlObj.hash,
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
          * @summary 创建实体文件内容
          * @param {CreateEntityInput} [body] 
          * @param {*} [options] Override http request option.
@@ -485,6 +536,54 @@ export const SysDatabaseApiAxiosParamCreator = function (configuration?: Configu
          */
         apiSysDatabaseGenerateEntityPost: async (body?: CreateEntityInput, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
             const localVarPath = `/api/sysDatabase/generateEntity`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, 'https://example.com');
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+            const localVarRequestOptions :AxiosRequestConfig = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication Bearer required
+            // http bearer authentication required
+            if (configuration && configuration.accessToken) {
+                const accessToken = typeof configuration.accessToken === 'function'
+                    ? await configuration.accessToken()
+                    : await configuration.accessToken;
+                localVarHeaderParameter["Authorization"] = "Bearer " + accessToken;
+            }
+
+            localVarHeaderParameter['Content-Type'] = 'application/json-patch+json';
+
+            const query = new URLSearchParams(localVarUrlObj.search);
+            for (const key in localVarQueryParameter) {
+                query.set(key, localVarQueryParameter[key]);
+            }
+            for (const key in options.params) {
+                query.set(key, options.params[key]);
+            }
+            localVarUrlObj.search = (new URLSearchParams(query)).toString();
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            const needsSerialization = (typeof body !== "string") || localVarRequestOptions.headers['Content-Type'] === 'application/json';
+            localVarRequestOptions.data =  needsSerialization ? JSON.stringify(body !== undefined ? body : {}) : (body || "");
+
+            return {
+                url: localVarUrlObj.pathname + localVarUrlObj.search + localVarUrlObj.hash,
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
+         * @summary 生成SQL语句 🔖
+         * @param {GenerateSQLInput} [body] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        apiSysDatabaseGenerateSQLPost: async (body?: GenerateSQLInput, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/api/sysDatabase/generateSQL`;
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, 'https://example.com');
             let baseOptions;
@@ -1084,6 +1183,20 @@ export const SysDatabaseApiFp = function(configuration?: Configuration) {
         },
         /**
          * 
+         * @summary 执行SQL语句 🔖
+         * @param {GenerateSQLInput} [body] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async apiSysDatabaseExecuteSQLPost(body?: GenerateSQLInput, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => Promise<AxiosResponse<AdminNETResultDataTable>>> {
+            const localVarAxiosArgs = await SysDatabaseApiAxiosParamCreator(configuration).apiSysDatabaseExecuteSQLPost(body, options);
+            return (axios: AxiosInstance = globalAxios, basePath: string = BASE_PATH) => {
+                const axiosRequestArgs :AxiosRequestConfig = {...localVarAxiosArgs.options, url: basePath + localVarAxiosArgs.url};
+                return axios.request(axiosRequestArgs);
+            };
+        },
+        /**
+         * 
          * @summary 创建实体文件内容
          * @param {CreateEntityInput} [body] 
          * @param {*} [options] Override http request option.
@@ -1091,6 +1204,20 @@ export const SysDatabaseApiFp = function(configuration?: Configuration) {
          */
         async apiSysDatabaseGenerateEntityPost(body?: CreateEntityInput, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => Promise<AxiosResponse<AdminNETResultTemplateContextOutput>>> {
             const localVarAxiosArgs = await SysDatabaseApiAxiosParamCreator(configuration).apiSysDatabaseGenerateEntityPost(body, options);
+            return (axios: AxiosInstance = globalAxios, basePath: string = BASE_PATH) => {
+                const axiosRequestArgs :AxiosRequestConfig = {...localVarAxiosArgs.options, url: basePath + localVarAxiosArgs.url};
+                return axios.request(axiosRequestArgs);
+            };
+        },
+        /**
+         * 
+         * @summary 生成SQL语句 🔖
+         * @param {GenerateSQLInput} [body] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async apiSysDatabaseGenerateSQLPost(body?: GenerateSQLInput, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => Promise<AxiosResponse<AdminNETResultString>>> {
+            const localVarAxiosArgs = await SysDatabaseApiAxiosParamCreator(configuration).apiSysDatabaseGenerateSQLPost(body, options);
             return (axios: AxiosInstance = globalAxios, basePath: string = BASE_PATH) => {
                 const axiosRequestArgs :AxiosRequestConfig = {...localVarAxiosArgs.options, url: basePath + localVarAxiosArgs.url};
                 return axios.request(axiosRequestArgs);
@@ -1321,6 +1448,16 @@ export const SysDatabaseApiFactory = function (configuration?: Configuration, ba
         },
         /**
          * 
+         * @summary 执行SQL语句 🔖
+         * @param {GenerateSQLInput} [body] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async apiSysDatabaseExecuteSQLPost(body?: GenerateSQLInput, options?: AxiosRequestConfig): Promise<AxiosResponse<AdminNETResultDataTable>> {
+            return SysDatabaseApiFp(configuration).apiSysDatabaseExecuteSQLPost(body, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
          * @summary 创建实体文件内容
          * @param {CreateEntityInput} [body] 
          * @param {*} [options] Override http request option.
@@ -1328,6 +1465,16 @@ export const SysDatabaseApiFactory = function (configuration?: Configuration, ba
          */
         async apiSysDatabaseGenerateEntityPost(body?: CreateEntityInput, options?: AxiosRequestConfig): Promise<AxiosResponse<AdminNETResultTemplateContextOutput>> {
             return SysDatabaseApiFp(configuration).apiSysDatabaseGenerateEntityPost(body, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
+         * @summary 生成SQL语句 🔖
+         * @param {GenerateSQLInput} [body] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async apiSysDatabaseGenerateSQLPost(body?: GenerateSQLInput, options?: AxiosRequestConfig): Promise<AxiosResponse<AdminNETResultString>> {
+            return SysDatabaseApiFp(configuration).apiSysDatabaseGenerateSQLPost(body, options).then((request) => request(axios, basePath));
         },
         /**
          * 
@@ -1528,6 +1675,17 @@ export class SysDatabaseApi extends BaseAPI {
     }
     /**
      * 
+     * @summary 执行SQL语句 🔖
+     * @param {GenerateSQLInput} [body] 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof SysDatabaseApi
+     */
+    public async apiSysDatabaseExecuteSQLPost(body?: GenerateSQLInput, options?: AxiosRequestConfig) : Promise<AxiosResponse<AdminNETResultDataTable>> {
+        return SysDatabaseApiFp(this.configuration).apiSysDatabaseExecuteSQLPost(body, options).then((request) => request(this.axios, this.basePath));
+    }
+    /**
+     * 
      * @summary 创建实体文件内容
      * @param {CreateEntityInput} [body] 
      * @param {*} [options] Override http request option.
@@ -1536,6 +1694,17 @@ export class SysDatabaseApi extends BaseAPI {
      */
     public async apiSysDatabaseGenerateEntityPost(body?: CreateEntityInput, options?: AxiosRequestConfig) : Promise<AxiosResponse<AdminNETResultTemplateContextOutput>> {
         return SysDatabaseApiFp(this.configuration).apiSysDatabaseGenerateEntityPost(body, options).then((request) => request(this.axios, this.basePath));
+    }
+    /**
+     * 
+     * @summary 生成SQL语句 🔖
+     * @param {GenerateSQLInput} [body] 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof SysDatabaseApi
+     */
+    public async apiSysDatabaseGenerateSQLPost(body?: GenerateSQLInput, options?: AxiosRequestConfig) : Promise<AxiosResponse<AdminNETResultString>> {
+        return SysDatabaseApiFp(this.configuration).apiSysDatabaseGenerateSQLPost(body, options).then((request) => request(this.axios, this.basePath));
     }
     /**
      * 

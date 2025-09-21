@@ -34,116 +34,6 @@ public class SysDatabaseService : IDynamicApiController, ITransient
     }
 
     /// <summary>
-    /// 获取库列表 🔖
-    /// </summary>
-    /// <returns></returns>
-    [DisplayName("获取库列表")]
-    public List<DbOutput> GetList()
-    {
-        var dbOutputs = new List<DbOutput>();
-        var configIds = App.GetOptions<DbConnectionOptions>().ConnectionConfigs.Select(u => u.ConfigId.ToString()).ToList();
-        foreach (var config in configIds)
-        {
-            var db = _db.AsTenant().GetConnectionScope(config);
-            dbOutputs.Add(new DbOutput
-            {
-                ConfigId = config,
-                DbName = db.Ado.Connection.Database
-            });
-        }
-        return dbOutputs;
-    }
-
-    /// <summary>
-    /// 获取可视化库表结构 🔖
-    /// </summary>
-    /// <returns></returns>
-    [DisplayName("获取可视化库表结构")]
-    public VisualDbTable GetVisualDbTable()
-    {
-        var visualTableList = new List<VisualTable>();
-        var visualColumnList = new List<VisualColumn>();
-        var columnRelationList = new List<ColumnRelation>();
-        var dbOptions = App.GetOptions<DbConnectionOptions>().ConnectionConfigs.First(u => u.ConfigId.ToString() == SqlSugarConst.MainConfigId);
-
-        // 遍历所有实体获取所有库表结构
-        var random = new Random();
-        var entityTypes = App.EffectiveTypes.Where(u => !u.IsInterface && !u.IsAbstract && u.IsClass && u.IsDefined(typeof(SugarTable), false)).ToList();
-        foreach (var entityType in entityTypes)
-        {
-            var entityInfo = _db.EntityMaintenance.GetEntityInfoNoCache(entityType);
-
-            var visualTable = new VisualTable
-            {
-                TableName = entityInfo.DbTableName,
-                TableComents = entityInfo.TableDescription + entityInfo.DbTableName,
-                X = random.Next(5000),
-                Y = random.Next(5000)
-            };
-            visualTableList.Add(visualTable);
-
-            foreach (EntityColumnInfo columnInfo in entityInfo.Columns)
-            {
-                var visualColumn = new VisualColumn
-                {
-                    TableName = columnInfo.DbTableName,
-                    ColumnName = dbOptions.DbSettings.EnableUnderLine ? UtilMethods.ToUnderLine(columnInfo.DbColumnName) : columnInfo.DbColumnName,
-                    DataType = columnInfo.PropertyInfo.PropertyType.Name,
-                    DataLength = columnInfo.Length.ToString(),
-                    ColumnDescription = columnInfo.ColumnDescription,
-                };
-                visualColumnList.Add(visualColumn);
-
-                // 根据导航配置获取表之间关联关系
-                if (columnInfo.Navigat != null)
-                {
-                    var name1 = columnInfo.Navigat.GetName();
-                    var name2 = columnInfo.Navigat.GetName2();
-                    var targetColumnName = string.IsNullOrEmpty(name2) ? "Id" : name2;
-                    var relation = new ColumnRelation
-                    {
-                        SourceTableName = columnInfo.DbTableName,
-                        SourceColumnName = dbOptions.DbSettings.EnableUnderLine ? UtilMethods.ToUnderLine(name1) : name1,
-                        Type = columnInfo.Navigat.GetNavigateType() == NavigateType.OneToOne ? "ONE_TO_ONE" : "ONE_TO_MANY",
-                        TargetTableName = dbOptions.DbSettings.EnableUnderLine ? UtilMethods.ToUnderLine(columnInfo.DbColumnName) : columnInfo.DbColumnName,
-                        TargetColumnName = dbOptions.DbSettings.EnableUnderLine ? UtilMethods.ToUnderLine(targetColumnName) : targetColumnName
-                    };
-                    columnRelationList.Add(relation);
-                }
-            }
-        }
-
-        return new VisualDbTable { VisualTableList = visualTableList, VisualColumnList = visualColumnList, ColumnRelationList = columnRelationList };
-    }
-
-    /// <summary>
-    /// 获取字段列表 🔖
-    /// </summary>
-    /// <param name="tableName">表名</param>
-    /// <param name="configId">ConfigId</param>
-    /// <returns></returns>
-    [DisplayName("获取字段列表")]
-    public List<DbColumnOutput> GetColumnList(string tableName, string configId = SqlSugarConst.MainConfigId)
-    {
-        if (string.IsNullOrWhiteSpace(tableName)) return [];
-
-        var db = _db.AsTenant().GetConnectionScope(configId);
-        return db.DbMaintenance.GetColumnInfosByTableName(tableName, false).Adapt<List<DbColumnOutput>>();
-    }
-
-    /// <summary>
-    /// 获取数据库数据类型列表 🔖
-    /// </summary>
-    /// <param name="configId"></param>
-    /// <returns></returns>
-    [DisplayName("获取数据库数据类型列表")]
-    public List<string> GetDbTypeList(string configId = SqlSugarConst.MainConfigId)
-    {
-        var db = _db.AsTenant().GetConnectionScope(configId);
-        return db.DbMaintenance.GetDbTypes().OrderBy(u => u).ToList();
-    }
-
-    /// <summary>
     /// 增加列 🔖
     /// </summary>
     /// <param name="input"></param>
@@ -277,18 +167,6 @@ public class SysDatabaseService : IDynamicApiController, ITransient
     }
 
     /// <summary>
-    /// 获取表列表 🔖
-    /// </summary>
-    /// <param name="configId">ConfigId</param>
-    /// <returns></returns>
-    [DisplayName("获取表列表")]
-    public List<DbTableInfo> GetTableList(string configId = SqlSugarConst.MainConfigId)
-    {
-        var db = _db.AsTenant().GetConnectionScope(configId);
-        return db.DbMaintenance.GetTableInfoList(false);
-    }
-
-    /// <summary>
     /// 增加表 🔖
     /// </summary>
     /// <param name="input"></param>
@@ -358,6 +236,128 @@ public class SysDatabaseService : IDynamicApiController, ITransient
         {
             throw Oops.Oh(ex.ToString());
         }
+    }
+
+    /// <summary>
+    /// 获取库列表 🔖
+    /// </summary>
+    /// <returns></returns>
+    [DisplayName("获取库列表")]
+    public List<DbOutput> GetList()
+    {
+        var dbOutputs = new List<DbOutput>();
+        var configIds = App.GetOptions<DbConnectionOptions>().ConnectionConfigs.Select(u => u.ConfigId.ToString()).ToList();
+        foreach (var config in configIds)
+        {
+            var db = _db.AsTenant().GetConnectionScope(config);
+            dbOutputs.Add(new DbOutput
+            {
+                ConfigId = config,
+                DbName = db.Ado.Connection.Database
+            });
+        }
+        return dbOutputs;
+    }
+
+    /// <summary>
+    /// 获取表列表 🔖
+    /// </summary>
+    /// <param name="configId">ConfigId</param>
+    /// <returns></returns>
+    [DisplayName("获取表列表")]
+    public List<DbTableInfo> GetTableList(string configId = SqlSugarConst.MainConfigId)
+    {
+        var db = _db.AsTenant().GetConnectionScope(configId);
+        return db.DbMaintenance.GetTableInfoList(false);
+    }
+
+    /// <summary>
+    /// 获取字段列表 🔖
+    /// </summary>
+    /// <param name="tableName">表名</param>
+    /// <param name="configId">ConfigId</param>
+    /// <returns></returns>
+    [DisplayName("获取字段列表")]
+    public List<DbColumnOutput> GetColumnList(string tableName, string configId = SqlSugarConst.MainConfigId)
+    {
+        if (string.IsNullOrWhiteSpace(tableName)) return [];
+
+        var db = _db.AsTenant().GetConnectionScope(configId);
+        return db.DbMaintenance.GetColumnInfosByTableName(tableName, false).Adapt<List<DbColumnOutput>>();
+    }
+
+    /// <summary>
+    /// 获取数据库数据类型列表 🔖
+    /// </summary>
+    /// <param name="configId"></param>
+    /// <returns></returns>
+    [DisplayName("获取数据库数据类型列表")]
+    public List<string> GetDbTypeList(string configId = SqlSugarConst.MainConfigId)
+    {
+        var db = _db.AsTenant().GetConnectionScope(configId);
+        return db.DbMaintenance.GetDbTypes().OrderBy(u => u).ToList();
+    }
+
+    /// <summary>
+    /// 获取可视化库表结构 🔖
+    /// </summary>
+    /// <returns></returns>
+    [DisplayName("获取可视化库表结构")]
+    public VisualDbTable GetVisualDbTable()
+    {
+        var visualTableList = new List<VisualTable>();
+        var visualColumnList = new List<VisualColumn>();
+        var columnRelationList = new List<ColumnRelation>();
+        var dbOptions = App.GetOptions<DbConnectionOptions>().ConnectionConfigs.First(u => u.ConfigId.ToString() == SqlSugarConst.MainConfigId);
+
+        // 遍历所有实体获取所有库表结构
+        var random = new Random();
+        var entityTypes = App.EffectiveTypes.Where(u => !u.IsInterface && !u.IsAbstract && u.IsClass && u.IsDefined(typeof(SugarTable), false)).ToList();
+        foreach (var entityType in entityTypes)
+        {
+            var entityInfo = _db.EntityMaintenance.GetEntityInfoNoCache(entityType);
+
+            var visualTable = new VisualTable
+            {
+                TableName = entityInfo.DbTableName,
+                TableComents = entityInfo.TableDescription + entityInfo.DbTableName,
+                X = random.Next(5000),
+                Y = random.Next(5000)
+            };
+            visualTableList.Add(visualTable);
+
+            foreach (EntityColumnInfo columnInfo in entityInfo.Columns)
+            {
+                var visualColumn = new VisualColumn
+                {
+                    TableName = columnInfo.DbTableName,
+                    ColumnName = dbOptions.DbSettings.EnableUnderLine ? UtilMethods.ToUnderLine(columnInfo.DbColumnName) : columnInfo.DbColumnName,
+                    DataType = columnInfo.PropertyInfo.PropertyType.Name,
+                    DataLength = columnInfo.Length.ToString(),
+                    ColumnDescription = columnInfo.ColumnDescription,
+                };
+                visualColumnList.Add(visualColumn);
+
+                // 根据导航配置获取表之间关联关系
+                if (columnInfo.Navigat != null)
+                {
+                    var name1 = columnInfo.Navigat.GetName();
+                    var name2 = columnInfo.Navigat.GetName2();
+                    var targetColumnName = string.IsNullOrEmpty(name2) ? "Id" : name2;
+                    var relation = new ColumnRelation
+                    {
+                        SourceTableName = columnInfo.DbTableName,
+                        SourceColumnName = dbOptions.DbSettings.EnableUnderLine ? UtilMethods.ToUnderLine(name1) : name1,
+                        Type = columnInfo.Navigat.GetNavigateType() == NavigateType.OneToOne ? "ONE_TO_ONE" : "ONE_TO_MANY",
+                        TargetTableName = dbOptions.DbSettings.EnableUnderLine ? UtilMethods.ToUnderLine(columnInfo.DbColumnName) : columnInfo.DbColumnName,
+                        TargetColumnName = dbOptions.DbSettings.EnableUnderLine ? UtilMethods.ToUnderLine(targetColumnName) : targetColumnName
+                    };
+                    columnRelationList.Add(relation);
+                }
+            }
+        }
+
+        return new VisualDbTable { VisualTableList = visualTableList, VisualColumnList = visualColumnList, ColumnRelationList = columnRelationList };
     }
 
     /// <summary>
@@ -621,5 +621,76 @@ public class SysDatabaseService : IDynamicApiController, ITransient
         {
             FileDownloadName = backupFileName
         };
+    }
+
+    /// <summary>
+    /// 生成SQL语句 🔖
+    /// </summary>
+    /// <param name="input"></param>
+    /// <returns></returns>
+    [DisplayName("生成SQL语句")]
+    public async Task<string> GenerateSQL(GenerateSQLInput input)
+    {
+        if (input.Columns == null || input.Columns.Count <= 0) throw Oops.Oh("至少需要设置一个列");
+
+        // 收集所有表名（从columns、conditions、orders中）
+        var tableNames = new HashSet<string>();
+        foreach (var col in input.Columns)
+            tableNames.Add(col.Table);
+        foreach (var cond in input.Conditions)
+            tableNames.Add(cond.Table);
+        foreach (var ord in input.Orders)
+            tableNames.Add(ord.Table);
+        if (tableNames == null || tableNames.Count == 0)
+            throw Oops.Oh("至少需要一个表");
+
+        // 构建 SELECT 子句
+        var selectItems = input.Columns.Select(u => $"{u.Table}.{u.Column}");
+        var selectString = "SELECT " + string.Join(", ", selectItems);
+
+        // 构建 FROM 子句
+        var fromString = "FROM " + string.Join(", ", tableNames);
+
+        // 组合SQL语句
+        var sql = new StringBuilder();
+        sql.Append(selectString);
+        sql.Append(" ");
+        sql.Append(fromString);
+        if (input.Conditions != null && input.Conditions.Count > 0)
+        {
+            // 构建WHERE子句
+            var whereConditions = input.Conditions.Where(u => !string.IsNullOrWhiteSpace(u.Table) && !string.IsNullOrWhiteSpace(u.Column)).Select(u =>
+            {
+                var valueStr = u.Value is string ? $"'{u.Value}'" : u.Value.ToString(); // 处理值：如果是字符串则需要加单引号
+                return $"{u.Table}.{u.Column} {u.Operator} {valueStr}";
+            });
+            var whereString = "WHERE " + string.Join(" AND ", whereConditions);
+
+            sql.Append(" ");
+            sql.Append(whereString);
+        }
+        if (input.Orders != null && input.Orders.Count > 0)
+        {
+            // 构建 ORDER BY 子句
+            var orderItems = input.Orders.OrderBy(u => u.Sort).Where(u => !string.IsNullOrWhiteSpace(u.Table) && !string.IsNullOrWhiteSpace(u.Column)).Select(u => $"{u.Table}.{u.Column} ASC"); // 按照sort值从小到大排序，确定列的先后顺序
+            var orderByString = "ORDER BY " + string.Join(", ", orderItems);
+
+            sql.Append(" ");
+            sql.Append(orderByString);
+        }
+        return await Task.FromResult(sql.ToString());
+    }
+
+    /// <summary>
+    /// 执行SQL语句 🔖
+    /// </summary>
+    /// <param name="input"></param>
+    /// <returns></returns>
+    [DisplayName("执行SQL语句")]
+    public async Task<DataTable> ExecuteSQL(GenerateSQLInput input)
+    {
+        var sql = await GenerateSQL(input);
+        var dt = _db.Ado.GetDataTable(sql);
+        return dt;
     }
 }

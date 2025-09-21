@@ -14,8 +14,8 @@
 
 	<ItemGroup>
 		<PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.14.1" />
-		<PackageReference Include="Furion.Xunit" Version="4.9.7.125" />
-		<PackageReference Include="Furion.Pure" Version="4.9.7.125">
+		<PackageReference Include="Furion.Xunit" Version="4.9.7.126" />
+		<PackageReference Include="Furion.Pure" Version="4.9.7.126">
 			<ExcludeAssets>compile</ExcludeAssets>
 		</PackageReference>
 		<PackageReference Include="xunit.assert" Version="2.9.3" />
