@@ -1,6 +1,6 @@
 ﻿<!-- 下拉选择组件，支持远程搜索、分页、自定义查询表单等功能 -->
 <script lang="ts" setup>
-import { onMounted, onUnmounted, reactive, ref, watch } from 'vue';
+import { inject, onMounted, onUnmounted, reactive, ref, watch } from 'vue';
 import { debounce } from 'xe-utils';
 
 const props = defineProps({
@@ -258,7 +258,7 @@ const remoteMethod = debounce((query: any) => {
 		state.tableData.items = [];
 		state.tableData.total = 0;
 	}
-}, 300);
+}, 800);
 
 const handleQuery = () => {
 	remoteMethod(state.tableQuery);
@@ -278,12 +278,15 @@ const handleChange = (row: any) => {
 	// 去重
 	state.selectedValues = props.multiple ? Array.from(new Set([...state.selectedValues, row[props.valueProp]])) : row[props.valueProp];
 
-	// 设置表格选中效果，折叠选择器
-	if (!props.multiple || state.selectedValues) selectRef.value?.blur();
-	tableRef.value?.setCurrentRow(row);
-
+	// 通知父组件更新值
 	emit('update:modelValue', state.selectedValues);
 	emit('change', state.selectedValues, row);
+
+	// 主动失焦，触发表单校验
+	selectRef.value?.blur();
+
+	// 设置表格选中效果，折叠选择器
+	tableRef.value?.setCurrentRow(row);
 };
 
 // 选择器下拉框显示隐藏事件
@@ -388,7 +391,7 @@ defineExpose({
 				ref="tableRef"
 				@row-click="handleChange"
 				:data="state.tableData?.items ?? []"
-				:height="`calc(${dropdownHeight} - 175px${$slots.queryForm ? ` - ${queryHeightOffset}px` : ''}${state.tableQuery[keywordProp] && allowCreate ? ` - ${queryHeightOffset}px` : ''})`"
+				:height="`calc(${dropdownHeight} - 175px${$slots.queryForm ? ` - ${queryHeightOffset}px` : ''}${state.tableQuery[keywordProp]})`"
 				highlight-current-row
 			>
 				<template #empty><el-empty :image-size="25" /></template>
@@ -412,8 +415,7 @@ defineExpose({
 		</div>
 	</el-select>
 </template>
-
-<style scoped lang="scss">
+<style scoped>
 .query-form {
 	z-index: 9999;
 }
@@ -430,7 +432,8 @@ defineExpose({
 :deep(.popper-class) :deep(.el-select-dropdown__wrap) {
 	max-height: 600px !important;
 }
-
+</style>
+<style>
 .popper-class .el-select-dropdown__wrap {
 	max-height: 450px !important;
 }

@@ -64,11 +64,13 @@ public sealed class RequiredIFAttribute(
 
         var instance = validationContext.ObjectInstance;
         var targetProperty = instance.GetType().GetProperty(PropertyName);
+        // 判断校验字段内容是否为字典
+        var dictAttr = targetProperty?.GetCustomAttribute<DictAttribute>();
 
         if (targetProperty == null) return new ValidationResult($"找不到属性: {PropertyName}");
         var targetValue = targetProperty.GetValue(instance);
 
-        if (!ShouldValidate(targetValue)) return ValidationResult.Success;
+        if (!ShouldValidate(targetValue, dictAttr)) return ValidationResult.Success;
 
         return IsEmpty(value) ? new ValidationResult(ErrorMessage ?? $"{validationContext.MemberName}不能为空") : ValidationResult.Success;
     }
@@ -78,7 +80,7 @@ public sealed class RequiredIFAttribute(
     /// </summary>
     /// <param name="targetValue">依赖属性的值</param>
     /// <returns>是否需要验证</returns>
-    private bool ShouldValidate(object targetValue)
+    private bool ShouldValidate(object targetValue, DictAttribute dictAttr)
     {
         switch (Comparison)
         {
@@ -94,8 +96,26 @@ public sealed class RequiredIFAttribute(
             case Operator.LessThanOrEqual:
             case Operator.Contains:
             case Operator.NotContains:
-                if (targetValue is IEnumerable enumerable) return enumerable.Cast<object>().Any(item => CompareValues(item, TargetValue, Comparison));
-                return TargetValue == null ? !IsEmpty(targetValue) : CompareValues(targetValue, TargetValue, Comparison);
+                // 多选字典
+                if (dictAttr != null && targetValue is string targetString && targetString.Contains(','))
+                {
+                    var values = targetString.Split(',')
+                                            .Select(v => v.Trim())
+                                            .Where(v => !string.IsNullOrEmpty(v))
+                                            .ToArray();
+
+                    return values.Any(value => CompareValues(value, TargetValue, Comparison));
+                }
+                // 处理其他集合情况
+                else if (targetValue is IEnumerable enumerable && !(targetValue is string))
+                {
+                    return enumerable.Cast<object>().Any(item => CompareValues(item, TargetValue, Comparison));
+                }
+                // 单选字典
+                else
+                {
+                    return TargetValue == null ? !IsEmpty(targetValue) : CompareValues(targetValue, TargetValue, Comparison);
+                }
 
             default:
                 return false;
@@ -137,9 +157,28 @@ public sealed class RequiredIFAttribute(
 
             case Operator.Contains:
             case Operator.NotContains:
-                if (targetValue is not IEnumerable enumerable) return false;
-                bool contains = enumerable.Cast<object>().Any(item => item != null && item.Equals(sourceValue));
-                return comparison == Operator.Contains ? contains : !contains;
+                if (targetValue == null) return false;
+                if (sourceValue == null) return comparison == Operator.NotContains;
+
+                // 多选字典
+                if (targetValue is string targetString)
+                {
+                    string sourceString = sourceValue.ToString();
+                    bool stringContains = targetString.Equals(sourceString);
+                    return comparison == Operator.Contains ? stringContains : !stringContains;
+                }
+                // 其他集合类型处理
+                else if (targetValue is IEnumerable enumerable && !(targetValue is string))
+                {
+                    bool contains = enumerable.OfType<object>().Any(item =>
+                        item != null && item.Equals(sourceValue));
+                    return comparison == Operator.Contains ? contains : !contains;
+                }
+                else
+                {
+                    bool valuesEqual = targetValue.Equals(sourceValue);
+                    return comparison == Operator.Contains ? valuesEqual : !valuesEqual;
+                }
 
             default:
                 return false;

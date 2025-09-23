@@ -36,6 +36,7 @@
 					</el-descriptions-item>
 					<el-descriptions-item :span="3" label="请求头" class-name="row-line">
 						<vue-json-pretty :data="data.requestHeaders" showLength showIcon showLineNumber showSelectController />
+						<el-button @click="comFunc.copyText(JSON.stringify(data.requestHeaders))" v-if="data.requestHeaders" style="float: right" icon="ele-CopyDocument" />
 					</el-descriptions-item>
 					<el-descriptions-item :span="3" label="请求参数" class-name="row-line" v-if="data.requestUrl?.indexOf('?') != -1">
 						<el-row v-for="(value, key, index) in queryObject">
@@ -44,22 +45,28 @@
 						</el-row>
 					</el-descriptions-item>
 					<el-descriptions-item :span="3" label="请求体" class-name="row-line">
-						<vue-json-pretty :data="data.requestBody" showLength showIcon showLineNumber showSelectController />
+						<c :data="data.requestBody" showLength showIcon showLineNumber showSelectController />
+						<el-button @click="comFunc.copyText(JSON.stringify(data.requestBody))" v-if="data.requestBody" style="float: right" icon="ele-CopyDocument" />
 					</el-descriptions-item>
 					<el-descriptions-item :span="3" label="请求明文" class-name="row-line" v-if="data.requestBodyPlaintext">
 						<vue-json-pretty :data="data.requestBodyPlaintext" showLength showIcon showLineNumber showSelectController />
+						<el-button @click="comFunc.copyText(JSON.stringify(data.requestBodyPlaintext))" v-if="data.requestBodyPlaintext" style="float: right" icon="ele-CopyDocument" />
 					</el-descriptions-item>
 					<el-descriptions-item :span="3" label="响应头" class-name="row-line">
 						<vue-json-pretty :data="data.responseHeaders" showLength showIcon showLineNumber showSelectController />
+						<el-button @click="comFunc.copyText(JSON.stringify(data.responseHeaders))" v-if="data.responseHeaders" style="float: right" icon="ele-CopyDocument" />
 					</el-descriptions-item>
 					<el-descriptions-item :span="3" label="响应体" class-name="row-line">
 						<vue-json-pretty :data="data.responseBody" showLength showIcon showLineNumber showSelectController />
+						<el-button @click="comFunc.copyText(JSON.stringify(data.responseBody))" v-if="data.responseBody" style="float: right" icon="ele-CopyDocument" />
 					</el-descriptions-item>
 					<el-descriptions-item :span="3" label="响应明文" class-name="row-line" v-if="data.responseBodyPlaintext">
 						<vue-json-pretty :data="data.responseBodyPlaintext" showLength showIcon showLineNumber showSelectController />
+						<el-button @click="comFunc.copyText(JSON.stringify(data.responseBodyPlaintext))" v-if="data.responseBodyPlaintext" style="float: right" icon="ele-CopyDocument" />
 					</el-descriptions-item>
 					<el-descriptions-item :span="3" label="异常信息" class-name="row-line" v-if="data.exception">
 						<vue-json-pretty :data="data.exception" showLength showIcon showLineNumber showSelectController />
+						<el-button @click="comFunc.copyText(JSON.stringify(data.exception))" v-if="data.exception" style="float: right" icon="ele-CopyDocument" />
 					</el-descriptions-item>
 				</el-descriptions>
 			</el-form>
@@ -76,7 +83,9 @@ import { ref, reactive, computed } from 'vue';
 import { StringToObj } from '/@/utils/json-utils';
 import { SysLogHttp } from '/@/api-services/system/models';
 import VueJsonPretty from 'vue-json-pretty';
+import commonFunction from '/@/utils/commonFunction';
 
+const comFunc = commonFunction();
 const state = reactive({
 	visible: false,
 });

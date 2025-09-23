@@ -589,11 +589,13 @@ watch(() => [userStore.dictList, userStore.constList, props.data, state], initDa
 	<!-- 渲染选择器 -->
 	<el-select v-else-if="props.renderAs === 'select'" v-model="state.value" v-bind="$attrs" :multiple="props.multiple" @change="updateValue" filterable allow-create default-first-option clearable>
 		<el-option v-for="(item, index) in formattedDictData" :key="index" :label="getDisplayText(item)" :value="item.value" :disabled="item.disabled" />
+		<slot />
 	</el-select>
 
 	<!-- 多选框（多选） -->
 	<el-checkbox-group v-else-if="props.renderAs === 'checkbox'" v-model="state.value" v-bind="$attrs" @change="updateValue">
 		<el-checkbox v-for="(item, index) in formattedDictData" :key="index" :value="item.value" :label="getDisplayText(item)" :disabled="item.disabled" />
+		<slot />
 	</el-checkbox-group>
 
 	<!-- 多选框-按钮（多选） -->
@@ -601,6 +603,7 @@ watch(() => [userStore.dictList, userStore.constList, props.data, state], initDa
 		<el-checkbox-button v-for="(item, index) in formattedDictData" :key="index" :value="item.value" :disabled="item.disabled">
 			{{ getDisplayText(item) }}
 		</el-checkbox-button>
+		<slot />
 	</el-checkbox-group>
 
 	<!-- 渲染单选框 -->
@@ -608,6 +611,7 @@ watch(() => [userStore.dictList, userStore.constList, props.data, state], initDa
 		<el-radio v-for="(item, index) in formattedDictData" :key="index" :value="item.value">
 			{{ getDisplayText(item) }}
 		</el-radio>
+		<slot />
 	</el-radio-group>
 
 	<!-- 渲染单选框按钮 -->
@@ -615,6 +619,7 @@ watch(() => [userStore.dictList, userStore.constList, props.data, state], initDa
 		<el-radio-button v-for="(item, index) in formattedDictData" :key="index" :value="item.value">
 			{{ getDisplayText(item) }}
 		</el-radio-button>
+		<slot />
 	</el-radio-group>
 </template>
 <style scoped lang="scss"></style>
