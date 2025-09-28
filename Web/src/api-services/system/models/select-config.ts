@@ -16,19 +16,19 @@
  * 
  *
  * @export
- * @interface ColumnsSQL
+ * @interface SelectConfig
  */
-export interface ColumnsSQL {
+export interface SelectConfig {
 
     /**
      * @type {string}
-     * @memberof ColumnsSQL
+     * @memberof SelectConfig
      */
     table?: string | null;
 
     /**
      * @type {string}
-     * @memberof ColumnsSQL
+     * @memberof SelectConfig
      */
     column?: string | null;
 }

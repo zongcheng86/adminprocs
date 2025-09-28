@@ -16,31 +16,43 @@
  * 
  *
  * @export
- * @interface ConditionsSQL
+ * @interface WhereConfig
  */
-export interface ConditionsSQL {
+export interface WhereConfig {
 
     /**
      * @type {string}
-     * @memberof ConditionsSQL
+     * @memberof WhereConfig
      */
     table?: string | null;
 
     /**
      * @type {string}
-     * @memberof ConditionsSQL
+     * @memberof WhereConfig
      */
     column?: string | null;
 
     /**
      * @type {string}
-     * @memberof ConditionsSQL
+     * @memberof WhereConfig
      */
     operator?: string | null;
 
     /**
      * @type {string}
-     * @memberof ConditionsSQL
+     * @memberof WhereConfig
      */
     value?: string | null;
+
+    /**
+     * @type {string}
+     * @memberof WhereConfig
+     */
+    dataType?: string | null;
+
+    /**
+     * @type {string}
+     * @memberof WhereConfig
+     */
+    joinType?: string | null;
 }

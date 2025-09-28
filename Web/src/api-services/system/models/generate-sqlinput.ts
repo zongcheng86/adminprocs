@@ -12,9 +12,10 @@
  * Do not edit the class manually.
  */
 
-import { ColumnsSQL } from './columns-sql';
-import { ConditionsSQL } from './conditions-sql';
-import { OrdersSQL } from './orders-sql';
+import { JoinConfig } from './join-config';
+import { OrderConfig } from './order-config';
+import { SelectConfig } from './select-config';
+import { WhereConfig } from './where-config';
  /**
  * 
  *
@@ -24,20 +25,26 @@ import { OrdersSQL } from './orders-sql';
 export interface GenerateSQLInput {
 
     /**
-     * @type {Array<ColumnsSQL>}
+     * @type {Array<SelectConfig>}
      * @memberof GenerateSQLInput
      */
-    columns?: Array<ColumnsSQL> | null;
+    selectConfigs?: Array<SelectConfig> | null;
 
     /**
-     * @type {Array<ConditionsSQL>}
+     * @type {Array<JoinConfig>}
      * @memberof GenerateSQLInput
      */
-    conditions?: Array<ConditionsSQL> | null;
+    joinConfigs?: Array<JoinConfig> | null;
 
     /**
-     * @type {Array<OrdersSQL>}
+     * @type {Array<WhereConfig>}
      * @memberof GenerateSQLInput
      */
-    orders?: Array<OrdersSQL> | null;
+    whereConfigs?: Array<WhereConfig> | null;
+
+    /**
+     * @type {Array<OrderConfig>}
+     * @memberof GenerateSQLInput
+     */
+    orderConfigs?: Array<OrderConfig> | null;
 }

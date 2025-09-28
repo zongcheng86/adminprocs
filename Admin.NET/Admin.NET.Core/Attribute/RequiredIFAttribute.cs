@@ -78,8 +78,9 @@ public sealed class RequiredIFAttribute(
     /// <summary>
     /// 判断是否需要进行验证
     /// </summary>
-    /// <param name="targetValue">依赖属性的值</param>
-    /// <returns>是否需要验证</returns>
+    /// <param name="targetValue"></param>
+    /// <param name="dictAttr"></param>
+    /// <returns></returns>
     private bool ShouldValidate(object targetValue, DictAttribute dictAttr)
     {
         switch (Comparison)

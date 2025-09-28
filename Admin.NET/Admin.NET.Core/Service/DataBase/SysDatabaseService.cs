@@ -631,54 +631,7 @@ public class SysDatabaseService : IDynamicApiController, ITransient
     [DisplayName("生成SQL语句")]
     public async Task<string> GenerateSQL(GenerateSQLInput input)
     {
-        if (input.Columns == null || input.Columns.Count <= 0) throw Oops.Oh("至少需要设置一个列");
-
-        // 收集所有表名（从columns、conditions、orders中）
-        var tableNames = new HashSet<string>();
-        foreach (var col in input.Columns)
-            tableNames.Add(col.Table);
-        foreach (var cond in input.Conditions)
-            tableNames.Add(cond.Table);
-        foreach (var ord in input.Orders)
-            tableNames.Add(ord.Table);
-        if (tableNames == null || tableNames.Count == 0)
-            throw Oops.Oh("至少需要一个表");
-
-        // 构建 SELECT 子句
-        var selectItems = input.Columns.Select(u => $"{u.Table}.{u.Column}");
-        var selectString = "SELECT " + string.Join(", ", selectItems);
-
-        // 构建 FROM 子句
-        var fromString = "FROM " + string.Join(", ", tableNames);
-
-        // 组合SQL语句
-        var sql = new StringBuilder();
-        sql.Append(selectString);
-        sql.Append(" ");
-        sql.Append(fromString);
-        if (input.Conditions != null && input.Conditions.Count > 0)
-        {
-            // 构建WHERE子句
-            var whereConditions = input.Conditions.Where(u => !string.IsNullOrWhiteSpace(u.Table) && !string.IsNullOrWhiteSpace(u.Column)).Select(u =>
-            {
-                var valueStr = u.Value is string ? $"'{u.Value}'" : u.Value.ToString(); // 处理值：如果是字符串则需要加单引号
-                return $"{u.Table}.{u.Column} {u.Operator} {valueStr}";
-            });
-            var whereString = "WHERE " + string.Join(" AND ", whereConditions);
-
-            sql.Append(" ");
-            sql.Append(whereString);
-        }
-        if (input.Orders != null && input.Orders.Count > 0)
-        {
-            // 构建 ORDER BY 子句
-            var orderItems = input.Orders.OrderBy(u => u.Sort).Where(u => !string.IsNullOrWhiteSpace(u.Table) && !string.IsNullOrWhiteSpace(u.Column)).Select(u => $"{u.Table}.{u.Column} ASC"); // 按照sort值从小到大排序，确定列的先后顺序
-            var orderByString = "ORDER BY " + string.Join(", ", orderItems);
-
-            sql.Append(" ");
-            sql.Append(orderByString);
-        }
-        return await Task.FromResult(sql.ToString());
+        return await Task.FromResult(BuildSQL.Build(input));
     }
 
     /// <summary>
@@ -690,7 +643,10 @@ public class SysDatabaseService : IDynamicApiController, ITransient
     public async Task<DataTable> ExecuteSQL(GenerateSQLInput input)
     {
         var sql = await GenerateSQL(input);
-        var dt = _db.Ado.GetDataTable(sql);
+        if (Regex.IsMatch(sql, @"\b(delete|update)\b", RegexOptions.IgnoreCase))
+            throw Oops.Oh("非法SQL语句，已停止执行");
+
+        var dt = await _db.Ado.GetDataTableAsync(sql);
         return dt;
     }
 }

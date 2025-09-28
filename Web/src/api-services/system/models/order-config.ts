@@ -16,25 +16,25 @@
  * 
  *
  * @export
- * @interface OrdersSQL
+ * @interface OrderConfig
  */
-export interface OrdersSQL {
+export interface OrderConfig {
 
     /**
      * @type {string}
-     * @memberof OrdersSQL
+     * @memberof OrderConfig
      */
     table?: string | null;
 
     /**
      * @type {string}
-     * @memberof OrdersSQL
+     * @memberof OrderConfig
      */
     column?: string | null;
 
     /**
      * @type {number}
-     * @memberof OrdersSQL
+     * @memberof OrderConfig
      */
     sort?: number;
 }

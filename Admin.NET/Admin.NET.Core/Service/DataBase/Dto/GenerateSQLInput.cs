@@ -8,21 +8,41 @@ namespace Admin.NET.Core.Service;
 
 public class GenerateSQLInput
 {
-    public List<ColumnsSQL> Columns { get; set; }
+    public List<SelectConfig> SelectConfigs { get; set; }
 
-    public List<ConditionsSQL> Conditions { get; set; }
+    public List<JoinConfig> JoinConfigs { get; set; }
 
-    public List<OrdersSQL> Orders { get; set; }
+    public List<WhereConfig> WhereConfigs { get; set; }
+
+    public List<OrderConfig> OrderConfigs { get; set; }
 }
 
-public class ColumnsSQL
+public class SelectConfig
 {
     public string Table { get; set; }
 
     public string Column { get; set; }
 }
 
-public class ConditionsSQL
+public class JoinConfig
+{
+    public string JoinType { get; set; }
+
+    public string LeftTable { get; set; }
+
+    public string RightTable { get; set; }
+
+    public List<JoinConfig_TableColumn> TableColumns { get; set; }
+}
+
+public class JoinConfig_TableColumn
+{
+    public string LeftTableColumn { get; set; }
+
+    public string RightTableColumn { get; set; }
+}
+
+public class WhereConfig
 {
     public string Table { get; set; }
 
@@ -31,9 +51,13 @@ public class ConditionsSQL
     public string Operator { get; set; }
 
     public string Value { get; set; }
+
+    public string DataType { get; set; }
+
+    public string JoinType { get; set; }
 }
 
-public class OrdersSQL
+public class OrderConfig
 {
     public string Table { get; set; }
 
