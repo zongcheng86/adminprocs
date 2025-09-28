@@ -75,4 +75,12 @@ export interface UploadFileFromBase64Input {
      * @memberof UploadFileFromBase64Input
      */
     dataId?: number | null;
+
+    /**
+     * 上传用户Id（解决跨租户上传时用户所属不一致问题）
+     *
+     * @type {number}
+     * @memberof UploadFileFromBase64Input
+     */
+    userId?: number;
 }

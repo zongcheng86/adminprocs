@@ -67,4 +67,12 @@ export interface SysFileUploadFileBody {
      * @memberof SysFileUploadFileBody
      */
     dataId?: number;
+
+    /**
+     * 上传用户Id（解决跨租户上传时用户所属不一致问题）
+     *
+     * @type {number}
+     * @memberof SysFileUploadFileBody
+     */
+    userId?: number;
 }

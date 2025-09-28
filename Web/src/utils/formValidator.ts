@@ -31,7 +31,7 @@ class ValidationBuilder {
 
 	constructor(config: ValidatorConfig) {
 		this.prop = config.prop;
-		this.label = config.label || config.prop;
+		this.label = config.label || '此项';
 		this.customMessages = config.customMessages || {};
 		this.defaultTrigger = config.trigger || 'blur'; // 设置默认触发方式
 	}
@@ -70,6 +70,18 @@ class ValidationBuilder {
 			type: 'required', // 添加 type 字段
 			message: message || this.getMessage('required', defaultMessage),
 			required: true,
+		};
+		this.rules.push(rule);
+		return this;
+	}
+
+	// 条件必填验证
+	requiredIf(required?: boolean, message?: string): ValidationBuilder {
+		const defaultMessage = `${this.label}不能为空`;
+		const rule: ValidationRule = {
+			type: 'required', // 添加 type 字段
+			message: message || this.getMessage('required', defaultMessage),
+			required: required,
 		};
 		this.rules.push(rule);
 		return this;

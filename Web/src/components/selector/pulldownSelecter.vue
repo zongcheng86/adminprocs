@@ -292,6 +292,8 @@ const handleChange = (row: any) => {
 // 选择器下拉框显示隐藏事件
 const selectVisibleChange = (visible: boolean) => {
 	if (visible) {
+		state.tableData.items = [];
+		state.tableData.total = 0;
 		state.tableQuery[props.keywordProp] = undefined;
 		handleQuery();
 	}

@@ -52,6 +52,10 @@ public sealed class RequiredIFAttribute(
     /// </summary>
     private Operator Comparison { get; set; } = comparison;
 
+    public RequiredIFAttribute(string propertyName, object[] targetValues, Operator comparison = Operator.Equal) : this(propertyName, targetValues as object, comparison)
+    {
+    }
+
     /// <summary>
     /// 验证属性值是否符合要求
     /// </summary>

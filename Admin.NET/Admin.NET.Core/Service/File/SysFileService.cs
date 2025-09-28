@@ -174,12 +174,15 @@ public class SysFileService : IDynamicApiController, ITransient
     /// <summary>
     /// 下载指定文件Base64格式 🔖
     /// </summary>
+    /// <param name="id"></param>
     /// <param name="url"></param>
     /// <returns></returns>
     [DisplayName("下载指定文件Base64格式")]
-    public async Task<string> DownloadFileBase64([FromBody] string url)
+    public async Task<string> GetFileBase64([FromQuery] long id, [FromQuery] string url)
     {
-        var sysFile = await _sysFileRep.AsQueryable().ClearFilter<ITenantIdFilter>().FirstAsync(u => u.Url == url) ?? throw Oops.Oh($"文件不存在");
+        var sysFile = await _sysFileRep.AsQueryable().ClearFilter<ITenantIdFilter>()
+            .WhereIF(id > 0, u => u.Id == id)
+            .WhereIF(!string.IsNullOrWhiteSpace(url), u => u.Url == url).FirstAsync() ?? throw Oops.Oh($"文件不存在");
         return await _customFileProvider.DownloadFileBase64Async(sysFile);
     }
 
@@ -322,8 +325,21 @@ public class SysFileService : IDynamicApiController, ITransient
         newFile.FilePath = path;
         newFile.FileMd5 = fileMd5;
 
-        var finalName = newFile.Id + suffix; // 文件最终名称
+        // 解决跨租户上传时用户所属不一致问题
+        if (input.UserId > 0)
+        {
+            var user = await _sysFileRep.Context.Queryable<SysUser>().ClearFilter<ITenantIdFilter>().FirstAsync(u => u.Id == input.UserId);
+            if (user != null)
+            {
+                newFile.CreateUserId = user.Id;
+                newFile.CreateUserName = user.RealName;
+                newFile.CreateOrgId = user.OrgId;
+                newFile.CreateOrgName = user.SysOrg?.Name;
+                newFile.TenantId = user.TenantId;
+            }
+        }
 
+        var finalName = newFile.Id + suffix; // 文件最终名称
         newFile = await _customFileProvider.UploadFileAsync(input.File, newFile, path, finalName);
         await _sysFileRep.AsInsertable(newFile).ExecuteCommandAsync();
         return newFile;

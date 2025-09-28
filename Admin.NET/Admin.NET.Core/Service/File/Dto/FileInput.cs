@@ -71,6 +71,11 @@ public class UploadFileInput
     /// 业务数据Id
     /// </summary>
     public long DataId { get; set; }
+
+    /// <summary>
+    /// 上传用户Id（解决跨租户上传时用户所属不一致问题）
+    /// </summary>
+    public long UserId { get; set; }
 }
 
 /// <summary>
@@ -115,4 +120,9 @@ public class UploadFileFromBase64Input
     /// 业务Id
     /// </summary>
     public long? DataId { get; set; }
+
+    /// <summary>
+    /// 上传用户Id（解决跨租户上传时用户所属不一致问题）
+    /// </summary>
+    public long UserId { get; set; }
 }

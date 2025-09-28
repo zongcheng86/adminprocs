@@ -135,3 +135,10 @@
 .vxe-modal--close-btn:hover {
 	color: red !important;
 }
+
+// 解决el-dialog和vxe-tooltip弹出层z-index冲突问题
+.vxe-modal--wrapper,
+.vxe-tooltip--wrapper,
+.vxe-table--filter-wrapper{
+  z-index: 2023 !important;
+}
