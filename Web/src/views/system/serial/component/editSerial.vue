@@ -125,6 +125,7 @@ onMounted(async () => {
 const openDialog = async (row: any, typeData: any[]) => {
 	state.ruleForm = JSON.parse(JSON.stringify(row));
 	state.ruleForm.formater ??= '';
+	state.previewSeqNo = '';
 	state.typeData = typeData;
 	state.showDialog = true;
 	ruleFormRef.value?.resetFields();
