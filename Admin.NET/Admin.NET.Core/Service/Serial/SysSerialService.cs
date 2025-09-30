@@ -104,10 +104,10 @@ public class SysSerialService : IDynamicApiController, ITransient
         // 最小值发生变化，并且当最小值比当前流水号大时
         var seqChange = false;
         if (original.Min != entity.Min && entity.Min - 1 > original.Seq)
-        {       
-                // 使下个流水号为更新后的最小值
-                entity.Seq = entity.Min - 1;
-                seqChange = true;
+        {
+            // 使下个流水号为更新后的最小值
+            entity.Seq = entity.Min - 1;
+            seqChange = true;
         }
         await _sysSerialRep.AsUpdateable(entity).IgnoreColumns(u => new { u.Expy }).IgnoreColumnsIF(seqChange == false, u => new { u.Seq }).ExecuteCommandAsync();
     }
