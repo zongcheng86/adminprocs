@@ -11,6 +11,7 @@ using Org.BouncyCastle.Crypto;
 using Org.BouncyCastle.Crypto.Digests;
 using Org.BouncyCastle.Crypto.Engines;
 using Org.BouncyCastle.Crypto.Generators;
+using Org.BouncyCastle.Crypto.Macs;
 using Org.BouncyCastle.Crypto.Parameters;
 using Org.BouncyCastle.Math;
 using Org.BouncyCastle.Security;
@@ -468,5 +469,54 @@ public class GM
         byte[] iv = new byte[blockSize];
         Arrays.Fill(iv, (byte)0);
         return iv;
+    }
+
+    /// <summary>
+    /// HMAC 加密
+    /// </summary>
+    /// <param name="key"></param>
+    /// <param name="srcData"></param>
+    /// <returns></returns>
+    public static byte[] Hmac(byte[] key, byte[] srcData)
+    {
+        KeyParameter keyParameter = new KeyParameter(key);
+        SM3Digest digest = new SM3Digest();
+        HMac mac = new HMac(digest);
+        mac.Init(keyParameter);
+        mac.BlockUpdate(srcData, 0, srcData.Length);
+        byte[] result = new byte[mac.GetMacSize()];
+        mac.DoFinal(result, 0);
+        return result;
+    }
+
+    /// <summary>
+    /// 字节数组转十六进制字符串
+    /// </summary>
+    /// <param name="bytes"></param>
+    /// <returns></returns>
+    public static string ByteArrayToHexString(byte[] bytes)
+    {
+        StringBuilder hex = new StringBuilder(bytes.Length * 2);
+        foreach (byte b in bytes)
+        {
+            hex.AppendFormat("{0:x2}", b);
+        }
+        return hex.ToString();
+    }
+
+    /// <summary>
+    /// 十六进制字符串转字节数组
+    /// </summary>
+    /// <param name="hex"></param>
+    /// <returns></returns>
+    public static byte[] HexStringToByteArray(string hex)
+    {
+        int length = hex.Length;
+        byte[] bytes = new byte[length / 2];
+        for (int i = 0; i < length; i += 2)
+        {
+            bytes[i / 2] = Convert.ToByte(hex.Substring(i, 2), 16);
+        }
+        return bytes;
     }
 }

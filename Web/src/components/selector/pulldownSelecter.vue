@@ -291,12 +291,14 @@ const handleChange = (row: any) => {
 
 // 选择器下拉框显示隐藏事件
 const selectVisibleChange = (visible: boolean) => {
-	if (visible) {
-		state.tableData.items = [];
-		state.tableData.total = 0;
-		state.tableQuery[props.keywordProp] = undefined;
-		handleQuery();
-	}
+	if (!visible) return;
+
+	state.loading = true;
+	state.tableData.items = [];
+	state.tableData.total = 0;
+	state.tableQuery[props.keywordProp] = undefined;
+	handleQuery();
+	state.loading = false;
 };
 
 // 设置默认选项
