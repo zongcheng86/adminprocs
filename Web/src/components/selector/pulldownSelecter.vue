@@ -293,12 +293,10 @@ const handleChange = (row: any) => {
 const selectVisibleChange = (visible: boolean) => {
 	if (!visible) return;
 
-	state.loading = true;
 	state.tableData.items = [];
 	state.tableData.total = 0;
 	state.tableQuery[props.keywordProp] = undefined;
 	handleQuery();
-	state.loading = false;
 };
 
 // 设置默认选项
