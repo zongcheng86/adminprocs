@@ -706,8 +706,8 @@ const onCopyConfigClick = () => {
 };
 // 一键恢复默认
 const onResetConfigClick = () => {
-	Local.clear();
 	Session.clear();
+	Local.clear();
 	window.location.reload();
 	// @ts-ignore
 	Local.set('version', __NEXT_VERSION__);

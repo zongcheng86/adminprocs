@@ -161,10 +161,12 @@ onMounted(async () => {
 	const accessToken = route.query.token;
 	if (accessToken) await saveTokenAndInitRoutes(accessToken);
 
-	// // 若公钥为空则刷新页面
-	// if (window.__env__.VITE_SM_PUBLIC_KEY == '' || window.__env__.VITE_SM_PUBLIC_KEY == undefined) {
-	// 	window.location.reload();
-	// }
+	// 若系统配置为空则刷新页面
+	if (themeConfig.value.captcha == undefined) {
+		setTimeout(() => {
+			window.location.reload();
+		}, 1000);
+	}
 
 	// 获取登录配置
 	state.secondVerEnabled = themeConfig.value.secondVer ?? false;

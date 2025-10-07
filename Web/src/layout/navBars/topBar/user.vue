@@ -186,8 +186,8 @@ const onLayoutSetingClick = () => {
 // 下拉菜单点击时
 const onHandleCommandClick = (path: string) => {
 	if (path === 'clearCache') {
-		Local.clear();
 		Session.clear();
+		Local.clear();
 		window.location.reload();
 	} else if (path === 'lockScreen') {
 		Local.remove('themeConfig');
