@@ -60,7 +60,7 @@ public static class YitIdHelperExtension
         var redisLock = cache.AcquireLock(lockName, 10000, 15000, true);
         var keys = cache == Cache.Default
             ? cache.Keys.Where(u => u.StartsWith($"{_options.WorkerPrefix}{valueKey}:*"))
-            : ((FullRedis)cache).Search($"{_options.WorkerPrefix}{valueKey}:*", int.MaxValue);
+            : cache.Search($"{_options.WorkerPrefix}{valueKey}:*", 0, -1);
 
         var tempWorkIds = _workIds;
         foreach (var key in keys)
