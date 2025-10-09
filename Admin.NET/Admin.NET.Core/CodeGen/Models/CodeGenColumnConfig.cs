@@ -84,7 +84,7 @@ public class CodeGenColumnConfig : SysCodeGenColumn
     /// <summary>
     /// 状态字段
     /// </summary>
-    public bool IsStatus => PropertyName == nameof(BaseStatusInput.Status) && DictConfig.Code.Trim('?') == nameof(StatusEnum);
+    public bool IsStatus => PropertyName == nameof(BaseStatusInput.Status) && DictConfig.Code?.Trim('?') == nameof(StatusEnum);
 
     /// <summary>
     /// 是否要联表
