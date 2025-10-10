@@ -1,6 +1,6 @@
 ﻿<!-- 下拉选择组件，支持远程搜索、分页、自定义查询表单等功能 -->
 <script lang="ts" setup>
-import { inject, onMounted, onUnmounted, reactive, ref, watch } from 'vue';
+import { useSlots, onMounted, onUnmounted, reactive, ref, watch } from 'vue';
 import { debounce } from 'xe-utils';
 
 const props = defineProps({
@@ -16,7 +16,6 @@ const props = defineProps({
 	 *      :label-prop="realName"
 	 *      :value-prop="id"
 	 *      @@change="handelChange"
-	 *      allow-create
 	 *      filterable
 	 *      clearable
 	 *      class="w100"
@@ -176,6 +175,7 @@ const props = defineProps({
 
 const tableRef = ref();
 const selectRef = ref();
+const slots = useSlots();
 const emit = defineEmits(['update:modelValue', 'change']);
 const state = reactive({
 	selectedValues: '' as string | string[],
@@ -260,7 +260,12 @@ const remoteMethod = debounce((query: any) => {
 	}
 }, 800);
 
-const handleQuery = () => {
+const handleQuery = (clearKeyword: boolean = false) => {
+	if (clearKeyword) {
+		state.tableQuery[props.keywordProp] = undefined;
+		const input = selectRef.value.$el.querySelector('input');
+		if (input) input.value = '';
+	}
 	remoteMethod(state.tableQuery);
 };
 
@@ -291,12 +296,12 @@ const handleChange = (row: any) => {
 
 // 选择器下拉框显示隐藏事件
 const selectVisibleChange = (visible: boolean) => {
-	if (!visible) return;
-
-	state.tableData.items = [];
-	state.tableData.total = 0;
-	state.tableQuery[props.keywordProp] = undefined;
-	handleQuery();
+	if (visible) {
+		state.tableData.items = [];
+		state.tableData.total = 0;
+		state.tableQuery = Object.assign({ page: 1 }, props.queryParams) as any;
+		handleQuery();
+	}
 };
 
 // 设置默认选项
@@ -333,6 +338,17 @@ const setValue = (option: any | any[], row: any) => {
 	emit('change', state.selectedValues, row);
 };
 
+// 选中值改变事件
+const selectedValuesChange = (val: any) => {
+	// 通知父组件更新值
+	emit('update:modelValue', val);
+	emit(
+		'change',
+		val,
+		state.tableData?.items?.find((item) => item[props.valueProp] === val)
+	);
+};
+
 watch(
 	() => props.modelValue,
 	(val: any) => (state.selectedValues = val),
@@ -354,6 +370,7 @@ defineExpose({
 
 <template>
 	<el-select
+		v-bind="$attrs"
 		v-model="state.selectedValues"
 		:clearable="clearable"
 		:multiple="multiple"
@@ -361,6 +378,7 @@ defineExpose({
 		:placeholder="placeholder"
 		:remote-method="remoteMethod"
 		@visible-change="selectVisibleChange"
+		@change="selectedValuesChange"
 		:style="{ width: dropdownWidth }"
 		popper-class="popper-class"
 		ref="selectRef"
@@ -379,7 +397,7 @@ defineExpose({
 			<el-form :model="state.tableQuery" v-if="$slots.queryForm" class="mg5 query-form" :label-width="queryLabelWidth ?? ''" @click.stop>
 				<el-row :gutter="10">
 					<!-- 查询表单插槽内容 -->
-					<slot name="queryForm" :query="state.tableQuery" :handleQuery="handleQuery"></slot>
+					<slot name="queryForm" :query="state.tableQuery" :handleQuery="() => handleQuery(true)"></slot>
 					<!-- 查询和重置按钮 -->
 					<el-button-group style="position: absolute; right: 10px">
 						<el-button type="primary" icon="ele-Search" @click="remoteMethod(state.tableQuery)" v-reclick="1000"> 查询 </el-button>
