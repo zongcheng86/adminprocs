@@ -95,6 +95,7 @@ import { initBackEndControlRoutes } from '/@/router/backEnd';
 import { Local, Session } from '/@/utils/storage';
 import { formatAxis } from '/@/utils/formatTime';
 import { NextLoading } from '/@/utils/loading';
+import { loadSysInfo } from '/@/utils/sysInfo';
 import { sm2 } from 'sm-crypto-v2';
 import { useRoutesList } from '/@/stores/routesList';
 import { useThemeConfig } from '/@/stores/themeConfig';
@@ -161,11 +162,9 @@ onMounted(async () => {
 	const accessToken = route.query.token;
 	if (accessToken) await saveTokenAndInitRoutes(accessToken);
 
-	// 若系统配置为空则刷新页面
+	// 若系统配置为空则获取系统配置
 	if (themeConfig.value.captcha == undefined) {
-		setTimeout(() => {
-			window.location.reload();
-		}, 1000);
+		await loadSysInfo(Local.get('tid') ?? 0);
 	}
 
 	// 获取登录配置

@@ -1,5 +1,6 @@
 import type { FormItemRule } from 'element-plus';
 import { ElMessage } from 'element-plus';
+import { nextTick, Ref, watch } from 'vue';
 
 const TRIGGER_INPUT: FormItemRule['trigger'] = 'change';
 const TRIGGER_BLUR: FormItemRule['trigger'] = 'blur';
@@ -16,6 +17,27 @@ export function useFormRulePresets() {
 		message: `${label}为必填项`,
 		trigger,
 	});
+
+	const validatorIf = (shouldError: () => boolean, formRef?: Ref<any>, label: string = '此项') => {
+		let field = '';
+		watch(
+			() => shouldError(),
+			() => nextTick(() => formRef?.value?.validateField(field).catch(() => {})),
+			{ immediate: false, deep: true }
+		);
+
+		return {
+			validator: (_: any, __: any, callback: (error?: Error) => void) => {
+				field = _.field;
+				if (shouldError()) {
+					callback(new Error(`${label}为必填`));
+				} else {
+					callback();
+				}
+			},
+			trigger: ['blur', 'change'] as const,
+		};
+	};
 
 	const maxLen = (len: number, label = '此项', trigger = TRIGGER_INPUT): FormItemRule => ({
 		max: len,
@@ -373,6 +395,7 @@ export function useFormRulePresets() {
 	return {
 		required,
 		requiredIf,
+		validatorIf,
 		maxLen,
 		minLen,
 		pattern,
