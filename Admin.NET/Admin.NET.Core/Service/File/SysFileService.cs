@@ -60,15 +60,11 @@ public class SysFileService : IDynamicApiController, ITransient
     [DisplayName("获取文件分页列表")]
     public async Task<SqlSugarPagedList<SysFile>> Page(PageFileInput input)
     {
-        // 获取所有公开文件
-        var publicList = _sysFileRep.AsQueryable().ClearFilter<ITenantIdFilter>().Where(u => u.IsPublic == true);
-        // 获取私有文件
-        var privateList = _sysFileRep.AsQueryable().Where(u => u.IsPublic == false);
-        // 合并公开和私有并分页
-        return await _sysFileRep.Context.UnionAll(publicList, privateList)
+        return await _sysFileRep.AsQueryable()
             .WhereIF(!string.IsNullOrWhiteSpace(input.FileName), u => u.FileName.Contains(input.FileName.Trim()))
             .WhereIF(!string.IsNullOrWhiteSpace(input.StartTime.ToString()) && !string.IsNullOrWhiteSpace(input.EndTime.ToString()),
                 u => u.CreateTime >= input.StartTime && u.CreateTime <= input.EndTime)
+            .WhereIF(!string.IsNullOrWhiteSpace(input.FilePath), u => u.FilePath.Contains(input.FilePath.Trim()))
             .OrderBy(u => u.CreateTime, OrderByType.Desc)
             .ToPagedListAsync(input.Page, input.PageSize);
     }
@@ -109,10 +105,29 @@ public class SysFileService : IDynamicApiController, ITransient
     /// <param name="files"></param>
     /// <returns></returns>
     [DisplayName("上传多文件")]
-    public List<SysFile> UploadFiles([Required] List<IFormFile> files)
+    public List<SysFile> UploadFileList([Required] List<IFormFile> files)
     {
         var fileList = new List<SysFile>();
         files.ForEach(file => fileList.Add(UploadFile(new UploadFileInput { File = file }).Result));
+        return fileList;
+    }
+
+    /// <summary>
+    /// 上传多文件 🔖
+    /// </summary>
+    /// <param name="input"></param>
+    /// <returns></returns>
+    [DisplayName("上传多文件")]
+    public async Task<List<SysFile>> UploadFiles([FromForm] UploadFilesInput input)
+    {
+        var fileList = new List<SysFile>();
+        foreach (var file in input.Files)
+        {
+            var uploadFileInput = input.Adapt<UploadFileInput>();
+            uploadFileInput.File = file;
+            var sysFile = await UploadFile(uploadFileInput);
+            fileList.Add(sysFile);
+        }
         return fileList;
     }
 

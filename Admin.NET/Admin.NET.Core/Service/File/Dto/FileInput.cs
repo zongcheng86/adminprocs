@@ -31,53 +31,35 @@ public class PageFileInput : BasePageInput
     /// 结束时间
     /// </summary>
     public DateTime? EndTime { get; set; }
+
+    /// <summary>
+    /// 文件路径
+    /// </summary>
+    public string FilePath { get; set; }
+}
+
+/// <summary>
+/// 多文件上传
+/// </summary>
+public class UploadFilesInput : BaseUploadFileInput
+{
+    /// <summary>
+    /// 文件集合
+    /// </summary>
+    [Required]
+    public IFormFileCollection Files { get; set; }
 }
 
 /// <summary>
 /// 上传文件
 /// </summary>
-public class UploadFileInput
+public class UploadFileInput : BaseUploadFileInput
 {
     /// <summary>
     /// 文件
     /// </summary>
     [Required]
     public IFormFile File { get; set; }
-
-    /// <summary>
-    /// 文件类别
-    /// </summary>
-    /// <example></example>
-    public string FileType { get; set; }
-
-    /// <summary>
-    /// 文件别名
-    /// </summary>
-    /// <example></example>
-    public string FileAlias { get; set; }
-
-    /// <summary>
-    /// 是否公开
-    /// </summary>
-    public bool IsPublic { get; set; } = false;
-
-    /// <summary>
-    /// 允许格式：.jpeg.jpg.png.bmp.gif.tif
-    /// </summary>
-    /// <example></example>
-    public string AllowSuffix { get; set; }
-
-    /// <summary>
-    /// 业务数据Id
-    /// </summary>
-    public long DataId { get; set; }
-
-    /// <summary>
-    /// 上传用户Id（解决跨租户上传时用户所属不一致问题）
-    /// </summary>
-    [Newtonsoft.Json.JsonIgnore]
-    [System.Text.Json.Serialization.JsonIgnore]
-    public long UserId { get; set; }
 }
 
 /// <summary>
@@ -122,6 +104,44 @@ public class UploadFileFromBase64Input
     /// 业务Id
     /// </summary>
     public long? DataId { get; set; }
+
+    /// <summary>
+    /// 上传用户Id（解决跨租户上传时用户所属不一致问题）
+    /// </summary>
+    [Newtonsoft.Json.JsonIgnore]
+    [System.Text.Json.Serialization.JsonIgnore]
+    public long UserId { get; set; }
+}
+
+public class BaseUploadFileInput
+{
+    /// <summary>
+    /// 文件类别
+    /// </summary>
+    /// <example></example>
+    public string FileType { get; set; }
+
+    /// <summary>
+    /// 文件别名
+    /// </summary>
+    /// <example></example>
+    public string FileAlias { get; set; }
+
+    /// <summary>
+    /// 是否公开
+    /// </summary>
+    public bool IsPublic { get; set; } = false;
+
+    /// <summary>
+    /// 允许格式：.jpeg.jpg.png.bmp.gif.tif
+    /// </summary>
+    /// <example></example>
+    public string AllowSuffix { get; set; }
+
+    /// <summary>
+    /// 业务数据Id
+    /// </summary>
+    public long DataId { get; set; }
 
     /// <summary>
     /// 上传用户Id（解决跨租户上传时用户所属不一致问题）

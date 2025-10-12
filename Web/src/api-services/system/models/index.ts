@@ -485,6 +485,7 @@ export * from './sys-dict-type';
 export * from './sys-file';
 export * from './sys-file-upload-avatar-body';
 export * from './sys-file-upload-file-body';
+export * from './sys-file-upload-file-list-body';
 export * from './sys-file-upload-files-body';
 export * from './sys-file-upload-signature-body';
 export * from './sys-info-input';

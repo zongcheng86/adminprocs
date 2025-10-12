@@ -113,4 +113,12 @@ export interface PageFileInput {
      * @memberof PageFileInput
      */
     endTime?: Date | null;
+
+    /**
+     * 文件路径
+     *
+     * @type {string}
+     * @memberof PageFileInput
+     */
+    filePath?: string | null;
 }

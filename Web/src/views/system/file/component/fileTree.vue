@@ -4,7 +4,7 @@
 			<div class="card-header">
 				<div class="tree-h-flex">
 					<div class="tree-h-left">
-						<el-input :prefix-icon="Search" v-model.lazy="filterText" clearable placeholder="文件名称" />
+						<el-input :prefix-icon="Search" v-model.lazy="filterText" clearable placeholder="文件路径" />
 					</div>
 					<div class="tree-h-right">
 						<el-dropdown @command="handleCommand">
@@ -126,11 +126,22 @@ const handleCommand = async (command: string | number | object) => {
 
 // 与父组件的交互逻辑
 const emits = defineEmits(['node-click']);
-const nodeClick = (node: any) => {
-	emits('node-click', { id: node.id, name: node.name });
+const nodeClick = (node: any, data: any) => {
+	var path = node.name;
+	if (data.level == 4) {
+		// 当点击日节点时，获取对应的月和年
+		var monthNode = treeRef.value!.getNode(node.pid);
+		var yearNode = treeRef.value!.getNode(monthNode.data.pid);
+		path = `${yearNode.data.name}/${monthNode.data.name}/${node.name}`;
+	} else if (data.level == 3) {
+		// 当点击月节点时，获取对应的年
+		var yearNode = treeRef.value!.getNode(node.pid);
+		path = `${yearNode.data.name}/${node.name}`;
+	}
+	emits('node-click', { id: node.id, name: node.name, path: path });
 };
 
-//设置当前选中节点
+// 设置当前选中节点
 const setCurrentKey = (key?: TreeKey | undefined, shouldAutoExpandParent?: boolean | undefined) => {
 	treeRef.value?.setCurrentKey(key, shouldAutoExpandParent);
 };

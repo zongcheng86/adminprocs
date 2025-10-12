@@ -105,7 +105,7 @@
 							<el-radio :value="true">是</el-radio>
 						</el-radio-group>
 
-						<el-upload ref="uploadRef" drag :auto-upload="false" :limit="1" :file-list="state.fileList" action :on-change="handleChange" accept=".jpg,.png,.bmp,.gif,.txt,.xml,.pdf,.xlsx,.docx">
+						<el-upload ref="uploadRef" drag :auto-upload="false" :file-list="state.fileList" action :on-change="handleChange" accept=".jpg,.png,.bmp,.gif,.txt,.xml,.pdf,.xlsx,.docx">
 							<el-icon class="el-icon--upload">
 								<ele-UploadFilled />
 							</el-icon>
@@ -281,7 +281,11 @@ const handleChange = (file: any, fileList: []) => {
 // 上传
 const handleUpload = async () => {
 	if (state.fileList.length < 1) return;
-	await getAPI(SysFileApi).apiSysFileUploadFilePostForm(state.fileList[0].raw, state.fileType, '', state.isPublic);
+	// // 单文件上传
+	// await getAPI(SysFileApi).apiSysFileUploadFilePostForm(state.fileList[0].raw, state.fileType, '', state.isPublic);
+	// 多文件上传
+	var files = state.fileList.map((file: any) => file.raw);
+	await getAPI(SysFileApi).apiSysFileUploadFilesPostForm(files, state.fileType, '', state.isPublic);
 	handleQuery();
 	ElMessage.success('上传成功');
 	state.visible = false;
@@ -332,7 +336,7 @@ const gridEvents: VxeGridListeners<SysFile> = {
 // 树组件点击
 const handleNodeChange = async (node: any) => {
 	state.queryParams.fileName = undefined;
-	state.queryParams.filePath = node.name;
+	state.queryParams.filePath = node.path;
 	state.queryParams.startTime = undefined;
 	state.queryParams.endTime = undefined;
 	await handleQuery();

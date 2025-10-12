@@ -21,8 +21,58 @@
 export interface SysFileUploadFilesBody {
 
     /**
+     * 文件集合
+     *
      * @type {Array<Blob>}
      * @memberof SysFileUploadFilesBody
      */
     files: Array<Blob>;
+
+    /**
+     * 文件类别
+     *
+     * @type {string}
+     * @memberof SysFileUploadFilesBody
+     */
+    fileType?: string;
+
+    /**
+     * 文件别名
+     *
+     * @type {string}
+     * @memberof SysFileUploadFilesBody
+     */
+    fileAlias?: string;
+
+    /**
+     * 是否公开
+     *
+     * @type {boolean}
+     * @memberof SysFileUploadFilesBody
+     */
+    isPublic?: boolean;
+
+    /**
+     * 允许格式：.jpeg.jpg.png.bmp.gif.tif
+     *
+     * @type {string}
+     * @memberof SysFileUploadFilesBody
+     */
+    allowSuffix?: string;
+
+    /**
+     * 业务数据Id
+     *
+     * @type {number}
+     * @memberof SysFileUploadFilesBody
+     */
+    dataId?: number;
+
+    /**
+     * 上传用户Id（解决跨租户上传时用户所属不一致问题）
+     *
+     * @type {number}
+     * @memberof SysFileUploadFilesBody
+     */
+    userId?: number;
 }

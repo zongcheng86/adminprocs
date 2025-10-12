@@ -140,7 +140,7 @@ const nodeClick = (node: any) => {
 	emits('node-click', { id: node.id, name: node.name });
 };
 
-//设置当前选中节点
+// 设置当前选中节点
 const setCurrentKey = (key?: TreeKey | undefined, shouldAutoExpandParent?: boolean | undefined) => {
 	treeRef.value?.setCurrentKey(key, shouldAutoExpandParent);
 };
