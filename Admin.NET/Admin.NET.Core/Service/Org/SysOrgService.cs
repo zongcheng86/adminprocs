@@ -108,6 +108,17 @@ public class SysOrgService : IDynamicApiController, ITransient
     }
 
     /// <summary>
+    /// 获取当前用户机构子树 🔖
+    /// </summary>
+    /// <param name="level"></param>
+    /// <returns></returns>
+    [DisplayName("获取当前用户机构子树")]
+    public async Task<List<SysOrg>> GetUserChildTree(int level = 100)
+    {
+        return await GetChildTree(_userManager.OrgId, level);
+    }
+
+    /// <summary>
     /// 增加机构 🔖
     /// </summary>
     /// <param name="input"></param>
