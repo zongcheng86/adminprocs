@@ -468,6 +468,32 @@ public class SysUserService : IDynamicApiController, ITransient
     }
 
     /// <summary>
+    /// 获取用户能看到的其他用户集合 🔖
+    /// </summary>
+    /// <returns></returns>
+    [DisplayName("获取用户能看到的其他用户集合")]
+    public async Task<List<UserOutput>> GetOwnUserList()
+    {
+        // 获取用户拥有的机构集合
+        var orgList = await _sysOrgService.GetUserOrgIdList();
+
+        return await _sysUserRep.AsQueryable()
+            .LeftJoin<SysOrg>((u, a) => u.OrgId == a.Id)
+            .LeftJoin<SysPos>((u, a, b) => u.PosId == b.Id)
+            .Where(u => u.AccountType != AccountTypeEnum.SuperAdmin)
+            .Where(u => orgList.Contains(u.OrgId))
+            .OrderBy(u => new { u.OrderNo, u.Id })
+            .Select((u, a, b) => new UserOutput
+            {
+                OrgName = a.Name,
+                PosName = b.Name,
+                RoleName = SqlFunc.Subqueryable<SysUserRole>().LeftJoin<SysRole>((m, n) => m.RoleId == n.Id).Where(m => m.UserId == u.Id).SelectStringJoin((m, n) => n.Name, ","),
+                DomainAccount = SqlFunc.Subqueryable<SysUserLdap>().Where(m => m.UserId == u.Id).Select(m => m.Account)
+            }, true)
+            .ToListAsync();
+    }
+
+    /// <summary>
     /// 强制下线账号和失效Token
     /// </summary>
     /// <param name="user"></param>

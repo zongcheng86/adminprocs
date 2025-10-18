@@ -17,6 +17,7 @@ public class PosDto
     /// 名称
     /// </summary>
     [ImporterHeader(Name = "名称")]
+    [Required(ErrorMessage = "名称不能为空")]
     [ExporterHeader(DisplayName = "名称", IsBold = true)]
     public string Name { get; set; }
 
@@ -26,6 +27,13 @@ public class PosDto
     [ImporterHeader(Name = "编码")]
     [ExporterHeader(DisplayName = "编码", IsBold = true)]
     public string Code { get; set; }
+
+    /// <summary>
+    /// 类别
+    /// </summary>
+    [ImporterHeader(Name = "类别")]
+    [ExporterHeader(DisplayName = "类别", IsBold = true)]
+    public string Type { get; set; }
 
     /// <summary>
     /// 排序
@@ -45,7 +53,6 @@ public class PosDto
     /// 状态
     /// </summary>
     [ImporterHeader(Name = "状态")]
-    [Required(ErrorMessage = "状态不能为空")]
     [ValueMapping("启用", 1)]
     [ValueMapping("停用", 2)]
     [ExporterHeader(DisplayName = "状态", IsBold = true)]

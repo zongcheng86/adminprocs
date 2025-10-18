@@ -30,6 +30,13 @@ public partial class SysPos : EntityTenant
     public string? Code { get; set; }
 
     /// <summary>
+    /// 类别
+    /// </summary>
+    [SugarColumn(ColumnDescription = "类别", Length = 64)]
+    [MaxLength(64)]
+    public string? Type { get; set; }
+
+    /// <summary>
     /// 排序
     /// </summary>
     [SugarColumn(ColumnDescription = "排序", DefaultValue = "100")]

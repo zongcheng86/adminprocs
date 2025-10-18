@@ -111,6 +111,14 @@ export interface PagePosOutput {
     code?: string | null;
 
     /**
+     * 类别
+     *
+     * @type {string}
+     * @memberof PagePosOutput
+     */
+    type?: string | null;
+
+    /**
      * 排序
      *
      * @type {number}

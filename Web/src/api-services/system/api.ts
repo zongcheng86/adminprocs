@@ -12,9 +12,6 @@
  * Do not edit the class manually.
  */
 export * from './apis/apijsonapi';
-export * from './apis/llmchange-model-test-api';
-export * from './apis/llmtest-api';
-export * from './apis/sse-service-api';
 export * from './apis/sys-alipay-api';
 export * from './apis/sys-auth-api';
 export * from './apis/sys-cache-api';

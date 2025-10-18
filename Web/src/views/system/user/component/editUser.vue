@@ -71,7 +71,7 @@
 							<el-col :xs="24" :sm="12" :md="12" :lg="12" :xl="12" class="mb20">
 								<el-form-item :label="$t('message.list.jobTitle')">
 									<el-select v-model="state.ruleForm.posId" :placeholder="$t('message.list.jobTitle')" class="w100">
-										<el-option v-for="d in state.posData" :key="d.id" :label="d.name" :value="d.id" />
+										<el-option v-for="d in state.posData" :key="d.id" :label="d.name + '/' + d.type" :value="d.id" />
 									</el-select>
 								</el-form-item>
 							</el-col>
@@ -120,7 +120,7 @@
 										<el-col :xs="24" :sm="12" :md="12" :lg="12" :xl="12" class="mb20">
 											<el-form-item :label="$t('message.list.jobTitle')">
 												<el-select v-model="state.ruleForm.extOrgIdList[k].posId" :placeholder="$t('message.list.jobTitle')" class="w100">
-													<el-option v-for="d in state.posData" :key="d.id" :label="d.name" :value="d.id" />
+													<el-option v-for="d in state.posData" :key="d.id" :label="d.name + '/' + d.type" :value="d.id" />
 												</el-select>
 											</el-form-item>
 										</el-col>

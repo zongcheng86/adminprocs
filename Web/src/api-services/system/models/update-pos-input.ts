@@ -103,6 +103,14 @@ export interface UpdatePosInput {
     code?: string | null;
 
     /**
+     * 类别
+     *
+     * @type {string}
+     * @memberof UpdatePosInput
+     */
+    type?: string | null;
+
+    /**
      * 排序
      *
      * @type {number}

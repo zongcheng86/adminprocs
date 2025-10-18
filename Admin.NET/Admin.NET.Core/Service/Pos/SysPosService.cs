@@ -146,9 +146,15 @@ public class SysPosService : IDynamicApiController, ITransient
         if (res == null || res.Exception != null)
             throw Oops.Oh(res.Exception);
 
-        var importData = res.Data.ToList();
+        var posList = new List<SysPos>();
+        var importData = res.Data.ToList().GroupBy(u => new { u.Name, u.Type }).Select(u => u.First()).ToList(); // 以名称和类型除重
+        foreach (var item in importData)
+        {
+            if (string.IsNullOrWhiteSpace(item.Name)) continue;
+            posList.Add(item.Adapt<SysPos>());
+        }
         // 按照编码条件进行批量更新或者新增
-        await _sysPosRep.Context.Storageable(importData.Adapt<List<SysPos>>()).WhereColumns(u => u.Code).ExecuteCommandAsync();
+        await _sysPosRep.Context.Storageable(posList).WhereColumns(u => u.Code).ExecuteCommandAsync();
     }
 
     /// <summary>

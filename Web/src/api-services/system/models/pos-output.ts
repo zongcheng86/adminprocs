@@ -111,6 +111,14 @@ export interface PosOutput {
     code?: string | null;
 
     /**
+     * 类别
+     *
+     * @type {string}
+     * @memberof PosOutput
+     */
+    type?: string | null;
+
+    /**
      * 排序
      *
      * @type {number}

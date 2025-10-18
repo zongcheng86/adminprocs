@@ -19,6 +19,11 @@
 							<el-input v-model="state.ruleForm.code" :placeholder="$t('message.list.positionCode')" clearable />
 						</el-form-item>
 					</el-col>
+					<el-col :xs="24" :sm="24" :md="24" :lg="24" :xl="24" class="mb20">
+						<el-form-item :label="$t('message.list.positionType')">
+							<el-input v-model="state.ruleForm.type" :placeholder="$t('message.list.positionType')" clearable />
+						</el-form-item>
+					</el-col>
 					<el-col :xs="24" :sm="12" :md="12" :lg="12" :xl="12" class="mb20">
 						<el-form-item :label="$t('message.list.orderNo')">
 							<el-input-number v-model="state.ruleForm.orderNo" :placeholder="$t('message.list.orderNo')" class="w100" />

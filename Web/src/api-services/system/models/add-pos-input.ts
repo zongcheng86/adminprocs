@@ -103,6 +103,14 @@ export interface AddPosInput {
     code?: string | null;
 
     /**
+     * 类别
+     *
+     * @type {string}
+     * @memberof AddPosInput
+     */
+    type?: string | null;
+
+    /**
      * 排序
      *
      * @type {number}

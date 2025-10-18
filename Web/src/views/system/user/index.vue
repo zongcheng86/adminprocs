@@ -55,10 +55,10 @@
 							<el-empty :image-size="200" />
 						</template>
 						<template #row_avatar="{ row }">
-							<el-avatar :src="row.avatar" size="small"> {{ row.nickName?.slice(0, 1) ?? row.realName?.slice(0, 1) }} </el-avatar>
+							<el-avatar :src="row.avatar" size="small" :style="{ backgroundColor: row.sex == 1 ? '#409EFF' : '#F56C6C' }"> {{ row.nickName?.slice(0, 1) ?? row.realName?.slice(0, 1) }} </el-avatar>
 						</template>
 						<template #row_sex="{ row }">
-							<el-tag v-if="row.sex === 1" type="success"> {{ $t('message.list.male') }} </el-tag>
+							<el-tag v-if="row.sex === 1" type="primary"> {{ $t('message.list.male') }} </el-tag>
 							<el-tag v-else-if="row.sex === 2" type="danger"> {{ $t('message.list.female') }} </el-tag>
 							<el-tag v-else-if="row.sex === 0" type="info"> {{ $t('message.list.unknown') }} </el-tag>
 
