@@ -39,7 +39,7 @@ public class SqlSugarRepository<T> : SimpleClient<T>, ISqlSugarRepository<T> whe
             return;
 
         // 若请求头里面有租户Id
-        var tenantId = App.HttpContext?.Request.Headers.GetValue(ClaimConst.TenantId).ToString();
+        var tenantId = App.HttpContext?.Request.Headers[ClaimConst.TenantId].FirstOrDefault();
         if (tenantId == SqlSugarConst.MainConfigId) return;
 
         // 若未贴任何表特性或当前未登录或是默认租户Id，则返回默认库连接
