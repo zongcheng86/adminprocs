@@ -286,7 +286,7 @@ public class Startup : AppStartup
             //    Description = "Admin.NET 通用权限开发平台"
             //});
             // Swagger请求头租户参数过滤器
-            u.OperationFilter<SwaggerHeaderTenantFilter>();
+            //u.OperationFilter<SwaggerHeaderTenantFilter>();
         });
 
         // 将IP地址数据库文件完全加载到内存，提升查询速度（以空间换时间，内存将会增加60-70M）
