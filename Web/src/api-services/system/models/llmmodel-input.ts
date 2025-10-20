@@ -12,7 +12,27 @@
  * Do not edit the class manually.
  */
 
-export * from "./api";
-export * from "./configuration";
-export * from "./models";
+ /**
+ * LLM模型输入  用途：切换模型
+ *
+ * @export
+ * @interface LLMModelInput
+ */
+export interface LLMModelInput {
 
+    /**
+     * 产品名称
+     *
+     * @type {string}
+     * @memberof LLMModelInput
+     */
+    productName?: string | null;
+
+    /**
+     * 模型ID
+     *
+     * @type {string}
+     * @memberof LLMModelInput
+     */
+    modelId?: string | null;
+}

@@ -277,6 +277,16 @@ public class Startup : AppStartup
                 Format = "date-time",
                 Example = new Microsoft.OpenApi.Any.OpenApiString(DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss"))
             });
+
+            //// 确保生成的文档包含 OpenAPI 版本字段
+            //u.SwaggerDoc("v1", new Microsoft.OpenApi.Models.OpenApiInfo
+            //{
+            //    Version = "v1",
+            //    Title = "Admin.NET API",
+            //    Description = "Admin.NET 通用权限开发平台"
+            //});
+            // Swagger请求头租户参数过滤器
+            u.OperationFilter<SwaggerHeaderTenantFilter>();
         });
 
         // 将IP地址数据库文件完全加载到内存，提升查询速度（以空间换时间，内存将会增加60-70M）
