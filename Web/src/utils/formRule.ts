@@ -11,7 +11,7 @@ export function useFormRulePresets() {
 		message: `${label}为必填项`,
 		trigger,
 	});
-
+	//TODO 如果数据发生变化，自动触发验证取消错误标记
 	const requiredIf = (required?: boolean, label = '此项', trigger: FormItemRule['trigger'] = TRIGGER_BLUR): FormItemRule => ({
 		required: required ?? false,
 		message: `${label}为必填项`,
@@ -69,8 +69,7 @@ export function useFormRulePresets() {
 		},
 	});
 
-	const phone = () => pattern(/^1[3,4,5,6,7,8,9][0-9]{9}$/, '请输入有效的手机号');
-
+	const phone = () => pattern(/^(1[3-9]\d{9})$|^(0\d{2,3}[- ]?\d{7,8})$|^(\(\d{3,4}\)\d{7,8})$/, '请输入有效的手机号或固定电话');
 	const idCard = () =>
 		validator((value) => {
 			if (!value) return true; // 如果为空，让required规则处理

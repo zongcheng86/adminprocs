@@ -505,6 +505,26 @@ const updateValue = (newValue: any) => {
 };
 
 /**
+ * 单选框支持取消选择
+ * @function
+ * @param {any} newValue - 新值
+ */
+const radioClick = (newValue: any) => {
+	if (newValue === state.value) {
+		state.value = null;
+		newValue = undefined;
+	} else {
+		state.value = newValue;
+	}
+
+	console.log('[g-sys-dict] 更新值:', newValue);
+
+	state.value = newValue;
+	emit('update:modelValue', newValue);
+	emit('change', state.value, currentDictItems, state.dictData);
+};
+
+/**
  * 确保标签类型存在
  * @function
  * @param {DictItem} item - 字典项
@@ -616,8 +636,8 @@ watch(() => [userStore.dictList, userStore.constList, props.data, state], initDa
 	</el-checkbox-group>
 
 	<!-- 渲染单选框 -->
-	<el-radio-group v-else-if="props.renderAs === 'radio'" v-model="state.value" v-bind="$attrs" @change="updateValue">
-		<el-radio v-for="(item, index) in formattedDictData" :key="index" :value="item.value">
+	<el-radio-group v-else-if="props.renderAs === 'radio'" v-model="state.value" v-bind="$attrs">
+		<el-radio v-for="(item, index) in formattedDictData" :key="index" :value="item.value" @click.prevent="radioClick(item.value)">
 			{{ getDisplayText(item) }}
 		</el-radio>
 		<slot />

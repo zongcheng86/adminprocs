@@ -361,6 +361,7 @@ export function verifyCarNum(val: string) {
  * 解析身份证
  */
 export function judgementIdCard(idCard: string) {
+	if (!idCard?.trim()) return null;
 	let entity = {} as any;
 	let currentDate = new Date();
 	let yearNow = currentDate.getFullYear();
