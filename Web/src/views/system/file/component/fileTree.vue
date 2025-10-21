@@ -40,6 +40,7 @@
 					:show-checkbox="state.isShowCheckbox"
 					default-expand-all
 					highlight-current
+					:expand-on-click-node="false"
 					:check-strictly="!state.strictly"
 				>
 					<template #default="{ node }">
