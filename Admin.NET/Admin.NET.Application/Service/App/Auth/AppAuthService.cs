@@ -9,7 +9,6 @@ using Furion.DataValidation;
 using Lazy.Captcha.Core;
 using Microsoft.AspNetCore.Http;
 using Yitter.IdGenerator;
-using static SKIT.FlurlHttpClient.Wechat.TenpayV3.Models.QueryMarketingMemberCardOpenCardsResponse.Types.Card.Types;
 
 namespace Admin.NET.Application.Service.App;
 

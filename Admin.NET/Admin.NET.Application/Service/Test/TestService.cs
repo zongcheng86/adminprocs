@@ -15,7 +15,7 @@ namespace Admin.NET.Application;
 /// 测试服务
 /// </summary>
 [ApiDescriptionSettings(ApplicationConst.GroupName, Order = 100, Description = "测试服务")]
-public class TestService : IDynamicApiController
+public class TestService : IDynamicApiController, ITransient
 {
     private readonly UserManager _userManager;
     private readonly IEventPublisher _eventPublisher;
@@ -56,7 +56,7 @@ public class TestService : IDynamicApiController
         //L.SetCulture("en-US", true);
         var cultureName = L.GetSelectCulture().Culture.Name;
 
-        //throw Oops.Oh("上传");        
+        //throw Oops.Oh("上传");
         return L.Text["上传"];
     }
 

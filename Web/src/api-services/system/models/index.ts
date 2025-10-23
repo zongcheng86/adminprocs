@@ -310,7 +310,6 @@ export * from './job-trigger-input';
 export * from './join-config';
 export * from './join-config-table-column';
 export * from './key-value-pair-string-string';
-export * from './llmmodel-input';
 export * from './layout-kind';
 export * from './list-schedule-input';
 export * from './log-input';

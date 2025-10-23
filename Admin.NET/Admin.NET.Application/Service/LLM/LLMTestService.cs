@@ -6,7 +6,7 @@
 
 namespace Admin.NET.Application.Service.LLM;
 
-[ApiDescriptionSettings(Name = "LLMTest", Description = "LLM测试,不可以切换模型")]
+[ApiDescriptionSettings(ApplicationConst.GroupName, Order = 100, Description = "LLM测试，不可切换模型")]
 public class LLMTestService : IDynamicApiController, ITransient
 {
     private readonly Kernel _kernel;

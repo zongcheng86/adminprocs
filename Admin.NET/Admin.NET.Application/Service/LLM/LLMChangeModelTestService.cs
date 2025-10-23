@@ -8,7 +8,7 @@ using Admin.NET.Plugin.Ai;
 
 namespace Admin.NET.Application.Service.LLM;
 
-[ApiDescriptionSettings(Name = "LLMChangeModelTest", Description = "LLM测试,可以切换模型")]
+[ApiDescriptionSettings(ApplicationConst.GroupName, Order = 100, Description = "LLM测试,可以切换模型")]
 public class LLMChangeModelTestService : IDynamicApiController, ITransient
 {
     private readonly ILLMFactory _llmFactory;
