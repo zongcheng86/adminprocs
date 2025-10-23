@@ -122,7 +122,7 @@ import { languageList, getCountryCode } from '/@/i18n';
 import '/node_modules/flag-icons/css/flag-icons.min.css';
 
 import { clearAccessTokens, getAPI } from '/@/utils/axios-utils';
-import { SysAuthApi, SysNoticeApi, SysUpgradeApi, SysUserApi } from '/@/api-services/system/api';
+import { SysAuthApi, SysCommonApi, SysNoticeApi, SysUpgradeApi, SysUserApi } from '/@/api-services/system/api';
 
 // 引入组件
 const UserNews = defineAsyncComponent(() => import('/@/layout/navBars/topBar/userNews.vue'));
@@ -246,7 +246,7 @@ const onComponentSizeChange = (size: string) => {
 };
 
 // 语言切换
-const onLanguageChange = (lang: string) => {
+const onLanguageChange = async (lang: string) => {
 	Local.remove('themeConfig');
 	themeConfig.value.globalI18n = lang;
 	Local.set('themeConfig', themeConfig.value);
@@ -258,6 +258,8 @@ const onLanguageChange = (lang: string) => {
 
 	if (lang == 'en') window.$changeLang('en');
 	else window.$changeLang('zhcn');
+
+	await getAPI(SysCommonApi).apiSysCommonSetCulturePost(lang);
 };
 
 // 聊天点击

@@ -4,6 +4,7 @@
 //
 // 不得利用本项目从事危害国家安全、扰乱社会秩序、侵犯他人合法权益等法律法规禁止的活动！任何基于本项目二次开发而产生的一切法律纠纷和责任，我们不承担任何责任！
 
+using Furion.Localization;
 using Hardware.Info;
 using Microsoft.AspNetCore.Mvc.ApiExplorer;
 using Microsoft.AspNetCore.Mvc.Controllers;
@@ -19,14 +20,33 @@ public class SysCommonService : IDynamicApiController, ITransient
     private readonly IApiDescriptionGroupCollectionProvider _apiProvider;
     private readonly SysCacheService _sysCacheService;
     private readonly IHttpRemoteService _httpRemoteService;
+    private readonly IHttpContextAccessor _httpContextAccessor;
 
     public SysCommonService(IApiDescriptionGroupCollectionProvider apiProvider,
         SysCacheService sysCacheService,
-        IHttpRemoteService httpRemoteService)
+        IHttpRemoteService httpRemoteService,
+        IHttpContextAccessor httpContextAccessor)
     {
         _apiProvider = apiProvider;
         _sysCacheService = sysCacheService;
         _httpRemoteService = httpRemoteService;
+        _httpContextAccessor = httpContextAccessor;
+    }
+
+    /// <summary>
+    /// 切换多语言 🔖
+    /// </summary>
+    /// <param name="culture">区域码</param>
+    [DisplayName("切换多语言")]
+    public void SetCulture([FromQuery] string culture)
+    {
+        if (string.IsNullOrWhiteSpace(culture))
+            culture = _httpContextAccessor.HttpContext.Request.Cookies[".AspNetCore.Culture"];
+
+        if (!L.GetCultures().ContainsKey(culture))
+            culture = L.GetDefaultCulture().Name;
+
+        L.SetCulture(culture, true);
     }
 
     /// <summary>

@@ -45,14 +45,6 @@ export interface SysFileUploadFileBody {
     fileAlias?: string;
 
     /**
-     * 是否公开
-     *
-     * @type {boolean}
-     * @memberof SysFileUploadFileBody
-     */
-    isPublic?: boolean;
-
-    /**
      * 允许格式：.jpeg.jpg.png.bmp.gif.tif
      *
      * @type {string}

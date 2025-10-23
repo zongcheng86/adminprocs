@@ -61,14 +61,6 @@ export interface UploadFileFromBase64Input {
     fileAlias?: string | null;
 
     /**
-     * 是否公开
-     *
-     * @type {boolean}
-     * @memberof UploadFileFromBase64Input
-     */
-    isPublic?: boolean;
-
-    /**
      * 业务Id
      *
      * @type {number}

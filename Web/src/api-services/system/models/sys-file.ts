@@ -205,14 +205,6 @@ export interface SysFile {
     fileAlias?: string | null;
 
     /**
-     * 是否公开
-     *
-     * @type {boolean}
-     * @memberof SysFile
-     */
-    isPublic?: boolean;
-
-    /**
      * 业务数据Id
      *
      * @type {number}
