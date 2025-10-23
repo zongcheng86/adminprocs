@@ -468,7 +468,7 @@ public class SysFileService : IDynamicApiController, ITransient
     /// <param name="dataId"></param>
     /// <returns></returns>
     [NonAction]
-    public async Task DeteleFileByDataId(long dataId)
+    public async Task DeleteFileByDataId(long dataId)
     {
         // 删除冗余无效的物理文件
         var tmpFiles = await _sysFileRep.GetListAsync(u => u.DataId == dataId);

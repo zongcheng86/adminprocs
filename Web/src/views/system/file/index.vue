@@ -99,11 +99,6 @@
 							<el-option label="相关文件" value="相关文件" />
 							<el-option label="归档文件" value="归档文件" />
 						</el-select>
-						是否公开：
-						<el-radio-group v-model="state.isPublic" style="margin-bottom: 10px">
-							<el-radio :value="false">否</el-radio>
-							<el-radio :value="true">是</el-radio>
-						</el-radio-group>
 
 						<el-upload ref="uploadRef" drag :auto-upload="false" :file-list="state.fileList" action :on-change="handleChange" accept=".jpg,.png,.bmp,.gif,.txt,.xml,.pdf,.xlsx,.docx">
 							<el-icon class="el-icon--upload">
@@ -195,7 +190,6 @@ const state = reactive({
 	pdfUrl: '',
 	fileName: '',
 	fileType: '相关文件',
-	isPublic: false,
 	previewList: [] as string[],
 });
 
@@ -270,7 +264,6 @@ const resetQuery = async () => {
 const showUpload = () => {
 	state.fileList = [];
 	state.visible = true;
-	state.isPublic = true;
 };
 
 // 通过onChanne方法获得文件列表
@@ -282,10 +275,10 @@ const handleChange = (file: any, fileList: []) => {
 const handleUpload = async () => {
 	if (state.fileList.length < 1) return;
 	// // 单文件上传
-	// await getAPI(SysFileApi).apiSysFileUploadFilePostForm(state.fileList[0].raw, state.fileType, '', state.isPublic);
+	// await getAPI(SysFileApi).apiSysFileUploadFilePostForm(state.fileList[0].raw, state.fileType);
 	// 多文件上传
 	var files = state.fileList.map((file: any) => file.raw);
-	await getAPI(SysFileApi).apiSysFileUploadFilesPostForm(files, state.fileType, '', state.isPublic);
+	await getAPI(SysFileApi).apiSysFileUploadFilesPostForm(files, state.fileType);
 	handleQuery();
 	ElMessage.success('上传成功');
 	state.visible = false;

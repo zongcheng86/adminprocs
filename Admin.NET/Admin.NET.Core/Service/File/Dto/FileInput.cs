@@ -96,11 +96,6 @@ public class UploadFileFromBase64Input
     public string FileAlias { get; set; }
 
     /// <summary>
-    /// 是否公开
-    /// </summary>
-    public bool IsPublic { get; set; } = false;
-
-    /// <summary>
     /// 业务Id
     /// </summary>
     public long? DataId { get; set; }
@@ -126,11 +121,6 @@ public class BaseUploadFileInput
     /// </summary>
     /// <example></example>
     public string FileAlias { get; set; }
-
-    /// <summary>
-    /// 是否公开
-    /// </summary>
-    public bool IsPublic { get; set; } = false;
 
     /// <summary>
     /// 允许格式：.jpeg.jpg.png.bmp.gif.tif

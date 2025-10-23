@@ -97,11 +97,11 @@ public partial class SysFile : EntityTenantBaseData
     [MaxLength(128)]
     public string? FileAlias { get; set; }
 
-    /// <summary>
-    /// 是否公开
-    /// </summary>
-    [SugarColumn(ColumnDescription = "是否公开")]
-    public virtual bool IsPublic { get; set; } = false;
+    ///// <summary>
+    ///// 是否公开
+    ///// </summary>
+    //[SugarColumn(ColumnDescription = "是否公开")]
+    //public virtual bool IsPublic { get; set; } = false;
 
     /// <summary>
     /// 业务数据Id
