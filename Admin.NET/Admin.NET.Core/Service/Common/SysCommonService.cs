@@ -20,17 +20,14 @@ public class SysCommonService : IDynamicApiController, ITransient
     private readonly IApiDescriptionGroupCollectionProvider _apiProvider;
     private readonly SysCacheService _sysCacheService;
     private readonly IHttpRemoteService _httpRemoteService;
-    private readonly IHttpContextAccessor _httpContextAccessor;
 
     public SysCommonService(IApiDescriptionGroupCollectionProvider apiProvider,
         SysCacheService sysCacheService,
-        IHttpRemoteService httpRemoteService,
-        IHttpContextAccessor httpContextAccessor)
+        IHttpRemoteService httpRemoteService)
     {
         _apiProvider = apiProvider;
         _sysCacheService = sysCacheService;
         _httpRemoteService = httpRemoteService;
-        _httpContextAccessor = httpContextAccessor;
     }
 
     /// <summary>
@@ -41,7 +38,7 @@ public class SysCommonService : IDynamicApiController, ITransient
     public void SetCulture([FromQuery] string culture)
     {
         if (string.IsNullOrWhiteSpace(culture))
-            culture = _httpContextAccessor.HttpContext.Request.Cookies[".AspNetCore.Culture"];
+            culture = App.HttpContext.Request.Query["culture"]; // _httpContextAccessor.HttpContext.Request.Cookies[".AspNetCore.Culture"];
 
         if (!L.GetCultures().ContainsKey(culture))
             culture = L.GetDefaultCulture().Name;
