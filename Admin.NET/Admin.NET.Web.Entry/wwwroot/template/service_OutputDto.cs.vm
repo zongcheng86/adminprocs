@@ -24,12 +24,13 @@ public class Page@(@Model.ClassName)Output
 if (column.IsForeignKey)
 {
     @:public @column.NullableNetType @column.PropertyName { get; set; }
+    if (column.LeftJoinPropertyName != "CreateOrgName") {
     @:
     @:/// <summary>
     @:/// @(column.ColumnComment) 描述
     @:/// </summary>
     @:public string @(column.LeftJoinPropertyName) { get; set; }
-
+    }
 } else if (column.IsUpload) {
     @:public @column.NullableNetType @column.PropertyName { get; set; }
     @:
