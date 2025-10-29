@@ -85,6 +85,7 @@ public class SysUserService : IDynamicApiController, ITransient
             .WhereIF(!string.IsNullOrWhiteSpace(input.RealName), u => u.RealName.Contains(input.RealName))
             .WhereIF(!string.IsNullOrWhiteSpace(input.PosName), (u, a, b) => b.Name.Contains(input.PosName))
             .WhereIF(!string.IsNullOrWhiteSpace(input.Phone), u => u.Phone.Contains(input.Phone))
+            .WhereIF(!string.IsNullOrWhiteSpace(input.Keyword), (u, a, b) => u.Account.Contains(input.Keyword) || u.RealName.Contains(input.Keyword) || b.Name.Contains(input.Keyword) || u.Phone.Contains(input.Keyword) || u.Remark.Contains(input.Keyword))
             .OrderBy(u => new { u.OrderNo, u.Id })
             .Select((u, a, b) => new UserOutput
             {

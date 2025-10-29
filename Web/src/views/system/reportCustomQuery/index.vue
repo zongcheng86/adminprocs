@@ -16,7 +16,7 @@
 								<div v-for="(selectConfig, index) in state.dbConfigs" :key="index" class="config-item-db">
 									<div class="config-item-left" style="flex: 1">
 										<span>表名</span>
-										<el-select v-model="selectConfig.selectedTables" @change="(val: string) => onTableChange(val, selectConfig)">
+										<el-select v-model="selectConfig.selectedTables" filterable @change="(val: string) => onTableChange(val, selectConfig)">
 											<el-option v-for="item in state.dbTables" :key="item.name" :label="`${item.description ? item.description : ''}[${item.name}]`" :value="item.name" />
 										</el-select>
 									</div>
@@ -59,11 +59,11 @@
 												<el-option label="内连接" value="INNER JOIN" />
 											</el-select>
 											<!-- 左表选择项 -->
-											<el-select v-model="joinConfig.leftTable" style="flex: 1; margin-left: 10px">
+											<el-select v-model="joinConfig.leftTable" filterable style="flex: 1; margin-left: 10px">
 												<el-option v-for="item in state.dbTables" :key="item.name" :label="`${item.description ? item.description : ''}[${item.name}]`" :value="item.name" />
 											</el-select>
 											<!-- 右表选择项 -->
-											<el-select v-model="joinConfig.rightTable" style="flex: 1; margin-left: 10px">
+											<el-select v-model="joinConfig.rightTable" filterable style="flex: 1; margin-left: 10px">
 												<el-option v-for="item in state.dbTables" :key="item.name" :label="`${item.description ? item.description : ''}[${item.name}]`" :value="item.name" />
 											</el-select>
 											<!-- 操作按钮：增加和删除 -->
@@ -75,7 +75,7 @@
 										<div class="config-item-right" v-if="joinConfig.tableColumns.length > 0">
 											<div v-for="(item, kindex) in joinConfig.tableColumns" :key="kindex" class="config-item-right-item">
 												<!-- 左表字段下拉框 -->
-												<el-select v-model="item.leftTableColumn" @visible-change="(visible: boolean) => visible && getJoinTableColumns(joinConfig.leftTable, true, index)">
+												<el-select v-model="item.leftTableColumn" filterable @visible-change="(visible: boolean) => visible && getJoinTableColumns(joinConfig.leftTable, true, index)">
 													<el-option
 														v-for="column in joinConfig.leftTableColumns"
 														:key="column.dbColumnName"
@@ -86,6 +86,7 @@
 												<!-- 右表字段下拉框 -->
 												<el-select
 													v-model="item.rightTableColumn"
+													filterable
 													style="margin-left: 10px"
 													@visible-change="(visible: boolean) => visible && getJoinTableColumns(joinConfig.rightTable, false, index)"
 												>
@@ -123,11 +124,11 @@
 										<el-option label="或" value="OR" />
 									</el-select>
 									<!-- 表选择项 -->
-									<el-select v-model="condition.table" @change="changeWhereTable(condition)" style="width: 400px">
+									<el-select v-model="condition.table" filterable @change="changeWhereTable(condition)" style="width: 400px">
 										<el-option v-for="item in state.dbTables" :key="item.name" :label="`${item.description ? item.description : ''}[${item.name}]`" :value="item.name" />
 									</el-select>
 									<!-- 列选择项 -->
-									<el-select v-model="condition.column" style="width: 400px" @change="changeWhereColumn(condition)">
+									<el-select v-model="condition.column" filterable @change="changeWhereColumn(condition)" style="width: 400px">
 										<el-option
 											v-for="column in condition.columns"
 											:key="column.dbColumnName"
@@ -174,11 +175,11 @@
 							<div class="config-container">
 								<div v-for="(sortCondition, index) in state.orderConfigs" :key="index" class="config-item">
 									<!-- 表选择项 -->
-									<el-select v-model="sortCondition.table" @change="changeWhereTable(sortCondition)">
+									<el-select v-model="sortCondition.table" filterable @change="changeWhereTable(sortCondition)">
 										<el-option v-for="item in state.dbTables" :key="item.name" :label="`${item.description ? item.description : ''}[${item.name}]`" :value="item.name" />
 									</el-select>
 									<!-- 列选择项 -->
-									<el-select v-model="sortCondition.column">
+									<el-select v-model="sortCondition.column" filterable>
 										<el-option
 											v-for="column in sortCondition.columns"
 											:key="column.dbColumnName"
