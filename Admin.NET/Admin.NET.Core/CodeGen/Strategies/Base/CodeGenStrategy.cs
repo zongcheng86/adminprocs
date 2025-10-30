@@ -48,7 +48,7 @@ public abstract class CodeGenStrategy<T> : ICodeGenStrategy
                 builder.AddUsing("System.Linq");
                 builder.AddUsing(nameSpace);
             });
-            template.Name = template.Name.Replace(".vm", "");
+            // template.Name = template.Name.Replace(".vm", "");
             return template;
         }
         catch (Exception ex)
