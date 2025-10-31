@@ -282,32 +282,35 @@ public class SysFileService : IDynamicApiController, ITransient
     public async Task<SysFile> UploadFile([FromForm] UploadFileInput input, [BindNever] string targetPath = "")
     {
         if (input.File == null || input.File.Length <= 0) throw Oops.Oh(ErrorCodeEnum.D8000);
-
         if (input.File.FileName.IndexOfAny(Path.GetInvalidFileNameChars()) >= 0) throw Oops.Oh(ErrorCodeEnum.D8005);
 
-        // 判断是否重复上传的文件
-        var sizeKb = input.File.Length / 1024; // 大小KB
-        var fileMd5 = string.Empty;
+        // 验证文件类型
+        if (!_uploadOptions.ContentType.Contains(input.File.ContentType)) throw Oops.Oh(ErrorCodeEnum.D8001, input.File.ContentType);
+
+        // 验证文件大小
+        var sizeKb = input.File.Length / 1024; // 文件大小KB
+        if (sizeKb > _uploadOptions.MaxSize) throw Oops.Oh($"{ErrorCodeEnum.D8002}，允许最大：{_uploadOptions.MaxSize}KB");
+
         // 计算文件MD5（长度为32的固定字符串）
+        var fileMd5 = string.Empty;
         await using (var fileStream = input.File.OpenReadStream())
         {
             byte[] bsFile = new byte[fileStream.Length];
             _ = fileStream.Read(bsFile, 0, bsFile.Length);
             fileMd5 = MD5Encryption.Encrypt(bsFile);
         }
+        // 是否允许重复上传同一文件
+        if (!input.AllowRepeat)
+        {
+            var sysFile = await _sysFileRep.GetFirstAsync(u => u.FileMd5 == fileMd5 && u.SizeKb == sizeKb);
+            if (sysFile != null) throw Oops.Oh(ErrorCodeEnum.D8004);
+        }
+        // 根据文件MD5判断是否是同一文件
         if (_uploadOptions.EnableMd5)
         {
-            // Mysql8 中如果使用了 utf8mb4_general_ci 之外的编码会出错，尽量避免在条件里使用.ToString()
-            // 因为 Squsugar 并不是把变量转换为字符串来构造SQL语句，而是构造了CAST(123 AS CHAR)这样的语句，这样这个返回值是utf8mb4_general_ci，所以容易出错。
             var sysFile = await _sysFileRep.GetFirstAsync(u => u.FileMd5 == fileMd5 && u.SizeKb == sizeKb);
             if (sysFile != null) return sysFile;
         }
-
-        // 验证文件类型
-        if (!_uploadOptions.ContentType.Contains(input.File.ContentType)) throw Oops.Oh(ErrorCodeEnum.D8001, input.File.ContentType);
-
-        // 验证文件大小
-        if (sizeKb > _uploadOptions.MaxSize) throw Oops.Oh($"{ErrorCodeEnum.D8002}，允许最大：{_uploadOptions.MaxSize}KB");
 
         // 获取文件后缀
         var suffix = Path.GetExtension(input.File.FileName).ToLower();

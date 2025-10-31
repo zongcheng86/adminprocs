@@ -139,4 +139,11 @@ public class BaseUploadFileInput
     [Newtonsoft.Json.JsonIgnore]
     [System.Text.Json.Serialization.JsonIgnore]
     public long UserId { get; set; }
+
+    /// <summary>
+    /// 是否允许重复上传同一文件
+    /// </summary>
+    [Newtonsoft.Json.JsonIgnore]
+    [System.Text.Json.Serialization.JsonIgnore]
+    public bool AllowRepeat { get; set; } = true;
 }
