@@ -97,14 +97,17 @@ public class SysOrgService : IDynamicApiController, ITransient
     /// <summary>
     /// 获取指定层级机构子树 🔖
     /// </summary>
-    /// <param name="pid"></param>
+    /// <param name="id"></param>
     /// <param name="level"></param>
     /// <returns></returns>
     [DisplayName("获取指定层级机构子树")]
-    public async Task<List<SysOrg>> GetChildTree(long pid, int level)
+    public async Task<List<SysOrg>> GetChildTree(long id, int level)
     {
         var iSugarQueryable = _sysOrgRep.AsQueryable().OrderBy(u => new { u.OrderNo });
-        return await iSugarQueryable.Where(u => u.Level < level).ToChildListAsync(u => u.Pid, pid, true);
+        var childList = await iSugarQueryable.Where(u => u.Level < level).ToChildListAsync(u => u.Pid, id);
+        var childIds = childList.Select(u => u.Id).Cast<object>().ToArray();
+        var sysOrg = await _sysOrgRep.GetByIdAsync(_userManager.OrgId);
+        return await iSugarQueryable.Where(u => u.Level < level).ToTreeAsync(u => u.Children, u => u.Pid, sysOrg.Pid, childIds);
     }
 
     /// <summary>

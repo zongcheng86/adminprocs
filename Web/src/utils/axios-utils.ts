@@ -103,21 +103,17 @@ axiosInstance.interceptors.request.use(
 // axios 响应拦截
 axiosInstance.interceptors.response.use(
 	(res) => {
-		// 获取状态码和返回数据
-		var status = res.status;
-		var serve = res.data;
-
 		// 处理 401
-		if (status === 401) {
+		if (res.status === 401) {
 			clearAccessTokens();
 		}
-
 		// 处理未进行规范化处理的
-		if (status >= 400) {
+		else if (res.status >= 400) {
 			throw new Error(res.statusText || 'Request Error.');
 		}
 
 		// 处理规范化结果错误
+		var serve = res.data;
 		if (serve && serve.hasOwnProperty('errors') && serve.errors) {
 			throw new Error(JSON.stringify(serve.errors || 'Request Error.'));
 		}
