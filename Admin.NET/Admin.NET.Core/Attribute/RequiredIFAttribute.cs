@@ -82,9 +82,8 @@ public sealed class RequiredIFAttribute(
     /// <summary>
     /// 判断是否需要进行验证
     /// </summary>
-    /// <param name="targetValue"></param>
-    /// <param name="dictAttr"></param>
-    /// <returns></returns>
+    /// <param name="targetValue">依赖属性的值</param>
+    /// <returns>是否需要验证</returns>
     private bool ShouldValidate(object targetValue, DictAttribute dictAttr)
     {
         switch (Comparison)
@@ -101,6 +100,9 @@ public sealed class RequiredIFAttribute(
             case Operator.LessThanOrEqual:
             case Operator.Contains:
             case Operator.NotContains:
+                // 如果为空且不包含则不进行比较
+                if (targetValue == null && Comparison == Operator.NotContains)
+                    return false;
                 // 多选字典
                 if (dictAttr != null && targetValue is string targetString && targetString.Contains(','))
                 {

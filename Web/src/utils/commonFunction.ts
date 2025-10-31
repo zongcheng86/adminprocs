@@ -99,6 +99,13 @@ export default function () {
 			ElMessage.error('获取失败');
 		}
 	};
+	// 处理条件字段清空
+	const handleConditionalClear = (condition: boolean, fieldValue: any, clearValue: any = undefined) => {
+		if (condition) {
+			return clearValue;
+		}
+		return fieldValue;
+	};
 	return {
 		percentFormat,
 		dateFormatYMD,
@@ -113,5 +120,6 @@ export default function () {
 		getEnumDesc,
 		appendQueryParams,
 		getNameAbbr,
+		handleConditionalClear,
 	};
 }

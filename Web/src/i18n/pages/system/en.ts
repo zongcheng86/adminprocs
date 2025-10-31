@@ -271,6 +271,7 @@ export default {
 		typeRequired: 'Type is required',
 		contentRequired: 'Content is required',
 		positionCode: 'Position Code',
+		positionType: 'Position Type',
 		staffDetails: 'Staff Details',
 		addPosition: 'Add Position',
 		editPosition: 'Edit Position',

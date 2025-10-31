@@ -287,18 +287,21 @@ const changeTreePropertyName = (item: any, type: string) => {
 const openDialog = async (row: any) => {
 	store.enabledWatch = !!row?.id;
 
+	let scene = 1000 as any;
 	try {
 		state.loading = true;
 		state.activeTab = '0';
 		ruleFormRef.value?.resetFields();
-		state.title = (row.id ? '编辑' : '添加') + '代码生成';
-		store.ruleForm = row?.id ? await store.getDetail(row.id) : row;
+		state.title = (row.id ? '编辑' : '新增') + '代码生成';
+		store.ruleForm = row?.id ? await store.getDetail(row.id) : JSON.parse(JSON.stringify(row));
+		scene = store.ruleForm.scene;
+		store.ruleForm.scene = undefined;
 		store.ruleForm.nameSpace ??= store.namespaceList?.[0] as any;
 		state.isShowDialog = true;
 	} finally {
-		nextTick(() => {
+		await nextTick(() => {
 			store.enabledWatch = true;
-			// store.ruleForm.scene ??= 1000;
+			store.ruleForm.scene = scene;
 		});
 		state.loading = false;
 	}

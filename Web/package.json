@@ -82,7 +82,7 @@
 		"vue-signature-pad": "^3.0.2",
 		"vue3-tree-org": "^4.2.2",
 		"vxe-pc-ui": "^4.10.12",
-		"vxe-table": "^4.17.5",
+		"vxe-table": "^4.17.6",
 		"xe-utils": "^3.7.9",
 		"xlsx-js-style": "^1.2.0"
 	},

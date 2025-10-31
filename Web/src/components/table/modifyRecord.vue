@@ -6,7 +6,7 @@
 			</el-text>
 		</template>
 		<el-descriptions direction="vertical" :column="2" border>
-			<el-descriptions-item width="140">
+			<el-descriptions-item width="140" v-if="'createUserName' in props.data">
 				<template #label>
 					<el-text truncated class="one-line">
 						<el-icon><ele-UserFilled /></el-icon>{{ t('message.list.creator') }}
@@ -14,7 +14,7 @@
 				</template>
 				<el-tag>{{ props.data.createUserName ?? t('message.list.none') }}</el-tag>
 			</el-descriptions-item>
-			<el-descriptions-item>
+			<el-descriptions-item v-if="'createTime' in props.data">
 				<template #label>
 					<el-text truncated class="one-line">
 						<el-icon><ele-Calendar /></el-icon>{{ t('message.list.createTime') }}
@@ -22,7 +22,7 @@
 				</template>
 				<el-tag>{{ props.data.createTime ?? t('message.list.none') }}</el-tag>
 			</el-descriptions-item>
-			<el-descriptions-item>
+			<el-descriptions-item v-if="'updateUserName' in props.data">
 				<template #label>
 					<el-text truncated class="one-line">
 						<el-icon><ele-UserFilled /></el-icon>{{ t('message.list.modifier') }}
@@ -30,7 +30,7 @@
 				</template>
 				<el-tag>{{ props.data.updateUserName ?? t('message.list.none') }}</el-tag>
 			</el-descriptions-item>
-			<el-descriptions-item>
+			<el-descriptions-item v-if="'updateTime' in props.data">
 				<template #label>
 					<el-text truncated class="one-line">
 						<el-icon><ele-Calendar /></el-icon>{{ t('message.list.modifyTime') }}
@@ -39,7 +39,7 @@
 				<el-tag>{{ props.data.updateTime ?? t('message.list.none') }}</el-tag>
 			</el-descriptions-item>
 
-			<el-descriptions-item>
+			<el-descriptions-item v-if="'createOrgName' in props.data">
 				<template #label>
 					<el-text truncated class="one-line">
 						<el-icon><ele-OfficeBuilding /></el-icon>{{ t('message.list.organizationName') }}
@@ -47,7 +47,7 @@
 				</template>
 				<el-tag>{{ props.data.createOrgName ?? t('message.list.none') }}</el-tag>
 			</el-descriptions-item>
-			<el-descriptions-item>
+			<el-descriptions-item v-if="'tenantId' in props.data">
 				<template #label>
 					<el-text truncated class="one-line">
 						<el-icon><ele-School /></el-icon>{{ t('message.list.tenantName') }}
@@ -77,7 +77,7 @@ const props = defineProps<{
 }>();
 </script>
 
-<style lang="scss" scoped>
+<style scoped lang="scss">
 .one-line {
 	width: 120px;
 	display: inline-block;

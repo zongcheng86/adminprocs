@@ -45,7 +45,7 @@
 						</el-row>
 					</el-descriptions-item>
 					<el-descriptions-item :span="3" label="请求体" class-name="row-line">
-						<c :data="data.requestBody" showLength showIcon showLineNumber showSelectController />
+						<vue-json-pretty :data="data.requestBody" showLength showIcon showLineNumber showSelectController />
 						<el-button @click="comFunc.copyText(JSON.stringify(data.requestBody))" v-if="data.requestBody" style="float: right" icon="ele-CopyDocument" />
 					</el-descriptions-item>
 					<el-descriptions-item :span="3" label="请求明文" class-name="row-line" v-if="data.requestBodyPlaintext">

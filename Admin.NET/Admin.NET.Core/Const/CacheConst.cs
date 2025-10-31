@@ -145,4 +145,9 @@ public class CacheConst
     /// 定时任务分布式锁缓存
     /// </summary>
     public const string KeyDisLockJob = "dis_lock_job:";
+
+    /// <summary>
+    /// 代码生成表列表缓存
+    /// </summary>
+    public const string KeyCodeGenTableList = "code_gen_table_list:";
 }

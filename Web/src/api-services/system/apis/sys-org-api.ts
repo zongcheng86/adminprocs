@@ -79,22 +79,22 @@ export const SysOrgApiAxiosParamCreator = function (configuration?: Configuratio
         /**
          * 
          * @summary 获取指定层级机构子树 🔖
-         * @param {number} pid 
+         * @param {number} id 
          * @param {number} level 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        apiSysOrgChildTreePidLevelGet: async (pid: number, level: number, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
-            // verify required parameter 'pid' is not null or undefined
-            if (pid === null || pid === undefined) {
-                throw new RequiredError('pid','Required parameter pid was null or undefined when calling apiSysOrgChildTreePidLevelGet.');
+        apiSysOrgChildTreeIdLevelGet: async (id: number, level: number, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'id' is not null or undefined
+            if (id === null || id === undefined) {
+                throw new RequiredError('id','Required parameter id was null or undefined when calling apiSysOrgChildTreeIdLevelGet.');
             }
             // verify required parameter 'level' is not null or undefined
             if (level === null || level === undefined) {
-                throw new RequiredError('level','Required parameter level was null or undefined when calling apiSysOrgChildTreePidLevelGet.');
+                throw new RequiredError('level','Required parameter level was null or undefined when calling apiSysOrgChildTreeIdLevelGet.');
             }
-            const localVarPath = `/api/sysOrg/childTree/{pid}/{level}`
-                .replace(`{${"pid"}}`, encodeURIComponent(String(pid)))
+            const localVarPath = `/api/sysOrg/childTree/{id}/{level}`
+                .replace(`{${"id"}}`, encodeURIComponent(String(id)))
                 .replace(`{${"level"}}`, encodeURIComponent(String(level)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, 'https://example.com');
@@ -369,13 +369,13 @@ export const SysOrgApiFp = function(configuration?: Configuration) {
         /**
          * 
          * @summary 获取指定层级机构子树 🔖
-         * @param {number} pid 
+         * @param {number} id 
          * @param {number} level 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async apiSysOrgChildTreePidLevelGet(pid: number, level: number, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => Promise<AxiosResponse<AdminNETResultListSysOrg>>> {
-            const localVarAxiosArgs = await SysOrgApiAxiosParamCreator(configuration).apiSysOrgChildTreePidLevelGet(pid, level, options);
+        async apiSysOrgChildTreeIdLevelGet(id: number, level: number, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => Promise<AxiosResponse<AdminNETResultListSysOrg>>> {
+            const localVarAxiosArgs = await SysOrgApiAxiosParamCreator(configuration).apiSysOrgChildTreeIdLevelGet(id, level, options);
             return (axios: AxiosInstance = globalAxios, basePath: string = BASE_PATH) => {
                 const axiosRequestArgs :AxiosRequestConfig = {...localVarAxiosArgs.options, url: basePath + localVarAxiosArgs.url};
                 return axios.request(axiosRequestArgs);
@@ -462,13 +462,13 @@ export const SysOrgApiFactory = function (configuration?: Configuration, basePat
         /**
          * 
          * @summary 获取指定层级机构子树 🔖
-         * @param {number} pid 
+         * @param {number} id 
          * @param {number} level 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async apiSysOrgChildTreePidLevelGet(pid: number, level: number, options?: AxiosRequestConfig): Promise<AxiosResponse<AdminNETResultListSysOrg>> {
-            return SysOrgApiFp(configuration).apiSysOrgChildTreePidLevelGet(pid, level, options).then((request) => request(axios, basePath));
+        async apiSysOrgChildTreeIdLevelGet(id: number, level: number, options?: AxiosRequestConfig): Promise<AxiosResponse<AdminNETResultListSysOrg>> {
+            return SysOrgApiFp(configuration).apiSysOrgChildTreeIdLevelGet(id, level, options).then((request) => request(axios, basePath));
         },
         /**
          * 
@@ -537,14 +537,14 @@ export class SysOrgApi extends BaseAPI {
     /**
      * 
      * @summary 获取指定层级机构子树 🔖
-     * @param {number} pid 
+     * @param {number} id 
      * @param {number} level 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      * @memberof SysOrgApi
      */
-    public async apiSysOrgChildTreePidLevelGet(pid: number, level: number, options?: AxiosRequestConfig) : Promise<AxiosResponse<AdminNETResultListSysOrg>> {
-        return SysOrgApiFp(this.configuration).apiSysOrgChildTreePidLevelGet(pid, level, options).then((request) => request(this.axios, this.basePath));
+    public async apiSysOrgChildTreeIdLevelGet(id: number, level: number, options?: AxiosRequestConfig) : Promise<AxiosResponse<AdminNETResultListSysOrg>> {
+        return SysOrgApiFp(this.configuration).apiSysOrgChildTreeIdLevelGet(id, level, options).then((request) => request(this.axios, this.basePath));
     }
     /**
      * 

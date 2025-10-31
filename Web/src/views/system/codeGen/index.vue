@@ -168,7 +168,7 @@ const resetQuery = async () => {
 const handleAdd = () => {
 	EditCodeGenRef.value?.openDialog({
 		authorName: 'Admin.NET',
-		generateMethod: 200,
+		generateMethod: 100,
 		printType: 1,
 		menuIcon: 'ele-Menu',
 		pagePath: 'main',
@@ -176,7 +176,7 @@ const handleAdd = () => {
 		nameSpace: state.applicationNamespaces[0],
 		generateMenu: false,
 		isApiService: true,
-		// scene: 1000,
+		scene: 1000,
 	});
 };
 

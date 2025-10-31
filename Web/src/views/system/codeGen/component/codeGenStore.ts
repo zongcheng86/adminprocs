@@ -17,7 +17,7 @@ import {
 } from '/@/api-services/system';
 import { getAPI } from '/@/utils/axios-utils';
 import { useUserInfo } from '/@/stores/userInfo';
-import { watch } from 'vue';
+import { nextTick, watch } from 'vue';
 
 const apiManager = {
 	detail: (id: number) => {
@@ -136,6 +136,18 @@ export const useCodeGenStore = defineStore('codeGenStore', {
 			this.databaseList ??= await this.apiManager.getDatabaseList();
 			this.namespaceList ??= await this.apiManager.getNamespaceList();
 			this.quickConfigMap ??= await this.apiManager.getQuickConfigMap();
+
+			// 预加载数据库表
+			if (this.databaseList?.length > 0) {
+				for (const db of this.databaseList) {
+					if (db.configId && !this.tableMap[db.configId]) {
+						nextTick(async () => {
+							const configId = db.configId as any;
+							this.tableMap[configId] = await this.apiManager.getTableList(configId);
+						});
+					}
+				}
+			}
 
 			this.constList = useUserInfo().constList;
 			const dictList = await this.apiManager.getDictTypeList();

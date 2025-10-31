@@ -137,3 +137,8 @@ declare interface TableType<T = any> {
 		[key: string]: T;
 	};
 }
+
+// 表单数据合并格式
+type Merge<A, B> = {
+	[K in keyof A | keyof B]: K extends keyof A ? (K extends keyof B ? A[K] | B[K] : A[K]) : K extends keyof B ? B[K] : never;
+};

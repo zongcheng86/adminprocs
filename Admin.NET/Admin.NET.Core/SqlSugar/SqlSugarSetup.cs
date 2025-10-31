@@ -4,6 +4,8 @@
 //
 // 不得利用本项目从事危害国家安全、扰乱社会秩序、侵犯他人合法权益等法律法规禁止的活动！任何基于本项目二次开发而产生的一切法律纠纷和责任，我们不承担任何责任！
 
+using Microsoft.AspNetCore.Identity;
+
 namespace Admin.NET.Core;
 
 public static class SqlSugarSetup
@@ -270,6 +272,11 @@ public static class SqlSugarSetup
                     if (string.IsNullOrWhiteSpace(entityValue.CreateOrgName))
                         entityInfo.SetValue(App.User.FindFirst(ClaimConst.OrgName)?.Value);
                 }
+                else if (entityInfo.PropertyName == nameof(EntityTenantOrg.TenantOrgId))
+                {
+                    if (entityValue.TenantOrgId == null || entityValue.TenantOrgId == 0)
+                        entityInfo.SetValue(App.User.FindFirst(ClaimConst.OrgId)?.Value);
+                }
             }
             // 编辑/更新 操作
             else if (entityInfo.OperationType == DataFilterType.UpdateByObject)
@@ -280,6 +287,10 @@ public static class SqlSugarSetup
                     entityInfo.SetValue(App.User?.FindFirst(ClaimConst.UserId)?.Value);
                 else if (entityInfo.PropertyName == nameof(EntityBase.UpdateUserName))
                     entityInfo.SetValue(App.User?.FindFirst(ClaimConst.RealName)?.Value);
+                else if (entityInfo.PropertyName == nameof(EntityBaseUpdateData.UpdateOrgId))
+                    entityInfo.SetValue(App.User?.FindFirst(ClaimConst.OrgId)?.Value);
+                else if (entityInfo.PropertyName == nameof(EntityBaseUpdateData.UpdateOrgName))
+                    entityInfo.SetValue(App.User?.FindFirst(ClaimConst.OrgName)?.Value);
             }
 
             // 设置绑定流水号字段数据

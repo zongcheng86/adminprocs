@@ -113,6 +113,25 @@ public abstract class EntityBaseData : EntityBase, IOrgIdFilter
 }
 
 /// <summary>
+/// 业务数据实体基类（数据权限）
+/// </summary>
+public abstract class EntityBaseUpdateData : EntityBaseData
+{
+    /// <summary>
+    /// 修改者机构Id
+    /// </summary>
+    [OwnerOrg]
+    [SugarColumn(ColumnDescription = "修改者机构Id")]
+    public virtual long? UpdateOrgId { get; set; }
+
+    /// <summary>
+    /// 修改者机构名称
+    /// </summary>
+    [SugarColumn(ColumnDescription = "修改者机构名称", Length = 64)]
+    public virtual string? UpdateOrgName { get; set; }
+}
+
+/// <summary>
 /// 租户实体基类
 /// </summary>
 public abstract class EntityTenant : EntityBase, ITenantIdFilter
@@ -150,6 +169,46 @@ public abstract class EntityTenantId : EntityBaseId, ITenantIdFilter
     [System.Text.Json.Serialization.JsonIgnore]
     [Navigate(NavigateType.OneToOne, nameof(TenantId))]
     public SysTenant Tenant { get; set; }
+}
+
+/// <summary>
+/// 租户机构实体基类Id
+/// </summary>
+public abstract class EntityTenantOrgId : EntityBaseId
+{
+    /// <summary>
+    /// 租户机构Id
+    /// </summary>
+    [SugarColumn(ColumnDescription = "租户机构Id", IsOnlyIgnoreUpdate = true)]
+    public virtual long? TenantOrgId { get; set; }
+
+    /// <summary>
+    /// 租户机构
+    /// </summary>
+    [Newtonsoft.Json.JsonIgnore]
+    [System.Text.Json.Serialization.JsonIgnore]
+    [Navigate(NavigateType.OneToOne, nameof(TenantOrgId))]
+    public SysOrg TenantOrg { get; set; }
+}
+
+/// <summary>
+/// 租户机构实体基类
+/// </summary>
+public abstract class EntityTenantOrg : EntityBase
+{
+    /// <summary>
+    /// 租户机构Id
+    /// </summary>
+    [SugarColumn(ColumnDescription = "租户机构Id", IsOnlyIgnoreUpdate = true)]
+    public virtual long? TenantOrgId { get; set; }
+
+    /// <summary>
+    /// 租户机构
+    /// </summary>
+    [Newtonsoft.Json.JsonIgnore]
+    [System.Text.Json.Serialization.JsonIgnore]
+    [Navigate(NavigateType.OneToOne, nameof(TenantOrgId))]
+    public SysOrg TenantOrg { get; set; }
 }
 
 /// <summary>

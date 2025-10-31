@@ -44,6 +44,16 @@ const props = defineProps({
 	getHtml: String,
 	// 双向绑定，用于获取 editor.getText()
 	getText: String,
+	// 文件以base64格式内嵌到内容中
+	useFileToBase64: {
+		type: Boolean,
+		default: () => false,
+	},
+	// 限制使用base64格式上传的文件最大值，单位KB
+	useFileToBase64WithMaxSize: {
+		type: Number,
+		default: () => 1024 * 5, // 5MB
+	},
 });
 
 // 定义子组件向父组件传值/事件
@@ -59,12 +69,29 @@ const state = reactive({
 			uploadImage: {
 				fieldName: 'file',
 				customUpload(file: File) {
+					if (props.useFileToBase64) {
+						if (file.size > props.useFileToBase64WithMaxSize * 1024) {
+							ElMessage.error(`上传图片大小不能超过 ${props.useFileToBase64WithMaxSize} KB！`);
+							return;
+						}
+
+						const reader = new FileReader();
+						reader.readAsDataURL(file);
+						reader.onload = () => {
+							const base64 = reader.result as string;
+							editorRef.value.insertNode({ type: 'image', src: base64, alt: file.name, href: base64, children: [{ text: '' }] });
+						};
+						reader.onerror = () => {
+							ElMessage.error('上传失败！');
+						};
+						return;
+					}
 					getAPI(SysFileApi)
-						.apiSysFileUploadFilePostForm(file)
+						.apiSysFileUploadFilesPostForm([file])
 						.then(({ data }) => {
-							if (data.type == 'success' && data.result) {
-								let url = data.result.url?.indexOf('http') !== 0 ? '/' + data.result.url : data.result.url;
-								editorRef.value.insertNode({ type: 'image', src: url, alt: data.result.fileName, href: url, children: [{ text: '' }] });
+							if (data.type == 'success' && data.result && data.result[0]) {
+								let url = data.result[0].url?.indexOf('http') !== 0 ? '/' + data.result[0].url : data.result[0].url;
+								editorRef.value.insertNode({ type: 'image', src: url, alt: data.result[0].fileName, href: url, children: [{ text: '' }] });
 							} else {
 								ElMessage.error('上传失败！');
 							}

@@ -273,6 +273,7 @@ export default {
 		typeRequired: '类型不能为空',
 		contentRequired: '内容不能为空',
 		positionCode: '职位编码',
+		positionType: '职位类别',
 		staffDetails: '人员明细',
 		addPosition: '添加职位',
 		editPosition: '编辑职位',

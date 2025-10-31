@@ -509,19 +509,15 @@ const updateValue = (newValue: any) => {
  * @function
  * @param {any} newValue - 新值
  */
-const radioClick = (newValue: any) => {
+const radioClick = (newValue: any, isDisabled: boolean) => {
+	if (isDisabled) return;
 	if (newValue === state.value) {
 		state.value = null;
 		newValue = undefined;
 	} else {
 		state.value = newValue;
 	}
-
-	console.log('[g-sys-dict] 更新值:', newValue);
-
-	state.value = newValue;
-	emit('update:modelValue', newValue);
-	emit('change', state.value, currentDictItems, state.dictData);
+	updateValue(newValue);
 };
 
 /**
@@ -637,7 +633,7 @@ watch(() => [userStore.dictList, userStore.constList, props.data, state], initDa
 
 	<!-- 渲染单选框 -->
 	<el-radio-group v-else-if="props.renderAs === 'radio'" v-model="state.value" v-bind="$attrs">
-		<el-radio v-for="(item, index) in formattedDictData" :key="index" :value="item.value" @click.prevent="radioClick(item.value)">
+		<el-radio v-for="(item, index) in formattedDictData" :key="index" :value="item.value" @click.prevent="radioClick(item.value, Boolean($attrs.disabled))">
 			{{ getDisplayText(item) }}
 		</el-radio>
 		<slot />
@@ -651,4 +647,5 @@ watch(() => [userStore.dictList, userStore.constList, props.data, state], initDa
 		<slot />
 	</el-radio-group>
 </template>
+
 <style scoped lang="scss"></style>

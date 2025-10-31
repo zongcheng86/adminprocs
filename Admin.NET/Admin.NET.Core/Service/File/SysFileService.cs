@@ -181,7 +181,8 @@ public class SysFileService : IDynamicApiController, ITransient
     /// <param name="file"></param>
     /// <param name="fileName"></param>
     /// <returns></returns>
-    private async Task<IActionResult> GetFileStreamResult(SysFile file, string fileName)
+    [NonAction]
+    public async Task<IActionResult> GetFileStreamResult(SysFile file, string fileName)
     {
         return await _customFileProvider.GetFileStreamResultAsync(file, fileName);
     }

@@ -317,6 +317,12 @@ public class SysCodeGenService : IDynamicApiController, ITransient
     [DisplayName("获取数据库表(实体)集合")]
     public async Task<List<TableOutput>> GetTableList(string configId = SqlSugarConst.MainConfigId)
     {
+        using var dis = _sysCacheService.BeginCacheLock(CacheConst.KeyCodeGenTableList + "lock:" + configId);
+        if (dis == null) return null;
+
+        var tableOutputList = _sysCacheService.Get<List<TableOutput>>(CacheConst.KeyCodeGenTableList + configId);
+        if (tableOutputList != null) return tableOutputList;
+
         var provider = _db.AsTenant().GetConnectionScope(configId);
         var dbTableInfos = provider.DbMaintenance.GetTableInfoList(false);
 
@@ -325,7 +331,7 @@ public class SysCodeGenService : IDynamicApiController, ITransient
         IEnumerable<EntityInfo> entityInfos = await _codeGenColumnService.GetEntityInfos(); // 获取所有实体定义
         entityInfos = entityInfos.OrderBy(u => u.EntityName.StartsWith("Sys") ? 1 : 0).ThenBy(u => u.EntityName);
 
-        var tableOutputList = new List<TableOutput>();
+        tableOutputList = new List<TableOutput>();
         foreach (var item in entityInfos)
         {
             var tbConfigId = item.Type.GetCustomAttribute<TenantAttribute>()?.configId as string ?? SqlSugarConst.MainConfigId;
@@ -366,6 +372,7 @@ public class SysCodeGenService : IDynamicApiController, ITransient
                 AssemblyName = assemblyName
             });
         }
+        _sysCacheService.Set(CacheConst.KeyCodeGenTableList + configId, tableOutputList);
         return tableOutputList;
     }
 

@@ -23,6 +23,14 @@ public partial class SysOrg : EntityTenant
     public long Pid { get; set; }
 
     /// <summary>
+    /// 父机构
+    /// </summary>
+    [Newtonsoft.Json.JsonIgnore]
+    [System.Text.Json.Serialization.JsonIgnore]
+    [Navigate(NavigateType.OneToOne, nameof(Pid))]
+    public SysOrg Parent { get; set; }
+
+    /// <summary>
     /// 名称
     /// </summary>
     [SugarColumn(ColumnDescription = "名称", Length = 64)]
