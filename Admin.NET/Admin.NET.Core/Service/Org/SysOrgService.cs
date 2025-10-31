@@ -104,10 +104,9 @@ public class SysOrgService : IDynamicApiController, ITransient
     public async Task<List<SysOrg>> GetChildTree(long id, int level)
     {
         var iSugarQueryable = _sysOrgRep.AsQueryable().OrderBy(u => new { u.OrderNo });
-        var childList = await iSugarQueryable.Where(u => u.Level < level).ToChildListAsync(u => u.Pid, id);
-        var childIds = childList.Select(u => u.Id).Cast<object>().ToArray();
-        var sysOrg = await _sysOrgRep.GetByIdAsync(_userManager.OrgId);
-        return await iSugarQueryable.Where(u => u.Level < level).ToTreeAsync(u => u.Children, u => u.Pid, sysOrg.Pid, childIds);
+        var sysOrg = await _sysOrgRep.GetByIdAsync(id); // 获取父节点
+        var treeList = await iSugarQueryable.Where(u => u.Level < level).ToTreeAsync(u => u.Children, u => u.Pid, sysOrg.Pid);
+        return treeList.Where(u => u.Id == id).ToList();
     }
 
     /// <summary>
