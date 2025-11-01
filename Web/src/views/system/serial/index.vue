@@ -1,5 +1,5 @@
 <template>
-	<div class="sysSerial-container">
+	<div class="sys-serial-container">
 		<el-card shadow="hover" :body-style="{ padding: '5px', display: 'flex', width: '100%', height: '100%', alignItems: 'start' }">
 			<el-form :model="state.queryParams" ref="queryForm" :show-message="false" :inlineMessage="true" label-width="auto" style="flex: 1 1 0%">
 				<el-row :gutter="10">
@@ -28,7 +28,7 @@
 			</el-row>
 		</el-card>
 
-		<vxe-card class="full-height" style="margin-top: 5px">
+		<el-card class="full-table" shadow="hover" style="margin-top: 5px">
 			<vxe-grid ref="xGrid" class="xGrid-style" v-bind="options" v-on="gridEvents">
 				<template #toolbar_buttons>
 					<el-button type="primary" icon="ele-Plus" @click="handleAdd" v-auth="'sysSerial/add'"> 新增 </el-button>
@@ -56,7 +56,7 @@
 					<el-button icon="ele-Delete" text type="danger" @click="handleDelete(row)" v-auth="'sysSerial/delete'">{{ $t('message.list.delete') }}</el-button>
 				</template>
 			</vxe-grid>
-		</vxe-card>
+		</el-card>
 
 		<EditSerial ref="editSerialRef" :title="state.title" @handleQuery="handleQuery" />
 	</div>
@@ -209,14 +209,3 @@ const gridEvents: VxeGridListeners<PageSerialOutput> = {
 	},
 };
 </script>
-
-<style scoped>
-:deep(.el-card) {
-	overflow: visible !important;
-}
-.full-height {
-	display: flex;
-	flex-direction: column;
-	height: calc(100% - 40px);
-}
-</style>
