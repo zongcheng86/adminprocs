@@ -105,8 +105,8 @@ public class SysOrgService : IDynamicApiController, ITransient
     {
         var iSugarQueryable = _sysOrgRep.AsQueryable().OrderBy(u => new { u.OrderNo });
         var sysOrg = await _sysOrgRep.GetByIdAsync(id); // 获取父节点
-        var treeList = await iSugarQueryable.Where(u => u.Level < level).ToTreeAsync(u => u.Children, u => u.Pid, sysOrg.Pid);
-        return treeList.Where(u => u.Id == id).ToList();
+        var treeList = await iSugarQueryable.Where(u => u.Level < level).ToTreeAsync(u => u.Children, u => u.Pid, sysOrg?.Pid);
+        return treeList.WhereIF(!_userManager.SuperAdmin && sysOrg != null, u => u.Id == id).ToList();
     }
 
     /// <summary>
