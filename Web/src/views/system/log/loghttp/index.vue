@@ -30,7 +30,7 @@
 					</el-col>
 					<el-col class="mb5" :sm="12" :md="8" :lg="6" :xl="6">
 						<el-form-item label="是否成功" prop="isSuccessStatusCode">
-							<g-sys-dict v-model="state.queryParams.isSuccessStatusCode" :code="'YesNoEnum'" render-as="select" clearable @keyup.enter.native="handleQuery(true)" />
+							<g-sys-dict v-model="state.queryParams.isSuccessStatusCode" placeholder="请选择是否成功" :code="'YesNoEnum'" render-as="select" clearable @keyup.enter.native="handleQuery(true)" />
 						</el-form-item>
 					</el-col>
 					<el-col class="mb5" :sm="12" :md="8" :lg="6" :xl="6">
