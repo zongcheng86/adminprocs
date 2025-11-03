@@ -310,10 +310,10 @@ const dynamicColumns = computed(() => {
 	if (state.selectConfigs && state.selectConfigs.length > 0) {
 		state.selectConfigs.forEach((config: any) => {
 			// 确保配置中包含必要的字段
-			if (config.dbColumnName && config.tableDescription && config.columnDescription) {
+			if (config.dbColumnName) {
 				columns.push({
-					field: config.dbColumnName,
-					title: `${config.tableDescription}.${config.columnDescription}`,
+					field: config.dbColumnName.substring(0, 1).toLowerCase() + (config.dbColumnName?.substring(1) ?? ''), //首字母小写,可根据后端返回的JSON格式修改
+					title: config.tableDescription ? `${config.tableDescription}.${config.columnDescription}` : config.dbColumnName,
 					showOverflow: 'tooltip',
 				});
 			}
