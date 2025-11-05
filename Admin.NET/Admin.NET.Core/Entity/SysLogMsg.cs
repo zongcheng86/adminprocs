@@ -17,6 +17,8 @@ public partial class SysLogMsg : EntityTenantId
     /// <summary>
     /// 消息类型
     /// </summary>
+    [SugarColumn(ColumnDescription = "消息类型", Length = 64)]
+    [MaxLength(64)]
     public string MessageType { get; set; }
 
     /// <summary>
