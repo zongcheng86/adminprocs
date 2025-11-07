@@ -158,9 +158,9 @@
 			</div>
 			<template #footer>
 				<span class="dialog-footer">
-					<el-button @click="unDoSign">{{ $t('message.list.undo') }}</el-button>
-					<el-button @click="clearSign">{{ $t('message.list.clearScreen') }}</el-button>
-					<el-button type="primary" @click="saveUploadSign">{{ $t('message.list.save') }}</el-button>
+					<el-button icon="ele-RefreshLeft" @click="unDoSign">{{ $t('message.list.undo') }}</el-button>
+					<el-button icon="ele-CircleClose" @click="clearSign">{{ $t('message.list.clearScreen') }}</el-button>
+					<el-button type="primary" icon="ele-CircleCheckFilled" @click="saveUploadSign">{{ $t('message.list.save') }}</el-button>
 				</span>
 			</template>
 		</el-dialog>
