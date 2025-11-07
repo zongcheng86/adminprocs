@@ -9,6 +9,7 @@ using Admin.NET.Core.Service;
 using Furion;
 using Furion.Authorization;
 using Furion.DataEncryption;
+using Furion.DynamicApiController;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.Extensions.DependencyInjection;
@@ -122,23 +123,24 @@ namespace Admin.NET.Web.Core
             var serviceScope = httpContext.RequestServices.CreateScope();
 
             // 当前接口路由
-            var path = httpContext.Request.Path.ToString();
+            var defaultRoutePrefix = App.GetOptions<DynamicApiControllerSettingsOptions>().DefaultRoutePrefix;
+            var path = httpContext.Request.Path.ToString().Replace($"/{defaultRoutePrefix}/", "");
 
             // 移动端接口权限判断
             if (App.User.FindFirst(ClaimConst.LoginMode)?.Value == ((int)LoginModeEnum.APP).ToString())
             {
                 var appApiList = serviceScope.ServiceProvider.GetRequiredService<SysCommonService>().GetAppApiList();
-                return appApiList.Exists(u => path.EndsWith(u, StringComparison.CurrentCultureIgnoreCase));
+                return appApiList.Exists(u => path.Equals(u, StringComparison.CurrentCultureIgnoreCase));
             }
 
             // 获取当前用户按钮权限集合和接口黑名单
             var userApiList = await serviceScope.ServiceProvider.GetRequiredService<SysRoleService>().GetUserApiList();
 
             // 若当前路由在按钮权限集合里面则放行
-            if (userApiList[0].Exists(u => path.EndsWith(u, StringComparison.CurrentCultureIgnoreCase))) return true;
+            if (userApiList[0].Exists(u => path.Equals(u, StringComparison.CurrentCultureIgnoreCase))) return true;
 
             // 若当前路由在已接口黑名单里面则禁止
-            return userApiList[1].TrueForAll(u => !path.EndsWith(u, StringComparison.CurrentCultureIgnoreCase));
+            return userApiList[1].TrueForAll(u => !path.Equals(u, StringComparison.CurrentCultureIgnoreCase));
         }
     }
 }
