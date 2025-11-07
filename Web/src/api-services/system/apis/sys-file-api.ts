@@ -692,10 +692,11 @@ export const SysFileApiAxiosParamCreator = function (configuration?: Configurati
          * @param {string} [allowSuffix] 
          * @param {number} [dataId] 
          * @param {number} [userId] 
+         * @param {boolean} [allowRepeat] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        apiSysFileUploadFilePostForm: async (file?: Blob, fileType?: string, fileAlias?: string, allowSuffix?: string, dataId?: number, userId?: number, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
+        apiSysFileUploadFilePostForm: async (file?: Blob, fileType?: string, fileAlias?: string, allowSuffix?: string, dataId?: number, userId?: number, allowRepeat?: boolean, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
             const localVarPath = `/api/sysFile/uploadFile`;
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, 'https://example.com');
@@ -742,6 +743,10 @@ export const SysFileApiAxiosParamCreator = function (configuration?: Configurati
                 localVarFormParams.append('UserId', userId as any);
             }
 
+            if (allowRepeat !== undefined) { 
+                localVarFormParams.append('AllowRepeat', allowRepeat as any);
+            }
+
             localVarHeaderParameter['Content-Type'] = 'multipart/form-data';
             const query = new URLSearchParams(localVarUrlObj.search);
             for (const key in localVarQueryParameter) {
@@ -769,10 +774,11 @@ export const SysFileApiAxiosParamCreator = function (configuration?: Configurati
          * @param {string} [allowSuffix] 
          * @param {number} [dataId] 
          * @param {number} [userId] 
+         * @param {boolean} [allowRepeat] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        apiSysFileUploadFilesPostForm: async (files?: Array<Blob>, fileType?: string, fileAlias?: string, allowSuffix?: string, dataId?: number, userId?: number, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
+        apiSysFileUploadFilesPostForm: async (files?: Array<Blob>, fileType?: string, fileAlias?: string, allowSuffix?: string, dataId?: number, userId?: number, allowRepeat?: boolean, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
             const localVarPath = `/api/sysFile/uploadFiles`;
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, 'https://example.com');
@@ -818,6 +824,10 @@ export const SysFileApiAxiosParamCreator = function (configuration?: Configurati
 
             if (userId !== undefined) { 
                 localVarFormParams.append('UserId', userId as any);
+            }
+
+            if (allowRepeat !== undefined) { 
+                localVarFormParams.append('AllowRepeat', allowRepeat as any);
             }
 
             localVarHeaderParameter['Content-Type'] = 'multipart/form-data';
@@ -1203,11 +1213,12 @@ export const SysFileApiFp = function(configuration?: Configuration) {
          * @param {string} [allowSuffix] 
          * @param {number} [dataId] 
          * @param {number} [userId] 
+         * @param {boolean} [allowRepeat] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async apiSysFileUploadFilePostForm(file?: Blob, fileType?: string, fileAlias?: string, allowSuffix?: string, dataId?: number, userId?: number, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => Promise<AxiosResponse<AdminNETResultSysFile>>> {
-            const localVarAxiosArgs = await SysFileApiAxiosParamCreator(configuration).apiSysFileUploadFilePostForm(file, fileType, fileAlias, allowSuffix, dataId, userId, options);
+        async apiSysFileUploadFilePostForm(file?: Blob, fileType?: string, fileAlias?: string, allowSuffix?: string, dataId?: number, userId?: number, allowRepeat?: boolean, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => Promise<AxiosResponse<AdminNETResultSysFile>>> {
+            const localVarAxiosArgs = await SysFileApiAxiosParamCreator(configuration).apiSysFileUploadFilePostForm(file, fileType, fileAlias, allowSuffix, dataId, userId, allowRepeat, options);
             return (axios: AxiosInstance = globalAxios, basePath: string = BASE_PATH) => {
                 const axiosRequestArgs :AxiosRequestConfig = {...localVarAxiosArgs.options, url: basePath + localVarAxiosArgs.url};
                 return axios.request(axiosRequestArgs);
@@ -1222,11 +1233,12 @@ export const SysFileApiFp = function(configuration?: Configuration) {
          * @param {string} [allowSuffix] 
          * @param {number} [dataId] 
          * @param {number} [userId] 
+         * @param {boolean} [allowRepeat] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async apiSysFileUploadFilesPostForm(files?: Array<Blob>, fileType?: string, fileAlias?: string, allowSuffix?: string, dataId?: number, userId?: number, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => Promise<AxiosResponse<AdminNETResultListSysFile>>> {
-            const localVarAxiosArgs = await SysFileApiAxiosParamCreator(configuration).apiSysFileUploadFilesPostForm(files, fileType, fileAlias, allowSuffix, dataId, userId, options);
+        async apiSysFileUploadFilesPostForm(files?: Array<Blob>, fileType?: string, fileAlias?: string, allowSuffix?: string, dataId?: number, userId?: number, allowRepeat?: boolean, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => Promise<AxiosResponse<AdminNETResultListSysFile>>> {
+            const localVarAxiosArgs = await SysFileApiAxiosParamCreator(configuration).apiSysFileUploadFilesPostForm(files, fileType, fileAlias, allowSuffix, dataId, userId, allowRepeat, options);
             return (axios: AxiosInstance = globalAxios, basePath: string = BASE_PATH) => {
                 const axiosRequestArgs :AxiosRequestConfig = {...localVarAxiosArgs.options, url: basePath + localVarAxiosArgs.url};
                 return axios.request(axiosRequestArgs);
@@ -1426,11 +1438,12 @@ export const SysFileApiFactory = function (configuration?: Configuration, basePa
          * @param {string} [allowSuffix] 
          * @param {number} [dataId] 
          * @param {number} [userId] 
+         * @param {boolean} [allowRepeat] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async apiSysFileUploadFilePostForm(file?: Blob, fileType?: string, fileAlias?: string, allowSuffix?: string, dataId?: number, userId?: number, options?: AxiosRequestConfig): Promise<AxiosResponse<AdminNETResultSysFile>> {
-            return SysFileApiFp(configuration).apiSysFileUploadFilePostForm(file, fileType, fileAlias, allowSuffix, dataId, userId, options).then((request) => request(axios, basePath));
+        async apiSysFileUploadFilePostForm(file?: Blob, fileType?: string, fileAlias?: string, allowSuffix?: string, dataId?: number, userId?: number, allowRepeat?: boolean, options?: AxiosRequestConfig): Promise<AxiosResponse<AdminNETResultSysFile>> {
+            return SysFileApiFp(configuration).apiSysFileUploadFilePostForm(file, fileType, fileAlias, allowSuffix, dataId, userId, allowRepeat, options).then((request) => request(axios, basePath));
         },
         /**
          * 
@@ -1441,11 +1454,12 @@ export const SysFileApiFactory = function (configuration?: Configuration, basePa
          * @param {string} [allowSuffix] 
          * @param {number} [dataId] 
          * @param {number} [userId] 
+         * @param {boolean} [allowRepeat] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async apiSysFileUploadFilesPostForm(files?: Array<Blob>, fileType?: string, fileAlias?: string, allowSuffix?: string, dataId?: number, userId?: number, options?: AxiosRequestConfig): Promise<AxiosResponse<AdminNETResultListSysFile>> {
-            return SysFileApiFp(configuration).apiSysFileUploadFilesPostForm(files, fileType, fileAlias, allowSuffix, dataId, userId, options).then((request) => request(axios, basePath));
+        async apiSysFileUploadFilesPostForm(files?: Array<Blob>, fileType?: string, fileAlias?: string, allowSuffix?: string, dataId?: number, userId?: number, allowRepeat?: boolean, options?: AxiosRequestConfig): Promise<AxiosResponse<AdminNETResultListSysFile>> {
+            return SysFileApiFp(configuration).apiSysFileUploadFilesPostForm(files, fileType, fileAlias, allowSuffix, dataId, userId, allowRepeat, options).then((request) => request(axios, basePath));
         },
         /**
          * 
@@ -1643,12 +1657,13 @@ export class SysFileApi extends BaseAPI {
      * @param {string} [allowSuffix] 
      * @param {number} [dataId] 
      * @param {number} [userId] 
+     * @param {boolean} [allowRepeat] 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      * @memberof SysFileApi
      */
-    public async apiSysFileUploadFilePostForm(file?: Blob, fileType?: string, fileAlias?: string, allowSuffix?: string, dataId?: number, userId?: number, options?: AxiosRequestConfig) : Promise<AxiosResponse<AdminNETResultSysFile>> {
-        return SysFileApiFp(this.configuration).apiSysFileUploadFilePostForm(file, fileType, fileAlias, allowSuffix, dataId, userId, options).then((request) => request(this.axios, this.basePath));
+    public async apiSysFileUploadFilePostForm(file?: Blob, fileType?: string, fileAlias?: string, allowSuffix?: string, dataId?: number, userId?: number, allowRepeat?: boolean, options?: AxiosRequestConfig) : Promise<AxiosResponse<AdminNETResultSysFile>> {
+        return SysFileApiFp(this.configuration).apiSysFileUploadFilePostForm(file, fileType, fileAlias, allowSuffix, dataId, userId, allowRepeat, options).then((request) => request(this.axios, this.basePath));
     }
     /**
      * 
@@ -1659,12 +1674,13 @@ export class SysFileApi extends BaseAPI {
      * @param {string} [allowSuffix] 
      * @param {number} [dataId] 
      * @param {number} [userId] 
+     * @param {boolean} [allowRepeat] 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      * @memberof SysFileApi
      */
-    public async apiSysFileUploadFilesPostForm(files?: Array<Blob>, fileType?: string, fileAlias?: string, allowSuffix?: string, dataId?: number, userId?: number, options?: AxiosRequestConfig) : Promise<AxiosResponse<AdminNETResultListSysFile>> {
-        return SysFileApiFp(this.configuration).apiSysFileUploadFilesPostForm(files, fileType, fileAlias, allowSuffix, dataId, userId, options).then((request) => request(this.axios, this.basePath));
+    public async apiSysFileUploadFilesPostForm(files?: Array<Blob>, fileType?: string, fileAlias?: string, allowSuffix?: string, dataId?: number, userId?: number, allowRepeat?: boolean, options?: AxiosRequestConfig) : Promise<AxiosResponse<AdminNETResultListSysFile>> {
+        return SysFileApiFp(this.configuration).apiSysFileUploadFilesPostForm(files, fileType, fileAlias, allowSuffix, dataId, userId, allowRepeat, options).then((request) => request(this.axios, this.basePath));
     }
     /**
      * 

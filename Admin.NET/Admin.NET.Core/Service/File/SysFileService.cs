@@ -352,9 +352,9 @@ public class SysFileService : IDynamicApiController, ITransient
             {
                 newFile.CreateUserId = user.Id;
                 newFile.CreateUserName = user.RealName;
-                newFile.CreateOrgId = user.OrgId;
-                newFile.CreateOrgName = user.SysOrg?.Name;
-                newFile.TenantId = user.TenantId;
+                //newFile.CreateOrgId = user.OrgId;
+                //newFile.CreateOrgName = user.SysOrg?.Name;
+                //newFile.TenantId = user.TenantId;
             }
         }
 

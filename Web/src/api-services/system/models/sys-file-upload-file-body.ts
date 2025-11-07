@@ -67,4 +67,12 @@ export interface SysFileUploadFileBody {
      * @memberof SysFileUploadFileBody
      */
     userId?: number;
+
+    /**
+     * 是否允许重复上传同一文件
+     *
+     * @type {boolean}
+     * @memberof SysFileUploadFileBody
+     */
+    allowRepeat?: boolean;
 }

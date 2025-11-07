@@ -101,8 +101,12 @@ const viteConfig = defineConfig((mode: ConfigEnv) => {
 			port: env.VITE_PORT as unknown as number,
 			open: JSON.parse(env.VITE_OPEN),
 			hmr: true,
-			allowedHosts:true,
+			allowedHosts: true,
 			proxy: {
+				'^/api': {
+					target: env.VITE_API_URL,
+					changeOrigin: true,
+				},
 				'^/[Uu]pload': {
 					target: env.VITE_API_URL,
 					changeOrigin: true,
