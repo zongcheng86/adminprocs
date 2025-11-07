@@ -419,6 +419,9 @@ const initI18nOrSize = (value: string, attr: string) => {
 }
 
 @media screen and (max-width: 1200px) {
+	.login-right-warp {
+		width: 100%;
+	}
 	.copyright,
 	.icp {
 		left: 50%;

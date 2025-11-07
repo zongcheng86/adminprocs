@@ -177,12 +177,14 @@ public static class CodeGenHelper
             "int" or "integer" or "int32" => "int",
             "smallint" => "Int16",
             //"tinyint" => "byte",
-            "tinyint" => "bool",    // MYSQL
+            "tinyint" => "bool", // MYSQL
             "bigint" or "int64" => "long",
             "bit" or "boolean" => "bool",
             "money" or "smallmoney" or "numeric" or "decimal" => "decimal",
             "real" => "Single",
             "datetime" or "datetime2" or "smalldatetime" => "DateTime",
+            "date" => "DateOnly", // MYSQL
+            "time" => "TimeOnly", // MYSQL
             "float" or "double" => "double",
             "image" or "binary" or "varbinary" => "byte[]",
             "uniqueidentifier" => "Guid",

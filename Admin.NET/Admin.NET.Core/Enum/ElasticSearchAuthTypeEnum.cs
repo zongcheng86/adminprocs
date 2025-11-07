@@ -29,5 +29,11 @@ public enum ElasticSearchAuthTypeEnum
     /// Base64ApiKey
     /// </summary>
     [Description("Base64ApiKey")]
-    Base64ApiKey = 3
+    Base64ApiKey = 3,
+
+    /// <summary>
+    /// 不验证
+    /// </summary>
+    [Description("None")]
+    None = 4
 }

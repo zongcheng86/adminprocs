@@ -79,7 +79,7 @@
 		</el-col>
 	</el-row>
 
-	<el-row :gutter="8">
+	<el-row :gutter="8" style="height: calc(100% - 42px)">
 		<el-col :span="4">
 			<el-card style="height: 100%" shadow="never">
 				<el-row>
@@ -87,7 +87,7 @@
 				</el-row>
 			</el-card>
 		</el-col>
-		<el-col :span="14">
+		<el-col :span="14" style="height: 100%">
 			<el-card shadow="never" class="card-design" :body-style="{ padding: '18px' }">
 				<div id="hiprint-printTemplate" class="hiprint-printTemplate"></div>
 			</el-card>
