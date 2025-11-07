@@ -9,14 +9,14 @@
 	"scripts": {
 		"dev": "vite --open",
 		"build": "node --max-old-space-size=8192 ./node_modules/vite/bin/vite build",
-		"lint-fix": "eslint --fix src/",
+		"lintFix": "eslint --fix src/",
 		"format": "prettier --write .",
-		"build-api": "cd api_build/ && build.bat",
-		"build-dataApproval-api": "cd api_build/ && build.bat dataApproval",
-		"build-dingTalk-api": "cd api_build/ && build.bat dingTalk",
-		"build-goView-api": "cd api_build/ && build.bat goView",
-		"genEleIconTypes": "node script/genEleIconTypes.js",
-		"translate": "node script/translate.cjs"
+		"deployServer": "node script/publish.js server",
+		"deployWeb": "node script/publish.js web",
+		"deploy": "node script/publish.js",
+		"buildApi": "node script/build-api.js",
+		"translate": "node script/translate.cjs",
+		"genEleIconTypes": "node script/gen-ele-icon-types.js"
 	},
 	"dependencies": {
 		"@element-plus/icons-vue": "^2.3.2",

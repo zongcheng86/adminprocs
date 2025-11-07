@@ -138,18 +138,12 @@ axiosInstance.interceptors.response.use(
 		} else if (serve.code === undefined) {
 			return Promise.resolve(res);
 		} else if (serve.code !== 200) {
-			var message;
-			// 判断 serve.message 是否为对象
-			if (serve.message && typeof serve.message == 'object') {
-				message = JSON.stringify(serve.message);
-			} else {
-				message = serve.message;
-			}
+			let message = handleResponse(serve.message, 5);
 			// 用户自定义处理异常
 			if (!res.config?.customCatch) {
-				ElMessage.error(message);
+				ElMessage.error({ dangerouslyUseHTMLString: true, message: message });
 			}
-			throw new Error(message);
+			throw new Error(serve.message);
 		}
 
 		return res;
@@ -171,6 +165,49 @@ axiosInstance.interceptors.response.use(
 		return Promise.reject(error);
 	}
 );
+
+// 处理响应数据
+const handleResponse = (input: any, col: number = 5) => {
+	const messageList = [] as string[];
+
+	// 正则：匹配 [XXX] 开头的错误码前缀（例如 [D0010]、[E123]）
+	const errorCodeRegex = /^\[[A-Za-z0-9]+\]\s*/;
+
+	function process(value: any) {
+		if (value == null) return;
+
+		if (typeof value === 'string') {
+			// 去掉错误码前缀，保留提示文本
+			const clean = value.replace(errorCodeRegex, '');
+			if (clean.trim()) messageList.push(clean.trim());
+		} else if (Array.isArray(value)) {
+			// 递归处理数组
+			value.forEach((item) => process(item));
+		} else if (typeof value === 'object') {
+			// 递归处理对象的每个值
+			Object.values(value).forEach((val) => process(val));
+		}
+	}
+
+	try {
+		// 尝试将输入解析为 JSON（如果是字符串）
+		const parsed = typeof input === 'string' ? JSON.parse(input) : input;
+		process(parsed);
+	} catch (e) {
+		// 如果不是合法 JSON，则当作普通字符串处理
+		process(input);
+	}
+
+	col = col < 4 ? 4 : col;
+	return messageList
+		.reduce((rows: any[], msg, i) => {
+			if (i % col === 0) rows.push([]);
+			rows[rows.length - 1].push(msg);
+			return rows;
+		}, [])
+		.map((row) => row.join('; '))
+		.join('<br/>');
+};
 
 /**
  * 包装 Promise 并返回 [Error, any]

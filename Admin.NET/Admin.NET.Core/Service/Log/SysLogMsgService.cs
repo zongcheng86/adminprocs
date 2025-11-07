@@ -30,8 +30,8 @@ public class SysLogMsgService : IDynamicApiController, ITransient
         return await _sysLogMsgRep.AsQueryable()
             .WhereIF(!string.IsNullOrWhiteSpace(input.StartTime.ToString()), u => u.CreateTime >= input.StartTime)
             .WhereIF(!string.IsNullOrWhiteSpace(input.EndTime.ToString()), u => u.CreateTime <= input.EndTime)
-            .WhereIF(!string.IsNullOrWhiteSpace(input.ReceiveUserName), u => u.ReceiveUserName == input.ReceiveUserName)
-            .WhereIF(!string.IsNullOrWhiteSpace(input.SendUserName), u => u.SendUserName == input.SendUserName)
+            .WhereIF(!string.IsNullOrWhiteSpace(input.ReceiveUserName), u => u.ReceiveUserName.StartsWith(input.ReceiveUserName))
+            .WhereIF(!string.IsNullOrWhiteSpace(input.SendUserName), u => u.SendUserName.StartsWith(input.SendUserName))
             .IgnoreColumns(u => new { u.Message })
             .OrderBuilder(input)
             .ToPagedListAsync(input.Page, input.PageSize);

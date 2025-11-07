@@ -618,34 +618,62 @@ watch(() => [userStore.dictList, userStore.constList, props.data, state], initDa
 	</el-select>
 
 	<!-- 多选框（多选） -->
-	<el-checkbox-group v-else-if="props.renderAs === 'checkbox'" v-model="state.value" v-bind="$attrs" @change="updateValue">
+	<el-checkbox-group v-else-if="props.renderAs === 'checkbox'" v-model="state.value" v-bind="$attrs" @change="updateValue" class="g-sys-dict-group">
 		<el-checkbox v-for="(item, index) in formattedDictData" :key="index" :value="item.value" :label="getDisplayText(item)" :disabled="item.disabled" />
-		<slot />
+		<span v-if="$slots.default" class="g-sys-dict-inline-slot">
+			<slot />
+		</span>
 	</el-checkbox-group>
 
 	<!-- 多选框-按钮（多选） -->
-	<el-checkbox-group v-else-if="props.renderAs === 'checkbox-button'" v-model="state.value" v-bind="$attrs" @change="updateValue">
+	<el-checkbox-group v-else-if="props.renderAs === 'checkbox-button'" v-model="state.value" v-bind="$attrs" @change="updateValue" class="g-sys-dict-group">
 		<el-checkbox-button v-for="(item, index) in formattedDictData" :key="index" :value="item.value" :disabled="item.disabled">
 			{{ getDisplayText(item) }}
 		</el-checkbox-button>
-		<slot />
+		<span v-if="$slots.default" class="g-sys-dict-inline-slot">
+			<slot />
+		</span>
 	</el-checkbox-group>
 
 	<!-- 渲染单选框 -->
-	<el-radio-group v-else-if="props.renderAs === 'radio'" v-model="state.value" v-bind="$attrs">
+	<el-radio-group v-else-if="props.renderAs === 'radio'" v-model="state.value" v-bind="$attrs" class="g-sys-dict-group">
 		<el-radio v-for="(item, index) in formattedDictData" :key="index" :value="item.value" @click.prevent="radioClick(item.value, Boolean($attrs.disabled))">
 			{{ getDisplayText(item) }}
 		</el-radio>
-		<slot />
+		<span v-if="$slots.default" class="g-sys-dict-inline-slot">
+			<slot />
+		</span>
 	</el-radio-group>
 
 	<!-- 渲染单选框按钮 -->
-	<el-radio-group v-else-if="props.renderAs === 'radio-button'" v-model="state.value" v-bind="$attrs" @change="updateValue">
+	<el-radio-group v-else-if="props.renderAs === 'radio-button'" v-model="state.value" v-bind="$attrs" @change="updateValue" class="g-sys-dict-group">
 		<el-radio-button v-for="(item, index) in formattedDictData" :key="index" :value="item.value">
 			{{ getDisplayText(item) }}
 		</el-radio-button>
-		<slot />
+		<span v-if="$slots.default" class="g-sys-dict-inline-slot">
+			<slot />
+		</span>
 	</el-radio-group>
 </template>
 
-<style scoped lang="scss"></style>
+<style scoped lang="scss">
+.g-sys-dict-group {
+	display: inline-flex;
+	flex-wrap: wrap;
+	align-items: center;
+}
+
+.g-sys-dict-inline-slot {
+	display: inline-flex;
+	align-items: center;
+	margin-left: 12px;
+
+	:deep(.el-form-item) {
+		margin-bottom: 0;
+	}
+
+	:deep(.el-form-item__content) {
+		margin-left: 0 !important;
+	}
+}
+</style>

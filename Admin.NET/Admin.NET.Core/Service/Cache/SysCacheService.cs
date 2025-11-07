@@ -32,14 +32,7 @@ public class SysCacheService : IDynamicApiController, ISingleton
     [DisplayName("申请分布式锁")]
     public IDisposable? BeginCacheLock(string key, int msTimeout = 500, int msExpire = 10000, bool throwOnFailure = true)
     {
-        try
-        {
-            return _cacheProvider.Cache.AcquireLock(key, msTimeout, msExpire, throwOnFailure);
-        }
-        catch
-        {
-            return null;
-        }
+        return _cacheProvider.Cache.AcquireLock(key, msTimeout, msExpire, throwOnFailure);
     }
 
     /// <summary>

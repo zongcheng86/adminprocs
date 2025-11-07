@@ -283,14 +283,8 @@ body,
 	cursor: move !important;
 }
 
-/* 宽高 100%
+/* 视口高度定义
 ------------------------------- */
-.w100 {
-	width: 100% !important;
-}
-.h100 {
-	height: 100% !important;
-}
 .vh100 {
 	height: 100vh !important;
 }
@@ -299,6 +293,28 @@ body,
 }
 .min100vh {
 	min-height: 100vh !important;
+}
+
+/* 宽高百分比定义
+------------------------------- */
+@for $i from 0 through 100 {
+	.w#{$i} {
+		width: $i * 1% !important;
+	}
+	.h#{$i} {
+		height: $i * 1% !important;
+	}
+}
+
+/* 宽高像素值定义
+------------------------------- */
+@for $i from 0 through 2000 {
+	.w#{$i}px {
+		width: $i * 1px !important;
+	}
+	.h#{$i}px {
+		height: $i * 1px !important;
+	}
 }
 
 /* 颜色值
@@ -345,6 +361,12 @@ body,
 	.ml#{$i} {
 		margin-left: #{$i}px !important;
 	}
+	.mx#{$i} {
+		margin: 0 #{$i}px !important;
+	}
+	.my#{$i} {
+		margin: #{$i}px 0 !important;
+	}
 	.pd#{$i} {
 		padding: #{$i}px !important;
 	}
@@ -360,4 +382,10 @@ body,
 	.pl#{$i} {
 		padding-left: #{$i}px !important;
 	}
+}
+/* 列中多项内容对齐
+------------------------------- */
+.flex-column {
+	display: flex !important;
+	align-items: flex-start;
 }
