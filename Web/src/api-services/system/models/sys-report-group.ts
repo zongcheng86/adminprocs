@@ -85,6 +85,14 @@ export interface SysReportGroup {
     isDelete?: boolean;
 
     /**
+     * 软删除时间
+     *
+     * @type {Date}
+     * @memberof SysReportGroup
+     */
+    deleteTime?: Date | null;
+
+    /**
      * 编码
      *
      * @type {string}

@@ -86,6 +86,14 @@ export interface SysPlugin {
     isDelete?: boolean;
 
     /**
+     * 软删除时间
+     *
+     * @type {Date}
+     * @memberof SysPlugin
+     */
+    deleteTime?: Date | null;
+
+    /**
      * 租户Id
      *
      * @type {number}

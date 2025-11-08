@@ -85,6 +85,14 @@ export interface SysWechatRefund {
     isDelete?: boolean;
 
     /**
+     * 软删除时间
+     *
+     * @type {Date}
+     * @memberof SysWechatRefund
+     */
+    deleteTime?: Date | null;
+
+    /**
      * 微信支付订单号(原支付交易对应的微信订单号)
      *
      * @type {string}

@@ -86,6 +86,14 @@ export interface OAuthUserOutput {
     isDelete?: boolean;
 
     /**
+     * 软删除时间
+     *
+     * @type {Date}
+     * @memberof OAuthUserOutput
+     */
+    deleteTime?: Date | null;
+
+    /**
      * 系统用户Id
      *
      * @type {number}

@@ -39,8 +39,8 @@ public class APIJSONService : IDynamicApiController, ITransient
     {
         var database = jobject["@database"]?.ToString();
         if (!string.IsNullOrEmpty(database))
-        {            
-            var provider = _db.AsTenant().GetConnectionScope(database); // 指定数据库 
+        {
+            var provider = _db.AsTenant().GetConnectionScope(database); // 指定数据库
             jobject.Remove("@database");
             return new SelectTable(_identityService, _tableMapper, provider).Query(jobject);
         }

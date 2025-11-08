@@ -1,8 +1,8 @@
 /* tslint:disable */
 /* eslint-disable */
 /**
- * PaddleOCR 图像识别
- * <br/><u><b><font color='FF0000'> 👮不得利用本项目从事危害国家安全、扰乱社会秩序、侵犯他人合法权益等法律法规禁止的活动！任何基于本项目二次开发而产生的一切法律纠纷和责任，我们不承担任何责任！</font></b></u>
+ * PaddleOCR
+ * 文字识别与文档解析<br/><u><b><font color='FF0000'> 👮不得利用本项目从事危害国家安全、扰乱社会秩序、侵犯他人合法权益等法律法规禁止的活动！任何基于本项目二次开发而产生的一切法律纠纷和责任，我们不承担任何责任！</font></b></u>
  *
  * OpenAPI spec version: 1.0.0
  * 
@@ -16,15 +16,15 @@
  * 全局返回结果
  *
  * @export
- * @interface AdminResultObject
+ * @interface AdminNETResultObject
  */
-export interface AdminResultObject {
+export interface AdminNETResultObject {
 
     /**
      * 状态码
      *
      * @type {number}
-     * @memberof AdminResultObject
+     * @memberof AdminNETResultObject
      */
     code?: number;
 
@@ -32,7 +32,7 @@ export interface AdminResultObject {
      * 类型success、warning、error
      *
      * @type {string}
-     * @memberof AdminResultObject
+     * @memberof AdminNETResultObject
      */
     type?: string | null;
 
@@ -40,7 +40,7 @@ export interface AdminResultObject {
      * 错误信息
      *
      * @type {string}
-     * @memberof AdminResultObject
+     * @memberof AdminNETResultObject
      */
     message?: string | null;
 
@@ -48,7 +48,7 @@ export interface AdminResultObject {
      * 数据
      *
      * @type {any}
-     * @memberof AdminResultObject
+     * @memberof AdminNETResultObject
      */
     result?: any | null;
 
@@ -56,7 +56,7 @@ export interface AdminResultObject {
      * 附加数据
      *
      * @type {any}
-     * @memberof AdminResultObject
+     * @memberof AdminNETResultObject
      */
     extras?: any | null;
 
@@ -64,7 +64,7 @@ export interface AdminResultObject {
      * 时间
      *
      * @type {Date}
-     * @memberof AdminResultObject
+     * @memberof AdminNETResultObject
      */
     time?: Date;
 }

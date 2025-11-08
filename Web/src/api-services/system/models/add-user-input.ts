@@ -92,6 +92,14 @@ export interface AddUserInput {
     isDelete?: boolean;
 
     /**
+     * 软删除时间
+     *
+     * @type {Date}
+     * @memberof AddUserInput
+     */
+    deleteTime?: Date | null;
+
+    /**
      * 租户Id
      *
      * @type {number}

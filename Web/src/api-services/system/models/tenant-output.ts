@@ -88,6 +88,14 @@ export interface TenantOutput {
     isDelete?: boolean;
 
     /**
+     * 软删除时间
+     *
+     * @type {Date}
+     * @memberof TenantOutput
+     */
+    deleteTime?: Date | null;
+
+    /**
      * 租管用户Id
      *
      * @type {number}

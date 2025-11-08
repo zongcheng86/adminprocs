@@ -90,6 +90,14 @@ export interface SysCodeGen {
     isDelete?: boolean;
 
     /**
+     * 软删除时间
+     *
+     * @type {Date}
+     * @memberof SysCodeGen
+     */
+    deleteTime?: Date | null;
+
+    /**
      * 作者姓名
      *
      * @type {string}

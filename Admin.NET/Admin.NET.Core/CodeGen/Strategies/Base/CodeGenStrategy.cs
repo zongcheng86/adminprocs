@@ -49,7 +49,7 @@ public abstract class CodeGenStrategy<T> : ICodeGenStrategy
                 builder.AddUsing(nameSpace);
             });
             // 如果模版渲染失败会因为这里 提示模版文件不存在 而不是具体错误
-            // template.Name = template.Name.Replace(".vm", ""); 
+            // template.Name = template.Name.Replace(".vm", "");
             return template;
         }
         catch (Exception ex)

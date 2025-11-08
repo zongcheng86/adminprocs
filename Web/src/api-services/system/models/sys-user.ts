@@ -91,6 +91,14 @@ export interface SysUser {
     isDelete?: boolean;
 
     /**
+     * 软删除时间
+     *
+     * @type {Date}
+     * @memberof SysUser
+     */
+    deleteTime?: Date | null;
+
+    /**
      * 租户Id
      *
      * @type {number}

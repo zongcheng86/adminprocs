@@ -1,2 +1,2 @@
-export * from './admin-result-object';
+export * from './admin-netresult-object';
 export * from './paddle-ocridcard-ocrbody';

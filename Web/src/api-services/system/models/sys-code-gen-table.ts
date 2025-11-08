@@ -86,6 +86,14 @@ export interface SysCodeGenTable {
     isDelete?: boolean;
 
     /**
+     * 软删除时间
+     *
+     * @type {Date}
+     * @memberof SysCodeGenTable
+     */
+    deleteTime?: Date | null;
+
+    /**
      * 代码生成Id
      *
      * @type {number}

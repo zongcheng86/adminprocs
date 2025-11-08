@@ -12,20 +12,20 @@
  * Do not edit the class manually.
  */
 
-import { DingTalkSendInteractiveCardsOutput } from './ding-talk-send-interactive-cards-output';
+import { DingTalkCreateAndDeliverOutput } from './ding-talk-create-and-deliver-output';
  /**
  * 全局返回结果
  *
  * @export
- * @interface AdminResultDingTalkSendInteractiveCardsOutput
+ * @interface AdminNETResultDingTalkCreateAndDeliverOutput
  */
-export interface AdminResultDingTalkSendInteractiveCardsOutput {
+export interface AdminNETResultDingTalkCreateAndDeliverOutput {
 
     /**
      * 状态码
      *
      * @type {number}
-     * @memberof AdminResultDingTalkSendInteractiveCardsOutput
+     * @memberof AdminNETResultDingTalkCreateAndDeliverOutput
      */
     code?: number;
 
@@ -33,7 +33,7 @@ export interface AdminResultDingTalkSendInteractiveCardsOutput {
      * 类型success、warning、error
      *
      * @type {string}
-     * @memberof AdminResultDingTalkSendInteractiveCardsOutput
+     * @memberof AdminNETResultDingTalkCreateAndDeliverOutput
      */
     type?: string | null;
 
@@ -41,21 +41,21 @@ export interface AdminResultDingTalkSendInteractiveCardsOutput {
      * 错误信息
      *
      * @type {string}
-     * @memberof AdminResultDingTalkSendInteractiveCardsOutput
+     * @memberof AdminNETResultDingTalkCreateAndDeliverOutput
      */
     message?: string | null;
 
     /**
-     * @type {DingTalkSendInteractiveCardsOutput}
-     * @memberof AdminResultDingTalkSendInteractiveCardsOutput
+     * @type {DingTalkCreateAndDeliverOutput}
+     * @memberof AdminNETResultDingTalkCreateAndDeliverOutput
      */
-    result?: DingTalkSendInteractiveCardsOutput;
+    result?: DingTalkCreateAndDeliverOutput;
 
     /**
      * 附加数据
      *
      * @type {any}
-     * @memberof AdminResultDingTalkSendInteractiveCardsOutput
+     * @memberof AdminNETResultDingTalkCreateAndDeliverOutput
      */
     extras?: any | null;
 
@@ -63,7 +63,7 @@ export interface AdminResultDingTalkSendInteractiveCardsOutput {
      * 时间
      *
      * @type {Date}
-     * @memberof AdminResultDingTalkSendInteractiveCardsOutput
+     * @memberof AdminNETResultDingTalkCreateAndDeliverOutput
      */
     time?: Date;
 }

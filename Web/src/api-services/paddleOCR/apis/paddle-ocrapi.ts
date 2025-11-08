@@ -1,8 +1,8 @@
 /* tslint:disable */
 /* eslint-disable */
 /**
- * PaddleOCR 图像识别
- * <br/><u><b><font color='FF0000'> 👮不得利用本项目从事危害国家安全、扰乱社会秩序、侵犯他人合法权益等法律法规禁止的活动！任何基于本项目二次开发而产生的一切法律纠纷和责任，我们不承担任何责任！</font></b></u>
+ * PaddleOCR
+ * 文字识别与文档解析<br/><u><b><font color='FF0000'> 👮不得利用本项目从事危害国家安全、扰乱社会秩序、侵犯他人合法权益等法律法规禁止的活动！任何基于本项目二次开发而产生的一切法律纠纷和责任，我们不承担任何责任！</font></b></u>
  *
  * OpenAPI spec version: 1.0.0
  * 
@@ -17,7 +17,7 @@ import { Configuration } from '../configuration';
 // Some imports not used depending on template conditions
 // @ts-ignore
 import { BASE_PATH, COLLECTION_FORMATS, RequestArgs, BaseAPI, RequiredError } from '../base';
-import { AdminResultObject } from '../models';
+import { AdminNETResultObject } from '../models';
 /**
  * PaddleOCRApi - axios parameter creator
  * @export
@@ -92,7 +92,7 @@ export const PaddleOCRApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async apiPaddleOCRIDCardOCRPostForm(file?: Blob, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => Promise<AxiosResponse<AdminResultObject>>> {
+        async apiPaddleOCRIDCardOCRPostForm(file?: Blob, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => Promise<AxiosResponse<AdminNETResultObject>>> {
             const localVarAxiosArgs = await PaddleOCRApiAxiosParamCreator(configuration).apiPaddleOCRIDCardOCRPostForm(file, options);
             return (axios: AxiosInstance = globalAxios, basePath: string = BASE_PATH) => {
                 const axiosRequestArgs :AxiosRequestConfig = {...localVarAxiosArgs.options, url: basePath + localVarAxiosArgs.url};
@@ -115,7 +115,7 @@ export const PaddleOCRApiFactory = function (configuration?: Configuration, base
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async apiPaddleOCRIDCardOCRPostForm(file?: Blob, options?: AxiosRequestConfig): Promise<AxiosResponse<AdminResultObject>> {
+        async apiPaddleOCRIDCardOCRPostForm(file?: Blob, options?: AxiosRequestConfig): Promise<AxiosResponse<AdminNETResultObject>> {
             return PaddleOCRApiFp(configuration).apiPaddleOCRIDCardOCRPostForm(file, options).then((request) => request(axios, basePath));
         },
     };
@@ -136,7 +136,7 @@ export class PaddleOCRApi extends BaseAPI {
      * @throws {RequiredError}
      * @memberof PaddleOCRApi
      */
-    public async apiPaddleOCRIDCardOCRPostForm(file?: Blob, options?: AxiosRequestConfig) : Promise<AxiosResponse<AdminResultObject>> {
+    public async apiPaddleOCRIDCardOCRPostForm(file?: Blob, options?: AxiosRequestConfig) : Promise<AxiosResponse<AdminNETResultObject>> {
         return PaddleOCRApiFp(this.configuration).apiPaddleOCRIDCardOCRPostForm(file, options).then((request) => request(this.axios, this.basePath));
     }
 }

@@ -86,6 +86,14 @@ export interface UpdateOpenAccessInput {
     isDelete?: boolean;
 
     /**
+     * 软删除时间
+     *
+     * @type {Date}
+     * @memberof UpdateOpenAccessInput
+     */
+    deleteTime?: Date | null;
+
+    /**
      * 绑定租户Id
      *
      * @type {number}

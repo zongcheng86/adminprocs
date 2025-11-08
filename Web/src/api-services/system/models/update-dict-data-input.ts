@@ -87,6 +87,14 @@ export interface UpdateDictDataInput {
     isDelete?: boolean;
 
     /**
+     * 软删除时间
+     *
+     * @type {Date}
+     * @memberof UpdateDictDataInput
+     */
+    deleteTime?: Date | null;
+
+    /**
      * 字典类型Id
      *
      * @type {number}

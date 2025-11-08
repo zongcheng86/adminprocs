@@ -86,6 +86,14 @@ export interface AddSysCodeGenTable {
     isDelete?: boolean;
 
     /**
+     * 软删除时间
+     *
+     * @type {Date}
+     * @memberof AddSysCodeGenTable
+     */
+    deleteTime?: Date | null;
+
+    /**
      * 上级联表字段
      *
      * @type {string}

@@ -85,6 +85,14 @@ export interface SysWechatPay {
     isDelete?: boolean;
 
     /**
+     * 软删除时间
+     *
+     * @type {Date}
+     * @memberof SysWechatPay
+     */
+    deleteTime?: Date | null;
+
+    /**
      * 关联的商户订单号
      *
      * @type {string}

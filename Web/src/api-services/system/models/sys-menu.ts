@@ -88,6 +88,14 @@ export interface SysMenu {
     isDelete?: boolean;
 
     /**
+     * 软删除时间
+     *
+     * @type {Date}
+     * @memberof SysMenu
+     */
+    deleteTime?: Date | null;
+
+    /**
      * 父Id
      *
      * @type {number}

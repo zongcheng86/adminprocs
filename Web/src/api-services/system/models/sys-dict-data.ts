@@ -87,6 +87,14 @@ export interface SysDictData {
     isDelete?: boolean;
 
     /**
+     * 软删除时间
+     *
+     * @type {Date}
+     * @memberof SysDictData
+     */
+    deleteTime?: Date | null;
+
+    /**
      * 字典类型Id
      *
      * @type {number}

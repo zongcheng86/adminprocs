@@ -112,8 +112,8 @@ public class IdCardHelper
         {
             "男" => GenderEnum.Male,
             "女" => GenderEnum.Female,
-            "未知的性别" => GenderEnum.Unknown,
-            "未说明的性别" => GenderEnum.Unspecified,
+            "未知" => GenderEnum.Unknown,
+            //"未说明的性别" => GenderEnum.Unspecified,
             _ => GenderEnum.Unknown,
         };
     }

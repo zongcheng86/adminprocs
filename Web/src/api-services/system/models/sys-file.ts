@@ -85,6 +85,14 @@ export interface SysFile {
     isDelete?: boolean;
 
     /**
+     * 软删除时间
+     *
+     * @type {Date}
+     * @memberof SysFile
+     */
+    deleteTime?: Date | null;
+
+    /**
      * 创建者机构Id
      *
      * @type {number}

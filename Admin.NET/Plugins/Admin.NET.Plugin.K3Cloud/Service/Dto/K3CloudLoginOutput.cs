@@ -10,10 +10,10 @@ public class K3CloudLoginOutput
 {
     public string Message { get; set; }
     public string MessageCode { get; set; }
-    public ErpLoginResultType LoginResultType { get; set; }
+    public ErpLoginResultTypeEnum LoginResultType { get; set; }
 }
 
-public enum ErpLoginResultType
+public enum ErpLoginResultTypeEnum
 {
     /// <summary>
     /// 激活

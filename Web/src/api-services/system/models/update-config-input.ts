@@ -86,6 +86,14 @@ export interface UpdateConfigInput {
     isDelete?: boolean;
 
     /**
+     * 软删除时间
+     *
+     * @type {Date}
+     * @memberof UpdateConfigInput
+     */
+    deleteTime?: Date | null;
+
+    /**
      * 名称
      *
      * @type {string}

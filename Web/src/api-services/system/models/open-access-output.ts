@@ -86,6 +86,14 @@ export interface OpenAccessOutput {
     isDelete?: boolean;
 
     /**
+     * 软删除时间
+     *
+     * @type {Date}
+     * @memberof OpenAccessOutput
+     */
+    deleteTime?: Date | null;
+
+    /**
      * 身份标识
      *
      * @type {string}

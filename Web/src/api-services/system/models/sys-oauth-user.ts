@@ -86,6 +86,14 @@ export interface SysOAuthUser {
     isDelete?: boolean;
 
     /**
+     * 软删除时间
+     *
+     * @type {Date}
+     * @memberof SysOAuthUser
+     */
+    deleteTime?: Date | null;
+
+    /**
      * 系统用户Id
      *
      * @type {number}

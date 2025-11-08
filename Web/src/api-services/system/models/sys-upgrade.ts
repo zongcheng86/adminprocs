@@ -85,6 +85,14 @@ export interface SysUpgrade {
     isDelete?: boolean;
 
     /**
+     * 软删除时间
+     *
+     * @type {Date}
+     * @memberof SysUpgrade
+     */
+    deleteTime?: Date | null;
+
+    /**
      * 内容
      *
      * @type {string}

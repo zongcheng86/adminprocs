@@ -88,6 +88,14 @@ export interface AddDictTypeInput {
     isDelete?: boolean;
 
     /**
+     * 软删除时间
+     *
+     * @type {Date}
+     * @memberof AddDictTypeInput
+     */
+    deleteTime?: Date | null;
+
+    /**
      * 名称
      *
      * @type {string}

@@ -86,6 +86,14 @@ export interface SysReportDataSource {
     isDelete?: boolean;
 
     /**
+     * 软删除时间
+     *
+     * @type {Date}
+     * @memberof SysReportDataSource
+     */
+    deleteTime?: Date | null;
+
+    /**
      * 名称
      *
      * @type {string}

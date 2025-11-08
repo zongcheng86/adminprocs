@@ -12,20 +12,20 @@
  * Do not edit the class manually.
  */
 
-import { GetDingTalkTokenOutput } from './get-ding-talk-token-output';
+import { DingTalkBaseResponseGetDingTalkCurrentEmployeesListOutput } from './ding-talk-base-response-get-ding-talk-current-employees-list-output';
  /**
  * 全局返回结果
  *
  * @export
- * @interface AdminResultGetDingTalkTokenOutput
+ * @interface AdminNETResultDingTalkBaseResponseGetDingTalkCurrentEmployeesListOutput
  */
-export interface AdminResultGetDingTalkTokenOutput {
+export interface AdminNETResultDingTalkBaseResponseGetDingTalkCurrentEmployeesListOutput {
 
     /**
      * 状态码
      *
      * @type {number}
-     * @memberof AdminResultGetDingTalkTokenOutput
+     * @memberof AdminNETResultDingTalkBaseResponseGetDingTalkCurrentEmployeesListOutput
      */
     code?: number;
 
@@ -33,7 +33,7 @@ export interface AdminResultGetDingTalkTokenOutput {
      * 类型success、warning、error
      *
      * @type {string}
-     * @memberof AdminResultGetDingTalkTokenOutput
+     * @memberof AdminNETResultDingTalkBaseResponseGetDingTalkCurrentEmployeesListOutput
      */
     type?: string | null;
 
@@ -41,21 +41,21 @@ export interface AdminResultGetDingTalkTokenOutput {
      * 错误信息
      *
      * @type {string}
-     * @memberof AdminResultGetDingTalkTokenOutput
+     * @memberof AdminNETResultDingTalkBaseResponseGetDingTalkCurrentEmployeesListOutput
      */
     message?: string | null;
 
     /**
-     * @type {GetDingTalkTokenOutput}
-     * @memberof AdminResultGetDingTalkTokenOutput
+     * @type {DingTalkBaseResponseGetDingTalkCurrentEmployeesListOutput}
+     * @memberof AdminNETResultDingTalkBaseResponseGetDingTalkCurrentEmployeesListOutput
      */
-    result?: GetDingTalkTokenOutput;
+    result?: DingTalkBaseResponseGetDingTalkCurrentEmployeesListOutput;
 
     /**
      * 附加数据
      *
      * @type {any}
-     * @memberof AdminResultGetDingTalkTokenOutput
+     * @memberof AdminNETResultDingTalkBaseResponseGetDingTalkCurrentEmployeesListOutput
      */
     extras?: any | null;
 
@@ -63,7 +63,7 @@ export interface AdminResultGetDingTalkTokenOutput {
      * 时间
      *
      * @type {Date}
-     * @memberof AdminResultGetDingTalkTokenOutput
+     * @memberof AdminNETResultDingTalkBaseResponseGetDingTalkCurrentEmployeesListOutput
      */
     time?: Date;
 }

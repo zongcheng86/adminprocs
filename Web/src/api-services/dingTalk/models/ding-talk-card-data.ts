@@ -14,7 +14,7 @@
 
 import { DingTalkCardParamMap } from './ding-talk-card-param-map';
  /**
- * 卡片公有数据
+ * 
  *
  * @export
  * @interface DingTalkCardData
@@ -26,12 +26,4 @@ export interface DingTalkCardData {
      * @memberof DingTalkCardData
      */
     cardParamMap?: DingTalkCardParamMap;
-
-    /**
-     * 卡片模板内容替换参数，多媒体类型。
-     *
-     * @type {string}
-     * @memberof DingTalkCardData
-     */
-    cardMediaIdParamMap?: string | null;
 }

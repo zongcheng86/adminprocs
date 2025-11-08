@@ -88,6 +88,14 @@ export interface UpdateMenuInput {
     isDelete?: boolean;
 
     /**
+     * 软删除时间
+     *
+     * @type {Date}
+     * @memberof UpdateMenuInput
+     */
+    deleteTime?: Date | null;
+
+    /**
      * 父Id
      *
      * @type {number}

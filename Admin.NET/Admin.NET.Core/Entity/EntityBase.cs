@@ -83,6 +83,12 @@ public abstract class EntityBase : EntityBaseId, IDeletedFilter
     /// </summary>
     [SugarColumn(ColumnDescription = "软删除")]
     public virtual bool IsDelete { get; set; } = false;
+
+    /// <summary>
+    /// 软删除时间
+    /// </summary>
+    [SugarColumn(ColumnDescription = "软删除时间")]
+    public virtual DateTime? DeleteTime { get; set; }
 }
 
 /// <summary>

@@ -23,6 +23,10 @@ if "%1"=="dataApproval" (
   set moduleName=aiChat
   set apiServicesPath=%dir%..\src\api-services\aiChat\
   set apiUrl=http://localhost:5005/swagger/AiChat/swagger.json
+) else if "%1"=="paddleOCR" (
+  set moduleName=paddleOCR
+  set apiServicesPath=%dir%..\src\api-services\paddleOCR\
+  set apiUrl=http://localhost:5005/swagger/PaddleOCR/swagger.json
 )
 
 if exist %apiServicesPath% (

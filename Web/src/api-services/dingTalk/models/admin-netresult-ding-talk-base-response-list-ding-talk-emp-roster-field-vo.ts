@@ -17,15 +17,15 @@ import { DingTalkBaseResponseListDingTalkEmpRosterFieldVo } from './ding-talk-ba
  * 全局返回结果
  *
  * @export
- * @interface AdminResultDingTalkBaseResponseListDingTalkEmpRosterFieldVo
+ * @interface AdminNETResultDingTalkBaseResponseListDingTalkEmpRosterFieldVo
  */
-export interface AdminResultDingTalkBaseResponseListDingTalkEmpRosterFieldVo {
+export interface AdminNETResultDingTalkBaseResponseListDingTalkEmpRosterFieldVo {
 
     /**
      * 状态码
      *
      * @type {number}
-     * @memberof AdminResultDingTalkBaseResponseListDingTalkEmpRosterFieldVo
+     * @memberof AdminNETResultDingTalkBaseResponseListDingTalkEmpRosterFieldVo
      */
     code?: number;
 
@@ -33,7 +33,7 @@ export interface AdminResultDingTalkBaseResponseListDingTalkEmpRosterFieldVo {
      * 类型success、warning、error
      *
      * @type {string}
-     * @memberof AdminResultDingTalkBaseResponseListDingTalkEmpRosterFieldVo
+     * @memberof AdminNETResultDingTalkBaseResponseListDingTalkEmpRosterFieldVo
      */
     type?: string | null;
 
@@ -41,13 +41,13 @@ export interface AdminResultDingTalkBaseResponseListDingTalkEmpRosterFieldVo {
      * 错误信息
      *
      * @type {string}
-     * @memberof AdminResultDingTalkBaseResponseListDingTalkEmpRosterFieldVo
+     * @memberof AdminNETResultDingTalkBaseResponseListDingTalkEmpRosterFieldVo
      */
     message?: string | null;
 
     /**
      * @type {DingTalkBaseResponseListDingTalkEmpRosterFieldVo}
-     * @memberof AdminResultDingTalkBaseResponseListDingTalkEmpRosterFieldVo
+     * @memberof AdminNETResultDingTalkBaseResponseListDingTalkEmpRosterFieldVo
      */
     result?: DingTalkBaseResponseListDingTalkEmpRosterFieldVo;
 
@@ -55,7 +55,7 @@ export interface AdminResultDingTalkBaseResponseListDingTalkEmpRosterFieldVo {
      * 附加数据
      *
      * @type {any}
-     * @memberof AdminResultDingTalkBaseResponseListDingTalkEmpRosterFieldVo
+     * @memberof AdminNETResultDingTalkBaseResponseListDingTalkEmpRosterFieldVo
      */
     extras?: any | null;
 
@@ -63,7 +63,7 @@ export interface AdminResultDingTalkBaseResponseListDingTalkEmpRosterFieldVo {
      * 时间
      *
      * @type {Date}
-     * @memberof AdminResultDingTalkBaseResponseListDingTalkEmpRosterFieldVo
+     * @memberof AdminNETResultDingTalkBaseResponseListDingTalkEmpRosterFieldVo
      */
     time?: Date;
 }

@@ -87,6 +87,14 @@ export interface AddSysCodeGenColumn {
     isDelete?: boolean;
 
     /**
+     * 软删除时间
+     *
+     * @type {Date}
+     * @memberof AddSysCodeGenColumn
+     */
+    deleteTime?: Date | null;
+
+    /**
      * 字段数据长度
      *
      * @type {number}

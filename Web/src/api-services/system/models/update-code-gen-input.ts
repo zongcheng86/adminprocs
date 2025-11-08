@@ -82,6 +82,14 @@ export interface UpdateCodeGenInput {
     isDelete?: boolean;
 
     /**
+     * 软删除时间
+     *
+     * @type {Date}
+     * @memberof UpdateCodeGenInput
+     */
+    deleteTime?: Date | null;
+
+    /**
      * 作者姓名
      *
      * @type {string}
