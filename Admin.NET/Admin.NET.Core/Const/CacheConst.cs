@@ -54,7 +54,7 @@ public class CacheConst
     /// <summary>
     /// 在线用户缓存
     /// </summary>
-    public const string KeyUserOnline = "sys_user_online:";
+    public const string KeyUserOnline = "sys_user_online";
 
     /// <summary>
     /// 图形验证码缓存
