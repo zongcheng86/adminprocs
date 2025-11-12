@@ -1,7 +1,7 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
 	<PropertyGroup>
-		<TargetFrameworks>net8.0;net9.0</TargetFrameworks>
+		<TargetFrameworks>net8.0;net10.0</TargetFrameworks>
 		<NoWarn>1701;1702;1591;8632</NoWarn>
 		<DocumentationFile></DocumentationFile>
 		<ImplicitUsings>enable</ImplicitUsings>
@@ -14,8 +14,8 @@
 
 	<ItemGroup>
 		<PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.0.0" />
-		<PackageReference Include="Furion.Xunit" Version="4.9.7.137" />
-		<PackageReference Include="Furion.Pure" Version="4.9.7.137">
+		<PackageReference Include="Furion.Xunit" Version="4.9.7.200" />
+		<PackageReference Include="Furion.Pure" Version="4.9.7.200">
 			<ExcludeAssets>compile</ExcludeAssets>
 		</PackageReference>
 		<PackageReference Include="xunit.assert" Version="2.9.3" />
