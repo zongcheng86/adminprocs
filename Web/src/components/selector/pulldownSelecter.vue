@@ -900,10 +900,10 @@ defineExpose({
 	-->
 		<div class="w100 selector-loading-container" v-loading="state.loading">
 			<!-- 查询表单区域（仅当父组件提供了queryForm插槽时显示） -->
-			<el-form :model="state.tableQuery" v-if="$slots.queryForm" class="mg5 query-form" :label-width="queryLabelWidth ?? ''" @click.stop>
+			<el-form :model="state.tableQuery" v-if="$slots.queryForm" class="mg5 query-form" :label-width="queryLabelWidth ?? ''" @click.stop @submit.prevent>
 				<el-row :gutter="10">
 					<!-- 查询表单插槽：由父组件提供表单内容 -->
-					<slot name="queryForm" :query="state.tableQuery" :handleQuery="() => handleQuery(true)"></slot>
+					<slot name="queryForm" :query="state.tableQuery" :handleQuery="handleQuery"></slot>
 
 					<!-- 查询和重置按钮组 -->
 					<el-button-group style="position: absolute; right: 10px">
