@@ -185,7 +185,11 @@ public class Startup : AppStartup
         services.Configure<ForwardedHeadersOptions>(options =>
         {
             options.ForwardedHeaders = ForwardedHeaders.All;
+#if NET8_0
             options.KnownNetworks.Clear();
+#elif NET10_0
+            options.KnownIPNetworks.Clear();
+#endif
             options.KnownProxies.Clear();
         });
 
