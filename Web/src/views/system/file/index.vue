@@ -94,7 +94,7 @@
 							<span> 上传文件 </span>
 						</div>
 					</template>
-					<div>
+					<div v-loading="state.loading">
 						<el-select v-model="state.fileType" placeholder="请选择文件类型" style="margin-bottom: 10px">
 							<el-option label="相关文件" value="相关文件" />
 							<el-option label="归档文件" value="归档文件" />
@@ -113,7 +113,7 @@
 					<template #footer>
 						<span class="dialog-footer">
 							<el-button icon="ele-CircleCloseFilled" @click="state.visible = false">取消</el-button>
-							<el-button icon="ele-CircleCheckFilled" type="primary" @click="handleUpload">确定</el-button>
+							<el-button icon="ele-CircleCheckFilled" type="primary" @click="handleUpload" :loading="state.loading">确定</el-button>
 						</span>
 					</template>
 				</el-dialog>
@@ -278,7 +278,10 @@ const handleUpload = async () => {
 	// await getAPI(SysFileApi).apiSysFileUploadFilePostForm(state.fileList[0].raw, state.fileType);
 	// 多文件上传
 	var files = state.fileList.map((file: any) => file.raw);
-	await getAPI(SysFileApi).apiSysFileUploadFilesPostForm(files, state.fileType);
+	state.loading = true;
+	await getAPI(SysFileApi)
+		.apiSysFileUploadFilesPostForm(files, state.fileType)
+		.finally(() => (state.loading = false));
 	handleQuery();
 	ElMessage.success('上传成功');
 	state.visible = false;
