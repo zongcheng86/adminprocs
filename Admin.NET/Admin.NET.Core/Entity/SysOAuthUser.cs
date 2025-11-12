@@ -160,7 +160,7 @@ public partial class SysOAuthUser : EntityBase
     /// <summary>
     /// 备注
     /// </summary>
-    [SugarColumn(ColumnDescription = "备注", Length = 128)]
-    [MaxLength(128)]
+    [SugarColumn(ColumnDescription = "备注", Length = 512)]
+    [MaxLength(512)]
     public string? Remark { get; set; }
 }

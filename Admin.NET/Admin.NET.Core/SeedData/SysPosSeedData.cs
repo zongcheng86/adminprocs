@@ -18,15 +18,16 @@ public class SysPosSeedData : ISqlSugarEntitySeedData<SysPos>
     /// <returns></returns>
     public IEnumerable<SysPos> HasData()
     {
+        var defaultTenantId = SqlSugarConst.DefaultTenantId;
         return
         [
-            new SysPos{ Id=SqlSugarConst.DefaultTenantId, Name="党委书记", Code="dwsj", Type="管理", CreateTime=DateTime.Parse("2022-02-10 00:00:00"), Remark="党委书记", TenantId=SqlSugarConst.DefaultTenantId },
-            new SysPos{ Id=SqlSugarConst.DefaultTenantId + 10, Name="局长", Code="jz", Type="管理", CreateTime=DateTime.Parse("2022-02-10 00:00:00"), Remark="局长", TenantId=SqlSugarConst.DefaultTenantId },
-            new SysPos{ Id=SqlSugarConst.DefaultTenantId + 20, Name="副局长", Code="fjz", Type="管理", CreateTime=DateTime.Parse("2022-02-10 00:00:00"), Remark="副局长", TenantId=SqlSugarConst.DefaultTenantId },
-            new SysPos{ Id=SqlSugarConst.DefaultTenantId + 30, Name="科长", Code="kz", Type = "操作", CreateTime=DateTime.Parse("2022-02-10 00:00:00"), Remark="科长", TenantId=SqlSugarConst.DefaultTenantId },
-            new SysPos{ Id=SqlSugarConst.DefaultTenantId + 40, Name="副科长", Code="fkz", Type = "操作", CreateTime=DateTime.Parse("2022-02-10 00:00:00"), Remark="副科长", TenantId=SqlSugarConst.DefaultTenantId },
-            new SysPos{ Id=SqlSugarConst.DefaultTenantId + 50, Name="职员", Code="zy", Type = "操作", CreateTime=DateTime.Parse("2022-02-10 00:00:00"), Remark="职员", TenantId=SqlSugarConst.DefaultTenantId },
-            new SysPos{ Id=SqlSugarConst.DefaultTenantId + 60, Name="其他", Code="qt", Type = "其他", CreateTime=DateTime.Parse("2022-02-10 00:00:00"), Remark="其他", TenantId=SqlSugarConst.DefaultTenantId },
+            new SysPos{ Id=defaultTenantId, Name="党委书记", Code="dwsj", Type="管理", CreateTime=DateTime.Parse("2022-02-10 00:00:00"), Remark="党委书记", TenantId=defaultTenantId },
+            new SysPos{ Id=defaultTenantId + 10, Name="局长", Code="jz", Type="管理", CreateTime=DateTime.Parse("2022-02-10 00:00:00"), Remark="局长", TenantId=defaultTenantId },
+            new SysPos{ Id=defaultTenantId + 20, Name="副局长", Code="fjz", Type="管理", CreateTime=DateTime.Parse("2022-02-10 00:00:00"), Remark="副局长", TenantId=defaultTenantId },
+            new SysPos{ Id=defaultTenantId + 30, Name="科长", Code="kz", Type = "操作", CreateTime=DateTime.Parse("2022-02-10 00:00:00"), Remark="科长", TenantId=defaultTenantId },
+            new SysPos{ Id=defaultTenantId + 40, Name="副科长", Code="fkz", Type = "操作", CreateTime=DateTime.Parse("2022-02-10 00:00:00"), Remark="副科长", TenantId=defaultTenantId },
+            new SysPos{ Id=defaultTenantId + 50, Name="职员", Code="zy", Type = "操作", CreateTime=DateTime.Parse("2022-02-10 00:00:00"), Remark="职员", TenantId=defaultTenantId },
+            new SysPos{ Id=defaultTenantId + 60, Name="其他", Code="qt", Type = "其他", CreateTime=DateTime.Parse("2022-02-10 00:00:00"), Remark="其他", TenantId=defaultTenantId },
         ];
     }
 }
