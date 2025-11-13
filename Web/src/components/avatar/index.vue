@@ -5,7 +5,9 @@
 				<div>
 					<el-image v-if="state.imageUrl" :src="state.imageUrl" class="avatar" :preview-src-list="[state.imageUrl]" :zoom-rate="1.2" :max-scale="7" :min-scale="0.2" />
 					<el-image v-else-if="model" :src="model" class="avatar" :preview-src-list="[model]" :zoom-rate="1.2" :max-scale="7" :min-scale="0.2" />
-					<el-icon v-else class="avatar-uploader-icon"><Camera /></el-icon>
+					<el-icon v-else class="avatar-uploader-icon" @click="() => cameraDialogRef?.openDialog()">
+						<Camera />
+					</el-icon>
 				</div>
 			</el-form-item>
 		</el-row>
@@ -24,9 +26,11 @@
 
 <script setup lang="ts">
 import { reactive, ref, watch } from 'vue';
-import CameraDialog from '/@/components/cameraDialog/cameraDialog.vue';
 import { ElMessage, UploadFile, UploadFiles } from 'element-plus';
 import { Camera } from '@element-plus/icons-vue';
+
+import CameraDialog from '/@/components/cameraDialog/cameraDialog.vue';
+
 import { getAPI } from '/@/utils/axios-utils';
 import { SysFileApi } from '/@/api-services/system';
 
@@ -57,6 +61,7 @@ const handleFileChange = (file: UploadFile, fileList: UploadFiles) => {
 
 const convertToBase64 = (file: File) => {
 	if (!file) return;
+	console.log(file);
 	const reader = new FileReader();
 	reader.readAsDataURL(file);
 	reader.onload = () => {
@@ -67,12 +72,10 @@ const convertToBase64 = (file: File) => {
 		ElMessage.error('图片上传失败');
 	};
 };
-
 const deletePhoto = () => {
 	state.imageUrl = null;
 	model.value = null;
 };
-
 watch(
 	() => props.imageId,
 	async (newVal) => {
@@ -90,7 +93,7 @@ watch(
 );
 </script>
 
-<style scoped lang="scss">
+<style lang="css" scoped>
 .avatar-uploader-icon {
 	font-size: 28px;
 	background-color: #eff0f1;
@@ -98,6 +101,7 @@ watch(
 	height: 130px;
 	text-align: center;
 }
+
 .avatar {
 	width: 130px;
 	height: 130px;

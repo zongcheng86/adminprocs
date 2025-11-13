@@ -31,6 +31,7 @@ export enum MethodImplAttributes {
     NUMBER_256 = 256,
     NUMBER_512 = 512,
     NUMBER_4096 = 4096,
+    NUMBER_8192 = 8192,
     NUMBER_65535 = 65535
 }
 

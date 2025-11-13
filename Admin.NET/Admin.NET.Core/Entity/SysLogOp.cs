@@ -69,4 +69,10 @@ public partial class SysLogOp : SysLogVis
     /// </summary>
     [SugarColumn(ColumnDescription = "日志消息Json", ColumnDataType = StaticConfig.CodeFirst_BigString)]
     public string? Message { get; set; }
+
+    ///// <summary>
+    ///// OpenApi接口标识
+    ///// </summary>
+    //[SugarColumn(ColumnDescription = "OpenApi接口标识", DefaultValue = "2")]
+    //public YesNoEnum? IsOpenApi { get; set; }
 }

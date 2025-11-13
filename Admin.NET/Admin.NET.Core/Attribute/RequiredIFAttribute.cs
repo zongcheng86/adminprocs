@@ -30,7 +30,7 @@ namespace Admin.NET.Core;
 /// [RequiredIF(nameof(TarProperty), new[]{ 1, 2 }, Operator.NotContains, ErrorMessage = "TarProperty不包含1和2时，SomeProperty不能为空")] <br/>
 /// public string SomeProperty { get; set; } <br/>
 /// </code>
-[AttributeUsage(AttributeTargets.Property)]
+[AttributeUsage(AttributeTargets.Property, AllowMultiple = true)]
 public sealed class RequiredIFAttribute(
     string propertyName,
     object targetValue = null,
@@ -83,7 +83,7 @@ public sealed class RequiredIFAttribute(
     /// 判断是否需要进行验证
     /// </summary>
     /// <param name="targetValue">依赖属性的值</param>
-    /// <param name="dictAttr"></param>
+    /// <param name="dictAttr">字典特性</param>
     /// <returns>是否需要验证</returns>
     private bool ShouldValidate(object targetValue, DictAttribute dictAttr)
     {
@@ -101,7 +101,7 @@ public sealed class RequiredIFAttribute(
             case Operator.LessThanOrEqual:
             case Operator.Contains:
             case Operator.NotContains:
-                // 如果为空且不包含则不进行比较
+                //如果为空且不包含则不进行比较
                 if (targetValue == null && Comparison == Operator.NotContains)
                     return false;
                 // 多选字典

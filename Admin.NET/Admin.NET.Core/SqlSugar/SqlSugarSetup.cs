@@ -395,6 +395,15 @@ public static class SqlSugarSetup
     /// <param name="entityNames"></param>
     public static void InitTable(SqlSugarScopeProvider dbProvider, bool enableIncreTable, List<string> entityNames = null)
     {
+        // 先删除视图再初始化表结构，防止视图影响到表结构同步
+        var viewTypeList = App.EffectiveTypes.Where(u => !u.IsInterface && !u.IsAbstract && u.IsClass && u.GetInterfaces().Any(i => i.HasImplementedRawGeneric(typeof(ISqlSugarView)))).ToList();
+        foreach (var viewType in viewTypeList)
+        {
+            var entityInfo = dbProvider.EntityMaintenance.GetEntityInfo(viewType) ?? throw new Exception("获取视图实体配置有误");
+            if (dbProvider.DbMaintenance.GetViewInfoList(false).Any(it => it.Name.EqualIgnoreCase(entityInfo.DbTableName)))
+                dbProvider.DbMaintenance.DropView(entityInfo.DbTableName);
+        }
+
         var config = dbProvider.CurrentConnectionConfig;
 
         var totalWatch = Stopwatch.StartNew(); // 开始总计时
@@ -413,15 +422,6 @@ public static class SqlSugarSetup
         // 过滤指定实体
         if (entityNames is { Count: > 0 })
             entityTypes = entityTypes.Where(u => entityNames.Contains(u.Name)).ToList();
-
-        // 删除视图再初始化表结构，防止因为视图导致无法同步表结构
-        var viewTypeList = App.EffectiveTypes.Where(u => !u.IsInterface && !u.IsAbstract && u.IsClass && u.GetInterfaces().Any(i => i.HasImplementedRawGeneric(typeof(ISqlSugarView)))).ToList();
-        foreach (var viewType in viewTypeList)
-        {
-            var entityInfo = dbProvider.EntityMaintenance.GetEntityInfo(viewType) ?? throw new Exception("获取视图实体配置有误");
-            if (dbProvider.DbMaintenance.GetViewInfoList(false).Any(it => it.Name.EqualIgnoreCase(entityInfo.DbTableName)))
-                dbProvider.DbMaintenance.DropView(entityInfo.DbTableName);
-        }
 
         int taskIndex = 0, size = entityTypes.Count;
         var taskList = entityTypes.Select(entityType => Task.Run(() =>
