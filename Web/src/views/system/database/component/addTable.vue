@@ -407,6 +407,7 @@ const addBaseColumn = async () => {
 		{ dataType: 'bigint', name: 'CreateOrgId', desc: '创建者机构Id' },
 		{ dataType: 'varchar', name: 'CreateOrgName', desc: '创建者机构名称', length: 64 },
 		{ dataType: 'bit', name: 'IsDelete', desc: '软删除', isNullable: 0 },
+		{ dataType: 'datetime', name: 'DeleteTime', desc: '软删除时间' },
 	];
 	let temp = {} as any;
 	const fullData = xGrid.value?.getTableData().fullData;
