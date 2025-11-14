@@ -58,7 +58,9 @@ public static class YitIdHelperExtension
 
         var cache = App.GetRequiredService<ICacheProvider>().Cache;
         var redisLock = cache.AcquireLock(lockName, 10000, 15000, true);
-        var keys = cache.Keys.Where(u => u.StartsWith($"{_options.WorkerPrefix}{valueKey}:*"));
+        var keys = cache == Cache.Default
+            ? cache.Keys.Where(u => u.StartsWith($"{_options.WorkerPrefix}{valueKey}:*"))
+            : cache.Search($"{_options.WorkerPrefix}{valueKey}:*", 0, int.MaxValue);
 
         var tempWorkIds = _workIds;
         foreach (var key in keys)

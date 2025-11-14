@@ -1,17 +1,23 @@
-﻿<!-- 
-	下拉选择组件
-	功能说明：
-	1. 支持远程搜索、分页、自定义查询表单等功能
-	2. 支持单选和多选模式
-	3. 点击行切换选中状态，选中行有高亮样式效果
-	4. 根据valueProp字段值自动选中对应数据
-	5. 回显时自动高亮已选中的数据
-	6. 多选模式下选择后不关闭下拉列表，单选模式下选择后自动关闭
+<!-- 
+	高级下拉选择组件 (PulldownSelecter)
+	
+	核心功能：
+	1. 🔍 远程搜索 - 支持关键词搜索和即时查询
+	2. 📄 分页支持 - 大数据量下的分页加载
+	3. 📝 查询表单 - 支持自定义查询条件表单
+	4. 📊 表格展示 - 以表格形式展示选项数据
+	5. ✅ 单选/多选 - 灵活的选择模式
+	6. 🎨 高亮显示 - 选中行自动高亮
+	7. 🔄 数据回显 - 根据值自动选中对应数据
+	
+	适用场景：
+	- 用户选择、部门选择、产品选择等需要搜索和筛选的场景
+	- 需要展示详细信息的选择器（如显示用户的姓名、账号、电话等）
+	- 大数据量的选择场景（支持分页加载）
 -->
 <script lang="ts" setup>
 // 引入Vue 3的核心API：生命周期钩子、响应式API、引用和监听器
 import { computed, onMounted, onUnmounted, reactive, ref, watch } from 'vue';
-import { ElMessage } from 'element-plus';
 
 // 常量定义
 const CONSTANTS = {
@@ -46,74 +52,43 @@ interface QueryParams {
 // 定义组件属性（Props）
 const props = defineProps({
 	/**
-	 * 使用示例：
+	 * 📖 使用示例：
 	 *
-	 * 单选模式：
+	 * 🔸 基础单选模式：
 	 * <pulldown-selecter
 	 *      v-model="state.ruleForm.userId"
-	 *      :defaultOptions="[ id: state.ruleForm.userId, realName: state.ruleForm.realName ]"
-	 *      :fetch-options="handleSysUserTable"
-	 *      :queryParams="state.queryParams"
-	 *      :dropdown-width="dropdownWidth"
-	 *      :placeholder="placeholder"
-	 *      :label-prop="realName"
-	 *      :value-prop="id"
-	 *      @@change="handelChange"
+	 *      :fetch-options="fetchUserList"
+	 *      :queryParams="{ page: 1, pageSize: 10 }"
+	 *      placeholder="请选择用户"
+	 *      label-prop="realName"
+	 *      value-prop="id"
+	 *      :auto-load="true"
+	 *      @change="handleUserChange"
 	 *      filterable
 	 *      clearable
 	 *      class="w100"
 	 *  >
 	 *
-	 * 多选模式：
+	 * 🔸 多选模式：
 	 * <pulldown-selecter
 	 *      v-model="state.ruleForm.userIds"
-	 *      :defaultOptions="state.ruleForm.defaultUsers"
-	 *      :fetch-options="handleSysUserTable"
-	 *      :queryParams="state.queryParams"
-	 *      :dropdown-width="dropdownWidth"
-	 *      :placeholder="placeholder"
-	 *      :label-prop="realName"
-	 *      :value-prop="id"
-	 *      @@change="handelChange"
+	 *      :default-options="state.defaultUsers"
+	 *      :fetch-options="fetchUserList"
+	 *      :queryParams="{ page: 1, pageSize: 10 }"
+	 *      placeholder="请选择用户（多选）"
+	 *      label-prop="realName"
+	 *      value-prop="id"
+	 *      :auto-load="true"
+	 *      @change="handleUsersChange"
 	 *      multiple
 	 *      filterable
 	 *      clearable
 	 *      class="w100"
 	 *  >
 	 *
-	 * 查询条件表单插槽：
-	 *     <template #queryForm="{ query, handleQuery }">
-	 *       <el-col class="mb5" :xs="24" :sm="12" :md="8" :lg="6" :xl="6">
-	 *         <el-form-item label="姓名" prop="realName">
-	 *           <el-input v-model="query.realName" placeholder="请输入姓名" class="w100" clearable @keydown.enter.native="handleQuery()" />
-	 *         </el-form-item>
-	 *       </el-col>
-	 *       <el-col class="mb5" :xs="24" :sm="12" :md="8" :lg="6" :xl="6">
-	 *         <el-form-item label="电话" prop="phone">
-	 *           <el-input v-model="query.phone" placeholder="请输入电话" class="w100" clearable @keydown.enter.native="handleQuery()" />
-	 *         </el-form-item>
-	 *       </el-col>
-	 *    </template>
 	 *
-	 * 表格列插槽：
-	 *    <template #columns>
-	 *      <el-table-column prop="realName" label="姓名" />
-	 *      <el-table-column prop="account" label="账号" width="160"/ >
-	 *      <el-table-column prop="idCardNo" label="身份证号" width="140" />
-	 *      <el-table-column prop="cardNo" label="卡号" width="140" />
-	 *      <el-table-column prop="gender" label="性别" width="85">
-	 *        <template #default="{ row }">
-	 *          <g-sys-dict v-model="row.gender" code="GenderEnum" />
-	 *        </template>
-	 *      </el-table-column>
-	 *      <el-table-column prop="birthday" label="生日">
-	 *        <template #default="{ row, $index }">
-	 *          {{ commonFun.dateFormatYMD(row, $index, row.birthday) }}
-	 *        </template>
-	 *      </el-table-column>
-	 *      <el-table-column prop="phone" label="联系电话" width="100" />
-	 *    </template>
-	 *  </pulldown-selecter>
+	 * 💡 重要提示：
+	 * 1. 查询表单中的级联选择器需要添加 :teleported="false" 防止关闭下拉列表
 	 */
 
 	// v-model绑定的值，支持字符串、数字、数组或null类型
@@ -251,6 +226,15 @@ const props = defineProps({
 	 * 是否可清空
 	 */
 	clearable: Boolean,
+
+	/**
+	 * 是否自动加载数据
+	 * 默认为true，当设置为false时，下拉框打开时不会自动加载数据
+	 */
+	autoLoad: {
+		type: Boolean,
+		default: true,
+	},
 });
 
 // 创建表格组件的引用，用于调用表格的方法（如setCurrentRow）
@@ -495,7 +479,6 @@ const executeQuery = () => {
 		})
 		.catch((error: any) => {
 			// 请求失败时的处理
-			ElMessage.error('数据加载失败，请重试');
 			state.tableData.items = []; // 清空数据
 			state.tableData.total = 0; // 重置总数
 			state.loading = false; // 关闭加载状态
@@ -506,16 +489,29 @@ const executeQuery = () => {
 /**
  * 重置查询条件
  * 将查询参数重置为初始状态，但保留分页大小设置
+ * 当autoLoad为false时，只重置条件不执行查询
  */
 const resetQuery = () => {
-	// 立即显示加载动画（在 executeQuery 之前设置）
-	state.loading = true;
-
 	const currentPageSize = state.tableQuery.pageSize; // 保存当前分页大小
 	// 使用父组件传入的查询参数重置，并保留分页大小
 	state.tableQuery = Object.assign({}, props.queryParams, { pageSize: currentPageSize }) as QueryParams;
 	state.tableQuery.page = 1; // 重置到第一页
-	executeQuery(); // 立即执行查询
+
+	// 清空输入框的值
+	const input = selectRef.value?.$el?.querySelector('input');
+	if (input) input.value = '';
+
+	// 如果启用了自动加载，则执行查询
+	if (props.autoLoad) {
+		// 立即显示加载动画（在 executeQuery 之前设置）
+		state.loading = true;
+		executeQuery(); // 立即执行查询
+	} else {
+		// 如果禁用了自动加载，只清空数据不执行查询
+		state.tableData.items = [];
+		state.tableData.total = 0;
+		state.loading = false;
+	}
 };
 
 /**
@@ -536,6 +532,11 @@ const remoteMethod = (query: any) => {
 		return;
 	}
 
+	// 如果禁用了自动加载且查询字符串为空，则不执行查询
+	if (!props.autoLoad && typeof query === 'string' && query.trim() === '') {
+		return;
+	}
+
 	// 立即显示加载动画
 	state.loading = true;
 
@@ -547,8 +548,7 @@ const remoteMethod = (query: any) => {
 	}
 	// 如果传入的是对象，不做处理，因为通常传入的就是state.tableQuery的引用
 
-	// 调用核心查询方法（无论 query 是否为空，都执行查询）
-	// 空字符串时会查询所有数据（不带关键词过滤）
+	// 调用核心查询方法
 	executeQuery();
 };
 
@@ -658,23 +658,26 @@ const handleChange = (row: any) => {
 const selectVisibleChange = (visible: boolean) => {
 	if (visible) {
 		// 下拉框打开时
-		// 立即显示加载动画（在 executeQuery 之前设置）
-		state.loading = true;
-
 		// 设置标识，防止 remoteMethod 在打开时重复查询
 		state.justOpened = true;
 
-		// 不在这里清空数据，等查询成功后再更新，避免闪现"暂无数据"
+		// 如果启用了自动加载，则执行查询
+		if (props.autoLoad) {
+			// 立即显示加载动画（在 executeQuery 之前设置）
+			state.loading = true;
 
-		// 保留当前分页状态，只更新其他查询参数
-		const paginationParams = {
-			page: state.tableQuery.page, // 保留当前页码
-			pageSize: state.tableQuery.pageSize, // 保留分页大小
-			[props.keywordProp]: undefined, // 清空关键词（打开时不带搜索条件）
-		};
-		// 合并父组件参数和分页参数
-		state.tableQuery = Object.assign({}, props.queryParams, paginationParams) as QueryParams;
-		executeQuery(); // 立即执行查询
+			// 不在这里清空数据，等查询成功后再更新，避免闪现"暂无数据"
+
+			// 保留当前分页状态，只更新其他查询参数
+			const paginationParams = {
+				page: state.tableQuery.page, // 保留当前页码
+				pageSize: state.tableQuery.pageSize, // 保留分页大小
+				[props.keywordProp]: undefined, // 清空关键词（打开时不带搜索条件）
+			};
+			// 合并父组件参数和分页参数
+			state.tableQuery = Object.assign({}, props.queryParams, paginationParams) as QueryParams;
+			executeQuery(); // 立即执行查询
+		}
 
 		// 延迟后重置标识（防止remoteMethod被一直忽略）
 		setTimeout(() => {
@@ -932,9 +935,12 @@ defineExpose({
 				:row-class-name="({ row }: { row: any }) => (isRowSelected(row) ? 'selected-row' : '')"
 				:row-style="({ row }: { row: any }) => (isRowSelected(row) ? { backgroundColor: 'var(--el-color-primary-light-9)', borderLeft: '3px solid var(--el-color-primary)' } : {})"
 			>
-				<!-- 空数据提示：只有在不加载且无数据时才显示 -->
+				<!-- 空数据提示：根据不同情况显示不同的提示 -->
 				<template #empty>
-					<el-empty v-if="!state.loading" :image-size="25" />
+					<el-empty v-if="!state.loading && props.autoLoad" :image-size="25" />
+					<div v-else-if="!state.loading && !props.autoLoad" class="empty-tip">
+						<el-empty :image-size="25" description="请输入关键词进行搜索" />
+					</div>
 				</template>
 				<!-- 表格列插槽：由父组件提供列定义 -->
 				<slot name="columns"></slot>
