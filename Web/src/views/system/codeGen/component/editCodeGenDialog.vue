@@ -285,7 +285,7 @@ const changeTreePropertyName = (item: any, type: string) => {
 
 // 打开弹窗
 const openDialog = async (row: any) => {
-	store.enabledWatch = !!row?.id;
+	store.enabledWatch = !row?.id;
 
 	let scene = 1000 as any;
 	try {
