@@ -32,7 +32,7 @@
 			</el-form>
 			<template #footer>
 				<span class="dialog-footer">
-					<el-button type="danger" plain @click="logout">{{ t('message.list.cancelButtonText') }}</el-button>
+					<el-button icon="ele-CircleCloseFilled" @click="logout">{{ t('message.list.cancelButtonText') }}</el-button>
 					<el-button type="primary" icon="ele-CircleCheckFilled" @click="submit">{{ t('message.list.confirmButtonText') }}</el-button>
 				</span>
 			</template>

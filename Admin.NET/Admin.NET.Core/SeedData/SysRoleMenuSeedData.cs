@@ -21,7 +21,7 @@ public class SysRoleMenuSeedData : ISqlSugarEntitySeedData<SysRoleMenu>
         var roleList = new SysRoleSeedData().HasData().ToList();
         return
         [
-            ////// 数据面板【admin/1300000000101】
+            ////// 数据面板【Admin.NET/1300000000101】
             new SysRoleMenu{ Id=1300000000101, RoleId=roleList[0].Id, MenuId=1300000000101 },
             new SysRoleMenu{ Id=1300000000102, RoleId=roleList[0].Id, MenuId=1300000000111 },
             new SysRoleMenu{ Id=1300000000103, RoleId=roleList[0].Id, MenuId=1300000000121 },
