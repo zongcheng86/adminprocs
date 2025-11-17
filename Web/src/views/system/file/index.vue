@@ -231,7 +231,7 @@ const options = useVxeTable<SysFile>(
 		// 工具栏配置
 		toolbarConfig: { export: true },
 		// 行设置
-		rowConfig: { height: 80 },
+		cellConfig: { height: 80 },
 	}
 );
 

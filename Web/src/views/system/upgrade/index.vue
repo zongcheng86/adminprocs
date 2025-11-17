@@ -79,7 +79,8 @@ const options = useVxeTable<SysUpgrade>(
 		// 工具栏配置
 		toolbarConfig: { export: true },
 		// 行设置
-		rowConfig: { useKey: true, height: 120 },
+		rowConfig: { useKey: true },
+		cellConfig: { height: 120 },
 		columnConfig: { useKey: true },
 	}
 );
