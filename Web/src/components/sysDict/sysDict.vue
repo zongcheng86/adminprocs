@@ -244,6 +244,15 @@ const props = defineProps({
 		type: Array as PropType<MutexConfig[]>,
 		default: () => [],
 	},
+	/**
+	 * 单选框是否支持取消选择
+	 * @type {Boolean}
+	 * @example
+	 */
+	radioCancelable: {
+		type: Boolean,
+		default: true,
+	},
 });
 
 /**
@@ -508,10 +517,11 @@ const updateValue = (newValue: any) => {
  * 单选框支持取消选择
  * @function
  * @param {any} newValue - 新值
+ * @param {any} isDisabled - 是否禁用
  */
 const radioClick = (newValue: any, isDisabled: boolean) => {
 	if (isDisabled) return;
-	if (newValue === state.value) {
+	if (newValue === state.value && props.radioCancelable) {
 		state.value = null;
 		newValue = undefined;
 	} else {
