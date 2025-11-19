@@ -379,7 +379,7 @@ public static class SqlSugarSetup
         if (config.SeedSettings.EnableInitSeed) InitSeedData(dbProvider, config.SeedSettings.EnableIncreSeed);
 
         // 由于修改定时任务后数据库无法更新,暂时先清空内置的定时任务数据
-        if (config.ConfigId.ToString() == SqlSugarConst.MainConfigId)
+        if (App.GetConfig<bool>("JobSchedule:Enabled", true) && config.ConfigId.ToString() == SqlSugarConst.MainConfigId)
         {
             var jobIds = dbProvider.Queryable<SysJobDetail>().Where(u => u.CreateType == JobCreateTypeEnum.BuiltIn).Select(u => u.JobId).ToList();
             dbProvider.Deleteable<SysJobDetail>().Where(u => jobIds.Contains(u.JobId)).ExecuteCommand();
