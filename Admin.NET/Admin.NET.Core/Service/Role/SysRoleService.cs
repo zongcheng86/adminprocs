@@ -104,11 +104,11 @@ public class SysRoleService : IDynamicApiController, ITransient
         var roleId = await _sysRoleRep.AsInsertable(input.Adapt<SysRole>()).ExecuteReturnSnowflakeIdAsync();
 
         // 授权角色基础菜单集合
-        var menuIdList = new List<long>
-        {
-            1300000000101, 1300000000111, 1300000000121, // 工作台
-            1310000000161, 1310000000162, 1310000000163, 1310000000164, 1310000000165, // 个人中心
-        };
+        var menuList = new SysMenuSeedData().HasData().ToList();
+        var nameList = new List<string>() { "dashboard", "home", "notice", "sysUserCenter" };
+        var permissionList = new List<string>() { "sysUser/changePwd", "sysUser/baseInfo", "sysUser/uploadSignature", "sysUser/uploadAvatar" };
+        var menuIdList = menuList.Where(u => nameList.Contains(u.Name) || permissionList.Contains(u.Permission)).Select(u => u.Id).ToList();
+        
         await _sysRoleMenuService.GrantRoleMenu(new RoleMenuInput() { Id = roleId, MenuIdList = menuIdList });
     }
 
