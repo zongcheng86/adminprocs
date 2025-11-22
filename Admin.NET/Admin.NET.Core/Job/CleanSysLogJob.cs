@@ -7,11 +7,11 @@
 namespace Admin.NET.Core;
 
 /// <summary>
-/// 清理日志作业任务（每天 00:00:00 执行）
+/// 清理系统日志作业任务（每天 00:00:00 执行）
 /// </summary>
-[JobDetail("sys_job_log", Description = "清理操作日志", GroupName = "default", Concurrent = false)]
-[Daily(TriggerId = "sys_trigger_log", Description = "清理操作日志")]
-public class SysLogJob(IServiceScopeFactory serviceScopeFactory) : IJob
+[JobDetail("clean_sys_log_job", Description = "清理系统日志", GroupName = "default", Concurrent = false)]
+[Daily(TriggerId = "clean_sys_log_trigger", Description = "清理系统日志")]
+public class CleanSysLogJob(IServiceScopeFactory serviceScopeFactory) : IJob
 {
     private readonly IServiceScopeFactory _serviceScopeFactory = serviceScopeFactory;
 
@@ -39,5 +39,39 @@ public class SysLogJob(IServiceScopeFactory serviceScopeFactory) : IJob
         Console.WriteLine(message);
         Log.Information(message);
         Console.ForegroundColor = originColor;
+
+        // 清理默认临时文件夹目录
+        var tempFolderPath = Path.Combine(App.WebHostEnvironment.WebRootPath, "temp");
+        DeleteAllFiles(tempFolderPath);
+    }
+
+    /// <summary>
+    /// 递归删除文件及子文件夹中的文件
+    /// </summary>
+    /// <param name="folderPath"></param>
+    public void DeleteAllFiles(string folderPath)
+    {
+        try
+        {
+            if (!Directory.Exists(folderPath)) return;
+
+            // 删除当前文件夹中的所有文件
+            foreach (string file in Directory.GetFiles(folderPath))
+            {
+                File.Delete(file);
+            }
+
+            // 递归删除子文件夹中的文件
+            foreach (string subDirectory in Directory.GetDirectories(folderPath))
+            {
+                DeleteAllFiles(subDirectory);
+            }
+        }
+        catch (Exception ex)
+        {
+            var message = $"【定时任务】清理临时文件异常，错误信息：{ex.Message} {DateTime.Now}";
+            Console.WriteLine(message);
+            Log.Information(message);
+        }
     }
 }
