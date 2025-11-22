@@ -49,6 +49,11 @@ const props = defineProps({
 		type: Boolean,
 		default: () => false,
 	},
+	// 禁用图片懒加载
+	lazyLoadImage: {
+		type: Boolean,
+		default: () => true,
+	},
 	// 限制使用base64格式上传的文件最大值，单位KB
 	useFileToBase64WithMaxSize: {
 		type: Number,
@@ -64,6 +69,7 @@ const editorRef = shallowRef();
 const state = reactive({
 	editorConfig: {
 		placeholder: props.placeholder,
+		lazyLoadImage: props.lazyLoadImage,
 		// 菜单配置
 		MENU_CONF: {
 			uploadImage: {

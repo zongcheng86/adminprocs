@@ -34,7 +34,12 @@ public class CommonConst
     public const string AddMsgLog = "Add:MsgLog";
 
     /// <summary>
-    /// 事件-发送异常邮件
+    /// 事件-发送异常到邮件
     /// </summary>
     public const string SendErrorMail = "Send:ErrorMail";
+
+    /// <summary>
+    /// 事件-发送异常到企业微信
+    /// </summary>
+    public const string SendErrorWeCom = "Send:ErrorWeCom";
 }

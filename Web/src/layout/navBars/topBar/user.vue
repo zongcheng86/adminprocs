@@ -316,9 +316,6 @@ onMounted(async () => {
 	var res1 = await getAPI(SysUpgradeApi).apiSysUpgradeLastUnReadGet();
 	if (res1.data.result != null) {
 		upgradeInfoRef.value?.openDialog(res1.data.result);
-		for (const key in localStorage) {
-			if (key.startsWith('localPageParam:')) localStorage.removeItem(key);
-		}
 	}
 
 	// 是否修改密码

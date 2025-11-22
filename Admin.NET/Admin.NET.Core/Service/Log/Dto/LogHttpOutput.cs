@@ -47,46 +47,6 @@ public class PageLogHttpOutput
     public string RequestUrl { get; set; }
 
     /// <summary>
-    /// 请求头
-    /// </summary>
-    public string RequestHeaders { get; set; }
-
-    /// <summary>
-    /// 请求体
-    /// </summary>
-    public string RequestBody { get; set; }
-
-    /// <summary>
-    /// 请求体（明文）
-    /// </summary>
-    public string RequestBodyPlaintext { get; set; }
-
-    /// <summary>
-    /// 响应状态码
-    /// </summary>
-    public int? StatusCode { get; set; }
-
-    /// <summary>
-    /// 响应头
-    /// </summary>
-    public string ResponseHeaders { get; set; }
-
-    /// <summary>
-    /// 响应体
-    /// </summary>
-    public string ResponseBody { get; set; }
-
-    /// <summary>
-    /// 响应体（明文）
-    /// </summary>
-    public string ResponseBodyPlaintext { get; set; }
-
-    /// <summary>
-    /// 异常信息
-    /// </summary>
-    public string Exception { get; set; }
-
-    /// <summary>
     /// 开始时间
     /// </summary>
     public DateTime? StartTime { get; set; }

@@ -1,5 +1,5 @@
 <template>
-	<div class="sys-sysLogHttp-container">
+	<div class="sys-sysLogHttp-container" v-loading="state.loading">
 		<el-card shadow="hover" :body-style="{ padding: '5px 5px 0 5px' }">
 			<scEcharts v-if="echartsOption.series.data" height="200px" :option="echartsOption" @clickData="clickData"></scEcharts>
 		</el-card>
@@ -30,7 +30,7 @@
 					</el-col>
 					<el-col class="mb5" :sm="12" :md="8" :lg="6" :xl="6">
 						<el-form-item label="是否成功" prop="isSuccessStatusCode">
-							<g-sys-dict v-model="state.queryParams.isSuccessStatusCode" placeholder="请选择是否成功" :code="'YesNoEnum'" render-as="select" clearable @keyup.enter.native="handleQuery(true)" />
+							<g-sys-dict v-model="state.queryParams.isSuccessStatusCode" :code="'YesNoEnum'" render-as="select" clearable @keyup.enter.native="handleQuery(true)" />
 						</el-form-item>
 					</el-col>
 					<el-col class="mb5" :sm="12" :md="8" :lg="6" :xl="6">
@@ -144,6 +144,7 @@ const commonFun = commonFunction();
 const xGrid = ref<VxeGridInstance>();
 const logDetailRef = ref<InstanceType<typeof logDetail>>();
 const state = reactive({
+	loading: false,
 	queryParams: {} as PageLogHttpInput,
 	localPageParam: {
 		pageSize: 20 as number,
@@ -170,12 +171,12 @@ const options = useVxeTable<PageLogHttpOutput>(
 			{ field: 'httpMethod', title: '请求方式', minWidth: 60, showOverflow: 'tooltip' },
 			{ field: 'isSuccessStatusCode', title: '是否成功', minWidth: 60, showOverflow: 'tooltip', slots: { default: 'row_isSuccessStatusCode' } },
 			{ field: 'requestUrl', title: '请求地址', minWidth: 150, align: 'left', showOverflow: 'tooltip', slots: { default: 'row_requestUrl' } },
-			{ field: 'requestHeaders', title: '请求头', minWidth: 150, showOverflow: 'tooltip' },
-			{ field: 'requestBody', title: '请求体', minWidth: 150, showOverflow: 'tooltip', slots: { default: 'row_requestBody' } },
+			//{ field: 'requestHeaders', title: '请求头', minWidth: 150, showOverflow: 'tooltip' },
+			//{ field: 'requestBody', title: '请求体', minWidth: 150, showOverflow: 'tooltip', slots: { default: 'row_requestBody' } },
 			{ field: 'statusCode', title: '响应状态码', minWidth: 70, showOverflow: 'tooltip' },
-			{ field: 'responseHeaders', title: '响应头', minWidth: 150, showOverflow: 'tooltip' },
-			{ field: 'responseBody', title: '响应体', minWidth: 150, showOverflow: 'tooltip', slots: { default: 'row_responseBody' } },
-			{ field: 'exception', title: '异常信息', minWidth: 150, showOverflow: 'tooltip', slots: { default: 'row_exception' } },
+			//{ field: 'responseHeaders', title: '响应头', minWidth: 150, showOverflow: 'tooltip' },
+			//{ field: 'responseBody', title: '响应体', minWidth: 150, showOverflow: 'tooltip', slots: { default: 'row_responseBody' } },
+			//{ field: 'exception', title: '异常信息', minWidth: 150, showOverflow: 'tooltip', slots: { default: 'row_exception' } },
 			{ field: 'startTime', title: '开始时间', minWidth: 150, showOverflow: 'tooltip', slots: { default: 'row_startTime' } },
 			{ field: 'endTime', title: '结束时间', minWidth: 150, showOverflow: 'tooltip', slots: { default: 'row_endTime' } },
 			{ field: 'elapsed', title: '耗时（毫秒）', minWidth: 90, showOverflow: 'tooltip' },
@@ -344,9 +345,13 @@ const gridEvents: VxeGridListeners<PageLogHttpOutput> = {
 		state.localPageParam.defaultSort = { field: field, order: order!, descStr: 'desc' };
 		Local.set(localPageParamKey, state.localPageParam);
 	},
-	cellClick({ row, column }) {
-		if (['请求地址', '请求头', '请求体', '响应头', '响应体', '异常信息'].includes(column.title)) {
-			logDetailRef.value?.openDialog(row);
+	async cellDblclick({ row, column }) {
+		state.loading = true;
+		try {
+			const res = await getAPI(SysLogHttpApi).apiSysLogHttpDetailGet(row.id as any);
+			logDetailRef.value?.openDialog(res.data.result ?? {});
+		} finally {
+			state.loading = false;
 		}
 	},
 };

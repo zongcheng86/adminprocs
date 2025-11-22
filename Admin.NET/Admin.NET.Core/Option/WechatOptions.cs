@@ -40,4 +40,9 @@ public sealed class WechatOptions : IConfigurableOptions
     /// 小程序消息推送中的消息加解密密钥(EncodingAESKey)
     /// </summary>
     public string WxEncodingAESKey { get; set; }
+
+    /// <summary>
+    /// 企业微信群消息推送地址
+    /// </summary>
+    public List<string> WeComWebhookKeyList { get; set; }
 }

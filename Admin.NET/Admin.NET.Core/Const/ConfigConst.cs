@@ -77,6 +77,11 @@ public class ConfigConst
     public const string SysErrorMail = "sys_error_mail";
 
     /// <summary>
+    /// 发送异常日志到企业微信
+    /// </summary>
+    public const string SysErrorWeCom = "sys_error_weCom";
+
+    /// <summary>
     /// 域登录验证
     /// </summary>
     public const string SysDomainLogin = "sys_domain_login";

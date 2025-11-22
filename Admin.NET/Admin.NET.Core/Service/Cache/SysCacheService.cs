@@ -26,13 +26,22 @@ public class SysCacheService : IDynamicApiController, ISingleton
     /// </summary>
     /// <param name="key">要锁定的key</param>
     /// <param name="msTimeout">申请锁等待的时间，单位毫秒</param>
-    /// <param name="msExpire">锁过期时间，超过该时间没有主动是放则自动是放，必须整数秒，单位毫秒</param>
+    /// <param name="msExpire">锁过期时间，超过该时间没有主动释放则自动释放，必须整数秒，单位毫秒</param>
     /// <param name="throwOnFailure">失败时是否抛出异常,如不抛出异常，可通过判断返回null得知申请锁失败</param>
+    /// <param name="throwMessage">抛出异常的文本</param>
     /// <returns></returns>
     [DisplayName("申请分布式锁")]
-    public IDisposable? BeginCacheLock(string key, int msTimeout = 500, int msExpire = 10000, bool throwOnFailure = true)
+    public IDisposable? BeginCacheLock(string key, int msTimeout = 500, int msExpire = 10000, bool throwOnFailure = true, string throwMessage = "服务正忙，请稍后再试！")
     {
-        return _cacheProvider.Cache.AcquireLock(key, msTimeout, msExpire, throwOnFailure);
+        try
+        {
+            return _cacheProvider.Cache.AcquireLock(key, msTimeout, msExpire, throwOnFailure);
+        }
+        catch
+        {
+            if (!throwOnFailure) return null;
+            throw new Exception(throwMessage);
+        }
     }
 
     /// <summary>

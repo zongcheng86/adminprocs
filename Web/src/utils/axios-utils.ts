@@ -140,10 +140,12 @@ axiosInstance.interceptors.response.use(
 		} else if (serve.code !== 200) {
 			let message = handleResponse(serve.message, 5);
 			// 用户自定义处理异常
-			if (!res.config?.customCatch) {
+			if (res.config?.customCatch) {
+				ElMessage.error({ dangerouslyUseHTMLString: true, message: message });
+				throw new Error(serve.message);
+			} else {
 				ElMessage.error({ dangerouslyUseHTMLString: true, message: message });
 			}
-			throw new Error(serve.message);
 		}
 
 		return res;

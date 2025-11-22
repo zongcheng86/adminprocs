@@ -73,6 +73,11 @@ const onUpgrade = () => {
 const delayShow = () => {
 	setTimeout(() => {
 		state.isUpgrade = true;
+
+		// 清除本地页面参数，防止升级后原vxe表格参数异常
+		for (const key in localStorage) {
+			if (key.startsWith('localPageParam:')) localStorage.removeItem(key);
+		}
 	}, 2000);
 };
 </script>

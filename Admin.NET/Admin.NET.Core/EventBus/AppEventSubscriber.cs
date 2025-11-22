@@ -12,10 +12,14 @@ namespace Admin.NET.Core;
 public class AppEventSubscriber : IEventSubscriber, ISingleton, IDisposable
 {
     private readonly IServiceScope _serviceScope;
+    private readonly WechatOptions _wechatOptions;
+    private readonly IHttpRemoteService _httpRemoteService;
 
-    public AppEventSubscriber(IServiceScopeFactory scopeFactory)
+    public AppEventSubscriber(IServiceScopeFactory scopeFactory, IOptions<WechatOptions> wechatOptions, IHttpRemoteService httpRemoteService)
     {
         _serviceScope = scopeFactory.CreateScope();
+        _wechatOptions = wechatOptions.Value;
+        _httpRemoteService = httpRemoteService;
     }
 
     /// <summary>
@@ -77,7 +81,46 @@ public class AppEventSubscriber : IEventSubscriber, ISingleton, IDisposable
 
         var webTitle = await _sysConfigService.GetConfigValueByCode<string>(ConfigConst.SysWebTitle);
         var title = $"{webTitle} 系统异常";
-        await _serviceScope.ServiceProvider.GetRequiredService<SysEmailService>().SendEmail(context.GetPayload<string>(), title);
+        await _serviceScope.ServiceProvider.GetRequiredService<SysEmailService>().SendEmail(JSON.Serialize(SerializableException.FromException(context.GetPayload<Exception>())), title);
+    }
+
+    /// <summary>
+    /// 发送异常消息给企业微信
+    /// </summary>
+    /// <param name="context"></param>
+    /// <returns></returns>
+    [EventSubscribe(nameof(CommonConst.SendErrorWeCom))]
+    public async Task SendErrorWechat(EventHandlerExecutingContext context)
+    {
+        if (_wechatOptions.WeComWebhookKeyList == null || _wechatOptions.WeComWebhookKeyList.Count == 0) return;
+
+        var exception = context.GetPayload<Exception>();
+        if (exception == null) return;
+
+        var sysConfigService = _serviceScope.ServiceProvider.GetRequiredService<SysConfigService>();
+        if (!await sysConfigService.GetConfigValueByCode<bool>(ConfigConst.SysErrorWeCom)) return;
+
+        var content = $"### 系统异常\n" +
+                      $"异常来源：{exception.Source}\n" +
+                      $"异常类型：{exception.GetType().Name}\n" +
+                      $"异常时间：{DateTime.Now:yyyy-MM-dd HH:mm:ss}\n" +
+                      $"异常位置：{exception.TargetSite}\n" +
+                      $"异常消息：{exception.Message}\n" +
+                      $"异常堆栈：{exception.StackTrace.Truncate(256).Trim()}";
+
+        // 推送到企业微信群
+        foreach (var key in _wechatOptions.WeComWebhookKeyList)
+        {
+            var resp = await _httpRemoteService.PostAsync($"https://qyapi.weixin.qq.com/cgi-bin/webhook/send?key={key}", builder =>
+            builder.SetContent(new StringContent(new
+            {
+                msgtype = "markdown",
+                markdown = new { content },
+                mentioned_list = new List<string> { "@all" },
+            }.ToJson(), Encoding.UTF8, "application/json")));
+            var text = await resp.GetResponseBodyPlaintext();
+            Console.WriteLine(text);
+        }
     }
 
     /// <summary>
