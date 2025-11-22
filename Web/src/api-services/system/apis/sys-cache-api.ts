@@ -32,33 +32,39 @@ export const SysCacheApiAxiosParamCreator = function (configuration?: Configurat
          * @summary 申请分布式锁 🔖
          * @param {string} key 要锁定的key
          * @param {number} msTimeout 申请锁等待的时间，单位毫秒
-         * @param {number} msExpire 锁过期时间，超过该时间没有主动是放则自动是放，必须整数秒，单位毫秒
+         * @param {number} msExpire 锁过期时间，超过该时间没有主动释放则自动释放，必须整数秒，单位毫秒
          * @param {boolean} throwOnFailure 失败时是否抛出异常,如不抛出异常，可通过判断返回null得知申请锁失败
+         * @param {string} throwMessage 抛出异常的文本
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        apiSysCacheBeginCacheLockKeyMsTimeoutMsExpireThrowOnFailurePost: async (key: string, msTimeout: number, msExpire: number, throwOnFailure: boolean, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
+        apiSysCacheBeginCacheLockKeyMsTimeoutMsExpireThrowOnFailureThrowMessagePost: async (key: string, msTimeout: number, msExpire: number, throwOnFailure: boolean, throwMessage: string, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'key' is not null or undefined
             if (key === null || key === undefined) {
-                throw new RequiredError('key','Required parameter key was null or undefined when calling apiSysCacheBeginCacheLockKeyMsTimeoutMsExpireThrowOnFailurePost.');
+                throw new RequiredError('key','Required parameter key was null or undefined when calling apiSysCacheBeginCacheLockKeyMsTimeoutMsExpireThrowOnFailureThrowMessagePost.');
             }
             // verify required parameter 'msTimeout' is not null or undefined
             if (msTimeout === null || msTimeout === undefined) {
-                throw new RequiredError('msTimeout','Required parameter msTimeout was null or undefined when calling apiSysCacheBeginCacheLockKeyMsTimeoutMsExpireThrowOnFailurePost.');
+                throw new RequiredError('msTimeout','Required parameter msTimeout was null or undefined when calling apiSysCacheBeginCacheLockKeyMsTimeoutMsExpireThrowOnFailureThrowMessagePost.');
             }
             // verify required parameter 'msExpire' is not null or undefined
             if (msExpire === null || msExpire === undefined) {
-                throw new RequiredError('msExpire','Required parameter msExpire was null or undefined when calling apiSysCacheBeginCacheLockKeyMsTimeoutMsExpireThrowOnFailurePost.');
+                throw new RequiredError('msExpire','Required parameter msExpire was null or undefined when calling apiSysCacheBeginCacheLockKeyMsTimeoutMsExpireThrowOnFailureThrowMessagePost.');
             }
             // verify required parameter 'throwOnFailure' is not null or undefined
             if (throwOnFailure === null || throwOnFailure === undefined) {
-                throw new RequiredError('throwOnFailure','Required parameter throwOnFailure was null or undefined when calling apiSysCacheBeginCacheLockKeyMsTimeoutMsExpireThrowOnFailurePost.');
+                throw new RequiredError('throwOnFailure','Required parameter throwOnFailure was null or undefined when calling apiSysCacheBeginCacheLockKeyMsTimeoutMsExpireThrowOnFailureThrowMessagePost.');
             }
-            const localVarPath = `/api/sysCache/beginCacheLock/{key}/{msTimeout}/{msExpire}/{throwOnFailure}`
+            // verify required parameter 'throwMessage' is not null or undefined
+            if (throwMessage === null || throwMessage === undefined) {
+                throw new RequiredError('throwMessage','Required parameter throwMessage was null or undefined when calling apiSysCacheBeginCacheLockKeyMsTimeoutMsExpireThrowOnFailureThrowMessagePost.');
+            }
+            const localVarPath = `/api/sysCache/beginCacheLock/{key}/{msTimeout}/{msExpire}/{throwOnFailure}/{throwMessage}`
                 .replace(`{${"key"}}`, encodeURIComponent(String(key)))
                 .replace(`{${"msTimeout"}}`, encodeURIComponent(String(msTimeout)))
                 .replace(`{${"msExpire"}}`, encodeURIComponent(String(msExpire)))
-                .replace(`{${"throwOnFailure"}}`, encodeURIComponent(String(throwOnFailure)));
+                .replace(`{${"throwOnFailure"}}`, encodeURIComponent(String(throwOnFailure)))
+                .replace(`{${"throwMessage"}}`, encodeURIComponent(String(throwMessage)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, 'https://example.com');
             let baseOptions;
@@ -390,13 +396,14 @@ export const SysCacheApiFp = function(configuration?: Configuration) {
          * @summary 申请分布式锁 🔖
          * @param {string} key 要锁定的key
          * @param {number} msTimeout 申请锁等待的时间，单位毫秒
-         * @param {number} msExpire 锁过期时间，超过该时间没有主动是放则自动是放，必须整数秒，单位毫秒
+         * @param {number} msExpire 锁过期时间，超过该时间没有主动释放则自动释放，必须整数秒，单位毫秒
          * @param {boolean} throwOnFailure 失败时是否抛出异常,如不抛出异常，可通过判断返回null得知申请锁失败
+         * @param {string} throwMessage 抛出异常的文本
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async apiSysCacheBeginCacheLockKeyMsTimeoutMsExpireThrowOnFailurePost(key: string, msTimeout: number, msExpire: number, throwOnFailure: boolean, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => Promise<AxiosResponse<AdminNETResultIDisposable>>> {
-            const localVarAxiosArgs = await SysCacheApiAxiosParamCreator(configuration).apiSysCacheBeginCacheLockKeyMsTimeoutMsExpireThrowOnFailurePost(key, msTimeout, msExpire, throwOnFailure, options);
+        async apiSysCacheBeginCacheLockKeyMsTimeoutMsExpireThrowOnFailureThrowMessagePost(key: string, msTimeout: number, msExpire: number, throwOnFailure: boolean, throwMessage: string, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => Promise<AxiosResponse<AdminNETResultIDisposable>>> {
+            const localVarAxiosArgs = await SysCacheApiAxiosParamCreator(configuration).apiSysCacheBeginCacheLockKeyMsTimeoutMsExpireThrowOnFailureThrowMessagePost(key, msTimeout, msExpire, throwOnFailure, throwMessage, options);
             return (axios: AxiosInstance = globalAxios, basePath: string = BASE_PATH) => {
                 const axiosRequestArgs :AxiosRequestConfig = {...localVarAxiosArgs.options, url: basePath + localVarAxiosArgs.url};
                 return axios.request(axiosRequestArgs);
@@ -498,13 +505,14 @@ export const SysCacheApiFactory = function (configuration?: Configuration, baseP
          * @summary 申请分布式锁 🔖
          * @param {string} key 要锁定的key
          * @param {number} msTimeout 申请锁等待的时间，单位毫秒
-         * @param {number} msExpire 锁过期时间，超过该时间没有主动是放则自动是放，必须整数秒，单位毫秒
+         * @param {number} msExpire 锁过期时间，超过该时间没有主动释放则自动释放，必须整数秒，单位毫秒
          * @param {boolean} throwOnFailure 失败时是否抛出异常,如不抛出异常，可通过判断返回null得知申请锁失败
+         * @param {string} throwMessage 抛出异常的文本
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async apiSysCacheBeginCacheLockKeyMsTimeoutMsExpireThrowOnFailurePost(key: string, msTimeout: number, msExpire: number, throwOnFailure: boolean, options?: AxiosRequestConfig): Promise<AxiosResponse<AdminNETResultIDisposable>> {
-            return SysCacheApiFp(configuration).apiSysCacheBeginCacheLockKeyMsTimeoutMsExpireThrowOnFailurePost(key, msTimeout, msExpire, throwOnFailure, options).then((request) => request(axios, basePath));
+        async apiSysCacheBeginCacheLockKeyMsTimeoutMsExpireThrowOnFailureThrowMessagePost(key: string, msTimeout: number, msExpire: number, throwOnFailure: boolean, throwMessage: string, options?: AxiosRequestConfig): Promise<AxiosResponse<AdminNETResultIDisposable>> {
+            return SysCacheApiFp(configuration).apiSysCacheBeginCacheLockKeyMsTimeoutMsExpireThrowOnFailureThrowMessagePost(key, msTimeout, msExpire, throwOnFailure, throwMessage, options).then((request) => request(axios, basePath));
         },
         /**
          * 
@@ -579,14 +587,15 @@ export class SysCacheApi extends BaseAPI {
      * @summary 申请分布式锁 🔖
      * @param {string} key 要锁定的key
      * @param {number} msTimeout 申请锁等待的时间，单位毫秒
-     * @param {number} msExpire 锁过期时间，超过该时间没有主动是放则自动是放，必须整数秒，单位毫秒
+     * @param {number} msExpire 锁过期时间，超过该时间没有主动释放则自动释放，必须整数秒，单位毫秒
      * @param {boolean} throwOnFailure 失败时是否抛出异常,如不抛出异常，可通过判断返回null得知申请锁失败
+     * @param {string} throwMessage 抛出异常的文本
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      * @memberof SysCacheApi
      */
-    public async apiSysCacheBeginCacheLockKeyMsTimeoutMsExpireThrowOnFailurePost(key: string, msTimeout: number, msExpire: number, throwOnFailure: boolean, options?: AxiosRequestConfig) : Promise<AxiosResponse<AdminNETResultIDisposable>> {
-        return SysCacheApiFp(this.configuration).apiSysCacheBeginCacheLockKeyMsTimeoutMsExpireThrowOnFailurePost(key, msTimeout, msExpire, throwOnFailure, options).then((request) => request(this.axios, this.basePath));
+    public async apiSysCacheBeginCacheLockKeyMsTimeoutMsExpireThrowOnFailureThrowMessagePost(key: string, msTimeout: number, msExpire: number, throwOnFailure: boolean, throwMessage: string, options?: AxiosRequestConfig) : Promise<AxiosResponse<AdminNETResultIDisposable>> {
+        return SysCacheApiFp(this.configuration).apiSysCacheBeginCacheLockKeyMsTimeoutMsExpireThrowOnFailureThrowMessagePost(key, msTimeout, msExpire, throwOnFailure, throwMessage, options).then((request) => request(this.axios, this.basePath));
     }
     /**
      * 

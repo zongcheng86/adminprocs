@@ -26,22 +26,24 @@ public class SysWechatPayService : IDynamicApiController, ITransient
         wechatPayEventHandlers.Sort((a, b) => b.Order - a.Order);
     }
 
+    private readonly WechatTenpayClient _wechatTenpayClient;
     private readonly SqlSugarRepository<SysWechatPay> _sysWechatPayRep;
     private readonly SqlSugarRepository<SysWechatRefund> _sysWechatRefundRep;
     private readonly WechatPayOptions _wechatPayOptions;
     private readonly PayCallBackOptions _payCallBackOptions;
-
-    private readonly WechatTenpayClient _wechatTenpayClient;
+    private readonly IEventPublisher _eventPublisher;
 
     public SysWechatPayService(SqlSugarRepository<SysWechatPay> sysWechatPayRep,
         SqlSugarRepository<SysWechatRefund> sysWechatRefundRep,
         IOptions<WechatPayOptions> wechatPayOptions,
-        IOptions<PayCallBackOptions> payCallBackOptions)
+        IOptions<PayCallBackOptions> payCallBackOptions,
+        IEventPublisher eventPublisher)
     {
         _sysWechatPayRep = sysWechatPayRep;
         _sysWechatRefundRep = sysWechatRefundRep;
         _wechatPayOptions = wechatPayOptions.Value;
         _payCallBackOptions = payCallBackOptions.Value;
+        _eventPublisher = eventPublisher;
 
         _wechatTenpayClient = CreateTenpayClient();
     }
@@ -397,6 +399,10 @@ public class SysWechatPayService : IDynamicApiController, ITransient
                     }
                 });
             }
+
+            // 发布微信支付成功事件订阅
+            await _eventPublisher.PublishAsync(WechatPayEventTypeEnum.PayCallBack, wechatPayNew);
+
             return new WechatPayOutput()
             {
                 Total = wechatPayNew.Total,
@@ -439,6 +445,9 @@ public class SysWechatPayService : IDynamicApiController, ITransient
                 // 有退款，刷新一下订单状态(通过主动查询Wechat接口获取)
                 // 通过 GetPayInfoFromWechat 也会触发 WechatPayEventHandler，所以这个回调中不用主动调用
                 await GetPayInfoFromWechat(callbackRefundResource.OutTradeNumber);
+
+                // 发布微信退款事件订阅
+                await _eventPublisher.PublishAsync(WechatPayEventTypeEnum.RefundCallBack, wechatRefund);
             }
             catch (Exception ex)
             {
@@ -509,6 +518,9 @@ public class SysWechatPayService : IDynamicApiController, ITransient
                     }
                 });
             }
+
+            // 发布微信支付成功事件订阅
+            await _eventPublisher.PublishAsync(WechatPayEventTypeEnum.PayPartnerCallBack, wechatPayNew);
         }
     }
 
