@@ -222,9 +222,9 @@ public class SysRoleService : IDynamicApiController, ITransient
         //    MenuIdList = menuIds.ToList()
         //});
 
-        await _sysRoleMenuService.GrantRoleMenu(input);
-
         await ClearUserApiCache(input.Id);
+
+        await _sysRoleMenuService.GrantRoleMenu(input);
     }
 
     /// <summary>
@@ -297,6 +297,7 @@ public class SysRoleService : IDynamicApiController, ITransient
     public async Task GrantApi(RoleApiInput input)
     {
         await ClearUserApiCache(input.Id);
+
         await _sysRoleApiService.GrantRoleApi(input);
     }
 

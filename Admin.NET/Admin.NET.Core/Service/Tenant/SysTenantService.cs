@@ -341,10 +341,10 @@ public class SysTenantService : IDynamicApiController, ITransient
             .FirstAsync(u => u.Code == CommonConst.SysAdminRole && u.TenantId == input.Id && u.IsDelete == false);
         if (adminRole == null) return;
 
+        await _sysRoleService.ClearUserApiCache(input.Id);
+
         input.Id = adminRole.Id; // 重置租户管理员角色Id
         await _sysRoleMenuService.GrantRoleMenu(input);
-
-        await _sysRoleService.ClearUserApiCache(input.Id);
     }
 
     /// <summary>
