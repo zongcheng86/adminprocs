@@ -42,7 +42,12 @@ public sealed class WechatOptions : IConfigurableOptions
     public string WxEncodingAESKey { get; set; }
 
     /// <summary>
-    /// 企业微信群消息推送地址
+    /// 推送异常/告警消息到企业微信群机器人的key
     /// </summary>
-    public List<string> WeComWebhookKeyList { get; set; }
+    public List<string> WeComBotKeysAlert { get; set; }
+
+    /// <summary>
+    /// 推送定时任务消息到企业微信群机器人的key
+    /// </summary>
+    public List<string> WeComRobotKeysScheduledTask { get; set; }
 }

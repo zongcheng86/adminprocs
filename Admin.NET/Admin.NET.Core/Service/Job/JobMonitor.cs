@@ -14,6 +14,7 @@ public class JobMonitor : IJobMonitor
     private readonly Dictionary<string, IDisposable> _jobLocks = [];
     private readonly SysConfigService _sysConfigService;
     private readonly SysCacheService _sysCacheService;
+    private readonly SysWeComService _sysWeComService;
     private readonly IEventPublisher _eventPublisher;
     private readonly ILogger<JobMonitor> _logger;
 
@@ -21,6 +22,7 @@ public class JobMonitor : IJobMonitor
     {
         var serviceScope = serviceScopeFactory.CreateScope();
         _sysConfigService = serviceScope.ServiceProvider.GetRequiredService<SysConfigService>();
+        _sysWeComService = serviceScope.ServiceProvider.GetRequiredService<SysWeComService>();
         _sysCacheService = sysCacheService;
         _eventPublisher = eventPublisher;
         _logger = logger;
@@ -45,15 +47,27 @@ public class JobMonitor : IJobMonitor
             _jobLocks.Remove(key);
         }
 
+        // 将作业信息发送到企业微信
+        if (await _sysConfigService.GetConfigValueByCode<bool>(ConfigConst.SysErrorWeCom))
+        {
+            await _sysWeComService.PushScheduledTask(new()
+            {
+                TaskDesc = context.JobDetail.Description,
+                BeginTime = context.OccurrenceTime,
+                EndTime = context.ExecutedTime,
+                Exception = context.Exception?.Message
+            });
+        }
+
         if (context.Exception == null) return;
 
         var exception = $"定时任务【{context.Trigger.Description}】错误：{context.Exception}";
         // 将作业异常信息记录到本地
         _logger.LogError(exception);
 
+        // 将作业异常信息发送到邮件
         if (await _sysConfigService.GetConfigValueByCode<bool>(ConfigConst.SysErrorMail))
         {
-            // 将作业异常信息发送到邮件
             await _eventPublisher.PublishAsync(CommonConst.SendErrorMail, exception, stoppingToken);
         }
     }

@@ -12,14 +12,14 @@ namespace Admin.NET.Core;
 public class AppEventSubscriber : IEventSubscriber, ISingleton, IDisposable
 {
     private readonly IServiceScope _serviceScope;
-    private readonly WechatOptions _wechatOptions;
-    private readonly IHttpRemoteService _httpRemoteService;
+    private readonly SysConfigService _sysConfigService;
+    private readonly SysWeComService _sysWeComService;
 
-    public AppEventSubscriber(IServiceScopeFactory scopeFactory, IOptions<WechatOptions> wechatOptions, IHttpRemoteService httpRemoteService)
+    public AppEventSubscriber(IServiceScopeFactory scopeFactory)
     {
         _serviceScope = scopeFactory.CreateScope();
-        _wechatOptions = wechatOptions.Value;
-        _httpRemoteService = httpRemoteService;
+        _sysConfigService = _serviceScope.ServiceProvider.GetRequiredService<SysConfigService>();
+        _sysWeComService = _serviceScope.ServiceProvider.GetRequiredService<SysWeComService>();
     }
 
     /// <summary>
@@ -76,7 +76,6 @@ public class AppEventSubscriber : IEventSubscriber, ISingleton, IDisposable
         //var mailTemp = File.ReadAllText(mailTempPath);
         //var mail = await _serviceScope.ServiceProvider.GetRequiredService<IViewEngine>().RunCompileFromCachedAsync(mailTemp, );
 
-        var _sysConfigService = _serviceScope.ServiceProvider.GetRequiredService<SysConfigService>();
         if (!await _sysConfigService.GetConfigValueByCode<bool>(ConfigConst.SysErrorMail)) return;
 
         var webTitle = await _sysConfigService.GetConfigValueByCode<string>(ConfigConst.SysWebTitle);
@@ -92,35 +91,9 @@ public class AppEventSubscriber : IEventSubscriber, ISingleton, IDisposable
     [EventSubscribe(nameof(CommonConst.SendErrorWeCom))]
     public async Task SendErrorWechat(EventHandlerExecutingContext context)
     {
-        if (_wechatOptions.WeComWebhookKeyList == null || _wechatOptions.WeComWebhookKeyList.Count == 0) return;
-
         var exception = context.GetPayload<Exception>();
-        if (exception == null) return;
-
-        var sysConfigService = _serviceScope.ServiceProvider.GetRequiredService<SysConfigService>();
-        if (!await sysConfigService.GetConfigValueByCode<bool>(ConfigConst.SysErrorWeCom)) return;
-
-        var content = $"### 系统异常\n" +
-                      $"异常来源：{exception.Source}\n" +
-                      $"异常类型：{exception.GetType().Name}\n" +
-                      $"异常时间：{DateTime.Now:yyyy-MM-dd HH:mm:ss}\n" +
-                      $"异常位置：{exception.TargetSite}\n" +
-                      $"异常消息：{exception.Message}\n" +
-                      $"异常堆栈：{exception.StackTrace.Truncate(256).Trim()}";
-
-        // 推送到企业微信群
-        foreach (var key in _wechatOptions.WeComWebhookKeyList)
-        {
-            var resp = await _httpRemoteService.PostAsync($"https://qyapi.weixin.qq.com/cgi-bin/webhook/send?key={key}", builder =>
-            builder.SetContent(new StringContent(new
-            {
-                msgtype = "markdown",
-                markdown = new { content },
-                mentioned_list = new List<string> { "@all" },
-            }.ToJson(), Encoding.UTF8, "application/json")));
-            var text = await resp.GetResponseBodyPlaintext();
-            Console.WriteLine(text);
-        }
+        if (exception == null || !await _sysConfigService.GetConfigValueByCode<bool>(ConfigConst.SysErrorWeCom)) return;
+        await _sysWeComService.PushErrorMessage(exception);
     }
 
     /// <summary>

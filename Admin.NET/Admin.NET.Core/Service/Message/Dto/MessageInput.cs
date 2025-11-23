@@ -33,3 +33,64 @@ public class MessageInput
     /// </summary>
     public List<long> ReceiveUserIds { get; set; }
 }
+
+/// <summary>
+/// 发送消息输入参数
+/// </summary>
+public class PushMessageInput
+{
+    /// <summary>
+    /// 推送主题
+    /// </summary>
+    [Enum]
+    public WeComPushThemeEnum Theme { get; set; }
+
+    /// <summary>
+    /// 推送类型
+    /// </summary>
+    [Enum]
+    public WeComPushTypeEnum Type { get; set; }
+
+    /// <summary>
+    /// 模板ID
+    /// </summary>
+    [Required(ErrorMessage = "模板ID不能为空")]
+    public string TemplateId { get; set; }
+
+    /// <summary>
+    /// 模板参数
+    /// </summary>
+    /// <returns></returns>
+    public Dictionary<string, string> ParamMap { get; set; }
+}
+
+/// <summary>
+/// 定时任务推送输入参数
+/// </summary>
+public class PushScheduledTaskInput
+{
+    /// <summary>
+    /// 任务详情
+    /// </summary>
+    public string TaskDesc { get; set; }
+
+    /// <summary>
+    /// 开始时间
+    /// </summary>
+    public DateTime BeginTime { get; set; }
+
+    /// <summary>
+    /// 结束时间
+    /// </summary>
+    public DateTime EndTime { get; set; }
+
+    /// <summary>
+    /// 执行时长(秒)
+    /// </summary>
+    public double Duration => Math.Round((EndTime - BeginTime).TotalSeconds, 2);
+
+    /// <summary>
+    /// 异常信息
+    /// </summary>
+    public string Exception { get; set; }
+}
