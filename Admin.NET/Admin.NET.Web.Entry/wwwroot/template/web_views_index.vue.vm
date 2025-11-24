@@ -282,7 +282,12 @@ void RenderMethod(CustomTemplateEngine sender, string nameSuffix) {
     @:showFooter: true,
     }
     @:// 代理配置
-    @:proxyConfig: { autoLoad: true, ajax: { query: ({ page, sort }) => handleQueryApi@(nameSuffix)(page, sort) } },
+    @:proxyConfig: { autoLoad: true, ajax: { query: ({ page, sort }) => {
+      @:// 如果sort参数为空或无效，使用默认排序规则
+      @:const defaultSort = Local.get(localPageParamKey@(nameSuffix))?.defaultSort || state@(nameSuffix).localPageParam.defaultSort;
+      @:const effectiveSort = sort?.field && sort?.order ? sort : { field: defaultSort.field, order: defaultSort.order };
+      @:return handleQueryApi@(nameSuffix)(page, effectiveSort);
+    @:} } },
     @:// 排序配置
     @:sortConfig: { defaultSort: Local.get(localPageParamKey@(nameSuffix))?.defaultSort || state@(nameSuffix).localPageParam.defaultSort },
     @:// 分页配置
