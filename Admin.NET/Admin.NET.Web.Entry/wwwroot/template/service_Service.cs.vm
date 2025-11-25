@@ -175,9 +175,21 @@ public class @(Model.ClassName)Service : IDynamicApiController, ITransient
         // 无联表
             @:.Select<Detail@(@Model.ClassName)Output>();
         }
-}
-        return await query.FirstAsync(u => @Model.PrimaryKeysFormat(" && ", "u.{0} == input.{0}"));
+@:        query = query.MergeTable();
+@if (Model.TableFields.Any(u => u.IsUpload)) {
+@:        var result = await query.FirstAsync(u => @Model.PrimaryKeysFormat(" && ", "u.{0} == input.{0}"));
+@:        if (result != null)
+@:        {
+        foreach (var column in Model.TableFields.Where(u => u.IsUpload)) {
+@:            if (result.@(column.PropertyName) > 0) result.@(column.LeftJoinPropertyName) = _db.Queryable<SysFile>().First(w => w.Id == result.@(column.PropertyName)@(column.NetType.EndsWith("?") ? "!.Value" : ""));
+        }
+@:        }
+@:        return result;
+@} else {
+@:        return await query.FirstAsync(u => @Model.PrimaryKeysFormat(" && ", "u.{0} == input.{0}"));
+@}
     }
+}
 
     /// <summary>
     /// 增加@(Model.BusName) ➕

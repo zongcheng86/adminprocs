@@ -53,7 +53,7 @@
                     @:v-model="state.ruleForm.@(column.LowerPropertyName)"
                     @::default-options="[{ @(firstDisplayName): state.ruleForm.@(leftJoinPropertyName), @(linkPropertyName): state.ruleForm.@(column.LowerPropertyName)}]"
                     @::fetch-options="handle@(column.JoinConfig.EntityName)Table"
-                    @::query-params="{ pageSize: 10 }"
+                    @::query-params="{ pageSize: 10 , all: true }"
                     @:value-prop="@(linkPropertyName)"
                     @:label-prop="@(firstDisplayName)"
                     @:placeholder="选择@(column.ColumnComment)"
@@ -78,10 +78,15 @@
                     @::disabled="state.disabled"
                     @::http-request="upload@(column.PropertyName)Handle"
                     @:class="w100">
-                @:<img v-if="state.ruleForm.@(column.LowerPropertyName)"
-                     @::src="state.ruleForm.@(column.LowerPropertyName)"
-                     @:@@click="state.ruleForm.@(column.LowerPropertyName)=''"
-                     @:style="width: 100%; height: 100%; object-fit: contain"/>
+                @:<img
+                     @:v-if="state.ruleForm.@(Model.GetFirstLower(column.LeftJoinPropertyName))?.url"
+                     @::src="state.ruleForm.@(Model.GetFirstLower(column.LeftJoinPropertyName)).url"
+                     @:@@click="
+                     @:  state.ruleForm.@(column.LowerPropertyName) = null;
+                     @:  state.ruleForm.@(Model.GetFirstLower(column.LeftJoinPropertyName)) = null;
+                     @:"
+                     @:style="width: 100%; height: 100%; object-fit: contain"
+                @:/>
                 @:<el-icon v-else><Plus /></el-icon>
               @:</el-upload>
               } else if (column.IsInputTextArea) {
@@ -139,6 +144,9 @@ const emit = defineEmits(["handleQuery"]);
 @if (Model.AllFields.Any(u => u.IsConst)) {
 @:const userInfo = useUserInfo();
 }
+@if(!Model.IsApiService) {
+@:const @(Model.LowerClassName)Api = use@(Model.ClassName)Api();
+}
 const ruleFormRef = ref<FormInstance>();
 const state = reactive({
   title: '',
@@ -169,7 +177,13 @@ const openDialog = async (row: any, title: string) => {
   state.disabled = title?.endsWith('详情');
   if (row?.id) {
     const res = await @(Model.GetHttpApiMethodName(null, "detail"))(row.id);
-    state.ruleForm = res.data.result ?? {};
+    const formData = res.data.result ?? {};
+    @foreach (var column in Model.AddUpdateFields.Where(u => u.IsSwitch)) { // 处理开关字段：将布尔值转换为字符串
+    @:if (formData.@(column.LowerPropertyName) !== null && formData.@(column.LowerPropertyName) !== undefined) {
+      @:formData.@(column.LowerPropertyName) = formData.@(column.LowerPropertyName) ? '1' : '0';
+    @:}
+    }
+    state.ruleForm = formData;
   } else {
     const defaultData = { orderNo: 100, status: 1 };
     state.ruleForm = Object.assign(defaultData, row ?? {});
@@ -192,6 +206,12 @@ const submit = async () => {
       state.loading = true;
       try {
         let values = JSON.parse(JSON.stringify(state.ruleForm));
+        // 处理开关字段：将字符串转换为布尔值
+        @foreach (var column in Model.AddUpdateFields.Where(u => u.IsSwitch)) {
+        @:if (values.@(column.LowerPropertyName) !== null && values.@(column.LowerPropertyName) !== undefined) {
+          @:values.@(column.LowerPropertyName) = values.@(column.LowerPropertyName) === '1' || values.@(column.LowerPropertyName) === true || values.@(column.LowerPropertyName) === 1;
+        @:}
+        }
         // 处理多选字段值
         @foreach (var column in Model.AddUpdateFields.Where(u => (u.IsDict || u.IsEnum || u.IsConst || u.IsForeignKey) && u.NetType.Trim('?') == "string" && u.Multiple)) {
         @:values.@(column.LowerPropertyName) = Array.isArray(values.@(column.LowerPropertyName)) ? values.@(column.LowerPropertyName)?.join(",") : values.@(column.LowerPropertyName);
@@ -226,7 +246,10 @@ var methodName = column.JoinConfig.EntityName + (column.IsTree ? "Tree" : "Table
 @:// 上传@(column.ColumnComment)
 @:const upload@(column.PropertyName)Handle = async (options: UploadRequestOptions) => {
   @:const res = await @(Model.GetHttpApiMethodName(column, "upload"))(options.file);
-  @:state.ruleForm.@(column.LowerPropertyName) = res.data.result?.@(column.NetType.StartsWith("long") ? "id" : "url");
+  @:if (res.data.result) {
+    @:state.ruleForm.@(column.LowerPropertyName) = res.data.result.@(column.NetType.StartsWith("long") ? "id" : "url");
+    @:state.ruleForm.@(Model.GetFirstLower(column.LeftJoinPropertyName)) = res.data.result;
+  @:}
 @:}
 @:
 }

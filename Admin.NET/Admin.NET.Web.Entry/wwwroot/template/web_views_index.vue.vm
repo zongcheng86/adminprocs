@@ -57,7 +57,7 @@
                     @:<pulldown-selecter
                       @:v-model="state@(nameSuffix).queryParams.@(column.LowerPropertyName)"
                       @::fetch-options="handle@(column.JoinConfig.EntityName)Table"
-                      @::query-params="{ pageSize: 10 }"
+                      @::query-params="{ pageSize: 10, all: true  }"
                       @:value-prop="@(linkPropertyName)"
                       @:label-prop="@(firstDisplayName)"
                       @:placeholder="选择@(column.ColumnComment)"
@@ -128,7 +128,15 @@
               @:<el-button v-if="row[column.field]" class="ml5" icon="ele-CopyDocument" text type="primary" @@click="commonFun.copyText(row[column.field]?.toString())" />
             @:</template>
             @:<template #$row_upload="{ row, column }">
-              @:<el-avatar v-if="column.params?.isImage && row[column.params?.attachmentName]?.url" :src="row[column.params?.attachmentName]?.url" />
+              @:<div v-if="column.params?.isImage && (row[column.params?.attachmentName]?.url || row[column.field])" class="image-container">
+                @:<el-image
+                  @::src="row[column.params?.attachmentName]?.url || row[column.field]"
+                  @:fit="contain"
+                  @:style="width: 60px; height: 30px; max-height: 30px; object-fit: contain; margin: 3px; cursor: pointer"
+                  @::preview-src-list="[row[column.params?.attachmentName]?.url || row[column.field]]"
+                  @:loading="lazy"
+                @:/>
+              @:</div>
               @:<el-link v-if="column.params?.useDownload && row[column.params?.attachmentName]?.url" type="primary" :href="row[column.params?.attachmentName]?.url" target="_blank"> {{ column.params?.DownloadText }} </el-link>
             @:</template>
             @:<template #$row_statistical="scope">
@@ -271,7 +279,11 @@ void RenderMethod(CustomTemplateEngine sender, string nameSuffix) {
       @:// { type: 'checkbox', width: 40, fixed: 'left' },
       @:{ field: 'seq', type: 'seq', title: '序号', width: 60, fixed: 'left' },
       foreach(var column in sender.TableFields) {
+      if (column.IsUpload) {
+      @:{ field: '@(column.LowerPropertyName)', title: '@(column.ColumnComment)', minWidth: 150,@(column.IsSortable ? " sortable: true," : "") showOverflow: 'tooltip', params: { attachmentName: '@(Model.GetFirstLower(column.LeftJoinPropertyName))', isImage: true, useDownload: false, downloadText: '查看文件' }, slots: { default: '$row_upload' } },
+      } else {
       @:{ field: '@(column.LowerPropertyName)', title: '@(column.ColumnComment)', minWidth: 150,@(column.IsSortable ? " sortable: true," : "") showOverflow: 'tooltip'@(column.GetVxeColumnExtraConfig) },
+      }
       }
       @:{ field: 'record', title: '修改记录', width: 100, showOverflow: 'tooltip', slots: { default: 'row_record' } },
       @:{ field: 'buttons', title: '操作', fixed: 'right', width: 200, showOverflow: true, slots: { default: 'row_buttons' } },
