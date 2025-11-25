@@ -5,7 +5,15 @@
 				<div>
 					<el-image v-if="state.imageUrl" :src="state.imageUrl" class="avatar" :preview-src-list="[state.imageUrl]" :zoom-rate="1.2" :max-scale="7" :min-scale="0.2" />
 					<el-image v-else-if="model" :src="model" class="avatar" :preview-src-list="[model]" :zoom-rate="1.2" :max-scale="7" :min-scale="0.2" />
-					<el-icon v-else class="avatar-uploader-icon" @click="() => cameraDialogRef?.openDialog()">
+					<el-icon
+						v-else
+						class="avatar-uploader-icon"
+						@click="
+							() => {
+								if (!disabled) cameraDialogRef?.openDialog();
+							}
+						"
+					>
 						<Camera />
 					</el-icon>
 				</div>
@@ -23,14 +31,11 @@
 		<CameraDialog ref="cameraDialogRef" title="照片" :imageWidth="178" :imageHeight="178" @confirm="(file) => ((model = file), (state.imageUrl = null))" />
 	</div>
 </template>
-
 <script setup lang="ts">
 import { reactive, ref, watch } from 'vue';
+import CameraDialog from '/@/components/cameraDialog/cameraDialog.vue';
 import { ElMessage, UploadFile, UploadFiles } from 'element-plus';
 import { Camera } from '@element-plus/icons-vue';
-
-import CameraDialog from '/@/components/cameraDialog/cameraDialog.vue';
-
 import { getAPI } from '/@/utils/axios-utils';
 import { SysFileApi } from '/@/api-services/system';
 
@@ -80,6 +85,7 @@ watch(
 	() => props.imageId,
 	async (newVal) => {
 		if (newVal) {
+			console.log('加载图片', newVal);
 			const res = await getAPI(SysFileApi).apiSysFileFileGet(newVal as number);
 			if (res.data.code === 200) {
 				state.imageUrl = res.data.result?.url || null;
@@ -92,7 +98,6 @@ watch(
 	}
 );
 </script>
-
 <style lang="css" scoped>
 .avatar-uploader-icon {
 	font-size: 28px;

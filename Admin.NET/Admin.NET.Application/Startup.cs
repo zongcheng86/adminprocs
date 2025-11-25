@@ -15,20 +15,22 @@ public class Startup : AppStartup
 {
     public void ConfigureServices(IServiceCollection services)
     {
-        var option = App.GetConfig<RabbitMqConsumerOptions>("RabbitMqConsumerOptions");
-        var consumerCount = option.ConsumerCount.ToIntOrDefault(1);
-
-        // 注册RabbitMQ服务
-        services.AddRabbitMQ(consumerCount);
-
         // 后台服务异常，不影响主程序（配置的服务器连接异常）
         services.Configure<HostOptions>(options =>
         {
             options.BackgroundServiceExceptionBehavior = BackgroundServiceExceptionBehavior.Ignore;
         });
 
+        // 注册RabbitMQ服务
+        var option = App.GetConfig<RabbitMqConsumerOptions>("RabbitMqConsumerOptions");
+        var consumerCount = option.ConsumerCount.ToIntOrDefault(1);
+        services.AddRabbitMQ(consumerCount);
+
         // 添加远程请求服务配置
         services.AddConfigurableOptions<HttpRemoteOptions>();
+
+        // 添加自定义 MQTT 事件拦截器
+        MqttHostedService.AddMqttEventInterceptor(new TestMqttEventInterceptor());
     }
 
     public void Configure(IApplicationBuilder app, IWebHostEnvironment env)
