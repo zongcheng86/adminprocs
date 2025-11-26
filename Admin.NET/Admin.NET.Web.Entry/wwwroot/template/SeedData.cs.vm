@@ -15,7 +15,8 @@ namespace @Model.NameSpace;
 /// <summary>
 /// @(Model.Description) 表种子数据
 /// </summary>
-public class @(Model.EntityName)SeedData : ISqlSugarEntitySeedData<@(Model.EntityName)>
+[IgnoreUpdateSeed]
+public class @(Model.SeedDataName)SeedData : ISqlSugarEntitySeedData<@(Model.EntityName)>
 {
     /// <summary>
     /// 种子数据

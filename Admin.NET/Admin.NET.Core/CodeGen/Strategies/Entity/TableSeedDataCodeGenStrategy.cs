@@ -39,6 +39,19 @@ public class TableSeedDataCodeGenStrategy : CodeGenEntityStrategyBase<CreateSeed
         // 查询所有数据
         var query = db.QueryableByObject(entityType);
 
+        // 排除【字典表】中自动生成的枚举类型
+        // 如果 entityType.Name=="SysDictType"或"SysDictData"或"SysDictDataTenant" 加入查询条件 u.IsEnum!=1
+        if (input.FilterExistingData)
+        {
+            if (entityType.Name == "SysDictType" || entityType.Name == "SysDictData" || entityType.Name == "SysDictDataTenant")
+            {
+                if (config.DbSettings.EnableUnderLine)
+                    query = query.Where("is_enum != 1");
+                else
+                    query = query.Where("IsEnum != 1");
+            }
+        }
+
         // 优先用创建时间排序
         DbColumnInfo orderField = dbColumnInfos.FirstOrDefault(u => u.DbColumnName.ToLower() is "create_time" or "createtime");
         if (orderField != null) query = query.OrderBy(orderField.DbColumnName);
@@ -131,11 +144,12 @@ public class TableSeedDataCodeGenStrategy : CodeGenEntityStrategyBase<CreateSeed
         {
             NameSpace = $"{input.Position}.SeedData",
             EntityName = input.EntityName,
+            SeedDataName = input.SeedDataName,
             Description = tableInfo.Description,
             RecordList = recordList
         };
         var result = await RenderAsync(_template.DeepCopy(), (context, builder) => _viewEngine.RunCompile(context, engine, builder));
-        result.OutPath = Path.Combine(Path.Combine(new DirectoryInfo(App.WebHostEnvironment.ContentRootPath).Parent!.FullName, input.Position), result.OutPath.Replace("{ModuleName}", input.EntityName));
+        result.OutPath = Path.Combine(Path.Combine(new DirectoryInfo(App.WebHostEnvironment.ContentRootPath).Parent!.FullName, input.Position), result.OutPath.Replace("{ModuleName}SeedData", input.SeedDataName));
         return [result];
     }
 
