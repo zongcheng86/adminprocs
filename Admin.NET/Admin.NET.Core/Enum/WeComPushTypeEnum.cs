@@ -9,7 +9,7 @@ namespace Admin.NET.Core;
 /// <summary>
 /// 企业微信消息推送类型枚举
 /// </summary>
-[Description("是否枚举")]
+[Description("企业微信消息推送类型枚举")]
 public enum WeComPushTypeEnum
 {
     /// <summary>
