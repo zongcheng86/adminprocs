@@ -59,10 +59,10 @@ import langJSON from './index.json';
 })();
 // 定义语言映射对象
 const langMap = {
-	zhhk: globalThis && globalThis.lang && globalThis.lang.zhhk ? globalThis.lang.zhhk : globalThis._getJSONKey('zh-hk', langJSON),
-	zhtw: globalThis && globalThis.lang && globalThis.lang.zhtw ? globalThis.lang.zhtw : globalThis._getJSONKey('zh-tw', langJSON),
-	en: globalThis && globalThis.lang && globalThis.lang.en ? globalThis.lang.en : globalThis._getJSONKey('en', langJSON),
 	zhcn: globalThis && globalThis.lang && globalThis.lang.zhcn ? globalThis.lang.zhcn : globalThis._getJSONKey('zh-cn', langJSON),
+	en: globalThis && globalThis.lang && globalThis.lang.en ? globalThis.lang.en : globalThis._getJSONKey('en', langJSON),
+	// zhhk: globalThis && globalThis.lang && globalThis.lang.zhhk ? globalThis.lang.zhhk : globalThis._getJSONKey('zh-hk', langJSON),
+	// zhtw: globalThis && globalThis.lang && globalThis.lang.zhtw ? globalThis.lang.zhtw : globalThis._getJSONKey('zh-tw', langJSON),
 };
 globalThis.langMap = langMap;
 // 存储语言是否存在
