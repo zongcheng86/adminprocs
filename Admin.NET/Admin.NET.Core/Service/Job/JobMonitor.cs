@@ -11,7 +11,7 @@ namespace Admin.NET.Core.Service;
 /// </summary>
 public class JobMonitor : IJobMonitor
 {
-    private readonly Dictionary<string, IDisposable> _jobLocks = [];
+    private readonly ConcurrentDictionary<string, IDisposable> _jobLocks = [];
     private readonly SysConfigService _sysConfigService;
     private readonly SysCacheService _sysCacheService;
     private readonly SysWeComService _sysWeComService;
