@@ -35,6 +35,8 @@ export default {
 		机构管理: 'Organization Management',
 		查询: 'Query',
 		消息日志: 'Message Log',
+		请求日志: 'Request Log',
+		自定义查询: 'Custom Query',
 		清空: 'Clear',
 		热力图: 'Heat Map',
 		生成库: 'Generate Library',

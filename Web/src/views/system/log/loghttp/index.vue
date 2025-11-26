@@ -1,5 +1,5 @@
 <template>
-	<div class="sys-sysLogHttp-container" v-loading="state.loading">
+	<div class="sysloghttp-container" v-loading="state.loading">
 		<el-card shadow="hover" :body-style="{ padding: '5px 5px 0 5px' }">
 			<scEcharts v-if="echartsOption.series.data" height="200px" :option="echartsOption" @clickData="clickData"></scEcharts>
 		</el-card>
