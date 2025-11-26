@@ -29,6 +29,11 @@ public class TableSeedDataEngine : ViewEngineModel
     public string EntityName { get; set; }
 
     /// <summary>
+    /// 种子名称
+    /// </summary>
+    public string SeedDataName { get; set; }
+
+    /// <summary>
     /// 描述
     /// </summary>
     public string Description { get; set; }
