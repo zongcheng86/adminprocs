@@ -110,6 +110,7 @@ public class SqlSugarRepository<T> : SimpleClient<T>, ISqlSugarRepository<T> whe
     #endregion 分表操作
 
     #region 乐观锁更新
+
     private PropertyInfo GetVerProperty(string verFieldName)
     {
         var prop = typeof(T).GetProperty(verFieldName);
@@ -199,5 +200,6 @@ public class SqlSugarRepository<T> : SimpleClient<T>, ISqlSugarRepository<T> whe
 
         return updateResult > 0;
     }
-    #endregion
+
+    #endregion 乐观锁更新
 }
