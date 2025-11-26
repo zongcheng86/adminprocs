@@ -59,11 +59,14 @@ public class MasterSlaveTablesCodeGenStrategy : CodeGenTableStrategyBase<SysCode
         var result = await RenderList(input, templateList, engine);
 
         // 渲染从表编辑组件
-        var slaveTemplate = GetTemplateList(input).First(u => u.Type == 1010);
-        result.AddRange(await RenderList(input, [slaveTemplate], engine.SlaveTable));
-        slaveTemplate.Name = slaveTemplate.Name.Replace("editDialog", "slave_editDialog");
-        slaveTemplate.OutPath = slaveTemplate.OutPath.Replace("{ModuleName}", "{SlaveModuleName}");
-        ReplaceTemplateOutput(slaveTemplate, input);
+        var slaveTemplate = GetTemplateList(input).FirstOrDefault(u => u.Type == 1010);
+        if (slaveTemplate != null)
+        {
+            result.AddRange(await RenderList(input, [slaveTemplate], engine.SlaveTable));
+            slaveTemplate.Name = slaveTemplate.Name.Replace("editDialog", "slave_editDialog");
+            slaveTemplate.OutPath = slaveTemplate.OutPath.Replace("{ModuleName}", "{SlaveModuleName}");
+            ReplaceTemplateOutput(slaveTemplate, input);
+        }
 
         // 如果需要生成从表接口服务
         templateList = GetTemplateList(input).Where(u => u.Type >= 2000).ToList();
