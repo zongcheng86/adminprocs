@@ -41,12 +41,15 @@ public class TableSeedDataCodeGenStrategy : CodeGenEntityStrategyBase<CreateSeed
 
         // 排除【字典表】中自动生成的枚举类型
         // 如果 entityType.Name=="SysDictType"或"SysDictData"或"SysDictDataTenant" 加入查询条件 u.IsEnum!=1
-        if (entityType.Name == "SysDictType" || entityType.Name == "SysDictData" || entityType.Name == "SysDictDataTenant")
+        if (input.FilterExistingData)
         {
-            if (config.DbSettings.EnableUnderLine)
-                query = query.Where("is_enum != 1");
-            else
-                query = query.Where("IsEnum != 1");
+            if (entityType.Name == "SysDictType" || entityType.Name == "SysDictData" || entityType.Name == "SysDictDataTenant")
+            {
+                if (config.DbSettings.EnableUnderLine)
+                    query = query.Where("is_enum != 1");
+                else
+                    query = query.Where("IsEnum != 1");
+            }
         }
 
         // 优先用创建时间排序
