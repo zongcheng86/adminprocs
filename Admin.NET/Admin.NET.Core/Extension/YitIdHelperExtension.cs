@@ -94,7 +94,8 @@ public static class YitIdHelperExtension
                 {
                     WorkerId = (ushort)workId,
                     WorkerIdBitLength = _options.WorkerIdBitLength,
-                    SeqBitLength = _options.SeqBitLength
+                    SeqBitLength = _options.SeqBitLength,
+                    BaseTime = _options.BaseTime,
                 });
 
                 cache.Set(workIdKey, true, TimeSpan.FromSeconds(15));
