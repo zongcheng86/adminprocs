@@ -18,7 +18,16 @@ public static class SqlSugarSetup
     public static void AddSqlSugar(this IServiceCollection services)
     {
         // 注册雪花Id
-        var snowIdOpt = App.GetConfig<SnowIdOptions>("SnowId", true);
+        SnowIdOptions snowIdOpt = null;
+        try
+        {
+            snowIdOpt = App.GetConfig<SnowIdOptions>("SnowId", true);
+        }
+        catch(Exception ex)
+        {
+            throw Oops.Oh("雪花Id配置项设置异常",ex.GetType());
+        }
+
         services.AddYitIdHelper(snowIdOpt);
 
         // 自定义雪花Id算法
