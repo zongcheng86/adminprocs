@@ -21,7 +21,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <PackageReference Include="AlibabaCloud.SDK.Dysmsapi20170525" Version="4.0.1" />
+    <PackageReference Include="AlibabaCloud.SDK.Dysmsapi20170525" Version="4.1.0" />
     <PackageReference Include="AlipaySDKNet.Standard" Version="4.9.874" />
     <PackageReference Include="AngleSharp" Version="1.4.0" />
     <PackageReference Include="AspectCore.Extensions.Reflection" Version="2.4.0" />

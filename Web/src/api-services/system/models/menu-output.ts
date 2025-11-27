@@ -55,14 +55,6 @@ export interface MenuOutput {
     name?: string | null;
 
     /**
-     * 国际化名称
-     *
-     * @type {string}
-     * @memberof MenuOutput
-     */
-    i18nName?: string | null;
-
-    /**
      * 路由地址
      *
      * @type {string}

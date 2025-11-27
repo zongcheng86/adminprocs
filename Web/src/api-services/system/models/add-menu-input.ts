@@ -220,14 +220,6 @@ export interface AddMenuInput {
     remark?: string | null;
 
     /**
-     * 国际化名称
-     *
-     * @type {string}
-     * @memberof AddMenuInput
-     */
-    i18nName?: string | null;
-
-    /**
      * 菜单子项
      *
      * @type {Array<SysMenu>}

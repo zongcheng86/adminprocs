@@ -220,14 +220,6 @@ export interface UpdateMenuInput {
     remark?: string | null;
 
     /**
-     * 国际化名称
-     *
-     * @type {string}
-     * @memberof UpdateMenuInput
-     */
-    i18nName?: string | null;
-
-    /**
      * 菜单子项
      *
      * @type {Array<SysMenu>}

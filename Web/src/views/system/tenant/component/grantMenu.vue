@@ -65,7 +65,6 @@ onMounted(async () => {
 
 const recurenceMenuData = (menuData: Array<SysMenu>) => {
 	menuData.forEach((item) => {
-		item.title = item.i18nName ?? item.title;
 		if (item.children) {
 			recurenceMenuData(item.children);
 		}

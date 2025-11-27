@@ -16,6 +16,7 @@ global using Furion.EventBus;
 global using Furion.FriendlyException;
 global using Furion.HttpRemote;
 global using Furion.JsonSerialization;
+global using Furion.Localization;
 global using Furion.Logging;
 global using Furion.Logging.Extensions;
 global using Furion.Schedule;

@@ -9,9 +9,25 @@ using Newtonsoft.Json;
 namespace Admin.NET.Core;
 
 /// <summary>
+/// 多语言转换
+/// </summary>
+public class I18nConverter : JsonConverter<string>
+{
+    public override string ReadJson(JsonReader reader, Type objectType, string existingValue, bool hasExistingValue, JsonSerializer serializer)
+    {
+        return reader.Value.ToString();
+    }
+
+    public override void WriteJson(JsonWriter writer, string value, JsonSerializer serializer)
+    {
+        writer.WriteValue(L.Text[value?.ToString()]);
+    }
+}
+
+/// <summary>
 /// 字符串掩码
 /// </summary>
-public class MaskNewtonsoftJsonConverter : JsonConverter<string>
+public class MaskStringConverter : JsonConverter<string>
 {
     public override string ReadJson(JsonReader reader, Type objectType, string existingValue, bool hasExistingValue, JsonSerializer serializer)
     {
@@ -27,7 +43,7 @@ public class MaskNewtonsoftJsonConverter : JsonConverter<string>
 /// <summary>
 /// 姓名掩码
 /// </summary>
-public class MaskNameNewtonsoftJsonConverter : JsonConverter<string>
+public class MaskNameConverter : JsonConverter<string>
 {
     public override string ReadJson(JsonReader reader, Type objectType, string existingValue, bool hasExistingValue, JsonSerializer serializer)
     {
@@ -43,7 +59,7 @@ public class MaskNameNewtonsoftJsonConverter : JsonConverter<string>
 /// <summary>
 /// 身份证掩码
 /// </summary>
-public class MaskIdCardNewtonsoftJsonConverter : JsonConverter<string>
+public class MaskIdCardConverter : JsonConverter<string>
 {
     public override string ReadJson(JsonReader reader, Type objectType, string existingValue, bool hasExistingValue, JsonSerializer serializer)
     {
@@ -59,7 +75,7 @@ public class MaskIdCardNewtonsoftJsonConverter : JsonConverter<string>
 /// <summary>
 /// 邮箱掩码
 /// </summary>
-public class MaskEmailNewtonsoftJsonConverter : JsonConverter<string>
+public class MaskEmailConverter : JsonConverter<string>
 {
     public override string ReadJson(JsonReader reader, Type objectType, string existingValue, bool hasExistingValue, JsonSerializer serializer)
     {

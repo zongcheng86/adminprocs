@@ -11,6 +11,6 @@ public class OAuthUserOutput : SysOAuthUser
     /// <summary>
     /// 邮箱
     /// </summary>
-    [Newtonsoft.Json.JsonConverter(typeof(MaskEmailNewtonsoftJsonConverter))]
+    [Newtonsoft.Json.JsonConverter(typeof(MaskEmailConverter))]
     public override string? Email { get; set; }
 }

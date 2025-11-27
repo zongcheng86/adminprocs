@@ -228,14 +228,6 @@ export interface SysMenu {
     remark?: string | null;
 
     /**
-     * 国际化名称
-     *
-     * @type {string}
-     * @memberof SysMenu
-     */
-    i18nName?: string | null;
-
-    /**
      * 菜单子项
      *
      * @type {Array<SysMenu>}

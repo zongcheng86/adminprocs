@@ -32,11 +32,6 @@ public class MenuOutput
     public string Name { get; set; }
 
     /// <summary>
-    /// 国际化名称
-    /// </summary>
-    public string? I18nName { get; set; }
-
-    /// <summary>
     /// 路由地址
     /// </summary>
     public string Path { get; set; }

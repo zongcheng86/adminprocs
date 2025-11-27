@@ -129,7 +129,6 @@ export async function getBackEndControlRoutes() {
 function recursive(resData: any) {
 	if (resData && resData.length > 0) {
 		resData.forEach((item: any) => {
-			item.meta.title = item.i18nName;
 			if (item.children && item.children.length > 0) {
 				recursive(item.children);
 			}
