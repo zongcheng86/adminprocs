@@ -102,7 +102,7 @@ public static class YitIdHelperExtension
                 break;
             }
 
-            if (string.IsNullOrWhiteSpace(workIdKey)) throw Oops.Oh("未设置有效的机器码，启动失败");
+            if (string.IsNullOrWhiteSpace(workIdKey)) throw Oops.Oh("雪花Id未设置有效的机器码");
 
             // 开一个任务设置当前workId过期时间
             Task.Run(() =>
@@ -110,7 +110,6 @@ public static class YitIdHelperExtension
                 while (true)
                 {
                     cache.SetExpire(workIdKey, TimeSpan.FromSeconds(15));
-                    // Task.Delay(5000);
                     Thread.Sleep(10000);
                 }
             });
