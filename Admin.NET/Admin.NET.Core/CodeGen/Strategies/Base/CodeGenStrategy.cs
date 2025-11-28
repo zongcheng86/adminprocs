@@ -37,7 +37,7 @@ public abstract class CodeGenStrategy<T> : ICodeGenStrategy
         try
         {
             var nameSpace = this.GetType().Namespace;
-            string content = await File.ReadAllTextAsync(Path.Combine(Path.Combine(App.WebHostEnvironment.WebRootPath, "template"), template.Name));
+            string content = await File.ReadAllTextAsync(Path.Combine(Path.Combine(App.WebHostEnvironment.WebRootPath, "template"), template.Name));            
             template.Context = action.Invoke(content, builder =>
             {
                 builder.AddAssemblyReferenceByName("System.Text.RegularExpressions");
@@ -54,7 +54,34 @@ public abstract class CodeGenStrategy<T> : ICodeGenStrategy
         }
         catch (Exception ex)
         {
-            throw new Exception($"模板渲染失败：{template.Name}", ex);
+            try
+            {
+                var debugDir = Path.Combine(App.WebHostEnvironment.WebRootPath, "template_debug");
+                Directory.CreateDirectory(debugDir);
+                void Extract(Exception e, int level = 1)
+                {
+                    if (e == null) return;
+                    var type = e.GetType();
+                    var prop = type.GetProperty("GeneratedCode");
+                    var code = prop?.GetValue(e) as string;
+                    if (!string.IsNullOrEmpty(code))
+                    {
+                        var fileName = Path.Combine(debugDir, template.Name + $".{level}.GeneratedCode.cs.txt");
+                        File.WriteAllText(fileName, code);
+                    }
+                    prop = type.GetProperty("SourceCode");
+                    code = prop?.GetValue(e) as string;
+                    if (!string.IsNullOrEmpty(code))
+                    {
+                        var fileName = Path.Combine(debugDir, template.Name + $".{level}.SourceCode.cs.txt");
+                        File.WriteAllText(fileName, code);
+                    }
+                    Extract(e.InnerException, level+1);
+                }
+                Extract(ex);
+            }
+            catch { }
+            throw new Exception($"【{template.Name}】渲染失败,中间文件存入在template_debug目录，错误原因：{ex.Message}");
         }
     }
 }

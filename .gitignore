@@ -3,6 +3,7 @@ bin-debug/
 bin-release/
 [Oo]bj/
 [Bb]in/
+/Admin.NET/Admin.NET.Web.Entry/wwwroot/template_debug/**
 
 # Other files and folders
 .settings/
@@ -41,8 +42,9 @@ node_modules/
 .svn
 .idea
 .DS_Store
-/Admin.NET/.vs
 /Admin.NET.App/unpackage
 /App/unpackage
 .history
 /package-lock.json
+**/.vitepress/cache/**
+

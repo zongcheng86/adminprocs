@@ -139,7 +139,6 @@ public abstract class CodeGenTableStrategyBase<T> : CodeGenStrategy<T> where T :
         // 设置从表参数
         if (engine.SlaveTable != null) SetEnginePropertyValue(engine.SlaveTable);
 
-        // 异步渲染模板
         var tasks = templateList.Select(template => Task.Run(() => RenderAsync(template, (context, builder) => _viewEngine.RunCompile(context, engine, builder)))).ToList();
         await Task.WhenAll(tasks);
 

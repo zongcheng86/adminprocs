@@ -16,10 +16,14 @@
   <ItemGroup>
     <Compile Remove="logs\**" />
     <Compile Remove="publish\**" />
+    <Compile Remove="wwwroot\template_debug\**" />
+    <Content Remove="wwwroot\template_debug\**" />
     <EmbeddedResource Remove="logs\**" />
     <EmbeddedResource Remove="publish\**" />
+    <EmbeddedResource Remove="wwwroot\template_debug\**" />
     <None Remove="logs\**" />
     <None Remove="publish\**" />
+    <None Remove="wwwroot\template_debug\**" />
   </ItemGroup>
 
   <ItemGroup>
