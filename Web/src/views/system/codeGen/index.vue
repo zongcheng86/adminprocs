@@ -166,18 +166,18 @@ const resetQuery = async () => {
 
 // 打开新增页面
 const handleAdd = () => {
-	EditCodeGenRef.value?.openDialog({
-		authorName: 'Admin.NET',
-		generateMethod: 100,
-		printType: 1,
-		menuIcon: 'ele-Menu',
-		pagePath: 'main',
-		configObj: {},
-		nameSpace: state.applicationNamespaces[0],
-		generateMenu: false,
-		isApiService: true,
-		scene: 1000,
-	});
+    EditCodeGenRef.value?.openDialog({
+        authorName: 'Admin.NET',
+        generateMethod: 200,
+        printType: 1,
+        menuIcon: 'ele-Menu',
+        pagePath: 'main',
+        configObj: {},
+        nameSpace: state.applicationNamespaces[0],
+        generateMenu: false,
+        isApiService: false,
+        scene: 1000,
+    });
 };
 
 // 打开编辑页面
