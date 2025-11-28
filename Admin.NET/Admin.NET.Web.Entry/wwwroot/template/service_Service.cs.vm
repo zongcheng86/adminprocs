@@ -111,7 +111,7 @@ public class @(Model.ClassName)Service : IDynamicApiController, ITransient
         if (Model.TableFields.Any(u => u.IsUpload)) {
         @:query = query.Mapper(u => {
         foreach (var column in Model.TableFields.Where(u => u.IsUpload)) {
-           @:if (u.@(column.PropertyName) > 0) u.@(column.LeftJoinPropertyName) =  _db.Queryable<SysFile>().First(w => w.Id == u.@(column.PropertyName)@(column.NetType.Last() == '?' ? "!.Value" : ""));
+           @:if (!u.@(column.PropertyName).IsNullOrEmpty()) u.@(column.LeftJoinPropertyName) =  _db.Queryable<SysFile>().First(w => w.Url == u.@(column.PropertyName));
         }
         @:});
         }
@@ -186,7 +186,7 @@ public class @(Model.ClassName)Service : IDynamicApiController, ITransient
 @:        if (result != null)
 @:        {
         foreach (var column in Model.TableFields.Where(u => u.IsUpload)) {
-@:            if (result.@(column.PropertyName) > 0) result.@(column.LeftJoinPropertyName) = _db.Queryable<SysFile>().First(w => w.Id == result.@(column.PropertyName)@(column.NetType.EndsWith("?") ? "!.Value" : ""));
+@:            if (!result.@(column.PropertyName).IsNullOrEmpty()) result.@(column.LeftJoinPropertyName) = _db.Queryable<SysFile>().First(w => w.Url == result.@(column.PropertyName));
         }
 @:        }
 @:        return result;

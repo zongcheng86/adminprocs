@@ -245,7 +245,7 @@ var methodName = column.JoinConfig.EntityName + (column.IsTree ? "Tree" : "Table
 @foreach (var column in Model.UploadFields) {
 @:// 上传@(column.ColumnComment)
 @:const upload@(column.PropertyName)Handle = async (options: UploadRequestOptions) => {
-  @:const res = await @(Model.GetHttpApiMethodName(column, "upload"))(options.file);
+  @:const res = await @(Model.GetHttpApiMethodName(column, "upload"))(options);
   @:if (res.data.result) {
     @:state.ruleForm.@(column.LowerPropertyName) = res.data.result.@(column.NetType.StartsWith("long") ? "id" : "url");
     @:state.ruleForm.@(Model.GetFirstLower(column.LeftJoinPropertyName)) = res.data.result;
