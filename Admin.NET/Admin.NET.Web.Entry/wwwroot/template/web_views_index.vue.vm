@@ -185,13 +185,13 @@ import { VxeGridInstance, VxeGridListeners, VxeGridPropTypes } from 'vxe-table';
 import { useVxeTable } from '/@@/hooks/useVxeTableOptionsHook';
 import commonFunction from "/@@/utils/commonFunction";
 import {downloadStreamFile} from "/@@/utils/download";
-@if (Model.AllFields.Concat(Model.SlaveTable?.AllFields ?? []).Any(u => u.IsConst)) {
+@if (Model.AllFields.Concat(Model.SlaveTable?.AllFields ?? Model.AllFields.Where(_ => false)).Any(u => u.IsConst)) {
 @:import {useUserInfo} from "/@@/stores/userInfo";
 }
 import { Local } from '/@@/utils/storage';
 
 import ModifyRecord from '/@@/components/table/modifyRecord.vue';
-@if (Model.AllFields.Concat(Model.SlaveTable?.AllFields ?? []).Any(u => u.IsForeignKey)) {
+@if (Model.AllFields.Concat(Model.SlaveTable?.AllFields ?? Model.AllFields.Where(_ => false)).Any(u => u.IsForeignKey)) {
 @:import PulldownSelecter from "/@@/components/selector/pulldownSelecter.vue";
 }
 import Edit@(Model.ClassName)Dialog from './component/edit@(Model.ClassName)Dialog.vue';
@@ -220,7 +220,7 @@ if (Model.SlaveTable != null) { // 增加从表Api依赖导入
 @:import { @(string.Join(", ", useApiList)) } from '/@@/api/@(Model.PagePath)/@(Model.LowerClassName)';
 }
 
-@if (Model.AllFields.Concat(Model.SlaveTable?.AllFields ?? []).Any(u => u.IsConst)) {
+@if (Model.AllFields.Concat(Model.SlaveTable?.AllFields ?? Model.AllFields.Where(_ => false)).Any(u => u.IsConst)) {
 @:const userInfo = useUserInfo();
 }
 const commonFun = commonFunction();
@@ -451,7 +451,7 @@ if (sender.ImportFields.Any()) {
 
 @{
   var methodNameList = new List<string>();
-  foreach (var column in Model.ApiFields.Concat(Model.SlaveTable?.ApiFields ?? [])) {
+  foreach (var column in Model.ApiFields.Concat(Model.SlaveTable?.ApiFields ?? Model.ApiFields.Where(_ => false))) {
     var methodName = column.JoinConfig.EntityName + (column.IsTree ? "Tree" : "Table");
     if (methodNameList.Contains(methodName)) continue;
     methodNameList.Add(methodName);

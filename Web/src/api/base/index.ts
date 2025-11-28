@@ -14,10 +14,33 @@ export const useBaseApi = (module: string) => {
 	return {
 		baseUrl: baseUrl,
 		request: request,
+		// 自定义的其它接口，使用时 custom(接口名，Method)
+		custom: function (apiName:string, method:string='post') {
+			return function (data: any, cancel: boolean = false) {
+				return request(
+					{
+						url: baseUrl + apiName,
+						method: method,
+						data,
+					},
+					cancel
+				);
+			}
+		},
 		page: function (data: any, cancel: boolean = false) {
 			return request(
 				{
 					url: baseUrl + 'page',
+					method: 'post',
+					data,
+				},
+				cancel
+			);
+		},
+		list: function (data: any, cancel: boolean = false) {
+			return request(
+				{
+					url: baseUrl + 'list',
 					method: 'post',
 					data,
 				},

@@ -422,7 +422,7 @@ public class SysCodeGenService : IDynamicApiController, ITransient
 
         foreach (var property in sugarProperties)
         {
-            var column = columnList.FirstOrDefault(u => u.ColumnName == property.ColumnName);
+            var column = columnList.FirstOrDefault(u => u.ColumnName?.ToUpper() == property.ColumnName?.ToUpper());// Oracle 全部字段大小，与实体不一置
             if (column == null) continue;
 
             column.ColumnComment ??= property.ColumnComment;
