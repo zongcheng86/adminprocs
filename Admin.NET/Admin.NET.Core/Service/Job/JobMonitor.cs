@@ -11,7 +11,6 @@ namespace Admin.NET.Core.Service;
 /// </summary>
 public class JobMonitor : IJobMonitor
 {
-    private readonly ConcurrentDictionary<string, IDisposable> _jobLocks = [];
     private readonly SysConfigService _sysConfigService;
     private readonly SysCacheService _sysCacheService;
     private readonly SysWeComService _sysWeComService;
@@ -31,25 +30,21 @@ public class JobMonitor : IJobMonitor
     public Task OnExecutingAsync(JobExecutingContext context, CancellationToken stoppingToken)
     {
         var key = $"{CacheConst.KeyDisLockJob}{context.JobId}";
-        var dis = _sysCacheService.BeginCacheLock(key);
-        if (dis == null) return Task.FromCanceled(stoppingToken);
+        using var dis = _sysCacheService.BeginCacheLock(key, throwOnFailure: false);
+        if (dis == null || _sysCacheService.ExistKey(key)) return Task.CompletedTask;
 
-        _jobLocks[key] = dis;
+        // 标记作业正在运行，防止重复执行
+        _sysCacheService.Set($"{key}:running", 1, TimeSpan.FromMinutes(60));
         return Task.CompletedTask;
     }
 
     public async Task OnExecutedAsync(JobExecutedContext context, CancellationToken stoppingToken)
     {
         var key = $"{CacheConst.KeyDisLockJob}{context.JobId}";
-        if (_jobLocks.TryGetValue(key, out var dis))
-        {
-            dis.Dispose();
-            _jobLocks.Remove(key);
-        }
+        _sysCacheService.Remove($"{key}:running");
 
         // 将作业信息发送到企业微信
         if (await _sysConfigService.GetConfigValueByCode<bool>(ConfigConst.SysErrorWeCom))
-        {
             await _sysWeComService.PushScheduledTask(new()
             {
                 TaskDesc = context.JobDetail.Description,
@@ -57,18 +52,16 @@ public class JobMonitor : IJobMonitor
                 EndTime = context.ExecutedTime,
                 Exception = context.Exception?.Message
             });
-        }
 
         if (context.Exception == null) return;
 
         var exception = $"定时任务【{context.Trigger.Description}】错误：{context.Exception}";
+
         // 将作业异常信息记录到本地
         _logger.LogError(exception);
 
         // 将作业异常信息发送到邮件
         if (await _sysConfigService.GetConfigValueByCode<bool>(ConfigConst.SysErrorMail))
-        {
             await _eventPublisher.PublishAsync(CommonConst.SendErrorMail, exception, stoppingToken);
-        }
     }
 }

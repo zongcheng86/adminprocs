@@ -1,11 +1,15 @@
 // 通用函数
 import useClipboard from 'vue-clipboard3';
 import { ElMessage } from 'element-plus';
-import { formatDate } from '/@/utils/formatTime';
 import { useI18n } from 'vue-i18n';
+import { formatDate } from '/@/utils/formatTime';
+import { useThemeConfig } from '/@/stores/themeConfig';
+import { EmptyArrayType } from '/@/types/global';
+
 import { getAPI } from '/@/utils/axios-utils';
 import { SysCommonApi } from '/@/api-services/system/api';
 
+const themeStore = useThemeConfig();
 export default function () {
 	const { t } = useI18n();
 	const { toClipboard } = useClipboard();
@@ -106,6 +110,74 @@ export default function () {
 		}
 		return fieldValue;
 	};
+	// 获取时间范围选择器快捷选项配置
+	const getTimeRangePickerShortcuts = () => {
+		return [
+			{
+				text: '近一周',
+				value: () => {
+					const now = new Date(themeStore.themeConfig.serverTime as any);
+					const end = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+					const start = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 7);
+					return [start, end];
+				},
+			},
+			{
+				text: '近一月',
+				value: () => {
+					const now = new Date(themeStore.themeConfig.serverTime as any);
+					const end = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+					const start = new Date(now.getFullYear(), now.getMonth() - 1, now.getDate());
+					return [start, end];
+				},
+			},
+			{
+				text: '近三月',
+				value: () => {
+					const now = new Date(themeStore.themeConfig.serverTime as any);
+					const end = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+					const start = new Date(now.getFullYear(), now.getMonth() - 3, now.getDate());
+					return [start, end];
+				},
+			},
+			{
+				text: '近半年',
+				value: () => {
+					const now = new Date(themeStore.themeConfig.serverTime as any);
+					const end = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+					const start = new Date(now.getFullYear(), now.getMonth() - 6, now.getDate());
+					return [start, end];
+				},
+			},
+			{
+				text: '本年',
+				value: () => {
+					const now = new Date(themeStore.themeConfig.serverTime as any);
+					const end = new Date(now.getFullYear(), 11, 31);
+					const start = new Date(now.getFullYear(), 0, 1);
+					return [start, end];
+				},
+			},
+			{
+				text: '近两年',
+				value: () => {
+					const now = new Date(themeStore.themeConfig.serverTime as any);
+					const end = new Date(now.getFullYear(), 11, 31);
+					const start = new Date(now.getFullYear() - 1, 0, 1);
+					return [start, end];
+				},
+			},
+			{
+				text: '近三年',
+				value: () => {
+					const now = new Date(themeStore.themeConfig.serverTime as any);
+					const end = new Date(now.getFullYear(), 11, 31);
+					const start = new Date(now.getFullYear() - 2, 0, 1);
+					return [start, end];
+				},
+			},
+		];
+	};
 	return {
 		percentFormat,
 		dateFormatYMD,
@@ -121,5 +193,6 @@ export default function () {
 		appendQueryParams,
 		getNameAbbr,
 		handleConditionalClear,
+		getTimeRangePickerShortcuts,
 	};
 }

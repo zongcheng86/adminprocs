@@ -657,7 +657,7 @@ watch(() => [userStore.dictList, userStore.constList, props.data, state], initDa
 
 	<!-- 渲染单选框按钮 -->
 	<el-radio-group v-else-if="props.renderAs === 'radio-button'" v-model="state.value" v-bind="$attrs" @change="updateValue" class="g-sys-dict-group">
-		<el-radio-button v-for="(item, index) in formattedDictData" :key="index" :value="item.value">
+		<el-radio-button v-for="(item, index) in formattedDictData" :key="index" :value="item.value" @click.prevent="radioClick(item.value, Boolean($attrs.disabled))">
 			{{ getDisplayText(item) }}
 		</el-radio-button>
 		<span v-if="$slots.default" class="g-sys-dict-inline-slot">
@@ -665,7 +665,6 @@ watch(() => [userStore.dictList, userStore.constList, props.data, state], initDa
 		</span>
 	</el-radio-group>
 </template>
-
 <style scoped lang="scss">
 .g-sys-dict-group {
 	display: inline-flex;

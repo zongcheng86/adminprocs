@@ -85,7 +85,6 @@ watch(
 	() => props.imageId,
 	async (newVal) => {
 		if (newVal) {
-			console.log('加载图片', newVal);
 			const res = await getAPI(SysFileApi).apiSysFileFileGet(newVal as number);
 			if (res.data.code === 200) {
 				state.imageUrl = res.data.result?.url || null;

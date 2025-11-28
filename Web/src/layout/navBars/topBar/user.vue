@@ -347,19 +347,23 @@ const changePassword = async () => {
 	// 若是超管则不进行强制修改密码和有效期验证
 	if (userInfos.value.accountType == 999) return;
 
-	// 开启强制修改密码
-	var enabledForceChangePassword = themeConfig.value.forceChangePassword ?? true;
-	if (enabledForceChangePassword) {
-		if (userInfos.value.lastChangePasswordTime == null || userInfos.value.lastChangePasswordTime == undefined) {
-			changePasswordRef.value?.openDialog();
-			return;
+	// 等待配置加载完成
+	if (themeConfig.value.forceChangePassword == undefined) {
+		while (themeConfig.value.forceChangePassword != undefined) {
+			await new Promise((resolve) => setTimeout(resolve, 100));
 		}
+	}
+	// 开启强制修改密码
+	const enabledForceChangePassword = themeConfig.value.forceChangePassword ?? false;
+	if (enabledForceChangePassword && !userInfos.value.lastChangePasswordTime) {
+		changePasswordRef.value?.openDialog();
+		return;
 	}
 
 	// 验证密码有效期
-	var passwordExpirationTime = themeConfig.value.passwordExpirationTime ?? 0;
+	const passwordExpirationTime = themeConfig.value.passwordExpirationTime ?? 0;
 	if (passwordExpirationTime > 0) {
-		var res = await getAPI(SysUserApi).apiSysUserVerifyPwdExpirationTimePost();
+		const res = await getAPI(SysUserApi).apiSysUserVerifyPwdExpirationTimePost();
 		if (!res.data.result) {
 			changePasswordRef.value?.openDialog();
 		}
