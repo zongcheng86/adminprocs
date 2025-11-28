@@ -10,6 +10,8 @@
 // 邮箱：@(Model.Email ?? "Admin.NET@qq.com")
 ////////////////////////////////////////////////////////////////////
 
+using Magicodes.ExporterAndImporter.Core;
+
 namespace @Model.NameSpace;
 
 /// <summary>

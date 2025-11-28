@@ -10,6 +10,11 @@
 // 邮箱：@(Model.Email ?? "Admin.NET@qq.com")
 ////////////////////////////////////////////////////////////////////
 
+using Furion.DatabaseAccessor;
+using Mapster;
+using Microsoft.AspNetCore.Http;
+using NewLife.Reflection;
+
 namespace @(Model.NameSpace);
 
 /// <summary>
