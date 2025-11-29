@@ -15,6 +15,69 @@
 	- 需要展示详细信息的选择器（如显示用户的姓名、账号、电话等）
 	- 大数据量的选择场景（支持分页加载）
 -->
+
+<!-- 
+	 * 📖 使用示例（单选 / 多选，均包含查询参数与回显设置）：
+	 * 导入下拉列表组件
+	 * import pulldownSelecter from '/@/components/selector/pulldownSelecter.vue';
+
+	 * 🔸 一、基础单选模式（最常见用法）
+	 * <pulldown-selecter
+	 *   class="w100"                              // 📏 选择器宽度
+	 *   v-model="state.ruleForm.userId"           // 🎯 绑定单个值（用户ID）
+	 *   :fetch-options="handleSysUserTable"       // 🔌 查询数据函数名
+	 *   :queryParams="{ page: 1, pageSize: 10 }"  // 📄 查询/分页参数
+	 *   :pagination="true"                        // 🔢 true 开启分页 / false 关闭分页，关闭时注意 pageSize 设置大一点
+	 *   :default-options="state.defaultUsers"     // 🔁 回显：放入对象 [{id:xx,name:xx}]
+	 *   label-prop="realName"                     // 🏷️ 行数据中用作展示的字段
+	 *   value-prop="id"                           // 🔑 行数据中用作取值的字段
+	 *   placeholder="请选择用户"                   // 💬 输入框提示
+	 *   :auto-load="true"                         // ⚡ 打开下拉自动查询，false 为默认不查询数据
+	 *   clearable                                 // 🧹 支持一键清空
+	 *   filterable                                // 🔍 支持关键字过滤
+	 *   @change="onUserChange"                    // 🔁 选中变化回调(value, row),value 为选中 id，row 为整行信息
+	 * >
+	 * </pulldown-selecter>
+	 *
+	 * -------------------------------------------------
+	 * 🔸 二、多选模式（支持跨页多选与回显）
+	 * <pulldown-selecter
+	 *   class="w100"                              // 📏 选择器宽度
+	 *   multiple                                  // 🌀 开启多选
+	 *   v-model="state.ruleForm.userIds"          // 🎯 绑定数组（多个用户ID）
+	 *   :fetch-options="fetchUserPage"            // 🔌 查询数据函数名
+	 *   :queryParams="{ page: 1, pageSize: 10 }"  // 📄 查询/分页参数
+	 *   :pagination="true"                        // 🔢 分页开关，同上
+	 *   :default-options="state.defaultUsers"     // 🔁 回显：对象数组 [{id:xx,name:xx},{id:xx,name:xx}]
+	 *   label-prop="realName"                     // 🏷️ 展示字段
+	 *   value-prop="id"                           // 🔑 取值字段
+	 *   placeholder="请选择用户（多选）"           // 💬 输入框提示
+	 *   :auto-load="true"                         // ⚡ 打开下拉自动查询
+	 *   clearable                                 // 🧹 支持一键清空
+	 *   filterable                                // 🔍 支持关键字过滤
+	 *   @change="onUserChange"                    // 选中变化回调(value, row),value 为选中 id，row 为整行信息
+	 * >
+	 * </pulldown-selecter>
+	  
+
+	  🔎 查询函数示例（单选 / 多选通用）：
+	  *   const fetchUserPage = async (params: any) => {
+	  *     const request = {
+	  *       page: params.page,          // 🔢 当前页码
+	  *       pageSize: params.pageSize,  // 📄 每页条数
+	  *       field: 'id',                // 📌 排序字段
+	  *       order: 'asc',               // ⬆️ 排序方式 asc/desc
+	  *       descStr: 'desc',            // 📌 备用的降序标记
+	  *
+	  *       // 🎯 下面是查询条件，根据实际业务添加
+	  *       account: params.account,    // 👤 账号
+	  *       realName: params.realName,  // 🧾 姓名
+	  *     } as any;
+	  *     return await getAPI(SysUserApi).apiSysUserGetSysUserPost(request).then();
+	  *   };
+-->
+
+
 <script lang="ts" setup>
 // 引入Vue 3的核心API：生命周期钩子、响应式API、引用和监听器
 import { computed, onMounted, onUnmounted, reactive, ref, watch } from 'vue';
@@ -25,10 +88,6 @@ const CONSTANTS = {
 	DROPDOWN_DELAY: 1000, // 下拉框打开后的延迟时间（毫秒）
 	TABLE_HEIGHT_OFFSET: 175, // 表格高度基础偏移量（像素）
 };
-
-/**
- * 类型定义
- */
 
 /**
  * 表格数据接口
@@ -51,45 +110,6 @@ interface QueryParams {
 
 // 定义组件属性（Props）
 const props = defineProps({
-	/**
-	 * 📖 使用示例：
-	 *
-	 * 🔸 基础单选模式：
-	 * <pulldown-selecter
-	 *      v-model="state.ruleForm.userId"
-	 *      :fetch-options="fetchUserList"
-	 *      :queryParams="{ page: 1, pageSize: 10 }"
-	 *      placeholder="请选择用户"
-	 *      label-prop="realName"
-	 *      value-prop="id"
-	 *      :auto-load="true"
-	 *      @change="handleUserChange"
-	 *      filterable
-	 *      clearable
-	 *      class="w100"
-	 *  >
-	 *
-	 * 🔸 多选模式：
-	 * <pulldown-selecter
-	 *      v-model="state.ruleForm.userIds"
-	 *      :default-options="state.defaultUsers"
-	 *      :fetch-options="fetchUserList"
-	 *      :queryParams="{ page: 1, pageSize: 10 }"
-	 *      placeholder="请选择用户（多选）"
-	 *      label-prop="realName"
-	 *      value-prop="id"
-	 *      :auto-load="true"
-	 *      @change="handleUsersChange"
-	 *      multiple
-	 *      filterable
-	 *      clearable
-	 *      class="w100"
-	 *  >
-	 *
-	 *
-	 * 💡 重要提示：
-	 * 1. 查询表单中的级联选择器需要添加 :teleported="false" 防止关闭下拉列表
-	 */
 
 	// v-model绑定的值，支持字符串、数字、数组或null类型
 	modelValue: [String, Number, Array, null],
@@ -835,10 +855,19 @@ watch(
 /**
  * 监听defaultOptions的变化
  * 当父组件修改默认选项时，同步更新组件内部状态
+ *
+ * 支持两种写法：
+ * - 单选：传单个对象  { id: 1, name: '张三' }
+ * - 多选：传对象数组 [{ id: 1, name: '张三' }, ...]
+ * 内部统一转换为数组再处理，兼容旧用法
  */
 watch(
 	() => props.defaultOptions, // 监听的数据源
-	(val: any) => setDefaultOptions(val), // 调用设置方法
+	(val: any) => {
+		// 统一转换为数组：数组保持不变，单个对象包一层，空值转为空数组
+		const normalized = Array.isArray(val) ? val : val ? [val] : [];
+		setDefaultOptions(normalized);
+	},
 	{ immediate: true } // 立即执行一次
 );
 
