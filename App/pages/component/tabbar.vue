@@ -1,9 +1,11 @@
 <template>
 	<view class="tabbar-container">
 		<view class="tabbar-item" v-for="item in state.tabbarList" :class="[item.centerItem ? ' center-item' : '']" @click="changeItem(item)">
-			<view class="item-top">
-				<up-icon :color="state.currentItem==item.id?state.theme:''" :name="item.icon" size="25"></up-icon>
-			</view>
+        <view class="item-top">
+            <svg class="tab-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" :style="{ color: state.currentItem==item.id ? state.theme : '#999' }">
+                <path :d="getIconPath(item.icon)" />
+            </svg>
+        </view>
 			<view class="item-bottom" :class="[state.currentItem==item.id ? 'item-active' : '']">
 				<text style="font-size: 30rpx;">{{ item.text }}</text>
 			</view>
@@ -12,7 +14,7 @@
 </template>
 
 <script lang="ts" setup>
-	import { onMounted, reactive } from 'vue';
+    import { onMounted, reactive } from 'vue';
 
 	const props = defineProps({
 		currentPage: Number,
@@ -36,14 +38,26 @@
 		}]
 	})
 
-	onMounted(() => {
-		state.currentItem = props.currentPage;
-		uni.hideTabBar();
-	});
+    onMounted(() => {
+        state.currentItem = props.currentPage;
+        uni.hideTabBar();
+    });
 
-	const changeItem = (item : any) => {
-		uni.switchTab({ url: item.path });
-	}
+    const changeItem = (item : any) => {
+        uni.switchTab({ url: item.path });
+    }
+
+    const getIconPath = (name: string) => {
+        switch (name) {
+            case 'home':
+                return 'M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8h5z'
+            case 'account':
+            case 'user':
+                return 'M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z'
+            default:
+                return 'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20z'
+        }
+    }
 </script>
 
 <style lang="scss" scoped>
@@ -74,7 +88,9 @@
 		background-color: #fff;
 	}
 
-	.item-active {
-		color: $uni-color-primary;
-	}
+.item-active {
+    color: $uni-color-primary;
+}
+
+.tab-icon { width: 40rpx; height: 40rpx; fill: currentColor; }
 </style>

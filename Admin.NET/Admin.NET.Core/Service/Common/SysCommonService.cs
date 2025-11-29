@@ -7,6 +7,7 @@
 using Hardware.Info;
 using Microsoft.AspNetCore.Mvc.ApiExplorer;
 using Microsoft.AspNetCore.Mvc.Controllers;
+using System.Xml.Linq;
 
 namespace Admin.NET.Core.Service;
 
@@ -109,7 +110,10 @@ public class SysCommonService : IDynamicApiController, ITransient
             {
                 //if (!string.IsNullOrWhiteSpace(groupName) && group.GroupName != groupName)
                 //    continue;
-
+                /*
+                 * 你在 SysCommonService.cs 里用的是 ApiExplorer 提供的分组信息：group.GroupName。这个值只会在使用内置的 [ApiExplorerSettings(GroupName = "...")] 标注时由 ASP.NET Core 的 ApiExplorer 填充；你现在用的是自定义的 [ApiDescriptionSettings(...)]（Furion 扩展），它并不会自动映射到 ApiExplorer 的 GroupName。因此，遍历到的 ApiDescriptionGroup.GroupName 就都是空的，即使你的控制器上配置了 ApiDescriptionSettings 的 GroupName。
+                 * 所以目前框架会一直取不到值
+                 * */
                 var apiOuput = new ApiOutput
                 {
                     Name = "",
@@ -145,7 +149,17 @@ public class SysCommonService : IDynamicApiController, ITransient
                     var apiController = apiOuput.Children.FirstOrDefault(u => u.Name.Equals(controllerName));
                     apiDescription = controllerActionDescriptor.MethodInfo.GetCustomAttribute<ApiDescriptionSettingsAttribute>(true);
                     var apiText = apiDescription?.Description;
-                    if (string.IsNullOrWhiteSpace(apiText)) apiText = controllerActionDescriptor.MethodInfo.GetCustomAttribute<DisplayNameAttribute>(true)?.DisplayName;
+                    if (string.IsNullOrWhiteSpace(apiText)) 
+                        apiText = controllerActionDescriptor.MethodInfo.GetCustomAttribute<DisplayNameAttribute>(true)?.DisplayName;
+                    // 如果反射取不到信息就到xml中试取一下
+                    if (string.IsNullOrWhiteSpace(apiText))
+                        apiText = TryGetXmlSummary(controllerActionDescriptor.MethodInfo) ?? apiText;
+                    // 判断接口有没有 IFormFile 的参数，如果有就是上传接口
+                    // 仅第一层检测：参数是否为 IFormFile/集合，或参数类型的顶层属性为 IFormFile/集合
+                    var isUploadFileMethod = controllerActionDescriptor.MethodInfo.GetParameters().Any(p =>
+                        IsIFormFileType(p.ParameterType) || HasIFormFileDirectMember(p.ParameterType)
+                    );
+
                     apiController.Children.Add(new ApiOutput
                     {
                         Name = "",
@@ -156,6 +170,7 @@ public class SysCommonService : IDynamicApiController, ITransient
                         Order = apiDescription?.Order ?? 0,
                         GroupName = group.GroupName,
                         IsAppApi = controllerActionDescriptor.ControllerTypeInfo.GetCustomAttribute<AppApiDescriptionAttribute>(true) != null,
+                        IsUploadFileMethod = isUploadFileMethod,
                     });
 
                     // 接口分组/控制器排序
@@ -291,5 +306,216 @@ public class SysCommonService : IDynamicApiController, ITransient
                             .WithPathParameters(input.PathParameters)
                             .SetJsonContent(input.JsonContent)));
         return stressTestHarnessResult;
+    }
+
+    /// <summary>
+    /// 生成所有终端接口文件 🔖
+    /// </summary>
+    /// <param name="groupName"></param>
+    /// <param name="isAppApi"></param>
+    /// <param name="generateToWeb">生成到Web目录</param>
+    /// <param name="controllerName">指定只生成这个控制器</param>
+    [HttpGet]
+    [DisplayName("生成所有移动端接口文件")]
+    public void GenerateAllApi([FromQuery] string groupName = "", [FromQuery] bool isAppApi = true, [FromQuery] bool generateToWeb = true, [FromQuery] string controllerName = "")
+    {
+        var defaultRoutePrefix = App.GetOptions<DynamicApiControllerSettingsOptions>().DefaultRoutePrefix;
+        Dictionary<string, int> lowerControllerNameCreateTime = new Dictionary<string, int>();//由于输出文件以类名保存，所以不同的命令空间可能有重复，这里就用来记数
+        var apiPath = Path.Combine(App.WebHostEnvironment.ContentRootPath, @"../../Web/src/api_all");
+        if (!generateToWeb)
+            apiPath = Path.Combine(App.WebHostEnvironment.ContentRootPath, @"../../App/api_all");
+        // baseApi 中已有的标准方法集合（大小写不敏感）
+        var baseApiMethods = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
+        {
+            "Page", "List", "Detail", "Add", "Update", "SetStatus", "Delete", "BatchDelete", "ExportData", "ImportData", "DownloadTemplate"
+        };
+
+        var allApiList = GetAllSysApiList(); // 此处暂时获取全部
+        foreach (var apiOutput in allApiList)
+        {
+            foreach (var controller in apiOutput.Children)
+            {
+                // 控制器名称及文件命名
+                var className = controller.Name;
+                if (string.IsNullOrWhiteSpace(className)) continue;
+                var lowerClassName = ToCamelCase(className);
+                if (!string.IsNullOrEmpty(controllerName) && controllerName.ToLower() != lowerClassName.ToLower())
+                    continue;
+                var filePath = Path.Combine(apiPath, $"{lowerClassName}.ts");
+                if (lowerControllerNameCreateTime.ContainsKey(lowerClassName.ToLower()))
+                {
+                    filePath = Path.Combine(apiPath, $"{lowerClassName}_{lowerControllerNameCreateTime[lowerClassName.ToLower()]}.ts");
+                    lowerControllerNameCreateTime[lowerClassName.ToLower()] += 1;
+                }
+                else
+                {
+                    lowerControllerNameCreateTime[lowerClassName.ToLower()] = 1;
+                }
+
+                var sb = new StringBuilder();
+                if (generateToWeb)
+                    sb.AppendLine("import {useBaseApi} from '/@/api/base';");
+                else
+                    sb.AppendLine("import {useBaseApi} from '@/api/base';");
+                sb.AppendLine();
+                sb.AppendLine($"// {controller.Desc}接口服务");
+                sb.AppendLine($"export const use{className}Api = () => {{");
+                sb.AppendLine($"    const baseApi = useBaseApi(\"{lowerClassName}\");");
+                sb.AppendLine( "    return {");
+
+                // 遍历控制器下的每个接口，生成对应条目
+                var orderMethods = controller.Children.OrderBy(u => u.Action).ToList();
+                //var orderMethods = controller.Children;
+                foreach (var item in orderMethods)
+                {
+                    var actionName = item.Action;
+                    if (string.IsNullOrWhiteSpace(actionName)) continue;
+
+                    var propName = ToCamelCase(actionName);
+                    var httpMethod = string.IsNullOrWhiteSpace(item.HttpMethod) ? "GET" : item.HttpMethod.ToUpperInvariant();
+
+                    // 注释：接口说明
+                    sb.AppendLine($"        // {item.Desc}");
+
+                    // 如果存在于 baseApi 标准方法，则直接使用 baseApi.<method>
+                    if (baseApiMethods.Contains(actionName))
+                    {
+                        sb.AppendLine($"        {propName}: baseApi.{propName},");
+                    }
+                    else
+                    {
+                        // 否则使用 baseApi.custom("ActionName", "HTTP_METHOD")
+                        sb.AppendLine($"        {propName.Replace("/", "_")}: baseApi.custom(\"{actionName}\", \"{httpMethod}\"),");
+                    }
+                }
+
+                sb.AppendLine("    }");
+                sb.AppendLine("}");
+
+                // 写入文件（不存在则创建目录）
+                if (!Directory.Exists(apiPath))
+                {
+                    Directory.CreateDirectory(apiPath);
+                }
+                File.WriteAllText(filePath, sb.ToString());
+            }
+        }
+    }
+
+    private static string ToCamelCase(string name)
+    {
+        if (string.IsNullOrEmpty(name)) return name;
+        return char.ToLowerInvariant(name[0]) + name.Substring(1);
+    }
+
+    // 判断类型是否为 IFormFile 或其数组/常见集合（IEnumerable/IList/ICollection）
+    private static bool IsIFormFileType(Type type)
+    {
+        if (type == null) return false;
+
+        if (typeof(Microsoft.AspNetCore.Http.IFormFile).IsAssignableFrom(type))
+            return true;
+
+        // 数组
+        if (type.IsArray)
+            return typeof(Microsoft.AspNetCore.Http.IFormFile).IsAssignableFrom(type.GetElementType());
+
+        // 常见泛型集合
+        if (type.IsGenericType)
+        {
+            var genDef = type.GetGenericTypeDefinition();
+            if (genDef == typeof(System.Collections.Generic.IEnumerable<>) ||
+                genDef == typeof(System.Collections.Generic.IList<>) ||
+                genDef == typeof(System.Collections.Generic.ICollection<>))
+            {
+                var elemType = type.GetGenericArguments()[0];
+                return typeof(Microsoft.AspNetCore.Http.IFormFile).IsAssignableFrom(elemType);
+            }
+        }
+
+        return false;
+    }
+    // 仅检测一层：类型的顶层公共实例属性是否为 IFormFile 或其集合
+    private static bool HasIFormFileDirectMember(Type type)
+    {
+        if (type == null) return false;
+
+        // 参数类型本身就是 IFormFile 或其集合
+        if (IsIFormFileType(type)) return true;
+
+        var props = type.GetProperties(System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.Instance);
+        foreach (var prop in props)
+        {
+            var propType = prop.PropertyType;
+            if (IsIFormFileType(propType)) return true;
+        }
+
+        return false;
+    }
+
+    private static string TryGetXmlSummary(MethodInfo methodInfo)
+    {
+        try
+        {
+            var assembly = methodInfo.DeclaringType?.Assembly;
+            var asmLocation = assembly?.Location;
+            if (string.IsNullOrWhiteSpace(asmLocation)) return null;
+
+            var xmlPath = Path.ChangeExtension(asmLocation, ".xml");
+            if (!File.Exists(xmlPath)) return null;
+
+            var doc = XDocument.Load(xmlPath);
+            var memberName = GetXmlMemberName(methodInfo);
+            if (string.IsNullOrWhiteSpace(memberName)) return null;
+
+            var member = doc.Descendants("member").FirstOrDefault(m => (string)m.Attribute("name") == memberName);
+            var summaryRaw = member?.Element("summary")?.Value;
+            var summary = string.IsNullOrWhiteSpace(summaryRaw) ? null : Regex.Replace(summaryRaw, @"\s+", " ").Trim();
+            return string.IsNullOrWhiteSpace(summary) ? null : summary;
+        }
+        catch
+        {
+            return null;
+        }
+    }
+
+    // 生成 XML 文档成员名，例如：M:Namespace.Type.Method(Type1,Type2)
+    private static string GetXmlMemberName(MethodInfo methodInfo)
+    {
+        var typeFullName = methodInfo.DeclaringType?.FullName;
+        if (string.IsNullOrWhiteSpace(typeFullName)) return null;
+
+        var name = $"M:{typeFullName}.{methodInfo.Name}";
+        var parameters = methodInfo.GetParameters();
+        if (parameters.Length == 0) return name;
+
+        var paramTypeNames = parameters.Select(p => GetXmlTypeName(p.ParameterType));
+        return $"{name}({string.Join(",", paramTypeNames)})";
+    }
+
+    // 将 System.Type 转换为 XML 文档中的类型表示（处理常见场景）
+    private static string GetXmlTypeName(Type type)
+    {
+        if (type.IsByRef)
+            return GetXmlTypeName(type.GetElementType()) + "&";
+
+        if (type.IsArray)
+            return GetXmlTypeName(type.GetElementType()) + "[]";
+
+        if (type.IsGenericType)
+        {
+            var baseName = type.GetGenericTypeDefinition().FullName;
+            // 去掉泛型后缀，如 `1
+            baseName = baseName?.Split('`')[0];
+            var args = type.GetGenericArguments().Select(GetXmlTypeName);
+            return $"{baseName}{{{string.Join(",", args)}}}";
+        }
+
+        // 嵌套类型用 + 连接
+        if (type.IsNested)
+            return $"{type.Namespace}.{type.DeclaringType.Name}+{type.Name}";
+
+        // 普通类型直接 FullName
+        return type.FullName ?? type.Name;
     }
 }

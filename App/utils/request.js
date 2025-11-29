@@ -1,7 +1,7 @@
 import {
 	http,
 	toast
-} from 'uview-plus'
+} from './http.js'
 import Base64 from 'base-64'
 import {
 	env
