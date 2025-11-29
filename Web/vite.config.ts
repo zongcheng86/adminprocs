@@ -55,7 +55,7 @@ const viteConfig = defineConfig((mode: ConfigEnv) => {
 			JSON.parse(env.VITE_OPEN_CDN) ? buildConfig.cdn() : null,
 			vitePluginsAutoI18n({
 				// 是否触发翻译
-				enabled: true,
+				enabled: false,
 				// 源语言
 				originLang: 'zh-cn',
 				// 目标语言列表

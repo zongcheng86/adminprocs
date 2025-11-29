@@ -29,7 +29,6 @@ public class SysWeComService : IDynamicApiController, ITransient
     /// <summary>
     /// 是否启用推送 📨
     /// </summary>
-    /// <param name="type"></param>
     /// <returns></returns>
     private async Task<bool> EnablePush()
     {
@@ -73,7 +72,7 @@ public class SysWeComService : IDynamicApiController, ITransient
 
         // 添加通用参数
         var now = DateTime.Now;
-        var param = paramMap.Adapt<Dictionary<string, string>>() ?? new();
+        var param = paramMap.Adapt<Dictionary<string, string>>() ?? [];
 
         // 主题颜色
         switch (theme)
