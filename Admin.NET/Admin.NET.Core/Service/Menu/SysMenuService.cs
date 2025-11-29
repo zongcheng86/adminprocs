@@ -38,16 +38,38 @@ public class SysMenuService : IDynamicApiController, ITransient
     [DisplayName("获取登录菜单树")]
     public async Task<List<MenuOutput>> GetLoginMenuTree()
     {
-        var menuIdList = _userManager.SuperAdmin ? [] : await GetMenuIdList();
+        var iSugarQueryable = _sysMenuRep.AsQueryable().Where(u => u.Status == StatusEnum.Enable).OrderBy(u => new { u.OrderNo, u.Id });
 
-        var iSugarQueryable = _sysMenuRep.AsQueryable()
-            .Where(u => u.Type != MenuTypeEnum.Btn && u.Status == StatusEnum.Enable)
-            .OrderBy(u => new { u.OrderNo, u.Id });
-        var menuList = _userManager.SuperAdmin
-             ? await iSugarQueryable.ToTreeAsync(u => u.Children, u => u.Pid, 0)
-             : await iSugarQueryable.ToTreeAsync(u => u.Children, u => u.Pid, 0, menuIdList.Select(d => (object)d).ToArray());
-        return menuList.Adapt<List<MenuOutput>>();
+        if (_userManager.SuperAdmin)
+        {
+            var menuTree = await iSugarQueryable.Where(u => u.Type != MenuTypeEnum.Btn).ToTreeAsync(u => u.Children, u => u.Pid, 0);
+            return menuTree.Adapt<List<MenuOutput>>();
+        }
+        else
+        {
+            var menuIdList = await GetMenuIdList();
+            var menuTree = await iSugarQueryable.ToTreeAsync(u => u.Children, u => u.Pid, 0, menuIdList.Select(d => (object)d).ToArray());
+            DeleteBtnFromMenuTree(menuTree);
+            return menuTree.Adapt<List<MenuOutput>>();
+        }
     }
+
+    /// <summary>
+    /// 删除登录菜单树里面的按钮
+    /// </summary>
+    private static void DeleteBtnFromMenuTree(List<SysMenu> menuList)
+    {
+        if (menuList == null) return;
+        for (var i = menuList.Count - 1; i >= 0; i--)
+        {
+            var menu = menuList[i];
+            if (menu.Type == MenuTypeEnum.Btn)
+                menuList.Remove(menu);
+            else if (menu.Children.Count > 0)
+                DeleteBtnFromMenuTree(menu.Children);
+        }
+    }
+
 
     /// <summary>
     /// 获取菜单列表 🔖
