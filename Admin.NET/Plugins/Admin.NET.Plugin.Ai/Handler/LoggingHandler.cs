@@ -57,7 +57,7 @@ public class LoggingHandler : DelegatingHandler
         }
         if (request.Content != null)
         {
-            var content = await request.Content.ReadAsStringAsync();
+            var content = await request.Content.ReadAsStringAsync(cancellationToken);
             if (request.Content.Headers.ContentType?.MediaType?.Contains("json") == true)
             {
                 content = FormatJson(content);
@@ -87,10 +87,10 @@ public class LoggingHandler : DelegatingHandler
             _logger.LogInformation(loggerContent.ToString());
 
             // 创建包装流来记录内容
-            var originalStream = await response.Content.ReadAsStreamAsync();
+            var originalStream = await response.Content.ReadAsStreamAsync(cancellationToken);
             var loggingStream = new LoggingStream(originalStream, chunk =>
             {
-                _logger.LogInformation($"流式响应内容: {chunk}");
+                _logger.LogInformation(string.Format("流式响应内容: {0}", chunk));
             });
 
             // 创建新的响应内容
@@ -113,7 +113,7 @@ public class LoggingHandler : DelegatingHandler
         }
         if (response.Content != null)
         {
-            var content = await response.Content.ReadAsStringAsync();
+            var content = await response.Content.ReadAsStringAsync(cancellationToken);
             if (response.Content.Headers.ContentType?.MediaType?.Contains("json") == true)
             {
                 content = FormatJson(content);
@@ -135,7 +135,7 @@ public class LoggingStream : Stream
 {
     private readonly Stream _innerStream;
     private readonly Action<string> _logAction;
-    private readonly StringBuilder _buffer = new StringBuilder();
+    private readonly StringBuilder _buffer = new();
 
     public LoggingStream(Stream innerStream, Action<string> logAction)
     {

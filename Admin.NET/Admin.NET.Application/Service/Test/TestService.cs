@@ -53,8 +53,8 @@ public class TestService : IDynamicApiController, ITransient
     /// <returns></returns>
     public string GetCulture()
     {
-        //L.SetCulture("en-US", true);
-        var cultureName = L.GetSelectCulture().Culture.Name;
+        L.SetCulture("en-US", true);
+        //var cultureName = L.GetSelectCulture().Culture.Name;
 
         //throw Oops.Oh("上传");
         return L.Text["上传"];
@@ -70,7 +70,7 @@ public class TestService : IDynamicApiController, ITransient
         Log.Warning("Warning");
         Log.Error("Error");
 
-        _logger.LogWarning($"信息{DateTime.Now}");
+        _logger.LogWarning(string.Format("信息{0}", DateTime.Now));
     }
 
     /// <summary>

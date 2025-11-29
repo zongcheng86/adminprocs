@@ -349,7 +349,7 @@ public static class SqlSugarExtension
         // 将不存在实体中的字段改为可空
         var entityInfo = dbProvider.EntityMaintenance.GetEntityInfo(entityType);
         var dbColumnInfos = dbProvider.DbMaintenance.GetColumnInfosByTableName(entityInfo.DbTableName) ?? [];
-        foreach (var dbColumnInfo in dbColumnInfos.Where(dbColumnInfo => !dbColumnInfo.IsPrimarykey && entityInfo.Columns.All(u => u.DbColumnName == null || u.DbColumnName.ToLower() != dbColumnInfo.DbColumnName.ToLower())))
+        foreach (var dbColumnInfo in dbColumnInfos.Where(dbColumnInfo => !dbColumnInfo.IsPrimarykey && entityInfo.Columns.All(u => u.DbColumnName == null || !u.DbColumnName.Equals(dbColumnInfo.DbColumnName, StringComparison.CurrentCultureIgnoreCase))))
         {
             dbColumnInfo.IsNullable = true;
             dbProvider.DbMaintenance.UpdateColumn(entityInfo.DbTableName, dbColumnInfo);
@@ -387,7 +387,7 @@ public static class SqlSugarExtension
                 (entityType.GetCustomAttribute<LogTableAttribute>() != null ||
                  entityType.GetCustomAttribute<TenantAttribute>() != null))
             {
-                Console.WriteLine($"    忽略 {seedType.FullName,-58} ({dbProvider.CurrentConnectionConfig.ConfigId}) 原因: 非SysTable 与 (LogTable 或 Tenant)表");
+                Console.WriteLine(string.Format("    忽略 {0,-58} ({1}) 原因: 非SysTable 与 (LogTable 或 Tenant)表", seedType.FullName, dbProvider.CurrentConnectionConfig.ConfigId));
                 return default;
             }
         }
@@ -395,7 +395,7 @@ public static class SqlSugarExtension
         {
             if (entityType.GetCustomAttribute<LogTableAttribute>() == null)
             {
-                Console.WriteLine($"    忽略 {seedType.FullName,-58} ({dbProvider.CurrentConnectionConfig.ConfigId}) 原因: 非LogTable表");
+                Console.WriteLine(string.Format("    忽略 {0,-58} ({1}) 原因: 非LogTable表", seedType.FullName, dbProvider.CurrentConnectionConfig.ConfigId));
                 return default;
             }
         }
@@ -404,7 +404,7 @@ public static class SqlSugarExtension
             var att = entityType.GetCustomAttribute<TenantAttribute>(); // 自定义的库
             if (att == null || att.configId.ToString() != config.ConfigId.ToString())
             {
-                Console.WriteLine($"    忽略 {seedType.FullName,-58} ({dbProvider.CurrentConnectionConfig.ConfigId}) 原因: 非Tenant表");
+                Console.WriteLine(string.Format("    忽略 {0,-58} ({1}) 原因: 非Tenant表", seedType.FullName, dbProvider.CurrentConnectionConfig.ConfigId));
                 return default;
             }
         }
@@ -414,7 +414,7 @@ public static class SqlSugarExtension
         var seedData = ((IEnumerable)hasDataMethod?.Invoke(instance, null))?.Cast<object>().ToArray() ?? [];
         if (seedData.Length == 0)
         {
-            Console.WriteLine($"    忽略 {seedType.FullName,-58} ({dbProvider.CurrentConnectionConfig.ConfigId}) 原因: 没有种子数据");
+            Console.WriteLine(string.Format("    忽略 {0,-58} ({1}) 原因: 没有种子数据", seedType.FullName, dbProvider.CurrentConnectionConfig.ConfigId));
             return default;
         }
 

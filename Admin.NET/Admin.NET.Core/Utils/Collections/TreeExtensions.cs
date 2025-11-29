@@ -324,7 +324,7 @@ public static class TreeExtensions
         var propertyInfo = objectType.GetProperty(propertyName);
         if (propertyInfo is null || !propertyInfo.PropertyType.IsGenericType)
         {
-            throw new ArgumentException($"属性 '{propertyName}' 不存在，或者不是类型 '{objectType.Name}' 中的泛型类型。");
+            throw new ArgumentException(string.Format("属性 '{0}' 不存在，或者不是类型 '{1}' 中的泛型类型。", propertyName, objectType.Name));
         }
 
         var paramObj = Expression.Parameter(objectType);

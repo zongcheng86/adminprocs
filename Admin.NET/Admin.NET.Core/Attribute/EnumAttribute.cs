@@ -32,7 +32,7 @@ public class EnumAttribute : ValidationAttribute, ITransient
     {
         // 获取属性的类型
         var property = validationContext.ObjectType.GetProperty(validationContext.MemberName!);
-        if (property == null) return new ValidationResult($"未知属性: {validationContext.MemberName}");
+        if (property == null) return new ValidationResult(string.Format("未知属性: {0}", validationContext.MemberName));
 
         // 如果是可空类型，则允许为null
         var propertyType = Nullable.GetUnderlyingType(property.PropertyType);

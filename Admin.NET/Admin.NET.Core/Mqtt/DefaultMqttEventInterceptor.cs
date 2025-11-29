@@ -24,7 +24,7 @@ public class DefaultMqttEventInterceptor : MqttEventInterceptor
         if (user == null)
         {
             arg.ReasonCode = MqttConnectReasonCode.BadUserNameOrPassword;
-            Logging($"客户端验证：客户端ID=【{arg.ClientId}】用户名不存在 {DateTime.Now} ");
+            Logging(string.Format("客户端验证：客户端ID=【{0}】用户名不存在 {1} ", arg.ClientId, DateTime.Now));
             return Task.CompletedTask;
         }
 
@@ -41,7 +41,7 @@ public class DefaultMqttEventInterceptor : MqttEventInterceptor
                 return Task.CompletedTask;
         }
         arg.ReasonCode = MqttConnectReasonCode.BadUserNameOrPassword;
-        Logging($"客户端验证：客户端ID=【{arg.ClientId}】用户名或密码验证错误 {DateTime.Now} ");
+        Logging(string.Format("客户端验证：客户端ID=【{0}】用户名或密码验证错误 {1} ", arg.ClientId, DateTime.Now));
         return Task.CompletedTask;
     }
 }

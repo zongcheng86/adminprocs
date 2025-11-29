@@ -319,7 +319,7 @@ public class SysWxOpenService : IDynamicApiController, ITransient
         else
         {
             // 处理错误情况
-            generateQRImageOutInput.Message = $"生成失败 错误代码：{response.ErrorCode}  错误描述：{response.ErrorMessage}";
+            generateQRImageOutInput.Message = string.Format("生成失败 错误代码：{0}  错误描述：{1}", response.ErrorCode, response.ErrorCode);
         }
         return generateQRImageOutInput;
     }
@@ -396,7 +396,7 @@ public class SysWxOpenService : IDynamicApiController, ITransient
         else
         {
             // 处理错误情况
-            generateQRImageOutInput.Message = $"生成失败 错误代码：{response.ErrorCode}  错误描述：{response.ErrorMessage}";
+            generateQRImageOutInput.Message = string.Format("生成失败 错误代码：{0}  错误描述：{1}", response.ErrorCode, response.ErrorMessage);
         }
         return generateQRImageOutInput;
     }

@@ -102,7 +102,7 @@ public class SysDatabaseService : IDynamicApiController, ITransient
         var dbMaintenance = db.DbMaintenance;
 
         var columns = dbMaintenance.GetColumnInfosByTableName(input.TableName, false);
-        var targetColumn = columns.FirstOrDefault(u => u.DbColumnName.Equals(input.ColumnName, StringComparison.OrdinalIgnoreCase)) ?? throw new Exception($"列 {input.ColumnName} 在表 {input.TableName} 中不存在");
+        var targetColumn = columns.FirstOrDefault(u => u.DbColumnName.Equals(input.ColumnName, StringComparison.OrdinalIgnoreCase)) ?? throw new Exception(string.Format("列 {0} 在表 {1} 中不存在", input.ColumnName, input.TableName));
 
         var dbType = db.CurrentConnectionConfig.DbType;
         switch (dbType)
@@ -112,7 +112,7 @@ public class SysDatabaseService : IDynamicApiController, ITransient
                 break;
 
             default:
-                throw new NotSupportedException($"暂不支持 {dbType} 数据库的列移动操作");
+                throw new NotSupportedException(string.Format("暂不支持 {0} 数据库的列移动操作", dbType));
         }
     }
 
@@ -125,7 +125,7 @@ public class SysDatabaseService : IDynamicApiController, ITransient
     /// <param name="noDefault"></param>
     /// <returns></returns>
     /// <exception cref="Exception"></exception>
-    private string GetColumnDefinitionInMySQL(ISqlSugarClient db, string tableName, string columnName, bool noDefault = false)
+    private string GetColumnDefinitionInMySQL(SqlSugarScopeProvider db, string tableName, string columnName, bool noDefault = false)
     {
         var columnDef = db.Ado.SqlQuery<dynamic>($"SHOW FULL COLUMNS FROM `{tableName}` WHERE Field = '{columnName}'").FirstOrDefault() ?? throw new Exception($"Column {columnName} not found");
 
@@ -152,7 +152,7 @@ public class SysDatabaseService : IDynamicApiController, ITransient
     /// <param name="tableName"></param>
     /// <param name="columnName"></param>
     /// <param name="afterColumnName"></param>
-    private void MoveColumnInMySQL(ISqlSugarClient db, string tableName, string columnName, string afterColumnName)
+    private void MoveColumnInMySQL(SqlSugarScopeProvider db, string tableName, string columnName, string afterColumnName)
     {
         var definition = GetColumnDefinitionInMySQL(db, tableName, columnName);
         var sql = new StringBuilder();
@@ -604,7 +604,7 @@ public class SysDatabaseService : IDynamicApiController, ITransient
             // 检查备份是否成功
             if (backupProcess.ExitCode != 0)
             {
-                throw Oops.Oh($"备份失败：ExitCode({backupProcess.ExitCode})");
+                throw Oops.Oh(string.Format("备份失败：ExitCode({0})", backupProcess.ExitCode));
             }
         }
 

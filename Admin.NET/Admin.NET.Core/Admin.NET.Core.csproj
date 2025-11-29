@@ -55,8 +55,8 @@
     <PackageReference Include="SqlSugar.MongoDbCore" Version="5.1.4.276" />
     <PackageReference Include="SqlSugarCore" Version="5.1.4.210" />
     <PackageReference Include="SSH.NET" Version="2025.1.0" />
-    <PackageReference Include="System.Linq.Dynamic.Core" Version="1.7.0" />
-    <PackageReference Include="TencentCloudSDK.Sms" Version="3.0.1350" />
+    <PackageReference Include="System.Linq.Dynamic.Core" Version="1.7.1" />
+    <PackageReference Include="TencentCloudSDK.Sms" Version="3.0.1352" />
     <PackageReference Include="UAParser" Version="3.1.47" />
     <PackageReference Include="Yitter.IdGenerator" Version="1.0.14" />
   </ItemGroup>

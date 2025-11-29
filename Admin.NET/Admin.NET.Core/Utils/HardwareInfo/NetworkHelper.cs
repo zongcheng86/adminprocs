@@ -105,7 +105,7 @@ public static class NetworkHelper
                 catch (Exception ex)
                 {
                     // 如果获取IP属性失败，记录错误信息
-                    Log.Error($"获取网卡 {ni.Name} 的IP属性出错，{ex.Message}");
+                    Log.Error(string.Format("获取网卡 {0} 的IP属性出错，{1}", ni.Name, ex.Message));
                 }
 
                 if (networkInfo.DhcpServerAddresses.Count == 0 && networkInfo.DnsAddresses.Count == 0 &&

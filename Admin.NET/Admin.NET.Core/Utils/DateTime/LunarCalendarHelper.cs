@@ -120,7 +120,7 @@ public static class LunarCalendarHelper
     {
         if (date.Year is < MinYear or > MaxYear)
         {
-            throw new ArgumentOutOfRangeException(nameof(date), $"仅支持{MinYear}年至{MaxYear}年的日期转换");
+            throw new ArgumentOutOfRangeException(nameof(date), string.Format("仅支持{0}年至{1}年的日期转换", MinYear, MaxYear));
         }
 
         var daysDiff = (date - BaseDate).Days;
@@ -199,7 +199,7 @@ public static class LunarCalendarHelper
     {
         if (lunarYear is < MinYear or > MaxYear)
         {
-            throw new ArgumentOutOfRangeException(nameof(lunarYear), $"仅支持{MinYear}年至{MaxYear}年的农历年份");
+            throw new ArgumentOutOfRangeException(nameof(lunarYear), string.Format("仅支持{0}年至{1}年的农历年份", MinYear, MaxYear));
         }
 
         var totalDays = 0;

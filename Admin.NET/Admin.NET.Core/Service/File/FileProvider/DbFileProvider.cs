@@ -35,8 +35,8 @@ public class DbFileProvider : ICustomFileProvider, ITransient
             var fileContent = await _sysFileContentRep.CopyNew().GetFirstAsync(u => u.SysFileId == sysFile.Id);
             if (fileContent == null || fileContent.Content == null)
             {
-                Log.Error($"DbFileProvider.DownloadFileBase64:文件[{sysFile.Id},{sysFile.Url}]内容不存在");
-                throw Oops.Oh($"文件[{sysFile.FilePath}]内容不存在");
+                Log.Error(string.Format("DbFileProvider.DownloadFileBase64:文件[{0},{1}]内容不存在", sysFile.Id, sysFile.Url));
+                throw Oops.Oh(string.Format("文件[{0}]内容不存在", sysFile.FilePath));
             }
             return Convert.ToBase64String(fileContent.Content);
         }
@@ -56,8 +56,8 @@ public class DbFileProvider : ICustomFileProvider, ITransient
             var fileContent = await _sysFileContentRep.GetFirstAsync(u => u.SysFileId == sysFile.Id);
             if (fileContent == null || fileContent.Content == null)
             {
-                Log.Error($"DbFileProvider.GetFileStreamResultAsync:文件[{sysFile.Id},{sysFile.Url}]内容不存在");
-                throw Oops.Oh($"文件[{sysFile.FilePath}]内容不存在");
+                Log.Error(string.Format("DbFileProvider.GetFileStreamResultAsync:文件[{0},{1}]内容不存在", sysFile.Id, sysFile.Url));
+                throw Oops.Oh(string.Format("文件[{0}]内容不存在", sysFile.FilePath));
             }
             // 创建内存流
             var memoryStream = new MemoryStream(fileContent.Content);

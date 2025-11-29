@@ -133,12 +133,12 @@ public static class ScriptExecutor
 
             if (process.ExitCode != 0)
             {
-                throw new Exception($"脚本执行失败，错误信息：{error}");
+                throw new Exception(string.Format("脚本执行失败，错误信息：{0}", error));
             }
         }
         catch (Exception ex)
         {
-            return $"执行过程中发生错误：{ex.Message}";
+            return string.Format("执行过程中发生错误：{0}", ex.Message);
         }
 
         return output.ToString();

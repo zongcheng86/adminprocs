@@ -203,7 +203,7 @@ public static class GpuHelper
         }
         catch (Exception ex)
         {
-            throw new Exception($"获取Linux GPU信息失败: {ex.Message}");
+            throw new Exception(string.Format("获取Linux GPU信息失败: {0}", ex.Message));
         }
     }
 
@@ -275,7 +275,7 @@ public static class GpuHelper
         }
         catch (Exception ex)
         {
-            throw new Exception($"获取macOS GPU信息失败: {ex.Message}");
+            throw new Exception(string.Format("获取macOS GPU信息失败: {0}", ex.Message));
         }
     }
 }

@@ -26,9 +26,8 @@ public static class LLMRegisterExtention
             var modelProvider = llmOptions.ModelProvider;
             var provider = llmOptions.Providers.FirstOrDefault(p => p.ProductName == modelProvider);
             if (provider == null)
-            {
-                throw new Exception($"未找到{modelProvider}模型提供者");
-            }
+                throw new Exception(string.Format("未找到{0}模型提供者", modelProvider));
+
             return llmFactory.CreateKernel(new LLMModelInput
             {
                 ProductName = provider.ProductName,

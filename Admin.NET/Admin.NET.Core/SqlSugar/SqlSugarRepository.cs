@@ -136,8 +136,7 @@ public class SqlSugarRepository<T> : SimpleClient<T>, ISqlSugarRepository<T> whe
     public virtual async Task<bool> UpdateWithVerAsync(T input, string verFieldName = "Ver")
     {
         PropertyInfo VerProperty = GetVerProperty(verFieldName);
-        if (input == null)
-            throw new ArgumentNullException(nameof(input));
+        ArgumentNullException.ThrowIfNull(input);
 
         if (VerProperty == null)
         {
@@ -154,7 +153,7 @@ public class SqlSugarRepository<T> : SimpleClient<T>, ISqlSugarRepository<T> whe
         }
         else if (originalVerObject == null)
         {
-            throw new ArgumentException($"执行并发安全更新时{verFieldName}不能为空。");
+            throw new ArgumentException(string.Format("执行并发安全更新时{0}不能为空。", verFieldName));
         }
         else
         {

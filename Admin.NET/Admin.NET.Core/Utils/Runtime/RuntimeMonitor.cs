@@ -87,10 +87,10 @@ public class RuntimeMonitor : IDisposable
     public static string GetMemoryPressureInfo()
     {
         var info = GC.GetGCMemoryInfo();
-        return $"总内存: {info.TotalAvailableMemoryBytes / 1024 / 1024} MB, " +
-               $"高内存负载阈值: {info.HighMemoryLoadThresholdBytes / 1024 / 1024} MB, " +
-               $"堆大小: {info.HeapSizeBytes / 1024 / 1024} MB, " +
-               $"内存负载: {info.MemoryLoadBytes / 1024 / 1024} MB";
+        return string.Format("总内存: {0} MB, ", info.TotalAvailableMemoryBytes / 1024 / 1024) +
+               string.Format("高内存负载阈值: {0} MB, ", info.HighMemoryLoadThresholdBytes / 1024 / 1024) +
+               string.Format("堆大小: {0} MB, ", info.HeapSizeBytes / 1024 / 1024) +
+               string.Format("内存负载: {0} MB", info.MemoryLoadBytes / 1024 / 1024);
     }
 
     /// <summary>
@@ -251,15 +251,15 @@ public class RuntimeMonitor : IDisposable
     {
         var current = GetCurrentSnapshot();
         var cpuTrend = AnalyzeTrend(PerformanceCounterType.CpuUsage, TimeSpan.FromMinutes(5));
-        var memoryTrend = AnalyzeTrend(PerformanceCounterType.MemoryUsage, TimeSpan.FromMinutes(5));
+        //var memoryTrend = AnalyzeTrend(PerformanceCounterType.MemoryUsage, TimeSpan.FromMinutes(5));
 
-        return $"运行时性能摘要:\n" +
-               $"  CPU使用率: {current.CpuUsage:F1}% (5分钟平均: {cpuTrend.AverageValue:F1}%)\n" +
-               $"  内存使用: {current.MemoryUsage / 1024 / 1024} MB (托管内存: {current.ManagedMemory / 1024 / 1024} MB)\n" +
-               $"  GC收集: Gen0={current.GcGen0Collections}, Gen1={current.GcGen1Collections}, Gen2={current.GcGen2Collections}\n" +
-               $"  线程数: {current.ThreadCount}, 句柄数: {current.HandleCount}\n" +
-               $"  运行时间: {current.ProcessUptime:dd\\.hh\\:mm\\:ss}\n" +
-               $"  监控状态: {(IsMonitoring ? "运行中" : "已停止")}, 快照数: {SnapshotCount}";
+        return string.Format("运行时性能摘要:\n") +
+               string.Format("  CPU使用率: {0:F1}% (5分钟平均: {1:F1}%)\n", current.CpuUsage, cpuTrend.AverageValue) +
+               string.Format("  内存使用: {0} MB (托管内存: {1} MB)\n", current.MemoryUsage / 1024 / 1024, current.ManagedMemory / 1024 / 1024) +
+               string.Format("  GC收集: Gen0={0}, Gen1={1}, Gen2={2}\n", current.GcGen0Collections, current.GcGen1Collections, current.GcGen2Collections) +
+               string.Format("  线程数: {0}, 句柄数: {1}\n", current.ThreadCount, current.HandleCount) +
+               string.Format("  运行时间: {0:dd\\.hh\\:mm\\:ss}\n", current.ProcessUptime) +
+               string.Format("  监控状态: {0}, 快照数: {1}", IsMonitoring ? "运行中" : "已停止", SnapshotCount);
     }
 
     /// <summary>

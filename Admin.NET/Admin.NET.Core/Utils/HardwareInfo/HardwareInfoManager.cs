@@ -59,7 +59,7 @@ public static class HardwareInfoManager
         }
         catch (Exception ex)
         {
-            Log.Error($"获取系统硬件摘要失败: {ex.Message}");
+            Log.Error(string.Format("获取系统硬件摘要失败: {0}", ex.Message));
             return new SystemHardwareSummary();
         }
     }

@@ -39,7 +39,7 @@ public class IdempotentTest
         var resultList = await tasks;
         _testOutputHelper.WriteLine(string.Join('\n', resultList));
         Assert.Equal(1, resultList.Count(u => u == "请求成功"));
-        Assert.Equal(resultList.Length - 1, resultList.Count(u => u == "\"您的操作过于频繁，请稍后再试！\""));
+        Assert.Equal(resultList.Length - 1, resultList.Count(u => u == "您的操作过于频繁，请稍后再试！"));
     }
 
     [Fact]

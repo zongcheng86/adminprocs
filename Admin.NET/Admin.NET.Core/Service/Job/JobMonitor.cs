@@ -55,7 +55,7 @@ public class JobMonitor : IJobMonitor
 
         if (context.Exception == null) return;
 
-        var exception = $"定时任务【{context.Trigger.Description}】错误：{context.Exception}";
+        var exception = string.Format("定时任务【{0}】错误：{1}", context.Trigger.Description, context.Exception);
 
         // 将作业异常信息记录到本地
         _logger.LogError(exception);

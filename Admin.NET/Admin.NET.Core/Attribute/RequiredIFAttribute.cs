@@ -71,7 +71,7 @@ public sealed class RequiredIFAttribute(
         // 判断校验字段内容是否为字典
         var dictAttr = targetProperty?.GetCustomAttribute<DictAttribute>();
 
-        if (targetProperty == null) return new ValidationResult($"找不到属性: {PropertyName}");
+        if (targetProperty == null) return new ValidationResult(string.Format("找不到属性: {0}", PropertyName));
         var targetValue = targetProperty.GetValue(instance);
 
         if (!ShouldValidate(targetValue, dictAttr)) return ValidationResult.Success;
@@ -115,7 +115,7 @@ public sealed class RequiredIFAttribute(
                     return values.Any(value => CompareValues(value, TargetValue, Comparison));
                 }
                 // 处理其他集合情况
-                else if (targetValue is IEnumerable enumerable && !(targetValue is string))
+                else if (targetValue is IEnumerable enumerable && targetValue is not string)
                 {
                     return enumerable.Cast<object>().Any(item => CompareValues(item, TargetValue, Comparison));
                 }
@@ -176,7 +176,7 @@ public sealed class RequiredIFAttribute(
                     return comparison == Operator.Contains ? stringContains : !stringContains;
                 }
                 // 其他集合类型处理
-                else if (targetValue is IEnumerable enumerable && !(targetValue is string))
+                else if (targetValue is IEnumerable enumerable && targetValue is not string)
                 {
                     bool contains = enumerable.OfType<object>().Any(item =>
                         item != null && item.Equals(sourceValue));

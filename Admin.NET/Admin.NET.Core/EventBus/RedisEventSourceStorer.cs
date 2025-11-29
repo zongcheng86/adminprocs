@@ -95,7 +95,7 @@ public sealed class RedisEventSourceStorer : IEventSourceStorer, IDisposable
         {
             var oriColor = Console.ForegroundColor;
             Console.ForegroundColor = ConsoleColor.Green;
-            Console.WriteLine($"有消息要处理{ces.EventId},{ces.Payload}");
+            Console.WriteLine(string.Format("有消息要处理{0},{1}", ces.EventId, ces.Payload));
             Console.ForegroundColor = oriColor;
         }
 

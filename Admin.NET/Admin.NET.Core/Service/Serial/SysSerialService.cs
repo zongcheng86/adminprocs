@@ -252,7 +252,7 @@ public class SysSerialService : IDynamicApiController, ITransient
         finally
         {
             stopWatch.Stop();
-            Console.WriteLine($"流水号【{type.GetDescription()}】生成耗时：{stopWatch.ElapsedMilliseconds}毫秒");
+            Console.WriteLine(string.Format("流水号【{0}】生成耗时：{1}毫秒", type.GetDescription(), stopWatch.ElapsedMilliseconds));
         }
     }
 
@@ -310,7 +310,7 @@ public class SysSerialService : IDynamicApiController, ITransient
         {
             string key = match.Value;
             if (replacements.TryGetValue(key, out var valueFunc)) return valueFunc();
-            throw Oops.Oh("无效插槽: {0}", key);
+            throw Oops.Oh(string.Format("无效插槽: {0}", key));
         });
     }
 

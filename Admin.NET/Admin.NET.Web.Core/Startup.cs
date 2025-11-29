@@ -90,7 +90,7 @@ public class Startup : AppStartup
             // 订阅 TaskQueue 意外未捕获异常
             builder.UnobservedTaskExceptionHandler = (obj, args) =>
             {
-                Log.Error($"任务队列异常：{args.Exception?.Message}", args.Exception);
+                Log.Error(string.Format("任务队列异常：{0}", args.Exception?.Message), args.Exception);
             };
         });
 
@@ -209,7 +209,7 @@ public class Startup : AppStartup
             options.UnobservedTaskExceptionHandler = (obj, args) =>
             {
                 if (args.Exception?.Message != null)
-                    Log.Error($"事件总线未处理异常 ：{args.Exception?.Message} ", args.Exception);
+                    Log.Error(string.Format("事件总线未处理异常 ：{0} ", args.Exception?.Message), args.Exception);
             };
             //// 事件执行监视器（执行之前、执行之后、执行异常）
             //options.AddMonitor<EventHandlerMonitor>();

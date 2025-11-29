@@ -66,7 +66,7 @@ public class EventConsumer<T> : IDisposable
                 }
                 catch (Exception ex)
                 {
-                    Console.WriteLine($"消息消费异常: {ex.Message}");
+                    Console.WriteLine(string.Format("消息消费异常: {0}", ex.Message));
                     await Task.Delay(1000);
                 }
             }

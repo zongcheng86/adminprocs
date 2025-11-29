@@ -61,9 +61,8 @@ public class ChangeModelFactory : ILLMFactory, ITransient
         var llmOptions = App.GetOptions<LLMOptions>();
         var provider = llmOptions.Providers.FirstOrDefault(p => p.ProductName == modelInput.ProductName && p.ChatCompletion.SupportModelIds.Contains(modelInput.ModelId));
         if (provider == null)
-        {
-            throw new Exception($"未找到{modelInput.ProductName}:{modelInput.ModelId}模型提供者");
-        }
+            throw new Exception(string.Format("未找到{0}:{1}模型提供者", modelInput.ProductName, modelInput.ModelId));
+
         ConfigureKernelCore(builder, httpClient, provider, modelInput.ModelId);
     }
 
@@ -169,7 +168,7 @@ public class ChangeModelFactory : ILLMFactory, ITransient
                 break;
 
             default:
-                throw new Exception($"未找到{provider.LLMType}模型提供者");
+                throw new Exception(string.Format("未找到{0}模型提供者", provider.LLMType));
         }
     }
 

@@ -106,7 +106,7 @@ public class SysSmsService : IDynamicApiController, ITransient
         }
         else
         {
-            throw Oops.Oh($"短信发送失败：{sendSmsResponse.Body.Code}-{sendSmsResponse.Body.Message}");
+            throw Oops.Oh(string.Format("短信发送失败：{0}-{1}", sendSmsResponse.Body.Code, sendSmsResponse.Body.Message));
         }
 
         await Task.CompletedTask;
@@ -141,7 +141,7 @@ public class SysSmsService : IDynamicApiController, ITransient
         }
         else
         {
-            throw Oops.Oh($"短信发送失败：{sendSmsResponse.Body.Code}-{sendSmsResponse.Body.Message}");
+            throw Oops.Oh(string.Format("短信发送失败：{0}-{1}", sendSmsResponse.Body.Code, sendSmsResponse.Body.Message));
         }
 
         await Task.CompletedTask;
@@ -186,7 +186,7 @@ public class SysSmsService : IDynamicApiController, ITransient
         }
         else
         {
-            throw Oops.Oh($"短信发送失败：{resp.SendStatusSet[0].Code}-{resp.SendStatusSet[0].Message}");
+            throw Oops.Oh(string.Format("短信发送失败：{0}-{1}", resp.SendStatusSet[0].Code, resp.SendStatusSet[0].Message));
         }
 
         await Task.CompletedTask;
@@ -243,7 +243,7 @@ public class SysSmsService : IDynamicApiController, ITransient
         // 获取模板
         var template = _smsOptions.Custom.GetTemplate(templateId);
         if (template == null)
-            throw Oops.Oh($"短信模板[{templateId}]不存在");
+            throw Oops.Oh(string.Format("短信模板[{0}]不存在", templateId));
 
         // 替换模板内容中的占位符
         var content = template.Content.Replace("{code}", verifyCode.ToString());
@@ -262,7 +262,7 @@ public class SysSmsService : IDynamicApiController, ITransient
                 .Replace("{content}", Uri.EscapeDataString(content))
                 .Replace("{code}", verifyCode.ToString());
 
-            if (_smsOptions.Custom.Method.ToUpper() == "POST")
+            if (_smsOptions.Custom.Method.Equals("POST", StringComparison.CurrentCultureIgnoreCase))
             {
                 // 替换占位符
                 var postData = _smsOptions.Custom.PostData?
@@ -292,12 +292,12 @@ public class SysSmsService : IDynamicApiController, ITransient
             }
             else
             {
-                throw Oops.Oh($"短信发送失败：{responseContent}");
+                throw Oops.Oh(string.Format("短信发送失败：{0}", responseContent));
             }
         }
         catch (Exception ex)
         {
-            throw Oops.Oh($"短信发送异常：{ex.Message}");
+            throw Oops.Oh(string.Format("短信发送异常：{0}", ex.Message));
         }
     }
 }

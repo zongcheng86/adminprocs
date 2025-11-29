@@ -24,8 +24,8 @@ public class DefaultFileProvider : ICustomFileProvider, ITransient
         var realFile = Path.Combine(filePath, $"{sysFile.Id}{sysFile.Suffix}");
         if (!File.Exists(realFile))
         {
-            Log.Error($"DownloadFileBase64:文件[{realFile}]不存在");
-            throw Oops.Oh($"文件[{sysFile.FilePath}]不存在");
+            Log.Error(string.Format("DownloadFileBase64:文件[{0}]不存在", realFile));
+            throw Oops.Oh(string.Format("文件[{0}]不存在", sysFile.FilePath));
         }
         byte[] fileBytes = await File.ReadAllBytesAsync(realFile);
         return Convert.ToBase64String(fileBytes);

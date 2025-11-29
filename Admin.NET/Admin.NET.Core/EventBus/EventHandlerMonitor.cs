@@ -25,7 +25,7 @@ public class EventHandlerMonitor : IEventHandlerMonitor
     /// <returns></returns>
     public Task OnExecutingAsync(EventHandlerExecutingContext context)
     {
-        _logger.LogInformation("执行之前：{EventId}", context.Source.EventId);
+        _logger.LogInformation(string.Format("执行之前：{0}", context.Source.EventId));
         return Task.CompletedTask;
     }
 
@@ -36,11 +36,11 @@ public class EventHandlerMonitor : IEventHandlerMonitor
     /// <returns></returns>
     public Task OnExecutedAsync(EventHandlerExecutedContext context)
     {
-        _logger.LogInformation("执行之后：{EventId}", context.Source.EventId);
+        _logger.LogInformation(string.Format("执行之后：{0}", context.Source.EventId));
 
         if (context.Exception != null)
         {
-            _logger.LogError(context.Exception, "执行出错啦：{EventId}", context.Source.EventId);
+            _logger.LogError(string.Format("执行出错啦：{0},{1}", context.Source.EventId, context.Exception));
         }
 
         return Task.CompletedTask;

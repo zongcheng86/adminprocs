@@ -51,6 +51,10 @@ public class DictAttribute : ValidationAttribute, ITransient
     /// <summary>
     /// 验证方法（异步安全）
     /// </summary>
+    /// <param name="value"></param>
+    /// <param name="validationContext"></param>
+    /// <param name="cancellation"></param>
+    /// <returns></returns>
     private async Task<ValidationResult> IsValidAsync(object? value, ValidationContext validationContext, CancellationToken cancellation)
     {
         // 1. 空值检查
@@ -59,14 +63,14 @@ public class DictAttribute : ValidationAttribute, ITransient
         // 2. 获取属性类型
         var property = validationContext.ObjectType.GetProperty(validationContext.MemberName!);
         if (property == null)
-            return new ValidationResult($"未知属性: {validationContext.MemberName}");
+            return new ValidationResult(string.Format("未知属性: {0}", validationContext.MemberName));
 
         var propertyType = Nullable.GetUnderlyingType(property.PropertyType) ?? property.PropertyType;
 
         // 3. 枚举类型校验
         if (propertyType.IsEnum)
         {
-            return !Enum.IsDefined(propertyType, value!) ? new ValidationResult($"提示：{ErrorMessage}|枚举值【{value}】不是有效的【{propertyType.Name}】枚举类型值！") : ValidationResult.Success;
+            return !Enum.IsDefined(propertyType, value!) ? new ValidationResult(string.Format("提示：{0}|枚举值【{1}】不是有效的【{2}】枚举类型值！", ErrorMessage, value, propertyType.Name)) : ValidationResult.Success;
         }
 
         // 4. 获取字典服务
@@ -83,7 +87,7 @@ public class DictAttribute : ValidationAttribute, ITransient
             var valStr = value!.GetType().IsEnum ? value.ToInt().ToString() : value.ToString();
             if (string.IsNullOrEmpty(valStr) || !dictHashSet.Contains(valStr))
             {
-                return new ValidationResult($"提示：{ErrorMessage}|字典【{DictTypeCode}】不包含【{value}】！");
+                return new ValidationResult(string.Format("提示：{0}|字典【{1}】不包含【{2}】！", ErrorMessage, DictTypeCode, value));
             }
             return ValidationResult.Success;
         }
@@ -96,7 +100,7 @@ public class DictAttribute : ValidationAttribute, ITransient
             {
                 if (!dictHashSet.Contains(code))
                 {
-                    return new ValidationResult($"提示：{ErrorMessage}|字典【{DictTypeCode}】不包含【{code}】！");
+                    return new ValidationResult(string.Format("提示：{0}|字典【{1}】不包含【{2}】！", ErrorMessage, DictTypeCode, code));
                 }
             }
             return ValidationResult.Success;
@@ -110,14 +114,14 @@ public class DictAttribute : ValidationAttribute, ITransient
                 var itemStr = item.GetType().IsEnum ? item.ToInt().ToString() : item.ToString();
                 if (string.IsNullOrEmpty(itemStr) || !dictHashSet.Contains(itemStr))
                 {
-                    return new ValidationResult($"提示：{ErrorMessage}|字典【{DictTypeCode}】不包含【{item}】！");
+                    return new ValidationResult(string.Format("提示：{0}|字典【{1}】不包含【{2}】！", ErrorMessage, DictTypeCode, item));
                 }
             }
             return ValidationResult.Success;
         }
 
         // 8. 类型不匹配
-        return new ValidationResult($"提示：{ErrorMessage}|不支持的值类型：{value?.GetType().Name}，多选时应为逗号分隔字符串或集合类型。");
+        return new ValidationResult(string.Format("提示：{0}|不支持的值类型：{1}，多选时应为逗号分隔字符串或集合类型。", ErrorMessage, value?.GetType().Name));
     }
 
     /// <summary>

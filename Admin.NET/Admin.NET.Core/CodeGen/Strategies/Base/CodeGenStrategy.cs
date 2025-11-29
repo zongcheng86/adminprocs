@@ -37,7 +37,7 @@ public abstract class CodeGenStrategy<T> : ICodeGenStrategy
         try
         {
             var nameSpace = this.GetType().Namespace;
-            string content = await File.ReadAllTextAsync(Path.Combine(Path.Combine(App.WebHostEnvironment.WebRootPath, "template"), template.Name));            
+            string content = await File.ReadAllTextAsync(Path.Combine(Path.Combine(App.WebHostEnvironment.WebRootPath, "template"), template.Name));
             template.Context = action.Invoke(content, builder =>
             {
                 builder.AddAssemblyReferenceByName("System.Text.RegularExpressions");
@@ -76,7 +76,7 @@ public abstract class CodeGenStrategy<T> : ICodeGenStrategy
                         var fileName = Path.Combine(debugDir, template.Name + $".{level}.SourceCode.cs.txt");
                         File.WriteAllText(fileName, code);
                     }
-                    Extract(e.InnerException, level+1);
+                    Extract(e.InnerException, level + 1);
                 }
                 Extract(ex);
             }

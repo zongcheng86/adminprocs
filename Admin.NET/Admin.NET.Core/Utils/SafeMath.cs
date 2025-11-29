@@ -125,7 +125,7 @@ public static class SafeMath
             short shortValue => shortValue,
             byte byteValue => byteValue,
             string stringValue when decimal.TryParse(stringValue, NumberStyles.Any, CultureInfo.InvariantCulture, out decimal parsedValue) => parsedValue, // 尝试解析字符串
-            _ => throw new InvalidCastException($"不支持的类型: {value.GetType().Name}")
+            _ => throw new InvalidCastException(string.Format("不支持的类型: {0}", value.GetType().Name))
         };
     }
 }
