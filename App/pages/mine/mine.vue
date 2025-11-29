@@ -10,34 +10,47 @@
 				<view class="flex flex-column" style="width: calc(100% - 150rpx);">
 					<view class="userInfo-name"> {{ state.userInfo.Account }} </view>
 					<view style="display: flex; align-items: flex-end;">
-						{{ state.userInfo.RealName }}
-						<up-tag class="mg-l-20" size="mini" color="#fff" border-color="#fff" plain text="标签" />
+                        {{ state.userInfo.RealName }}
+                        <view class="tag mg-l-20">标签</view>
 					</view>
 				</view>
 			</view>
 		</view>
 
 		<view class="pd-lr-20" style="margin-top: -80rpx;">
-			<view class="mg-t-20">
-				<blockquote class="grid grid-icon pd-t-20">
-					<up-grid :border="false" col="4">
-						<up-grid-item v-for="(item,index) in state.gridList" :key="index">
-							<up-icon :customStyle="{color: 'white',paddingLeft:'20rpx'}" :name="item.name" :size="20" />
-							<text class="grid-text">{{ item.title }}</text>
-						</up-grid-item>
-					</up-grid>
-				</blockquote>
-			</view>
+            <view class="mg-t-20">
+                <view class="grid pd-t-20">
+                    <view class="grid-item" v-for="(item,index) in state.gridList" :key="index">
+                        <view class="grid-icon" @click="onGridItemClick(item)">{{ item.title.slice(0,1) }}</view>
+                        <text class="grid-text">{{ item.title }}</text>
+                    </view>
+                </view>
+            </view>
 		</view>
 
 		<view style="background-color: #FFF; margin-top: 30rpx;">
-			<up-cell-group :border="false">
-				<up-cell icon="lock-opened-fill" title="修改密码" :isLink="true" url="/pages/password/password" />
-				<up-cell icon="file-text-fill" title="关于我们" :isLink="true" url="/pages/about/about" />
-				<up-cell icon="edit-pen-fill" title="意见反馈" :isLink="true" url="/pages/feedback/feedback" />
-				<up-cell icon="integral-fill" title="当前版本" value="v1.0.0" />
-				<up-cell icon="pushpin-fill" title="退出登录" @click="logout" />
-			</up-cell-group>
+            <view class="cell-group">
+                <view class="cell" @click="uni.navigateTo({url:'/pages/password/password'})">
+                    <text>修改密码</text>
+                    <text class="cell-arrow">›</text>
+                </view>
+                <view class="cell" @click="uni.navigateTo({url:'/pages/about/about'})">
+                    <text>关于我们</text>
+                    <text class="cell-arrow">›</text>
+                </view>
+                <view class="cell" @click="uni.navigateTo({url:'/pages/feedback/feedback'})">
+                    <text>意见反馈</text>
+                    <text class="cell-arrow">›</text>
+                </view>
+                <view class="cell">
+                    <text>当前版本</text>
+                    <text class="cell-value">v1.0.0</text>
+                </view>
+                <view class="cell" @click="logout">
+                    <text>退出登录</text>
+                    <text class="cell-arrow">›</text>
+                </view>
+            </view>
 		</view>
 	</view>
 
@@ -48,32 +61,46 @@
 <script lang="ts" setup>
 	import { onMounted, reactive } from 'vue';
 	import { env } from '@/utils/.env';
-	import TabBar from '@/pages/component/tabbar.vue'
-	import { logoutApi } from '@/api/sysAuth.js'
-	import { accessTokenKey, decryptJWT } from '@/utils/request.js';
+    import TabBar from '@/pages/component/tabbar.vue'
+    import { usesysAuthApi } from '@/api_all/sysAuth'
+    import { accessTokenKey, decryptJWT } from '@/utils/request.js';
 
 	const state = reactive({
 		theme: uni.getStorageSync('theme'),
 		userInfo: {} as any,
 		gridList: [
-			{
-				name: 'red-packet-fill',
-				title: '功能1'
-			},
-			{
-				name: 'zhifubao-circle-fill',
-				title: '功能2'
-			},
-			{
-				name: 'apple-fill',
-				title: '功能3'
-			},
-			{
-				name: 'twitter-circle-fill',
-				title: '功能4'
-			}
+            {
+                name: 'red-packet-fill',
+                title: '1功能',
+                onClick: (it:any) => uni.showToast({ title: '点击：' + it.title, icon: 'none' })
+            },
+            {
+                name: 'zhifubao-circle-fill',
+                title: '2功能',
+                onClick: (it:any) => uni.showToast({ title: '点击：' + it.title, icon: 'none' })
+            },
+            {
+                name: 'apple-fill',
+                title: '3功能',
+                onClick: (it:any) => uni.showToast({ title: '点击：' + it.title, icon: 'none' })
+            },
+            {
+                name: 'twitter-circle-fill',
+                title: '4功能',
+                onClick: (it:any) => uni.showToast({ title: '点击：' + it.title, icon: 'none' })
+            }
 		],
-	})
+    })
+
+    const authApi = usesysAuthApi()
+
+    const onGridItemClick = (item:any) => {
+        if (typeof item.onClick === 'function') {
+            item.onClick(item)
+        } else {
+            uni.showToast({ title: '点击：' + (item.title || ''), icon: 'none' })
+        }
+    }
 
 	// 页面初始化
 	onMounted(() => {
@@ -96,15 +123,15 @@
 			success: (e) => {
 				if (!e.confirm) return;
 
-				logoutApi().then((res : any) => {
-					if (res.code == 200) {
-						uni.showToast({ title: '退出系统', icon: 'none' })
-						uni.clearStorageSync();
-						setTimeout(() => {
-							uni.reLaunch({ url: '/pages/login/login' })
-						}, 1000)
-					}
-				})
+                authApi.logout().then((res : any) => {
+                    if (res.code == 200) {
+                        uni.showToast({ title: '退出系统', icon: 'none' })
+                        uni.clearStorageSync();
+                        setTimeout(() => {
+                            uni.reLaunch({ url: '/pages/login/login' })
+                        }, 1000)
+                    }
+                })
 			}
 		})
 	}
@@ -130,7 +157,7 @@
 		padding: 0 20rpx;
 	}
 
-	.mineInfo {
+.mineInfo {
 		width: 100vw;
 		padding: 20rpx 0 100rpx;
 		background: $uni-color-primary;
@@ -153,11 +180,11 @@
 				font-size: 50rpx;
 				line-height: 120rpx;
 
-				image {
-					width: 100%;
-					height: 100%;
-				}
-			}
+                image {
+                    width: 100%;
+                    height: 100%;
+                }
+            }
 
 			&-name {
 				font-size: 40rpx;
@@ -167,34 +194,26 @@
 		}
 	}
 
-	.grid {
-		padding-top: 30rpx;
-		background: #fff;
-		border-radius: 15rpx;
-		box-sizing: border-box;
-	}
+    .grid {
+        padding-top: 30rpx;
+        background: #fff;
+        border-radius: 15rpx;
+        box-sizing: border-box;
+        display: flex;
+        flex-wrap: wrap;
+    }
 
-	.grid-icon {
-		::v-deep.u-icon__icon {
-			color: white;
-			width: 80rpx;
-			height: 80rpx;
-			border-radius: 50%;
-			box-sizing: border-box;
-			background: $uni-color-primary ;
-		}
-	}
+    .grid-item { width: 25%; display: flex; flex-direction: column; align-items: center; }
+    .grid-icon { color: #fff; width: 80rpx; height: 80rpx; border-radius: 50%; background: $uni-color-primary; display:flex; align-items:center; justify-content:center; font-size: 30rpx; }
 
-	.grid-text {
-		font-size: 14px;
-		padding: 10rpx 0 30rpx 0rpx;
-	}
+    .grid-text { font-size: 14px; padding: 10rpx 0 40rpx 0rpx; }
+
+    .cell-group { padding: 10rpx 0; background: #fff; border-radius: 15rpx; }
+    .cell { padding: 30rpx 20rpx; border-bottom: 1px solid #f0f0f0; display:flex; align-items:center; justify-content:space-between; font-size: 28rpx; }
+    .cell-arrow { color: #c0c0c0; font-size: 32rpx; }
+    .cell-value { color: #666; }
+    .tag { display:inline-block; border: 1px solid #fff; color:#fff; border-radius: 8rpx; padding: 4rpx 10rpx; font-size: 24rpx; }
 
 
-	.flex-column {
-		display: flex;
-		flex-direction: column;
-		justify-content: c;
-		height: 100%;
-	}
+    
 </style>

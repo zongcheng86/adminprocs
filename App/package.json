@@ -1,9 +1,8 @@
 {
-	"dependencies": {
-		"base-64": "^1.0.0",
-		"dayjs": "^1.11.13",
-		"jsbn": "^1.1.0",
-		"sm-crypto": "^0.3.13",
-		"uview-plus": "^3.3.36"
-	}
+    "dependencies": {
+        "base-64": "^1.0.0",
+        "dayjs": "^1.11.13",
+        "jsbn": "^1.1.0",
+        "sm-crypto": "^0.3.13"
+    }
 }

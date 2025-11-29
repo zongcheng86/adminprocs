@@ -1,42 +1,44 @@
 <template>
 	<view class="pd-lr-20">
-		<up-gap height="20" bgColor="#0000"></up-gap>
+        <view style="height: 20rpx"></view>
 		<view class="mg-t-20" style="display: flex;align-items: baseline;">
-			<up-icon name="lock-fill" size="15" />
-			<span style="margin-left: 4rpx;">原密码</span>
+            <text class="icon">🔒</text>
+            <span style="margin-left: 4rpx;">原密码</span>
 		</view>
-		<up-input class="mg-t-20" v-model="state.formData.paswOld" border="surround" placeholder="输入原密码" />
-		<up-gap height="20" bgColor="#0000"></up-gap>
+        <input class="mg-t-20 input" v-model="state.formData.paswOld" placeholder="输入原密码" />
+        <view style="height: 20rpx"></view>
 
 		<view class="mg-t-20" style="display: flex;align-items: baseline;">
-			<up-icon name="lock-fill" size="15" />
-			<span style="margin-left: 4rpx;">新密码</span>
+            <text class="icon">🔒</text>
+            <span style="margin-left: 4rpx;">新密码</span>
 		</view>
-		<up-input class="mg-t-20" v-model="state.paswNew" border="surround" placeholder="请输入新的密码"
-			@blur="newCode"></up-input>
-		<up-input class="mg-t-20" v-model="state.formData.paswNew" border="surround" placeholder="再次输入确认密码"
-			@blur="newCode2"></up-input>
+        <input class="mg-t-20 input" v-model="state.paswNew" placeholder="请输入新的密码"
+            @blur="newCode" />
+        <input class="mg-t-20 input" v-model="state.formData.paswNew" placeholder="再次输入确认密码"
+            @blur="newCode2" />
 
 		<view class="txt">
 			<view :class="state.isTrue?'':'red'"> {{state.tstxt}} </view>
 		</view>
-		<up-gap height="40" bgColor="#0000"></up-gap>
-		<up-button class="mg-t-20" icon="checkmark-circle" iconColor="#fff" text="提交" @click="onsubmit"></up-button>
+        <view style="height: 40rpx"></view>
+        <button class="mg-t-20 btn-primary" @click="onsubmit">提交</button>
 	</view>
 </template>
 
 <script lang="ts" setup>
 	import { reactive } from 'vue';
 	import { sm2 } from 'sm-crypto'
-	import { env } from '@/utils/.env.js'
-	import { changePwdApi } from '@/api/sysUser.js'
+    import { env } from '@/utils/.env.js'
+    import { useappAuthApi } from '@/api_all/appAuth'
 
-	const state = reactive({
+    const state = reactive({
 		isTrue: false,
 		tstxt: '',
 		paswNew: '',
 		formData: {} as any,
-	})
+    })
+
+    const appAuthApi = useappAuthApi()
 
 	const newCode = () => {
 		if (state.paswNew.length >= 6 && state.paswNew.length <= 15) {
@@ -63,23 +65,19 @@
 		let publicKey = env.smKey
 		state.formData.passwordOld = sm2.doEncrypt(state.formData.paswOld, publicKey, 1)
 		state.formData.passwordNew = sm2.doEncrypt(state.formData.paswNew, publicKey, 1)
-		changePwdApi(state.formData).then((res : any) => {
-			if (res.code == 200) {
-				uni.showToast({ title: '修改成功', icon: 'none' })
-				setTimeout(() => {
-					uni.navigateBack()
-				}, 1000)
-			}
-		})
-	}
+        appAuthApi.changePwd(state.formData).then((res : any) => {
+            if (res.code == 200) {
+                uni.showToast({ title: '修改成功', icon: 'none' })
+                setTimeout(() => {
+                    uni.navigateBack()
+                }, 1000)
+            }
+        })
+    }
 </script>
 
 <style lang="scss" scoped>
-	::v-deep.u-icon__icon {
-		margin-top: 2px;
-		margin-right: 5px !important;
-		font-size: 35rpx !important;
-	}
+.icon { font-size: 35rpx; margin-top: 2px; margin-right: 5px; }
 
 	.red {
 		color: red;
@@ -93,10 +91,6 @@
 		margin-top: 20rpx;
 	}
 
-	::v-deep.u-button--info {
-		color: white !important;
-		width: 90%;
-		border-radius: 30px !important;
-		background: $uni-color-primary !important;
-	}
+.btn-primary { color: #fff; width: 90%; border-radius: 30px; background: $uni-color-primary; height: 90rpx; line-height: 90rpx; }
+.input { border: 1px solid #eee; border-radius: 8rpx; padding: 20rpx; }
 </style>
