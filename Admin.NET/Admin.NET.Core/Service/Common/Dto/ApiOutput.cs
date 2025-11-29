@@ -47,6 +47,11 @@ public class ApiOutput
     public string HttpMethod { get; set; }
 
     /// <summary>
+    /// 是上传文件的接口
+    /// </summary>
+    public bool IsUploadFileMethod { get; set; }
+
+    /// <summary>
     /// 排序
     /// </summary>
     public int Order { get; set; }
