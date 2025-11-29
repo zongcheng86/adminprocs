@@ -1,7 +1,7 @@
 // Admin.NET 项目的版权、商标、专利和其他相关权利均受相应法律法规的保护。使用本项目应遵守相关法律法规和许可证的要求。
-//
+// 
 // 本项目主要遵循 MIT 许可证和 Apache 许可证（版本 2.0）进行分发和使用。许可证位于源代码树根目录中的 LICENSE-MIT 和 LICENSE-APACHE 文件。
-//
+// 
 // 不得利用本项目从事危害国家安全、扰乱社会秩序、侵犯他人合法权益等法律法规禁止的活动！任何基于本项目二次开发而产生的一切法律纠纷和责任，我们不承担任何责任！
 
 namespace Admin.NET.Core.Service;
@@ -23,12 +23,13 @@ public class SysWeComService : IDynamicApiController, ITransient
         _weComOptions = weComOptions.Value;
         _sysConfigService = sysConfigService;
         _httpRemoteService = httpRemoteService;
-        _templateMessages = App.GetConfig<Dictionary<string, string>>("MessageTemplate");
+        _templateMessages = App.GetConfig<Dictionary<string, string>>("MessageTemplates");
     }
 
     /// <summary>
     /// 是否启用推送 📨
     /// </summary>
+    /// <param name="type"></param>
     /// <returns></returns>
     private async Task<bool> EnablePush()
     {
@@ -62,10 +63,6 @@ public class SysWeComService : IDynamicApiController, ITransient
     {
         if (!_templateMessages.TryGetValue(templateId ?? "", out string message)) throw Oops.Oh("未找到对应的消息模板！");
 
-        // 添加主题前缀
-        if (theme == WeComPushThemeEnum.Error) message = "## 系统异常\n" + message;
-        else if (theme == WeComPushThemeEnum.Warning) message = "## 系统告警\n" + message;
-
         // 获取机器人key列表
         var botKeys = type switch
         {
@@ -77,6 +74,22 @@ public class SysWeComService : IDynamicApiController, ITransient
         // 添加通用参数
         var now = DateTime.Now;
         var param = paramMap.Adapt<Dictionary<string, string>>() ?? new();
+
+        // 主题颜色
+        switch (theme)
+        {
+            case WeComPushThemeEnum.Info:
+                param.Add("theme", "info");
+                break;
+            case WeComPushThemeEnum.Warning:
+                param.Add("theme", "warning");
+                break;
+            case WeComPushThemeEnum.Comment:
+            default:
+                param.Add("theme", "comment");
+                break;
+        }
+
         param.Add("realName", _userManager.RealName);
         param.Add("account", _userManager.Account);
         param.Add("nowYear", now.ToString("yyyy"));
@@ -128,7 +141,8 @@ public class SysWeComService : IDynamicApiController, ITransient
     [NonAction]
     public async Task PushErrorMessage(Exception exception)
     {
-        await SendMessage(WeComPushTypeEnum.Alter, WeComPushThemeEnum.Error, "ER00001", new
+        if (App.HostEnvironment.IsDevelopment()) return;
+        await SendMessage(WeComPushTypeEnum.Alter, WeComPushThemeEnum.Warning, "ER00001", new
         {
             source = exception.Source,
             name = exception.GetType().Name,
@@ -146,7 +160,8 @@ public class SysWeComService : IDynamicApiController, ITransient
     [NonAction]
     public async Task PushScheduledTask(PushScheduledTaskInput input)
     {
+        if (App.HostEnvironment.IsDevelopment()) return;
         var isSuccess = string.IsNullOrWhiteSpace(input.Exception);
-        await SendMessage(WeComPushTypeEnum.ScheduledTask, WeComPushThemeEnum.Info, isSuccess ? "ST00001" : "ST00002", input);
+        await SendMessage(WeComPushTypeEnum.ScheduledTask, isSuccess ? WeComPushThemeEnum.Info : WeComPushThemeEnum.Warning, isSuccess ? "ST00001" : "ST00002", input);
     }
 }

@@ -135,7 +135,7 @@ onMounted(async () => {
 	}
 	await loadSysInfo(tenantid);
 
-	NextLoading.done();
+	NextLoading.done(500);
 });
 
 // 切换语言
