@@ -1,5 +1,4 @@
 import App from './App'
-import uviewPlus from 'uview-plus'
 import { initRequest } from './utils/request'
 
 // #ifndef VUE3
@@ -20,8 +19,7 @@ import { createSSRApp } from 'vue'
 export function createApp() {
 	const app = createSSRApp(App)
 
-	initRequest(app) // 引入请求封装
-	app.use(uviewPlus) // 引入uviewPlus
+    initRequest(app)
 
 	return { app }
 }

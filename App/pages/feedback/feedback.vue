@@ -2,7 +2,7 @@
 	<view class="pd-lr-20">
 		<view class="cardBox mg-t-20">
 			<view class="card-title">问题原因</view>
-			<up-line dashed color="#ccc"></up-line>
+            <view class="line dashed"></view>
 			<view class="mg-t-20">
 				<view class="card-type">
 					<input type="text" v-model="state.fromData.reason" placeholder="描述问题原因" />
@@ -11,21 +11,21 @@
 		</view>
 		<view class="cardBox mg-t-20">
 			<view class="card-title">问题描述</view>
-			<up-line dashed color="#ccc"></up-line>
+            <view class="line dashed"></view>
 			<view class="mg-t-20">
 				<textarea v-model="state.fromData.describe" placeholder="描述具体的问题描述"></textarea>
 			</view>
 		</view>
 		<view class="cardBox mg-t-20">
 			<view class="card-title">联系方式 </view>
-			<up-line dashed color="#ccc"></up-line>
+            <view class="line dashed"></view>
 			<view class="mg-t-20">
 				<input type="number" maxlength="11" v-model="state.fromData.phone" placeholder="请输入手机号码" />
 			</view>
 		</view>
 
 		<div class="fixed">
-			<up-button class="mg-t-20 " text="提交"></up-button>
+            <button class="mg-t-20 btn-primary">提交</button>
 		</div>
 	</view>
 </template>
@@ -89,10 +89,6 @@
 		left: 0;
 	}
 
-	::v-deep.u-button--info {
-		color: white !important;
-		width: 90%;
-		border-radius: 30px !important;
-		background: $uni-color-primary !important;
-	}
+.btn-primary { color: #fff; width: 90%; border-radius: 30px; background: $uni-color-primary; height: 90rpx; line-height: 90rpx; }
+.line { border-top: 1px dashed #ccc; }
 </style>
