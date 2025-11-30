@@ -3,14 +3,14 @@
 		<view class="mineInfo">
 			<view class="userInfo flex" style="justify-content: space-between;">
 				<view class="flex-column">
-					<image v-if="state.userInfo.avatar" class="avatar " :src="env.baseUrl + state.userInfo.avatar" />
-					<view v-else class="avatar "> {{ state.userInfo.RealName?.slice(0, 1) }} </view>
+                    <image v-if="state.userInfo.avatar" class="avatar " :src="env.baseUrl + state.userInfo.avatar" />
+                    <view v-else class="avatar "> {{ state.userInfo.realName?.slice(0, 1) }} </view>
 				</view>
 
 				<view class="flex flex-column" style="width: calc(100% - 150rpx);">
-					<view class="userInfo-name"> {{ state.userInfo.Account }} </view>
+                    <view class="userInfo-name"> {{ state.userInfo.account }} </view>
 					<view style="display: flex; align-items: flex-end;">
-                        {{ state.userInfo.RealName }}
+                        {{ state.userInfo.realName }}
                         <view class="tag mg-l-20">标签</view>
 					</view>
 				</view>
@@ -21,7 +21,7 @@
             <view class="mg-t-20">
                 <view class="grid pd-t-20">
                     <view class="grid-item" v-for="(item,index) in state.gridList" :key="index">
-                        <view class="grid-icon" @click="onGridItemClick(item)">{{ item.title.slice(0,1) }}</view>
+                        <view class="grid-icon" @click="onGridItemClick(item)">{{ item.iconText || item.title.slice(0,1) }}</view>
                         <text class="grid-text">{{ item.title }}</text>
                     </view>
                 </view>
@@ -63,7 +63,7 @@
 	import { env } from '@/utils/.env';
     import TabBar from '@/pages/component/tabbar.vue'
     import { usesysAuthApi } from '@/api_all/sysAuth'
-    import { accessTokenKey, decryptJWT } from '@/utils/request.js';
+    import { currentUserKey } from '@/utils/request.js';
 
 	const state = reactive({
 		theme: uni.getStorageSync('theme'),
@@ -103,17 +103,17 @@
     }
 
 	// 页面初始化
-	onMounted(() => {
-		state.userInfo = decryptJWT(uni.getStorageSync(accessTokenKey))
-		console.log(state.userInfo)
+    onMounted(() => {
+        state.userInfo = uni.getStorageSync(currentUserKey)
+        console.log(state.userInfo)
 
-		if (state.userInfo == '') {
-			state.userInfo = {
-				'account': 'Admin.NET',
-				'phone': '18012345678'
-			}
-		}
-	});
+        if (!state.userInfo || (typeof state.userInfo === 'string' && state.userInfo === '')) {
+            state.userInfo = {
+                'account': 'Admin.NET',
+                'phone': '18012345678'
+            }
+        }
+    });
 
 	// 退出系统
 	const logout = () => {
