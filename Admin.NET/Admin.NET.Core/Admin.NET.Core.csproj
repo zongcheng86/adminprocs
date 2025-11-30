@@ -36,9 +36,9 @@
     <PackageReference Include="IPTools.China" Version="1.6.0" />
     <PackageReference Include="IPTools.International" Version="1.6.0" />
     <PackageReference Include="log4net" Version="3.2.0" />
-    <PackageReference Include="Magicodes.IE.Excel" Version="2.7.6" />
-    <PackageReference Include="Magicodes.IE.Pdf" Version="2.7.6" />
-    <PackageReference Include="Magicodes.IE.Word" Version="2.7.6" />
+    <PackageReference Include="Magicodes.IE.Excel" Version="2.8.0" />
+    <PackageReference Include="Magicodes.IE.Pdf" Version="2.8.0" />
+    <PackageReference Include="Magicodes.IE.Word" Version="2.8.0" />
     <PackageReference Include="MailKit" Version="4.14.1" />
     <PackageReference Include="MiniExcel" Version="1.42.0" />
     <PackageReference Include="MiniWord" Version="0.9.2" />

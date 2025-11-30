@@ -320,7 +320,7 @@ public class SysCommonService : IDynamicApiController, ITransient
     public void GenerateAllApi([FromQuery] string groupName = "", [FromQuery] bool isAppApi = true, [FromQuery] bool generateToWeb = true, [FromQuery] string controllerName = "")
     {
         var defaultRoutePrefix = App.GetOptions<DynamicApiControllerSettingsOptions>().DefaultRoutePrefix;
-        Dictionary<string, int> lowerControllerNameCreateTime = new Dictionary<string, int>();//由于输出文件以类名保存，所以不同的命令空间可能有重复，这里就用来记数
+        Dictionary<string, int> lowerControllerNameCreateTime = []; // 由于输出文件以类名保存，所以不同的命令空间可能有重复，这里就用来记数
         var apiPath = Path.Combine(App.WebHostEnvironment.ContentRootPath, @"../../Web/src/api_all");
         if (!generateToWeb)
             apiPath = Path.Combine(App.WebHostEnvironment.ContentRootPath, @"../../App/api_all");
@@ -339,7 +339,7 @@ public class SysCommonService : IDynamicApiController, ITransient
                 var className = controller.Name;
                 if (string.IsNullOrWhiteSpace(className)) continue;
                 var lowerClassName = ToCamelCase(className);
-                if (!string.IsNullOrEmpty(controllerName) && controllerName.ToLower() != lowerClassName.ToLower())
+                if (!string.IsNullOrEmpty(controllerName) && !controllerName.Equals(lowerClassName, StringComparison.CurrentCultureIgnoreCase))
                     continue;
                 var filePath = Path.Combine(apiPath, $"{lowerClassName}.ts");
                 if (lowerControllerNameCreateTime.ContainsKey(lowerClassName.ToLower()))
@@ -413,23 +413,23 @@ public class SysCommonService : IDynamicApiController, ITransient
     {
         if (type == null) return false;
 
-        if (typeof(Microsoft.AspNetCore.Http.IFormFile).IsAssignableFrom(type))
+        if (typeof(IFormFile).IsAssignableFrom(type))
             return true;
 
         // 数组
         if (type.IsArray)
-            return typeof(Microsoft.AspNetCore.Http.IFormFile).IsAssignableFrom(type.GetElementType());
+            return typeof(IFormFile).IsAssignableFrom(type.GetElementType());
 
         // 常见泛型集合
         if (type.IsGenericType)
         {
             var genDef = type.GetGenericTypeDefinition();
-            if (genDef == typeof(System.Collections.Generic.IEnumerable<>) ||
-                genDef == typeof(System.Collections.Generic.IList<>) ||
-                genDef == typeof(System.Collections.Generic.ICollection<>))
+            if (genDef == typeof(IEnumerable<>) ||
+                genDef == typeof(IList<>) ||
+                genDef == typeof(ICollection<>))
             {
                 var elemType = type.GetGenericArguments()[0];
-                return typeof(Microsoft.AspNetCore.Http.IFormFile).IsAssignableFrom(elemType);
+                return typeof(IFormFile).IsAssignableFrom(elemType);
             }
         }
 
@@ -443,7 +443,7 @@ public class SysCommonService : IDynamicApiController, ITransient
         // 参数类型本身就是 IFormFile 或其集合
         if (IsIFormFileType(type)) return true;
 
-        var props = type.GetProperties(System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.Instance);
+        var props = type.GetProperties(BindingFlags.Public | BindingFlags.Instance);
         foreach (var prop in props)
         {
             var propType = prop.PropertyType;

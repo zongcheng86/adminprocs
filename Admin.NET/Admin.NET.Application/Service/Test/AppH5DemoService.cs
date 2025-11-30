@@ -26,7 +26,6 @@ public class AppH5DemoService : IDynamicApiController, ITransient
     /// </summary>
     /// <param name="startDate"></param>
     /// <param name="endDate"></param>
-    /// <param name=""></param>
     /// <returns></returns>
     [ApiDescriptionSettings(Name = "BusinessStatus", Description = "级营情况统计", Order = 990), HttpGet]
     [DisplayName("级营情况统计")]
