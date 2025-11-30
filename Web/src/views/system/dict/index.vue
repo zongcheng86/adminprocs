@@ -38,9 +38,9 @@
 						<template #empty>
 							<el-empty :image-size="200" />
 						</template>
-						<template #row_isTenant="{ row }">
+						<!-- <template #row_isTenant="{ row }">
 							<g-sys-dict v-model="row.isTenant" code="YesNoEnum" />
-						</template>
+						</template> -->
 						<template #row_sysFlag="{ row }">
 							<g-sys-dict v-model="row.sysFlag" code="YesNoEnum" />
 						</template>
@@ -199,7 +199,7 @@ const optionsDictType = useVxeTable<SysDictType>(
 			{ field: 'seq', type: 'seq', title: '序号', width: 60, fixed: 'left' },
 			{ field: 'name', title: '字典名称', minWidth: 140, align: 'left', headerAlign: 'center', showOverflow: 'tooltip' },
 			{ field: 'code', title: '字典编码', minWidth: 140, align: 'left', headerAlign: 'center', showOverflow: 'tooltip' },
-			{ field: 'isTenant', title: '租户隔离', width: 70, showOverflow: 'tooltip', visible: userInfo.accountType === AccountTypeEnum.NUMBER_999, slots: { default: 'row_isTenant' } },
+			// { field: 'isTenant', title: '租户隔离', width: 70, showOverflow: 'tooltip', visible: userInfo.accountType === AccountTypeEnum.NUMBER_999, slots: { default: 'row_isTenant' } },
 			{ field: 'sysFlag', title: '是否内置', width: 70, showOverflow: 'tooltip', slots: { default: 'row_sysFlag' } },
 			{ field: 'isEnum', title: '是否枚举', width: 70, showOverflow: 'tooltip', slots: { default: 'row_isEnum' } },
 			{ field: 'orderNo', title: '排序', width: 70, showOverflow: 'tooltip' },

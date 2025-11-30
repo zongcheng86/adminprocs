@@ -190,6 +190,9 @@ public class SysDictDataService : IDynamicApiController, ITransient
             !string.IsNullOrWhiteSpace(code) && typeId != null)
             throw Oops.Oh(ErrorCodeEnum.D3011);
 
+        if (string.IsNullOrWhiteSpace(code) && typeId != null)
+            code = (await _sysDictDataRep.Change<SysDictType>().GetByIdAsync(typeId))?.Code;
+
         var dictDataList = _sysCacheService.Get<List<SysDictData>>($"{CacheConst.KeyDict}{code}");
         if (dictDataList == null)
         {
