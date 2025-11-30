@@ -10,6 +10,7 @@ import {
 // token 键定义
 export const accessTokenKey = 'access-token';
 export const refreshAccessTokenKey = `x-${accessTokenKey}`;
+export const currentUserKey = 'current-user';
 
 // 清除 token
 export const clearAccessTokens = () => {

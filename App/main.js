@@ -15,12 +15,15 @@ app.$mount()
 
 // #ifdef VUE3
 import { createSSRApp } from 'vue'
+import { registerAuthDirectives } from '@/utils/authFunction'
 
 export function createApp() {
-	const app = createSSRApp(App)
+    const app = createSSRApp(App)
 
     initRequest(app)
 
-	return { app }
+    registerAuthDirectives(app)
+
+    return { app }
 }
 // #endif

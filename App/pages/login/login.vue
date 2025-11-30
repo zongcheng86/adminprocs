@@ -59,7 +59,7 @@
 	import { reactive, onMounted } from 'vue';
 	import { env } from '@/utils/.env.js'
 	import { sm2 } from 'sm-crypto'
-    import { accessTokenKey, refreshAccessTokenKey } from '@/utils/request.js'
+    import { accessTokenKey, refreshAccessTokenKey, currentUserKey, clearAccessTokens } from '@/utils/request.js'
     import { usesysAuthApi } from '@/api_all/sysAuth'
 
     const state = reactive({
@@ -99,11 +99,21 @@
 		state.formData.password = password;
 
         try {
-            authApi.login(state.formData).then((res : any) => {
-                uni.setStorageSync(accessTokenKey, res.result.accessToken)
-                uni.setStorageSync(refreshAccessTokenKey, res.result.refreshToken)
+            const res : any = await authApi.login(state.formData)
+            uni.setStorageSync(accessTokenKey, res.result.accessToken)
+            uni.setStorageSync(refreshAccessTokenKey, res.result.refreshToken)
+
+            try {
+                const u : any = await authApi.userInfo(undefined, false, false)
+                if (!u || u.code !== 200 || !u.result) {
+                    throw new Error('获取用户信息失败')
+                }
+                uni.setStorageSync(currentUserKey, u.result)
                 uni.switchTab({ url: '/pages/home/home' })
-            })
+            } catch (err) {
+                clearAccessTokens()
+                uni.showToast({ title: '获取用户信息失败，登录失败', icon: 'none' })
+            }
         } finally {
             initCaptcha()
         }
