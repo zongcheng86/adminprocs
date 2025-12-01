@@ -9,24 +9,24 @@
 					<el-form :model="state.queryParams" ref="queryForm" :show-message="false" :inlineMessage="true" label-width="auto" style="flex: 1 1 0%">
 						<el-row :gutter="10">
 							<el-col class="mb5" :xs="24" :sm="12" :md="8" :lg="6" :xl="6">
-								<el-form-item :label="$t('message.list.account')" prop="account">
+								<el-form-item :label="$t('message.list.account')">
 									<el-input v-model="state.queryParams.account" :placeholder="$t('message.list.account')" clearable @keyup.enter.native="handleQuery(true)" />
 								</el-form-item>
 							</el-col>
 
 							<el-col class="mb5" :xs="24" :sm="12" :md="8" :lg="6" :xl="6">
-								<el-form-item :label="$t('message.list.realName')" prop="realName">
+								<el-form-item :label="$t('message.list.realName')">
 									<el-input v-model="state.queryParams.realName" :placeholder="$t('message.list.realName')" clearable @keyup.enter.native="handleQuery(true)" />
 								</el-form-item>
 							</el-col>
 							<el-col class="mb5" :xs="24" :sm="12" :md="8" :lg="6" :xl="6">
-								<el-form-item :label="$t('message.list.jobTitle')" prop="posName">
+								<el-form-item :label="$t('message.list.jobTitle')">
 									<el-input v-model="state.queryParams.posName" :placeholder="$t('message.list.jobTitle')" clearable />
 								</el-form-item>
 							</el-col>
 
 							<el-col class="mb5" :xs="24" :sm="12" :md="8" :lg="6" :xl="6">
-								<el-form-item :label="$t('message.list.phoneNumber')" prop="phone">
+								<el-form-item :label="$t('message.list.phoneNumber')">
 									<el-input v-model="state.queryParams.phone" :placeholder="$t('message.list.phoneNumber')" clearable @keyup.enter.native="handleQuery(true)" />
 								</el-form-item>
 							</el-col>
@@ -108,7 +108,6 @@ import { ElMessageBox, ElMessage } from 'element-plus';
 import { VxeGridInstance, VxeGridListeners, VxeGridPropTypes } from 'vxe-table';
 import { useVxeTable } from '/@/hooks/useVxeTableOptionsHook';
 import { Local } from '/@/utils/storage';
-import XEUtils from 'xe-utils';
 import { useI18n } from 'vue-i18n';
 import { auth } from '/@/utils/authFunction';
 import { Splitpanes, Pane } from 'splitpanes';

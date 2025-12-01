@@ -40,7 +40,7 @@
 			<div v-show="!state.cameraError" class="content-container">
 				<!-- 左侧摄像头区域 -->
 				<div class="camera-panel">
-					<video ref="videoRef" autoplay playsinline muted width="400" height="300" style="background: #000"></video>
+					<video ref="videoRef" autoplay playsinline muted width="500" height="350" style="background: #000"></video>
 					<canvas ref="canvasRef" style="display: none"></canvas>
 				</div>
 
@@ -73,7 +73,6 @@ import { ElMessage } from 'element-plus';
 import commonFunction from '/@/utils/commonFunction';
 import cameraConfig from '/@/assets/camera-config.png';
 import cameraConfig2 from '/@/assets/camera-config2.png';
-import { log } from 'console';
 
 // 定义组件属性
 interface Props {
@@ -173,48 +172,20 @@ const captureImage = () => {
 		return;
 	}
 
-	// 目标宽高（最终图片尺寸）
-	const targetWidth = props.imageWidth;
-	const targetHeight = props.imageHeight;
-	canvas.width = targetWidth;
-	canvas.height = targetHeight;
-
-	// 视频流实际宽高
+	// 使用视频流的原始分辨率
 	const videoWidth = video.videoWidth;
 	const videoHeight = video.videoHeight;
+	canvas.width = videoWidth;
+	canvas.height = videoHeight;
 
-	// 按组件参数宽高比例裁剪最大区域，居中裁剪
-	const targetRatio = targetWidth / targetHeight;
-	const videoRatio = videoWidth / videoHeight;
+	context.drawImage(video, 0, 0, videoWidth, videoHeight);
 
-	let cropWidth, cropHeight, sx, sy;
-
-	if (videoRatio > targetRatio) {
-		// 视频比目标宽，裁掉左右
-		cropHeight = videoHeight;
-		cropWidth = cropHeight * targetRatio;
-		sx = (videoWidth - cropWidth) / 2;
-		sy = 0;
-	} else {
-		// 视频比目标窄，裁掉上下
-		cropWidth = videoWidth;
-		cropHeight = cropWidth / targetRatio;
-		sx = 0;
-		sy = (videoHeight - cropHeight) / 2;
-	}
-
-	// 居中裁剪并缩放到目标尺寸
-	context.drawImage(video, sx, sy, cropWidth, cropHeight, 0, 0, targetWidth, targetHeight);
-
-	// 如果启用水印功能，则绘制水印
 	if (props.showWatermark) {
-		drawWatermark(context, targetWidth, targetHeight);
+		drawWatermark(context, videoWidth, videoHeight);
 	}
 
-	console.log(canvas.width, canvas.height);
-
-	// 转换为base64图片
-	state.capturedImage = canvas.toDataURL('image/jpeg', 0.9);
+	// 设置图片质量为最高
+	state.capturedImage = canvas.toDataURL('image/jpeg', 1.0);
 };
 
 // 绘制优化排列的水印
@@ -309,10 +280,10 @@ onUnmounted(() => {
 defineExpose({ openDialog });
 </script>
 
-<style scoped lang="scss">
+<style scoped>
 .camera-container {
-	text-align: center;
 	height: 100%;
+	text-align: center;
 	max-height: 400px !important;
 }
 
@@ -351,6 +322,7 @@ defineExpose({ openDialog });
 }
 
 .error-container {
+	height: 100%;
 	padding: 20px;
 	text-align: center;
 }
