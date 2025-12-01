@@ -100,7 +100,16 @@
 							<el-option label="归档文件" value="归档文件" />
 						</el-select>
 
-						<el-upload ref="uploadRef" drag :auto-upload="false" :file-list="state.fileList" action :on-change="handleChange" accept=".jpg,.png,.bmp,.gif,.txt,.xml,.pdf,.xlsx,.docx">
+						<el-upload
+							ref="uploadRef"
+							drag
+							:auto-upload="false"
+							:file-list="state.fileList"
+							action
+							:on-change="handleChange"
+							:on-remove="handleChange"
+							accept=".jpg,.png,.bmp,.gif,.txt,.xml,.pdf,.xlsx,.docx"
+						>
 							<el-icon class="el-icon--upload">
 								<ele-UploadFilled />
 							</el-icon>
