@@ -24,7 +24,7 @@ public class SysUserExtOrgSeedData : ISqlSugarEntitySeedData<SysUserExtOrg>
         return
         [
             new SysUserExtOrg{ Id=1300000000101, UserId=userList[1].Id, OrgId=orgList[1].Id, PosId=posList[2].Id },
-            new SysUserExtOrg{ Id=1300000000102, UserId=userList[4].Id, OrgId=orgList[2].Id, PosId=posList[4].Id  }
+            //new SysUserExtOrg{ Id=1300000000102, UserId=userList[4].Id, OrgId=orgList[2].Id, PosId=posList[4].Id  }
         ];
     }
 }

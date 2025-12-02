@@ -26,7 +26,7 @@ public class SysUserRoleSeedData : ISqlSugarEntitySeedData<SysUserRole>
             new SysUserRole{ Id=1300000000102, UserId=userList[2].Id, RoleId=roleList[1].Id },
             new SysUserRole{ Id=1300000000103, UserId=userList[3].Id, RoleId=roleList[2].Id },
             new SysUserRole{ Id=1300000000104, UserId=userList[4].Id, RoleId=roleList[3].Id },
-            new SysUserRole{ Id=1300000000105, UserId=userList[5].Id, RoleId=roleList[4].Id },
+            //new SysUserRole{ Id=1300000000105, UserId=userList[5].Id, RoleId=roleList[4].Id },
         ];
     }
 }
