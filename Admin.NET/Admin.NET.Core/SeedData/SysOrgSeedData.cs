@@ -22,10 +22,10 @@ public class SysOrgSeedData : ISqlSugarEntitySeedData<SysOrg>
         return
         [
             new SysOrg{ Id=defaultTenantId, Pid=0, Name="系统默认", Code="1001", Type="101", Level=1, CreateTime=DateTime.Parse("2022-02-10 00:00:00"), Remark="系统默认", TenantId=defaultTenantId },
-            new SysOrg{ Id=defaultTenantId + 10, Pid=defaultTenantId, Name="市场部", Code="100101", Level=2, CreateTime=DateTime.Parse("2022-02-10 00:00:00"), Remark="市场部", TenantId=defaultTenantId },
-            new SysOrg{ Id=defaultTenantId + 20, Pid=defaultTenantId, Name="开发部", Code="100102", Level=2, CreateTime=DateTime.Parse("2022-02-10 00:00:00"), Remark="开发部", TenantId=defaultTenantId },
-            new SysOrg{ Id=defaultTenantId + 30, Pid=defaultTenantId, Name="售后部", Code="100103", Level=2, CreateTime=DateTime.Parse("2022-02-10 00:00:00"), Remark="售后部", TenantId=defaultTenantId },
-            new SysOrg{ Id=defaultTenantId + 40, Pid=defaultTenantId, Name="其他", Code="10010301", Level=3, CreateTime=DateTime.Parse("2022-02-10 00:00:00"), Remark="其他", TenantId=defaultTenantId },
+            new SysOrg{ Id=defaultTenantId + 10, Pid=defaultTenantId, Name="市场部", Code="100101", Type="301", Level=2, CreateTime=DateTime.Parse("2022-02-10 00:00:00"), Remark="市场部", TenantId=defaultTenantId },
+            new SysOrg{ Id=defaultTenantId + 20, Pid=defaultTenantId, Name="开发部", Code="100102", Type="301", Level=2, CreateTime=DateTime.Parse("2022-02-10 00:00:00"), Remark="开发部", TenantId=defaultTenantId },
+            new SysOrg{ Id=defaultTenantId + 30, Pid=defaultTenantId, Name="售后部", Code="100103", Type="301", Level=2, CreateTime=DateTime.Parse("2022-02-10 00:00:00"), Remark="售后部", TenantId=defaultTenantId },
+            new SysOrg{ Id=defaultTenantId + 40, Pid=defaultTenantId + 30, Name="其他", Code="10010301", Type="501", Level=3, CreateTime=DateTime.Parse("2022-02-10 00:00:00"), Remark="其他", TenantId=defaultTenantId },
         ];
     }
 }

@@ -220,9 +220,14 @@ const handleDelete = (row: any) => {
 		type: 'warning',
 	})
 		.then(async () => {
-			await getAPI(SysOrgApi).apiSysOrgDeletePost({ id: row.id });
-			ElMessage.success(i18n.t('message.list.successDelete'));
-			await handleQuery(true);
+			getAPI(SysOrgApi)
+				.apiSysOrgDeletePost({ id: row.id })
+				.then(async (res: any) => {
+					if (res.data.code == 200) {
+						ElMessage.success(i18n.t('message.list.successDelete'));
+						await handleQuery(true);
+					}
+				});
 		})
 		.catch(() => {});
 };
