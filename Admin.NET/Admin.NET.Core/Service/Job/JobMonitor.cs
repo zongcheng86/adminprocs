@@ -62,6 +62,6 @@ public class JobMonitor : IJobMonitor
 
         // 将作业异常信息发送到邮件
         if (await _sysConfigService.GetConfigValueByCode<bool>(ConfigConst.SysErrorMail))
-            await _eventPublisher.PublishAsync(CommonConst.SendErrorMail, exception, stoppingToken);
+            await _eventPublisher.PublishAsync(nameof(AppEventSubscriber.SendErrorMail), exception, stoppingToken);
     }
 }

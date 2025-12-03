@@ -41,7 +41,7 @@ public class AppEventSubscriber : IEventSubscriber, ISingleton, IDisposable
     /// </summary>
     /// <param name="context"></param>
     /// <returns></returns>
-    [EventSubscribe(CommonConst.AddExLog)]
+    [EventSubscribe(nameof(CreateExLog))]
     public async Task CreateExLog(EventHandlerExecutingContext context)
     {
         var db = SqlSugarSetup.ITenant.IsAnyConnection(SqlSugarConst.LogConfigId)
@@ -55,7 +55,7 @@ public class AppEventSubscriber : IEventSubscriber, ISingleton, IDisposable
     /// </summary>
     /// <param name="context"></param>
     /// <returns></returns>
-    [EventSubscribe(CommonConst.AddMsgLog)]
+    [EventSubscribe(nameof(CreateMsgLog))]
     public async Task CreateMsgLog(EventHandlerExecutingContext context)
     {
         var db = SqlSugarSetup.ITenant.IsAnyConnection(SqlSugarConst.LogConfigId)
@@ -69,8 +69,8 @@ public class AppEventSubscriber : IEventSubscriber, ISingleton, IDisposable
     /// </summary>
     /// <param name="context"></param>
     /// <returns></returns>
-    [EventSubscribe(CommonConst.SendErrorMail)]
-    public async Task SendOrderErrorMail(EventHandlerExecutingContext context)
+    [EventSubscribe(nameof(SendErrorMail))]
+    public async Task SendErrorMail(EventHandlerExecutingContext context)
     {
         //var mailTempPath = Path.Combine(App.WebHostEnvironment.WebRootPath, "Temp", "ErrorMail.tp");
         //var mailTemp = File.ReadAllText(mailTempPath);
@@ -88,7 +88,7 @@ public class AppEventSubscriber : IEventSubscriber, ISingleton, IDisposable
     /// </summary>
     /// <param name="context"></param>
     /// <returns></returns>
-    [EventSubscribe(nameof(CommonConst.SendErrorWeCom))]
+    [EventSubscribe(nameof(SendErrorWechat))]
     public async Task SendErrorWechat(EventHandlerExecutingContext context)
     {
         var exception = context.GetPayload<Exception>();

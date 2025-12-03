@@ -22,24 +22,4 @@ public class CommonConst
     /// 日志分组名称
     /// </summary>
     public const string SysLogCategoryName = "System.Logging.LoggingMonitor";
-
-    /// <summary>
-    /// 事件-增加异常日志
-    /// </summary>
-    public const string AddExLog = "Add:ExLog";
-
-    /// <summary>
-    /// 事件-增加消息日志
-    /// </summary>
-    public const string AddMsgLog = "Add:MsgLog";
-
-    /// <summary>
-    /// 事件-发送异常到邮件
-    /// </summary>
-    public const string SendErrorMail = "Send:ErrorMail";
-
-    /// <summary>
-    /// 事件-发送异常到企业微信
-    /// </summary>
-    public const string SendErrorWeCom = "Send:ErrorWeCom";
 }
