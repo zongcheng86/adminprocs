@@ -350,7 +350,7 @@ public static class ListExtensions
     /// <param name="parameterName"></param>
     /// <returns></returns>
     /// <exception cref="ArgumentNullException"></exception>
-    public static T NotNull<T>([NotNull] T? value, string parameterName)
+    public static T NotNull<T>([System.Diagnostics.CodeAnalysis.NotNull] T? value, string parameterName)
     {
         return value is null ? throw new ArgumentNullException(parameterName) : value;
     }

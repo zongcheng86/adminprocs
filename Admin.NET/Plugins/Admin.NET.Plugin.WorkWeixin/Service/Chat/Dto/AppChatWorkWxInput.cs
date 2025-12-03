@@ -41,7 +41,7 @@ public class CreateChatWorkWxInput : AuthWorkWxInput
     /// </summary>
     /// <remarks>是否必填：是</remarks>
     [CustomJsonProperty("userlist")]
-    [NotEmpty(ErrorMessage = "群成员列表不能为空")]
+    [Core.NotEmpty(ErrorMessage = "群成员列表不能为空")]
     [MinLength(2, ErrorMessage = "群成员至少需要2人")]
     [MaxLength(2000, ErrorMessage = "群成员最多不能超过2000人")]
     public List<string> UserList { get; set; }
