@@ -34,7 +34,9 @@
       "Enabled": true, // 是否开启Swagger登录
       "CheckUrl": "/api/swagger/checkUrl",
       "SubmitUrl": "/api/swagger/submitUrl",
-      "EnableOnProduction": false // 是否在生产环境中自动开启
+      "EnableOnProduction": false, // 是否在生产环境中自动开启
+      "DefaultUsername": "superAdmin.NET", // 默认用户名，生产环境注意账密泄漏
+      "DefaultPassword": "Admin.NET++010101" // 默认密码，生产环境注意账密泄漏
     },
     "EnumToNumber": true // 枚举类型生成值类型
   }
