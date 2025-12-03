@@ -17,15 +17,15 @@
   </ItemGroup>
 
   <ItemGroup>
-    <PackageReference Include="microsoft.semantickernel" Version="1.67.1" />
-    <PackageReference Include="Microsoft.SemanticKernel.Agents.Core" Version="1.67.1" />
+    <PackageReference Include="microsoft.semantickernel" Version="1.68.0" />
+    <PackageReference Include="Microsoft.SemanticKernel.Agents.Core" Version="1.68.0" />
     <PackageReference Include="Microsoft.SemanticKernel.Connectors.Amazon" Version="1.56.0-alpha" />
     <PackageReference Include="Microsoft.SemanticKernel.Connectors.Google" Version="1.54.0-alpha" />
     <PackageReference Include="Microsoft.SemanticKernel.Connectors.HuggingFace" Version="1.56.0-preview" />
     <PackageReference Include="Microsoft.SemanticKernel.Connectors.Ollama" Version="1.54.0-alpha" />
     <PackageReference Include="Microsoft.SemanticKernel.Connectors.Qdrant" Version="1.54.0-preview" />
-    <PackageReference Include="Microsoft.SemanticKernel.PromptTemplates.Handlebars" Version="1.67.1" />
-    <PackageReference Include="Microsoft.SemanticKernel.Yaml" Version="1.67.1" />
+    <PackageReference Include="Microsoft.SemanticKernel.PromptTemplates.Handlebars" Version="1.68.0" />
+    <PackageReference Include="Microsoft.SemanticKernel.Yaml" Version="1.68.0" />
   </ItemGroup>
 
   <ItemGroup>
