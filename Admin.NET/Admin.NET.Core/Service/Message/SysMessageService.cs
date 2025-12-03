@@ -72,7 +72,7 @@ public class SysMessageService : IDynamicApiController, ITransient
             await _chatHubContext.Clients.Client(receiveUser.ConnectionId ?? "").ReceiveMessage(logMsg);
 
             // 保存消息日志
-            await _eventPublisher.PublishAsync(CommonConst.AddMsgLog, logMsg);
+            await _eventPublisher.PublishAsync(nameof(AppEventSubscriber.CreateMsgLog), logMsg);
         }
     }
 }

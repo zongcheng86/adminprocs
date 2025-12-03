@@ -44,7 +44,7 @@ public class TestService : IDynamicApiController, ITransient
     /// <returns></returns>
     public async Task EventTestAsync()
     {
-        await _eventPublisher.PublishAsync(CommonConst.SendErrorMail, "Admin.NET");
+        await _eventPublisher.PublishAsync(nameof(Core.AppEventSubscriber.SendErrorMail), "Admin.NET");
     }
 
     /// <summary>

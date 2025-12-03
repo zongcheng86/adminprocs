@@ -156,7 +156,7 @@ public class DatabaseLoggingWriter : IDatabaseLoggingWriter, IDisposable
             {
                 await _db.Insertable(logEntity.Adapt<SysLogEx>()).ExecuteCommandAsync();
                 // 将异常日志发送到邮件
-                await _eventPublisher.PublishAsync(CommonConst.SendErrorMail, logMsg.Exception ?? loggingMonitor.Exception);
+                await _eventPublisher.PublishAsync(nameof(AppEventSubscriber.SendErrorMail), logMsg.Exception ?? loggingMonitor.Exception);
                 return;
             }
 
@@ -177,7 +177,7 @@ public class DatabaseLoggingWriter : IDatabaseLoggingWriter, IDisposable
         {
             _logger.LogError(ex, "操作日志入库");
             // 将异常日志发送到邮件
-            await _eventPublisher.PublishAsync(CommonConst.SendErrorMail, ex);
+            await _eventPublisher.PublishAsync(nameof(AppEventSubscriber.SendErrorMail), ex);
         }
     }
 
