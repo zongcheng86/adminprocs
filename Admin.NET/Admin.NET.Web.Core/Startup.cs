@@ -68,12 +68,33 @@ public class Startup : AppStartup
                     if (httpContext.Request.Query.ContainsKey("access_token"))
                         context.Token = httpContext.Request.Query["access_token"];
                     return Task.CompletedTask;
+                },
+                OnAuthenticationFailed = context =>
+                {
+                    var httpContext = context.HttpContext;
+                    var authHeader = httpContext.Request.Headers.Authorization.ToString();
+                    string token = null;
+                    if (!string.IsNullOrEmpty(authHeader) && authHeader.StartsWith("Bearer ", StringComparison.OrdinalIgnoreCase))
+                        token = authHeader.Substring("Bearer ".Length).Trim();
+                    else if (httpContext.Request.Query.ContainsKey("token"))
+                        token = httpContext.Request.Query["token"];
+                    else if (httpContext.Request.Query.ContainsKey("access_token"))
+                        token = httpContext.Request.Query["access_token"];
+                    Furion.Logging.Log.Error($"JWT Failed Path={httpContext.Request.Path} TokenLen={token?.Length} Error={context.Exception?.Message}\nToken={token}", context.Exception);
+                    return Task.CompletedTask;
+                },
+                OnChallenge = context =>
+                {
+                    var httpContext = context.HttpContext;
+                    var authHeader = httpContext.Request.Headers.Authorization.ToString();
+                    Furion.Logging.Log.Warning($"JWT Challenge Path={httpContext.Request.Path} Auth={(string.IsNullOrEmpty(authHeader) ? "<empty>" : "{authHeader}")}\nError={context.Error} Desc={context.ErrorDescription}");
+                    return Task.CompletedTask;
                 }
             };
         }).AddSignatureAuthentication(options => // 添加 Signature 身份验证
         {
             options.Events = SysOpenAccessService.GetSignatureAuthenticationEventImpl();
-        });
+        }).AddScheme<ApiKeyAuthenticationOptions, ApiKeyAuthenticationHandler>(ApiKeyAuthenticationHandler.AuthenticationScheme, options => { });  // 添加 ApiKey 身份验证
 
         // 允许跨域
         services.AddCorsAccessor();

@@ -6,7 +6,7 @@
 
 using Microsoft.AspNetCore.Authentication;
 
-namespace Admin.NET.Core.ApiKeyAuth;
+namespace Admin.NET.Core;
 
 /// <summary>
 /// ApiKey 身份验证选项

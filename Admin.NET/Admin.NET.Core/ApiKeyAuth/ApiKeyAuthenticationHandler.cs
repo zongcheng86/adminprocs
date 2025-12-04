@@ -8,7 +8,7 @@ using Microsoft.AspNetCore.Authentication;
 using System.Security.Claims;
 using System.Text.Encodings.Web;
 
-namespace Admin.NET.Core.ApiKeyAuth;
+namespace Admin.NET.Core;
 
 /// <summary>
 /// ApiKey 身份验证处理
