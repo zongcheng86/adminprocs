@@ -3,6 +3,6 @@
 
   // 定时任务/作业调度
   "JobSchedule": {
-    "Enabled": false // 是否开启
+    "Enabled": true // 是否开启
   }
 }

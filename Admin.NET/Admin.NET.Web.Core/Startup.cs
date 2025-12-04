@@ -80,14 +80,14 @@ public class Startup : AppStartup
                         token = httpContext.Request.Query["token"];
                     else if (httpContext.Request.Query.ContainsKey("access_token"))
                         token = httpContext.Request.Query["access_token"];
-                    Furion.Logging.Log.Error($"JWT Failed Path={httpContext.Request.Path} TokenLen={token?.Length} Error={context.Exception?.Message}\nToken={token}", context.Exception);
+                    Log.Error($"JWT Failed Path={httpContext.Request.Path} TokenLen={token?.Length} Error={context.Exception?.Message}\nToken={token}", context.Exception);
                     return Task.CompletedTask;
                 },
                 OnChallenge = context =>
                 {
                     var httpContext = context.HttpContext;
                     var authHeader = httpContext.Request.Headers.Authorization.ToString();
-                    Furion.Logging.Log.Warning($"JWT Challenge Path={httpContext.Request.Path} Auth={(string.IsNullOrEmpty(authHeader) ? "<empty>" : "{authHeader}")}\nError={context.Error} Desc={context.ErrorDescription}");
+                    Log.Warning($"JWT Challenge Path={httpContext.Request.Path} Auth={(string.IsNullOrEmpty(authHeader) ? "<empty>" : "{authHeader}")}\nError={context.Error} Desc={context.ErrorDescription}");
                     return Task.CompletedTask;
                 }
             };

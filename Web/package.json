@@ -81,8 +81,8 @@
 		"vue-router": "^4.6.3",
 		"vue-signature-pad": "^3.0.2",
 		"vue3-tree-org": "^4.2.2",
-		"vxe-pc-ui": "^4.10.41",
-		"vxe-table": "^4.17.24",
+		"vxe-pc-ui": "^4.10.42",
+		"vxe-table": "^4.17.26",
 		"xe-utils": "^3.7.9",
 		"xlsx-js-style": "^1.2.0"
 	},
@@ -114,7 +114,7 @@
 		"vite": "^7.2.6",
 		"vite-auto-i18n-plugin": "^1.1.14",
 		"vite-plugin-cdn-import": "^1.0.1",
-		"vite-plugin-compression2": "^2.3.1",
+		"vite-plugin-compression2": "^2.4.0",
 		"vite-plugin-vue-setup-extend": "^0.4.0",
 		"vue-eslint-parser": "^10.2.0"
 	},

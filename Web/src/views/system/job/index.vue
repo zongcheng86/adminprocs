@@ -67,76 +67,124 @@
 					<el-empty :image-size="200" />
 				</template>
 				<template #row_content="{ row }">
-					<vxe-table ref="xGridTrigger" class="xGrid-style" :data="(row as JobDetailOutput).jobTriggers" @cell-dblclick="({ row }) => openEditJobTrigger(row)" style="margin: 5px" align="center">
-						<!-- <vxe-column type="checkbox" width="40" fixed="left"></vxe-column>  -->
-						<vxe-column field="seq" type="seq" width="40" fixed="left"></vxe-column>
-						<vxe-column field="triggerId" title="触发器编号" :minWidth="180" showOverflow="tooltip"></vxe-column>
-						<vxe-column field="triggerType" title="类型" :minWidth="120" showOverflow="tooltip"></vxe-column>
-						<!-- <vxe-column field="assemblyName" title="程序集" :minWidth="120" showOverflow="tooltip"></vxe-column> -->
-						<vxe-column field="args" title="参数" :minWidth="120" showOverflow="tooltip"></vxe-column>
-						<vxe-column field="description" title="描述" :minWidth="120" showOverflow="tooltip"></vxe-column>
-						<vxe-column field="status" title="状态" :minWidth="120" showOverflow="tooltip">
-							<template #default="{ row }">
-								<el-tag type="warning" effect="plain" v-if="(row as SysJobTrigger).status == 0"> 积压 </el-tag>
-								<el-tag type="info" effect="plain" v-if="(row as SysJobTrigger).status == 1"> 就绪 </el-tag>
-								<el-tag type="success" effect="plain" v-if="(row as SysJobTrigger).status == 2"> 正在运行 </el-tag>
-								<el-tag type="danger" effect="plain" v-if="(row as SysJobTrigger).status == 3"> 暂停 </el-tag>
-								<el-tag type="danger" effect="plain" v-if="(row as SysJobTrigger).status == 4"> 阻塞 </el-tag>
-								<el-tag type="info" effect="plain" v-if="(row as SysJobTrigger).status == 5"> 由失败进入就绪 </el-tag>
-								<el-tag type="danger" effect="plain" v-if="(row as SysJobTrigger).status == 6"> 归档 </el-tag>
-								<el-tag type="danger" effect="plain" v-if="(row as SysJobTrigger).status == 7"> 崩溃 </el-tag>
-								<el-tag type="danger" effect="plain" v-if="(row as SysJobTrigger).status == 8"> 超限 </el-tag>
-								<el-tag type="danger" effect="plain" v-if="(row as SysJobTrigger).status == 9"> 无触发时间 </el-tag>
-								<el-tag type="danger" effect="plain" v-if="(row as SysJobTrigger).status == 10"> 未启动 </el-tag>
-								<el-tag type="danger" effect="plain" v-if="(row as SysJobTrigger).status == 11"> 未知作业触发器 </el-tag>
-								<el-tag type="danger" effect="plain" v-if="(row as SysJobTrigger).status == 12"> 未知作业处理程序 </el-tag>
-							</template>
-						</vxe-column>
-						<vxe-column field="startTime" title="起始时间" :minWidth="100" showOverflow="tooltip"></vxe-column>
-						<vxe-column field="endTime" title="结束时间" :minWidth="100" showOverflow="tooltip"></vxe-column>
-						<vxe-column field="lastRunTime" title="最近运行时间" :minWidth="130" showOverflow="tooltip"></vxe-column>
-						<vxe-column field="nextRunTime" title="下一次运行时间" :minWidth="130" showOverflow="tooltip"></vxe-column>
-						<vxe-column field="numberOfRuns" title="触发次数" :minWidth="70" showOverflow="tooltip"></vxe-column>
-						<vxe-column field="maxNumberOfRuns" title="最大触发次数" :minWidth="90" showOverflow="tooltip"></vxe-column>
-						<vxe-column field="numberOfErrors" title="出错次数" :minWidth="70" showOverflow="tooltip"></vxe-column>
-						<vxe-column field="maxNumberOfErrors" title="最大出错次数" :minWidth="90" showOverflow="tooltip"></vxe-column>
-						<vxe-column field="numRetries" title="重试次数" :minWidth="70" showOverflow="tooltip"></vxe-column>
-						<vxe-column field="retryTimeout" title="重试间隔ms" :minWidth="80" showOverflow="tooltip"></vxe-column>
-						<vxe-column field="startNow" title="是否立即启动" :minWidth="90" showOverflow="tooltip">
-							<template #default="scope">
-								<el-tag v-if="(scope.row as SysJobTrigger).startNow == true"> 是 </el-tag>
-								<el-tag type="info" v-else> 否 </el-tag>
-							</template>
-						</vxe-column>
-						<vxe-column field="runOnStart" title="是否启动时执行一次" :minWidth="120" showOverflow="tooltip">
-							<template #default="scope">
-								<el-tag v-if="(scope.row as SysJobTrigger).runOnStart == true"> 是 </el-tag>
-								<el-tag type="info" v-else> 否 </el-tag>
-							</template>
-						</vxe-column>
-						<vxe-column field="resetOnlyOnce" title="是否重置触发次数" :minWidth="110" showOverflow="tooltip">
-							<template #default="scope">
-								<el-tag v-if="(scope.row as SysJobTrigger).resetOnlyOnce == true"> 是 </el-tag>
-								<el-tag type="info" v-else> 否 </el-tag>
-							</template>
-						</vxe-column>
-						<vxe-column field="buttons" title="操作" :minWidth="150" fixed="right">
-							<template #default="scope">
-								<el-tooltip content="启动触发器">
-									<el-button size="small" type="primary" icon="ele-VideoPlay" text @click="startTrigger(scope.row)" />
-								</el-tooltip>
-								<el-tooltip content="暂停触发器">
-									<el-button size="small" type="primary" icon="ele-VideoPause" text @click="pauseTrigger(scope.row)" />
-								</el-tooltip>
-								<el-tooltip content="编辑触发器">
-									<el-button size="small" type="primary" icon="ele-Edit" text @click="openEditJobTrigger(scope.row)"> </el-button>
-								</el-tooltip>
-								<el-tooltip content="删除触发器">
-									<el-button size="small" type="danger" icon="ele-Delete" text @click="delJobTrigger(scope.row)"> </el-button>
-								</el-tooltip>
-							</template>
-						</vxe-column>
-					</vxe-table>
+					<el-row :gutter="10" class="w100">
+						<el-col :xs="24" :sm="12" :md="12" :lg="8" :xl="6" class="mb10 mt10" v-for="(item, idx) in row.jobTriggers" :key="idx">
+							<el-card shadow="hover" :body-style="{ padding: '10px', color: 'gray' }">
+								<div class="font15" style="text-align: center; font-weight: bold; color: black">触发器</div>
+								<el-divider border-style="dashed" style="margin: 10px 0" />
+
+								<div class="mt10">
+									<span class="jobTriggers"> 编号 </span>：
+									<span class="jobTriggersValue">{{ item.triggerId }}</span>
+								</div>
+								<div class="mt10">
+									<span class="jobTriggers"> 类型 </span>：
+									<span class="jobTriggersValue">{{ item.triggerType }}</span>
+								</div>
+								<div class="mt10">
+									<span class="jobTriggers"> 描述 </span>：
+									<span class="jobTriggersValue">{{ item.description }}</span>
+								</div>
+								<div class="mt10">
+									<span class="jobTriggers"> 状态 </span>：
+									<el-tag type="warning" effect="plain" v-if="item.status == 0"> 积压 </el-tag>
+									<el-tag type="info" effect="plain" v-if="item.status == 1"> 就绪 </el-tag>
+									<el-tag type="success" effect="plain" v-if="item.status == 2"> 正在运行 </el-tag>
+									<el-tag type="danger" effect="plain" v-if="item.status == 3"> 暂停 </el-tag>
+									<el-tag type="danger" effect="plain" v-if="item.status == 4"> 阻塞 </el-tag>
+									<el-tag type="info" effect="plain" v-if="item.status == 5"> 由失败进入就绪 </el-tag>
+									<el-tag type="danger" effect="plain" v-if="item.status == 6"> 归档 </el-tag>
+									<el-tag type="danger" effect="plain" v-if="item.status == 7"> 崩溃 </el-tag>
+									<el-tag type="danger" effect="plain" v-if="item.status == 8"> 超限 </el-tag>
+									<el-tag type="danger" effect="plain" v-if="item.status == 9"> 无触发时间 </el-tag>
+									<el-tag type="danger" effect="plain" v-if="item.status == 10"> 未启动 </el-tag>
+									<el-tag type="danger" effect="plain" v-if="item.status == 11"> 未知作业触发器 </el-tag>
+									<el-tag type="danger" effect="plain" v-if="item.status == 12"> 未知作业处理程序 </el-tag>
+								</div>
+								<div class="flex" style="justify-content: space-between">
+									<div class="mt10">
+										<span class="jobTriggers"> 触发次数 </span>：
+										<span class="jobTriggersValue">{{ item.numberOfRuns }}</span>
+									</div>
+									<div class="mt10">
+										<span class="jobTriggers" style="width: 6rem"> 最大触发次数 </span>：
+										<span class="jobTriggersValue">{{ item.maxNumberOfRuns ?? '0' }}</span>
+									</div>
+								</div>
+								<div class="flex" style="justify-content: space-between">
+									<div class="mt10">
+										<span class="jobTriggers"> 出错次数 </span>：
+										<span class="jobTriggersValue">{{ item.numberOfErrors ?? 0 }}</span>
+									</div>
+									<div class="mt10">
+										<span class="jobTriggers" style="width: 6rem"> 最大出错次数 </span>：
+										<span class="jobTriggersValue">{{ item.maxnumberOfErrors ?? '0' }}</span>
+									</div>
+								</div>
+								<div class="flex" style="justify-content: space-between">
+									<div class="mt10">
+										<span class="jobTriggers"> 重试次数 </span>：
+										<span class="jobTriggersValue">{{ item.numRetries ?? 0 }}</span>
+									</div>
+									<div class="mt10">
+										<span class="jobTriggers" style="width: 6rem"> 重试间隔ms </span>：
+										<span class="jobTriggersValue">{{ item.retryTimeout ?? '0' }}</span>
+									</div>
+								</div>
+								<div class="flex" style="justify-content: space-between">
+									<div class="mt10">
+										<span class="jobTriggers"> 起始时间 </span>：
+										<span class="jobTriggersValue"> {{ item.startTime == null ? '无' : formatDate(new Date(item.startTime), 'YYYY-mm-dd') }} </span>
+									</div>
+									<div class="mt10">
+										<span class="jobTriggers" style="width: 6rem"> 结束时间 </span>：
+										<span class="jobTriggersValue">{{ item.endTime == null ? '无' : formatDate(new Date(item.endTime), 'YYYY-mm-dd') }}</span>
+									</div>
+								</div>
+								<div class="flex" style="justify-content: space-between">
+									<div class="mt10">
+										<span class="jobTriggers"> 运行时间 </span>：
+										<span class="jobTriggersValue"> {{ item.lastRunTime == null ? '无' : formatDate(new Date(item.lastRunTime), 'YYYY-mm-dd') }} </span>
+									</div>
+									<div class="mt10">
+										<span class="jobTriggers" style="width: 6rem"> 下次运行时间 </span>：
+										<span class="jobTriggersValue">{{ item.nextRunTime == null ? '无' : formatDate(new Date(item.nextRunTime), 'YYYY-mm-dd') }}</span>
+									</div>
+								</div>
+								<div class="mt10">
+									<span class="jobTriggers" style="width: 8rem"> 是否立即启动 </span>：
+									<el-tag v-if="item.startNow == true"> 是 </el-tag>
+									<el-tag type="info" v-else> 否 </el-tag>
+								</div>
+								<div class="mt10">
+									<span class="jobTriggers" style="width: 8rem"> 是否启动时执行一次 </span>：
+									<el-tag v-if="item.runOnStart == true"> 是 </el-tag>
+									<el-tag type="info" v-else> 否 </el-tag>
+								</div>
+								<div class="mt10">
+									<span class="jobTriggers" style="width: 8rem"> 是否重置触发次数 </span>：
+									<el-tag v-if="item.resetOnlyOnce == true"> 是 </el-tag>
+									<el-tag type="info" v-else> 否 </el-tag>
+								</div>
+
+								<el-divider border-style="dashed" style="margin: 10px 0" />
+								<div class="flex" style="justify-content: flex-end">
+									<el-tooltip content="启动触发器">
+										<el-button type="primary" icon="ele-VideoPlay" @click="startTrigger(item)"> 启动 </el-button>
+									</el-tooltip>
+									<el-tooltip content="暂停触发器">
+										<el-button type="primary" icon="ele-VideoPause" @click="pauseTrigger(item)"> 暂停 </el-button>
+									</el-tooltip>
+									<el-tooltip content="编辑触发器">
+										<el-button type="primary" icon="ele-Edit" @click="openEditJobTrigger(item)"> 编辑 </el-button>
+									</el-tooltip>
+									<el-tooltip content="删除触发器">
+										<el-button type="danger" icon="ele-Delete" @click="delJobTrigger(item)"> 删除 </el-button>
+									</el-tooltip>
+								</div>
+							</el-card>
+						</el-col>
+					</el-row>
 				</template>
 				<template #row_jobId="{ row }">
 					<div style="display: flex; align-items: center">
@@ -266,6 +314,8 @@ import EditJobTrigger from '/@/views/system/job/component/editJobTrigger.vue';
 import JobCluster from '/@/views/system/job/component/jobCluster.vue';
 
 import { getAPI } from '/@/utils/axios-utils';
+import { formatDate } from '/@/utils/formatTime';
+
 import { SysJobApi } from '/@/api-services/system/api';
 import { JobCreateTypeEnum, JobDetailOutput, SysJobTrigger, SysJobTriggerRecord, PageJobDetailInput, PageJobTriggerRecordInput } from '/@/api-services/system/models';
 
@@ -636,5 +686,16 @@ const handleClearJobTriggerRecord = async () => {
 		display: flex;
 		flex-direction: column;
 	}
+}
+.jobTriggers {
+	width: 4rem;
+	display: inline-block;
+	align-items: justify;
+	text-align-last: justify;
+}
+.jobTriggersValue {
+	color: black;
+	min-width: 4.5rem;
+	display: inline-block;
 }
 </style>
