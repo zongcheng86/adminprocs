@@ -67,15 +67,15 @@
 	justify-content: center;
 	position: relative;
 	padding-bottom: 50px !important;
-	height: 70vh !important;
-	max-height: 70vh !important;
+	height: 100vh !important;
+	max-height: 100vh !important;
 	box-sizing: border-box;
 	overflow: hidden !important;
 }
 
 .el-image-viewer__canvas img {
 	max-width: 90vw;
-	max-height: calc(70vh - 50px) !important;
+	max-height: calc(100vh - 50px) !important;
 	height: auto;
 	width: auto;
 	object-fit: contain;
