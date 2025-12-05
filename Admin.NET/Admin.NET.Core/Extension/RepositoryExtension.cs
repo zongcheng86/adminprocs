@@ -14,6 +14,51 @@ namespace Admin.NET.Core;
 public static class RepositoryExtension
 {
     /// <summary>
+    /// 实体假删除 _rep.FakeDelete(id)
+    /// </summary>
+    /// <typeparam name="T"></typeparam>
+    /// <param name="repository"></param>
+    /// <param name="id"></param>
+    /// <returns></returns>
+    public static bool FakeDelete<T>(this SqlSugarRepository<T> repository, long? id) where T : EntityBase, new()
+    {
+        return repository.AsUpdateable()
+            .SetColumns(u => new T { IsDelete = true },true)
+            .Where(u => u.Id == id)
+            .ExecuteCommandHasChange();
+    }
+    
+    /// <summary>
+    /// 实体假删除 _rep.FakeDelete(ids)
+    /// </summary>
+    /// <typeparam name="T"></typeparam>
+    /// <param name="repository"></param>
+    /// <param name="ids"></param>
+    /// <returns></returns>
+    public static bool FakeDelete<T>(this SqlSugarRepository<T> repository, List<long?> ids) where T : EntityBase, new()
+    {
+        return repository.AsUpdateable()
+            .SetColumns(u => new T { IsDelete = true },true)
+            .Where(u => ids.Contains(u.Id))
+            .ExecuteCommandHasChange();
+    }
+    
+    /// <summary>
+    /// 实体假删除 _rep.FakeDelete(ids)
+    /// </summary>
+    /// <typeparam name="T"></typeparam>
+    /// <param name="repository"></param>
+    /// <param name="expression"></param>
+    /// <returns></returns>
+    public static bool FakeDelete<T>(this SqlSugarRepository<T> repository, Expression<Func<T, bool>> expression) where T : EntityBase, new()
+    {
+        return repository.AsUpdateable()
+            .SetColumns(u => new T { IsDelete = true },true)
+            .Where(expression)
+            .ExecuteCommandHasChange();
+    }
+
+    /// <summary>
     /// 实体假删除 _rep.FakeDelete(entity)
     /// </summary>
     /// <typeparam name="T"></typeparam>
