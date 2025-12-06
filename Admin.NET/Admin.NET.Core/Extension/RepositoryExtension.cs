@@ -23,11 +23,11 @@ public static class RepositoryExtension
     public static bool FakeDelete<T>(this SqlSugarRepository<T> repository, long? id) where T : EntityBase, new()
     {
         return repository.AsUpdateable()
-            .SetColumns(u => new T { IsDelete = true },true)
+            .SetColumns(u => new T { IsDelete = true }, true)
             .Where(u => u.Id == id)
             .ExecuteCommandHasChange();
     }
-    
+
     /// <summary>
     /// 实体假删除 _rep.FakeDelete(ids)
     /// </summary>
@@ -38,11 +38,11 @@ public static class RepositoryExtension
     public static bool FakeDelete<T>(this SqlSugarRepository<T> repository, List<long?> ids) where T : EntityBase, new()
     {
         return repository.AsUpdateable()
-            .SetColumns(u => new T { IsDelete = true },true)
+            .SetColumns(u => new T { IsDelete = true }, true)
             .Where(u => ids.Contains(u.Id))
             .ExecuteCommandHasChange();
     }
-    
+
     /// <summary>
     /// 实体假删除 _rep.FakeDelete(ids)
     /// </summary>
@@ -53,7 +53,7 @@ public static class RepositoryExtension
     public static bool FakeDelete<T>(this SqlSugarRepository<T> repository, Expression<Func<T, bool>> expression) where T : EntityBase, new()
     {
         return repository.AsUpdateable()
-            .SetColumns(u => new T { IsDelete = true },true)
+            .SetColumns(u => new T { IsDelete = true }, true)
             .Where(expression)
             .ExecuteCommandHasChange();
     }
