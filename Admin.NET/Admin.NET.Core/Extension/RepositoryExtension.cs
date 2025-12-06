@@ -27,7 +27,7 @@ public static class RepositoryExtension
             .Where(u => u.Id == id)
             .ExecuteCommandHasChange();
     }
-    
+
     /// <summary>
     /// 实体假删除 _rep.FakeDelete(ids)
     /// </summary>
@@ -42,7 +42,7 @@ public static class RepositoryExtension
             .Where(u => ids.Contains(u.Id))
             .ExecuteCommandHasChange();
     }
-    
+
     /// <summary>
     /// 实体假删除 _rep.FakeDelete(u => u.Id == id)
     /// </summary>
@@ -88,6 +88,51 @@ public static class RepositoryExtension
             .ExecuteCommandHasChangeAsync();
     }
     
+    /// <summary>
+    /// 实体假删除 _rep.FakeDeleteAsync(u => u.Id == id)
+    /// </summary>
+    /// <typeparam name="T"></typeparam>
+    /// <param name="repository"></param>
+    /// <param name="expression"></param>
+    /// <returns></returns>
+    public static async Task<bool> FakeDeleteAsync<T>(this SqlSugarRepository<T> repository, Expression<Func<T, bool>> expression) where T : EntityBase, new()
+    {
+        return await repository.AsUpdateable()
+            .SetColumns(u => new T { IsDelete = true }, true)
+            .Where(expression)
+            .ExecuteCommandHasChangeAsync();
+    }
+
+    /// <summary>
+    /// 实体假删除 _rep.FakeDeleteAsync(id)
+    /// </summary>
+    /// <typeparam name="T"></typeparam>
+    /// <param name="repository"></param>
+    /// <param name="id"></param>
+    /// <returns></returns>
+    public static async Task<bool> FakeDeleteAsync<T>(this SqlSugarRepository<T> repository, long? id) where T : EntityBase, new()
+    {
+        return await repository.AsUpdateable()
+            .SetColumns(u => new T { IsDelete = true }, true)
+            .Where(u => u.Id == id)
+            .ExecuteCommandHasChangeAsync();
+    }
+
+    /// <summary>
+    /// 实体假删除 _rep.FakeDeleteAsync(ids)
+    /// </summary>
+    /// <typeparam name="T"></typeparam>
+    /// <param name="repository"></param>
+    /// <param name="ids"></param>
+    /// <returns></returns>
+    public static async Task<bool> FakeDeleteAsync<T>(this SqlSugarRepository<T> repository, List<long?> ids) where T : EntityBase, new()
+    {
+        return await repository.AsUpdateable()
+            .SetColumns(u => new T { IsDelete = true }, true)
+            .Where(u => ids.Contains(u.Id))
+            .ExecuteCommandHasChangeAsync();
+    }
+
     /// <summary>
     /// 实体假删除 _rep.FakeDeleteAsync(u => u.Id == id)
     /// </summary>
@@ -460,16 +505,145 @@ public static class RepositoryExtension
         //});
     }
 
-    ///// <summary>
-    ///// 忽略租户
-    ///// </summary>
-    ///// <param name="queryable"></param>
-    ///// <param name="ignore">是否忽略 默认true</param>
-    ///// <returns> </returns>
-    //public static ISugarQueryable<T> IgnoreTenant<T>(this ISugarQueryable<T> queryable, bool ignore = true)
-    //{
-    //    return ignore ? queryable.ClearFilter<ITenantIdFilter>() : queryable;
-    //}
+    #region 忽略租户
+
+    /// <summary>
+    /// 忽略租户
+    /// </summary>
+    /// <param name="queryable"></param>
+    /// <param name="ignore">是否忽略 默认true</param>
+    /// <returns> </returns>
+    public static ISugarQueryable<T> IgnoreTenant<T>(this ISugarQueryable<T> queryable, bool ignore = true)
+    {
+        return ignore ? queryable.ClearFilter<ITenantIdFilter>() : queryable;
+    }
+
+    /// <summary>
+    /// 忽略租户
+    /// </summary>
+    /// <param name="queryable"></param>
+    /// <param name="ignore">是否忽略 默认true</param>
+    /// <returns> </returns>
+    public static ISugarQueryable<T, T2> IgnoreTenant<T, T2>(this ISugarQueryable<T, T2> queryable, bool ignore = true)
+    {
+        return ignore ? queryable.ClearFilter<ITenantIdFilter>() : queryable;
+    }
+
+    /// <summary>
+    /// 忽略租户
+    /// </summary>
+    /// <param name="queryable"></param>
+    /// <param name="ignore">是否忽略 默认true</param>
+    /// <returns> </returns>
+    public static ISugarQueryable<T, T2, T3> IgnoreTenant<T, T2, T3>(this ISugarQueryable<T, T2, T3> queryable, bool ignore = true)
+    {
+        return ignore ? queryable.ClearFilter<ITenantIdFilter>() : queryable;
+    }
+
+    /// <summary>
+    /// 忽略租户
+    /// </summary>
+    /// <param name="queryable"></param>
+    /// <param name="ignore">是否忽略 默认true</param>
+    /// <returns> </returns>
+    public static ISugarQueryable<T, T2, T3, T4> IgnoreTenant<T, T2, T3, T4>(this ISugarQueryable<T, T2, T3, T4> queryable, bool ignore = true)
+    {
+        return ignore ? queryable.ClearFilter<ITenantIdFilter>() : queryable;
+    }
+
+    /// <summary>
+    /// 忽略租户
+    /// </summary>
+    /// <param name="queryable"></param>
+    /// <param name="ignore">是否忽略 默认true</param>
+    /// <returns> </returns>
+    public static ISugarQueryable<T, T2, T3, T4, T5> IgnoreTenant<T, T2, T3, T4, T5>(this ISugarQueryable<T, T2, T3, T4, T5> queryable, bool ignore = true)
+    {
+        return ignore ? queryable.ClearFilter<ITenantIdFilter>() : queryable;
+    }
+
+    /// <summary>
+    /// 忽略租户
+    /// </summary>
+    /// <param name="queryable"></param>
+    /// <param name="ignore">是否忽略 默认true</param>
+    /// <returns> </returns>
+    public static ISugarQueryable<T, T2, T3, T4, T5, T6> IgnoreTenant<T, T2, T3, T4, T5, T6>(this ISugarQueryable<T, T2, T3, T4, T5, T6> queryable, bool ignore = true)
+    {
+        return ignore ? queryable.ClearFilter<ITenantIdFilter>() : queryable;
+    }
+
+    #endregion 忽略租户
+
+    #region 忽略机构过滤器
+
+    /// <summary>
+    /// 忽略机构过滤器
+    /// </summary>
+    /// <param name="queryable"></param>
+    /// <param name="ignore">是否忽略 默认true</param>
+    /// <returns> </returns>
+    public static ISugarQueryable<T> IgnoreOrgData<T>(this ISugarQueryable<T> queryable, bool ignore = true)
+    {
+        return ignore ? queryable.ClearFilter<T>() : queryable;
+    }
+
+    /// <summary>
+    /// 忽略机构过滤器
+    /// </summary>
+    /// <param name="queryable"></param>
+    /// <param name="ignore">是否忽略 默认true</param>
+    /// <returns> </returns>
+    public static ISugarQueryable<T, T2> IgnoreOrgData<T, T2>(this ISugarQueryable<T, T2> queryable, bool ignore = true)
+    {
+        return ignore ? queryable.ClearFilter<T2>() : queryable;
+    }
+
+    /// <summary>
+    /// 忽略机构过滤器
+    /// </summary>
+    /// <param name="queryable"></param>
+    /// <param name="ignore">是否忽略 默认true</param>
+    /// <returns> </returns>
+    public static ISugarQueryable<T, T2, T3> IgnoreOrgData<T, T2, T3>(this ISugarQueryable<T, T2, T3> queryable, bool ignore = true)
+    {
+        return ignore ? queryable.ClearFilter<T3>() : queryable;
+    }
+
+    /// <summary>
+    /// 忽略机构过滤器
+    /// </summary>
+    /// <param name="queryable"></param>
+    /// <param name="ignore">是否忽略 默认true</param>
+    /// <returns> </returns>
+    public static ISugarQueryable<T, T2, T3, T4> IgnoreOrgData<T, T2, T3, T4>(this ISugarQueryable<T, T2, T3, T4> queryable, bool ignore = true)
+    {
+        return ignore ? queryable.ClearFilter<T4>() : queryable;
+    }
+
+    /// <summary>
+    /// 忽略机构过滤器
+    /// </summary>
+    /// <param name="queryable"></param>
+    /// <param name="ignore">是否忽略 默认true</param>
+    /// <returns> </returns>
+    public static ISugarQueryable<T, T2, T3, T4, T5> IgnoreOrgData<T, T2, T3, T4, T5>(this ISugarQueryable<T, T2, T3, T4, T5> queryable, bool ignore = true)
+    {
+        return ignore ? queryable.ClearFilter<T5>() : queryable;
+    }
+
+    /// <summary>
+    /// 忽略机构过滤器
+    /// </summary>
+    /// <param name="queryable"></param>
+    /// <param name="ignore">是否忽略 默认true</param>
+    /// <returns> </returns>
+    public static ISugarQueryable<T, T2, T3, T4, T5, T6> IgnoreOrgData<T, T2, T3, T4, T5, T6>(this ISugarQueryable<T, T2, T3, T4, T5, T6> queryable, bool ignore = true)
+    {
+        return ignore ? queryable.ClearFilter<T6>() : queryable;
+    }
+
+    #endregion 忽略机构过滤器
 
     /// <summary>
     /// 只更新某些列

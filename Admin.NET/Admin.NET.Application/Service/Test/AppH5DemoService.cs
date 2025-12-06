@@ -4,22 +4,17 @@
 //
 // 不得利用本项目从事危害国家安全、扰乱社会秩序、侵犯他人合法权益等法律法规禁止的活动！任何基于本项目二次开发而产生的一切法律纠纷和责任，我们不承担任何责任！
 
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
 namespace Admin.NET.Application.Service.Test;
 
 /// <summary>
 /// AppH5 演示接口
 /// </summary>
 [ApiDescriptionSettings(ApplicationConst.GroupName, Order = 100, Name = "AppH5Demo")]
+[AppApiDescription("App_Test")]
 public class AppH5DemoService : IDynamicApiController, ITransient
 {
-    static int haveCntInvokeCnt = -1; //统计第几次调用，用来随机产生错误，检验前端捕获错误的能力。
-    static int notCntInvokeCnt = -1; //统计第几次调用，用来随机产生错误，检验前端捕获错误的能力。
+    private static int haveCntInvokeCnt = -1; //统计第几次调用，用来随机产生错误，检验前端捕获错误的能力。
+    private static int notCntInvokeCnt = -1; //统计第几次调用，用来随机产生错误，检验前端捕获错误的能力。
 
     /// <summary>
     /// 级营情况统计
@@ -38,7 +33,7 @@ public class AppH5DemoService : IDynamicApiController, ITransient
             if (haveCntInvokeCnt % 3 == 1)
                 throw Oops.Oh("故意抛 500 异常");
             if (haveCntInvokeCnt % 3 == 2)
-                throw Oops.Bah("抛业务异常");            
+                throw Oops.Bah("抛业务异常");
         }
         else
         {
@@ -46,7 +41,7 @@ public class AppH5DemoService : IDynamicApiController, ITransient
             if (notCntInvokeCnt % 3 == 1)
                 throw Oops.Oh("故意抛 500 异常");
             if (notCntInvokeCnt % 3 == 2)
-                throw Oops.Bah("抛业务异常");            
+                throw Oops.Bah("抛业务异常");
         }
         Random rnd = new Random();
         var result = new PyStatisticsBusinessStatusOutput();

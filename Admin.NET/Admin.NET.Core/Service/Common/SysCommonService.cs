@@ -149,7 +149,7 @@ public class SysCommonService : IDynamicApiController, ITransient
                     var apiController = apiOuput.Children.FirstOrDefault(u => u.Name.Equals(controllerName));
                     apiDescription = controllerActionDescriptor.MethodInfo.GetCustomAttribute<ApiDescriptionSettingsAttribute>(true);
                     var apiText = apiDescription?.Description;
-                    if (string.IsNullOrWhiteSpace(apiText)) 
+                    if (string.IsNullOrWhiteSpace(apiText))
                         apiText = controllerActionDescriptor.MethodInfo.GetCustomAttribute<DisplayNameAttribute>(true)?.DisplayName;
                     // 如果反射取不到信息就到xml中试取一下
                     if (string.IsNullOrWhiteSpace(apiText))
@@ -361,7 +361,7 @@ public class SysCommonService : IDynamicApiController, ITransient
                 sb.AppendLine($"// {controller.Desc}接口服务");
                 sb.AppendLine($"export const use{className}Api = () => {{");
                 sb.AppendLine($"    const baseApi = useBaseApi(\"{lowerClassName}\");");
-                sb.AppendLine( "    return {");
+                sb.AppendLine("    return {");
 
                 // 遍历控制器下的每个接口，生成对应条目
                 var orderMethods = controller.Children.OrderBy(u => u.Action).ToList();
@@ -435,6 +435,7 @@ public class SysCommonService : IDynamicApiController, ITransient
 
         return false;
     }
+
     // 仅检测一层：类型的顶层公共实例属性是否为 IFormFile 或其集合
     private static bool HasIFormFileDirectMember(Type type)
     {

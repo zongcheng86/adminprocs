@@ -20,12 +20,12 @@
     "en": "Prompt"
   },
   "gy2dzoc": {
-    "zh-cn": "服务已下线  >>>>>",
-    "en": "Service Offline  >>>>>"
+    "zh-cn": "连接已断开  >>>>>",
+    "en": "Connection disconnected  >>>>>"
   },
   "cy1msrc": {
-    "zh-cn": "服务已上线  >>>>>",
-    "en": "Service Online  >>>>>"
+    "zh-cn": "连接已恢复  >>>>>",
+    "en": "Connection restored  >>>>>"
   },
   "bzf9534": {
     "zh-cn": "实时收入",
