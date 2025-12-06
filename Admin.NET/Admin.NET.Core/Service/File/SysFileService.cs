@@ -334,7 +334,8 @@ public class SysFileService : IDynamicApiController, ITransient
         //if (!VerifyFileExtensionName.IsSameType(file.OpenReadStream(), suffix)) throw Oops.Oh(ErrorCodeEnum.D8001);
 
         // 文件存储位置
-        var path = string.IsNullOrWhiteSpace(targetPath) ? _uploadOptions.Path : targetPath;
+        var pathPrefix = _uploadOptions.Path.Replace("/{yyyy}/{MM}/{dd}", "");
+        var path = string.IsNullOrWhiteSpace(targetPath) ? _uploadOptions.Path : Path.Combine(pathPrefix, targetPath.TrimStart("/upload", "upload", "/"));
         path = path.ParseToDateTimeForRep();
 
         var newFile = input.Adapt<SysFile>();
@@ -375,7 +376,7 @@ public class SysFileService : IDynamicApiController, ITransient
     [DisplayName("上传头像")]
     public async Task<SysFile> UploadAvatar([Required] IFormFile file)
     {
-        var sysFile = await UploadFile(new UploadFileInput { File = file, AllowSuffix = _imageType }, "upload/avatar");
+        var sysFile = await UploadFile(new UploadFileInput { File = file, AllowSuffix = _imageType }, "avatar");
 
         var sysUserRep = _sysFileRep.ChangeRepository<SqlSugarRepository<SysUser>>();
         var user = await sysUserRep.GetByIdAsync(_userManager.UserId);
@@ -397,7 +398,7 @@ public class SysFileService : IDynamicApiController, ITransient
     [DisplayName("上传电子签名")]
     public async Task<SysFile> UploadSignature([Required] IFormFile file)
     {
-        var sysFile = await UploadFile(new UploadFileInput { File = file, AllowSuffix = _imageType }, "upload/signature");
+        var sysFile = await UploadFile(new UploadFileInput { File = file, AllowSuffix = _imageType }, "signature");
 
         var sysUserRep = _sysFileRep.ChangeRepository<SqlSugarRepository<SysUser>>();
         var user = await sysUserRep.GetByIdAsync(_userManager.UserId);
@@ -425,7 +426,7 @@ public class SysFileService : IDynamicApiController, ITransient
         if (sysFile != null)
             await DeleteFile(new BaseIdInput { Id = sysFile.Id });
 
-        return await UploadFile(new UploadFileInput { File = file, AllowSuffix = _imageType, FileType = "Logo", DataId = tenantId }, $"upload/system/{tenantId}");
+        return await UploadFile(new UploadFileInput { File = file, AllowSuffix = _imageType, FileType = "Logo", DataId = tenantId }, $"system/{tenantId}");
     }
 
     /// <summary>
@@ -440,7 +441,7 @@ public class SysFileService : IDynamicApiController, ITransient
         var sysFileList = new List<SysFile>();
         foreach (var file in files)
         {
-            var tFile = await UploadFile(new UploadFileInput { File = file, AllowSuffix = _imageType, FileType = "Carousel", DataId = tenantId }, $"upload/system/{tenantId}");
+            var tFile = await UploadFile(new UploadFileInput { File = file, AllowSuffix = _imageType, FileType = "Carousel", DataId = tenantId }, $"system/{tenantId}");
             sysFileList.Add(tFile);
         }
         return sysFileList;

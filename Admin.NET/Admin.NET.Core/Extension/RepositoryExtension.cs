@@ -57,7 +57,7 @@ public static class RepositoryExtension
             .Where(expression)
             .ExecuteCommandHasChange();
     }
-
+    
     /// <summary>
     /// 实体假删除 _rep.FakeDeleteAsync(id)
     /// </summary>
@@ -72,7 +72,7 @@ public static class RepositoryExtension
             .Where(u => u.Id == id)
             .ExecuteCommandHasChangeAsync();
     }
-
+    
     /// <summary>
     /// 实体假删除 _rep.FakeDeleteAsync(ids)
     /// </summary>
@@ -87,7 +87,7 @@ public static class RepositoryExtension
             .Where(u => ids.Contains(u.Id))
             .ExecuteCommandHasChangeAsync();
     }
-
+    
     /// <summary>
     /// 实体假删除 _rep.FakeDeleteAsync(u => u.Id == id)
     /// </summary>
