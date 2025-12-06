@@ -175,7 +175,7 @@ public class Startup : AppStartup
             //setting.DefaultValueHandling = DefaultValueHandling.Ignore; // 忽略所有默认值属性
             //setting.ContractResolver = new CamelCasePropertyNamesContractResolver(); // 解决动态对象属性名大写问题
             setting.Formatting = Formatting.Indented; // JSON 字符串缩进
-            setting.Converters.AddLongTypeConverters(overMaxLengthOf17: true); // long 类型序列化时转 string（超过 17 位再转换）
+            //setting.Converters.AddLongTypeConverters(overMaxLengthOf17: true); // long 类型序列化时转 string（超过 17 位再转换）
             setting.Converters.AddDateOnlyConverters(); // DateOnly
             setting.Converters.AddTimeOnlyConverters(); // TimeOnly
             setting.Converters.AddClayConverters(); // 粘土对象 Clay 类型序列化支持
