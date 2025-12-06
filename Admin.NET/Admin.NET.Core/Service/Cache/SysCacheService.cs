@@ -15,7 +15,8 @@ public class SysCacheService : IDynamicApiController, ISingleton
     private static ICacheProvider _cacheProvider;
     private readonly CacheOptions _cacheOptions;
 
-    public SysCacheService(ICacheProvider cacheProvider, IOptions<CacheOptions> cacheOptions)
+    public SysCacheService(ICacheProvider cacheProvider,
+        IOptions<CacheOptions> cacheOptions)
     {
         _cacheProvider = cacheProvider;
         _cacheOptions = cacheOptions.Value;
@@ -40,7 +41,7 @@ public class SysCacheService : IDynamicApiController, ISingleton
         catch
         {
             if (!throwOnFailure) return null;
-            throw new Exception(throwMessage);
+            throw Oops.Oh(throwMessage);
         }
     }
 
@@ -53,7 +54,7 @@ public class SysCacheService : IDynamicApiController, ISingleton
     {
         return _cacheProvider.Cache == Cache.Default
             ? [.. _cacheProvider.Cache.Keys.Where(u => u.StartsWith(_cacheOptions.Prefix)).Select(u => u[_cacheOptions.Prefix.Length..]).OrderBy(u => u)]
-            : [.. _cacheProvider.Cache.Search($"{_cacheOptions.Prefix}*", 0, int.MaxValue).Select(u => u[_cacheOptions.Prefix.Length..]).OrderBy(u => u)];
+            : [.. ((FullRedis)_cacheProvider.Cache).Search($"{_cacheOptions.Prefix}*", 0, int.MaxValue).Select(u => u[_cacheOptions.Prefix.Length..]).OrderBy(u => u)];
     }
 
     /// <summary>
@@ -430,9 +431,17 @@ public class SysCacheService : IDynamicApiController, ISingleton
     [ApiDescriptionSettings(Name = "Clear"), HttpPost]
     public void Clear()
     {
-        _cacheProvider.Cache.Clear();
-
-        Cache.Default.Clear();
+        var userManager = App.GetRequiredService<UserManager>();
+        if (userManager.SuperAdmin)
+        {
+            _cacheProvider.Cache.Clear();
+            Cache.Default.Clear();
+        }
+        else
+        {
+            var keys = _cacheProvider.Cache.Keys.Where(key => key.EndsWith(userManager.UserId.ToString())).ToList();
+            keys.ForEach(key => _cacheProvider.Cache.Remove(key));
+        }
     }
 
     /// <summary>
@@ -447,6 +456,17 @@ public class SysCacheService : IDynamicApiController, ISingleton
     }
 
     /// <summary>
+    /// 检查缓存是否不存在
+    /// </summary>
+    /// <param name="key">键</param>
+    /// <returns></returns>
+    [NonAction]
+    public bool NotExistKey(string key)
+    {
+        return !_cacheProvider.Cache.ContainsKey($"{_cacheOptions.Prefix}{key}");
+    }
+
+    /// <summary>
     /// 根据键名前缀删除缓存 🔖
     /// </summary>
     /// <param name="prefixKey">键名前缀</param>
@@ -457,7 +477,7 @@ public class SysCacheService : IDynamicApiController, ISingleton
     {
         var delKeys = _cacheProvider.Cache == Cache.Default
             ? _cacheProvider.Cache.Keys.Where(u => u.StartsWith($"{_cacheOptions.Prefix}{prefixKey}")).ToArray()
-            : _cacheProvider.Cache.Search($"{_cacheOptions.Prefix}{prefixKey}*", 0, int.MaxValue).ToArray();
+            : ((FullRedis)_cacheProvider.Cache).Search($"{_cacheOptions.Prefix}{prefixKey}*", 0, int.MaxValue).ToArray();
         return _cacheProvider.Cache.Remove(delKeys);
     }
 
@@ -471,7 +491,7 @@ public class SysCacheService : IDynamicApiController, ISingleton
     {
         return _cacheProvider.Cache == Cache.Default
             ? _cacheProvider.Cache.Keys.Where(u => u.StartsWith($"{_cacheOptions.Prefix}{prefixKey}")).Select(u => u[_cacheOptions.Prefix.Length..]).ToList()
-            : _cacheProvider.Cache.Search($"{_cacheOptions.Prefix}{prefixKey}*", 0, int.MaxValue).Select(u => u[_cacheOptions.Prefix.Length..]).ToList();
+            : ((FullRedis)_cacheProvider.Cache).Search($"{_cacheOptions.Prefix}{prefixKey}*", 0, int.MaxValue).Select(u => u[_cacheOptions.Prefix.Length..]).ToList();
     }
 
     /// <summary>

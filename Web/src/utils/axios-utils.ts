@@ -173,7 +173,7 @@ const handleResponse = (input: any, col: number = 5) => {
 	const messageList = [] as string[];
 
 	// 正则：匹配 [XXX] 开头的错误码前缀（例如 [D0010]、[E123]）
-	const errorCodeRegex = /^\[[A-Za-z0-9]+\]\s*/;
+	const errorCodeRegex = /^\[[A-Za-z0-9_]+\]\s*/;
 
 	function process(value: any) {
 		if (value == null) return;

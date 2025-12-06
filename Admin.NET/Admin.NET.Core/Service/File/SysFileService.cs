@@ -15,13 +15,14 @@ namespace Admin.NET.Core.Service;
 [ApiDescriptionSettings(Order = 410, Description = "系统文件")]
 public class SysFileService : IDynamicApiController, ITransient
 {
+    private readonly string _imageType = ".jpeg.jpg.png.bmp.gif.tif.svg";
+
     private readonly UserManager _userManager;
     private readonly SqlSugarRepository<SysFile> _sysFileRep;
     private readonly OSSProviderOptions _OSSProviderOptions;
     private readonly UploadOptions _uploadOptions;
     private readonly INamedServiceProvider<ICustomFileProvider> _namedServiceProvider;
     private readonly ICustomFileProvider _customFileProvider;
-    private readonly string _imageType = ".jpeg.jpg.png.bmp.gif.tif.svg";
 
     public SysFileService(UserManager userManager,
         SqlSugarRepository<SysFile> sysFileRep,
@@ -29,11 +30,12 @@ public class SysFileService : IDynamicApiController, ITransient
         IOptions<UploadOptions> uploadOptions,
         INamedServiceProvider<ICustomFileProvider> namedServiceProvider)
     {
-        _namedServiceProvider = namedServiceProvider;
         _userManager = userManager;
         _sysFileRep = sysFileRep;
         _OSSProviderOptions = oSSProviderOptions.Value;
         _uploadOptions = uploadOptions.Value;
+        _namedServiceProvider = namedServiceProvider;
+
         if (_OSSProviderOptions.Enabled)
         {
             _customFileProvider = _namedServiceProvider.GetService<ITransient>(nameof(OSSFileProvider));
@@ -196,9 +198,10 @@ public class SysFileService : IDynamicApiController, ITransient
     [DisplayName("下载指定文件Base64格式")]
     public async Task<string> GetFileBase64([FromQuery] long id, [FromQuery] string url)
     {
-        var sysFile = await _sysFileRep.AsQueryable().ClearFilter<ITenantIdFilter>()
+        var sysFile = await _sysFileRep.AsQueryable()
             .WhereIF(id > 0, u => u.Id == id)
-            .WhereIF(!string.IsNullOrWhiteSpace(url), u => u.Url == url).FirstAsync() ?? throw Oops.Oh($"文件不存在");
+            .WhereIF(!string.IsNullOrWhiteSpace(url), u => u.Url == url)
+            .FirstAsync() ?? throw Oops.Oh($"文件不存在");
         return await _customFileProvider.DownloadFileBase64Async(sysFile);
     }
 

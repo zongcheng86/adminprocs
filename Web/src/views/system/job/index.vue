@@ -370,7 +370,7 @@ const optionsJob = useVxeTable<JobDetailOutput>(
 			{ field: 'jobDetail.includeAnnotation', title: '扫描特性触发器', minWidth: 120, showOverflow: 'tooltip', slots: { default: 'row_includeAnnotation' } },
 			{ field: 'jobDetail.updatedTime', title: '更新时间', minWidth: 130, showOverflow: 'tooltip' },
 			{ field: 'jobDetail.properties', title: '额外数据', minWidth: 140, showOverflow: 'tooltip', slots: { default: 'row_properties' } },
-			{ field: 'buttons', title: '操作', minWidth: 250, showOverflow: true, slots: { default: 'row_buttons' } },
+			{ field: 'buttons', title: '操作', minWidth: 250, showOverflow: true, slots: { default: 'row_buttons' }, fixed: 'right' },
 		],
 	},
 	// vxeGrid配置参数(此处可覆写任何参数)，参考vxe-table官方文档

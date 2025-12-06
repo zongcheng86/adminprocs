@@ -181,7 +181,7 @@ public static class SqlSugarFilter
             foreach (var entityFilter in entityFilterTypes)
             {
                 var instance = Activator.CreateInstance(entityFilter);
-                var entityFilterMethod = entityFilter.GetMethod("AddEntityFilter");
+                var entityFilterMethod = entityFilter.GetMethod(nameof(IEntityFilter.AddEntityFilter));
                 var entityFilters = ((IList)entityFilterMethod?.Invoke(instance, null))?.Cast<object>();
                 if (entityFilters == null) continue;
 

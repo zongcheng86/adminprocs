@@ -30,7 +30,7 @@ connection.onclose(async () => {
 connection.onreconnecting(() => {
 	ElNotification({
 		title: '提示',
-		message: '服务已下线  >>>>>',
+		message: '连接已断开  >>>>>',
 		type: 'error',
 		position: 'bottom-right',
 	});
@@ -39,7 +39,7 @@ connection.onreconnecting(() => {
 connection.onreconnected(() => {
 	ElNotification({
 		title: '提示',
-		message: '服务已上线  >>>>>',
+		message: '连接已恢复  >>>>>',
 		type: 'success',
 		position: 'bottom-right',
 	});
