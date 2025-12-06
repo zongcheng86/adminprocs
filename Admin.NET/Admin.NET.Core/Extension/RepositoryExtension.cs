@@ -104,51 +104,6 @@ public static class RepositoryExtension
     }
 
     /// <summary>
-    /// 实体假删除 _rep.FakeDeleteAsync(id)
-    /// </summary>
-    /// <typeparam name="T"></typeparam>
-    /// <param name="repository"></param>
-    /// <param name="id"></param>
-    /// <returns></returns>
-    public static async Task<bool> FakeDeleteAsync<T>(this SqlSugarRepository<T> repository, long? id) where T : EntityBase, new()
-    {
-        return await repository.AsUpdateable()
-            .SetColumns(u => new T { IsDelete = true }, true)
-            .Where(u => u.Id == id)
-            .ExecuteCommandHasChangeAsync();
-    }
-
-    /// <summary>
-    /// 实体假删除 _rep.FakeDeleteAsync(ids)
-    /// </summary>
-    /// <typeparam name="T"></typeparam>
-    /// <param name="repository"></param>
-    /// <param name="ids"></param>
-    /// <returns></returns>
-    public static async Task<bool> FakeDeleteAsync<T>(this SqlSugarRepository<T> repository, List<long?> ids) where T : EntityBase, new()
-    {
-        return await repository.AsUpdateable()
-            .SetColumns(u => new T { IsDelete = true }, true)
-            .Where(u => ids.Contains(u.Id))
-            .ExecuteCommandHasChangeAsync();
-    }
-
-    /// <summary>
-    /// 实体假删除 _rep.FakeDeleteAsync(u => u.Id == id)
-    /// </summary>
-    /// <typeparam name="T"></typeparam>
-    /// <param name="repository"></param>
-    /// <param name="expression"></param>
-    /// <returns></returns>
-    public static async Task<bool> FakeDeleteAsync<T>(this SqlSugarRepository<T> repository, Expression<Func<T, bool>> expression) where T : EntityBase, new()
-    {
-        return await repository.AsUpdateable()
-            .SetColumns(u => new T { IsDelete = true }, true)
-            .Where(expression)
-            .ExecuteCommandHasChangeAsync();
-    }
-
-    /// <summary>
     /// 实体假删除 _rep.FakeDelete(entity)
     /// </summary>
     /// <typeparam name="T"></typeparam>
