@@ -7,7 +7,7 @@
 namespace Admin.NET.Core;
 
 /// <summary>
-/// SqlSugar AOP 操作接口
+/// SqlSugar 自定义AOP事件接口
 /// </summary>
 public interface ISqlSugarAop
 {
