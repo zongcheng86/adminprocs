@@ -10,6 +10,11 @@ public static class SqlSugarSetup
 {
     // 多租户实例
     public static ITenant ITenant { get; set; }
+    
+    /// <summary>
+    /// 缓存实例
+    /// </summary>
+    private static readonly ICache CacheIns = Cache.Default;
 
     /// <summary>
     /// SqlSugar 上下文初始化
@@ -317,6 +322,12 @@ public static class SqlSugarSetup
 
         // 配置自定义过滤器
         SqlSugarFilter.SetCustomEntityFilter(dbProvider);
+        
+        // 配置自定义Aop操作
+        var aopList = CacheIns.GetOrAdd("SqlSugar_SetDbAop", _ => App.EffectiveTypes
+            .Where(u => !u.IsInterface && !u.IsAbstract && u.IsClass && u.GetInterfaces()
+                .Any(i => i == typeof(ISqlSugarAop))).Select(u => Activator.CreateInstance(u) as ISqlSugarAop).ToList()) ?? [];
+        aopList.ForEach(e => e.HandleDatabaseAop(dbProvider));
     }
 
     /// <summary>
